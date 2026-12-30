@@ -8,3 +8,6 @@
 main{display:block;max-width:none;padding:13px clamp(12px,2.6vw,36px) 56px}.catalog-stats{font-size:11px;color:var(--muted);white-space:nowrap}.filters{grid-template-columns:minmax(200px,3fr) minmax(150px,1fr) minmax(120px,1fr)}.group-items{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}@media(max-width:650px){main{padding:9px 10px 50px}.filters{grid-template-columns:1fr 1fr}.search-field{grid-column:1/-1}.catalog-stats{display:none}.group-items{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .catalog-nav{display:flex;gap:5px;align-items:center}.catalog-nav .open-lab{padding:6px 10px;font-size:12px}@media(max-width:650px){.catalog-nav .open-lab{font-size:10px;padding:5px 6px}.header{gap:5px}}
+
+/* The catalog brand is a label, not a navigation link. */
+.site-header span.site-brand:hover{text-decoration:none}

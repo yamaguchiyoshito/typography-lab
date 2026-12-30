@@ -41,8 +41,12 @@ for(const [i,file] of publicPages.entries()){
  const page=readFileSync(resolve(docs,file),'utf8');
  const header=page.match(/<header class="site-header">([\s\S]*?)<\/header>/)?.[1];
  assert(header,file+' has shared header');
- assert(header.includes('>Typography Lab.</a>'),file+' has exact brand');
  assert(page.includes('href="./css/site-header.css?v=2"'));
+ if(file==='catalog.html'){
+  assert.equal(header,'<span class="site-brand">Typography Lab.</span>','Catalog header must have no navigation');
+  continue;
+ }
+ assert(header.includes('>Typography Lab.</a>'),file+' has exact brand');
  const nav=header.match(/<nav class="site-nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
  const links=[...nav.matchAll(/<a href="\.\/([^"?]+)(?:\?[^"]*)?"[^>]*>([^<]+)<\/a>/g)];
  const visibleCount=i===0?3:5;
