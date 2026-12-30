@@ -55,3 +55,11 @@ assert.match(readFileSync(resolve(docs,'css/site-header.css'),'utf8'),/\.site-he
 assert(!/href="\.\/composition(?:-gallery)?\.html/.test(home),'Home must not link to either composition page');
 assert.equal((home.match(/class="destination"/g)||[]).length,3);
 console.log('Shared header valid: six public pages, three home destinations');
+
+// Home previews must be in the initial document, never replaced by an iframe renderer.
+const homeThumbnails=[...home.matchAll(/<img src="data:image\/webp;base64,([A-Za-z0-9+/=]+)" width="640" height="400" alt="" decoding="sync">/g)];
+assert.equal(homeThumbnails.length,9,'Nine static home thumbnails required');
+assert.equal(new Set(homeThumbnails.map(m=>m[1])).size,9);
+for(const m of homeThumbnails){const bytes=Buffer.from(m[1],'base64');assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP')}
+assert(!readFileSync(resolve(docs,'js/home.js'),'utf8').includes('createElement'));
+console.log('Homepage thumbnail assets valid: nine inline WebP previews');
