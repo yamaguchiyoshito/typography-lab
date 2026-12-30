@@ -60,7 +60,7 @@ async function exportLoopGif(){
  const probe=document.createElement('canvas');probe.width=160;probe.height=Math.max(1,Math.round(160*h/w));const pc=probe.getContext('2d',{willReadFrequently:true});
  const delay=Math.max(1,Math.round(100/fps)),count=Math.max(2,Math.round(seconds*100/delay)),encoder=new LoopGif(w,h,delay);
  const velocity=Number($('speed').value)/100,duration=seconds*.5*(velocity||1);
- const lockEls=[...document.querySelectorAll('.rail button,.rail input,.controls input,.controls select,.controls button,.toolbar button,.arrangement-selectors select,.background-picker button,.background-picker input,.format-picker button,.format-picker input,#formatPreset,#mobileTech,#save,#shareUrl')];
+ const lockEls=[...document.querySelectorAll('.rail button,.rail input,.controls input,.controls select,.controls button,.toolbar button,.arrangement-selectors select,.background-picker button,.background-picker input,.format-picker button,.format-picker input,#formatPreset,.sil-picker input,.sil-picker select,.sil-picker button,#fsSilhouette,#mobileTech,#save,#shareUrl')];
  const oldDisabled=lockEls.map(el=>el.disabled);lockEls.forEach(el=>el.disabled=true);
  // Prevent pointer-dependent effects from receiving interaction while rendering offline.
  document.body.classList.add('exporting');canvas.style.pointerEvents='none';button.textContent='GIF 中止';progress.hidden=false;playing=false;

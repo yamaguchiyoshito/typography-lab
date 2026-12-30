@@ -131,6 +131,6 @@ function render(){
    patterns.forEach((p,i)=>paintMetaGlyph(p,a,b,source,i>0,stencil));
   }else{const target=arrangementRenderTarget();paintRenderFrame(target);applyTypographyLayout(target?target.canvas:canvas,target)}
  }finally{typographyMode=savedType;layoutMode=savedLayout}
- drawSubtitle();if(typeof applyBackground==='function')applyBackground();if(typeof paintFormatView==='function')paintFormatView()
+ drawSubtitle();if(typeof prepareSilhouette==='function')prepareSilhouette();if(typeof applyBackground==='function')applyBackground();if(typeof paintSilhouette==='function')paintSilhouette();if(typeof paintFormatView==='function')paintFormatView()
 }
 

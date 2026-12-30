@@ -1,6 +1,6 @@
 // Selected axes are independent. Keep the original effect-only traversal as the
 // default, and a snapshot history so backward/forward visits replay combinations.
-const shuffleAxes={effect:'文字表現',typography:'文字組み',layout:'レイアウト',font:'フォント',palette:'配色',background:'背景',params:'パラメータ',format:'フォーマット'};
+const shuffleAxes={effect:'文字表現',typography:'文字組み',layout:'レイアウト',font:'フォント',palette:'配色',background:'背景',params:'パラメータ',format:'フォーマット',silhouette:'人物シルエット'};
 let fullShuffle=false,shuffleTargets=new Set(['effect']),shuffleBag=[],shuffleHistory=[],shuffleCursor=0;
 function shuffledTechniques(exclude){
  const ids=Array.from({length:modes.length},(_,i)=>i).filter(i=>i!==exclude);
@@ -8,9 +8,9 @@ function shuffledTechniques(exclude){
  return ids;
 }
 function shuffleSnapshot(){
- return {mode,typography:typographyMode,layout:layoutMode,font:$('font').value,ink:ink(),bg:bg(),background:{...currentBackground},format:{...currentFormat},params:values[mode].slice(),seed,time:t};
+ return {mode,typography:typographyMode,layout:layoutMode,font:$('font').value,ink:ink(),bg:bg(),background:{...currentBackground},format:{...currentFormat},silhouette:{...currentSilhouette},params:values[mode].slice(),seed,time:t};
 }
-function sameShuffleAxes(a,b){return a&&a.mode===b.mode&&JSON.stringify(a.format)===JSON.stringify(b.format)&&a.typography===b.typography&&a.layout===b.layout&&a.font===b.font&&a.ink===b.ink&&a.bg===b.bg&&JSON.stringify(a.background)===JSON.stringify(b.background)}
+function sameShuffleAxes(a,b){return a&&a.mode===b.mode&&JSON.stringify(a.silhouette)===JSON.stringify(b.silhouette)&&JSON.stringify(a.format)===JSON.stringify(b.format)&&a.typography===b.typography&&a.layout===b.layout&&a.font===b.font&&a.ink===b.ink&&a.bg===b.bg&&JSON.stringify(a.background)===JSON.stringify(b.background)}
 function resetFullShuffle(){shuffleHistory=[shuffleSnapshot()];shuffleCursor=0;shuffleBag=shuffleTargets.has('effect')?shuffledTechniques(mode):[]}
 function syncFullShuffle(){
  const names=Object.keys(shuffleAxes).filter(key=>shuffleTargets.has(key)).map(key=>shuffleAxes[key]).join('・');
@@ -22,7 +22,7 @@ function syncFullShuffle(){
 }
 function shuffleOther(list,current){const pool=list.filter(value=>value!==current);return pool.length?pool[Math.floor(Math.random()*pool.length)]:current}
 function applyShuffleSnapshot(state){
- setFormat(state.format);setArrangement(state.typography,state.layout);setBackground(state.background);
+ setFormat(state.format);setArrangement(state.typography,state.layout);setBackground(state.background);setSilhouette(state.silhouette);
  if(state.ink!==ink()||state.bg!==bg())applyPalette(state.ink,state.bg);
  // Local fonts are permitted only while the corresponding file is still loaded.
  if([...$('font').options].some(o=>o.value===state.font))$('font').value=state.font;
@@ -58,6 +58,7 @@ function stepFullTechnique(direction){
  if(shuffleTargets.has('palette'))[next.ink,next.bg]=shuffleOther([...new Set(paletteRows.map(([,fg,bg])=>fg+'|'+bg))],current.ink+'|'+current.bg).split('|');
  if(shuffleTargets.has('background'))next.background={...current.background,id:shuffleOther(backgroundIds,current.background.id)};
  if(shuffleTargets.has('format'))next.format={...current.format,id:shuffleOther(formatIds,current.format.id)};
+ if(shuffleTargets.has('silhouette'))next.silhouette={...current.silhouette,id:shuffleOther(silhouetteIds,current.silhouette.id),layout:shuffleOther(silhouetteLayoutIds,current.silhouette.layout),interaction:shuffleOther(silhouetteInteractionIds,current.silhouette.interaction)};
  if(shuffleTargets.has('params')){
   // Match the manual dice's range (10–94) and random seed, but do not
   // restart the current technique or modify any unselected composition axis.

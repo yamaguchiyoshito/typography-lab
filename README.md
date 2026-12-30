@@ -231,3 +231,6 @@ https://yamaguchiyoshito.github.io/typography-lab/composition-gallery.html
 - 完全ランダム、連続変奏、一要素、主題と変奏、媒体巡回、キュレーション。8軸を個別に固定できる。0.75秒以下では急激な画面平均明度変化・明暗反転・作品内運動を抑制する（点滅がないことを保証するものではない）。描画負荷によって設定間隔より長く表示する場合がある。
 - 全画面とフェードするアイコンコントローラ、Space/←→/H/F/S、30件の閲覧履歴、ローカルお気に入り100件、現在の作品のLab再現URL、PNG、現在作品の往復ループGIF。GIFは静止技法の場合パラメータを滑らかに往復。
 - `npm run test:theater` で高速再生、固定軸、履歴、保存、媒体巡回、画面表示等を検証する。
+
+### 人物シルエット
+独立した人物レイヤー（19素材・40構図・20文字との関係）。写真由来の輪郭パスは `docs/js/silhouette-assets.js`、構図・URL状態は `silhouette-presets.js`、描画は `silhouette-engine.js`。元写真は同梱しない。出典・加工・ライセンスは [素材の出典](docs/silhouettes.html) を参照。CC BY 4.0 素材を使用した作品の再公開には同ページに記載したクレジットが必要。
