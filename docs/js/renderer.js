@@ -3,12 +3,19 @@ const thumbMode=new URLSearchParams(location.search).get("thumbnail")==="1";
 const $=id=>document.getElementById(id),canvas=$('canvas'),stage=$('stage');
 let ctx=canvas.getContext('2d');
 const mask=document.createElement('canvas'),mc=mask.getContext('2d',{willReadFrequently:true}),target=document.createElement('canvas'),tc=target.getContext('2d',{willReadFrequently:true});
-let W=800,H=500,DPR=1,mode=0,playing=true,t=0,last=performance.now(),seed=321,pts=[],edges=[],skeleton=[],glyphs=[],targetPts=[],grid=[],gw=0,gh=0,step=4,fs=80,dirty=true, mic=null,micStream=null,micCtx=null, audioData=null,targetWord="世界のかたち";
+let W=800,H=500,fullH=500,DPR=1,mode=0,playing=true,t=0,last=performance.now(),seed=321,pts=[],edges=[],skeleton=[],glyphs=[],targetPts=[],grid=[],gw=0,gh=0,step=4,fs=80,dirty=true, mic=null,micStream=null,micCtx=null, audioData=null,targetWord="世界のかたち";
 const defaults=modes.map((_,i)=>i===16?[55,20]:i===29?[45,65]:i===30?[35,90]:i===32?[35,65]:i===52?[55,40]:i===1284?[50,100]:[50,50]), values=defaults.map(v=>v.slice());
 let ripple=null,components=null,analysisCache={};let pointer=null,pointerTrail=[];canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect();ripple={x:e.clientX-r.left,y:e.clientY-r.top,start:t}});canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();pointer={x:e.clientX-r.left,y:e.clientY-r.top};pointerTrail.push({...pointer});if(pointerTrail.length>200)pointerTrail.shift()});canvas.addEventListener('pointerleave',()=>pointer=null);
 const TAU=Math.PI*2,clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),rand=(n)=>{let k=Math.sin(n*127.1+seed*19.19)*43758.5453;return k-Math.floor(k)},mix=(a,b,t)=>a+(b-a)*t;
 const ink=()=>$('ink').value,bg=()=>$('bg').value,word=()=>Array.from($('word').value||' ').slice(0,32).join(''),font=sz=>`${$('weight').value} ${sz}px ${$('font').value}`;
-function resize(){const r=stage.getBoundingClientRect();W=Math.max(100,Math.round(r.width));H=Math.max(100,Math.round(r.height));DPR=Math.min(2,devicePixelRatio||1);canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);dirty=true}
+const subtitleText=()=>Array.from($('subtitle')?.value??'').slice(0,64).join('').trim();
+function resize(){const r=stage.getBoundingClientRect();W=Math.max(100,Math.round(r.width));fullH=Math.max(100,Math.round(r.height));H=subtitleText()?Math.max(80,fullH-Math.max(28,Math.round(fullH*.17))):fullH;DPR=Math.min(2,devicePixelRatio||1);canvas.width=W*DPR;canvas.height=fullH*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);dirty=true}
+function drawSubtitle(){
+ const text=subtitleText();if(!text)return;
+ const height=fullH-H;ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle=bg();ctx.fillRect(0,H,W,height);
+ const px=Math.min(32,Math.max(12,fullH*.047),height*.50);ctx.font='400 '+px+'px '+$('font').value;const width=ctx.measureText(text).width;
+ ctx.font='400 '+Math.min(px,px*W*.84/Math.max(1,width))+'px '+$('font').value;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=ink();ctx.fillText(text,W/2,H+height*.40);ctx.restore();
+}
 if(!document.body.hasAttribute("data-composition"))new ResizeObserver(resize).observe(stage);
 function drawMask(c,cv,str){cv.width=W;cv.height=H;c.clearRect(0,0,W,H);c.fillStyle='#fff';c.font=font(100);const max=c.measureText(str).width||100;const base=Math.min(148,H*.32,W*.81/max*100);const s=Math.max(8,base*Number($('size').value)/100);c.font=font(s);c.textAlign='center';c.textBaseline='middle';c.fillText(str,W/2,H/2);return s}
 function sample(c){let img=c.getImageData(0,0,W,H).data,out=[];for(let y=step/2;y<H;y+=step)for(let x=step/2;x<W;x+=step){if(img[(Math.floor(y)*W+Math.floor(x))*4+3]>100)out.push({x,y})}return out}
@@ -22,7 +29,40 @@ const dot=(x,y,r=1)=>{ctx.beginPath();ctx.arc(x,y,Math.max(.2,r),0,TAU);ctx.fill
 function line(x,y,X,Y){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke()}
 function glyph(ch,x,y,scale=1,angle=0,alpha=1,color=ink()){ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(scale,scale);ctx.globalAlpha=clamp(alpha);ctx.fillStyle=color;ctx.font=font(fs);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ch,0,0);ctx.restore()}
 function whole(x=W/2,y=H/2,s=1,angle=0,alpha=1,color=ink()){glyph(word(),x,y,s,angle,alpha,color)}
-function strips(n,transform){let h=H/n;for(let i=0;i<n;i++){let y=Math.floor(i*h),hh=Math.min(H-y,Math.ceil(h)+1);let [dx,dy,s=1]=transform(i,y,h);ctx.drawImage(mask,0,y,W,hh,W/2-W*s/2+dx,y+dy,W*s,hh)}}
+// Keep analysis masks on the old logical grid. Raster drawing uses a separate
+// vector-rendered, tightly cropped glyph mask at the requested output scale.
+let activeRasterRatio=1,detailMaskKey='',detailMaskRegion=null;
+const detailMask=document.createElement('canvas'),detailMaskCtx=detailMask.getContext('2d');
+function getDetailMask(ratio){
+ if(ratio<=1.08)return null;
+ const key=maskRevision+'|'+ratio;
+ if(key===detailMaskKey)return detailMaskRegion;
+ detailMaskCtx.font=font(fs);detailMaskCtx.textAlign='center';detailMaskCtx.textBaseline='middle';
+ const m=detailMaskCtx.measureText(word()),pad=3;
+ const x=Math.max(0,Math.floor(W/2-(m.actualBoundingBoxLeft??m.width/2)-pad)),y=Math.max(0,Math.floor(H/2-(m.actualBoundingBoxAscent??fs)-pad)),r=Math.min(W,Math.ceil(W/2+(m.actualBoundingBoxRight??m.width/2)+pad)),b=Math.min(H,Math.ceil(H/2+(m.actualBoundingBoxDescent??fs)+pad));
+ const w=Math.max(1,r-x),h=Math.max(1,b-y),scale=Math.min(ratio,8192/Math.max(w,h),Math.sqrt(8000000/(w*h)));
+ detailMask.width=Math.max(1,Math.ceil(w*scale));detailMask.height=Math.max(1,Math.ceil(h*scale));
+ const rx=detailMask.width/w,ry=detailMask.height/h;
+ detailMaskCtx.setTransform(rx,0,0,ry,-x*rx,-y*ry);detailMaskCtx.font=font(fs);detailMaskCtx.textAlign='center';detailMaskCtx.textBaseline='middle';detailMaskCtx.fillStyle='#fff';detailMaskCtx.fillText(word(),W/2,H/2);
+ detailMaskRegion={canvas:detailMask,x,y,w,h,rx,ry};detailMaskKey=key;return detailMaskRegion;
+}
+function drawGlyphMask(...args){
+ const m=getDetailMask(activeRasterRatio);
+ if(!m){ctx.drawImage(mask,...args);return}
+ let sx=0,sy=0,sw=W,sh=H,dx=0,dy=0,dw=W,dh=H;
+ if(args.length===2)[dx,dy]=args;else if(args.length===4)[dx,dy,dw,dh]=args;else [sx,sy,sw,sh,dx,dy,dw,dh]=args;
+ if(sw<=0||sh<=0||dw<=0||dh<=0){ctx.drawImage(mask,...args);return}
+ const l=Math.max(sx,m.x),top=Math.max(sy,m.y),r=Math.min(sx+sw,m.x+m.w),b=Math.min(sy+sh,m.y+m.h);
+ if(r<=l||b<=top)return;
+ ctx.drawImage(m.canvas,(l-m.x)*m.rx,(top-m.y)*m.ry,(r-l)*m.rx,(b-top)*m.ry,dx+(l-sx)*dw/sw,dy+(top-sy)*dh/sh,(r-l)*dw/sw,(b-top)*dh/sh);
+}
+const gpuDetailMask=document.createElement('canvas'),gpuDetailCtx=gpuDetailMask.getContext('2d');let gpuDetailKey='';
+function getGPUDetailMask(w,h){
+ if(activeRasterRatio<=1.08)return mask;
+ const key=maskRevision+'|'+w+'|'+h;if(key===gpuDetailKey)return gpuDetailMask;
+ gpuDetailMask.width=w;gpuDetailMask.height=h;gpuDetailCtx.setTransform(w/W,0,0,h/H,0,0);gpuDetailCtx.font=font(fs);gpuDetailCtx.fillStyle='#fff';gpuDetailCtx.textAlign='center';gpuDetailCtx.textBaseline='middle';gpuDetailCtx.fillText(word(),W/2,H/2);gpuDetailKey=key;return gpuDetailMask;
+}
+function strips(n,transform){let h=H/n;for(let i=0;i<n;i++){let y=Math.floor(i*h),hh=Math.min(H-y,Math.ceil(h)+1);let [dx,dy,s=1]=transform(i,y,h);drawGlyphMask(0,y,W,hh,W/2-W*s/2+dx,y+dy,W*s,hh)}}
 function tinted(fn){ctx.save();ctx.globalCompositeOperation='source-over';fn();ctx.restore()}
 function colorMask(){ctx.globalCompositeOperation='source-in';ctx.fillStyle=ink();ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over'}
 function maskEffect(fn){ctx.clearRect(0,0,W,H);fn();colorMask();ctx.globalCompositeOperation='destination-over';ctx.fillStyle=bg();ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over'}
@@ -71,6 +111,7 @@ function geoPath(fn,n=100,alpha=.5){ctx.globalAlpha=alpha;ctx.beginPath();for(le
 function geoProject(x,y,z,ang,depth=1){let X=x*Math.cos(ang)+z*Math.sin(ang),Z=-x*Math.sin(ang)+z*Math.cos(ang),Y=y*Math.cos(.35)-Z*Math.sin(.35),D=y*Math.sin(.35)+Z*Math.cos(.35);let r=Math.min(W,H)*.31,k=1/(1+depth*D*.16);return [W/2+X*r*k,H/2+Y*r*k,D]}
 function geoGlyphPath(fn){let n=glyphs.length;let data=glyphs.map((g,i)=>({g,p:fn(i/n*TAU+t*.18)})).sort((a,b)=>(b.p[2]||0)-(a.p[2]||0));for(let {g,p} of data)glyph(g.ch,p[0],p[1],.55,0,.82)}
 function geo4(v,a,b,dist=3.5){let [x,y,z,w]=v,c=Math.cos(a),d=Math.sin(a);[x,w]=[x*c-w*d,x*d+w*c];c=Math.cos(b);d=Math.sin(b);[y,z]=[y*c-z*d,y*d+z*c];let k=dist/(dist-w);return geoProject(x*k*.65,y*k*.65,z*k*.65,.4,1)}
-function render(){if(dirty)rebuild();const target=typeof arrangementRenderTarget==='function'?arrangementRenderTarget():null,displayCtx=ctx;if(target)ctx=target.ctx;try{ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle=bg();ctx.fillRect(0,0,W,H);ctx.fillStyle=ink();ctx.strokeStyle=ink();ctx.lineWidth=1;const a=values[mode][0]/100,b=values[mode][1]/100,CX=W/2,CY=H/2;
-renderers[mode](a,b,CX,CY);ctx.globalAlpha=1;ctx.lineWidth=1}finally{ctx=displayCtx}if(typeof applyTypographyLayout==='function')applyTypographyLayout(target?target.canvas:canvas)}
+function paintRenderFrame(renderTarget=null){const displayCtx=ctx,priorRatio=activeRasterRatio;if(renderTarget){ctx=renderTarget.ctx;activeRasterRatio=renderTarget.ratio??1}else if(typeof typographyMode!=='undefined'&&(typographyMode!=='original'||layoutMode!=='original'))activeRasterRatio=DPR;try{ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle=bg();ctx.fillRect(0,0,W,H);ctx.fillStyle=ink();ctx.strokeStyle=ink();ctx.lineWidth=1;const a=values[mode][0]/100,b=values[mode][1]/100,CX=W/2,CY=H/2;
+renderers[mode](a,b,CX,CY);ctx.globalAlpha=1;ctx.lineWidth=1}finally{ctx=displayCtx;activeRasterRatio=priorRatio}}
+function render(){if(dirty)rebuild();const target=typeof arrangementRenderTarget==='function'?arrangementRenderTarget():null;paintRenderFrame(target);if(typeof applyTypographyLayout==='function')applyTypographyLayout(target?target.canvas:canvas,target);drawSubtitle()}
 

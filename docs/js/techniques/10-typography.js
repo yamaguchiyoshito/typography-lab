@@ -52,7 +52,7 @@ case 194:{let cx=W*(.25+a*.5),sp=Math.min(fs*(.45+b*.5),H*.75/Math.max(1,glyphs.
 
 case 195:{let n=2+Math.floor(b*8);for(let i=0;i<glyphs.length;i++){let g=glyphs[i],y=(Math.floor(i/glyphs.length*n)-(n-1)/2)*a*H*.055;glyph(g.ch,g.x,CY+y,.85)}}break;
 
-case 228:{let n=3+Math.floor(a*20),width=W/n;maskEffect(()=>{for(let i=0;i<n;i++){let x=Math.floor(i*width),w=Math.min(W-x,Math.ceil(width));let shift=(rand(i+57)-.5)*b*W*.4;ctx.drawImage(mask,x,0,w,H,x+shift,0,w,H)}})}break;
+case 228:{let n=3+Math.floor(a*20),width=W/n;maskEffect(()=>{for(let i=0;i<n;i++){let x=Math.floor(i*width),w=Math.min(W-x,Math.ceil(width));let shift=(rand(i+57)-.5)*b*W*.4;drawGlyphMask(x,0,w,H,x+shift,0,w,H)}})}break;
 
 case 229:{let n=Math.max(1,Math.min(glyphs.length,2+Math.floor(a*10))),rows=Math.ceil(glyphs.length/n),sp=Math.min(W/(n+2),H/(rows+1),fs*.95);for(let i=0;i<glyphs.length;i++){let r=Math.floor(i/n),c=i%n;glyph(glyphs[i].ch,CX+(c-(n-1)/2)*sp+Math.sin(r*1.8)*b*sp*2,CY+(r-(rows-1)/2)*sp,Math.min(.9,sp/fs*.8))}}break;
 

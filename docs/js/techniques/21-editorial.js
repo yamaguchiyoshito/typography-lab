@@ -64,7 +64,7 @@ case 494:{let n=7+Math.floor(b*35),w=W*.69,h=H*.51,shift=a*W*.15;for(let i=0;i<n
 
 case 495:{let width=W*(.018+a*.18);for(let g of glyphs){let dx=g.x-CX,fall=Math.exp(-Math.abs(dx)/Math.max(1,width*2));glyph(g.ch,g.x,CY+Math.sign(dx)*fall*b*fs*.43,.86*(1-fall*b*.55),fall*b*.12,.98-fall*.78)}ctx.globalAlpha=.24+b*.4;ctx.fillRect(CX-width*.16,H*.12,width*.32,H*.76)}break;
 
-case 496:{let cut=W*(.12+a*.77),n=45,w=W/n;maskEffect(()=>{for(let i=0;i<n;i++){let x=i*w,dist=Math.max(0,x-cut),q=dist/Math.max(1,W-cut),xx=x-dist*q*b*.7,yy=H*.13*Math.sin(q*Math.PI)*b;ctx.globalAlpha=1-q*.28;ctx.drawImage(mask,x,0,w,H,xx,yy,w*(1-q*b*.8)+.5,H-yy*2)}ctx.globalAlpha=1});ctx.globalAlpha=.46;line(cut,H*.1,cut,H*.9)}break;
+case 496:{let cut=W*(.12+a*.77),n=45,w=W/n;maskEffect(()=>{for(let i=0;i<n;i++){let x=i*w,dist=Math.max(0,x-cut),q=dist/Math.max(1,W-cut),xx=x-dist*q*b*.7,yy=H*.13*Math.sin(q*Math.PI)*b;ctx.globalAlpha=1-q*.28;drawGlyphMask(x,0,w,H,xx,yy,w*(1-q*b*.8)+.5,H-yy*2)}ctx.globalAlpha=1});ctx.globalAlpha=.46;line(cut,H*.1,cut,H*.9)}break;
 
 case 497:{let n=3+Math.floor(b*22),depth=H*(.03+a*.19);for(let i=n-1;i>=0;i--){let u=i/Math.max(1,n-1);pageRect(W*.14+u*depth*.18,H*.2+u*depth,W*.72,H*.48,.33)}whole(CX,CY-H*.06,.75)}break;
 

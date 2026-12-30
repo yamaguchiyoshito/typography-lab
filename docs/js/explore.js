@@ -9,6 +9,7 @@ function appendOption(select,value,name){let o=document.createElement('option');
 for(let c of cats)appendOption($('category'),c,c+'（'+all.filter(e=>e.category===c).length+'）');
 const quick=[0,8,16,24,27,40].map(i=>palettes[i]),more=document.querySelector('.more-colors'),summary=more.querySelector('summary');
 const displayText=()=>$('textInput').value.trim()||'認識のかたち';
+const displaySubtitle=()=>Array.from($('subtitleInput').value).slice(0,64).join('').trim();
 for(let p of quick){let btn=document.createElement('button');btn.type='button';btn.className='swatch';btn.style.backgroundColor=p.bg;btn.style.color=p.ink;btn.textContent='Aa';btn.dataset.color=colorKey(p);btn.title=p.name;btn.setAttribute('aria-label',p.name);btn.onclick=()=>setPalette(p);$('swatches').append(btn)}
 for(let [group,rows] of paletteGroups){
  const section=document.createElement('section');section.className='palette-group';
@@ -32,17 +33,18 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&more.open){e.preven
 document.addEventListener('pointerdown',e=>{if(more.open&&!more.contains(e.target))more.open=false});
 function resetOrder(shuffle=false){let c=$('category').value;order=c?all.filter(e=>e.category===c).map(e=>e.id):[...featured,...all.map(e=>e.id).filter(i=>!featured.includes(i))];if(shuffle)for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}shown=Math.min(batchSize,order.length);render()}
 $('category').onchange=()=>resetOrder();$('sample').onclick=()=>resetOrder(true);
+$('subtitleInput').oninput=()=>{syncGalleryUrl();clearTimeout(debounce);debounce=setTimeout(render,180)};
 $('textInput').oninput=()=>{syncPaletteText();syncGalleryUrl();clearTimeout(debounce);debounce=setTimeout(render,180)};
 for(let id of ['customInk','customBg'])$(id).oninput=()=>setPalette({name:'任意色',ink:$('customInk').value,bg:$('customBg').value});
 const cache=new Map(),queue=new Map();let frame=null,ready=false,busy=null,timer=null,requestId=0;
 const origin=location.protocol==='file:'?'*':location.origin;
-function createFrame(){if(frame)return;frame=document.createElement('iframe');frame.className='preview-frame';frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.title='組合せ描画';frame.src='./lab.html?thumbnail=1&v='+modes.length+'editorial3';document.body.append(frame)}
+function createFrame(){if(frame)return;frame=document.createElement('iframe');frame.className='preview-frame';frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.title='組合せ描画';frame.src='./lab.html?thumbnail=1&v='+modes.length+'hires4';document.body.append(frame)}
 function setImage(el,src){if(!el||!src)return;let node=el.querySelector('.preview');if(node?.tagName==='IMG')return;let im=document.createElement('img');im.className='preview';im.alt=el.getAttribute('aria-label')+'のプレビュー';im.src=src;node.replaceWith(im)}
-function pump(){if(!ready||busy)return;for(let [key,job] of queue){queue.delete(key);if(cache.has(key))continue;busy={key,id:++requestId};frame.contentWindow.postMessage({type:'typography-preview',id:job.id,text:job.text,ink:job.ink,bg:job.bg,previewWidth:640,typography:job.typography,layout:job.layout,requestId:busy.id},origin);timer=setTimeout(()=>{busy=null;pump()},10000);return}}
+function pump(){if(!ready||busy)return;for(let [key,job] of queue){queue.delete(key);if(cache.has(key))continue;busy={key,id:++requestId};frame.contentWindow.postMessage({type:'typography-preview',id:job.id,text:job.text,subtitle:job.subtitle,ink:job.ink,bg:job.bg,previewWidth:640,typography:job.typography,layout:job.layout,requestId:busy.id},origin);timer=setTimeout(()=>{busy=null;pump()},10000);return}}
 const jobs=new Map();
 const observer=new IntersectionObserver(rows=>{for(let r of rows){if(!r.isIntersecting)continue;observer.unobserve(r.target);let key=r.target.dataset.key;if(cache.has(key))setImage(r.target,cache.get(key));else if(jobs.has(key))queue.set(key,jobs.get(key))}if(queue.size){createFrame();pump()}},{rootMargin:'300px'});
 window.addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow||(location.protocol!=='file:'&&e.origin!==location.origin))return;if(e.data?.type==='typography-preview-ready'){ready=true;pump();return}if(e.data?.type!=='typography-preview-result'||!busy||e.data.requestId!==busy.id)return;clearTimeout(timer);let key=busy.key;busy=null;if(typeof e.data.image==='string'&&/^data:image\/(webp|png);base64,/.test(e.data.image)){cache.set(key,e.data.image);if(cache.size>120)cache.delete(cache.keys().next().value);for(let el of document.querySelectorAll('.combination'))if(el.dataset.key===key)setImage(el,e.data.image)}pump()});
-function tile(id,text,p){let typography=$('typographyPreset').value,layout=$('layoutPreset').value,job={id,text,ink:p.ink,bg:p.bg,typography,layout},key=JSON.stringify(job),a=document.createElement('a');a.className='combination';a.dataset.key=key;a.setAttribute('aria-label',all[id-1].name+' / '+text+' / '+p.name);a.href='./lab.html?tech='+id+'#'+new URLSearchParams({text,ink:p.ink,bg:p.bg,typography,layout}).toString();a.target='typography-lab-preview';const preview=document.createElement('div');preview.className='preview';preview.style.backgroundColor=p.bg;preview.style.color=p.ink;preview.textContent=text;let cap=document.createElement('div');cap.className='tile-caption';let strong=document.createElement('strong');strong.textContent=all[id-1].name.replace(/^文字の/,'');let number=document.createElement('span');number.textContent=String(id).padStart(3,'0');cap.append(strong,number);a.append(preview,cap);jobs.set(key,job);if(cache.has(key))setImage(a,cache.get(key));return a}
+function tile(id,text,p){let typography=$('typographyPreset').value,layout=$('layoutPreset').value,job={id,text,subtitle:displaySubtitle(),ink:p.ink,bg:p.bg,typography,layout},key=JSON.stringify(job),a=document.createElement('a');a.className='combination';a.dataset.key=key;a.setAttribute('aria-label',all[id-1].name+' / '+text+' / '+p.name);a.href='./lab.html?tech='+id+'#'+new URLSearchParams({text,...(job.subtitle?{subtitle:job.subtitle}:{}),ink:p.ink,bg:p.bg,typography,layout}).toString();a.target='typography-lab-preview';const preview=document.createElement('div');preview.className='preview';preview.style.backgroundColor=p.bg;preview.style.color=p.ink;preview.textContent=text;let cap=document.createElement('div');cap.className='tile-caption';let strong=document.createElement('strong');strong.textContent=all[id-1].name.replace(/^文字の/,'');let number=document.createElement('span');number.textContent=String(id).padStart(3,'0');cap.append(strong,number);a.append(preview,cap);jobs.set(key,job);if(cache.has(key))setImage(a,cache.get(key));return a}
 function updateCount(){$('resultCount').textContent=shown+' / '+order.length;$('loadMore').hidden=shown>=order.length}
 function appendTiles(ids){const root=$('gallery'),text=displayText(),cards=ids.map(id=>tile(id,text,palette));root.append(...cards);for(let card of cards)if(!cache.has(card.dataset.key))observer.observe(card)}
 function render(){observer.disconnect();queue.clear();jobs.clear();$('gallery').replaceChildren();appendTiles(order.slice(0,shown));updateCount();scheduleMore()}
@@ -71,6 +73,7 @@ function restoreGalleryUrl(){
  for(const [k,v] of new URLSearchParams(location.hash.slice(1)))p.set(k,v);
  $('typographyPreset').value=validPreset(typographyPresets,p.get('typography'));$('layoutPreset').value=validPreset(layoutPresets,p.get('layout'));
  $('textInput').value=Array.from(p.get('text')??'認識のかたち').slice(0,32).join('');
+ $('subtitleInput').value=Array.from(p.get('subtitle')??'').slice(0,64).join('');
  const color=(key,fallback)=>/^#[0-9a-f]{6}$/i.test(p.get(key)??'')?p.get(key).toLowerCase():fallback;
  const ink=color('ink',palettes[0].ink),bg=color('bg',palettes[0].bg);
  setPalette(palettes.find(c=>c.ink===ink&&c.bg===bg)||{name:'任意色',ink,bg});
@@ -78,8 +81,8 @@ function restoreGalleryUrl(){
 }
 function syncGalleryUrl(){
  const url=new URL(location.href);
- for(const key of ['text','ink','bg','typography','layout'])url.searchParams.delete(key);
- url.hash=new URLSearchParams({text:displayText(),ink:palette.ink,bg:palette.bg,typography:$('typographyPreset').value,layout:$('layoutPreset').value}).toString();
+ for(const key of ['text','subtitle','ink','bg','typography','layout'])url.searchParams.delete(key);
+ url.hash=new URLSearchParams({text:displayText(),...(displaySubtitle()?{subtitle:displaySubtitle()}:{}),ink:palette.ink,bg:palette.bg,typography:$('typographyPreset').value,layout:$('layoutPreset').value}).toString();
  if(!restoringShare)try{if(url.href!==location.href)history.replaceState(history.state,'',url.href)}catch{}
  return url.href;
 }

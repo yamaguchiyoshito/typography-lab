@@ -271,10 +271,10 @@ function drawGPU(a,b){
  if(unavailable){glyphFallback();return}
  try{
  const g=gpu||(gpu=setup()),{gl,programs,surface,maskTexture,history,fb}=g,m=mode-1000,{program,u}=programs[m>=56?1:0];
- const isHistory=(m>=16&&m<24)||(m>=80&&m<=85),cap=isHistory?480:900,scale=Math.min(1,cap/Math.max(W,H)),w=Math.max(1,Math.round(W*scale)),h=Math.max(1,Math.round(H*scale));
+ const isHistory=(m>=16&&m<24)||(m>=80&&m<=85),cap=activeRasterRatio>1.08?(isHistory?1920:4096):(isHistory?480:900),scale=Math.min(activeRasterRatio,cap/Math.max(W,H),activeRasterRatio>1.08?Math.sqrt((isHistory?2000000:8000000)/(W*H)):1),w=Math.max(1,Math.round(W*scale)),h=Math.max(1,Math.round(H*scale));
  if(w!==g.w||h!==g.h){surface.width=g.w=w;surface.height=g.h=h;gl.viewport(0,0,w,h);g.key='';g.last='';for(let i=0;i<2;i++){gl.bindTexture(gl.TEXTURE_2D,history[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.bindFramebuffer(gl.FRAMEBUFFER,fb[i]);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,history[i],0);if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Framebuffer incomplete');}gl.bindFramebuffer(gl.FRAMEBUFFER,null);}
- const key=JSON.stringify([W,H,word(),$('weight').value,$('font').value,$('size').value,mask.width,mask.height,typeof maskRevision==='number'?maskRevision:0]);
- if(key!==g.key){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,maskTexture);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,mask);g.key=key;g.last='';}
+ const key=JSON.stringify([W,H,word(),$('weight').value,$('font').value,$('size').value,w,h,activeRasterRatio>1.08,mask.width,mask.height,typeof maskRevision==='number'?maskRevision:0]);
+ if(key!==g.key){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,maskTexture);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,getGPUDetailMask(w,h));g.key=key;g.last='';}
  const stamp=JSON.stringify([key,m,a,b,t,seed,ink(),bg()]);
  if(g.last!==stamp){
  gl.useProgram(program);gl.uniform1i(u.maskTex,0);gl.uniform1i(u.hist,1);gl.uniform2f(u.res,w,h);gl.uniform3fv(u.ink,rgb(ink()));gl.uniform3fv(u.bg,rgb(bg()));gl.uniform1f(u.a,a);gl.uniform1f(u.b,b);gl.uniform1i(u.mode,m);gl.uniform1f(u.seed,seed);
@@ -299,3 +299,4 @@ registerTechniques(specs.map(([name,category,desc,p1,p2],i)=>[1000+i,name,catego
 registerTechniques(extraSpecs.map(([name,category,desc,p1,p2,source],i)=>[1024+i,name,category,desc,p1,p2,"WebGL2 Labの演算を字形マスクに適用した移植・再構成。移植元："+source+"。"]),drawGPU);
 registerTechniques(thirdSpecs.map(([name,category,desc,p1,p2,source],i)=>[1056+i,name,category,desc,p1,p2,"WebGL2 Labの演算を字形マスクに適用した移植・再構成。移植元："+source+"。"+(i>=24&&i<=29?"固定10サンプルの履歴を再構成。":"")]),drawGPU);
 })();
+

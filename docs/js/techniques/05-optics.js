@@ -44,13 +44,13 @@ case 32:{let gap=5+a*17;for(let y=gap/2;y<H;y+=gap)for(let x=gap/2;x<W;x+=gap){l
 
 case 34:{let gap=3+b*14,ang=a*Math.PI,co=Math.cos(ang),si=Math.sin(ang);for(let p of pts){let v=((p.x*co+p.y*si)%gap+gap)%gap;if(v<Math.max(1.2,step*.85))dot(p.x,p.y,step*.64)}}break;
 
-case 35:{let margin=(1-a)*Math.min(W,H)*.18;ctx.fillStyle=ink();ctx.fillRect(margin,margin,W-margin*2,H-margin*2);ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=.15+b*.85;ctx.drawImage(mask,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='destination-over';ctx.fillStyle=bg();ctx.fillRect(0,0,W,H)}break;
+case 35:{let margin=(1-a)*Math.min(W,H)*.18;ctx.fillStyle=ink();ctx.fillRect(margin,margin,W-margin*2,H-margin*2);ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=.15+b*.85;drawGlyphMask(0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='destination-over';ctx.fillStyle=bg();ctx.fillRect(0,0,W,H)}break;
 
-case 38:{let base=CY-fs*.34;whole(CX,base);ctx.save();ctx.translate(0,2*CY+fs*.28);ctx.scale(1,-1);for(let y=Math.floor(CY-fs*.75);y<Math.min(H,CY+fs*.75);y+=3){let shift=Math.sin(y*.14+t*3)*a*20;ctx.globalAlpha=(.12+b*.7)*clamp((y-(CY-fs*.75))/(fs*1.5));ctx.drawImage(mask,0,y,W,3,shift,y,W,3)}ctx.restore();ctx.globalAlpha=.35;line(W*.08,CY+fs*.17,W*.92,CY+fs*.17)}break;
+case 38:{let base=CY-fs*.34;whole(CX,base);ctx.save();ctx.translate(0,2*CY+fs*.28);ctx.scale(1,-1);for(let y=Math.floor(CY-fs*.75);y<Math.min(H,CY+fs*.75);y+=3){let shift=Math.sin(y*.14+t*3)*a*20;ctx.globalAlpha=(.12+b*.7)*clamp((y-(CY-fs*.75))/(fs*1.5));drawGlyphMask(0,y,W,3,shift,y,W,3)}ctx.restore();ctx.globalAlpha=.35;line(W*.08,CY+fs*.17,W*.92,CY+fs*.17)}break;
 
 case 39:{let n=3+Math.floor(a*13),r=Math.min(W,H)*.45;for(let i=0;i<n;i++){ctx.save();ctx.translate(CX,CY);ctx.rotate(i*TAU/n+t*(.05+b*.6));ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,r,-Math.PI/n,Math.PI/n);ctx.closePath();ctx.clip();ctx.scale(i%2?-1:1,1);glyph(word(),r*.52,0,.75,Math.PI/2,.9);ctx.restore()}}break;
 
-case 49:maskEffect(()=>{ctx.drawImage(mask,0,0);let frame=Math.floor(t*8),sz=8+b*65;for(let i=0;i<Math.floor(a*36);i++){let x=rand(i+frame*19)*W,y=CY-fs*.65+rand(i+frame*23)*fs*1.3,w=sz*(1+rand(i)*3),h=3+rand(i+18)*sz*.45;ctx.clearRect(x,y,w,h);ctx.drawImage(mask,x,y,w,h,x+(rand(i+frame*10)-.5)*a*W*.3,y+(rand(i+frame*11)-.5)*a*30,w,h)}});break;
+case 49:maskEffect(()=>{drawGlyphMask(0,0);let frame=Math.floor(t*8),sz=8+b*65;for(let i=0;i<Math.floor(a*36);i++){let x=rand(i+frame*19)*W,y=CY-fs*.65+rand(i+frame*23)*fs*1.3,w=sz*(1+rand(i)*3),h=3+rand(i+18)*sz*.45;ctx.clearRect(x,y,w,h);drawGlyphMask(x,y,w,h,x+(rand(i+frame*10)-.5)*a*W*.3,y+(rand(i+frame*11)-.5)*a*30,w,h)}});break;
 
 case 50:{for(let i=0;i<pts.length;i+=2){let p=pts[i];dot(p.x,p.y,step*.55);if(rand(i)<a*.32){ctx.globalAlpha=.18+.4*rand(i+1);let l=rand(i+3)*a*Math.min(W,H)*.35,ang=b*Math.PI/2;line(p.x,p.y,p.x+Math.cos(ang)*l,p.y+Math.sin(ang)*l);ctx.globalAlpha=1}}}break;
 

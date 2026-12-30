@@ -84,45 +84,74 @@ function drawNeutralArrangement(){
  ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle=bg();ctx.fillRect(0,0,W,H);ctx.translate(dx,dy);ctx.scale(f,f);ctx.fillStyle=ink();ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=font(fs);ctx.globalAlpha=.2+.8*b;
  for(const {g,p} of placed){if(p.skipNeutral)continue;ctx.save();ctx.globalAlpha=(.2+.8*b)*(p.alpha??1);ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.scale(p.sx*(.5+a),p.sy*(.5+a));if(p.fontWeight)ctx.font=p.fontWeight+' '+fs+'px '+$('font').value;ctx.fillText(p.renderText??g.ch,0,0);if(p.weight){ctx.lineJoin="round";ctx.strokeStyle=ink();ctx.lineWidth=fs*p.weight;ctx.strokeText(p.renderText??g.ch,0,0)}ctx.restore()}ctx.restore()
 }
-// Draw an enlarged effect directly into a higher-resolution backing surface,
- // never upscale the already rasterized display. Bound memory and per-frame reads.
- const highResSource=document.createElement('canvas'),highResCtx=highResSource.getContext('2d');
- function arrangementRenderTarget(){
-  if(mode===1284||layoutMode==='original'||!glyphs.length)return null;
-  const enlargement=Math.max(1,...currentPlacements().map(({p})=>Math.max(p.sx,p.sy)));
-  if(enlargement<1.08)return null;
-  const ratio=Math.min(4,DPR*enlargement,3072/Math.max(W,H),Math.sqrt(4000000/(W*H)));
-  if(ratio<=Math.min(DPR,1280/Math.max(W,H))*1.08)return null;
-  const width=Math.round(W*ratio),height=Math.round(H*ratio);
-  if(highResSource.width!==width||highResSource.height!==height){highResSource.width=width;highResSource.height=height}
-  highResCtx.setTransform(width/W,0,0,height/H,0,0);
-  return {canvas:highResSource,ctx:highResCtx};
+// Full-surface rendering plus a content-region refinement pass. The latter
+// spends the pixel budget on the actual ink, not the surrounding empty canvas.
+const highResSource=document.createElement('canvas'),highResCtx=highResSource.getContext('2d');
+const refinedSource=document.createElement('canvas'),refinedCtx=refinedSource.getContext('2d');
+let arrangementResolution=null;
+const maxLayoutPixels=8000000,maxLayoutSide=8192;
+function resolutionBudget(w,h,desired){
+ return Math.min(desired,12,maxLayoutSide/Math.max(w,h),Math.sqrt((playing?6000000:maxLayoutPixels)/(w*h)));
+}
+function arrangementRenderTarget(){
+ if(mode===1284||typographyMode==='original'&&layoutMode==='original'||!glyphs.length)return null;
+ const enlargement=Math.max(1,...currentPlacements().map(({p})=>Math.max(p.sx,p.sy)));
+ // Even without enlargement, do not downsample retina/fullscreen source.
+ const ratio=resolutionBudget(W,H,DPR*enlargement);
+ if(ratio<=DPR*1.05&&mode<1000)return null;
+ if(ratio<=1.08)return null;
+ const width=Math.max(1,Math.round(W*ratio)),height=Math.max(1,Math.round(H*ratio));
+ if(highResSource.width!==width||highResSource.height!==height){highResSource.width=width;highResSource.height=height}
+ highResCtx.setTransform(width/W,0,0,height/H,0,0);
+ return {canvas:highResSource,ctx:highResCtx,ratio:Math.min(width/W,height/H),enlargement};
+}
+function extractArrangement(source,region){
+ const {x:ox,y:oy,w:logicalW,h:logicalH}=region,sw=source.width,sh=source===canvas?Math.min(source.height,Math.round(logicalH*DPR)):source.height,rx=sw/logicalW,ry=sh/logicalH;
+ if(arrangementCanvas.width!==sw||arrangementCanvas.height!==sh){arrangementCanvas.width=sw;arrangementCanvas.height=sh}
+ arrangementCtx.clearRect(0,0,sw,sh);arrangementCtx.drawImage(source,0,0,sw,sh,0,0,sw,sh);
+ const image=arrangementCtx.getImageData(0,0,sw,sh),data=image.data,hex=Number.parseInt(bg().slice(1),16),R=hex>>16,G=hex>>8&255,B=hex&255;
+ const n=glyphs.length,cut=x=>Math.max(0,Math.min(sw,Math.round((x-ox)*rx))),parts=glyphs.map((g,i)=>({g,left:i?cut((glyphs[i-1].x+g.x)*.5):0,right:i<n-1?cut((g.x+glyphs[i+1].x)*.5):sw,minX:sw,minY:sh,maxX:-1,maxY:-1}));
+ // Scan contiguous rows within each source column, preserving antialiasing.
+ for(const part of parts)for(let y=0;y<sh;y++)for(let x=part.left,j=(y*sw+x)*4;x<part.right;x++,j+=4){
+  if(data[j]===R&&data[j+1]===G&&data[j+2]===B){data[j+3]=0;continue}
+  if(data[j+3]===0)continue;part.minX=Math.min(part.minX,x);part.maxX=Math.max(part.maxX,x);part.minY=Math.min(part.minY,y);part.maxY=Math.max(part.maxY,y);
  }
- function applyTypographyLayout(source=canvas){
+ return {image,parts,rx,ry,ox,oy};
+}
+function refineArrangement(extracted,enlargement){
+ // WebGL owns its own bounded render surface including the history buffers.
+ // Replaying it for a cropped area would change the shader frame.
+ if(mode>=1000&&mode<1096)return null;
+ const active=extracted.parts.filter(p=>p.maxX>=p.minX);if(!active.length)return null;
+ const {rx,ry,ox,oy}=extracted,pad=4;
+ const x=Math.max(0,Math.floor(ox+Math.min(...active.map(p=>p.minX))/rx-pad)),y=Math.max(0,Math.floor(oy+Math.min(...active.map(p=>p.minY))/ry-pad));
+ const r=Math.min(W,Math.ceil(ox+(Math.max(...active.map(p=>p.maxX))+1)/rx+pad)),b=Math.min(H,Math.ceil(oy+(Math.max(...active.map(p=>p.maxY))+1)/ry+pad));
+ const w=Math.max(1,r-x),h=Math.max(1,b-y),ratio=resolutionBudget(w,h,DPR*enlargement*1.15);
+ if(ratio<=Math.min(rx,ry)*1.25)return null;
+ const width=Math.max(1,Math.floor(w*ratio)),height=Math.max(1,Math.floor(h*ratio));
+ if(refinedSource.width!==width||refinedSource.height!==height){refinedSource.width=width;refinedSource.height=height}
+ refinedCtx.setTransform(width/w,0,0,height/h,-x*width/w,-y*height/h);
+ paintRenderFrame({canvas:refinedSource,ctx:refinedCtx,ratio:Math.min(width/w,height/h)});
+ return extractArrangement(refinedSource,{x,y,w,h});
+}
+function applyTypographyLayout(source=canvas,target=null){
+ arrangementResolution=null;
  if(typographyMode==='original'&&layoutMode==='original'||!glyphs.length)return;
  if(mode===1284){drawNeutralArrangement();return}
- // One bounded pixel read, even on high-DPI displays. Remove only the exact
- // background color, preserving all effect colors including non-foreground hues.
- const ratio=Math.min(DPR,1280/Math.max(W,H)),sw=source===canvas?Math.max(1,Math.round(W*ratio)):source.width,sh=source===canvas?Math.max(1,Math.round(H*ratio)):source.height;
- if(arrangementCanvas.width!==sw||arrangementCanvas.height!==sh){arrangementCanvas.width=sw;arrangementCanvas.height=sh}
- arrangementCtx.clearRect(0,0,sw,sh);arrangementCtx.drawImage(source,0,0,sw,sh);
- const image=arrangementCtx.getImageData(0,0,sw,sh),data=image.data,hex=Number.parseInt(bg().slice(1),16),R=hex>>16,G=hex>>8&255,B=hex&255;
- const n=glyphs.length,rx=sw/W,ry=sh/H,parts=glyphs.map((g,i)=>({g,left:i?Math.round((glyphs[i-1].x+g.x)*.5*rx):0,right:i<n-1?Math.round((g.x+glyphs[i+1].x)*.5*rx):sw,minX:sw,minY:sh,maxX:-1,maxY:-1}));
- for(let x=0,k=0;x<sw;x++){
-   while(k<n-1&&x>=parts[k].right)k++;
-   const p=parts[k];for(let y=0,j=x*4;y<sh;y++,j+=sw*4){if(data[j]===R&&data[j+1]===G&&data[j+2]===B){data[j+3]=0;continue}if(data[j+3]===0)continue;p.minX=Math.min(p.minX,x);p.maxX=Math.max(p.maxX,x);p.minY=Math.min(p.minY,y);p.maxY=Math.max(p.maxY,y)}
- }
+ const placed=currentPlacements(),enlargement=target?.enlargement??Math.max(1,...placed.map(({p})=>Math.max(p.sx,p.sy)));
+ let extracted=extractArrangement(source,{x:0,y:0,w:W,h:H}),baseRatio=Math.min(extracted.rx,extracted.ry);
+ const refined=refineArrangement(extracted,enlargement);if(refined)extracted=refined;
+ const {image,parts,rx,ry,ox,oy}=extracted;
+ arrangementResolution={baseRatio,ratio:Math.min(rx,ry),refined:!!refined,width:image.width,height:image.height,enlargement};
  arrangementCtx.putImageData(image,0,0);
- const active=currentPlacements().map(({i,p})=>({...parts[i],p})).filter(p=>p.maxX>=p.minX);
- if(!active.length){if(source!==canvas){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.drawImage(source,0,0,W,H);ctx.restore()}return;}
- // Preserve source glyph centre; fit the derived composition only when it
- // overflows. This keeps sparse/offset compositions sparse rather than zooming.
+ const active=placed.map(({i,p})=>({...parts[i],p})).filter(p=>p.maxX>=p.minX);
+ if(!active.length){if(source!==canvas){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.drawImage(source,0,0,W,H);ctx.restore()}return}
  let l=Infinity,r=-Infinity,top=Infinity,bottom=-Infinity;
- for(const part of active){const {g,p,minX,minY,maxX,maxY}=part,c=Math.cos(p.angle),s=Math.sin(p.angle);for(const X of [minX,maxX+1])for(const Y of [minY,maxY+1]){const x=(X/rx-g.x)*p.sx,y=(Y/ry-H/2)*p.sy,ax=p.x+x*c-y*s,ay=p.y+x*s+y*c;l=Math.min(l,ax);r=Math.max(r,ax);top=Math.min(top,ay);bottom=Math.max(bottom,ay)}}
+ for(const part of active){const {g,p,minX,minY,maxX,maxY}=part,c=Math.cos(p.angle),s=Math.sin(p.angle);for(const X of [minX,maxX+1])for(const Y of [minY,maxY+1]){const x=(ox+X/rx-g.x)*p.sx,y=(oy+Y/ry-H/2)*p.sy,ax=p.x+x*c-y*s,ay=p.y+x*s+y*c;l=Math.min(l,ax);r=Math.max(r,ax);top=Math.min(top,ay);bottom=Math.max(bottom,ay)}}
  const {f,dx,dy}=placementFit(l,r,top,bottom);
  ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle=bg();ctx.fillRect(0,0,W,H);ctx.translate(dx,dy);ctx.scale(f,f);
- for(const part of active){const {g,p,minX,minY,maxX,maxY}=part,w=maxX-minX+1,h=maxY-minY+1;ctx.save();ctx.globalAlpha=p.alpha??1;ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.scale(p.sx,p.sy);if(source!==canvas)ctx.imageSmoothingQuality='high';
- const draw=(dx=0,dy=0)=>ctx.drawImage(arrangementCanvas,minX,minY,w,h,minX/rx-g.x+dx,minY/ry-H/2+dy,w/rx,h/ry);
+ for(const part of active){const {g,p,minX,minY,maxX,maxY}=part,w=maxX-minX+1,h=maxY-minY+1;ctx.save();ctx.globalAlpha=p.alpha??1;ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.scale(p.sx,p.sy);ctx.imageSmoothingQuality='high';
+ const draw=(dx=0,dy=0)=>ctx.drawImage(arrangementCanvas,minX,minY,w,h,ox+minX/rx-g.x+dx,oy+minY/ry-H/2+dy,w/rx,h/ry);
  if(p.weight){const d=fs*p.weight*.35;for(const [x,y] of [[-d,0],[d,0],[0,-d],[0,d]])draw(x,y)}draw();ctx.restore()}
  ctx.restore();
 }
