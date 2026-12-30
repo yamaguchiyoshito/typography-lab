@@ -1,11 +1,15 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Typography Lab — 組合せギャラリー</title><link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="stylesheet" href="./css/explore.css?v=870b"></head>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Typography Lab — 組合せギャラリー</title><link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="stylesheet" href="./css/explore.css?v=900"></head>
 <body><header><div><a class="brand" href="./index.html" target="typography-lab-preview">Typography Lab</a><h1>組合せギャラリー</h1></div><nav><a href="./catalog.html" target="_blank" rel="noopener">技法索引 ↗</a><a href="./index.html" target="typography-lab-preview">実験室 ↗</a></nav></header>
-<main><section class="selectors" aria-label="比較する組合せの選択">
-<div class="control"><h2>表現 <small>最大6</small></h2><div class="control-row"><select id="category" aria-label="表現カテゴリ"><option value="">全カテゴリ</option></select><button id="sample" type="button" title="選択カテゴリから4技法">ランダム4件</button></div><div class="control-row"><select id="technique" aria-label="技法を追加"></select><button id="addTech" type="button">追加</button></div><div id="techChips" class="chips"></div></div>
-<div class="control"><h2>文字列 <small>最大4</small></h2><form id="textForm" class="control-row"><input id="textInput" type="text" maxlength="32" placeholder="新しい文字列" aria-label="文字列"><button type="submit">追加</button></form><div class="presets" id="textPresets"></div><div id="textChips" class="chips"></div></div>
-<div class="control"><h2>色 <small>最大6</small></h2><div class="control-row"><select id="palette" aria-label="配色を追加"></select><button id="addColor" type="button">追加</button></div><div class="control-row custom-colors"><label>文字 <input id="customInk" type="color" value="#efe8c9"></label><label>背景 <input id="customBg" type="color" value="#161b19"></label><button id="addCustom" type="button">任意色を追加</button></div><div id="colorChips" class="chips"></div></div>
-</section><div class="result-bar"><p id="resultCount" role="status"></p><label>比較軸 <select id="axis"><option value="color">色を比較</option><option value="tech">表現を比較</option><option value="text">文字列を比較</option></select></label><button id="reset" type="button">初期状態に戻す</button></div>
-<div class="gallery" id="gallery"></div><p id="hint" hidden>表現・文字列・色をそれぞれ1つ以上選択してください。</p></main>
+<main>
+<section class="toolbar" aria-label="文字列と配色">
+<label class="text-field"><span>文字列</span><input id="textInput" type="text" maxlength="32" value="文字表現" placeholder="文字表現" aria-label="文字列"></label>
+<div class="colors"><span class="field-label">配色</span><div id="swatches" class="swatches" aria-label="配色プリセット"></div>
+<details class="more-colors"><summary title="全48配色と任意色" aria-label="その他の配色">···</summary><div class="color-panel"><label>プリセット<select id="palette" aria-label="配色"></select></label><div class="custom-colors"><label>文字 <input id="customInk" type="color" value="#efe8c9"></label><label>背景 <input id="customBg" type="color" value="#161b19"></label></div></div></details>
+</div>
+</section>
+<div class="result-bar"><select id="category" aria-label="表現カテゴリ"><option value="">すべての表現</option></select><span id="resultCount" role="status"></span><div class="paging"><button type="button" id="sample" title="表現をシャッフル" aria-label="表現をシャッフル"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 4-3 5-6m3-4c1-2 2-2 4-2h3m-4-4 4 4-4 4"/></svg></button><button id="prevPage" type="button" aria-label="前の表現"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 5-7 7 7 7"/></svg></button><button id="nextPage" type="button" aria-label="次の表現"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
+<div class="gallery" id="gallery" aria-label="表現プレビュー"></div>
+</main>
 <!-- BEGIN TECHNIQUE SCRIPTS (generated) -->
 <script defer src="./js/registry.js"></script>
 <script defer src="./js/techniques/01-form.js"></script>
@@ -41,5 +45,6 @@
 <script defer src="./js/techniques/31-fluid-transport.js"></script>
 <script defer src="./js/techniques/32-electromagnetism.js"></script>
 <script defer src="./js/techniques/33-nonlinear-dynamics.js"></script>
+<script defer src="./js/techniques/34-cartographic-projections.js"></script>
 <!-- END TECHNIQUE SCRIPTS -->
-<script defer src="./js/palettes.js"></script><script defer src="./js/explore.js?v=870b"></script></body></html>
+<script defer src="./js/palettes.js"></script><script defer src="./js/explore.js?v=900"></script></body></html>

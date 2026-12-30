@@ -114,8 +114,9 @@ document.addEventListener('fullscreenchange',syncFullscreen);
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&fullFallback){fullFallback=false;syncFullscreen();return}
  if(!isStageFull()||e.defaultPrevented)return;
- if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.target?.matches?.('input, textarea, select, [contenteditable="true"]')){
-  e.preventDefault();selectMode(mode+(e.key==='ArrowLeft'?-1:1));
+ if((e.key==='ArrowLeft'||e.key==='ArrowRight'||e.key.toLowerCase()==='f')&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.target?.matches?.('input, textarea, select, [contenteditable="true"]')){
+  e.preventDefault();
+  if(e.key.toLowerCase()==='f'){const f=$('font');f.selectedIndex=(f.selectedIndex+1)%f.options.length;f.dispatchEvent(new Event('input'));if(!playing)render()}else selectMode(mode+(e.key==='ArrowLeft'?-1:1));
   // Keep an already-hidden toolbar hidden so keyboard browsing is screenshot-ready.
   if(!stage.classList.contains('controls-faded'))revealFullControl();return;
  }
