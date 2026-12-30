@@ -32,3 +32,8 @@
 #backTop svg{width:20px;height:20px}#backTop[hidden],#loadMore[hidden]{display:none}
 @media(max-width:850px){.color-panel{position:fixed;left:12px;right:12px;top:var(--panel-top,150px);width:auto;max-height:calc(100dvh - var(--panel-top,150px) - 12px)}}
 @media(max-width:540px){.palette-groups{grid-template-columns:1fr;gap:12px}.palette-sample{height:48px}.color-panel{padding:10px}.custom-colors{gap:10px;flex-wrap:wrap}.custom-preview{width:100%;height:40px}.palette-name{font-size:10px}}
+
+
+.share-feedback{position:fixed;z-index:20;bottom:20px;left:50%;transform:translateX(-50%);background:#1b2821e8;color:#fff;font-size:12px;padding:7px 14px;border-radius:6px;max-width:calc(100vw - 32px);width:max-content;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.share-feedback.visible{opacity:1}
+@media(prefers-reduced-motion:reduce){.share-feedback{transition:none}}

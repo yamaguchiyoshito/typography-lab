@@ -1,7 +1,7 @@
 validateRegistry();
 const $=id=>document.getElementById(id),all=modes.map((m,i)=>({id:i+1,name:m[0],category:m[1]})),cats=[...new Set(all.map(x=>x.category))],palettes=paletteGroups.flatMap(([group,rows])=>rows.map(([name,ink,bg])=>({group,name,ink,bg})));
 const featured=[1,74,299,418,732,854,871,901,926,951,976,1000,1005,1009,1016,1023,1026,1033,1045,1054,1060,1070,1083,1087].filter(id=>id<=all.length),batchSize=24;
-let palette=palettes[0],shown=0,order=[],debounce;
+let palette=palettes[0],shown=0,order=[],debounce,shareFeedbackTimer,restoringShare=false;
 const colorKey=p=>p.ink+'|'+p.bg;
 function appendOption(select,value,name){let o=document.createElement('option');o.value=value;o.textContent=name;select.append(o)}
 for(let c of cats)appendOption($('category'),c,c+'（'+all.filter(e=>e.category===c).length+'）');
@@ -20,7 +20,7 @@ function setPalette(p){
  for(let btn of document.querySelectorAll('.swatch,.palette-card'))btn.setAttribute('aria-pressed',String(btn.dataset.color===colorKey(p)));
  $('activePalette').textContent=p.name;$('customPreview').style.backgroundColor=p.bg;$('customPreview').style.color=p.ink;
  let extended=!quick.some(x=>colorKey(x)===colorKey(p));summary.classList.toggle('has-custom',extended);summary.style.backgroundColor=extended?p.bg:'';summary.style.color=extended?p.ink:'';summary.title='その他の配色 · '+p.name;
- syncPaletteText();render()
+ syncPaletteText();render();syncGalleryUrl()
 }
 function positionPanel(){if(!more.open)return;let top=Math.min(innerHeight-130,summary.getBoundingClientRect().bottom+8);more.style.setProperty('--panel-top',Math.max(8,top)+'px')}
 function closeColors(){if(more.open){more.open=false;summary.focus()}}
@@ -30,7 +30,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&more.open){e.preven
 document.addEventListener('pointerdown',e=>{if(more.open&&!more.contains(e.target))more.open=false});
 function resetOrder(shuffle=false){let c=$('category').value;order=c?all.filter(e=>e.category===c).map(e=>e.id):[...featured,...all.map(e=>e.id).filter(i=>!featured.includes(i))];if(shuffle)for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}shown=Math.min(batchSize,order.length);render()}
 $('category').onchange=()=>resetOrder();$('sample').onclick=()=>resetOrder(true);
-$('textInput').oninput=()=>{syncPaletteText();clearTimeout(debounce);debounce=setTimeout(render,180)};
+$('textInput').oninput=()=>{syncPaletteText();syncGalleryUrl();clearTimeout(debounce);debounce=setTimeout(render,180)};
 for(let id of ['customInk','customBg'])$(id).oninput=()=>setPalette({name:'任意色',ink:$('customInk').value,bg:$('customBg').value});
 const cache=new Map(),queue=new Map();let frame=null,ready=false,busy=null,timer=null,requestId=0;
 const origin=location.protocol==='file:'?'*':location.origin;
@@ -57,4 +57,36 @@ try{const saved=localStorage.getItem('typography-gallery-columns');if(saved&&/^[
 function updateColumns(){const n=Number(columnCount.value),width=$('gallery').clientWidth,fit=Math.max(1,Math.floor((width+9)/119));$('gallery').style.setProperty('--columns',Math.min(n,fit));scheduleMore()}
 columnCount.onchange=()=>{updateColumns();try{localStorage.setItem('typography-gallery-columns',columnCount.value)}catch{}};
 window.addEventListener('resize',updateColumns);
-resetOrder();setPalette(palette);updateColumns();
+resetOrder();restoreGalleryUrl();updateColumns();
+window.addEventListener('hashchange',restoreGalleryUrl);
+$('shareUrl').onclick=copyGalleryUrl;
+
+// Use the same text/ink/bg fragment schema as lab.html. Query parameters
+// are also accepted, and the fragment wins if both are present.
+function restoreGalleryUrl(){
+ clearTimeout(debounce);restoringShare=true;
+ const p=new URLSearchParams(location.search);
+ for(const [k,v] of new URLSearchParams(location.hash.slice(1)))p.set(k,v);
+ $('textInput').value=Array.from(p.get('text')??'認識のかたち').slice(0,32).join('');
+ const color=(key,fallback)=>/^#[0-9a-f]{6}$/i.test(p.get(key)??'')?p.get(key).toLowerCase():fallback;
+ const ink=color('ink',palettes[0].ink),bg=color('bg',palettes[0].bg);
+ setPalette(palettes.find(c=>c.ink===ink&&c.bg===bg)||{name:'任意色',ink,bg});
+ restoringShare=false;
+}
+function syncGalleryUrl(){
+ const url=new URL(location.href);
+ for(const key of ['text','ink','bg'])url.searchParams.delete(key);
+ url.hash=new URLSearchParams({text:displayText(),ink:palette.ink,bg:palette.bg}).toString();
+ if(!restoringShare)try{if(url.href!==location.href)history.replaceState(history.state,'',url.href)}catch{}
+ return url.href;
+}
+function showShareFeedback(){
+ const el=$('shareFeedback');el.textContent='URLをコピーしました';el.classList.add('visible');clearTimeout(shareFeedbackTimer);shareFeedbackTimer=setTimeout(()=>el.classList.remove('visible'),1400);
+}
+async function copyGalleryUrl(){
+ const url=syncGalleryUrl();
+ try{if(!navigator.clipboard?.writeText)throw new Error('clipboard unavailable');await navigator.clipboard.writeText(url);showShareFeedback()}
+ catch{const field=document.createElement('textarea');field.value=url;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();let copied=false;try{copied=document.execCommand('copy')}catch{}field.remove();if(copied)showShareFeedback();else window.prompt('共有URLをコピーしてください',url)}
+}
+
+

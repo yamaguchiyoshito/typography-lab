@@ -28,3 +28,8 @@
 .share-feedback.visible{opacity:1}
 .thumbnail-mode .share-feedback{display:none}
 @media(prefers-reduced-motion:reduce){.share-feedback{transition:none}}
+
+
+/* Fullscreen share feedback uses the same quiet, canvas-local overlay as font switching. */
+.stage.is-fullscreen .fs-share-feedback{max-width:calc(100% - 32px);width:max-content}
+@media(max-width:320px){.fullscreen-tools button{width:30px}}

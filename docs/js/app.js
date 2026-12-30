@@ -37,8 +37,8 @@ const fullBtn=$('fullscreenToggle');let fullFallback=false,fullTimer=null,fontNo
 const isStageFull=()=>document.fullscreenElement===stage||fullFallback;
 function revealFullControl(){if(!isStageFull())return;stage.classList.remove('controls-faded');clearTimeout(fullTimer);fullTimer=setTimeout(()=>stage.classList.add('controls-faded'),1600)}
 function hideFontNotice(){clearTimeout(fontNoticeTimer);$('fontNotice').classList.remove('visible')}
-function nextFont(){const f=$('font');f.selectedIndex=(f.selectedIndex+1)%f.options.length;f.dispatchEvent(new Event('input'));if(!playing)render();syncShareUrl();if(isStageFull()){const notice=$('fontNotice');notice.textContent=f.options[f.selectedIndex].textContent;notice.classList.add('visible');clearTimeout(fontNoticeTimer);fontNoticeTimer=setTimeout(hideFontNotice,1400)}}
-function syncFullscreen(){const active=isStageFull();stage.classList.toggle('is-fullscreen',active);document.body.classList.toggle('canvas-fullscreen',active);fullBtn.setAttribute('aria-label',active?'全画面表示を終了':'全画面表示');fullBtn.title=active?'全画面表示を終了':'全画面表示';fullBtn.setAttribute('aria-pressed',String(active));clearTimeout(fullTimer);stage.classList.remove('controls-faded');if(active)revealFullControl();else hideFontNotice();requestAnimationFrame(resize)}
+function nextFont(){const f=$('font');f.selectedIndex=(f.selectedIndex+1)%f.options.length;f.dispatchEvent(new Event('input'));if(!playing)render();syncShareUrl();if(isStageFull()){const notice=$('fontNotice');$('fsShareFeedback').classList.remove('visible');notice.textContent=f.options[f.selectedIndex].textContent;notice.classList.add('visible');clearTimeout(fontNoticeTimer);fontNoticeTimer=setTimeout(hideFontNotice,1400)}}
+function syncFullscreen(){const active=isStageFull();stage.classList.toggle('is-fullscreen',active);document.body.classList.toggle('canvas-fullscreen',active);fullBtn.setAttribute('aria-label',active?'全画面表示を終了':'全画面表示');fullBtn.title=active?'全画面表示を終了':'全画面表示';fullBtn.setAttribute('aria-pressed',String(active));clearTimeout(fullTimer);stage.classList.remove('controls-faded');if(active)revealFullControl();else{hideFontNotice();$('fsShareFeedback').classList.remove('visible')}requestAnimationFrame(resize)}
 fullBtn.onclick=async()=>{if(isStageFull()){if(document.fullscreenElement===stage){try{await document.exitFullscreen()}catch(err){return}}else fullFallback=false;syncFullscreen();return}try{if(!stage.requestFullscreen)throw Error('unsupported');await stage.requestFullscreen()}catch(err){fullFallback=true}syncFullscreen()};
 document.addEventListener('fullscreenchange',syncFullscreen);
 document.addEventListener('keydown',e=>{
@@ -55,7 +55,7 @@ document.addEventListener('keydown',e=>{
 for(const event of ['pointermove','pointerdown','touchstart']) stage.addEventListener(event,revealFullControl,{passive:true});
 fullBtn.addEventListener('focus',revealFullControl);
 $('fsFont').onclick=()=>{nextFont();revealFullControl()};$('fsFont').addEventListener('focus',revealFullControl);
-const fullActions={fsPrev:'prev',fsNext:'next',fsRandom:'random',fsPlay:'play',fsRestart:'restart',fsExit:'fullscreenToggle'};
+const fullActions={fsShare:'shareUrl',fsPrev:'prev',fsNext:'next',fsRandom:'random',fsPlay:'play',fsRestart:'restart',fsExit:'fullscreenToggle'};
 function syncFullPlay(){const btn=$('fsPlay'),label=playing?'一時停止':'再生';btn.setAttribute('aria-label',label);btn.title=label;btn.querySelector('path').setAttribute('d',playing?'M9 5v14M15 5v14':'M8 5l12 7-12 7z')}
 for(const [id,targetId] of Object.entries(fullActions)){const btn=$(id);btn.onclick=()=>{$(targetId).click();syncFullPlay();revealFullControl()};btn.addEventListener('focus',revealFullControl)}
 $('play').addEventListener('click',syncFullPlay);syncFullPlay();
@@ -142,11 +142,14 @@ function syncShareUrl(){
 }
 function scheduleShareUrl(){if(!shareReady||thumbMode||gifExporting)return;clearTimeout(shareTimer);shareTimer=setTimeout(syncShareUrl,120)}
 function showShareFeedback(message){
- const el=$('shareFeedback');el.textContent=message;el.classList.add('visible');clearTimeout(shareFeedbackTimer);shareFeedbackTimer=setTimeout(()=>el.classList.remove('visible'),3200);
+ const el=isStageFull()?$('fsShareFeedback'):$('shareFeedback');
+ for(const id of ['shareFeedback','fsShareFeedback'])$(id).classList.remove('visible');
+ if(isStageFull())hideFontNotice();el.textContent=message;el.classList.add('visible');clearTimeout(shareFeedbackTimer);shareFeedbackTimer=setTimeout(()=>el.classList.remove('visible'),isStageFull()?1400:3200);
 }
 async function copyShareUrl(){
  const url=syncShareUrl();if(!url)return;
  const warning=$('font').selectedOptions[0]?.id==='customFontOption'?'（ローカルフォントは共有先で標準書体になります）':mic?'（マイク入力は共有されません）':'';
  try{if(!navigator.clipboard?.writeText)throw new Error('clipboard unavailable');await navigator.clipboard.writeText(url);showShareFeedback('URLをコピーしました'+warning)}
- catch{const field=document.createElement('textarea');field.value=url;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();let copied=false;try{copied=document.execCommand('copy')}catch{}field.remove();if(copied)showShareFeedback('URLをコピーしました'+warning);else window.prompt('共有URLをコピーしてください'+warning,url)}
+ catch{const field=document.createElement('textarea');field.value=url;field.style.position='fixed';field.style.opacity='0';(isStageFull()?stage:document.body).append(field);field.select();let copied=false;try{copied=document.execCommand('copy')}catch{}field.remove();if(copied)showShareFeedback('URLをコピーしました'+warning);else window.prompt('共有URLをコピーしてください'+warning,url)}
 }
+

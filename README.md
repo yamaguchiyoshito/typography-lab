@@ -5,7 +5,7 @@
 - トップページ: https://yamaguchiyoshito.github.io/typography-lab/
 - 実験室: https://yamaguchiyoshito.github.io/typography-lab/lab.html — パラメータ調整・全画面・PNG/GIF保存。旧 `index.html?tech=...` リンクは引き継ぎます。
 - 技法索引: https://yamaguchiyoshito.github.io/typography-lab/catalog.html — 別タブで全技法を全幅の実描画サムネイル・件数付きカテゴリ選択・横断タグ・キーワード・並び順で検索し、番号指定で実験室へ移動。
-- URL共有: 実験室の「URL コピー」で現在の技法・文字・2パラメータ・配色・書体・サイズ・太さ・速度・乱数シード・変換先・再生状態・時刻を共有。操作直後はアドレスバーも更新（ページ再読み込みなし）。
+- URL共有: 実験室の「URL コピー」（全画面時は下部リンクアイコン）で現在の技法・文字・2パラメータ・配色・書体・サイズ・太さ・速度・乱数シード・変換先・再生状態・時刻を共有。操作直後はアドレスバーも更新（ページ再読み込みなし）。
 - 組合せギャラリー: https://yamaguchiyoshito.github.io/typography-lab/explore.html — 文字列と配色を直接変更して実描画を見比べる（初期文字列：認識のかたち、1〜8列の列数選択）。全48配色を文字色・背景色の見本から選択。カテゴリ、無限スクロール、シャッフルで全1096技法を探索。選択内容をURLフラグメントで実験室へ引き継ぐ。
 - 書体: 37種類の端末フォントプリセット（書体の実体が未導入の場合は代替表示）。TTF/OTF/WOFF/WOFF2の任意ファイルを端末内で一時追加可能。
 - 配色: 48種類の文字色・背景色プリセット、任意色、ランダム配色、反転。技法固有の色彩は保持。
@@ -147,3 +147,6 @@ https://yamaguchiyoshito.github.io/typography-lab/composition-gallery.html
 `lab.html?tech=16#v=1&text=Typography&a=24&b=80&ink=%23efe8c9&bg=%23161b19&font=serif&weight=700&size=100&speed=100&seed=321&target=World&play=0&time=1.5`
 
 技法番号は1始まり。a/bは0〜100、sizeは40〜140、speedは0〜200、play=0は停止、timeは描画時刻（秒）。パラメータはクエリにも記述可能（フラグメント優先）。省略時は既定値、不正な値は安全な範囲へ制限。文字・設定は通常URLフラグメントに入るためHTTPリクエストに含まれません。従来の `?tech=...#text=...&ink=...&bg=...` も利用可能です。ローカルフォントファイル、マイク実測信号、ポインタ操作履歴は共有されません。画面サイズや端末のフォント環境によって描画結果は異なります。
+
+
+組合せギャラリーも文字・文字色・背景色をURLで共有できます。例：`explore.html#text=Typography&ink=%23efe8c9&bg=%23161b19`。入力や配色変更でアドレスバーを更新し、リンクアイコンでコピーできます。クエリ形式も読めます。
