@@ -7,3 +7,5 @@ button.primary:hover:not(:disabled),button[aria-pressed=true]:hover:not(:disable
 @media(max-width:1120px){.workspace{grid-template-columns:160px minmax(0,1fr) 250px}.random-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.material-quick{grid-template-columns:1fr}}
 @media(max-width:800px){.workspace{display:flex}.random-actions{grid-template-columns:repeat(4,minmax(0,1fr))}.material-quick{grid-template-columns:1fr 1.5fr}.stack-item .item-title b{min-width:0}.item-actions button{min-height:33px}}
 @media(max-width:460px){.random-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.material-quick{grid-template-columns:1fr}.swatches button.swatch{width:35px;height:35px}}
+/* Keep the two inspection actions separate from the five stage-management actions. */
+.item-actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.item-actions button{width:100%;min-width:0;white-space:nowrap;padding:7px 2px}.item-actions .pick{grid-column:span 2}.item-actions .until{grid-column:span 3}.item-actions .pick,.item-actions .until{font-size:12px}
