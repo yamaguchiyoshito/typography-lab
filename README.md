@@ -4,6 +4,7 @@
 
 - 公開ページ: https://yamaguchiyoshito.github.io/typography-lab/
 - 技法索引: https://yamaguchiyoshito.github.io/typography-lab/catalog.html — 別タブで全技法を全幅の実描画サムネイル・件数付きカテゴリ選択・横断タグ・キーワード・並び順で検索し、番号指定で実験室へ移動。
+- 組合せギャラリー: https://yamaguchiyoshito.github.io/typography-lab/explore.html — 表現・文字列・配色を選択し実描画を比較。選択内容をURLフラグメントで実験室へ引き継ぐ。
 - 書体: 37種類の端末フォントプリセット（書体の実体が未導入の場合は代替表示）。TTF/OTF/WOFF/WOFF2の任意ファイルを端末内で一時追加可能。
 - 配色: 48種類の文字色・背景色プリセット、任意色、ランダム配色、反転。技法固有の色彩は保持。
 - 全画面: キャンバス右上のアイコンで切替。全画面時は下部に前・次・ランダム・再生/一時停止・再実行・終了のアイコンを表示し、約1.6秒後に消え、マウス移動・タップ・キー操作で再表示（Escで終了）。
@@ -19,6 +20,7 @@
 docs/                    GitHub Pages (main /docs)
   index.html             実験室
   catalog.html           技法索引（レジストリ共有）
+  explore.html           組合せギャラリー
   css/catalog.css        索引のスタイル
   css/style.css          UIのスタイル
   js/

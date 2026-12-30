@@ -4,10 +4,11 @@
   "version": "1.0.0",
   "scripts": {
     "check": "node scripts/check.mjs",
-    "test": "npm run check && node tests/smoke.cjs && node tests/catalog.cjs",
+    "test": "npm run check && node tests/smoke.cjs && node tests/catalog.cjs && node tests/explore.cjs",
     "build:standalone": "node scripts/build-standalone.mjs",
     "catalog:sync": "node scripts/sync-catalog.mjs",
-    "test:catalog": "node tests/catalog.cjs"
+    "test:catalog": "node tests/catalog.cjs",
+    "test:explore": "node tests/explore.cjs"
   },
   "devDependencies": {
     "playwright": "^1.56.0"

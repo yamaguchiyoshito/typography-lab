@@ -124,9 +124,15 @@ if(thumbMode){
  document.body.classList.add('thumbnail-mode');$('word').value='文字表現';playing=false;resize();const previewCanvas=document.createElement('canvas');previewCanvas.width=320;previewCanvas.height=200;const previewContext=previewCanvas.getContext('2d');const origin=location.protocol==='file:'?'*':location.origin;
  window.addEventListener('message',e=>{
   if(e.source!==parent||(location.protocol!=='file:'&&e.origin!==location.origin)||e.data?.type!=='typography-preview'||!Number.isInteger(e.data.id)||e.data.id<1||e.data.id>modes.length)return;
-  const id=e.data.id;try{mode=id-1;t=.8;seed=321;values[mode]=defaults[mode].slice();dirty=true;render();previewContext.drawImage(canvas,0,0,320,200);parent.postMessage({type:'typography-preview-result',id,image:previewCanvas.toDataURL('image/webp',.82)},origin)}catch(err){parent.postMessage({type:'typography-preview-result',id,error:true},origin)}
+  const id=e.data.id,requestId=e.data.requestId;try{
+  const validColor=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v);
+  $('word').value=typeof e.data.text==='string'?e.data.text.slice(0,32):'文字表現';
+  $('ink').value=validColor(e.data.ink)?e.data.ink:'#efe8c9';$('bg').value=validColor(e.data.bg)?e.data.bg:'#161b19';
+  mode=id-1;t=.8;seed=321;values[mode]=defaults[mode].slice();dirty=true;render();previewContext.drawImage(canvas,0,0,320,200);parent.postMessage({type:'typography-preview-result',id,requestId,image:previewCanvas.toDataURL('image/webp',.82)},origin)}catch(err){parent.postMessage({type:'typography-preview-result',id,requestId,error:true},origin)}
  });
  parent.postMessage({type:'typography-preview-ready'},origin);
 }else{
+ const fragment=new URLSearchParams(location.hash.slice(1));const sharedText=fragment.get('text');if(sharedText!==null)$('word').value=sharedText.slice(0,32);
+ const sharedInk=fragment.get('ink'),sharedBg=fragment.get('bg');if(sharedInk&&sharedBg&&/^#[0-9a-f]{6}$/i.test(sharedInk)&&/^#[0-9a-f]{6}$/i.test(sharedBg))applyPalette(sharedInk,sharedBg);
  resize();updateVals();const initialTech=Number(new URLSearchParams(location.search).get("tech"));selectMode(Number.isInteger(initialTech)&&initialTech>=1&&initialTech<=modes.length?initialTech-1:0);requestAnimationFrame(frame);
 }
