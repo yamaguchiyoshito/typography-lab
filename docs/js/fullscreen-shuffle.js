@@ -8,9 +8,9 @@ function shuffledTechniques(exclude){
  return ids;
 }
 function shuffleSnapshot(){
- return {mode,typography:typographyMode,layout:layoutMode,font:$('font').value,ink:ink(),bg:bg(),background:{...currentBackground},format:{...currentFormat},silhouette:{...currentSilhouette},params:values[mode].slice(),seed,time:t};
+ return {mode,...(labArtMode!=='free'?{artDirection:labArtCurrent,weight:$('weight').value,size:Number($('size').value)}:{}),typography:typographyMode,layout:layoutMode,font:$('font').value,ink:ink(),bg:bg(),background:{...currentBackground},format:{...currentFormat},silhouette:{...currentSilhouette},params:values[mode].slice(),seed,time:t};
 }
-function sameShuffleAxes(a,b){return a&&a.mode===b.mode&&JSON.stringify(a.silhouette)===JSON.stringify(b.silhouette)&&JSON.stringify(a.format)===JSON.stringify(b.format)&&a.typography===b.typography&&a.layout===b.layout&&a.font===b.font&&a.ink===b.ink&&a.bg===b.bg&&JSON.stringify(a.background)===JSON.stringify(b.background)}
+function sameShuffleAxes(a,b){return a&&a.mode===b.mode&&a.artDirection===b.artDirection&&JSON.stringify(a.silhouette)===JSON.stringify(b.silhouette)&&JSON.stringify(a.format)===JSON.stringify(b.format)&&a.typography===b.typography&&a.layout===b.layout&&a.font===b.font&&a.ink===b.ink&&a.bg===b.bg&&JSON.stringify(a.background)===JSON.stringify(b.background)}
 function resetFullShuffle(){shuffleHistory=[shuffleSnapshot()];shuffleCursor=0;shuffleBag=shuffleTargets.has('effect')?shuffledTechniques(mode):[]}
 function syncFullShuffle(){
  const names=Object.keys(shuffleAxes).filter(key=>shuffleTargets.has(key)).map(key=>shuffleAxes[key]).join('・');
@@ -26,6 +26,8 @@ function applyShuffleSnapshot(state){
  if(state.ink!==ink()||state.bg!==bg())applyPalette(state.ink,state.bg);
  // Local fonts are permitted only while the corresponding file is still loaded.
  if([...$('font').options].some(o=>o.value===state.font))$('font').value=state.font;
+ if(state.weight!==undefined)$('weight').value=state.weight;if(state.size!==undefined)$('size').value=state.size;
+ if(labArtMode!=='free'){labArtCurrent=state.artDirection??labArtCurrent;labArtSync();updateVals()}
  values[state.mode]=state.params.slice();seed=state.seed;
  if(mode!==state.mode)selectMode(state.mode);
  else for(let j=0;j<2;j++){$('p'+j).value=state.params[j];$('val'+j).textContent=state.params[j]}
@@ -46,20 +48,20 @@ function stepFullTechnique(direction){
  shuffleHistory[shuffleCursor]=current;
  if(direction<0){if(shuffleCursor>0)applyShuffleSnapshot(shuffleHistory[--shuffleCursor]);return}
  if(shuffleCursor+1<shuffleHistory.length){applyShuffleSnapshot(shuffleHistory[++shuffleCursor]);return}
- const next={...current,params:current.params.slice()};
- if(shuffleTargets.has('effect')){
+ let next={...current,params:current.params.slice()};
+ if(labArtMode==='free'&&shuffleTargets.has('effect')){
   if(!shuffleBag.length)shuffleBag=shuffledTechniques(mode);
   if(shuffleBag.length){next.mode=shuffleBag.pop();next.params=values[next.mode].slice();next.time=0}
  }
  const text=word();
- if(shuffleTargets.has('layout'))next.layout=shuffleOther(recommendedLayoutIds.filter(id=>layoutApplicable(id,text)),current.layout);
- if(shuffleTargets.has('typography'))next.typography=shuffleOther(recommendedTypographyIds.filter(id=>typographyApplicable(id,text,next.layout)),current.typography);
- if(shuffleTargets.has('font'))next.font=shuffleOther([...new Set([...$('font').options].filter(o=>!o.disabled&&o.id!=='customFontOption').map(o=>o.value))],current.font);
- if(shuffleTargets.has('palette'))[next.ink,next.bg]=shuffleOther([...new Set(paletteRows.map(([,fg,bg])=>fg+'|'+bg))],current.ink+'|'+current.bg).split('|');
- if(shuffleTargets.has('background'))next.background={...current.background,id:shuffleOther(backgroundIds,current.background.id)};
+ if(labArtMode==='free'&&shuffleTargets.has('layout'))next.layout=shuffleOther(recommendedLayoutIds.filter(id=>layoutApplicable(id,text)),current.layout);
+ if(labArtMode==='free'&&shuffleTargets.has('typography'))next.typography=shuffleOther(recommendedTypographyIds.filter(id=>typographyApplicable(id,text,next.layout)),current.typography);
+ if(labArtMode==='free'&&shuffleTargets.has('font'))next.font=shuffleOther([...new Set([...$('font').options].filter(o=>!o.disabled&&o.id!=='customFontOption').map(o=>o.value))],current.font);
+ if(labArtMode==='free'&&shuffleTargets.has('palette'))[next.ink,next.bg]=shuffleOther([...new Set(paletteRows.map(([,fg,bg])=>fg+'|'+bg))],current.ink+'|'+current.bg).split('|');
+ if(labArtMode==='free'&&shuffleTargets.has('background'))next.background={...current.background,id:shuffleOther(backgroundIds,current.background.id)};
  if(shuffleTargets.has('format'))next.format={...current.format,id:shuffleOther(formatIds,current.format.id)};
  if(shuffleTargets.has('silhouette')){const id=shuffleOther(silhouetteIds,current.silhouette.id);next.silhouette={...current.silhouette,id,layout:id==='none'?'center':shuffleOther(silhouetteOptionsFor(id).filter(l=>l!=='center'),current.silhouette.layout),interaction:shuffleOther(silhouetteInteractionIds,current.silhouette.interaction)}}
- if(shuffleTargets.has('params')){
+ if(labArtMode==='free'&&shuffleTargets.has('params')){
   // Match the manual dice's range (10–94) and random seed, but do not
   // restart the current technique or modify any unselected composition axis.
   next.params=next.params.map(value=>{
@@ -69,6 +71,10 @@ function stepFullTechnique(direction){
   });
   next.seed=Math.floor(Math.random()*1000000);
   if(next.seed===current.seed)next.seed=(next.seed+1)%1000000;
+ }
+ if(labArtMode!=='free'){
+  const axes=[...shuffleTargets].map(a=>a==='effect'?'tech':a);
+  next=labArtConstrain(next,axes);if(next.mode!==current.mode)next.time=0;
  }
  // Parameter-only steps are valid even though no categorical axis changed.
  const parametersChanged=next.seed!==current.seed||next.params.some((v,i)=>v!==current.params[i]);

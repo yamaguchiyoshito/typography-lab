@@ -49,7 +49,7 @@
    enabled=true;mark();
  }
  async function refresh(lineChange){
-   if(!current||exporting||lyricsUpdating||musicTextPending||fontUpdating||audioBgUpdating||advanceBusy||motionBusy)return false;
+   if(!current||exporting||artDirectionUpdating||lyricsUpdating||musicTextPending||artDirectionUpdating||fontUpdating||audioBgUpdating||advanceBusy||motionBusy)return false;
    if(!dirty&&!lineChange)return false;
    const entry=current,old=entry.state,rawBefore=entry.rawState??lyricsPublicState(old),wasDirty=dirty;
    let raw={...rawBefore,text:by('word').value,subtitle:by('subtitle').value};delete raw.lyricVisual;

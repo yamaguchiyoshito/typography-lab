@@ -14,7 +14,7 @@
  }
  async function applyFont(family){
    const token=localFontToken(family);
-   if(!token||!current||exporting||musicTextPending||lyricsUpdating||busy)return;
+   if(!token||!current||exporting||artDirectionUpdating||musicTextPending||lyricsUpdating||busy)return;
    busy=true;fontUpdating=true;discardPrefetch();
    const rawState={...((musicTimeDriven||audioBgModeActive||lyricsActive)?(current.rawState??current.state):current.state),font:token};
    const state=musicTransform(rawState),g=epoch,previous=current;

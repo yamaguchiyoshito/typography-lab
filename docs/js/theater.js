@@ -7,6 +7,7 @@ const durations=[.2,.3,.5,.75,1,1.5,2,3,5,8,10,15,20,30,60],transitions=[0,.1,.2
 const defaultAxes=Object.keys(axes).filter(k=>!['silhouette','silLayout','silInteraction'].includes(k));
 const settings={duration:2,transitionTime:0,transition:'cut',mode:'random',timing:'fixed',motion:true,axes:new Set(defaultAxes)};
 const initial=new URLSearchParams(location.search);for(const [k,v] of new URLSearchParams(location.hash.slice(1)))initial.set(k,v);
+let artMode=ArtDirection.validMode(initial.get('artMode')),artDirectionUpdating=false,artControl=null;
 const num=(key,f,min,max)=>initial.has(key)&&Number.isFinite(+initial.get(key))?Math.max(min,Math.min(max,+initial.get(key))):f;
 // Playback preferences are independent of artwork state and live in the URL fragment.
 const readChoice=(key,list,fallback)=>list.includes(initial.get(key))?initial.get(key):fallback;
@@ -21,6 +22,7 @@ if(initial.has('motion'))settings.motion=initial.get('motion')!=='0';
 if(initial.has('axes')){const selected=initial.get('axes').split(',').filter(k=>Object.hasOwn(axes,k));if(selected.length)settings.axes=new Set(selected)}
 const color=(k,f)=>/^#[0-9a-f]{6}$/i.test(initial.get(k)||'')?initial.get(k):f;
 const base={tech:Math.round(num('tech',1285,1,1310)),text:initial.get('text')??'More For Me, More For You',subtitle:initial.get('subtitle')??'',target:initial.get('target')??'世界のかたち',font:initial.get('font')??'sans-serif',weight:initial.get('weight')??'700',size:num('size',100,40,140),ink:color('ink','#efe8c9'),bg:color('bg','#161b19'),typography:initial.get('typography')??'original',layout:initial.get('layout')??'format-auto',background:initial.get('background')??'plain',bgStrength:num('bgStrength',30,0,100),bgScale:num('bgScale',100,50,200),bgMotion:num('bgMotion',50,0,100),format:initial.get('format')??'screen',matMargin:num('matMargin',20,5,35),a:num('a',50,0,100),b:num('b',100,0,100),seed:Math.round(num('seed',321,0,999999)),time:num('time',.8,0,1e7),silhouette:initial.get('silhouette')??'none',silLayout:initial.get('silLayout')??'center',silInteraction:initial.get('silInteraction')??'behind',silScale:num('silScale',100,20,200),silX:num('silX',50,0,100),silY:num('silY',50,0,100),silOpacity:num('silOpacity',65,0,100),play:'0'};
+if(artMode!=='free'&&ArtDirection.byId.has(initial.get('artDirection')))base.artDirection=initial.get('artDirection');
 if(musicSignalDecode(initial.get('bgSignal'))&&musicBackgroundIds.has(base.background))base.bgSignal=initial.get('bgSignal');
 $('word').value=base.text;$('subtitle').value=base.subtitle;
 let registry=null,ready=false,playing=false,history=[],cursor=-1,current=null,anchor={...base},sequence=0,epoch=0,nextJob=null,advanceBusy=false,exporting=false,deadline=0,started=0,hold=2000,lastMotion=0,motionBusy=false,transition=null,serial=0,requests=new Map(),queue=[],workerBusy=false,noticeTimer,quietTimer,fullFallback=false,musicTextPending=false,fontUpdating=false,musicTimeDriven=false,lyricsActive=false,lyricsUpdating=false,lyricsTransform=s=>s,lyricsPrepare=s=>s,lyricsTick=()=>false,lyricsDeadline=()=>true,lyricsObserve=()=>{},lyricsConnection=()=>{},lyricsPlayback=()=>{},lyricsPublicState=s=>s,lyricsPublicUrl=u=>u,audioBgModeActive=false,audioBgUpdating=false,audioBgTransform=s=>s,audioBgPrepare=s=>s,audioBgTick=()=>false,musicArtworkTransform=s=>s,musicTimeTransform=s=>s,theaterFontPool=()=>registry?.fonts.map(r=>r[0])??[];
@@ -55,24 +57,26 @@ function randomize(s,axis,soft=false,curated=false){switch(axis){
  case 'params':s.a=soft?clamp(s.a+Math.round((Math.random()-.5)*18),0,100):Math.round(Math.random()*84+10);s.b=soft?clamp(s.b+Math.round((Math.random()-.5)*18),0,100):Math.round(Math.random()*84+10);if(!soft)s.seed=Math.floor(Math.random()*1000000);break;
 }}
 function musicTransform(s){return lyricsTransform(audioBgTransform(musicTimeTransform(musicArtworkTransform(s))))}
+function directionGenerate(s,chosen,rapid=true){return artMode==='free'?s:ArtDirection.generate(s,registry,artMode,{axes:chosen,fonts:theaterFontPool(),rapid:rapid&&settings.duration<=.75})}
 function generateRaw(from){const s={...from,text:$('word').value,subtitle:$('subtitle').value},selected=[...settings.axes],i=++sequence;
- if(settings.mode==='media'){if(settings.axes.has('format')){const ids=registry.formats.map(r=>r[0]);s.format=ids[(ids.indexOf(s.format)+1)%ids.length]}return s}
- if(settings.mode==='theme'&&i%4===0){for(const axis of selected){if(axis==='palette'){s.ink=anchor.ink;s.bg=anchor.bg}else if(axis==='params'){s.a=anchor.a;s.b=anchor.b;s.seed=anchor.seed}else if(axis==='background'){for(const k of ['background','bgStrength','bgScale','bgMotion'])s[k]=anchor[k]}else s[axis]=anchor[axis]}return s}
+ if(settings.mode==='media'){if(settings.axes.has('format')){const ids=registry.formats.map(r=>r[0]);s.format=ids[(ids.indexOf(s.format)+1)%ids.length]}return artMode==='random'?directionGenerate(s,[]):s}
+ if(settings.mode==='theme'&&i%4===0){for(const axis of selected){if(axis==='palette'){s.ink=anchor.ink;s.bg=anchor.bg}else if(axis==='params'){s.a=anchor.a;s.b=anchor.b;s.seed=anchor.seed}else if(axis==='background'){for(const k of ['background','bgStrength','bgScale','bgMotion'])s[k]=anchor[k]}else s[axis]=anchor[axis]}return artMode==='random'?directionGenerate(s,[]):s}
  let chosen=settings.mode==='single'?(selected.length?[pick(selected)]:[]):settings.mode==='variation'?selected.filter(a=>['params','palette','background'].includes(a)):selected;
  if(settings.mode==='variation'&&!chosen.length&&selected.length)chosen=[pick(selected)];
  if(chosen.includes('format'))randomize(s,'format',false,settings.mode==='curated');
- for(const axis of chosen.filter(a=>a!=='format'))randomize(s,axis,settings.mode==='variation',settings.mode==='curated');
+ for(const axis of chosen.filter(a=>a!=='format'&&(artMode==='free'||!ArtDirection.allAxes.includes(a))))randomize(s,axis,settings.mode==='variation',settings.mode==='curated');
  // Each state has a reproducible phase; time is not changed if motion is disabled.
  if(settings.motion)s.time=settings.mode==='variation'?from.time+.35:.8;
- return s;
+ return directionGenerate(s,chosen);
 }
-function labUrl(s){s=lyricsPublicState(s);const url=new URL('./lab.html',location.href);url.searchParams.set('tech',s.tech);const p=new URLSearchParams();for(const [k,v] of Object.entries(s))if(k!=='tech')p.set(k,String(v));p.set('play','0');url.hash=p.toString();return url.href}
+function labUrl(s){s=lyricsPublicState(s);const url=new URL('./lab.html',location.href);url.searchParams.set('tech',s.tech);const p=new URLSearchParams();for(const [k,v] of Object.entries(s))if(k!=='tech')p.set(k,String(v));if(artMode!=='free')p.set('artMode',artMode);p.set('play','0');url.hash=p.toString();return url.href}
 function theaterUrl(state=current?.state??base){
  state=lyricsPublicState(state);
  const url=new URL('./theater.html',location.href);url.searchParams.set('tech',state.tech);
  const p=new URLSearchParams();
  for(const [k,v] of Object.entries(state))if(k!=='tech')p.set(k,String(v));
  p.set('text',$('word').value);p.set('subtitle',$('subtitle').value);
+ if(artMode!=='free')p.set('artMode',artMode);
  p.set('play','0'); // Opening any shared Theater URL requires an explicit play action.
  p.set('duration',String(settings.duration));p.set('transition',settings.transition);
  p.set('transitionTime',String(settings.transitionTime));p.set('mode',settings.mode);
@@ -81,7 +85,7 @@ function theaterUrl(state=current?.state??base){
  url.hash=p.toString();return lyricsPublicUrl(url.href);
 }
 function syncTheaterUrl(){if(!current)return;const url=theaterUrl();if(location.href!==url)try{window.history.replaceState(null,'',url)}catch{}}
-function syncState(){if(!current)return;$('edit').href=labUrl(current.state);$('favorite').setAttribute('aria-pressed',String(favorites.some(f=>identity(f)===identity(current.state))));$('prev').disabled=cursor<=0;$('next').disabled=false;if($('activeFont'))$('activeFont').textContent=localFontName(current.state.font)??registry?.fonts.find(r=>r[0]===current.state.font)?.[1]??current.state.font}
+function syncState(){if(!current)return;artControl?.sync(artMode,current.state.artDirection);$('edit').href=labUrl(current.state);$('favorite').setAttribute('aria-pressed',String(favorites.some(f=>identity(f)===identity(current.state))));$('prev').disabled=cursor<=0;$('next').disabled=false;if($('activeFont'))$('activeFont').textContent=localFontName(current.state.font)??registry?.fonts.find(r=>r[0]===current.state.font)?.[1]??current.state.font}
 function identity(s){const copy={...s};delete copy.time;return JSON.stringify(copy)}
 function stepDuration(){const v=settings.timing==='random'?settings.duration*(.5+Math.random()):settings.duration;return Math.max(.2,v)*1000}
 function resetClock(){started=performance.now();hold=stepDuration();deadline=started+hold;lastMotion=started}
@@ -91,7 +95,7 @@ function discardPrefetch(){epoch++;const pending=nextJob;nextJob=null;if(pending
 function averageLuma(bitmap){
  const c=document.createElement('canvas');c.width=32;c.height=20;const x=c.getContext('2d');x.fillStyle='#161b19';x.fillRect(0,0,32,20);const factor=Math.min(32/bitmap.width,20/bitmap.height),w=bitmap.width*factor,h=bitmap.height*factor;x.drawImage(bitmap,(32-w)/2,(20-h)/2,w,h);const data=x.getImageData(0,0,32,20).data;let sum=0;for(let i=0;i<data.length;i+=4)sum+=.2126*data[i]+.7152*data[i+1]+.0722*data[i+2];return sum/640
 }
-function prefetch(force=false){if(musicTextPending||fontUpdating||audioBgUpdating||lyricsUpdating||(!lyricsDeadline()&&!force)||(!playing&&!force)||!ready||!current||nextJob||exporting||cursor<history.length-1)return;const generation=epoch,from={...((musicTimeDriven||audioBgModeActive||lyricsActive)?(current.rawState??current.state):current.state)},luma=settings.duration<=.75?averageLuma(current.bitmap):null;
+function prefetch(force=false){if(musicTextPending||fontUpdating||artDirectionUpdating||audioBgUpdating||lyricsUpdating||(!lyricsDeadline()&&!force)||(!playing&&!force)||!ready||!current||nextJob||exporting||cursor<history.length-1)return;const generation=epoch,from={...((musicTimeDriven||audioBgModeActive||lyricsActive)?(current.rawState??current.state):current.state)},luma=settings.duration<=.75?averageLuma(current.bitmap):null;
  const promise=(async()=>{for(let i=0;i<4;i++){const rawState=lyricsPrepare(audioBgPrepare(generateRaw(from))),state=musicTransform(rawState),bitmap=await requestRender(state,0,false,generation);if(generation!==epoch){bitmap.close();throw Error('stale')}if(luma===null||Math.abs(averageLuma(bitmap)-luma)<46)return {state,rawState,bitmap};bitmap.close()}throw Error('rapid luminance change')})();promise.catch(()=>{});nextJob={generation,promise}
 }
 function compatible(a,b){return ['tech','text','subtitle','font','weight','typography','layout','background','format','seed','silhouette','silLayout','silInteraction'].every(k=>a[k]===b[k])}
@@ -100,7 +104,7 @@ async function morphBetween(a,b){
  const frames=[];try{for(let i=1;i<=3;i++){const q=i/4,s={...a};for(const k of ['a','b','bgStrength','bgScale','bgMotion','size','time','matMargin'])s[k]=a[k]+(b[k]-a[k])*q;for(const k of ['ink','bg'])s[k]=colorMix(a[k],b[k],q);frames.push(await requestRender(s,0,true))}return frames}catch{frames.forEach(b=>b.close());return []}
 }
 function trim(){while(history.length>30){const removed=history.shift();if(removed!==current&&removed!==transition?.from)removed.bitmap?.close();cursor--}}
-async function advance(dir=1,manual=false){if(!ready||advanceBusy||exporting||musicTextPending||fontUpdating||audioBgUpdating||lyricsUpdating||!current)return;advanceBusy=true;const attempt=epoch;try{
+async function advance(dir=1,manual=false){if(!ready||advanceBusy||exporting||musicTextPending||fontUpdating||artDirectionUpdating||audioBgUpdating||lyricsUpdating||!current)return;advanceBusy=true;const attempt=epoch;try{
  if(dir<0){if(cursor>0){discardPrefetch();display(history[--cursor],false)}return}
  if(cursor<history.length-1){discardPrefetch();display(history[++cursor]);return}
  prefetch(manual);const job=nextJob;if(!job)return;const e=await job.promise;if(job.generation!==epoch||(!playing&&!manual)){if(job===nextJob&&job.generation===epoch)return;return}nextJob=null;
@@ -130,8 +134,8 @@ function refreshUI(){
  $('mode').value=settings.mode;$('timing').value=settings.timing;$('motion').checked=settings.motion;document.querySelectorAll('[data-axis]').forEach(e=>e.checked=settings.axes.has(e.dataset.axis));$('transition').value=settings.transition;$('speedNote').textContent=settings.duration<=.75?'高速再生：同系統の明度に制限し、作品内アニメーション・暗転・白転を抑制します。':'描画に時間がかかる技法では、次の作品が準備できるまで表示を維持します。';
 }
 function setPlaying(v){lyricsPlayback(v);playing=v;if(!v)discardPrefetch();if(!v&&transition){disposeTransition();paint(performance.now())}icon('play',v?'pause':'play');$('play').setAttribute('aria-label',v?'一時停止':'再生');if(v){resetClock();prefetch()}else syncTheaterUrl();reveal()}
-function frame(now){if(current){if(transition)paint(now);if(playing&&!exporting&&!musicTextPending&&!fontUpdating&&!audioBgUpdating&&!lyricsUpdating){if(!lyricsDeadline()&&now>=deadline)resetClock();if(lyricsTick(now)){}else if(now>=deadline&&lyricsDeadline())advance();else if(audioBgTick(now)){}else if(!musicTimeDriven&&settings.motion&&settings.duration>.75&&!advanceBusy&&!motionBusy&&!transition&&now-lastMotion>150&&now<deadline-160&&queue.length===0&&!workerBusy){lastMotion=now;motionBusy=true;const e=current,g=epoch,s={...e.state,time:e.state.time+.15};requestRender(s).then(bitmap=>{if(playing&&g===epoch&&current===e&&!exporting){e.bitmap.close();e.bitmap=bitmap;e.state=s;paint(performance.now());syncState()}else bitmap.close()}).catch(()=>{}).finally(()=>motionBusy=false)}}}requestAnimationFrame(frame)}
-function init(){if(current)return;base.tech=clamp(base.tech,1,registry.effects.length);requestRender(base).then(bitmap=>{const e={state:{...base},bitmap};history=[e];cursor=0;display(e,false);notify('Space 再生・停止 · ← → 作品送り',2200);reveal()}).catch(()=>notify('初期描画に失敗しました',5000))}
+function frame(now){if(current){if(transition)paint(now);if(playing&&!exporting&&!musicTextPending&&!fontUpdating&&!artDirectionUpdating&&!audioBgUpdating&&!lyricsUpdating){if(!lyricsDeadline()&&now>=deadline)resetClock();if(lyricsTick(now)){}else if(now>=deadline&&lyricsDeadline())advance();else if(audioBgTick(now)){}else if(!musicTimeDriven&&settings.motion&&settings.duration>.75&&!advanceBusy&&!motionBusy&&!transition&&now-lastMotion>150&&now<deadline-160&&queue.length===0&&!workerBusy){lastMotion=now;motionBusy=true;const e=current,g=epoch,s={...e.state,time:e.state.time+.15};requestRender(s).then(bitmap=>{if(playing&&g===epoch&&current===e&&!exporting){e.bitmap.close();e.bitmap=bitmap;e.state=s;paint(performance.now());syncState()}else bitmap.close()}).catch(()=>{}).finally(()=>motionBusy=false)}}}requestAnimationFrame(frame)}
+function init(){if(current)return;base.tech=clamp(base.tech,1,registry.effects.length);const snapshot=base.artDirection&&(artMode==='random'||base.artDirection===artMode),initialState=artMode!=='free'&&!snapshot?directionGenerate(base,ArtDirection.allAxes,false):{...base};requestRender(initialState).then(bitmap=>{const e={state:initialState,rawState:{...initialState},bitmap};anchor={...initialState};history=[e];cursor=0;display(e,false);notify('Space 再生・停止 · ← → 作品送り',2200);reveal()}).catch(()=>notify('初期描画に失敗しました',5000))}
 const modesUi=[
  ['random','完全ランダム','複数の要素を一度に変える'],['variation','連続変奏','近い表現を少しずつ変える'],
  ['single','一要素ずつ','変化の違いを見比べる'],['theme','主題と変奏','基準の作品に時々戻る'],
@@ -178,4 +182,18 @@ $('full').onclick=async()=>{try{if(document.fullscreenElement===stage)await docu
 document.addEventListener('fullscreenchange',()=>{icon('full',document.fullscreenElement===stage?'exit':'full');fitRenderer();reveal()});
 for(const event of ['pointermove','pointerdown','touchstart','focusin'])stage.addEventListener(event,reveal,{passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePanels();return}if(e.target.matches('input,select,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key===' '){if(e.target.matches('button'))return;e.preventDefault();setPlaying(!playing)}else if(e.key==='ArrowLeft'){e.preventDefault();advance(-1,true)}else if(e.key==='ArrowRight'){e.preventDefault();advance(1,true)}else if(e.key.toLowerCase()==='h')$('favorite').click();else if(e.key.toLowerCase()==='f')$('full').click();else if(e.key.toLowerCase()==='s')$('settings').click()});
-window.addEventListener('hashchange',()=>location.reload());refreshUI();$('notice').classList.add('visible');setTimeout(()=>{if(!ready)notify('描画エンジンを準備できませんでした。ページを再読み込みしてください。',10000)},15000);renderer.src='./lab.html?thumbnail=1&theater=1&v=theaterLyrics1';requestAnimationFrame(frame);
+async function applyArtDirection(value){
+ if(!ready||!current||exporting||artDirectionUpdating||musicTextPending||fontUpdating||audioBgUpdating||lyricsUpdating){artControl?.sync(artMode,current?.state.artDirection);return}
+ const previous=current,oldMode=artMode;artMode=ArtDirection.validMode(value);artDirectionUpdating=true;discardPrefetch();const g=epoch;
+ let raw={...(current.rawState??current.state),text:$('word').value,subtitle:$('subtitle').value};delete raw.lyricVisual;delete raw.artDirection;
+ if(artMode!=='free')raw=directionGenerate(raw,ArtDirection.allAxes,false);
+ try{
+  raw=lyricsPrepare(audioBgPrepare(raw));const state=musicTransform(raw),bitmap=await requestRender(state,0,true,g);
+  if(g!==epoch||current!==previous){bitmap.close();artMode=oldMode;return}
+  const entry={state,rawState:raw,bitmap},oldEntries=new Set(history);if(transition?.from)oldEntries.add(transition.from);
+  history=[entry];cursor=0;anchor={...raw};sequence=0;display(entry,false);oldEntries.forEach(e=>e.bitmap?.close());
+ }catch{artMode=oldMode;notify('Art Directionを適用できませんでした')}
+ finally{artDirectionUpdating=false;artControl?.sync(artMode,current?.state.artDirection);syncTheaterUrl();prefetch()}
+}
+artControl=ArtDirection.mount($('theaterArtDirection'),artMode,applyArtDirection,applyArtDirection);
+window.addEventListener('hashchange',()=>location.reload());refreshUI();$('notice').classList.add('visible');setTimeout(()=>{if(!ready)notify('描画エンジンを準備できませんでした。ページを再読み込みしてください。',10000)},15000);renderer.src='./lab.html?thumbnail=1&theater=1&v=theaterArt1';requestAnimationFrame(frame);

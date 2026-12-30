@@ -275,3 +275,18 @@ https://yamaguchiyoshito.github.io/typography-lab/composition-gallery.html
 - 14個の個別演出（Focus / Timeline / Composition / Echo / Keyword / Texture / Fragment / Accumulation / Dissolve / Contrast / Typography / Resonance / Silence / Spatial Memory）とRandom。既存の音響背景、Time Flow、Album Art、フォント、配色、フォーマットと併用。歌詞切替・滞在時間・両方を選択できる。
 - 現在の曲に歌詞を紐付け、別の曲ではその歌詞を使わない。同じタブで元の曲へ戻ると復元。歌詞データはタブのメモリ内にのみ保持し、外部送信・永続保存しない。共有URLは設定と通常の曲名/副題のみ。受信側は同じ歌詞を読み込む必要がある。Labリンクは通常の曲名による作品設定を開く。歌詞付きの完成画像はTheaterのPNG/GIFを使用。
 - `npm run test:theater-lyrics` で模擬Music再生位置、LRC、曲切替、全モード、URL、PNG、手動入力を検証。実機の再生位置取得・音響同期は未検証。
+
+### Art Direction（基本30方向性）
+
+LabとTheaterの **Art Direction** は、作品の美的方向性を選ぶ上位の生成軸。既存の1310技法を増やすのではなく、候補を制約付きで組み合わせる。自由（従来どおり）、指定（同じ方向性で変奏）、ランダム（作品ごとに方向性を変更）から選択できる。Labでは変奏ボタン・全画面ランダム送り、Theaterでは変奏ボタン・通常の作品送りに対応。指定時の初回適用は全対象軸を生成し、その後は選択されたランダム対象だけを変える。方向性自体をランダムにする場合は全対象軸を生成する。人物・媒体は元の設定または個別のランダム設定に従う。
+
+- 構成・秩序：Swiss Modernism / Bauhaus / Art Deco / Constructivism / Editorial
+- 色彩・刺激：Pop Art / Op Art / Psychedelic / Vaporwave / Neo Pop
+- 余白・静寂：Japanese Minimalism / Minimalism / Quiet Luxury / Monastic / Nordic
+- 物質・印刷：Riso Print / Letterpress / Brutalism / Collage / Archive
+- 運動・時間：Kinetic / Futurism / Cinematic / Musical / Temporal
+- 抽象・実験：Generative / Organic / Glitch / Surrealism / Deconstructivism
+
+プロファイルを追加する場合は `docs/js/art-direction.js` のデータを追加。各行に安定ID、説明、技法ID候補、文字組み、レイアウト、背景、フォント系統、限定配色、文字の太さ/サイズ、技法パラメータ範囲、背景強度上限を定義する。前景/背景のコントラスト3:1以上、密度の高い組み合わせでは背景の強度上限を下げる。高速再生時は既存の明度差制限を維持。Apple Musicのジャケット配色・音響背景・歌詞などを明示的に有効にした場合はそれらの演出を重ねるので、実際の配色・配置がプロファイル候補と異なることがある。
+
+URLには `artMode`（固定IDまたはrandom）と `artDirection`（作品の方向性）と作品パラメータを保存し、具体的な作品を再現する。新規の技法IDは追加しない。テストは `npm run test:art-direction`。

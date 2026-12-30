@@ -94,13 +94,13 @@ if(thumbMode){
  parent.postMessage({type:'typography-preview-ready'},origin);
 }else{
  restoreShareUrl();
- shareReady=true;
+ shareReady=true;initLabArtDirection();if(labArtMode!=='free'&&!labArtCurrent)labArtApply(labArtMode);
  for(const link of document.querySelectorAll('a[href="./formats.html"],a[href="./theater.html"]'))link.addEventListener('click',()=>{const source=new URL(makeShareUrl()),dest=new URL(link.getAttribute('href').includes('theater.html')?'./theater.html':'./formats.html',location.href);dest.search=source.search;dest.hash=source.hash;link.href=dest.href});
  // Keep the address bar current without navigation or an entry per slider movement.
  const shareFields=new Set(['word','subtitle','target','font','weight','size','speed','p0','p1','ink','bg','palette']);
  document.addEventListener('input',e=>{if(shareFields.has(e.target.id))scheduleShareUrl()});
  document.addEventListener('change',e=>{if(shareFields.has(e.target.id))syncShareUrl()});
- window.addEventListener('hashchange',()=>{clearTimeout(shareTimer);shareReady=false;restoreShareUrl();shareReady=true});
+ window.addEventListener('hashchange',()=>{clearTimeout(shareTimer);shareReady=false;restoreShareUrl();shareReady=true;if(labArtMode!=='free'&&!labArtCurrent)labArtApply(labArtMode)});
  $('shareUrl').onclick=copyShareUrl;
  requestAnimationFrame(frame);
 }
@@ -121,7 +121,7 @@ function shareNumber(params,key,min,max,fallback,integer=true){
  return Math.min(max,Math.max(min,integer?Math.round(n):n));
 }
 function restoreShareUrl(){
- const p=shareParams();setFormat(formatFromParams(p));setBackground(backgroundFromParams(p));setSilhouette(silhouetteFromParams(p));setArrangement(p.get('typography'),p.get('layout')??(currentFormat.id==='screen'?'original':'format-auto'));const rawId=p.get('tech'),id=Number(rawId);
+ const p=shareParams();labArtRestore(p);setFormat(formatFromParams(p));setBackground(backgroundFromParams(p));setSilhouette(silhouetteFromParams(p));setArrangement(p.get('typography'),p.get('layout')??(currentFormat.id==='screen'?'original':'format-auto'));const rawId=p.get('tech'),id=Number(rawId);
  const chosen=Number.isInteger(id)&&id>=1&&id<=modes.length?id-1:0;
  const limit=s=>Array.from(s).slice(0,32).join('');
  const select=(key,fallback)=>{const el=$(key),wanted=p.get(key);if(key==='font'&&applyInstalledFont(el,wanted))return;el.value=[...el.options].some(o=>o.id!=='customFontOption'&&o.value===wanted)?wanted:fallback};
@@ -147,7 +147,7 @@ function makeShareUrl(){
   v:'1',text:$('word').value,...(subtitleText()?{subtitle:subtitleText()}:{}),a:values[mode][0],b:values[mode][1],
   ink:ink(),bg:bg(),font:fontOption?.dataset.localFontToken??(fontOption?.id==='customFontOption'?'sans-serif':$('font').value),
   weight:$('weight').value,size:$('size').value,speed:$('speed').value,
-  seed,target:targetWord,...backgroundParams(currentBackground),typography:typographyMode,layout:layoutMode,...formatParams(currentFormat),...silhouetteParams(currentSilhouette),play:playing?'1':'0',time:Number(t.toFixed(6))
+  seed,target:targetWord,...labArtParams(),...backgroundParams(currentBackground),typography:typographyMode,layout:layoutMode,...formatParams(currentFormat),...silhouetteParams(currentSilhouette),play:playing?'1':'0',time:Number(t.toFixed(6))
  }).toString();
  return url.href;
 }

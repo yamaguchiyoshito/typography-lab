@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Typography Theater</title><link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./css/theater.css?v=lyrics1"></head>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Typography Theater</title><link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./css/theater.css?v=lyrics1"><link rel="stylesheet" href="./css/art-direction.css?v=1"></head>
 <body><main id="theater" class="theater" aria-label="Typography Theater">
 <canvas id="screen" aria-label="再生中の文字表現"></canvas>
 <header class="theater-head"><a href="./index.html">Typography Lab<span>.</span></a><span>THEATER</span><a id="edit" href="./lab.html" target="_blank" rel="noopener" aria-label="実験室で開く" title="実験室で開く"></a></header>
@@ -55,6 +55,11 @@
      <details id="musicSetup"><summary>Macの接続方法</summary><p>連携プログラムをMacにダウンロードし、ターミナルで起動。Musicを再生して「再接続」を押してください。</p><a class="music-download" href="./tools/music-bridge.py" download="music-bridge.py">Mac用連携プログラム v3 をダウンロード</a><code>python3 ~/Downloads/music-bridge.py</code><p>初回はMusicの操作許可とブラウザのローカルネットワーク接続許可を承認してください。</p></details>
    </div>
  </section>
+ <div id="theaterArtDirection" class="settings-section"><section class="art-direction-control" aria-label="Art Direction">
+  <div class="art-heading"><h2>Art Direction</h2><button type="button" data-art-generate title="新しい作品を生成">変奏</button></div>
+  <div class="art-modes" role="group" aria-label="アートディレクション"><button type="button" data-art-mode="free">自由</button><button type="button" data-art-mode="fixed">指定</button><button type="button" data-art-mode="random">ランダム</button></div>
+  <div class="art-value"><span class="art-swatch" aria-hidden="true">Aa</span><div><select aria-label="Art Directionの種類"></select><span class="art-description"></span></div></div>
+</section></div>
  <section class="settings-section subjects">
    <label>主題<input id="word" maxlength="32" value="More For Me, More For You"></label>
    <label>副題<input id="subtitle" maxlength="64" placeholder="任意"></label>
@@ -117,4 +122,4 @@
 </aside>
 <aside id="favoritesPanel" class="panel" hidden aria-label="お気に入り一覧"><div class="panel-head"><h1>お気に入り</h1><button id="closeFavorites" aria-label="お気に入りを閉じる"></button></div><div id="favoriteList" class="panel-content"></div></aside>
 </main><iframe id="renderer" title="文字表現描画エンジン" aria-hidden="true" tabindex="-1"></iframe>
-<script defer src="./js/gif.js?v=format1"></script><script defer src="./js/local-font-family.js?v=1"></script><script defer src="./js/music-backgrounds.js?v=1"></script><script defer src="./js/lyrics-core.js?v=1"></script><script defer src="./js/theater.js?v=lyrics1"></script><script defer src="./js/theater-fonts.js?v=lyrics1"></script><script defer src="./js/theater-music-visuals.js?v=music5"></script><script defer src="./js/theater-music.js?v=lyrics1"></script><script defer src="./js/theater-audio-background.js?v=lyrics1"></script><script defer src="./js/theater-lyrics.js?v=1"></script></body></html>
+<script defer src="./js/gif.js?v=format1"></script><script defer src="./js/local-font-family.js?v=1"></script><script defer src="./js/music-backgrounds.js?v=1"></script><script defer src="./js/lyrics-core.js?v=1"></script><script defer src="./js/art-direction.js?v=1"></script><script defer src="./js/theater.js?v=art1"></script><script defer src="./js/theater-fonts.js?v=art1"></script><script defer src="./js/theater-music-visuals.js?v=music5"></script><script defer src="./js/theater-music.js?v=art1"></script><script defer src="./js/theater-audio-background.js?v=art1"></script><script defer src="./js/theater-lyrics.js?v=art1"></script></body></html>

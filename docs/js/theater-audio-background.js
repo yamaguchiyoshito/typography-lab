@@ -18,7 +18,7 @@
  const originalUrl=theaterUrl;
  theaterUrl=function(state=current?.state??base){const url=new URL(originalUrl(state)),p=new URLSearchParams(url.hash.slice(1));if(mode!=='normal')p.set('audioBgMode',mode);url.hash=p.toString();return url.href};
  async function refresh(){
-   if(!current||exporting||musicTextPending||fontUpdating||lyricsUpdating||audioBgUpdating)return;
+   if(!current||exporting||artDirectionUpdating||musicTextPending||artDirectionUpdating||fontUpdating||lyricsUpdating||audioBgUpdating)return;
    audioBgUpdating=true;discardPrefetch();const g=epoch,entry=current,raw=audioBgPrepare({...entry.rawState??entry.state});
    try{
      const state=musicTransform(raw);if(!musicTimeDriven)state.time=entry.state.time;const bitmap=await requestRender(state,0,true,g);
