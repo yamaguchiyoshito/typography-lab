@@ -36,8 +36,8 @@ function randomize(s,axis,soft=false,curated=false){switch(axis){
  case 'palette':{let pool=registry.palettes.filter(r=>!curated||Math.abs(brightness(r[1])-brightness(r[2]))>95);if(settings.duration<=.75)pool=pool.filter(r=>Math.abs(brightness(r[2])-brightness(s.bg))<48);const c=pick(pool.filter(r=>r[1]!==s.ink||r[2]!==s.bg));if(c){s.ink=soft?colorMix(s.ink,c[1],.23):c[1];s.bg=soft?colorMix(s.bg,c[2],.23):c[2]}break}
  case 'background':if(soft){s.bgStrength=clamp(s.bgStrength+Math.round((Math.random()-.5)*18),8,65);s.bgScale=clamp(s.bgScale+Math.round((Math.random()-.5)*20),50,200)}else{s.background=other(registry.backgrounds.map(r=>r.id),s.background);if(curated)s.bgStrength=22}break;
  case 'format':{let pool=registry.formats;if(settings.duration<=.75){const matte=registry.formats.find(r=>r[0]===s.format)?.[4]==='mat';pool=pool.filter(r=>(r[4]==='mat')===matte)}s.format=other(pool.map(r=>r[0]),s.format);break}
- case 'silhouette':s.silhouette=other(registry.silhouettes,s.silhouette);break;
- case 'silLayout':s.silLayout=other(registry.silhouetteLayouts,s.silLayout);break;
+ case 'silhouette':{const pool=registry.silhouettes.filter(id=>!registry.silhouetteLayouts.includes(s.silLayout)||(registry.silhouetteOptions[id]||[]).includes(s.silLayout));s.silhouette=other(pool,s.silhouette);break}
+ case 'silLayout':s.silLayout=other(registry.silhouetteOptions[s.silhouette]||registry.silhouetteLayouts,s.silLayout);break;
  case 'silInteraction':s.silInteraction=other(registry.silhouetteInteractions,s.silInteraction);break;
  case 'params':s.a=soft?clamp(s.a+Math.round((Math.random()-.5)*18),0,100):Math.round(Math.random()*84+10);s.b=soft?clamp(s.b+Math.round((Math.random()-.5)*18),0,100):Math.round(Math.random()*84+10);if(!soft)s.seed=Math.floor(Math.random()*1000000);break;
 }}

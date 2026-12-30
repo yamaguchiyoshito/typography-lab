@@ -58,7 +58,7 @@ function stepFullTechnique(direction){
  if(shuffleTargets.has('palette'))[next.ink,next.bg]=shuffleOther([...new Set(paletteRows.map(([,fg,bg])=>fg+'|'+bg))],current.ink+'|'+current.bg).split('|');
  if(shuffleTargets.has('background'))next.background={...current.background,id:shuffleOther(backgroundIds,current.background.id)};
  if(shuffleTargets.has('format'))next.format={...current.format,id:shuffleOther(formatIds,current.format.id)};
- if(shuffleTargets.has('silhouette'))next.silhouette={...current.silhouette,id:shuffleOther(silhouetteIds,current.silhouette.id),layout:shuffleOther(silhouetteLayoutIds,current.silhouette.layout),interaction:shuffleOther(silhouetteInteractionIds,current.silhouette.interaction)};
+ if(shuffleTargets.has('silhouette')){const id=shuffleOther(silhouetteIds,current.silhouette.id);next.silhouette={...current.silhouette,id,layout:id==='none'?'center':shuffleOther(silhouetteOptionsFor(id).filter(l=>l!=='center'),current.silhouette.layout),interaction:shuffleOther(silhouetteInteractionIds,current.silhouette.interaction)}}
  if(shuffleTargets.has('params')){
   // Match the manual dice's range (10–94) and random seed, but do not
   // restart the current technique or modify any unselected composition axis.

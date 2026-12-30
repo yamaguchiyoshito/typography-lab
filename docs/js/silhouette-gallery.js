@@ -7,7 +7,7 @@
     for(const a of silhouetteAssets){
       if(group!=='すべて'&&a.group!==group)continue;
       const link=document.createElement('a');link.className='figure';
-      link.href='./lab.html?tech=1285#'+new URLSearchParams({text:'認識のかたち',silhouette:a.id,silLayout:'center',silInteraction:'front',silOpacity:100,play:0});
+      link.href='./lab.html?tech=1285#'+new URLSearchParams({text:'認識のかたち',silhouette:a.id,silLayout:'editorial-person',silInteraction:'behind',silOpacity:100,play:0});
       link.setAttribute('aria-label',a.name+'を実験室で開く');
       const svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
       svg.setAttribute('viewBox',[a.x||0,a.y||0,a.w,a.h].join(' '));
