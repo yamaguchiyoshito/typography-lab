@@ -1,0 +1,109 @@
+/* One shared header for every Typography Lab page. */
+.site-header {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  min-height: 65px;
+  height: auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 12px clamp(16px, 2vw, 28px);
+  background: #faf9f5;
+  border-bottom: 1px solid #d4d8cc;
+  color: #111;
+}
+.site-header .site-brand {
+  flex: none;
+  color: #000;
+  font: 600 23px/1.2 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.site-header .site-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: #222;
+  font: 400 13px/1.5 system-ui, -apple-system, "Hiragino Sans", Meiryo, sans-serif;
+  white-space: normal;
+}
+.site-header .site-nav a {
+  display: inline-block;
+  width: auto;
+  margin: 0;
+  padding: 5px 0;
+  border: 0;
+  border-radius: 0;
+  color: #222;
+  background: transparent;
+  font: inherit;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.site-header .site-nav a[aria-current="page"] {
+  font-weight: 650;
+  color: #000;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+.site-header .site-brand:hover,
+.site-header .site-nav a:hover {
+  color: #000;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.site-header a:focus-visible {
+  outline: 2px solid #416e56;
+  outline-offset: 3px;
+}
+.site-header .site-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+.site-header .site-actions button {
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 1.5;
+  min-height: 34px;
+  padding: 7px 10px;
+}
+.site-page-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+.site-page-heading h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+@media (min-width: 721px) {
+  .lab-page:not(.thumbnail-mode) { display: flex; flex-direction: column; height: 100dvh; }
+  .lab-page:not(.thumbnail-mode) > .site-header { flex: none; }
+  .lab-page:not(.thumbnail-mode) > .layout { height: auto; flex: 1 1 0; }
+}
+@media (max-width: 1100px) {
+  .site-header { gap: 6px 20px; }
+  .site-header .site-actions { margin-left: 0; }
+}
+@media (max-width: 720px) {
+  .site-header { padding: 10px 14px; gap: 5px 12px; }
+  .site-header .site-brand { font-size: 21px; }
+  .site-header .site-nav { flex-basis: 100%; gap: 2px 14px; font-size: 12px; }
+  .site-header .site-actions { flex-basis: 100%; }
+}

@@ -33,3 +33,21 @@ const gallery=readFileSync(resolve(docs,"composition-gallery.html"),"utf8");
 const galleryFiles=[...gallery.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
 assert.deepEqual(galleryFiles,["js/registry.js",...techniques,"js/palettes.js","js/renderer.js","js/composition-engine.js","js/composition-recipes.js","js/composition-source.js","js/composition-gallery.js"]);
 for(const group of [files,compositionFiles,galleryFiles])new vm.Script(group.map(f=>readFileSync(resolve(docs,f),'utf8')).join('\n;\n'));
+
+// Every public page shares the same brand and borderless navigation links.
+const publicPages=['index.html','lab.html','catalog.html','explore.html','composition.html','composition-gallery.html'];
+const navLabels=['実験室','技法索引','組合せギャラリー','表現合成実験室','合成表現ギャラリー'];
+for(const [i,file] of publicPages.entries()){
+ const page=readFileSync(resolve(docs,file),'utf8');
+ const header=page.match(/<header class="site-header">([\s\S]*?)<\/header>/)?.[1];
+ assert(header,file+' has shared header');
+ assert(header.includes('>Typography Lab.</a>'),file+' has exact brand');
+ assert(page.includes('href="./css/site-header.css?v=1"'));
+ const nav=header.match(/<nav class="site-nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
+ const links=[...nav.matchAll(/<a href="\.\/([^"?]+)(?:\?[^"]*)?"[^>]*>([^<]+)<\/a>/g)];
+ assert.deepEqual(links.map(x=>x[1]),publicPages.slice(1));
+ assert.deepEqual(links.map(x=>x[2]),navLabels);
+ assert.equal((header.match(/aria-current="page"/g)||[]).length,1);
+ assert(!/[↗→]/.test(header));
+}
+console.log('Shared header valid: six public pages');
