@@ -1,37 +1,54 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Typography Theater</title><link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./css/theater.css?v=1"></head>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Typography Theater</title><link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./css/theater.css?v=controls6"></head>
 <body><main id="theater" class="theater" aria-label="Typography Theater">
 <canvas id="screen" aria-label="再生中の文字表現"></canvas>
 <header class="theater-head"><a href="./index.html">Typography Lab<span>.</span></a><span>THEATER</span><a id="edit" href="./lab.html" target="_blank" rel="noopener" aria-label="実験室で開く" title="実験室で開く"></a></header>
 <div id="notice" role="status" aria-live="polite">準備中</div>
 <div id="controls" class="controls" aria-label="再生コントローラ">
  <button id="prev" title="前の作品 (←)" aria-label="前の作品"></button>
- <button id="play" title="再生・停止 (Space)" aria-label="一時停止"></button>
+ <button id="play" title="再生・停止 (Space)" aria-label="再生"></button>
  <button id="next" title="次の作品 (→)" aria-label="次の作品"></button>
  <span class="separator"></span>
  <button id="favorite" title="お気に入り (H)" aria-label="お気に入り"></button>
  <button id="library" title="お気に入り一覧" aria-label="お気に入り一覧"></button>
- <button id="share" title="URLコピー" aria-label="URLコピー"></button>
+ <button id="share" title="作品と再生設定のURLコピー" aria-label="作品と再生設定のURLコピー"></button>
  <button id="png" title="PNG保存" aria-label="PNG保存"></button>
  <button id="gif" title="ループGIF保存" aria-label="ループGIF保存"></button>
  <span class="separator"></span>
  <button id="settings" title="再生設定" aria-label="再生設定" aria-expanded="false"></button>
  <button id="full" title="全画面表示" aria-label="全画面表示"></button>
-</div><div id="progress" class="progress" aria-hidden="true"></div>
+</div>
 <aside id="panel" class="panel" hidden aria-label="再生設定">
  <div class="panel-head"><h1>再生設定</h1><button id="close" aria-label="設定を閉じる"></button></div>
- <div class="panel-content">
- <label>主題<input id="word" maxlength="32" value="認識のかたち"></label>
- <label>副題<input id="subtitle" maxlength="64" placeholder="任意"></label>
- <label>再生モード<select id="mode"><option value="random">完全ランダム</option><option value="variation">連続変奏</option><option value="single">一要素ずつ変化</option><option value="theme">主題と変奏</option><option value="media">媒体巡回</option><option value="curated">キュレーション</option></select></label>
- <fieldset><legend>作品の滞在時間</legend><div id="durations" class="choices"></div></fieldset>
- <label>滞在時間の変化<select id="timing"><option value="fixed">一定</option><option value="random">ランダム（選択時間の0.5〜1.5倍）</option></select></label>
- <label>場面転換<select id="transition"><option value="cut">カット</option><option value="fade">クロスフェード</option><option value="black">暗転</option><option value="white">白転</option><option value="blur">ぼかし</option><option value="morph">パラメータ補間</option><option value="random">ランダム</option></select></label>
- <fieldset><legend>場面転換の時間</legend><div id="transitions" class="choices compact"></div></fieldset>
- <fieldset><legend>ランダム対象</legend><div id="axes" class="axes"></div><button id="allAxes" class="text-button" type="button">すべて選択</button></fieldset>
- <label class="check"><input id="motion" type="checkbox" checked>作品内の動きも再生する</label>
- <p id="speedNote" class="detail"></p>
+ <div class="panel-content playback-settings">
+ <section class="settings-section subjects">
+   <label>主題<input id="word" maxlength="32" value="認識のかたち"></label>
+   <label>副題<input id="subtitle" maxlength="64" placeholder="任意"></label>
+ </section>
+ <section class="settings-section">
+   <div class="section-heading"><h2>滞在時間</h2><div id="timingChoices" class="segmented" role="group" aria-label="滞在時間の変化"></div></div>
+   <select id="timing" hidden aria-hidden="true" tabindex="-1"><option value="fixed">一定</option><option value="random">ランダム</option></select>
+   <div id="durations" class="duration-groups"></div>
+   <label class="check motion-toggle"><input id="motion" type="checkbox" checked>作品内の動きも再生する</label>
+   <p id="speedNote" class="detail"></p>
+ </section>
+ <section class="settings-section">
+   <h2>再生モード</h2>
+   <select id="mode" hidden aria-hidden="true" tabindex="-1"><option value="random">完全ランダム</option><option value="variation">連続変奏</option><option value="single">一要素ずつ変化</option><option value="theme">主題と変奏</option><option value="media">媒体巡回</option><option value="curated">キュレーション</option></select>
+   <div id="modeChoices" class="mode-choices" role="group" aria-label="再生モード"></div>
+ </section>
+ <section class="settings-section">
+   <h2>場面転換</h2>
+   <select id="transition" hidden aria-hidden="true" tabindex="-1"><option value="cut">カット</option><option value="fade">クロスフェード</option><option value="black">暗転</option><option value="white">白転</option><option value="blur">ぼかし</option><option value="morph">パラメータ補間</option><option value="random">ランダム</option></select>
+   <div id="transitionChoices" class="transition-choices" role="group" aria-label="場面転換"></div>
+   <div class="transition-duration" id="transitionDuration"><span>転換時間</span><div id="transitions" class="choices compact" role="group" aria-label="場面転換の時間"></div></div>
+ </section>
+ <section class="settings-section">
+   <div class="section-heading"><h2>ランダム対象</h2><span id="axisCount" class="axis-count"></span></div>
+   <div class="axis-actions"><button id="defaultAxes" class="text-button" type="button">標準</button><button id="textAxis" class="text-button" type="button">文字表現のみ</button><button id="allAxes" class="text-button" type="button">すべて</button></div>
+   <div id="axes" class="axis-groups"></div>
+ </section>
  </div>
 </aside>
 <aside id="favoritesPanel" class="panel" hidden aria-label="お気に入り一覧"><div class="panel-head"><h1>お気に入り</h1><button id="closeFavorites" aria-label="お気に入りを閉じる"></button></div><div id="favoriteList" class="panel-content"></div></aside>
 </main><iframe id="renderer" title="文字表現描画エンジン" aria-hidden="true" tabindex="-1"></iframe>
-<script defer src="./js/gif.js?v=format1"></script><script defer src="./js/theater.js?v=compose4"></script></body></html>
+<script defer src="./js/gif.js?v=format1"></script><script defer src="./js/theater.js?v=controls6"></script></body></html>
