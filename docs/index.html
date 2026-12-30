@@ -1,0 +1,34 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Typography Lab — 文字表現実験室</title>
+<link rel="stylesheet" href="./css/style.css"></head><body><header><div><h1>Typography Lab <small>文字表現実験室</small></h1></div><div class="header-actions"><button id="save">PNG 保存</button><button id="saveGif" class="primary">GIF 保存</button></div></header>
+<div class="layout"><nav class="rail"><input class="search" id="search" type="search" placeholder="表現技法を検索" aria-label="表現技法を検索"><div id="list"></div></nav><main class="main"><select id="mobileTech" aria-label="表現技法"></select><div class="title-row"><div><h2 id="name"></h2><p id="desc"></p></div><div class="count" id="count"></div></div><div class="stage" id="stage"><canvas id="canvas"></canvas><div class="tag" id="tag">LIVE CANVAS</div></div><div class="toolbar"><button id="prev" aria-label="前の技法">←</button><button id="next" aria-label="次の技法">→</button><button id="play">一時停止</button><button id="restart">再実行</button><button id="random">ランダム</button><div class="spacer"></div><span class="status" id="status">実行中</span></div><div class="foot">入力文字・配色・パラメータは技法を切り替えても保持されます。PNGは現在の描画、GIFは無限ループのアニメーションを保存します。</div></main>
+<aside class="controls"><h3>文字</h3><div class="field full"><label for="word">入力文字</label><input id="word" type="text" value="認識のかたち" maxlength="32"></div><div class="field"><label for="font">書体</label><select id="font"><option value="sans-serif">ゴシック</option><option value="serif">明朝</option><option value="monospace">等幅</option></select></div><div class="field"><label for="size">文字サイズ <span class="value" id="sizeVal"></span></label><input id="size" type="range" min="40" max="140" value="100"></div><div class="colors"><div class="field"><label for="ink">文字</label><input id="ink" type="color" value="#efe8c9"></div><div class="field"><label for="bg">背景</label><input id="bg" type="color" value="#161b19"></div></div><div class="field"><label for="weight">太さ</label><select id="weight"><option value="400">標準</option><option value="700" selected>太字</option><option value="900">極太</option></select></div><div class="divider"></div><h3>表現パラメータ</h3><div id="params" class="full"></div><div class="field"><label for="speed">時間速度 <span class="value" id="speedVal"></span></label><input id="speed" type="range" min="0" max="200" value="100"></div><div id="extra" class="full"></div><div class="note" id="detail"></div><details id="gifSettings"><summary>GIF 出力設定</summary><div class="field"><label for="gifSeconds">ループ時間</label><select id="gifSeconds"><option value="2">2秒</option><option value="3" selected>3秒</option><option value="4">4秒</option></select></div><div class="field"><label for="gifFps">フレームレート</label><select id="gifFps"><option value="12">12 fps</option><option value="15" selected>15 fps</option><option value="20">20 fps</option></select></div><div class="field"><label for="gifSize">長辺</label><select id="gifSize"><option value="360">360 px</option><option value="480" selected>480 px</option><option value="720">720 px</option></select></div><div class="note">静止技法はランダムなパラメータを滑らかに補間します。動画技法は往復ループで保存します。</div></details><div id="gifProgress" role="status" aria-live="polite" hidden></div><div class="divider"></div><button id="reset" class="full">パラメータを初期化</button></aside></div>
+<script defer src="./js/registry.js"></script>
+<script defer src="./js/techniques/01-form.js"></script>
+<script defer src="./js/techniques/02-physics.js"></script>
+<script defer src="./js/techniques/03-time.js"></script>
+<script defer src="./js/techniques/04-generative.js"></script>
+<script defer src="./js/techniques/05-optics.js"></script>
+<script defer src="./js/techniques/06-space.js"></script>
+<script defer src="./js/techniques/07-relationship.js"></script>
+<script defer src="./js/techniques/08-interaction.js"></script>
+<script defer src="./js/techniques/09-material.js"></script>
+<script defer src="./js/techniques/10-typography.js"></script>
+<script defer src="./js/techniques/11-perception.js"></script>
+<script defer src="./js/techniques/12-information.js"></script>
+<script defer src="./js/techniques/13-reading.js"></script>
+<script defer src="./js/techniques/14-math-transform.js"></script>
+<script defer src="./js/techniques/15-print-drawing.js"></script>
+<script defer src="./js/techniques/16-city-architecture.js"></script>
+<script defer src="./js/techniques/17-landscape.js"></script>
+<script defer src="./js/techniques/18-biology.js"></script>
+<script defer src="./js/techniques/19-signal.js"></script>
+<script defer src="./js/techniques/20-time-memory.js"></script>
+<script defer src="./js/techniques/21-editorial.js"></script>
+<script defer src="./js/techniques/22-astronomy.js"></script>
+<script defer src="./js/techniques/23-materials-processing.js"></script>
+<script defer src="./js/techniques/24-film-stage.js"></script>
+<script defer src="./js/techniques/25-geometry-topology.js"></script>
+<script defer src="./js/techniques/26-geology.js"></script>
+<script defer src="./js/gif.js"></script>
+<script defer src="./js/app.js"></script>
+</body></html>

@@ -1,0 +1,8 @@
+import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
+import {resolve,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),docs=resolve(root,'docs');
+let html=readFileSync(resolve(docs,'index.html'),'utf8');
+html=html.replace(/<link rel="stylesheet" href="\.\/([^"]+)">/g,(_,f)=>'<style>\n'+readFileSync(resolve(docs,f),'utf8')+'\n</style>');
+html=html.replace(/<script defer src="\.\/([^"]+)"><\/script>/g,(_,f)=>'<script>\n'+readFileSync(resolve(docs,f),'utf8').replace(/<\/script/gi,'<\\/script')+'\n</script>');
+mkdirSync(resolve(root,'dist'),{recursive:true});writeFileSync(resolve(root,'dist/TypographyLab.html'),html);console.log('dist/TypographyLab.html');
