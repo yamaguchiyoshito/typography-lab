@@ -98,11 +98,13 @@ function compositionEvolutionCandidates(parent,{distance='medium',colors=false,p
  let failedSlot=0;const out=[],seen=new Set([compositionRecipeSignature(parent)]),range=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
  for(let attempt=0;out.length<count&&attempt<500;attempt++){
   const rng=compositionRng(seed,attempt),pick=a=>a[Math.floor(rng()*a.length)],r=copy(parent),slot=out.length;
-  let label='質感・動き',kind=distance==='near'?'local':distance==='wide'?(slot%3===2?'base':'all'):['local','operator','order','local','operator','local'][slot%6];
+  let label='質感・動き',kind=distance==='near'?'local':distance==='wide'?(slot%3===2?'base':'all'):['local','operator','order','local','operator','base-only'][slot%6];
   if(colors&&slot%3===2&&palettes.length&&failedSlot<8)kind='palette';if(failedSlot>=8)kind='local';
   let result=r;
   if(kind==='palette'){
    const p=pick(palettes.filter(([,f,b])=>f!==r.ink||b!==r.bg));if(!p){failedSlot++;continue;}[,r.ink,r.bg]=p;label='配色';
+  }else if(kind==='base-only'){
+   const choices=compositionCuratedBases.filter(i=>i<modes.length&&i!==r.stages[0].tech);if(choices.length){r.stages[0].tech=pick(choices);label='ベース技法'}else kind='local';
   }else if(kind==='all'||kind==='base'){
    result=randomizeComposition(r,{kind:'all',count:Math.max(1,r.stages.length-1),base:kind==='base'?'curated':'keep'},seed,attempt);
    label=kind==='base'?'ベースと組合せ':'新しい組合せ';
