@@ -32,6 +32,12 @@ $('customFont').addEventListener('change',async e=>{
 });
 for(const id of ['word','font','weight','size'])$(id).addEventListener('input',()=>{dirty=true;updateVals()});$('speed').oninput=updateVals;
 $('save').onclick=()=>{render();canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Typography-'+String(mode+1).padStart(2,'0')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)},'image/png')};
+// Independent layout axes; changing either never changes the chosen effect.
+fillPresetSelect($('typographyPreset'),typographyPresets);fillPresetSelect($('layoutPreset'),layoutPresets);
+function setArrangement(type,layout){typographyMode=validPreset(typographyPresets,type);layoutMode=validPreset(layoutPresets,layout);$('typographyPreset').value=typographyMode;$('layoutPreset').value=layoutMode}
+function changeArrangement(){setArrangement($('typographyPreset').value,$('layoutPreset').value);if(!playing)render();syncShareUrl()}
+for(const id of ['typographyPreset','layoutPreset'])$(id).onchange=changeArrangement;
+function nextArrangement(id){if(gifExporting)return;const el=$(id);el.selectedIndex=(el.selectedIndex+1)%el.options.length;changeArrangement();showShareFeedback((id==='typographyPreset'?'文字組み：':'レイアウト：')+el.selectedOptions[0].textContent)}
 // Native fullscreen where supported; CSS viewport fallback for restricted browsers.
 const fullBtn=$('fullscreenToggle');let fullFallback=false,fullTimer=null,fontNoticeTimer=null;
 const isStageFull=()=>document.fullscreenElement===stage||fullFallback;
@@ -73,9 +79,9 @@ document.addEventListener('fullscreenchange',syncFullscreen);
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&fullFallback){fullFallback=false;syncFullscreen();return}
  if(!isStageFull()||e.defaultPrevented)return;
- if((e.key==='ArrowLeft'||e.key==='ArrowRight'||e.key.toLowerCase()==='f')&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.target?.matches?.('input, textarea, select, [contenteditable="true"]')){
+ if((e.key==='ArrowLeft'||e.key==='ArrowRight'||['f','t','l'].includes(e.key.toLowerCase()))&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.target?.matches?.('input, textarea, select, [contenteditable="true"]')){
   e.preventDefault();
-  if(e.key.toLowerCase()==='f')nextFont();else stepFullTechnique(e.key==='ArrowLeft'?-1:1);
+  if(e.key.toLowerCase()==='f')nextFont();else if(e.key.toLowerCase()==='t')nextArrangement('typographyPreset');else if(e.key.toLowerCase()==='l')nextArrangement('layoutPreset');else stepFullTechnique(e.key==='ArrowLeft'?-1:1);
   // Keep an already-hidden toolbar hidden so keyboard browsing is screenshot-ready.
   if(!stage.classList.contains('controls-faded'))revealFullControl();return;
  }
@@ -84,6 +90,7 @@ document.addEventListener('keydown',e=>{
 for(const event of ['pointermove','pointerdown','touchstart']) stage.addEventListener(event,revealFullControl,{passive:true});
 fullBtn.addEventListener('focus',revealFullControl);
 $('fsFont').onclick=()=>{nextFont();revealFullControl()};$('fsFont').addEventListener('focus',revealFullControl);
+for(const [id,select] of [['fsTypography','typographyPreset'],['fsLayout','layoutPreset']]){$(id).onclick=()=>{nextArrangement(select);revealFullControl()};$(id).addEventListener('focus',revealFullControl)}
 const fullActions={fsShare:'shareUrl',fsRandom:'random',fsPlay:'play',fsRestart:'restart',fsExit:'fullscreenToggle'};
 function syncFullPlay(){const btn=$('fsPlay'),label=playing?'一時停止':'再生';btn.setAttribute('aria-label',label);btn.title=label;btn.querySelector('path').setAttribute('d',playing?'M9 5v14M15 5v14':'M8 5l12 7-12 7z')}
 for(const [id,targetId] of Object.entries(fullActions)){const btn=$(id);btn.onclick=()=>{$(targetId).click();syncFullPlay();revealFullControl()};btn.addEventListener('focus',revealFullControl)}
@@ -98,7 +105,7 @@ if(thumbMode){
   const validColor=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v);
   $('word').value=typeof e.data.text==='string'?e.data.text.slice(0,32):'文字表現';
   $('ink').value=validColor(e.data.ink)?e.data.ink:'#efe8c9';$('bg').value=validColor(e.data.bg)?e.data.bg:'#161b19';
-  mode=id-1;t=.8;seed=321;values[mode]=defaults[mode].slice();dirty=true;render();const width=e.data.previewWidth===640?640:320;if(previewCanvas.width!==width){previewCanvas.width=width;previewCanvas.height=width*5/8}previewContext.drawImage(canvas,0,0,previewCanvas.width,previewCanvas.height);parent.postMessage({type:'typography-preview-result',id,requestId,image:previewCanvas.toDataURL('image/webp',.82)},origin)}catch(err){parent.postMessage({type:'typography-preview-result',id,requestId,error:true},origin)}
+  setArrangement(e.data.typography,e.data.layout);mode=id-1;t=.8;seed=321;values[mode]=defaults[mode].slice();dirty=true;render();const width=e.data.previewWidth===640?640:320;if(previewCanvas.width!==width){previewCanvas.width=width;previewCanvas.height=width*5/8}previewContext.drawImage(canvas,0,0,previewCanvas.width,previewCanvas.height);parent.postMessage({type:'typography-preview-result',id,requestId,image:previewCanvas.toDataURL('image/webp',.82)},origin)}catch(err){parent.postMessage({type:'typography-preview-result',id,requestId,error:true},origin)}
  });
  parent.postMessage({type:'typography-preview-ready'},origin);
 }else{
@@ -112,10 +119,6 @@ if(thumbMode){
  $('shareUrl').onclick=copyShareUrl;
  requestAnimationFrame(frame);
 }
-
-const compositionLink=$('compositionLink');
-compositionLink?.addEventListener('click',()=>{compositionLink.href='./composition.html?'+new URLSearchParams({tech:mode+1,text:word(),ink:ink(),bg:bg(),font:$('font').value,weight:$('weight').value,size:$('size').value,a:values[mode][0],b:values[mode][1]})});
-
 
 // URL state v1. Keep text and settings in the fragment so only the technique ID
 // is sent in the initial HTTP request. Read query parameters too for hand-written
@@ -133,7 +136,7 @@ function shareNumber(params,key,min,max,fallback,integer=true){
  return Math.min(max,Math.max(min,integer?Math.round(n):n));
 }
 function restoreShareUrl(){
- const p=shareParams(),rawId=p.get('tech'),id=Number(rawId);
+ const p=shareParams();setArrangement(p.get('typography'),p.get('layout'));const rawId=p.get('tech'),id=Number(rawId);
  const chosen=Number.isInteger(id)&&id>=1&&id<=modes.length?id-1:0;
  const limit=s=>Array.from(s).slice(0,32).join('');
  const select=(key,fallback)=>{const el=$(key),wanted=p.get(key);el.value=[...el.options].some(o=>o.id!=='customFontOption'&&o.value===wanted)?wanted:fallback};
@@ -158,7 +161,7 @@ function makeShareUrl(){
   v:'1',text:$('word').value,a:values[mode][0],b:values[mode][1],
   ink:ink(),bg:bg(),font:fontOption?.id==='customFontOption'?'sans-serif':$('font').value,
   weight:$('weight').value,size:$('size').value,speed:$('speed').value,
-  seed,target:targetWord,play:playing?'1':'0',time:Number(t.toFixed(6))
+  seed,target:targetWord,typography:typographyMode,layout:layoutMode,play:playing?'1':'0',time:Number(t.toFixed(6))
  }).toString();
  return url.href;
 }

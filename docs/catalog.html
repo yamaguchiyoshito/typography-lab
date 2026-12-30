@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Typography Lab — 技法索引</title><link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="stylesheet" href="./css/catalog.css?v=1000e"><link rel="stylesheet" href="./css/site-header.css?v=2"></head>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Typography Lab — 技法索引</title><link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="stylesheet" href="./css/catalog.css?v=layout1"><link rel="stylesheet" href="./css/site-header.css?v=2"></head>
 <body>
 <header class="site-header"><span class="site-brand">Typography Lab.</span></header>
 <main>
 <div class="site-page-heading"><h1>表現技法の索引</h1><span id="overviewStats" class="catalog-stats"></span></div>
 
-<section class="browse" aria-label="技法一覧">
+<div class="axis-tabs" role="group" aria-label="技法の種類"><button data-axis="effect" aria-pressed="true">文字表現</button><button data-axis="typography" aria-pressed="false">文字組み</button><button data-axis="layout" aria-pressed="false">レイアウト</button></div><section class="browse" aria-label="技法一覧">
 <div class="filters"><label class="search-field">キーワード<input type="search" id="query" placeholder="技法名・説明・番号・パラメータ・タグ" autocomplete="off"></label><label>カテゴリ<select id="category"><option value="">すべて</option></select></label><label>並び順<select id="sort"><option value="category">カテゴリ順</option><option value="number">番号順</option><option value="newest">追加順（新しい順）</option><option value="name">名称順</option></select></label></div>
 <div class="tags-wrap"><div class="tag-label">横断タグ <span>複数選択で絞り込み</span></div><div id="tags" class="tags" aria-label="タグで絞り込み"></div></div>
 <div class="result-head"><p id="resultCount" role="status"></p><button type="button" id="clear">絞り込みを解除</button><div class="view-switch" role="group" aria-label="一覧の表示形式"><button type="button" data-view="grid" aria-pressed="true">カード</button><button type="button" data-view="list" aria-pressed="false">リスト</button></div></div>
@@ -68,8 +68,8 @@
 <script defer src="./js/techniques/52-layered-scenes.js?v=1260a"></script>
 <script defer src="./js/techniques/53-observation.js?v=1284a"></script>
 <script defer src="./js/techniques/54-textile.js?v=1284a"></script>
-<script defer src="./js/techniques/55-exposure.js?v=1284a"></script>
+<script defer src="./js/techniques/55-exposure.js?v=layout1"></script>
 <!-- END TECHNIQUE SCRIPTS -->
-<script defer src="./js/catalog.js?v=1260a"></script>
+<script defer src="./js/layout-presets.js?v=1"></script><script defer src="./js/catalog.js?v=layout1"></script>
 </body></html>
 

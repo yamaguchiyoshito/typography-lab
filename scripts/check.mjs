@@ -11,27 +11,27 @@ const techniques=files.filter(f=>f.startsWith('js/techniques/'));
 assert.deepEqual([...techniques].sort(),readdirSync(resolve(docs,'js/techniques')).filter(f=>f.endsWith('.js')).map(f=>'js/techniques/'+f).sort());
 const catalog=readFileSync(resolve(docs,"catalog.html"),"utf8");
 const catalogFiles=[...catalog.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
-assert.deepEqual(catalogFiles,["js/registry.js",...techniques,"js/catalog.js"],"Run npm run catalog:sync after adding techniques");
+assert.deepEqual(catalogFiles,["js/registry.js",...techniques,"js/layout-presets.js","js/catalog.js"],"Run npm run catalog:sync after adding techniques");
 const explorer=readFileSync(resolve(docs,"explore.html"),"utf8");
 const explorerFiles=[...explorer.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
-assert.deepEqual(explorerFiles,["js/registry.js",...techniques,"js/palettes.js","js/explore.js"],"Run npm run catalog:sync after adding techniques");
+assert.deepEqual(explorerFiles,["js/registry.js",...techniques,"js/palettes.js","js/layout-presets.js","js/explore.js"],"Run npm run catalog:sync after adding techniques");
 const home=readFileSync(resolve(docs,"index.html"),"utf8");
 const homeFiles=[...home.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
 assert.deepEqual(homeFiles,["js/registry.js",...techniques,"js/home.js"],"Run npm run catalog:sync after adding techniques");
 const scope=vm.createContext({});
 for(const f of files){const source=readFileSync(resolve(docs,f),'utf8');const script=new vm.Script(source,{filename:f});if(f==='js/registry.js'||f.startsWith('js/techniques/'))script.runInContext(scope)}
 const count=vm.runInContext('validateRegistry(); modes.length',scope);
-assert(count===1284);
+assert(count===1285);
 const expectedNew=[20,16,16,16,16,12,8];
 assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(Object.values(modes.slice(1096,1200).reduce((a,m)=>(a[m[1]]=(a[m[1]]||0)+1,a),{})))",scope)),expectedNew);
 assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(Object.values(modes.slice(1200,1260).reduce((a,m)=>(a[m[1]]=(a[m[1]]||0)+1,a),{})))",scope)),[10,10,10,10,10,10]);
-assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(Object.values(modes.slice(1260).reduce((a,m)=>(a[m[1]]=(a[m[1]]||0)+1,a),{})))",scope)),[8,8,8]);
+assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(Object.values(modes.slice(1260,1284).reduce((a,m)=>(a[m[1]]=(a[m[1]]||0)+1,a),{})))",scope)),[8,8,8]);
 console.log('Registry valid:',count,'techniques in',techniques.length,'files');
 
 const composition=readFileSync(resolve(docs,'composition.html'),'utf8');
 const compositionFiles=[...composition.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
 assert.deepEqual(compositionFiles,["js/registry.js",...techniques,"js/palettes.js","js/gif.js","js/renderer.js","js/composition-engine.js","js/composition-recipes.js","js/composition-source.js","js/composition.js"]);
-assert(files.includes('js/renderer.js'));
+assert(files.includes('js/renderer.js'));assert(files.includes('js/layout-engine.js'));assert(files.includes('js/layout-presets.js'));
 // Classic scripts share a single global lexical scope in the browser.
 const gallery=readFileSync(resolve(docs,"composition-gallery.html"),"utf8");
 const galleryFiles=[...gallery.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
@@ -53,7 +53,7 @@ for(const [i,file] of publicPages.entries()){
  assert(header.includes('>Typography Lab.</a>'),file+' has exact brand');
  const nav=header.match(/<nav class="site-nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
  const links=[...nav.matchAll(/<a href="\.\/([^"?]+)(?:\?[^"]*)?"[^>]*>([^<]+)<\/a>/g)];
- const visibleCount=i===0?3:5;
+ const visibleCount=i<4?3:5;
  assert.deepEqual(links.map(x=>x[1]),publicPages.slice(1,1+visibleCount));
  assert.deepEqual(links.map(x=>x[2]),navLabels.slice(0,visibleCount));
  assert.equal((header.match(/aria-current="page"/g)||[]).length,1);

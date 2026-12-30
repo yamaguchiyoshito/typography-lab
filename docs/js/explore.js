@@ -1,6 +1,8 @@
 validateRegistry();
 const $=id=>document.getElementById(id),all=modes.map((m,i)=>({id:i+1,name:m[0],category:m[1]})),cats=[...new Set(all.map(x=>x.category))],palettes=paletteGroups.flatMap(([group,rows])=>rows.map(([name,ink,bg])=>({group,name,ink,bg})));
-const featured=[1,74,299,418,732,854,871,901,926,951,976,1000,1201,1211,1221,1231,1241,1251,1261,1264,1269,1273,1277,1284].filter(id=>id<=all.length),batchSize=24;
+const featured=[1285,1,74,299,418,732,854,871,901,926,951,976,1000,1201,1211,1221,1231,1241,1251,1261,1264,1269,1273,1277,1284].filter(id=>id<=all.length),batchSize=24;
+fillPresetSelect($('typographyPreset'),typographyPresets);fillPresetSelect($('layoutPreset'),layoutPresets);
+for(const id of ['typographyPreset','layoutPreset'])$(id).onchange=()=>{render();syncGalleryUrl()};
 let palette=palettes[0],shown=0,order=[],debounce,shareFeedbackTimer,restoringShare=false;
 const colorKey=p=>p.ink+'|'+p.bg;
 function appendOption(select,value,name){let o=document.createElement('option');o.value=value;o.textContent=name;select.append(o)}
@@ -36,11 +38,11 @@ const cache=new Map(),queue=new Map();let frame=null,ready=false,busy=null,timer
 const origin=location.protocol==='file:'?'*':location.origin;
 function createFrame(){if(frame)return;frame=document.createElement('iframe');frame.className='preview-frame';frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.title='組合せ描画';frame.src='./lab.html?thumbnail=1&v='+modes.length+'b';document.body.append(frame)}
 function setImage(el,src){if(!el||!src)return;let node=el.querySelector('.preview');if(node?.tagName==='IMG')return;let im=document.createElement('img');im.className='preview';im.alt=el.getAttribute('aria-label')+'のプレビュー';im.src=src;node.replaceWith(im)}
-function pump(){if(!ready||busy)return;for(let [key,job] of queue){queue.delete(key);if(cache.has(key))continue;busy={key,id:++requestId};frame.contentWindow.postMessage({type:'typography-preview',id:job.id,text:job.text,ink:job.ink,bg:job.bg,previewWidth:640,requestId:busy.id},origin);timer=setTimeout(()=>{busy=null;pump()},10000);return}}
+function pump(){if(!ready||busy)return;for(let [key,job] of queue){queue.delete(key);if(cache.has(key))continue;busy={key,id:++requestId};frame.contentWindow.postMessage({type:'typography-preview',id:job.id,text:job.text,ink:job.ink,bg:job.bg,previewWidth:640,typography:job.typography,layout:job.layout,requestId:busy.id},origin);timer=setTimeout(()=>{busy=null;pump()},10000);return}}
 const jobs=new Map();
 const observer=new IntersectionObserver(rows=>{for(let r of rows){if(!r.isIntersecting)continue;observer.unobserve(r.target);let key=r.target.dataset.key;if(cache.has(key))setImage(r.target,cache.get(key));else if(jobs.has(key))queue.set(key,jobs.get(key))}if(queue.size){createFrame();pump()}},{rootMargin:'300px'});
 window.addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow||(location.protocol!=='file:'&&e.origin!==location.origin))return;if(e.data?.type==='typography-preview-ready'){ready=true;pump();return}if(e.data?.type!=='typography-preview-result'||!busy||e.data.requestId!==busy.id)return;clearTimeout(timer);let key=busy.key;busy=null;if(typeof e.data.image==='string'&&/^data:image\/(webp|png);base64,/.test(e.data.image)){cache.set(key,e.data.image);if(cache.size>120)cache.delete(cache.keys().next().value);for(let el of document.querySelectorAll('.combination'))if(el.dataset.key===key)setImage(el,e.data.image)}pump()});
-function tile(id,text,p){let job={id,text,ink:p.ink,bg:p.bg},key=JSON.stringify(job),a=document.createElement('a');a.className='combination';a.dataset.key=key;a.setAttribute('aria-label',all[id-1].name+' / '+text+' / '+p.name);a.href='./lab.html?tech='+id+'#'+new URLSearchParams({text,ink:p.ink,bg:p.bg}).toString();a.target='typography-lab-preview';const preview=document.createElement('div');preview.className='preview';preview.style.backgroundColor=p.bg;preview.style.color=p.ink;preview.textContent=text;let cap=document.createElement('div');cap.className='tile-caption';let strong=document.createElement('strong');strong.textContent=all[id-1].name.replace(/^文字の/,'');let number=document.createElement('span');number.textContent=String(id).padStart(3,'0');cap.append(strong,number);a.append(preview,cap);jobs.set(key,job);if(cache.has(key))setImage(a,cache.get(key));return a}
+function tile(id,text,p){let typography=$('typographyPreset').value,layout=$('layoutPreset').value,job={id,text,ink:p.ink,bg:p.bg,typography,layout},key=JSON.stringify(job),a=document.createElement('a');a.className='combination';a.dataset.key=key;a.setAttribute('aria-label',all[id-1].name+' / '+text+' / '+p.name);a.href='./lab.html?tech='+id+'#'+new URLSearchParams({text,ink:p.ink,bg:p.bg,typography,layout}).toString();a.target='typography-lab-preview';const preview=document.createElement('div');preview.className='preview';preview.style.backgroundColor=p.bg;preview.style.color=p.ink;preview.textContent=text;let cap=document.createElement('div');cap.className='tile-caption';let strong=document.createElement('strong');strong.textContent=all[id-1].name.replace(/^文字の/,'');let number=document.createElement('span');number.textContent=String(id).padStart(3,'0');cap.append(strong,number);a.append(preview,cap);jobs.set(key,job);if(cache.has(key))setImage(a,cache.get(key));return a}
 function updateCount(){$('resultCount').textContent=shown+' / '+order.length;$('loadMore').hidden=shown>=order.length}
 function appendTiles(ids){const root=$('gallery'),text=displayText(),cards=ids.map(id=>tile(id,text,palette));root.append(...cards);for(let card of cards)if(!cache.has(card.dataset.key))observer.observe(card)}
 function render(){observer.disconnect();queue.clear();jobs.clear();$('gallery').replaceChildren();appendTiles(order.slice(0,shown));updateCount();scheduleMore()}
@@ -67,6 +69,7 @@ function restoreGalleryUrl(){
  clearTimeout(debounce);restoringShare=true;
  const p=new URLSearchParams(location.search);
  for(const [k,v] of new URLSearchParams(location.hash.slice(1)))p.set(k,v);
+ $('typographyPreset').value=validPreset(typographyPresets,p.get('typography'));$('layoutPreset').value=validPreset(layoutPresets,p.get('layout'));
  $('textInput').value=Array.from(p.get('text')??'認識のかたち').slice(0,32).join('');
  const color=(key,fallback)=>/^#[0-9a-f]{6}$/i.test(p.get(key)??'')?p.get(key).toLowerCase():fallback;
  const ink=color('ink',palettes[0].ink),bg=color('bg',palettes[0].bg);
@@ -75,8 +78,8 @@ function restoreGalleryUrl(){
 }
 function syncGalleryUrl(){
  const url=new URL(location.href);
- for(const key of ['text','ink','bg'])url.searchParams.delete(key);
- url.hash=new URLSearchParams({text:displayText(),ink:palette.ink,bg:palette.bg}).toString();
+ for(const key of ['text','ink','bg','typography','layout'])url.searchParams.delete(key);
+ url.hash=new URLSearchParams({text:displayText(),ink:palette.ink,bg:palette.bg,typography:$('typographyPreset').value,layout:$('layoutPreset').value}).toString();
  if(!restoringShare)try{if(url.href!==location.href)history.replaceState(history.state,'',url.href)}catch{}
  return url.href;
 }

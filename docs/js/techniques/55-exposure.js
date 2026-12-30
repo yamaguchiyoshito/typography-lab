@@ -26,3 +26,6 @@ registerTechniques(specs.map((s,i)=>[1276+i,'文字の'+s[0],'露光・残像',s
  ctx.restore();
 });
 })();
+
+// Neutral source for studying typography and layout without a decorative effect.
+registerTechniques([[1284,'文字の原形（無加工）','形態','書体そのものを表示し、文字組みとレイアウトの基準にする。','字形倍率','不透明度','文字マスクを加工せず描画する。']],function(a,b,CX,CY){whole(CX,CY,.5+a,0,.2+.8*b)});
