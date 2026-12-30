@@ -3,7 +3,7 @@ const ge=id=>document.getElementById(id), galleryFontValues=[...ge('font').optio
 const galleryNormalize=r=>normalizeRecipe(r,galleryFontValues);
 const goptions=(node,rows)=>node.replaceChildren(...rows.map(([v,n])=>{let o=document.createElement('option');o.value=v;o.textContent=n;return o}));
 const gnotice=message=>{ge('galleryNotice').textContent=message;clearTimeout(gnoticeTimer);gnoticeTimer=setTimeout(()=>ge('galleryNotice').textContent='',3500)};
-let evolutionMode=false,evoStates=[],evoCursor=-1,evoSeed=321,evoRoots=[],previousGeneration=null,gnoticeTimer=0,group='all',generated=[],basis=copy(presets[0]),customBasis=null,activeGeneration=null,gpuGallery=null,rendering=false,epoch=0,renderQueue=[],galleryObserver=null;
+let evoPicking=false,evolutionMode=false,evoStates=[],evoCursor=-1,evoSeed=321,evoRoots=[],previousGeneration=null,gnoticeTimer=0,group='all',generated=[],basis=copy(presets[0]),customBasis=null,activeGeneration=null,gpuGallery=null,rendering=false,epoch=0,renderQueue=[],galleryObserver=null;
 const previewCache=new Map(), MAX_GENERATED=240, gwait=()=>new Promise(r=>setTimeout(r,0));
 const recipeSignature=compositionRecipeSignature;
 function savedRecipes(){return getFavorites().flatMap(raw=>{try{return [galleryNormalize(raw)]}catch{return []}})}
@@ -89,7 +89,7 @@ const currentCards=new Map();
 function buildCard(row,favoriteKeys,time){
  const r=row.r,card=document.createElement('article');card.className='recipe-card';card.dataset.key=row.key;
  const art=document.createElement('a');art.className='recipe-art';art.href=recipeHref(r);art.target='_blank';art.rel='noopener';art.setAttribute('aria-label',r.name+'を合成実験室で開く');art.style.background=r.bg;art.style.color=r.ink;
- const loading=document.createElement('span');loading.className='pending';loading.textContent='描画待ち';art.append(loading);
+ const loading=document.createElement('span');loading.className='pending';loading.textContent='画像を作成中…';art.append(loading);
  const content=document.createElement('div');content.className='recipe-content';const head=document.createElement('div');head.className='recipe-title';const name=document.createElement('h3');name.textContent=r.name;const badge=document.createElement('small');badge.textContent=(row.kind==='sample'?'サンプル':row.kind==='favorite'?'お気に入り':'生成')+' · '+r.stages.length+'段';head.append(name,badge);
  const pipeline=document.createElement('div');pipeline.className='pipeline';r.stages.forEach((s,i)=>{if(i){let arrow=document.createElement('i');arrow.textContent='→';pipeline.append(arrow)}let label=document.createElement('span');label.className=(i===0?'base':'')+(!s.enabled?' off':'');label.textContent=stageName(s)+(s.op==='layer'?'（レイヤー）':'');label.title='a '+s.a+' / b '+s.b+' / 強度 '+s.strength;pipeline.append(label)});
  const actions=document.createElement('div');actions.className='card-actions';const edit=document.createElement('a');edit.textContent='編集 ↗';edit.href=art.href;edit.target='_blank';edit.rel='noopener';
@@ -102,7 +102,7 @@ function buildCard(row,favoriteKeys,time){
  return card;
 }
 function applyPreview(job,data){
- const img=document.createElement('img');img.alt=job.r.name+'の合成描画';img.src=data;job.art.replaceChildren(img);if(job.art.tagName==='BUTTON')job.art.disabled=false;job.card.dataset.rendered='true';job.done=true;
+ const img=document.createElement('img');img.alt=job.r.name+'の合成描画';img.src=data;job.art.replaceChildren(img);if(job.art.tagName==='BUTTON')job.art.disabled=false;const choose=job.card.querySelector('.evo-select');if(choose)choose.disabled=false;job.card.dataset.rendered='true';job.done=true;
 }
 function progress(){const cards=[...currentCards.values()];ge('renderCount').textContent=cards.length?'描画 '+cards.filter(x=>x.done&&!x.error).length+' / '+cards.length+(cards.some(x=>x.error)?' · エラー '+cards.filter(x=>x.error).length:''):''}
 function evoCurrent(){return evoStates[evoCursor]}
@@ -116,7 +116,7 @@ function evoRootsRefresh(){
  const at=evoRoots.findIndex(r=>current&&recipeSignature(r)===recipeSignature(current));ge('evoStart').value=String(Math.max(at,0));
 }
 function evoStartFrom(parent){
- evoStates=[evoBuild(parent)];evoCursor=0;evoRootsRefresh();renderGallery();
+ evoPicking=false;evoStates=[evoBuild(parent)];evoCursor=0;evoRootsRefresh();renderGallery();focusEvoAction();
 }
 function evoChoose(i){
  const state=evoCurrent(),candidate=state?.candidates[i];if(!candidate)return;
@@ -124,8 +124,9 @@ function evoChoose(i){
  evoStates.splice(evoCursor+1);evoStates.push(evoBuild(next,state.distance,state.colors));evoCursor++;
  // Keep recent history bounded without losing the current branch.
  if(evoStates.length>40){evoStates.shift();evoCursor--}
- evoRootsRefresh();renderGallery();
+ evoRootsRefresh();renderGallery();focusEvoAction();
 }
+function focusEvoAction(){const h=ge('evoActionTitle');h.focus({preventScroll:true});if(h.getBoundingClientRect().top<0)window.scrollTo({top:0,behavior:'instant'})}
 function evoUpdate(distance,colors,parent=evoCurrent().parent){
  evoStates.splice(evoCursor+1);evoStates[evoCursor]=evoBuild(parent,distance,colors);renderGallery();
 }
@@ -134,34 +135,43 @@ function switchEvolution(on,parent=null){
  ge('modeEvolution').setAttribute('aria-pressed',String(on));ge('modeGallery').setAttribute('aria-pressed',String(!on));
  document.querySelector('.generator').hidden=on;document.querySelector('.gallery-toolbar').hidden=on;ge('evolutionControls').hidden=!on;ge('evoParent').hidden=!on;ge('evoCandidateHeading').hidden=!on;
  const url=new URL(location.href);if(on)url.searchParams.set('mode','evolve');else url.searchParams.delete('mode');try{history.replaceState(null,'',url.href)}catch{}
- if(on&&(parent||!evoCurrent()))evoStartFrom(parent||configSnapshot().ref);else renderGallery();
+ if(on&&parent)evoStartFrom(parent);else {if(on&&!evoCurrent())evoPicking=true;renderGallery()}
 }
 function syncEvoUI(){
  const state=evoCurrent();if(!state)return;
  for(const b of document.querySelectorAll('[data-distance]'))b.setAttribute('aria-pressed',String(b.dataset.distance===state.distance));
  ge('evoTime').value=ge('previewTime').value;ge('evoColors').checked=state.colors;ge('evoText').value=state.parent.text;
  ge('evoBack').disabled=evoCursor===0;ge('evoForward').disabled=evoCursor>=evoStates.length-1;
- ge('evoStatus').textContent='世代 '+(evoCursor+1)+' · 好きな候補の画像を選ぶと、その表現から次の候補が生まれます。';
+ ge('evoActionTitle').textContent='次に好きな画像を1枚選んでください。';ge('evoStatus').textContent='選択 '+(evoCursor+1)+'回目 · 選んだ画像から、新しい6枚が作られます。';
  const trail=ge('evoTrail');trail.replaceChildren();
  evoStates.forEach((v,i)=>{if(i){const arrow=document.createElement('span');arrow.textContent='›';trail.append(arrow)}const b=document.createElement('button');b.textContent=String(i+1);b.title=v.parent.name;b.setAttribute('aria-label','世代 '+(i+1)+'：'+v.parent.name);b.setAttribute('aria-pressed',String(i===evoCursor));b.onclick=()=>{evoCursor=i;evoRootsRefresh();renderGallery()};trail.append(b)});
 }
-function buildEvoCard(r,key,label,isParent,favKeys,time,index){
+function buildEvoCard(r,key,label,isParent,favKeys,time,index,isStarter=false){
  const card=document.createElement('article');card.className='recipe-card evo-card'+(isParent?' evo-parent-card':'');card.dataset.key=key;
  const art=document.createElement(isParent?'a':'button');art.className='recipe-art';art.style.background=r.bg;art.style.color=r.ink;art.style.setProperty('--art-bg',r.bg);
  if(isParent){art.href=recipeHref(r);art.target='_blank';art.rel='noopener';art.setAttribute('aria-label','現在の表現を編集')}
- else{art.type='button';art.disabled=true;art.setAttribute('aria-label','候補 '+(index+1)+' を選ぶ：'+label);art.onclick=()=>evoChoose(index)}
- const loading=document.createElement('span');loading.className='pending';loading.textContent='描画待ち';art.append(loading);
+ else{art.type='button';art.disabled=true;art.setAttribute('aria-label','候補 '+(index+1)+' を選ぶ：'+label);art.onclick=()=>isStarter?evoStartFrom(r):evoChoose(index)}
+ const loading=document.createElement('span');loading.className='pending';loading.textContent='画像を作成中…';art.append(loading);
  const content=document.createElement('div');content.className='recipe-content';
  const title=document.createElement('div');title.className='recipe-title';const h=document.createElement('h3');h.textContent=isParent?r.name:label;title.append(h);
- const small=document.createElement('small');small.textContent=isParent?'現在の表現':String(index+1).padStart(2,'0');title.append(small);content.append(title);
+ const small=document.createElement('small');small.textContent=isParent?'選んだ画像':String(index+1).padStart(2,'0');title.append(small);content.append(title);
  if(isParent){const p=document.createElement('div');p.className='pipeline';for(const s of r.stages){const text=document.createElement('span');text.textContent=stageName(s);p.append(text)}content.append(p)}
+ if(!isParent){const select=document.createElement('button');select.type='button';select.className='evo-select';select.textContent=isStarter?'この画像から始める →':'この画像から次の6枚を作る →';select.disabled=true;select.onclick=()=>isStarter?evoStartFrom(r):evoChoose(index);select.setAttribute('aria-label',(isStarter?'この画像から始める：':'この画像から次の6枚を作る：')+label+' '+(index+1));content.append(select)}
  const actions=document.createElement('div');actions.className='card-actions';const fav=document.createElement('button');const saved=favKeys.has(recipeSignature(r));fav.textContent=saved?'★ 保存済み':'☆ 保存';fav.className=saved?'saved':'';fav.setAttribute('aria-label',(saved?'お気に入り削除：':'お気に入り保存：')+(isParent?'現在の表現':'候補 '+(index+1)));fav.onclick=()=>favoriteAction(r,saved);
- const edit=document.createElement('a');edit.href=recipeHref(r);edit.target='_blank';edit.rel='noopener';edit.textContent='編集 ↗';actions.append(fav,edit);content.append(actions);card.append(art,content);
+ const edit=document.createElement('a');edit.href=recipeHref(r);edit.target='_blank';edit.rel='noopener';edit.textContent='編集 ↗';actions.append(fav,edit);if(!isStarter)content.append(actions);card.append(art,content);
  const cacheKey=recipeSignature(r)+'@'+time;currentCards.set(key,{card,art,r,cacheKey,done:false,error:false});return card;
 }
 function renderEvolution(time,favKeys){
+ document.body.classList.toggle('evo-picking',evoPicking);
+ ge('evoWelcome').hidden=!evoPicking;ge('evoResume').hidden=!evoCurrent();ge('evoRestartWarning').hidden=!evoCurrent();
+ ge('evolutionControls').hidden=evoPicking;ge('evoParent').hidden=evoPicking;ge('evoCandidateHeading').hidden=evoPicking;
+ if(evoPicking){
+  ge('evoParent').replaceChildren();
+  ge('recipeGrid').replaceChildren(...presets.slice(0,6).map((r,i)=>buildEvoCard(r,'starter-'+i,r.name,false,favKeys,time,i,true)));
+  ge('galleryCount').textContent='6枚から選ぶ';ge('galleryEmpty').hidden=true;return;
+ }
  const state=evoCurrent();syncEvoUI();
- const heading=document.createElement('div');heading.className='evo-parent-head';const h=document.createElement('h2');h.textContent='現在の表現';const n=document.createElement('span');n.textContent='世代 '+(evoCursor+1);heading.append(h,n);
+ const heading=document.createElement('div');heading.className='evo-parent-head';const h=document.createElement('h2');h.textContent='あなたが選んだ画像';const n=document.createElement('span');n.textContent='選択 '+(evoCursor+1)+'回目';heading.append(h,n);
  ge('evoParent').replaceChildren(heading,buildEvoCard(state.parent,'evo-parent','',true,favKeys,time,-1));
  ge('recipeGrid').replaceChildren(...state.candidates.map((v,i)=>buildEvoCard(v.recipe,'evo-'+i,v.label,false,favKeys,time,i)));
  ge('galleryCount').textContent=state.candidates.length+' 候補';ge('galleryEmpty').hidden=true;
@@ -169,7 +179,7 @@ function renderEvolution(time,favKeys){
 function renderGallery(){
  epoch++;renderQueue=[];if(galleryObserver)galleryObserver.disconnect();currentCards.clear();const q=ge('gallerySearch').value.trim().toLowerCase(),time=Number(ge('previewTime').value);
  const rows=allRows().filter(x=>!q||[x.r.name,x.r.text,...x.r.stages.map(stageName)].join(' ').toLowerCase().includes(q)),favKeys=new Set(savedRecipes().map(recipeSignature));
- if(evolutionMode){renderEvolution(time,favKeys)}else{ge('recipeGrid').replaceChildren(...rows.map(row=>buildCard(row,favKeys,time)));ge('galleryCount').textContent=rows.length.toLocaleString()+' レシピ';ge('galleryEmpty').hidden=rows.length!==0;syncBasisCards();}
+ if(evolutionMode){renderEvolution(time,favKeys)}else{document.body.classList.remove('evo-picking');ge('evoWelcome').hidden=true;ge('recipeGrid').replaceChildren(...rows.map(row=>buildCard(row,favKeys,time)));ge('galleryCount').textContent=rows.length.toLocaleString()+' レシピ';ge('galleryEmpty').hidden=rows.length!==0;syncBasisCards();}
  const token=epoch;
  galleryObserver=new IntersectionObserver(entries=>{if(token!==epoch)return;for(const entry of entries){if(!entry.isIntersecting)continue;galleryObserver.unobserve(entry.target);let job=currentCards.get(entry.target.dataset.key);if(!job||job.done)continue;renderQueue.push({...job,ref:job,token,time})}pumpGallery()},{rootMargin:'220px'});
  for(const job of currentCards.values()){let data=previewCache.get(job.cacheKey);if(data)applyPreview(job,data);else galleryObserver.observe(job.card)}progress();
@@ -205,6 +215,7 @@ let debounceGallery=0;ge('gallerySearch').oninput=()=>{clearTimeout(debounceGall
 ge('previewTime').onchange=renderGallery;function syncGalleryColumns(){const max=innerWidth<=520?1:innerWidth<=850?2:innerWidth<=1200?4:6;ge('recipeGrid').style.setProperty('--columns',Math.min(max,Number(ge('galleryColumns').value)))}
 ge('galleryColumns').onchange=syncGalleryColumns;window.addEventListener('resize',syncGalleryColumns);syncGalleryColumns();
 window.addEventListener('storage',e=>{if(e.key===favoriteKey){updateTemplates();renderGallery()}});
+ge('evoRestart').onclick=()=>{evoPicking=true;renderGallery()};ge('evoResume').onclick=()=>{if(evoCurrent()){evoPicking=false;renderGallery()}};
 ge('modeEvolution').onclick=()=>switchEvolution(true);ge('modeGallery').onclick=()=>switchEvolution(false);
 ge('evoStart').onchange=()=>{const r=evoRoots[Number(ge('evoStart').value)];if(r)evoStartFrom(r)};
 ge('evoBack').onclick=()=>{if(evoCursor>0){evoCursor--;evoRootsRefresh();renderGallery()}};
@@ -214,5 +225,5 @@ ge('evoReroll').onclick=()=>evoUpdate(evoCurrent().distance,evoCurrent().colors)
 ge('evoColors').onchange=()=>evoUpdate(evoCurrent().distance,ge('evoColors').checked);
 for(const b of document.querySelectorAll('[data-distance]'))b.onclick=()=>{if(evoCurrent().distance!==b.dataset.distance)evoUpdate(b.dataset.distance,evoCurrent().colors)};
 ge('evoText').onchange=()=>{const r=copy(evoCurrent().parent);r.text=Array.from(ge('evoText').value).slice(0,32).join('');evoUpdate(evoCurrent().distance,evoCurrent().colors,r);evoRootsRefresh()};
-document.addEventListener('keydown',e=>{if(!evolutionMode||e.altKey||e.ctrlKey||e.metaKey||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;const n=Number(e.key);if(n>=1&&n<=6){const b=ge('recipeGrid').querySelectorAll('button.recipe-art')[n-1];if(b&&!b.disabled){e.preventDefault();evoChoose(n-1)}}});
-invalidateGeneration();switchEvolution(new URLSearchParams(location.search).get('mode')==='evolve');
+document.addEventListener('keydown',e=>{if(!evolutionMode||e.altKey||e.ctrlKey||e.metaKey||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;const n=Number(e.key);if(n>=1&&n<=6){const b=ge('recipeGrid').querySelectorAll('button.recipe-art')[n-1];if(b&&!b.disabled){e.preventDefault();b.click()}}});
+invalidateGeneration();switchEvolution(new URLSearchParams(location.search).get('mode')==='evolve',new URLSearchParams(location.search).get('mode')==='evolve'?customBasis:null);
