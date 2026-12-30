@@ -42,7 +42,7 @@ for(const [i,file] of publicPages.entries()){
  const header=page.match(/<header class="site-header">([\s\S]*?)<\/header>/)?.[1];
  assert(header,file+' has shared header');
  assert(header.includes('>Typography Lab.</a>'),file+' has exact brand');
- assert(page.includes('href="./css/site-header.css?v=1"'));
+ assert(page.includes('href="./css/site-header.css?v=2"'));
  const nav=header.match(/<nav class="site-nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
  const links=[...nav.matchAll(/<a href="\.\/([^"?]+)(?:\?[^"]*)?"[^>]*>([^<]+)<\/a>/g)];
  assert.deepEqual(links.map(x=>x[1]),publicPages.slice(1));
@@ -50,4 +50,5 @@ for(const [i,file] of publicPages.entries()){
  assert.equal((header.match(/aria-current="page"/g)||[]).length,1);
  assert(!/[↗→]/.test(header));
 }
+assert.match(readFileSync(resolve(docs,'css/site-header.css'),'utf8'),/\.site-header\s*\{[^}]*justify-content:\s*flex-start;/,'Header must override page-specific navigation alignment');
 console.log('Shared header valid: six public pages');
