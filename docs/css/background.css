@@ -18,8 +18,8 @@
 .background-sliders label{display:grid!important;grid-template-columns:70px 1fr 40px;align-items:center;gap:6px;font-size:11px;color:inherit}
 .background-sliders input{width:100%;min-width:0;margin:0}
 .background-sliders output{text-align:right;font-variant-numeric:tabular-nums}
-.shuffle-targets{grid-template-columns:repeat(6,minmax(40px,1fr))}
-@media(max-width:500px){.background-field{flex-direction:column;align-items:flex-start;gap:3px}.background-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.shuffle-targets{grid-template-columns:repeat(3,1fr)}}
+.shuffle-targets{grid-template-columns:repeat(7,minmax(40px,1fr))}
+@media(max-width:500px){.background-field{flex-direction:column;align-items:flex-start;gap:3px}.background-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.shuffle-targets{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:400px){.stage.is-fullscreen .fullscreen-tools{gap:1px;padding:3px}.fullscreen-tools button{width:24px}.fullscreen-tools #fsShuffleOptions{width:13px}.fullscreen-tools .shuffle-targets button{width:64px}}
 /* The lab's stage canvas is absolutely positioned; picker canvases are not. */
 .background-picker canvas{position:static;inset:auto;pointer-events:none}

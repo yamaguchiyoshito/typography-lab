@@ -1,6 +1,6 @@
 // Selected axes are independent. Keep the original effect-only traversal as the
 // default, and a snapshot history so backward/forward visits replay combinations.
-const shuffleAxes={effect:'文字表現',typography:'文字組み',layout:'レイアウト',font:'フォント',palette:'配色',background:'背景'};
+const shuffleAxes={effect:'文字表現',typography:'文字組み',layout:'レイアウト',font:'フォント',palette:'配色',background:'背景',params:'パラメータ'};
 let fullShuffle=false,shuffleTargets=new Set(['effect']),shuffleBag=[],shuffleHistory=[],shuffleCursor=0;
 function shuffledTechniques(exclude){
  const ids=Array.from({length:modes.length},(_,i)=>i).filter(i=>i!==exclude);
@@ -57,7 +57,20 @@ function stepFullTechnique(direction){
  if(shuffleTargets.has('font'))next.font=shuffleOther([...new Set([...$('font').options].filter(o=>!o.disabled&&o.id!=='customFontOption').map(o=>o.value))],current.font);
  if(shuffleTargets.has('palette'))[next.ink,next.bg]=shuffleOther([...new Set(paletteRows.map(([,fg,bg])=>fg+'|'+bg))],current.ink+'|'+current.bg).split('|');
  if(shuffleTargets.has('background'))next.background={...current.background,id:shuffleOther(backgroundIds,current.background.id)};
- if(sameShuffleAxes(current,next))return;
+ if(shuffleTargets.has('params')){
+  // Match the manual dice's range (10–94) and random seed, but do not
+  // restart the current technique or modify any unselected composition axis.
+  next.params=next.params.map(value=>{
+   let n=10+Math.floor(Math.random()*85);
+   if(n===value)n=10+(n-10+1)%85;
+   return n;
+  });
+  next.seed=Math.floor(Math.random()*1000000);
+  if(next.seed===current.seed)next.seed=(next.seed+1)%1000000;
+ }
+ // Parameter-only steps are valid even though no categorical axis changed.
+ const parametersChanged=next.seed!==current.seed||next.params.some((v,i)=>v!==current.params[i]);
+ if(sameShuffleAxes(current,next)&&!parametersChanged)return;
  shuffleHistory.push(next);shuffleCursor++;applyShuffleSnapshot(next);
 }
 function closeShufflePanel(restoreFocus=false){

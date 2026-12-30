@@ -54,12 +54,30 @@ try{
  await p.keyboard.press('ArrowLeft');assert.deepEqual(await state(),custom);assert.equal(await p.locator('#palette').inputValue(),'custom');
  await p.keyboard.press('ArrowRight');assert.deepEqual(await state(),colorOnly);assert.equal(await p.locator('#palette').inputValue(),colorOnly.ink+'|'+colorOnly.bg);
  const colors=new URLSearchParams(new URL(p.url()).hash.slice(1));assert.equal(colors.get('ink'),colorOnly.ink);assert.equal(colors.get('bg'),colorOnly.bg);
+ // Parameter-only randomization, exact history and URL serialization.
+ await p.click('#fsShuffleOptions');await p.locator('[data-shuffle-axis=params]').click();await p.locator('[data-shuffle-axis=palette]').click();await p.click('#fsShuffleOptions');
+ const paramStart=await state(),bgStart=await p.evaluate(()=>({...currentBackground}));
+ await p.keyboard.press('ArrowRight');const paramNext=await state();
+ assert.notDeepEqual(paramNext.params,paramStart.params);assert.notEqual(paramNext.seed,paramStart.seed);
+ assert(paramNext.params.every((v,i)=>v>=10&&v<=94&&v!==paramStart.params[i]));
+ for(const k of ['mode','typography','layout','font','ink','bg','time'])assert.deepEqual(paramNext[k],paramStart[k],k);
+ assert.deepEqual(await p.evaluate(()=>({...currentBackground})),bgStart);
+ const paramUrl=new URLSearchParams(new URL(p.url()).hash.slice(1));assert.equal(Number(paramUrl.get('a')),paramNext.params[0]);assert.equal(Number(paramUrl.get('b')),paramNext.params[1]);assert.equal(Number(paramUrl.get('seed')),paramNext.seed);
+ await p.keyboard.press('ArrowLeft');assert.deepEqual(await state(),paramStart);
+ await p.keyboard.press('ArrowRight');assert.deepEqual(await state(),paramNext);
+ // Combining effect and parameters randomizes the newly selected effect.
+ await p.click('#fsShuffleOptions');await p.locator('[data-shuffle-axis=effect]').click();await p.click('#fsShuffleOptions');
+ const stored=await p.evaluate(()=>values.map(v=>v.slice()));const comboStart=await state();await p.keyboard.press('ArrowRight');const comboNext=await state();
+ assert.notEqual(comboNext.mode,comboStart.mode);assert(comboNext.params.every((v,i)=>v>=10&&v<=94&&v!==stored[comboNext.mode][i]));
+ await p.keyboard.press('ArrowLeft');assert.deepEqual(await state(),comboStart);await p.keyboard.press('ArrowRight');assert.deepEqual(await state(),comboNext);
+ // Restore palette-only scope for existing tests.
+ await p.click('#fsShuffleOptions');await p.locator('[data-shuffle-axis=palette]').click();await p.locator('[data-shuffle-axis=effect]').click();await p.locator('[data-shuffle-axis=params]').click();await p.click('#fsShuffleOptions');
  // Conditional typography and standard must participate deterministically.
  const eligibility=await p.evaluate(()=>{const before=shuffleSnapshot(),targets=new Set(shuffleTargets),random=Math.random;try{Math.random=()=>0;setArrangement('wide','editorial-asym');shuffleTargets=new Set(['typography','layout']);resetFullShuffle();stepFullTechnique(1);return {type:typographyMode,layout:layoutMode,verticalOnly:typographyApplicable('tate-chu-yoko','認識12','vertical'),horizontal:typographyApplicable('tate-chu-yoko','認識12','original')}}finally{Math.random=random;shuffleTargets=targets;applyShuffleSnapshot(before);resetFullShuffle();syncFullShuffle()}});assert.deepEqual(eligibility,{type:'original',layout:'original',verticalOnly:true,horizontal:false});
  // Restore the original effect-only scope for older traversal checks.
  await p.click('#fsShuffleOptions');await p.locator('[data-shuffle-axis=effect]').click();await p.locator('[data-shuffle-axis=palette]').click();await p.click('#fsShuffleOptions');await p.click('#fsShuffle');
  await p.click('#fsExit');await p.waitForFunction(()=>!isStageFull());await p.click('#fullscreenToggle');await p.waitForFunction(()=>isStageFull());
- await p.setViewportSize({width:320,height:640});await p.mouse.move(100,100);const bounds=await p.locator('#fullscreenTools').boundingBox();assert(bounds.x>=0&&bounds.x+bounds.width<=321);await p.click('#fsShuffleOptions');const panel=await p.locator('#fsShufflePanel').boundingBox();assert(panel.x>=0&&panel.x+panel.width<=321);const last=await p.locator('[data-shuffle-axis=palette]').boundingBox();assert(last.x+last.width<=panel.x+panel.width);await p.click('#fsShuffleOptions');
+ await p.setViewportSize({width:320,height:640});await p.mouse.move(100,100);const bounds=await p.locator('#fullscreenTools').boundingBox();assert(bounds.x>=0&&bounds.x+bounds.width<=321);await p.click('#fsShuffleOptions');const panel=await p.locator('#fsShufflePanel').boundingBox();assert(panel.x>=0&&panel.x+panel.width<=321);const last=await p.locator('[data-shuffle-axis=params]').boundingBox();assert(last.x+last.width<=panel.x+panel.width);await p.click('#fsShuffleOptions');
  // Fallback branch with the same random traversal.
  await p.click('#fsExit');await p.waitForFunction(()=>!isStageFull());await p.evaluate(()=>stage.requestFullscreen=()=>Promise.reject(new Error('test fallback')));
  await p.click('#fullscreenToggle');await p.waitForFunction(()=>fullFallback);await p.click('#fsShuffle');const before=await current();await p.keyboard.press('ArrowRight');assert.notEqual(await current(),before);await p.keyboard.press('ArrowLeft');assert.equal(await current(),before);await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>isStageFull()),false);assert.deepEqual(errors,[]);
