@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "scripts": {
     "check": "node scripts/check.mjs",
-    "test": "npm run check && node tests/smoke.cjs && node tests/catalog.cjs && node tests/explore.cjs && node tests/home.cjs && node tests/webgl2.cjs && node tests/composition.cjs && node tests/composition-random.cjs && node tests/composition-gallery.cjs && node tests/share.cjs && node tests/recognition.cjs && node tests/structure.cjs",
+    "test": "npm run check && node tests/smoke.cjs && node tests/catalog.cjs && node tests/explore.cjs && node tests/home.cjs && node tests/webgl2.cjs && node tests/composition.cjs && node tests/composition-random.cjs && node tests/composition-gallery.cjs && node tests/share.cjs && node tests/recognition.cjs && node tests/structure.cjs && node tests/observation.cjs && node tests/fullscreen-shuffle.cjs",
     "build:standalone": "node scripts/build-standalone.mjs",
     "catalog:sync": "node scripts/sync-catalog.mjs",
     "test:webgl2": "node tests/webgl2.cjs",
@@ -15,11 +15,11 @@
     "test:structure": "node tests/structure.cjs",
     "test:recognition": "node tests/recognition.cjs",
     "test:share": "node tests/share.cjs",
-    "test:composition-gallery": "node tests/composition-gallery.cjs"
+    "test:composition-gallery": "node tests/composition-gallery.cjs",
+    "test:observation": "node tests/observation.cjs",
+    "test:fullscreen-shuffle": "node tests/fullscreen-shuffle.cjs"
   },
   "devDependencies": {
     "playwright": "^1.56.0"
   }
 }
-
-

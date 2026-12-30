@@ -35,6 +35,35 @@ $('save').onclick=()=>{render();canvas.toBlob(blob=>{if(!blob)return;const url=U
 // Native fullscreen where supported; CSS viewport fallback for restricted browsers.
 const fullBtn=$('fullscreenToggle');let fullFallback=false,fullTimer=null,fontNoticeTimer=null;
 const isStageFull=()=>document.fullscreenElement===stage||fullFallback;
+// Shuffle cycles through every other technique before repeating. Left retraces
+// the actual visit history; right revisits its forward history before drawing again.
+let fullShuffle=false,shuffleBag=[],shuffleHistory=[],shuffleCursor=0;
+function shuffledTechniques(exclude){
+ const ids=Array.from({length:modes.length},(_,i)=>i).filter(i=>i!==exclude);
+ for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+ return ids;
+}
+function resetFullShuffle(){shuffleHistory=[mode];shuffleCursor=0;shuffleBag=shuffledTechniques(mode)}
+function syncFullShuffle(){
+ const btn=$('fsShuffle');btn.setAttribute('aria-pressed',String(fullShuffle));btn.title='ランダム送り：'+(fullShuffle?'オン':'オフ');
+ $('fsPrev').title=fullShuffle?'閲覧履歴を戻る (←)':'前の技法 (←)';
+ $('fsNext').title=fullShuffle?'ランダムに進む (→)':'次の技法 (→)';
+}
+function stepFullTechnique(direction){
+ if(gifExporting)return;
+ if(!fullShuffle){selectMode(mode+direction);return}
+ if(shuffleHistory[shuffleCursor]!==mode)resetFullShuffle();
+ if(direction<0){if(shuffleCursor>0)selectMode(shuffleHistory[--shuffleCursor]);return}
+ if(shuffleCursor+1<shuffleHistory.length){selectMode(shuffleHistory[++shuffleCursor]);return}
+ if(!shuffleBag.length)shuffleBag=shuffledTechniques(mode);
+ if(!shuffleBag.length)return;
+ const next=shuffleBag.pop();shuffleHistory.push(next);shuffleCursor++;
+ selectMode(next);
+}
+$('fsShuffle').onclick=()=>{fullShuffle=!fullShuffle;if(fullShuffle)resetFullShuffle();syncFullShuffle();showShareFeedback(fullShuffle?'ランダム送り':'順次送り');revealFullControl()};
+$('fsShuffle').addEventListener('focus',revealFullControl);
+syncFullShuffle();
+for(const [id,direction] of [['fsPrev',-1],['fsNext',1]]){const btn=$(id);btn.onclick=()=>{stepFullTechnique(direction);revealFullControl()};btn.addEventListener('focus',revealFullControl)}
 function revealFullControl(){if(!isStageFull())return;stage.classList.remove('controls-faded');clearTimeout(fullTimer);fullTimer=setTimeout(()=>stage.classList.add('controls-faded'),1600)}
 function hideFontNotice(){clearTimeout(fontNoticeTimer);$('fontNotice').classList.remove('visible')}
 function nextFont(){const f=$('font');f.selectedIndex=(f.selectedIndex+1)%f.options.length;f.dispatchEvent(new Event('input'));if(!playing)render();syncShareUrl();if(isStageFull()){const notice=$('fontNotice');$('fsShareFeedback').classList.remove('visible');notice.textContent=f.options[f.selectedIndex].textContent;notice.classList.add('visible');clearTimeout(fontNoticeTimer);fontNoticeTimer=setTimeout(hideFontNotice,1400)}}
@@ -46,7 +75,7 @@ document.addEventListener('keydown',e=>{
  if(!isStageFull()||e.defaultPrevented)return;
  if((e.key==='ArrowLeft'||e.key==='ArrowRight'||e.key.toLowerCase()==='f')&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.target?.matches?.('input, textarea, select, [contenteditable="true"]')){
   e.preventDefault();
-  if(e.key.toLowerCase()==='f')nextFont();else selectMode(mode+(e.key==='ArrowLeft'?-1:1));
+  if(e.key.toLowerCase()==='f')nextFont();else stepFullTechnique(e.key==='ArrowLeft'?-1:1);
   // Keep an already-hidden toolbar hidden so keyboard browsing is screenshot-ready.
   if(!stage.classList.contains('controls-faded'))revealFullControl();return;
  }
@@ -55,7 +84,7 @@ document.addEventListener('keydown',e=>{
 for(const event of ['pointermove','pointerdown','touchstart']) stage.addEventListener(event,revealFullControl,{passive:true});
 fullBtn.addEventListener('focus',revealFullControl);
 $('fsFont').onclick=()=>{nextFont();revealFullControl()};$('fsFont').addEventListener('focus',revealFullControl);
-const fullActions={fsShare:'shareUrl',fsPrev:'prev',fsNext:'next',fsRandom:'random',fsPlay:'play',fsRestart:'restart',fsExit:'fullscreenToggle'};
+const fullActions={fsShare:'shareUrl',fsRandom:'random',fsPlay:'play',fsRestart:'restart',fsExit:'fullscreenToggle'};
 function syncFullPlay(){const btn=$('fsPlay'),label=playing?'一時停止':'再生';btn.setAttribute('aria-label',label);btn.title=label;btn.querySelector('path').setAttribute('d',playing?'M9 5v14M15 5v14':'M8 5l12 7-12 7z')}
 for(const [id,targetId] of Object.entries(fullActions)){const btn=$(id);btn.onclick=()=>{$(targetId).click();syncFullPlay();revealFullControl()};btn.addEventListener('focus',revealFullControl)}
 $('play').addEventListener('click',syncFullPlay);syncFullPlay();
@@ -152,4 +181,5 @@ async function copyShareUrl(){
  try{if(!navigator.clipboard?.writeText)throw new Error('clipboard unavailable');await navigator.clipboard.writeText(url);showShareFeedback('URLをコピーしました'+warning)}
  catch{const field=document.createElement('textarea');field.value=url;field.style.position='fixed';field.style.opacity='0';(isStageFull()?stage:document.body).append(field);field.select();let copied=false;try{copied=document.execCommand('copy')}catch{}field.remove();if(copied)showShareFeedback('URLをコピーしました'+warning);else window.prompt('共有URLをコピーしてください'+warning,url)}
 }
+
 
