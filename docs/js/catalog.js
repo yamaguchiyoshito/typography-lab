@@ -7,22 +7,24 @@ const tagRules=[
 const normalize=s=>String(s).normalize('NFKC').toLowerCase();
 const effectEntries=modes.map(([name,category,description,p1,p2,detail],id)=>{let source=[name,category,description,p1,p2,detail].join(' '),tags=tagRules.filter(([,re])=>re.test(source)).map(([tag])=>tag);return {id:id+1,name,category,description,p1,p2,tags,search:normalize([id+1,String(id+1).padStart(3,'0'),source,...tags].join(' '))}});
 const axisEntries=(rows,axis)=>rows.filter(r=>r[0]!=='original').map(([id,name,category,description],i)=>{const source=[name,category,description,axis==='typography'?'文字組み':'レイアウト'].join(' '),tags=tagRules.filter(([,re])=>re.test(source)).map(([tag])=>tag);return {id:axis+'-'+id,number:i+1,name,category,description,tags,axis,preset:id,search:normalize(source)}})
-const libraries={effect:effectEntries,typography:axisEntries(typographyPresets,'typography'),layout:axisEntries(layoutPresets,'layout')};
+const libraries={effect:effectEntries,typography:axisEntries(typographyPresets,'typography'),layout:axisEntries(orderedLayoutPresets(),'layout')};
 let entries=effectEntries,cats=[],axis='effect';
+const visibleLibrary=key=>key==='layout'&&!$('showExperimentalLayouts').checked?libraries.layout.filter(e=>isRecommendedLayout(e.preset)):libraries[key];
 const allEntries=new Map(Object.values(libraries).flat().map(e=>[String(e.id),e]));
 const state={category:'',query:'',sort:'category',tags:new Set(),view:'grid'};
 function button(text,cl,action){let el=document.createElement('button');el.type='button';el.className=cl;el.textContent=text;el.addEventListener('click',action);return el}
-function selectAxis(next){axis=next;entries=libraries[axis];cats=Array.from(new Set(entries.map(e=>e.category)));state.category='';state.query='';state.tags.clear();$('query').value='';$('category').replaceChildren(new Option('すべて',''));$('tags').replaceChildren();
+function selectAxis(next){axis=next;entries=visibleLibrary(axis);$('layoutScope').hidden=axis!=='layout';cats=Array.from(new Set(entries.map(e=>e.category)));state.category='';state.query='';state.tags.clear();$('query').value='';$('category').replaceChildren(new Option('すべて',''));$('tags').replaceChildren();
  $('overviewStats').textContent=entries.length+'技法 · '+cats.length+'カテゴリ';
  for(let c of cats)$('category').append(new Option(c+'（'+entries.filter(e=>e.category===c).length+'）',c));
  for(let [tag] of tagRules){let n=entries.filter(e=>e.tags.includes(tag)).length;if(!n)continue;let btn=button(tag,'tag',()=>{state.tags.has(tag)?state.tags.delete(tag):state.tags.add(tag);render()});btn.dataset.tag=tag;let count=document.createElement('small');count.textContent=n;btn.append(count);$('tags').append(btn)}
  for(const b of document.querySelectorAll('[data-axis]'))b.setAttribute('aria-pressed',String(b.dataset.axis===axis));render();
 }
-for(const b of document.querySelectorAll('[data-axis]')){b.textContent+=' '+libraries[b.dataset.axis].length;b.onclick=()=>selectAxis(b.dataset.axis)}
+for(const b of document.querySelectorAll('[data-axis]')){b.textContent+=' '+visibleLibrary(b.dataset.axis).length;b.onclick=()=>selectAxis(b.dataset.axis)}
+$('showExperimentalLayouts').onchange=()=>{document.querySelector('[data-axis="layout"]').textContent='レイアウト '+visibleLibrary('layout').length;selectAxis('layout')};
 // One hidden isolated renderer, actual Canvas snapshots, lazy by viewport.
 const previews=new Map(),queued=new Set();let previewFrame=null,previewReady=false,previewBusy=null,previewTimer=null;
 const targetOrigin=location.protocol==='file:'?'*':location.origin;
-function initPreviewFrame(){if(previewFrame)return;previewFrame=document.createElement('iframe');previewFrame.className='preview-frame';previewFrame.setAttribute('aria-hidden','true');previewFrame.tabIndex=-1;previewFrame.title='技法サムネイル生成';previewFrame.src='./lab.html?thumbnail=1&v='+modes.length+'b';document.body.append(previewFrame)}
+function initPreviewFrame(){if(previewFrame)return;previewFrame=document.createElement('iframe');previewFrame.className='preview-frame';previewFrame.setAttribute('aria-hidden','true');previewFrame.tabIndex=-1;previewFrame.title='技法サムネイル生成';previewFrame.src='./lab.html?thumbnail=1&v='+modes.length+'editorial1';document.body.append(previewFrame)}
 function applyPreview(el,id){const image=previews.get(id);if(!image)return;const thumb=el.querySelector('.entry-thumb');if(!thumb||thumb.tagName==='IMG')return;const img=document.createElement('img');img.className='entry-thumb';img.alt='技法 '+id+' のプレビュー';img.src=image;thumb.replaceWith(img)}
 function pump(){if(!previewReady||previewBusy!==null)return;for(let id of queued){queued.delete(id);if(previews.has(id))continue;previewBusy=id;const entry=allEntries.get(id);previewFrame.contentWindow.postMessage({type:'typography-preview',id:entry.axis?1285:entry.id,requestId:id,text:entry.axis?'認識のかたち':undefined,typography:entry.axis==='typography'?entry.preset:undefined,layout:entry.axis==='layout'?entry.preset:undefined},targetOrigin);previewTimer=setTimeout(()=>{previewBusy=null;pump()},8000);return}}
 const observer=new IntersectionObserver(records=>{for(let rec of records){if(!rec.isIntersecting)continue;const el=rec.target,id=el.dataset.id;observer.unobserve(el);if(previews.has(id))applyPreview(el,id);else queued.add(id)}if(queued.size){initPreviewFrame();pump()}},{rootMargin:'250px'});

@@ -37,7 +37,7 @@ fillPresetSelect($('typographyPreset'),typographyPresets);fillPresetSelect($('la
 function setArrangement(type,layout){typographyMode=validPreset(typographyPresets,type);layoutMode=validPreset(layoutPresets,layout);$('typographyPreset').value=typographyMode;$('layoutPreset').value=layoutMode}
 function changeArrangement(){setArrangement($('typographyPreset').value,$('layoutPreset').value);if(!playing)render();syncShareUrl()}
 for(const id of ['typographyPreset','layoutPreset'])$(id).onchange=changeArrangement;
-function nextArrangement(id){if(gifExporting)return;const el=$(id);el.selectedIndex=(el.selectedIndex+1)%el.options.length;changeArrangement();showShareFeedback((id==='typographyPreset'?'文字組み：':'レイアウト：')+el.selectedOptions[0].textContent)}
+function nextArrangement(id){if(gifExporting)return;const el=$(id);el.value=nextPresetId(id==='layoutPreset'?layoutPresets:typographyPresets,el.value);changeArrangement();showShareFeedback((id==='typographyPreset'?'文字組み：':'レイアウト：')+el.selectedOptions[0].textContent)}
 // Native fullscreen where supported; CSS viewport fallback for restricted browsers.
 const fullBtn=$('fullscreenToggle');let fullFallback=false,fullTimer=null,fontNoticeTimer=null;
 const isStageFull=()=>document.fullscreenElement===stage||fullFallback;

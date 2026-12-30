@@ -17,3 +17,5 @@ main{display:block;max-width:none;padding:13px clamp(12px,2.6vw,36px) 56px}.cata
 .axis-tabs button{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:7px 12px;color:var(--muted);font-size:13px}
 .axis-tabs button[aria-pressed=true]{background:var(--tint);color:var(--accent);border-color:#a3b49e}
 .axis-tabs+.browse{margin-top:12px;padding-top:12px}
+
+.layout-scope{margin:9px 0 0;color:var(--muted);font-size:12px}.layout-scope[hidden]{display:none}.layout-scope label{display:inline-flex;gap:7px;align-items:center;cursor:pointer}.layout-scope input{accent-color:var(--accent)}
