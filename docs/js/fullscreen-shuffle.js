@@ -54,8 +54,9 @@ function stepFullTechnique(direction){
   if(!shuffleBag.length)shuffleBag=shuffledTechniques(mode);
   if(shuffleBag.length){next.mode=shuffleBag.pop();next.params=values[next.mode].slice();next.time=0}
  }
- if(shuffleTargets.has('typography'))next.typography=shuffleOther(recommendedTypographyIds,current.typography);
- if(shuffleTargets.has('layout'))next.layout=shuffleOther(recommendedLayoutIds,current.layout);
+ const text=word();
+ if(shuffleTargets.has('layout'))next.layout=shuffleOther(recommendedLayoutIds.filter(id=>layoutApplicable(id,text)),current.layout);
+ if(shuffleTargets.has('typography'))next.typography=shuffleOther(recommendedTypographyIds.filter(id=>typographyApplicable(id,text,next.layout)),current.typography);
  if(shuffleTargets.has('font'))next.font=shuffleOther([...new Set([...$('font').options].filter(o=>!o.disabled&&o.id!=='customFontOption').map(o=>o.value))],current.font);
  if(shuffleTargets.has('palette'))[next.ink,next.bg]=shuffleOther([...new Set(paletteRows.map(([,fg,bg])=>fg+'|'+bg))],current.ink+'|'+current.bg).split('|');
  if(sameShuffleAxes(current,next))return;

@@ -34,6 +34,18 @@ function editorialPlan(id){
  function glyphAt(i,x,y,em,alpha=1,angle=0){
   const s=em*sizeFactor/fs;result.push({i,p:{x,y,sx:s,sy:s,alpha,angle,anchorX:x,anchorY:y}})
  }
+ // A fixed-width run can use true expansion of inter-letter spaces (justify),
+ // rather than stretching individual glyphs.
+ function justified(ids,x,y,w,em){
+  if(!ids.length)return;
+  const sum=ids.reduce((a,i)=>a+widths[i],0),e=Math.min(em,w/Math.max(.1,sum)),gap=ids.length>1?(w/e-sum)/(ids.length-1):0;
+  run(ids,{x:ids.length===1?x+w/2:x,y,w,em:e,align:ids.length===1?'center':'left',gap});
+ }
+ function lineWidth(ids){return ids.reduce((a,i)=>a+widths[i],0)}
+ function rotateRun(ids,opts,angle){
+  const start=result.length;run(ids,opts);
+  for(let k=start;k<result.length;k++){const p=result[k].p,dx=p.x-opts.x,dy=p.y-opts.y;p.x=opts.x+dx*Math.cos(angle)-dy*Math.sin(angle);p.y=opts.y+dx*Math.sin(angle)+dy*Math.cos(angle);p.angle=angle;p.runId=undefined;}
+ }
  switch(id){
  case 'editorial-margin':
   run(all,{x:W*.095,y:H*.84,w:W*.63,em:M*.065,gap:.1});break;
@@ -83,6 +95,53 @@ function editorialPlan(id){
   const firstRun=A,second=B;
   run(firstRun,{x:W*.40,y:H*.37,w:W*.44,em:M*.085,gap:.07});
   run(second,{x:W*.15,y:H*.66,w:W*.70,em:M*.23,align:'left',gap:.01});break}
+ case 'editorial-justify':{
+  const lines=splitAt(all,Math.min(3,Math.max(2,Math.ceil(n/6))));
+  lines.forEach((ids,j)=>justified(ids,W*.14,H*(.50+(j-(lines.length-1)/2)*.29),W*.72,M*.23));break}
+ case 'editorial-center-stack':{
+  const lines=splitAt(all,3);lines.forEach((ids,j)=>run(ids,{x:W*.5,y:H*(.5+(j-(lines.length-1)/2)*.25),w:W*.76,em:M*[.22,.09,.18][j],align:'center',gap:.025}));break}
+ case 'editorial-right-stack':{
+  const lines=splitAt(all,3);lines.forEach((ids,j)=>run(ids,{x:W*.86,y:H*(.50+(j-(lines.length-1)/2)*.22),w:W*.72,em:M*[.25,.14,.09][j],align:'right',gap:.035}));break}
+ case 'editorial-baseline':{
+  const e1=Math.min(M*.29,W*.48/Math.max(.1,lineWidth(A))),e2=Math.min(M*.115,W*.30/Math.max(.1,lineWidth(B)));
+  run(A,{x:W*.10,y:H*.63-e1*.43,w:W*.48,em:e1,gap:.01});
+  run(B,{x:W*.90,y:H*.63-e2*.43,w:W*.30,em:e2,align:'right',gap:.03});break}
+ case 'editorial-marginalia':
+  run(A,{x:W*.09,y:H*.52,w:W*.68,em:M*.27,gap:-.015});
+  run(B,{x:W*.87,y:H*.20,w:H*.60,em:M*.075,vertical:true,gap:.14});break;
+ case 'editorial-spread':
+  run(A,{x:W*.08,y:H*.43,w:W*.35,em:M*.17,gap:.04});
+  run(B,{x:W*.92,y:H*.58,w:W*.35,em:M*.17,align:'right',gap:.04});break;
+ case 'editorial-upper':{
+  const lines=splitAt(all,2);lines.forEach((ids,j)=>run(ids,{x:W*.12,y:H*(.17+j*.18),w:W*.74,em:M*(j?.11:.18),gap:.025}));break}
+ case 'editorial-reading':
+  run(A,{x:W*.13,y:H*.27,w:W*.48,em:M*.085,gap:.09});
+  run(B,{x:W*.13,y:H*.59,w:W*.76,em:M*.30,gap:-.025});break;
+ case 'editorial-void':
+  run(A,{x:W*.075,y:H*.50,w:W*.25,em:M*.16,gap:.03});
+  run(B,{x:W*.925,y:H*.50,w:W*.25,em:M*.16,align:'right',gap:.03});break;
+ case 'editorial-diagonal-void':
+  run(A,{x:W*.10,y:H*.18,w:W*.39,em:M*.10,gap:.07});
+  run(B,{x:W*.90,y:H*.82,w:W*.39,em:M*.10,align:'right',gap:.07});break;
+ case 'editorial-fullbleed':{
+  const lines=splitAt(all,2);lines.forEach((ids,j)=>{const e=Math.max(M*.54, W*1.09/Math.max(.1,lineWidth(ids)));run(ids,{x:W*.5,y:H*(.25+j*.5),w:W*1.25,em:e,align:'center',gap:-.025})});break}
+ case 'editorial-section':{
+  const e=Math.max(M*.90,W*1.18/Math.max(.1,lineWidth(all)));
+  run(all,{x:W*.50,y:H*.04,w:W*1.30,em:e,alpha:.75,align:'center',gap:-.04});
+  run(all,{x:W*.12,y:H*.79,w:W*.76,em:M*.13,gap:.035});break}
+ case 'editorial-dual-scale':
+  run(all,{x:W*.5,y:H*.39,w:W*.86,em:M*.30,align:'center',gap:-.025});
+  run(all,{x:W*.5,y:H*.78,w:W*.55,em:M*.075,align:'center',gap:.10});break;
+ case 'editorial-symmetry':
+  run(all,{x:W*.26,y:H*.50,w:W*.37,em:M*.12,align:'center',gap:.035});
+  run(all,{x:W*.74,y:H*.50,w:W*.37,em:M*.12,align:'center',gap:.035});break;
+ case 'editorial-depth':
+  run(all,{x:W*.72,y:H*.23,w:W*.43,em:M*.075,align:'center',alpha:.27,gap:.055});
+  run(all,{x:W*.45,y:H*.67,w:W*.78,em:M*.29,align:'center',gap:-.015});break;
+ case 'editorial-oblique-cross':
+  run(A,{x:W*.5,y:H*.42,w:W*.76,em:M*.23,align:'center',gap:.01});
+  rotateRun(B,{x:W*.52,y:H*.58,w:W*.64,em:M*.14,align:'center',gap:.035},-.34);break;
+
  }
  return result;
 }

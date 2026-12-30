@@ -44,6 +44,8 @@ try{
  await p.keyboard.press('ArrowLeft');assert.deepEqual(await state(),custom);assert.equal(await p.locator('#palette').inputValue(),'custom');
  await p.keyboard.press('ArrowRight');assert.deepEqual(await state(),colorOnly);assert.equal(await p.locator('#palette').inputValue(),colorOnly.ink+'|'+colorOnly.bg);
  const colors=new URLSearchParams(new URL(p.url()).hash.slice(1));assert.equal(colors.get('ink'),colorOnly.ink);assert.equal(colors.get('bg'),colorOnly.bg);
+ // Conditional typography and standard must participate deterministically.
+ const eligibility=await p.evaluate(()=>{const before=shuffleSnapshot(),targets=new Set(shuffleTargets),random=Math.random;try{Math.random=()=>0;setArrangement('wide','editorial-asym');shuffleTargets=new Set(['typography','layout']);resetFullShuffle();stepFullTechnique(1);return {type:typographyMode,layout:layoutMode,verticalOnly:typographyApplicable('tate-chu-yoko','認識12','vertical'),horizontal:typographyApplicable('tate-chu-yoko','認識12','original')}}finally{Math.random=random;shuffleTargets=targets;applyShuffleSnapshot(before);resetFullShuffle();syncFullShuffle()}});assert.deepEqual(eligibility,{type:'original',layout:'original',verticalOnly:true,horizontal:false});
  // Restore the original effect-only scope for older traversal checks.
  await p.click('#fsShuffleOptions');await p.locator('[data-shuffle-axis=effect]').click();await p.locator('[data-shuffle-axis=palette]').click();await p.click('#fsShuffleOptions');await p.click('#fsShuffle');
  await p.click('#fsExit');await p.waitForFunction(()=>!isStageFull());await p.click('#fullscreenToggle');await p.waitForFunction(()=>isStageFull());

@@ -66,10 +66,10 @@ function editorialTypography(p,i,n,type){
 function currentPlacements(){
  const modern=isEditorialTypography(typographyMode),type=modern?'original':typographyMode;
  const placed=isEditorialLayout(layoutMode)?editorialPlan(layoutMode).map(({i,p})=>({i,g:glyphs[i],p:editorialTypography(p,i,glyphs.length,type)})):glyphs.map((g,i)=>({i,g,p:arrangedGlyph(g,i,glyphs.length,type,layoutMode)}));
- return modern?applyEditorialTypography(placed,typographyMode):placed;
+ return isAdvancedTypography(typographyMode)?applyAdvancedTypography(placed,typographyMode):modern?applyEditorialTypography(placed,typographyMode):placed;
 }
 function placementFit(l,r,top,bottom){
- if(layoutMode==='editorial-cut')return {f:1,dx:0,dy:0}; // crop is intentional, not an overflow bug
+ if(['editorial-cut','editorial-fullbleed','editorial-section'].includes(layoutMode))return {f:1,dx:0,dy:0}; // crop is intentional, not an overflow bug
  const f=Math.min(1,W*.94/Math.max(1,r-l),H*.94/Math.max(1,bottom-top));
  return {f,dx:Math.max(W*.03-l*f,Math.min(0,W*.97-r*f)),dy:Math.max(H*.03-top*f,Math.min(0,H*.97-bottom*f))};
 }
@@ -79,10 +79,10 @@ function drawNeutralArrangement(){
  const n=glyphs.length,a=values[mode][0]/100,b=values[mode][1]/100;
  const placed=currentPlacements();
  let l=Infinity,r=-Infinity,top=Infinity,bottom=-Infinity;ctx.font=font(fs);
- for(const {g,p} of placed){const m=ctx.measureText(g.ch),w=Math.max(g.w,m.width,fs*.25)*(.5+a)*p.sx/2,h=fs*(.5+a)*p.sy*.62,c=Math.abs(Math.cos(p.angle)),s=Math.abs(Math.sin(p.angle));l=Math.min(l,p.x-w*c-h*s);r=Math.max(r,p.x+w*c+h*s);top=Math.min(top,p.y-w*s-h*c);bottom=Math.max(bottom,p.y+w*s+h*c)}
+ for(const {g,p} of placed){if(p.skipNeutral)continue;const m=ctx.measureText(p.renderText??g.ch),w=Math.max(p.shapedWidth??g.w,m.width,fs*.25)*(.5+a)*p.sx/2,h=fs*(.5+a)*p.sy*.62,c=Math.abs(Math.cos(p.angle)),s=Math.abs(Math.sin(p.angle));l=Math.min(l,p.x-w*c-h*s);r=Math.max(r,p.x+w*c+h*s);top=Math.min(top,p.y-w*s-h*c);bottom=Math.max(bottom,p.y+w*s+h*c)}
  const {f,dx,dy}=placementFit(l,r,top,bottom);
  ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle=bg();ctx.fillRect(0,0,W,H);ctx.translate(dx,dy);ctx.scale(f,f);ctx.fillStyle=ink();ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=font(fs);ctx.globalAlpha=.2+.8*b;
- for(const {g,p} of placed){ctx.save();ctx.globalAlpha=(.2+.8*b)*(p.alpha??1);ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.scale(p.sx*(.5+a),p.sy*(.5+a));if(p.fontWeight)ctx.font=p.fontWeight+' '+fs+'px '+$('font').value;ctx.fillText(g.ch,0,0);if(p.weight){ctx.lineJoin="round";ctx.strokeStyle=ink();ctx.lineWidth=fs*p.weight;ctx.strokeText(g.ch,0,0)}ctx.restore()}ctx.restore()
+ for(const {g,p} of placed){if(p.skipNeutral)continue;ctx.save();ctx.globalAlpha=(.2+.8*b)*(p.alpha??1);ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.scale(p.sx*(.5+a),p.sy*(.5+a));if(p.fontWeight)ctx.font=p.fontWeight+' '+fs+'px '+$('font').value;ctx.fillText(p.renderText??g.ch,0,0);if(p.weight){ctx.lineJoin="round";ctx.strokeStyle=ink();ctx.lineWidth=fs*p.weight;ctx.strokeText(p.renderText??g.ch,0,0)}ctx.restore()}ctx.restore()
 }
 // Draw an enlarged effect directly into a higher-resolution backing surface,
  // never upscale the already rasterized display. Bound memory and per-frame reads.
