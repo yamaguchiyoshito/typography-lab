@@ -12,8 +12,12 @@
  let selected=false,session=0,timer=0,controller=null,artController=null,trackKey=null,updateVersion=0;
  let transportState='unknown',transportCompatible=false,commandBusy=false,commandController=null;
  let preset='track',textSource='track',paletteStyle='dominant',envelope='cinematic';
+ let albumBgMode=albumBackgroundIds.has(initial.get('albumBgMode'))?initial.get('albumBgMode'):'off';
  let latest=null,profile=null,artKey=null,artAttempt=null,artUrl=null,visualBase=null,dirty=true,lastTime=-1,artRevision=0;
- const wantsArt=()=>selected&&['album','fusion'].includes(preset);
+ const wantsPalette=()=>selected&&['album','fusion'].includes(preset);
+ const wantsAlbumBg=()=>selected&&albumBgMode!=='off';
+ const wantsArt=()=>wantsPalette()||wantsAlbumBg();
+ const originalUrl=theaterUrl;theaterUrl=function(state=current?.state??base){const u=new URL(originalUrl(state)),p=new URLSearchParams(u.hash.slice(1));if(albumBgMode!=='off')p.set('albumBgMode',albumBgMode);u.hash=p.toString();return u.href};
  const wantsTime=()=>selected&&['time','fusion'].includes(preset);
  const setStatus=(message,connected=false)=>{
    if(status.textContent!==message)status.textContent=message;
@@ -70,12 +74,24 @@
    for(const b of document.querySelectorAll('[data-music-palette]'))b.setAttribute('aria-pressed',String(b.dataset.musicPalette===paletteStyle));
    for(const b of document.querySelectorAll('[data-music-envelope]'))b.setAttribute('aria-pressed',String(b.dataset.musicEnvelope===envelope));
    artOptions.hidden=!wantsArt();timeOptions.hidden=!wantsTime();
+   for(const b of document.querySelectorAll('[data-album-bg]'))b.setAttribute('aria-pressed',String(b.dataset.albumBg===albumBgMode));
+   document.querySelector('.music-palette-choice').hidden=!wantsPalette();byId('musicComposition').closest('label').hidden=!wantsPalette();
+   byId('albumBgStatus').textContent=wantsAlbumBg()?(profile?albumToneDecode(profile.albumTone).entries.length+'色の分布 · 明暗・質感を反映':'ジャケットの取得を待っています'):'色分布・明暗・質感から抽象背景を生成';
+   musicArtworkActive=wantsArt();
    musicTimeDriven=wantsTime();
    musicTimeTransform=s=>wantsTime()&&validTime(latest)?TheaterMusicVisuals.timeState(s,latest.position,latest.duration,envelope,settings.motion):s;
    musicArtworkTransform=s=>{
      if(!wantsArt()||!profile)return s;
-     const result={...s,...TheaterMusicVisuals.palette(profile,paletteStyle)};
-     if(byId('musicComposition').checked&&registry?.layouts.some(r=>r[0]===profile.layout))result.layout=profile.layout;
+     const result={...s,...(wantsPalette()?TheaterMusicVisuals.palette(profile,paletteStyle):{})};
+     if(wantsAlbumBg()){
+       const palette=TheaterMusicVisuals.palette(profile,wantsPalette()?paletteStyle:'dominant');
+       result.bg=palette.bg;
+       // Preserve the original ink unless its contrast against the new base is poor.
+       const l=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);
+       const x=l(result.ink),y=l(result.bg);if((Math.max(x,y)+.05)/(Math.min(x,y)+.05)<4.5)result.ink=palette.ink;
+       result.background=albumBgMode;result.bgTone=profile.albumTone;result.bgStrength=85;result.bgScale=105;result.bgMotion=0;delete result.bgSignal;
+     }
+     if(wantsPalette()&&byId('musicComposition').checked&&registry?.layouts.some(r=>r[0]===profile.layout))result.layout=profile.layout;
      return result;
    };
    updateSwatches();syncState();
@@ -89,7 +105,7 @@
  }
  function clearArtwork(){
    artController?.abort();artController=null;artRevision++;profile=null;artAttempt=null;
-   if(artUrl)URL.revokeObjectURL(artUrl);artUrl=null;preview.hidden=true;preview.removeAttribute('src');
+   if(artUrl)URL.revokeObjectURL(artUrl);artUrl=null;preview.hidden=true;preview.removeAttribute('src');if(wantsAlbumBg())byId('albumBgStatus').textContent='ジャケットの取得を待っています';
    byId('musicArtFile').value='';updateSwatches();
  }
  async function acceptArtwork(blob,key,token,revision){
@@ -97,7 +113,7 @@
    const result=await TheaterMusicVisuals.imageProfile(blob);
    if(!selected||token!==session||key!==artKey||revision!==artRevision||!wantsArt())return;
    if(artUrl)URL.revokeObjectURL(artUrl);artUrl=URL.createObjectURL(blob);preview.src=artUrl;preview.hidden=false;
-   profile=result;dirty=true;setArtStatus('ジャケット解析済み');updateSwatches();discardPrefetch();
+   profile=result;dirty=true;if(wantsAlbumBg())byId('albumBgStatus').textContent=albumToneDecode(result.albumTone).entries.length+'色の分布 · 明暗・質感を反映';setArtStatus('ジャケット解析済み');updateSwatches();discardPrefetch();
  }
  async function fetchArtwork(data,token){
    if(!wantsArt()||!data||!selected||token!==session)return;
@@ -134,14 +150,14 @@
  // cancels the next prefetched artwork. Fast sequences use the latest envelope
  // at each cut instead.
  async function refreshTime(data,token,positionTick){
-   if(!playing||exporting||artDirectionUpdating||fontUpdating||audioBgUpdating||lyricsUpdating||!current||advanceBusy||motionBusy||transition||workerBusy||queue.length||performance.now()+100>=deadline)return;
+   if(exporting||artDirectionUpdating||fontUpdating||audioBgUpdating||lyricsUpdating||!current||advanceBusy||motionBusy||transition||workerBusy||queue.length||(playing&&performance.now()+100>=deadline))return;
    const entry=current,raw=entry.rawState??{...entry.state},state=musicTransform(raw),g=epoch,version=updateVersion;
    if(JSON.stringify(state)===JSON.stringify(entry.state)){lastTime=positionTick;return}
    motionBusy=true;
    try{
      const bitmap=await requestRender(state,0,false,g);
-     if(!selected||!wantsTime()||!playing||exporting||session!==token||current!==entry||g!==epoch||version!==updateVersion){bitmap.close();return}
-     if(settings.duration<=.75&&Math.abs(averageLuma(bitmap)-averageLuma(entry.bitmap))>=46){bitmap.close();return}
+     if(!selected||!wantsTime()||exporting||session!==token||current!==entry||g!==epoch||version!==updateVersion){bitmap.close();return}
+     if(playing&&settings.duration<=.75&&Math.abs(averageLuma(bitmap)-averageLuma(entry.bitmap))>=46){bitmap.close();return}
      entry.bitmap.close();entry.bitmap=bitmap;entry.state=state;entry.rawState=raw;
      lastTime=positionTick;paint(performance.now());syncState();syncTheaterUrl();
    }catch{}finally{motionBusy=false}
@@ -153,13 +169,13 @@
    const key=trackIdentity(data),newTrack=key!==trackKey;
    const sourceState=lyricsActive?(current.rawState??current.state):current.state;const sourceChanged=sourceState.text!==title||sourceState.subtitle!==artist;
    const positionTick=validTime(data)?Math.floor(data.position*2):-1;
-   const timeUpdate=wantsTime()&&playing&&data.state==='playing'&&validTime(data)&&positionTick!==lastTime;
+   const timeUpdate=wantsTime()&&data.state==='playing'&&validTime(data)&&positionTick!==lastTime;
    if(!newTrack&&!sourceChanged&&!dirty){if(timeUpdate)await refreshTime(data,token,positionTick);return}
    const underlying=current.rawState??current.state;
    if(!visualBase||newTrack)visualBase={...underlying,
      ...(wantsArt()&&visualBase?{ink:visualBase.ink,bg:visualBase.bg,layout:visualBase.layout}:{})};
    // Track mode has exactly the old behavior: no unnecessary render.
-   if(preset==='track'&&newTrack&&!sourceChanged&&trackKey===null){trackKey=key;dirty=false;return}
+   if(preset==='track'&&!wantsAlbumBg()&&newTrack&&!sourceChanged&&trackKey===null){trackKey=key;dirty=false;return}
    let rawState={...(current.rawState??current.state),text:title,subtitle:artist};
    if(wantsArt()&&!profile&&visualBase)rawState={...rawState,ink:visualBase.ink,bg:visualBase.bg,layout:visualBase.layout};
    const state=musicTransform(rawState);
@@ -240,8 +256,9 @@
  }
  function changeVisual(){
    cancelUpdate();dirty=true;refreshControls();discardPrefetch();
-   if(latest)applyTrack(latest,session);
+   if(latest)applyTrack(latest,session);syncTheaterUrl();
  }
+ for(const b of document.querySelectorAll('[data-album-bg]'))b.onclick=()=>{albumBgMode=b.dataset.albumBg;changeVisual();if(latest&&wantsArt())fetchArtwork(latest,session)};
  for(const b of document.querySelectorAll('[data-music-preset]'))b.onclick=()=>choosePreset(b.dataset.musicPreset);
  for(const b of document.querySelectorAll('[data-music-text]'))b.onclick=()=>{textSource=b.dataset.musicText;changeVisual()};
  for(const b of document.querySelectorAll('[data-music-palette]'))b.onclick=()=>{paletteStyle=b.dataset.musicPalette;changeVisual()};

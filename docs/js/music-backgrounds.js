@@ -67,3 +67,63 @@ function paintMusicBackground(id,o,token){
    break;
  }
 }
+
+// Album artwork is reduced to a weighted, spatially unordered color histogram.
+// No source pixels, image URL or image geometry are retained in a shared state.
+const albumBackgroundRows=[
+ ['album-field','色調フィールド','ジャケットの最大12色の分布から連続する色の場を生成。'],
+ ['album-pigment','色彩の堆積','色の面積比や明暗、質感から重層する顔料と微粒子を生成。'],
+ ['album-atmosphere','色彩大気','ジャケットの彩度・明暗差から柔らかい光と霧を生成。']
+];
+const albumBackgroundIds=new Set(albumBackgroundRows.map(r=>r[0]));
+function albumToneEncode(entries,detail=0){
+ const byte=n=>Math.round(Math.max(0,Math.min(255,n))).toString(16).padStart(2,'0');
+ return 'a1.'+byte(musicClamp(detail)*255)+'.'+entries.slice(0,12).map(e=>e.color.map(byte).join('')+byte(Math.max(1,e.weight*255))).join('.');
+}
+function albumToneDecode(token){
+ if(typeof token!=='string'||!/^a1\.[0-9a-f]{2}(?:\.[0-9a-f]{8}){1,12}$/i.test(token))return null;
+ const [,d,...chunks]=token.split('.'),entries=chunks.map(c=>({color:[0,2,4].map(i=>parseInt(c.slice(i,i+2),16)),weight:parseInt(c.slice(6),16)}));
+ if(entries.some(e=>!e.weight))return null;
+ const sum=entries.reduce((n,e)=>n+e.weight,0);entries.forEach(e=>e.weight/=sum);
+ return {detail:parseInt(d,16)/255,entries};
+}
+const albumPreviewTone=albumToneEncode([
+ {color:[30,35,61],weight:.20},{color:[54,80,125],weight:.17},{color:[173,65,87],weight:.15},{color:[228,140,78],weight:.13},{color:[237,199,136],weight:.10},{color:[77,153,151],weight:.09},{color:[128,87,150],weight:.08},{color:[211,189,183],weight:.08}
+ ],.38);
+function paintAlbumBackground(id,o,token){
+ const {c,W,H,a,s,seed,fg,bg}=o,profile=albumToneDecode(token)||albumToneDecode(albumPreviewTone);
+ const colors=profile.entries,detail=profile.detail,hash=colors.reduce((n,e)=>((n*31+e.color[0]*7+e.color[1]*13+e.color[2]*17)>>>0),321);
+ let rs=(hash^(seed>>>0))>>>0;const rnd=()=>{rs=(Math.imul(rs,1664525)+1013904223)>>>0;return rs/4294967296};
+ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),base=rgb(bg),ink=rgb(fg),Y=v=>.2126*v[0]+.7152*v[1]+.0722*v[2];
+ const light=Y(ink)>Y(base),mix=(v,k,t)=>v.map((x,i)=>Math.round(x+(k[i]-x)*t));
+ const tone=(v)=>{let out=mix(base,v,.86);const limit=Y(ink)+(light?-78:78);if(light?Y(out)>limit:Y(out)<limit){const extreme=light?[0,0,0]:[255,255,255];for(let i=0;i<16&&(light?Y(out)>limit:Y(out)<limit);i++)out=mix(out,extreme,.12)}return out};
+ const css=(v,alpha=1)=>'rgba('+v.join(',')+','+alpha+')';
+ const anchors=colors.map((e,i)=>({color:tone(e.color),weight:e.weight,x:(.08+rnd()*.84)*W,y:(.05+rnd()*.9)*H,phase:rnd()*6.28}));
+ // Broad overlapping clouds use every weighted tone rather than a fixed pair.
+ c.save();c.globalAlpha=a;
+ if(id==='album-field'){
+   // A continuous weighted color mesh. Sharply weighted local centers avoid
+   // collapsing a colorful photograph into a muddy average; diffuse boundaries
+   // remain smooth and the relative area follows the histogram mass.
+   const field=document.createElement('canvas');field.width=120;field.height=75;const fc=field.getContext('2d'),image=fc.createImageData(120,75),d=image.data;
+   for(let y=0;y<75;y++)for(let x=0;x<120;x++){
+     const X=x*W/119,Y=y*H/74,tot=[0,0,0];let sum=0;
+     for(const e of anchors){const reach=(25+Math.sqrt(e.weight)*82)*s,dx=X-e.x+Math.sin(Y/27+e.phase)*8,dy=Y-e.y+Math.cos(X/35+e.phase)*8,w=Math.pow(e.weight,.45)/Math.pow(1+(dx*dx+dy*dy)/(reach*reach),3.2);sum+=w;for(let k=0;k<3;k++)tot[k]+=w*e.color[k]}
+     const i=(y*120+x)*4;for(let k=0;k<3;k++)d[i+k]=tot[k]/Math.max(sum,1e-8);d[i+3]=255;
+   }
+   fc.putImageData(image,0,0);c.drawImage(field,0,0,W,H);c.restore();return;
+ }
+ const broad=c.createLinearGradient(0,0,W,H);const ordered=[...anchors].sort((x,y)=>x.x-y.x);ordered.forEach((e,i)=>broad.addColorStop(ordered.length===1?0:i/(ordered.length-1),css(mix(base,e.color,id==='album-atmosphere'?.48:.66))));if(ordered.length===1)broad.addColorStop(1,css(mix(base,ordered[0].color,.48)));
+ c.fillStyle=broad;c.fillRect(0,0,W,H);
+ for(const e of anchors){const radius=(id==='album-atmosphere'?76:48)+Math.sqrt(e.weight)*105;
+  const g=c.createRadialGradient(e.x,e.y,0,e.x,e.y,radius*s);g.addColorStop(0,css(e.color,id==='album-atmosphere'?.7:.96));g.addColorStop(.55,css(e.color,id==='album-pigment'?.60:.45));g.addColorStop(1,css(e.color,0));c.fillStyle=g;c.fillRect(0,0,W,H)}
+ if(id==='album-pigment'){
+  // Fine color-specific grains and overlapping organic sediment bands.
+  for(let i=0;i<anchors.length;i++){const e=anchors[i];c.fillStyle=css(e.color,.22);c.beginPath();c.moveTo(-5,H);for(let x=-5;x<=W+5;x+=4)c.lineTo(x,e.y+Math.sin(x/24+e.phase)*12*s+Math.sin(x/63+e.phase)*18*s);c.lineTo(W+5,H);c.closePath();c.fill()}
+  for(let i=0;i<900+Math.floor(detail*1800);i++){const e=anchors[Math.floor(rnd()*anchors.length)];c.fillStyle=css(e.color,.10+detail*.22);c.fillRect(rnd()*W,rnd()*H,.3+rnd()*1.5,.3+rnd()*.9)}
+ }else{
+  const veil=c.createRadialGradient(W*.5,H*.5,20,W*.5,H*.5,W*.65);veil.addColorStop(0,css(base,0));veil.addColorStop(1,css(base,id==='album-atmosphere'?.65:.30));c.fillStyle=veil;c.fillRect(0,0,W,H);
+  for(let i=0;i<350+Math.floor(detail*800);i++){const e=anchors[Math.floor(rnd()*anchors.length)];c.fillStyle=css(e.color,.07+detail*.10);c.fillRect(rnd()*W,rnd()*H,.3,.3)}
+ }
+ c.restore();
+}

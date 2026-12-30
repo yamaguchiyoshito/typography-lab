@@ -11,7 +11,7 @@ function labArtConstrain(snapshot,axes){
  if(labArtMode==='free')return snapshot;
  const s=ArtDirection.generate(labArtState(snapshot),labArtRegistry(),labArtMode,{axes});
  if(s.tech!==snapshot.mode+1&&labArtMode!=='random'&&!axes.includes('params'))[s.a,s.b]=values[s.tech-1];
- const background={...snapshot.background,id:s.background,strength:s.bgStrength,scale:s.bgScale,motion:s.bgMotion};if(!musicBackgroundIds.has(background.id))delete background.signal;
+ const background={...snapshot.background,id:s.background,strength:s.bgStrength,scale:s.bgScale,motion:s.bgMotion};if(!musicBackgroundIds.has(background.id))delete background.signal;if(!albumBackgroundIds.has(background.id))delete background.tone;
  return {...snapshot,mode:s.tech-1,typography:s.typography,layout:s.layout,font:s.font,weight:s.weight,size:s.size,ink:s.ink,bg:s.bg,background,params:[s.a,s.b],seed:s.seed,artDirection:s.artDirection};
 }
 function labArtApply(modeChoice){

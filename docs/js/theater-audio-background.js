@@ -12,7 +12,7 @@
    const result={...s};delete result.audioPattern;
    if(mode==='normal'){if(musicBackgroundIds.has(result.background)){result.background='plain'}delete result.bgSignal;return result}
    result.background=mode==='random'?(musicBackgroundIds.has(s.audioPattern)?s.audioPattern:musicBackgroundIds.has(current?.state.background)?current.state.background:ids[0]):mode;
-   result.bgSignal=signal;return result;
+   delete result.bgTone;result.bgSignal=signal;return result;
  };
  // Background mode is a playback preference; the visible snapshot remains in artwork state.
  const originalUrl=theaterUrl;
@@ -72,11 +72,11 @@
  $('audioSystem').onclick=()=>connect('system');$('audioMic').onclick=()=>connect('mic');$('audioStop').onclick=()=>stop();
  addEventListener('pagehide',()=>{token++;release()});
  audioBgTick=now=>{
-   if(lyricsUpdating||!stream||mode==='normal'||!settings.motion||!current||motionBusy||advanceBusy||transition||workerBusy||queue.length||now-lastPaint<120||deadline-now<150||current.state.bgSignal===signal)return false;
+   if(lyricsUpdating||!stream||mode==='normal'||!settings.motion||!current||motionBusy||advanceBusy||transition||workerBusy||queue.length||now-lastPaint<120||(playing&&deadline-now<150)||current.state.bgSignal===signal)return false;
    lastPaint=now;motionBusy=true;const e=current,g=epoch,state={...e.state,bgSignal:signal};
    requestRender(state,0,false,g).then(bitmap=>{
-     if(!playing||current!==e||g!==epoch||exporting){bitmap.close();return}
-     if(settings.duration<=.75&&Math.abs(averageLuma(bitmap)-averageLuma(e.bitmap))>=46){bitmap.close();return}
+     if(!settings.motion||current!==e||g!==epoch||exporting){bitmap.close();return}
+     if(playing&&settings.duration<=.75&&Math.abs(averageLuma(bitmap)-averageLuma(e.bitmap))>=46){bitmap.close();return}
      e.bitmap.close();e.bitmap=bitmap;e.state=state;paint(performance.now());syncState();
    }).catch(()=>{}).finally(()=>motionBusy=false);return true;
  };

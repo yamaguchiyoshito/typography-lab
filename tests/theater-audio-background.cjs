@@ -17,9 +17,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await p.waitForFunction(()=>!audioBgUpdating);assert.equal(await p.evaluate(()=>mockSource),'system');
  await p.click('#close');await p.click('#play');let old=await p.evaluate(()=>current.state.bgSignal);
  await p.evaluate(()=>mockLevel=.8);await p.waitForFunction(old=>current.state.bgSignal!==old&&musicSignalDecode(current.state.bgSignal).energy>.75,old);
- await p.evaluate(()=>setPlaying(false));const snapshot=await p.evaluate(()=>current.state.bgSignal);
- await p.waitForTimeout(300);assert.equal(await p.evaluate(()=>current.state.bgSignal),snapshot);
- const shared=await p.evaluate(()=>theaterUrl());assert.equal(new URLSearchParams(new URL(shared).hash.slice(1)).get('bgSignal'),snapshot);
+ await p.evaluate(()=>setPlaying(false));const paused=await p.evaluate(()=>[current.state.bgSignal,history.length]);
+ await p.evaluate(()=>mockLevel=.1);await p.waitForFunction(old=>current.state.bgSignal!==old&&musicSignalDecode(current.state.bgSignal).energy<.6,paused[0]);assert.equal(await p.evaluate(()=>history.length),paused[1]);
+ const {snapshot,shared}=await p.evaluate(()=>({snapshot:current.state.bgSignal,shared:theaterUrl()}));assert.equal(new URLSearchParams(new URL(shared).hash.slice(1)).get('bgSignal'),snapshot);
  await p.click('#settings');await p.click('#audioStop');assert.equal(await p.evaluate(()=>mockStopped),2);
  await p.click('[data-audio-pattern=random]');await p.waitForFunction(()=>!audioBgUpdating);await p.click('#close');const before=await p.evaluate(()=>current.state.background);await p.click('#next');await p.waitForFunction(before=>current.state.background!==before,before);
  await p.click('#settings');await p.evaluate(()=>mockNoAudio=true);await p.click('#audioSystem');await p.waitForFunction(()=>document.querySelector('#audioBgDetail').textContent.includes('音声トラックがありません'));assert.equal(await p.evaluate(()=>mockStopped),4);

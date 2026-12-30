@@ -52,7 +52,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  // Seek backwards and ensure deterministic non-cumulative position mapping.
  song={...song,state:'playing',position:10};await p.waitForFunction(()=>current.state.time===10);
  assert.equal(await p.evaluate(()=>current.state.size),initial.size);
- await p.mouse.move(500,720);await p.click('#play');song={...song,position:50};await p.waitForTimeout(1800);assert.equal(await p.evaluate(()=>current.state.time),10);
+ await p.mouse.move(500,720);await p.click('#play');song={...song,position:50};await p.waitForFunction(()=>current.state.time===50);assert.equal(await p.evaluate(()=>playing),false);
  // Time Flow (without cover) retains 0.2-second next/previous and automatic
  // switching despite constantly changing bridge playback positions.
  await p.click('#settings');await p.click('[data-music-preset=time]');await p.waitForFunction(()=>current.state.time===50);

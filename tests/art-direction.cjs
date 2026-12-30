@@ -13,13 +13,16 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
      if(profile.typography.some(n=>!typ.has(n)))bad.push(profile.id+':typography');
      if(profile.backgrounds.some(n=>!bgIds.has(n)))bad.push(profile.id+':background');
      for(let k=0;k<12;k++){const s=ArtDirection.generate(initial,reg,profile.id);
-       if(s.artDirection!==profile.id||!profile.effects.includes(s.tech)||!profile.layouts.includes(s.layout)||!profile.typography.includes(s.typography)||!profile.backgrounds.includes(s.background)||ArtDirection.contrast(s.ink,s.bg)<3||s.bgStrength>profile.maxBg||!['400','700','900'].includes(s.weight))bad.push(profile.id+':constraint');
+       if(s.artDirection!==profile.id||!profile.effects.includes(s.tech)||!profile.layouts.includes(s.layout)||!profile.typography.includes(s.typography)||!profile.backgrounds.includes(s.background)||ArtDirection.contrast(s.ink,s.bg)<3||!Number.isFinite(s.bgStrength)||s.bgStrength>profile.maxBg||!['400','700','900'].includes(s.weight))bad.push(profile.id+':constraint');
        all.push(JSON.stringify(s));}
      samples.push(profile.id);
    }
-   return {count:samples.length,groups:ArtDirection.groups.length,bad,unique:new Set(all).size};
+   const active=ArtDirection.activeProfiles;
+   for(const p of active){if(!p.rule||['intent','composition','type','color','surface','avoid'].some(k=>!p.rule[k]))bad.push(p.id+':rules');for(let i=0;i<20;i++){const s=ArtDirection.generate(initial,reg,p.id);if(!p.rule.recipes.some(r=>r[0]===s.tech&&r[1]===s.layout&&r[2]===s.typography&&r[3]===s.background))bad.push(p.id+':recipe')}}
+   for(let i=0;i<100;i++){const s=ArtDirection.generate(initial,reg,'random');if(!active.some(p=>p.id===s.artDirection))bad.push('archived random')}
+   return {count:samples.length,active:active.length,groups:ArtDirection.groups.length,bad,unique:new Set(all).size};
  });
- console.log(registryProof);assert.equal(registryProof.count,30);assert.equal(registryProof.groups,6);assert.deepEqual(registryProof.bad,[]);assert(registryProof.unique>300);
+ console.log(registryProof);assert.equal(registryProof.count,30);assert.equal(registryProof.active,10);assert.equal(registryProof.groups,6);assert.deepEqual(registryProof.bad,[]);assert(registryProof.unique>300);
  await p.locator('#labArtDirection [data-art-mode=fixed]').click();await p.waitForFunction(()=>labArtCurrent==='pop-art');
  const initial=await p.evaluate(()=>shuffleSnapshot());await p.locator('#labArtDirection [data-art-generate]').click();const next=await p.evaluate(()=>shuffleSnapshot());assert.notDeepEqual(initial,next);assert.equal(next.artDirection,'pop-art');
  const shared=await p.evaluate(()=>makeShareUrl());await p.goto(shared);await p.waitForFunction(()=>labArtCurrent==='pop-art');assert.deepEqual(await p.evaluate(()=>shuffleSnapshot()),next);
@@ -27,8 +30,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  // Verify every profile produces real, visibly different images. Use fixed seed stream.
  const renderProof=await p.evaluate(()=>{const reg=labArtRegistry(),base=labArtState(shuffleSnapshot()),images=[];for(const profile of ArtDirection.profiles){const s=ArtDirection.generate(base,reg,profile.id,{random:()=>.41});setArrangement(s.typography,s.layout);setBackground(backgroundState({id:s.background,strength:s.bgStrength,scale:s.bgScale,motion:s.bgMotion}));applyPalette(s.ink,s.bg);$('font').value=s.font;$('weight').value=s.weight;$('size').value=s.size;values[s.tech-1]=[s.a,s.b];selectMode(s.tech-1);t=.8;seed=s.seed;render();images.push(canvas.toDataURL('image/webp',.65))}return {count:images.length,unique:new Set(images).size}});
  console.log(renderProof);assert.equal(renderProof.unique,30);
- await p.goto(theater+'?tech=1285#play=0&duration=2&axes=tech,font,typography,layout,palette,background,params');await p.waitForFunction(()=>typeof current!=='undefined'&&current!==null);
- assert.equal(await p.evaluate(()=>artMode),'free');await p.click('#settings');await p.locator('#theaterArtDirection [data-art-mode=fixed]').click();await p.waitForFunction(()=>current.state.artDirection==='pop-art'&&!artDirectionUpdating);
+ await p.goto(theater+'?tech=1285#play=0&motion=0&duration=2&axes=tech,font,typography,layout,palette,background,params');await p.waitForFunction(()=>typeof current!=='undefined'&&current!==null);
+ assert.equal(await p.evaluate(()=>artMode),'free');assert.equal(await p.locator('#theaterArtDirection select option').count(),10);await p.click('#settings');await p.locator('#theaterArtDirection [data-art-mode=fixed]').click();await p.waitForFunction(()=>current.state.artDirection==='pop-art'&&!artDirectionUpdating);
  const a=await p.evaluate(()=>current.state);await p.locator('#theaterArtDirection [data-art-generate]').click();await p.waitForFunction(seed=>current.state.seed!==seed&&!artDirectionUpdating,a.seed);
  await p.click('#close');await p.click('#next');await p.waitForFunction(()=>history.length>=2);assert.equal(await p.evaluate(()=>current.state.artDirection),'pop-art');
  const url=await p.evaluate(()=>theaterUrl());const snapshot=await p.evaluate(()=>current.state);await p.goto(url);await p.waitForFunction(()=>typeof current!=='undefined'&&current!==null);assert.deepEqual(await p.evaluate(()=>current.state),snapshot);

@@ -38,7 +38,35 @@ const ArtDirection=(()=>{
  ['deconstructivism','Deconstructivism','境界・解体・構造の再接続','1285 1285 1285 1285 106 229 26','editorial-oblique-cross editorial-section editorial-islands diagonal','stair asymmetric-space scale-junction','diagonal figure-hollow info-axes split','bold','e4ddd0/343137 242528/d4c8b3 ecd8a7/3c5252','600 900 83 125','35 78 30']
  ];
  const split=s=>s.split(' '),nums=s=>split(s).map(Number);
- const profiles=rows.map((r,i)=>{const [id,name,description,effects,layouts,typography,backgrounds,font,pairs,ws,params,maxBg]=r;return {id,name,description,group:groups[Math.floor(i/5)],effects:nums(effects),layouts:split(layouts),typography:split(typography),backgrounds:split(backgrounds),font,palettes:split(pairs).map(p=>p.split('/').map(c=>'#'+c)),range:nums(ws),params:nums(params),maxBg}});
+ const profiles=rows.map((r,i)=>{const [id,name,description,effects,layouts,typography,backgrounds,font,pairs,ws,params]=r;const [minParam,maxParam,maxBg]=nums(params);return {id,name,description,group:groups[Math.floor(i/5)],effects:nums(effects),layouts:split(layouts),typography:split(typography),backgrounds:split(backgrounds),font,palettes:split(pairs).map(p=>p.split('/').map(c=>'#'+c)),range:nums(ws),params:[minParam,maxParam],maxBg}});
+ // Active art directions are deliberately limited. Each recipe couples an effect,
+ // a composition, a typography treatment and a surface. Archived IDs still open
+ // old shared URLs but do not participate in the picker or random direction.
+ const curation={
+ swiss:{intent:'情報を秩序へ変える。余白と共通軸が視覚階層を作る。',composition:'左軸・明確な段組み・モジュラーグリッド。文字は画面内に収める。',type:'中太〜太いサンセリフ。サイズ差で階層化し、字間は光学的に整える。',color:'白・生成りを主面に、黒または濃紺を主文字色とする。赤は限定的に使う。',surface:'無地または極細のグリッドのみ。',avoid:'波形、粒子化、過剰な縁取り、無秩序な回転。',size:[86,112],weights:['400','700'],maxBg:14,recipes:[
+ [1285,'editorial-stack','optical-spacing','plain'],[1285,'editorial-grid','original','grid'],[1285,'editorial-baseline','optical-spacing','plain']]},
+ bauhaus:{intent:'文字と幾何学的な面を等価な造形要素として扱う。',composition:'非対称の軸と明快な二分割・斜線。主題は面の重心を作る。',type:'幾何学的なゴシック、太字。文字群を凝集させる。',color:'赤・青・黄を中心に、黒・生成りと強く対比。色面は二〜三領域に抑える。',surface:'斜めの色面、二分割、グリッド。平面的で明瞭。',avoid:'写実的な光、ぼかし、微粒子、複雑な装飾。',size:[98,128],weights:['700','900'],maxBg:36,recipes:[
+ [1285,'editorial-asym','original','diagonal'],[1285,'editorial-grid','compact-ink','grid'],[1285,'editorial-block','compact-ink','split']]},
+ 'pop-art':{intent:'文字を大量印刷された商品記号のように、鮮烈な色と大きな字面で提示する。',composition:'画面を占有する大見出し。二段組み、裁ち落とし、大小の反復。',type:'極太サンセリフ。密組みで面を形成し、判読できる輪郭を保持する。',color:'原色と高彩度の対比。黄×赤、黒×黄、生成り×青、黒×桃。',surface:'ベンデイドット風の網点やドット、色面。印刷の粒は背景に残す。',avoid:'細字、くすんだグレー、弱いコントラスト、主文字の粒子化。',size:[114,140],weights:['900'],maxBg:46,recipes:[
+ [1285,'editorial-block','compact-ink','halftone'],[1285,'editorial-fullbleed','compact-ink','dots'],[32,'editorial-dual-scale','tight','split'],[1285,'editorial-block','tight','triptych']]},
+ 'op-art':{intent:'色の情報を削り、周期性・反転・干渉そのものを知覚させる。',composition:'中央対称、等間隔、反復。視覚の中心は一つ。',type:'均質なサンセリフ。輪郭は連続し、文字の反復間隔を明確にする。',color:'黒と白に近い無彩色。色相ではなく明暗差で成立させる。',surface:'斜線、同心円、干渉縞。反復密度を管理する。',avoid:'多色、ランダムな粒子、装飾的な曲線、過剰な変形。',size:[92,124],weights:['700','900'],maxBg:29,recipes:[
+ [1285,'editorial-symmetry','original','hatch'],[1285,'original','tight','rings'],[32,'original','wide','hatch'],[1285,'grid','wide','interference']]},
+ 'japanese-minimalism':{intent:'文字のある場所ではなく、文字の周囲に残る間を構図の主役とする。',composition:'非対称の余白、静かな縦組み、左下または上部の小さな重心。',type:'明朝を基準に、標準ウェイトと自然な字間。行や字の間を広く保つ。',color:'墨、紙、深緑、茶。低彩度で色数を制限する。',surface:'無地、微かな紙繊維。余白は均質に保つ。',avoid:'極太字、高彩度、全面充填、強い影、密集する装飾。',size:[58,88],weights:['400'],maxBg:10,recipes:[
+ [1285,'editorial-margin','refined-air','plain'],[1285,'vertical','original','fiber'],[1285,'editorial-upper','optical-spacing','plain']]},
+ 'riso-print':{intent:'機械的に完璧でない印刷の色重なりと紙の手触りを作品の個性にする。',composition:'明快な二段・左揃え。印刷面を大きく、その外側に紙の余白を残す。',type:'太字ゴシック。太い筆画の中に小さな印刷の欠けを許す。',color:'温かい紙色と赤・青・赤茶のインク。純白・ネオンは使わない。',surface:'リソグラフ、網点、版ずれ、紙のかすれ。機械的な繰り返しを残す。',avoid:'光沢、金属的な立体、強いぼかし、デジタル発光色。',size:[94,125],weights:['700','900'],maxBg:39,recipes:[
+ [1285,'editorial-stack','compact-ink','riso'],[1285,'editorial-block','original','paper-wear'],[1285,'editorial-asym','tight','misregister']]},
+ brutalism:{intent:'字の重さと裁ち落としを建築的な量塊として見せる。',composition:'巨大な文字面、画面端の裁ち落とし、断面。別の行を残して意味を読ませる。',type:'極太サンセリフ。字間を詰め、主要文字を巨大化。',color:'黒・コンクリート色・生成り。警告色の黄は例外。',surface:'無地、粗い紙、細いグリッド。構造を隠さない。',avoid:'繊細な明朝、飾り罫、甘いグラデーション、均等な小文字群。',size:[122,140],weights:['900'],maxBg:23,recipes:[
+ [1285,'editorial-section','tight','grid'],[1285,'editorial-cut','compact-ink','plain'],[62,'editorial-block','compact-ink','grain']]},
+ cinematic:{intent:'映画のタイトルカードのように、静かな広がりと時間の予感を作る。',composition:'大きな中央の題、または遠近を持つ二層の文字面。余白を画角として扱う。',type:'明朝・セリフ。標準〜太字、整った字間。',color:'深い青・黒・赤褐色に、暖かい白または淡い光。',surface:'柔らかな中央光、周辺減光、霧、フィルム。明部を限定する。',avoid:'極端な裁ち落とし、網点、格子、ビビッド原色、切断された字形。',size:[96,124],weights:['400','700'],maxBg:37,recipes:[
+ [1285,'original','wide','vignette'],[1285,'editorial-center-stack','optical-spacing','spot'],[1285,'editorial-depth','original','mist']]},
+ organic:{intent:'文字と背景を有機的な流れの中に置き、規則的な反復から離れる。',composition:'緩い弧、連続する流線、非対称な重心。読み順を大きく崩さない。',type:'丸みのあるゴシック。自然な字間と穏やかな伸縮。',color:'深緑、土色、水色、淡い生成り。自然由来の低〜中彩度。',surface:'流れ、枝分かれ、拡散。滑らかな曲線を重ねる。',avoid:'鋭角の格子、ネオン、硬い直線、文字の飛散。',size:[94,124],weights:['400','700'],maxBg:34,recipes:[
+ [1285,'editorial-arc','original','org-flow'],[13,'original','wave','org-branch'],[4,'arc','original','org-reaction']]},
+ glitch:{intent:'情報伝達の破綻を見せながら、元のメッセージの痕跡を残す。',composition:'水平断層、部分的なずれ、明瞭な主文字群と別尺度の断片。',type:'等幅または太いゴシック。原形の一部は必ず読めるようにする。',color:'暗い無彩色に緑・ピンク・シアン。強い信号色は局所に限定。',surface:'走査線、信号、版ずれ。小面積の誤差を反復する。',avoid:'全面ノイズ、過度なランダム飛散、白い発光点滅、全文字の消失。',size:[98,130],weights:['700','900'],maxBg:30,recipes:[
+ [50,'original','tight','scanlines'],[26,'original','tight','info-signal'],[1285,'editorial-overlay','tight','misregister']]}
+ };
+ for(const p of profiles){const rule=curation[p.id];if(!rule)continue;p.rule=rule;p.effects=[...new Set(rule.recipes.map(r=>r[0]))];p.layouts=[...new Set(rule.recipes.map(r=>r[1]))];p.typography=[...new Set(rule.recipes.map(r=>r[2]))];p.backgrounds=[...new Set(rule.recipes.map(r=>r[3]))];p.maxBg=rule.maxBg;p.range=[Math.min(...rule.weights.map(Number)),Math.max(...rule.weights.map(Number)),...rule.size];}
+ // Curated order balances restrained, expressive, print and digital choices.
+ const activeProfiles=Object.keys(curation).map(id=>profiles.find(p=>p.id===id));
  const byId=new Map(profiles.map(p=>[p.id,p]));
  const fonts={sans:/ゴシック|Helvetica|Arial|Avenir|Futura|sans-serif/i,geo:/Futura|Avenir|Gill Sans|ゴシック|sans-serif/i,bold:/Impact|Arial Black|極太|ゴシック|sans-serif/i,serif:/明朝|Baskerville|Garamond|Georgia|Times|serif/i,editorial:/明朝|Garamond|Baskerville|Helvetica|serif|sans-serif/i,mincho:/明朝|教科書|serif/i,mono:/等幅|Mono|Courier|Menlo/i,round:/丸|Rounded|Avenir|sans-serif/i};
  const allAxes=['tech','font','typography','layout','palette','background','params'];
@@ -49,45 +77,57 @@ const ArtDirection=(()=>{
  function generate(state,reg,mode,options={}){
    mode=validMode(mode);if(mode==='free'){const s={...state};delete s.artDirection;return s}
    const rand=options.random||Math.random,randomProfile=mode==='random';
-   const candidates=profiles.filter(p=>p.id!==state.artDirection),safe=options.rapid?candidates.filter(p=>p.palettes.some(([,b])=>Math.abs(shade(b)-shade(state.bg))<48)):candidates;const available=safe.length?safe:candidates;
-   const p=randomProfile?(available[Math.floor(rand()*available.length)]||profiles[0]):byId.get(mode);
+   const candidates=activeProfiles.filter(p=>p.id!==state.artDirection),safe=options.rapid?candidates.filter(p=>p.palettes.some(([,b])=>Math.abs(shade(b)-shade(state.bg))<48)):candidates;const available=safe.length?safe:candidates;
+   const p=randomProfile?(available[Math.floor(rand()*available.length)]||activeProfiles[0]):byId.get(mode);
    const s={...state,artDirection:p.id},axes=new Set(randomProfile||!options.axes?allAxes:options.axes),int=(a,b)=>Math.round(a+rand()*(b-a));
    const draw=(list,previous)=>{const other=list.filter(v=>v!==previous);const pool=other.length?other:list;return pool[Math.floor(rand()*pool.length)]??previous};
    const ids=rows=>new Set(rows.map(r=>r[0]));
-   if(axes.has('tech')){const pool=p.effects.filter(i=>i>0&&i<=reg.effects.length);s.tech=axes.size===1?draw(pool,s.tech):pool[Math.floor(rand()*pool.length)]??s.tech;}
+   const recipeKeys=['tech','layout','typography','background'];
+   let recipe=null;
+   if(p.rule){
+     const recipes=p.rule.recipes.filter(r=>r[0]<=reg.effects.length&&ids(reg.layouts).has(r[1])&&ids(reg.typography).has(r[2])&&reg.backgrounds.some(b=>b.id===r[3]));
+     const match=r=>recipeKeys.reduce((sum,k,i)=>sum+(!axes.has(k)&&s[k]===r[i]?1:0),0);
+     const highest=Math.max(...recipes.map(match)),matched=recipes.filter(r=>match(r)===highest);
+     const different=matched.filter(r=>recipeKeys.some((k,i)=>axes.has(k)&&s[k]!==r[i]));const pool=different.length?different:matched;
+     recipe=Number.isInteger(options.recipeIndex)?recipes[options.recipeIndex]||pool[0]:pool[Math.floor(rand()*pool.length)]||null;
+   }
+
+   if(axes.has('tech')){const pool=p.effects.filter(i=>i>0&&i<=reg.effects.length);s.tech=recipe?recipe[0]:axes.size===1?draw(pool,s.tech):pool[Math.floor(rand()*pool.length)]??s.tech;}
    if(axes.has('font')){
      const pool=options.fonts||reg.fonts.map(r=>r[0]),matches=pool.filter(f=>{const label=reg.fonts.find(r=>r[0]===f)?.[1]||f;return fonts[p.font].test(label.replace(/sans-serif/ig,p.font==='serif'||p.font==='mincho'?'sans':'sans-serif'))||((p.font==='serif'||p.font==='mincho')&&/(^|,\s*)serif$/.test(f))});
      const strong=p.font==='bold'?matches.filter(f=>/Impact|Arial Black|極太|Hiragino Sans|Noto Sans JP/i.test(f+' '+(reg.fonts.find(r=>r[0]===f)?.[1]||''))):[];
      s.font=draw(strong.length?strong:matches.length?matches:pool,s.font);
      const supported=[400,700,900],weights=supported.filter(w=>w>=p.range[0]&&w<=p.range[1]);
-     s.weight=String(weights.length?weights[Math.floor(rand()*weights.length)]:supported.reduce((a,b)=>Math.abs(b-p.range[0])<Math.abs(a-p.range[0])?b:a));
+     s.weight=p.rule?draw(p.rule.weights,s.weight):String(weights.length?weights[Math.floor(rand()*weights.length)]:supported.reduce((a,b)=>Math.abs(b-p.range[0])<Math.abs(a-p.range[0])?b:a));
      s.size=int(p.range[2],p.range[3]);
    }
-   if(axes.has('layout')){let pool=p.layouts.filter(id=>ids(reg.layouts).has(id));if(Array.from((s.text||' ').trim()).length<2)pool=pool.filter(id=>['original','editorial-margin','editorial-corner','vertical'].includes(id));s.layout=draw(pool.length?pool:['original'],s.layout)}
-   if(axes.has('typography')){let pool=p.typography.filter(id=>ids(reg.typography).has(id));if(Array.from((s.text||' ').trim()).length<2)pool=['original'];if(['grid','circle','spiral','sine','vertical'].includes(s.layout))pool=pool.filter(id=>!['optical-spacing','word-spaces','word-density'].includes(id));s.typography=draw(pool.length?pool:['original'],s.typography)}
+   if(axes.has('layout')){let pool=p.layouts.filter(id=>ids(reg.layouts).has(id));if(Array.from((s.text||' ').trim()).length<2)pool=pool.filter(id=>['original','editorial-margin','editorial-corner','vertical'].includes(id));s.layout=recipe&&pool.includes(recipe[1])?recipe[1]:draw(pool.length?pool:['original'],s.layout)}
+   if(axes.has('typography')){let pool=p.typography.filter(id=>ids(reg.typography).has(id));if(Array.from((s.text||' ').trim()).length<2)pool=['original'];if(['grid','circle','spiral','sine','vertical'].includes(s.layout))pool=pool.filter(id=>!['optical-spacing','word-spaces','word-density'].includes(id));s.typography=recipe&&pool.includes(recipe[2])?recipe[2]:draw(pool.length?pool:['original'],s.typography)}
    if(axes.has('palette')){
      let pool=p.palettes.filter(([a,b])=>contrast(a,b)>=3);
      if(options.rapid){const safe=pool.filter(([,b])=>Math.abs(shade(b)-shade(state.bg))<48);if(safe.length)pool=safe}
      const different=pool.filter(([a,b])=>a!==s.ink||b!==s.bg);const pair=draw(different.length?different:pool,null)||p.palettes[0];[s.ink,s.bg]=pair;
    }
    if(axes.has('background')){
-     const known=new Set(reg.backgrounds.map(r=>r.id)),pool=p.backgrounds.filter(x=>known.has(x));s.background=draw(pool,s.background);delete s.bgSignal;
+     const known=new Set(reg.backgrounds.map(r=>r.id)),pool=p.backgrounds.filter(x=>known.has(x));s.background=recipe&&pool.includes(recipe[3])?recipe[3]:draw(pool,s.background);delete s.bgSignal;delete s.bgTone;
      const busy=[33,34,48,75,21,50,51].includes(s.tech)||['grid','editorial-grid','editorial-overlay','editorial-dual-scale'].includes(s.layout);
-     const cap=busy?Math.min(p.maxBg,23):p.maxBg;s.bgStrength=s.background==='plain'?0:int(Math.round(cap*.45),cap);s.bgScale=int(80,135);s.bgMotion=['kinetic','futurism','musical','temporal','organic','glitch','psychedelic'].includes(p.id)?int(35,75):int(10,35);
+     const cap=busy?Math.min(p.maxBg,23):p.maxBg;s.bgStrength=s.background==='plain'?0:int(Math.round(cap*(p.rule?.maxBg>=30?.75:.55)),cap);s.bgScale=int(80,135);s.bgMotion=['kinetic','futurism','musical','temporal','organic','glitch','psychedelic'].includes(p.id)?int(35,75):int(10,35);
    }
-   if(axes.has('params')){s.a=s.tech===1285?int(47,60):int(...p.params);s.b=s.tech===1285?int(90,100):int(...p.params);s.seed=int(0,999999)}
+   if(axes.has('params')){s.a=s.tech===1285?int(47,60):p.rule?int(18,38):int(...p.params);s.b=s.tech===1285?int(90,100):p.rule?int(36,65):int(...p.params);s.seed=int(0,999999)}
    return s;
  }
  // A compact common selector. The live artwork itself is the authoritative preview.
  function mount(root,initial,onChange,onGenerate){
    const select=root.querySelector('select'),modes=root.querySelectorAll('[data-art-mode]'),preview=root.querySelector('.art-swatch'),desc=root.querySelector('.art-description');
-   for(const group of groups){const opt=document.createElement('optgroup');opt.label=group;for(const p of profiles.filter(p=>p.group===group)){const o=document.createElement('option');o.value=p.id;o.textContent=p.name;opt.append(o)}select.append(opt)}
+   for(const group of groups){const members=activeProfiles.filter(p=>p.group===group);if(!members.length)continue;const opt=document.createElement('optgroup');opt.label=group;for(const p of members){const o=document.createElement('option');o.value=p.id;o.textContent=p.name;opt.append(o)}select.append(opt)}
    let mode=validMode(initial),fixed=byId.has(mode)?mode:'pop-art',active=null;
-   function sync(value=mode,actual=active){mode=validMode(value);active=actual;if(byId.has(mode))fixed=mode;select.value=fixed;select.disabled=mode==='free'||mode==='random';modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.artMode===(mode==='free'||mode==='random'?mode:'fixed'))));const p=byId.get(mode==='random'?actual:mode);preview.style.background=p?.palettes[0][1]||'';preview.style.color=p?.palettes[0][0]||'';preview.style.fontWeight=p?.range[1]||700;desc.textContent=p?p.name+' · '+p.description:mode==='random'?'作品ごとに30方向性を切り替え':'既存の技法と設定を自由に使用';root.querySelector('[data-art-generate]').disabled=mode==='free'}
+   function addLegacy(id){if(!byId.has(id)||activeProfiles.some(p=>p.id===id)||[...select.options].some(o=>o.value===id))return;let o=document.createElement('option');o.value=id;o.textContent=byId.get(id).name+'（旧方向性）';select.append(o)}
+   addLegacy(fixed);
+   function sync(value=mode,actual=active){mode=validMode(value);active=actual;if(byId.has(mode)){fixed=mode;addLegacy(fixed)}select.value=fixed;select.disabled=mode==='free'||mode==='random';modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.artMode===(mode==='free'||mode==='random'?mode:'fixed'))));const p=byId.get(mode==='random'?actual:mode);preview.style.background=p?.palettes[0][1]||'';preview.style.color=p?.palettes[0][0]||'';preview.style.fontWeight=p?.range[1]||700;desc.textContent=p?p.name+' · '+p.description:mode==='random'?'作品ごとに'+activeProfiles.length+'方向性を切り替え':'既存の技法と設定を自由に使用';root.querySelector('[data-art-generate]').disabled=mode==='free'}
    for(const b of modes)b.onclick=()=>{const m=b.dataset.artMode==='fixed'?fixed:b.dataset.artMode;sync(m);onChange(m)};
    select.onchange=()=>{sync(select.value);onChange(select.value)};
    root.querySelector('[data-art-generate]').onclick=()=>onGenerate(mode);
    sync();return {sync};
  }
- return {profiles,groups,byId,validMode,generate,mount,allAxes,contrast};
+ return {profiles,activeProfiles,groups,byId,validMode,generate,mount,allAxes,contrast};
 })();

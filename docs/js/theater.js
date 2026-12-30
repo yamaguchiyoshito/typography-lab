@@ -23,9 +23,10 @@ if(initial.has('axes')){const selected=initial.get('axes').split(',').filter(k=>
 const color=(k,f)=>/^#[0-9a-f]{6}$/i.test(initial.get(k)||'')?initial.get(k):f;
 const base={tech:Math.round(num('tech',1285,1,1310)),text:initial.get('text')??'More For Me, More For You',subtitle:initial.get('subtitle')??'',target:initial.get('target')??'世界のかたち',font:initial.get('font')??'sans-serif',weight:initial.get('weight')??'700',size:num('size',100,40,140),ink:color('ink','#efe8c9'),bg:color('bg','#161b19'),typography:initial.get('typography')??'original',layout:initial.get('layout')??'format-auto',background:initial.get('background')??'plain',bgStrength:num('bgStrength',30,0,100),bgScale:num('bgScale',100,50,200),bgMotion:num('bgMotion',50,0,100),format:initial.get('format')??'screen',matMargin:num('matMargin',20,5,35),a:num('a',50,0,100),b:num('b',100,0,100),seed:Math.round(num('seed',321,0,999999)),time:num('time',.8,0,1e7),silhouette:initial.get('silhouette')??'none',silLayout:initial.get('silLayout')??'center',silInteraction:initial.get('silInteraction')??'behind',silScale:num('silScale',100,20,200),silX:num('silX',50,0,100),silY:num('silY',50,0,100),silOpacity:num('silOpacity',65,0,100),play:'0'};
 if(artMode!=='free'&&ArtDirection.byId.has(initial.get('artDirection')))base.artDirection=initial.get('artDirection');
+if(albumToneDecode(initial.get('bgTone'))&&albumBackgroundIds.has(base.background))base.bgTone=initial.get('bgTone');
 if(musicSignalDecode(initial.get('bgSignal'))&&musicBackgroundIds.has(base.background))base.bgSignal=initial.get('bgSignal');
 $('word').value=base.text;$('subtitle').value=base.subtitle;
-let registry=null,ready=false,playing=false,history=[],cursor=-1,current=null,anchor={...base},sequence=0,epoch=0,nextJob=null,advanceBusy=false,exporting=false,deadline=0,started=0,hold=2000,lastMotion=0,motionBusy=false,transition=null,serial=0,requests=new Map(),queue=[],workerBusy=false,noticeTimer,quietTimer,fullFallback=false,musicTextPending=false,fontUpdating=false,musicTimeDriven=false,lyricsActive=false,lyricsUpdating=false,lyricsTransform=s=>s,lyricsPrepare=s=>s,lyricsTick=()=>false,lyricsDeadline=()=>true,lyricsObserve=()=>{},lyricsConnection=()=>{},lyricsPlayback=()=>{},lyricsPublicState=s=>s,lyricsPublicUrl=u=>u,audioBgModeActive=false,audioBgUpdating=false,audioBgTransform=s=>s,audioBgPrepare=s=>s,audioBgTick=()=>false,musicArtworkTransform=s=>s,musicTimeTransform=s=>s,theaterFontPool=()=>registry?.fonts.map(r=>r[0])??[];
+let registry=null,ready=false,playing=false,history=[],cursor=-1,current=null,anchor={...base},sequence=0,epoch=0,nextJob=null,advanceBusy=false,exporting=false,deadline=0,started=0,hold=2000,lastMotion=0,motionBusy=false,transition=null,serial=0,requests=new Map(),queue=[],workerBusy=false,noticeTimer,quietTimer,fullFallback=false,musicTextPending=false,fontUpdating=false,musicTimeDriven=false,musicArtworkActive=false,lyricsActive=false,lyricsUpdating=false,lyricsTransform=s=>s,lyricsPrepare=s=>s,lyricsTick=()=>false,lyricsDeadline=()=>true,lyricsObserve=()=>{},lyricsConnection=()=>{},lyricsPlayback=()=>{},lyricsPublicState=s=>s,lyricsPublicUrl=u=>u,audioBgModeActive=false,audioBgUpdating=false,audioBgTransform=s=>s,audioBgPrepare=s=>s,audioBgTick=()=>false,musicArtworkTransform=s=>s,musicTimeTransform=s=>s,theaterFontPool=()=>registry?.fonts.map(r=>r[0])??[];
 let favorites=[];try{favorites=JSON.parse(localStorage.getItem('typography-theater-favorites-v1')||'[]');if(!Array.isArray(favorites))favorites=[]}catch{}
 function notify(text,ms=1600){$('notice').textContent=text;$('notice').classList.add('visible');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').classList.remove('visible'),ms)}
 function reveal(){stage.classList.remove('quiet');clearTimeout(quietTimer);if((playing||document.fullscreenElement===stage||fullFallback)&&$('panel').hidden&&$('favoritesPanel').hidden)quietTimer=setTimeout(()=>stage.classList.add('quiet'),1800)}
@@ -49,7 +50,7 @@ function randomize(s,axis,soft=false,curated=false){switch(axis){
  case 'typography':s.typography=other(registry.typography.filter(r=>!curated||r[0]==='original'||!['基準線','サイズ'].includes(r[2])).map(r=>r[0]),s.typography);break;
  case 'layout':{const own=registry.formatLayouts.filter(r=>r[1]===s.format).map(r=>r[0]);const general=registry.layouts.filter(r=>!r[0].startsWith('editorial-format-')).map(r=>r[0]);s.layout=other(curated&&own.length?['format-auto',...own]:[...general,...own],s.layout);break}
  case 'palette':{let pool=registry.palettes.filter(r=>!curated||Math.abs(brightness(r[1])-brightness(r[2]))>95);if(settings.duration<=.75)pool=pool.filter(r=>Math.abs(brightness(r[2])-brightness(s.bg))<48);const c=pick(pool.filter(r=>r[1]!==s.ink||r[2]!==s.bg));if(c){s.ink=soft?colorMix(s.ink,c[1],.23):c[1];s.bg=soft?colorMix(s.bg,c[2],.23):c[2]}break}
- case 'background':if(soft){s.bgStrength=clamp(s.bgStrength+Math.round((Math.random()-.5)*18),8,65);s.bgScale=clamp(s.bgScale+Math.round((Math.random()-.5)*20),50,200)}else{s.background=other(registry.backgrounds.filter(r=>!musicBackgroundIds.has(r.id)).map(r=>r.id),s.background);if(curated)s.bgStrength=22}break;
+ case 'background':if(soft){s.bgStrength=clamp(s.bgStrength+Math.round((Math.random()-.5)*18),8,65);s.bgScale=clamp(s.bgScale+Math.round((Math.random()-.5)*20),50,200)}else{s.background=other(registry.backgrounds.filter(r=>!musicBackgroundIds.has(r.id)&&!albumBackgroundIds.has(r.id)).map(r=>r.id),s.background);if(curated)s.bgStrength=22;delete s.bgTone}break;
  case 'format':{let pool=registry.formats;if(settings.duration<=.75){const matte=registry.formats.find(r=>r[0]===s.format)?.[4]==='mat';pool=pool.filter(r=>(r[4]==='mat')===matte)}s.format=other(pool.map(r=>r[0]),s.format);break}
  case 'silhouette':{const pool=registry.silhouettes.filter(id=>!registry.silhouetteLayouts.includes(s.silLayout)||(registry.silhouetteOptions[id]||[]).includes(s.silLayout));s.silhouette=other(pool,s.silhouette);break}
  case 'silLayout':s.silLayout=other(registry.silhouetteOptions[s.silhouette]||registry.silhouetteLayouts,s.silLayout);break;
@@ -95,7 +96,7 @@ function discardPrefetch(){epoch++;const pending=nextJob;nextJob=null;if(pending
 function averageLuma(bitmap){
  const c=document.createElement('canvas');c.width=32;c.height=20;const x=c.getContext('2d');x.fillStyle='#161b19';x.fillRect(0,0,32,20);const factor=Math.min(32/bitmap.width,20/bitmap.height),w=bitmap.width*factor,h=bitmap.height*factor;x.drawImage(bitmap,(32-w)/2,(20-h)/2,w,h);const data=x.getImageData(0,0,32,20).data;let sum=0;for(let i=0;i<data.length;i+=4)sum+=.2126*data[i]+.7152*data[i+1]+.0722*data[i+2];return sum/640
 }
-function prefetch(force=false){if(musicTextPending||fontUpdating||artDirectionUpdating||audioBgUpdating||lyricsUpdating||(!lyricsDeadline()&&!force)||(!playing&&!force)||!ready||!current||nextJob||exporting||cursor<history.length-1)return;const generation=epoch,from={...((musicTimeDriven||audioBgModeActive||lyricsActive)?(current.rawState??current.state):current.state)},luma=settings.duration<=.75?averageLuma(current.bitmap):null;
+function prefetch(force=false){if(musicTextPending||fontUpdating||artDirectionUpdating||audioBgUpdating||lyricsUpdating||(!lyricsDeadline()&&!force)||(!playing&&!force)||!ready||!current||nextJob||exporting||cursor<history.length-1)return;const generation=epoch,from={...((musicTimeDriven||musicArtworkActive||audioBgModeActive||lyricsActive)?(current.rawState??current.state):current.state)},luma=settings.duration<=.75?averageLuma(current.bitmap):null;
  const promise=(async()=>{for(let i=0;i<4;i++){const rawState=lyricsPrepare(audioBgPrepare(generateRaw(from))),state=musicTransform(rawState),bitmap=await requestRender(state,0,false,generation);if(generation!==epoch){bitmap.close();throw Error('stale')}if(luma===null||Math.abs(averageLuma(bitmap)-luma)<46)return {state,rawState,bitmap};bitmap.close()}throw Error('rapid luminance change')})();promise.catch(()=>{});nextJob={generation,promise}
 }
 function compatible(a,b){return ['tech','text','subtitle','font','weight','typography','layout','background','format','seed','silhouette','silLayout','silInteraction'].every(k=>a[k]===b[k])}
@@ -111,7 +112,7 @@ async function advance(dir=1,manual=false){if(!ready||advanceBusy||exporting||mu
  const g=epoch;
  // Prefetch may be several seconds old. Apply the latest musical envelope at
  // the actual cut, without ever rerandomizing the underlying artwork.
- if((musicTimeDriven||audioBgModeActive||lyricsActive)&&e.rawState){
+ if((musicTimeDriven||musicArtworkActive||audioBgModeActive||lyricsActive)&&e.rawState){
    const state=musicTransform(e.rawState);
    if(JSON.stringify(state)!==JSON.stringify(e.state)){
      let bitmap;try{bitmap=await requestRender(state,0,true,g)}catch(err){e.bitmap.close();throw err}
@@ -123,7 +124,7 @@ async function advance(dir=1,manual=false){if(!ready||advanceBusy||exporting||mu
  }
  const frames=await morphBetween(current.state,e.state);if(g!==epoch){e.bitmap.close();frames.forEach(b=>b.close());return}history.push(e);cursor=history.length-1;display(e,true,frames);trim();
  }catch(e){if(attempt===epoch){discardPrefetch();resetClock();if(e.message!=='rapid luminance change')notify('描画を再試行します');prefetch()}}finally{advanceBusy=false}}
-function changeSettings(refresh=false){syncTheaterUrl();discardPrefetch();if(current){anchor={...((musicTimeDriven||audioBgModeActive||lyricsActive)?(current.rawState??current.state):current.state)};sequence=0;if(refresh){history.splice(cursor+1).forEach(e=>e.bitmap?.close());const raw={...(current.rawState??current.state),text:$('word').value,subtitle:$('subtitle').value};const s=lyricsActive?musicTransform(raw):{...current.state,text:raw.text,subtitle:raw.subtitle};const g=epoch;requestRender(s,0,true).then(bitmap=>{if(g!==epoch){bitmap.close();return}const entry={state:s,rawState:raw,bitmap};history.push(entry);cursor=history.length-1;display(entry,false);trim()}).catch(()=>notify('文字の更新に失敗しました'))}else{resetClock();prefetch()}}}
+function changeSettings(refresh=false){syncTheaterUrl();discardPrefetch();if(current){anchor={...((musicTimeDriven||musicArtworkActive||audioBgModeActive||lyricsActive)?(current.rawState??current.state):current.state)};sequence=0;if(refresh){history.splice(cursor+1).forEach(e=>e.bitmap?.close());const raw={...(current.rawState??current.state),text:$('word').value,subtitle:$('subtitle').value};const s=lyricsActive?musicTransform(raw):{...current.state,text:raw.text,subtitle:raw.subtitle};const g=epoch;requestRender(s,0,true).then(bitmap=>{if(g!==epoch){bitmap.close();return}const entry={state:s,rawState:raw,bitmap};history.push(entry);cursor=history.length-1;display(entry,false);trim()}).catch(()=>notify('文字の更新に失敗しました'))}else{resetClock();prefetch()}}}
 function refreshUI(){
  document.querySelectorAll('[data-duration]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.duration===settings.duration)));
  document.querySelectorAll('[data-transition-time]').forEach(b=>{const v=+b.dataset.transitionTime;b.disabled=v>=settings.duration;b.setAttribute('aria-pressed',String(v===settings.transitionTime))});
@@ -131,11 +132,31 @@ function refreshUI(){
  document.querySelectorAll('[data-timing-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.timingChoice===settings.timing)));
  document.querySelectorAll('[data-transition-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.transitionChoice===settings.transition)));
  $('transitionDuration').hidden=settings.transition==='cut';$('axisCount').textContent=settings.axes.size+' / '+Object.keys(axes).length;
- $('mode').value=settings.mode;$('timing').value=settings.timing;$('motion').checked=settings.motion;document.querySelectorAll('[data-axis]').forEach(e=>e.checked=settings.axes.has(e.dataset.axis));$('transition').value=settings.transition;$('speedNote').textContent=settings.duration<=.75?'高速再生：同系統の明度に制限し、作品内アニメーション・暗転・白転を抑制します。':'描画に時間がかかる技法では、次の作品が準備できるまで表示を維持します。';
+ $('mode').value=settings.mode;$('timing').value=settings.timing;$('motion').checked=settings.motion;document.querySelectorAll('[data-axis]').forEach(e=>e.checked=settings.axes.has(e.dataset.axis));$('transition').value=settings.transition;$('speedNote').textContent=settings.duration<=.75?'高速送り中は作品内の動き・暗転・白転を抑制。作品送りの停止中はモーションを継続します。':'描画に時間がかかる技法では、次の作品が準備できるまで表示を維持します。';
 }
-function setPlaying(v){lyricsPlayback(v);playing=v;if(!v)discardPrefetch();if(!v&&transition){disposeTransition();paint(performance.now())}icon('play',v?'pause':'play');$('play').setAttribute('aria-label',v?'一時停止':'再生');if(v){resetClock();prefetch()}else syncTheaterUrl();reveal()}
-function frame(now){if(current){if(transition)paint(now);if(playing&&!exporting&&!musicTextPending&&!fontUpdating&&!artDirectionUpdating&&!audioBgUpdating&&!lyricsUpdating){if(!lyricsDeadline()&&now>=deadline)resetClock();if(lyricsTick(now)){}else if(now>=deadline&&lyricsDeadline())advance();else if(audioBgTick(now)){}else if(!musicTimeDriven&&settings.motion&&settings.duration>.75&&!advanceBusy&&!motionBusy&&!transition&&now-lastMotion>150&&now<deadline-160&&queue.length===0&&!workerBusy){lastMotion=now;motionBusy=true;const e=current,g=epoch,s={...e.state,time:e.state.time+.15};requestRender(s).then(bitmap=>{if(playing&&g===epoch&&current===e&&!exporting){e.bitmap.close();e.bitmap=bitmap;e.state=s;paint(performance.now());syncState()}else bitmap.close()}).catch(()=>{}).finally(()=>motionBusy=false)}}}requestAnimationFrame(frame)}
-function init(){if(current)return;base.tech=clamp(base.tech,1,registry.effects.length);const snapshot=base.artDirection&&(artMode==='random'||base.artDirection===artMode),initialState=artMode!=='free'&&!snapshot?directionGenerate(base,ArtDirection.allAxes,false):{...base};requestRender(initialState).then(bitmap=>{const e={state:initialState,rawState:{...initialState},bitmap};anchor={...initialState};history=[e];cursor=0;display(e,false);notify('Space 再生・停止 · ← → 作品送り',2200);reveal()}).catch(()=>notify('初期描画に失敗しました',5000))}
+function setPlaying(v){lyricsPlayback(v);playing=v;if(!v)discardPrefetch();if(!v&&transition){disposeTransition();paint(performance.now())}icon('play',v?'pause':'play');$('play').setAttribute('aria-label',v?'作品送りを一時停止':'作品送りを開始');$('play').title=(v?'作品送りを一時停止':'作品送りを開始')+' (Space)';if(v){resetClock();prefetch()}else syncTheaterUrl();reveal()}
+// The sequence clock and the artwork motion clock are independent. Pausing
+// cancels the next cut but does not freeze time-driven effects in the current work.
+function frame(now){
+ if(current){
+  if(transition)paint(now);
+  if(!exporting&&!musicTextPending&&!fontUpdating&&!artDirectionUpdating&&!audioBgUpdating&&!lyricsUpdating){
+   if(playing&&!lyricsDeadline()&&now>=deadline)resetClock();
+   if(lyricsTick(now)){}
+   else if(playing&&now>=deadline&&lyricsDeadline())advance();
+   else if(audioBgTick(now)){}
+   else if(!musicTimeDriven&&settings.motion&&(!playing||settings.duration>.75)&&!advanceBusy&&!motionBusy&&!transition&&now-lastMotion>150&&(!playing||now<deadline-160)&&queue.length===0&&!workerBusy){
+    const dt=Math.min(.35,(now-lastMotion)/1000);lastMotion=now;motionBusy=true;
+    const e=current,g=epoch,s={...e.state,time:e.state.time+dt};
+    requestRender(s,0,false,g).then(bitmap=>{
+     if(settings.motion&&g===epoch&&current===e&&!exporting){e.bitmap.close();e.bitmap=bitmap;e.state=s;if(e.rawState)e.rawState={...e.rawState,time:s.time};paint(performance.now());syncState()}else bitmap.close();
+    }).catch(()=>{}).finally(()=>motionBusy=false);
+   }
+  }
+ }
+ requestAnimationFrame(frame);
+}
+function init(){if(current)return;base.tech=clamp(base.tech,1,registry.effects.length);const snapshot=base.artDirection&&(artMode==='random'||base.artDirection===artMode),initialState=artMode!=='free'&&!snapshot?directionGenerate(base,ArtDirection.allAxes,false):{...base};requestRender(initialState).then(bitmap=>{const e={state:initialState,rawState:{...initialState},bitmap};anchor={...initialState};history=[e];cursor=0;display(e,false);notify('Space 作品送りの開始・停止 · ← → 手動送り',2200);reveal()}).catch(()=>notify('初期描画に失敗しました',5000))}
 const modesUi=[
  ['random','完全ランダム','複数の要素を一度に変える'],['variation','連続変奏','近い表現を少しずつ変える'],
  ['single','一要素ずつ','変化の違いを見比べる'],['theme','主題と変奏','基準の作品に時々戻る'],

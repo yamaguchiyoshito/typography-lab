@@ -11,7 +11,7 @@ const techniques=files.filter(f=>f.startsWith('js/techniques/'));
 assert.deepEqual([...techniques].sort(),readdirSync(resolve(docs,'js/techniques')).filter(f=>f.endsWith('.js')).map(f=>'js/techniques/'+f).sort());
 const catalog=readFileSync(resolve(docs,"catalog.html"),"utf8");
 const catalogFiles=[...catalog.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
-assert.deepEqual(catalogFiles,["js/registry.js",...techniques,"js/format-presets.js","js/layout-presets.js","js/background-expansion.js","js/music-backgrounds.js","js/background-presets.js","js/silhouette-assets.js","js/silhouette-presets.js","js/catalog.js"],"Run npm run catalog:sync after adding techniques");
+assert.deepEqual(catalogFiles,["js/registry.js",...techniques,"js/format-presets.js","js/layout-presets.js","js/background-expansion.js","js/music-backgrounds.js","js/background-presets.js","js/silhouette-assets.js","js/silhouette-presets.js","js/art-direction.js","js/catalog.js"],"Run npm run catalog:sync after adding techniques");
 const explorer=readFileSync(resolve(docs,"explore.html"),"utf8");
 const explorerFiles=[...explorer.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
 assert.deepEqual(explorerFiles,["js/registry.js",...techniques,"js/palettes.js","js/format-presets.js","js/layout-presets.js","js/background-expansion.js","js/music-backgrounds.js","js/background-presets.js","js/silhouette-assets.js","js/silhouette-presets.js","js/explore.js"],"Run npm run catalog:sync after adding techniques");
@@ -36,7 +36,7 @@ assert(files.includes('js/renderer.js'));assert(files.includes('js/layout-engine
 const gallery=readFileSync(resolve(docs,"composition-gallery.html"),"utf8");
 const galleryFiles=[...gallery.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
 assert.deepEqual(galleryFiles,["js/registry.js",...techniques,"js/palettes.js","js/renderer.js","js/composition-engine.js","js/composition-recipes.js","js/composition-source.js","js/composition-gallery.js"]);
-for(const group of [files,compositionFiles,galleryFiles])new vm.Script(group.map(f=>readFileSync(resolve(docs,f),'utf8')).join('\n;\n'));
+for(const group of [files,catalogFiles,compositionFiles,galleryFiles])new vm.Script(group.map(f=>readFileSync(resolve(docs,f),'utf8')).join('\n;\n'));
 
 // Every public page shares the brand and borderless navigation. Home exposes only the core three destinations.
 const publicPages=['index.html','lab.html','catalog.html','explore.html','composition.html','composition-gallery.html'];

@@ -5,7 +5,7 @@
 <div id="notice" role="status" aria-live="polite">準備中</div>
 <div id="controls" class="controls" aria-label="再生コントローラ">
  <button id="prev" title="前の作品 (←)" aria-label="前の作品"></button>
- <button id="play" title="再生・停止 (Space)" aria-label="再生"></button>
+ <button id="play" title="作品送りを開始 (Space)" aria-label="作品送りを開始"></button>
  <button id="next" title="次の作品 (→)" aria-label="次の作品"></button>
  <span class="separator"></span>
  <button id="favorite" title="お気に入り (H)" aria-label="お気に入り"></button>
@@ -40,7 +40,10 @@
        <button type="button" class="mode-card" data-music-preset="time" aria-pressed="false"><strong>Time Flow</strong><small>曲の時間に合わせて変奏</small></button>
        <button type="button" class="mode-card" data-music-preset="fusion" aria-pressed="false"><strong>Fusion</strong><small>色彩と時間を連動</small></button>
      </div>
-     <div id="musicArtOptions" class="music-options" hidden>
+     <div class="music-options" id="albumBgOptions"><div class="section-heading"><h2>ジャケット色調の背景</h2></div>
+       <div class="segmented" role="group" aria-label="ジャケット色調の背景"><button type="button" data-album-bg="off" aria-pressed="true">なし</button><button type="button" data-album-bg="album-field" aria-pressed="false">色の場</button><button type="button" data-album-bg="album-pigment" aria-pressed="false">顔料</button><button type="button" data-album-bg="album-atmosphere" aria-pressed="false">大気</button></div>
+       <p class="detail" id="albumBgStatus">色分布・明暗・質感から抽象背景を生成</p>
+     </div><div id="musicArtOptions" class="music-options" hidden>
        <div class="music-art-row"><img id="musicArtPreview" alt="ジャケット" hidden><div><span id="musicArtStatus">ジャケットを取得中</span><div id="musicSwatches" class="music-swatches"></div></div></div>
        <div class="segmented music-palette-choice" role="group" aria-label="ジャケット配色"><button type="button" data-music-palette="dominant" aria-pressed="true">代表色</button><button type="button" data-music-palette="complement" aria-pressed="false">補色</button><button type="button" data-music-palette="tone" aria-pressed="false">明暗</button><button type="button" data-music-palette="duotone" aria-pressed="false">色面</button></div>
        <label class="check"><input type="checkbox" id="musicComposition">画像の重心から構図も生成</label>
@@ -50,7 +53,7 @@
      <div id="musicTimeOptions" class="music-options" hidden>
        <div class="section-heading"><span id="musicTimeStatus">再生位置を待っています</span><span id="musicPhase"></span></div>
        <div class="segmented" role="group" aria-label="時間の変奏"><button type="button" data-music-envelope="cinematic" aria-pressed="true">展開</button><button type="button" data-music-envelope="dynamic" aria-pressed="false">ダイナミック</button><button type="button" data-music-envelope="breath" aria-pressed="false">呼吸</button></div>
-       <p class="detail">Theaterの再生を開始するとMusicの再生位置に追従します。設定した間隔で作品をランダムに送りながら、曲の進行に沿った変奏を重ねます。</p>
+       <p class="detail">Musicの再生位置に追従します。作品送りを停止しても、曲の進行に沿った変奏は続きます。</p>
      </div>
      <details id="musicSetup"><summary>Macの接続方法</summary><p>連携プログラムをMacにダウンロードし、ターミナルで起動。Musicを再生して「再接続」を押してください。</p><a class="music-download" href="./tools/music-bridge.py" download="music-bridge.py">Mac用連携プログラム v3 をダウンロード</a><code>python3 ~/Downloads/music-bridge.py</code><p>初回はMusicの操作許可とブラウザのローカルネットワーク接続許可を承認してください。</p></details>
    </div>
@@ -99,7 +102,7 @@
    <div class="section-heading"><h2>滞在時間</h2><div id="timingChoices" class="segmented" role="group" aria-label="滞在時間の変化"></div></div>
    <select id="timing" hidden aria-hidden="true" tabindex="-1"><option value="fixed">一定</option><option value="random">ランダム</option></select>
    <div id="durations" class="duration-groups"></div>
-   <label class="check motion-toggle"><input id="motion" type="checkbox" checked>作品内の動きも再生する</label>
+   <label class="check motion-toggle"><input id="motion" type="checkbox" checked>作品内のモーション（送り停止中も継続）</label>
    <p id="speedNote" class="detail"></p>
  </section>
  <section class="settings-section">
@@ -122,4 +125,4 @@
 </aside>
 <aside id="favoritesPanel" class="panel" hidden aria-label="お気に入り一覧"><div class="panel-head"><h1>お気に入り</h1><button id="closeFavorites" aria-label="お気に入りを閉じる"></button></div><div id="favoriteList" class="panel-content"></div></aside>
 </main><iframe id="renderer" title="文字表現描画エンジン" aria-hidden="true" tabindex="-1"></iframe>
-<script defer src="./js/gif.js?v=format1"></script><script defer src="./js/local-font-family.js?v=1"></script><script defer src="./js/music-backgrounds.js?v=1"></script><script defer src="./js/lyrics-core.js?v=1"></script><script defer src="./js/art-direction.js?v=1"></script><script defer src="./js/theater.js?v=art1"></script><script defer src="./js/theater-fonts.js?v=art1"></script><script defer src="./js/theater-music-visuals.js?v=music5"></script><script defer src="./js/theater-music.js?v=art1"></script><script defer src="./js/theater-audio-background.js?v=art1"></script><script defer src="./js/theater-lyrics.js?v=art1"></script></body></html>
+<script defer src="./js/gif.js?v=format1"></script><script defer src="./js/local-font-family.js?v=1"></script><script defer src="./js/music-backgrounds.js?v=album3"></script><script defer src="./js/lyrics-core.js?v=1"></script><script defer src="./js/art-direction.js?v=4"></script><script defer src="./js/theater.js?v=motion2"></script><script defer src="./js/theater-fonts.js?v=art1"></script><script defer src="./js/theater-music-visuals.js?v=album2"></script><script defer src="./js/theater-music.js?v=motion2"></script><script defer src="./js/theater-audio-background.js?v=motion2"></script><script defer src="./js/theater-lyrics.js?v=art1"></script></body></html>

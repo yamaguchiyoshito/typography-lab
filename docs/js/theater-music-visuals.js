@@ -26,8 +26,19 @@ const TheaterMusicVisuals=(()=>{
    const dominant=colors[0].color,accent=[...colors].sort((a,b)=>score(b)-score(a))[0].color;
    function score(b){return Math.sqrt(b.count)*(0.3+dist(b.color,dominant)/180)*(0.4+chroma(b.color)/255)}
    const ranked=[...colors].sort((a,b)=>lum(a.color)-lum(b.color)),dark=ranked[0].color,light=ranked.at(-1).color;
+   // Diverse weighted centers retain the full color distribution, not only
+   // the dominant or accent. Cluster all occupied histogram bins around up to
+   // twelve deterministic centers, then compute their mass-weighted means.
+   const centers=[dominant];while(centers.length<Math.min(12,colors.length)){
+     let best=null,bestScore=-1;for(const b of colors){const d=Math.min(...centers.map(c=>dist(b.color,c)));const score=d*Math.sqrt(b.count);if(score>bestScore){bestScore=score;best=b.color}}
+     if(bestScore<=0)break;centers.push(best);
+   }
+   const clusters=centers.map(()=>({color:[0,0,0],count:0}));
+   for(const b of colors){let idx=0;for(let j=1;j<centers.length;j++)if(dist(b.color,centers[j])<dist(b.color,centers[idx]))idx=j;const c=clusters[idx];c.count+=b.count;b.color.forEach((v,j)=>c.color[j]+=v*b.count)}
+   const population=colors.reduce((n,b)=>n+b.count,0),tones=clusters.filter(c=>c.count).map(c=>({color:c.color.map(v=>v/c.count),weight:c.count/population})).sort((a,b)=>b.weight-a.weight);
+   const detail=clamp(edge/(w*h)*4),albumTone=albumToneEncode(tones,detail);
    const layout=wx/total<.4?'editorial-right-stack':wx/total>.6?'editorial-stack':wy/total<.4?'editorial-margin':wy/total>.6?'editorial-upper':Math.abs(left-right)/total>.23?'editorial-asym':Math.abs(top-bottom)/total>.23?'editorial-islands':'editorial-center-stack';
-   return {dominant:hex(dominant),accent:hex(accent),dark:hex(dark),light:hex(light),layout,detail:clamp(edge/(w*h)*4),focus:[wx/total,wy/total]};
+   return {dominant:hex(dominant),accent:hex(accent),dark:hex(dark),light:hex(light),layout,detail,albumTone,focus:[wx/total,wy/total]};
  }
  function palette(profile,style='dominant'){
    const d=rgb(profile.dominant),a=rgb(profile.accent),dark=rgb(profile.dark),light=rgb(profile.light);

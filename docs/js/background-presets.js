@@ -10,16 +10,16 @@ const backgroundGroups=[
  ['流体',[['smoke','煙霧'],['liquid','液体勾配'],['diffusion','色の浸透'],['ripples','波紋'],['interference','光の干渉']]],
  ['文字連動',[['projection','文字の投影'],['halo','文字周辺の発光'],['echo','輪郭の残響'],['repulsion','文字による粒子反発'],['oversize','拡大字形']]],
  ...expandedBackgroundGroups,
- ['音響連動',musicBackgroundRows]
+ ['音響連動',musicBackgroundRows],['ジャケット色調',albumBackgroundRows]
 ];
 const backgroundRows=backgroundGroups.flatMap(([group,rows])=>rows.map(([id,name,description])=>({id,name,group,description})));
 const backgroundIds=backgroundRows.map(x=>x.id),backgroundResponsive=new Set(['projection','halo','echo','repulsion','oversize',...expandedResponsive]);
 const backgroundAnimated=new Set(['light-band','mist','distant','film','scanlines','smoke','liquid','diffusion','ripples','interference','repulsion',...expandedAnimated,...musicBackgroundIds]);
 const backgroundDefault={id:'plain',strength:30,scale:100,motion:50};
 function validBackground(id){return backgroundIds.includes(id)?id:'plain'}
-function backgroundState(v={}){const n=(x,d,min,max)=>x===null||x===''||x===undefined||!Number.isFinite(Number(x))?d:Math.max(min,Math.min(max,Math.round(Number(x))));const state={id:validBackground(v.id),strength:n(v.strength,30,0,100),scale:n(v.scale,100,50,200),motion:n(v.motion,50,0,100)};if(musicBackgroundIds.has(state.id)&&musicSignalDecode(v.signal))state.signal=v.signal;return state}
-function backgroundFromParams(p){return backgroundState({id:p.get('background'),strength:p.get('bgStrength'),scale:p.get('bgScale'),motion:p.get('bgMotion'),signal:p.get('bgSignal')})}
-function backgroundParams(s){return s.id==='plain'&&s.strength===30&&s.scale===100&&s.motion===50?{}:{background:s.id,bgStrength:s.strength,bgScale:s.scale,bgMotion:s.motion,...(s.signal?{bgSignal:s.signal}:{})}}
+function backgroundState(v={}){const n=(x,d,min,max)=>x===null||x===''||x===undefined||!Number.isFinite(Number(x))?d:Math.max(min,Math.min(max,Math.round(Number(x))));const state={id:validBackground(v.id),strength:n(v.strength,30,0,100),scale:n(v.scale,100,50,200),motion:n(v.motion,50,0,100)};if(musicBackgroundIds.has(state.id)&&musicSignalDecode(v.signal))state.signal=v.signal;if(albumBackgroundIds.has(state.id)&&albumToneDecode(v.tone))state.tone=v.tone;return state}
+function backgroundFromParams(p){return backgroundState({id:p.get('background'),strength:p.get('bgStrength'),scale:p.get('bgScale'),motion:p.get('bgMotion'),signal:p.get('bgSignal'),tone:p.get('bgTone')})}
+function backgroundParams(s){return s.id==='plain'&&s.strength===30&&s.scale===100&&s.motion===50?{}:{background:s.id,bgStrength:s.strength,bgScale:s.scale,bgMotion:s.motion,...(s.signal?{bgSignal:s.signal}:{}),...(s.tone?{bgTone:s.tone}:{})}}
 function bgRGB(hex){const n=parseInt(hex.slice(1),16);return [n>>16&255,n>>8&255,n&255]}
 function bgTint(base,fore,a){return 'rgb('+base.map((x,i)=>Math.round(x+(fore[i]-x)*Math.max(0,Math.min(1,a)))).join(',')+')'}
 function paintBackground(c,w,h,state,fg,bg,time=0,seed=321,shape=null){
@@ -78,7 +78,7 @@ function paintBackground(c,w,h,state,fg,bg,time=0,seed=321,shape=null){
  case 'echo':for(let i=1;i<=4;i++)silhouette(0,0,1+i*.12*s,.36,0);break;
  case 'repulsion':{const b=shape?.bounds??{x:70,y:51,w:100,h:48};for(let i=0;i<410;i++){let x=rng(i*2)*W,y=rng(i*2+1)*H,dx=(x-b.x-b.w/2)/Math.max(10,b.w*.62),dy=(y-b.y-b.h/2)/Math.max(10,b.h*.72),d=Math.hypot(dx,dy);if(d>.95){let drift=Math.sin(ph+i)*s;dot(x+drift,y,.45*s,.55)}}break}
  case 'oversize':silhouette(-35,10,2.6*s,.65);break;
- default:if(musicBackgroundIds.has(id))paintMusicBackground(id,{c,W,H,CX,CY,T,a,s,ph,seed,fg,bg,tint,soft,rng,rect,line,circle,dot,radial,linear,poly,curve},state.signal);else paintExpandedBackground(id,{c,W,H,CX,CY,T,a,s,ph,seed,fg,bg,tint,soft,rng,rect,line,circle,dot,radial,linear,poly,curve,silhouette,shape});
+ default:if(albumBackgroundIds.has(id))paintAlbumBackground(id,{c,W,H,a,s,seed,fg,bg},state.tone);else if(musicBackgroundIds.has(id))paintMusicBackground(id,{c,W,H,CX,CY,T,a,s,ph,seed,fg,bg,tint,soft,rng,rect,line,circle,dot,radial,linear,poly,curve},state.signal);else paintExpandedBackground(id,{c,W,H,CX,CY,T,a,s,ph,seed,fg,bg,tint,soft,rng,rect,line,circle,dot,radial,linear,poly,curve,silhouette,shape});
  }
  c.restore();
 }
@@ -88,7 +88,7 @@ function mountBackgroundPicker(root,{getColors,onChange,initial=backgroundDefaul
  let state=backgroundState(initial);
  root.innerHTML='<button type="button" class="background-trigger" aria-expanded="false"><canvas width="54" height="34" aria-hidden="true"></canvas><span></span><span aria-hidden="true">⌄</span></button><div class="background-panel" hidden><div class="background-panel-top"><strong>背景表現</strong><button type="button" class="background-close" aria-label="閉じる">×</button></div><div class="background-options"></div><div class="background-sliders"></div></div>';
  const trigger=root.querySelector('.background-trigger'),panel=root.querySelector('.background-panel'),options=root.querySelector('.background-options'),sliders=root.querySelector('.background-sliders');
- const draw=(cv,id)=>{const [f,b]=getColors(),key=JSON.stringify([id,state.strength,state.scale,state.motion,state.signal,f,b]);if(cv.dataset.previewKey===key)return;paintBackground(cv.getContext('2d'),cv.width,cv.height,{...state,id},f,b,.7,321);cv.dataset.previewKey=key};
+ const draw=(cv,id)=>{const [f,b]=getColors(),key=JSON.stringify([id,state.strength,state.scale,state.motion,state.signal,state.tone,f,b]);if(cv.dataset.previewKey===key)return;paintBackground(cv.getContext('2d'),cv.width,cv.height,{...state,id},f,b,.7,321);cv.dataset.previewKey=key};
  function sync(){trigger.querySelector('span').textContent=backgroundRows.find(x=>x.id===state.id).name;trigger.setAttribute('aria-label','背景：'+trigger.querySelector('span').textContent);draw(trigger.querySelector('canvas'),state.id);for(const b of options.querySelectorAll('button')){b.setAttribute('aria-pressed',String(b.dataset.id===state.id));if(!panel.hidden)draw(b.querySelector('canvas'),b.dataset.id)}for(const el of sliders.querySelectorAll('input')){el.value=state[el.dataset.field];el.nextElementSibling.textContent=el.value+'%';el.disabled=state.id==='plain'||el.dataset.field==='motion'&&!backgroundAnimated.has(state.id)}}
  function set(v,notify=false){state=backgroundState(v);sync();if(notify)onChange({...state})}
  function close(focus=false){panel.hidden=true;trigger.setAttribute('aria-expanded','false');if(focus)trigger.focus()}
