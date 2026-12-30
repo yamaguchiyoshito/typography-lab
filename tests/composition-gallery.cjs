@@ -21,7 +21,12 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await page.locator('.recipe-card').first().getByRole('button',{name:/お気に入り削除/}).click();assert.equal(await page.locator('.recipe-card').count(),0);
  await page.locator('[data-group="generated"]').click();const href=await page.locator('.recipe-art').first().getAttribute('href');
  await page.locator('#modeEvolution').click();assert.equal(await page.locator('#recipeGrid .evo-card').count(),6);assert(await page.locator('#evoWelcome').isVisible());assert(await page.locator('#evolutionControls').isHidden());
- await page.waitForSelector('#recipeGrid .evo-card[data-rendered="true"]',{timeout:60000});await page.locator('#recipeGrid .evo-card[data-rendered="true"] .evo-select').first().click();assert(await page.locator('#evoWelcome').isHidden());assert(await page.locator('#evolutionControls').isVisible());assert.equal(await page.locator('#recipeGrid .evo-changes').count(),6);assert.equal(await page.locator('#evoDetails').getAttribute('open'),null);
+ await page.waitForSelector('#recipeGrid .evo-card[data-rendered="true"]',{timeout:60000});
+ await page.locator('#recipeGrid .evo-card[data-rendered="true"] .evo-play').first().click();
+ await page.waitForFunction(()=>document.querySelectorAll('.evo-live-canvas').length===1 && liveFrame>=2);
+ assert.equal(await page.locator('.evo-play[aria-pressed=true]').count(),1);
+ await page.locator('.evo-play[aria-pressed=true]').click();assert.equal(await page.locator('.evo-live-canvas').count(),0);
+ await page.locator('#recipeGrid .evo-card[data-rendered="true"] .evo-select').first().click();assert(await page.locator('#evoWelcome').isHidden());assert(await page.locator('#evolutionControls').isVisible());assert.equal(await page.locator('#recipeGrid .evo-changes').count(),6);assert.equal(await page.locator('#evoDetails').getAttribute('open'),null);
  await page.waitForSelector('#recipeGrid .evo-card[data-rendered="true"]',{timeout:60000});
  const start=await page.locator('#evoParent .recipe-art').getAttribute('href');
  await page.locator('#recipeGrid .evo-card[data-rendered="true"] button.recipe-art').first().click();

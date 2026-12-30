@@ -101,10 +101,48 @@ function buildCard(row,favoriteKeys,time){
  const cacheKey=recipeSignature(r)+'@'+time;currentCards.set(row.key,{card,art,r,cacheKey,done:false,error:false});
  return card;
 }
-function applyPreview(job,data){
- const img=document.createElement('img');img.alt=job.r.name+'の合成描画';img.src=data;job.art.replaceChildren(img);if(job.art.tagName==='BUTTON')job.art.disabled=false;const choose=job.card.querySelector('.evo-select');if(choose)choose.disabled=false;job.card.dataset.rendered='true';job.done=true;
+// Only one preview is animated at a time; all other cards retain their comparison still.
+let liveGPU=null,liveJob=null,liveRequest=0,liveFrame=-1,liveLast=0,liveWanted=null;
+const LIVE_FPS=12,liveMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function liveButtonState(job,playing){
+ const b=job.card.querySelector('.evo-play');if(!b)return;
+ b.textContent=playing?'Ⅱ 停止':'▶ 動きを見る';b.setAttribute('aria-pressed',String(playing));
+ const status=job.card.querySelector('.evo-motion-status');if(status)status.textContent=playing?'再生中 · 0.0秒':'静止プレビュー';
 }
-function progress(){const cards=[...currentCards.values()];if(evolutionMode&&!evoPicking){const next=cards.filter(c=>c.card.dataset.key.startsWith('evo-')&&!['evo-parent','evo-previous'].includes(c.card.dataset.key)),ready=next.filter(c=>c.done&&!c.error).length,failed=next.filter(c=>c.error).length;ge('evoGenerationMessage').textContent=ready+failed===next.length?'新しい'+ready+'枚ができました。'+(failed?'（'+failed+'枚は描画エラー）':'次の1枚を選べます。'):'新しい画像を作成中：'+ready+' / '+next.length+'枚'+(failed?'（'+failed+'枚は描画エラー）':'');}ge('renderCount').textContent=cards.length?'描画 '+cards.filter(x=>x.done&&!x.error).length+' / '+cards.length+(cards.some(x=>x.error)?' · エラー '+cards.filter(x=>x.error).length:''):''}
+function stopLive(){
+ cancelAnimationFrame(liveRequest);liveRequest=0;
+ if(liveJob){liveJob.art.querySelector('.evo-live-canvas')?.remove();liveJob.card.classList.remove('is-playing');liveButtonState(liveJob,false)}
+ liveJob=null;liveFrame=-1;
+}
+function drawLiveFrame(){
+ if(!liveJob)return;
+ const r=liveJob.r,n=liveFrame+1,max=r.duration*LIVE_FPS;
+ if(n>=max||n===0){liveGPU.reset();liveFrame=0}else liveFrame=n;
+ const clock=liveFrame/LIVE_FPS,source=s=>renderCompositionSource(r,s,compositionMapped(r,s,clock),720,450);
+ liveGPU.draw(source(r.stages[0]),r.stages.slice(1),source,r.bg,s=>compositionMapped(r,s,clock));
+ const canvas=liveJob.art.querySelector('.evo-live-canvas');if(canvas)canvas.getContext('2d').drawImage(liveGPU.canvas,0,0,canvas.width,canvas.height);
+ const status=liveJob.card.querySelector('.evo-motion-status');if(status)status.textContent='再生中 · '+clock.toFixed(1)+' / '+r.duration+'秒';
+}
+function liveTick(now){
+ if(!liveJob||!liveJob.card.isConnected){stopLive();return}
+ try{if(now-liveLast>=1000/LIVE_FPS){liveLast=now;drawLiveFrame()}liveRequest=requestAnimationFrame(liveTick)}
+ catch(e){stopLive();gnotice('動きのプレビューを表示できませんでした。編集画面で確認してください。')}
+}
+function startLive(job){
+ if(!job?.done||job.error||!job.card.isConnected)return;
+ stopLive();liveWanted=null;
+ try{
+  if(!liveGPU)liveGPU=new CompositionGPU(720,450);
+  const c=document.createElement('canvas');c.className='evo-live-canvas';c.width=360;c.height=225;c.setAttribute('aria-hidden','true');job.art.append(c);
+  liveJob=job;liveFrame=-1;liveLast=performance.now();job.card.classList.add('is-playing');liveButtonState(job,true);drawLiveFrame();liveRequest=requestAnimationFrame(liveTick);
+ }catch(e){stopLive();gnotice('動きのプレビューを表示できませんでした。編集画面で確認してください。')}
+}
+function toggleLive(key){const job=currentCards.get(key);liveWanted=null;if(liveJob===job)stopLive();else startLive(job)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){liveWanted=null;stopLive()}});
+function applyPreview(job,data){
+ const img=document.createElement('img');img.alt=job.r.name+'の合成描画';img.src=data;job.art.replaceChildren(img);if(job.art.tagName==='BUTTON')job.art.disabled=false;const choose=job.card.querySelector('.evo-select');if(choose)choose.disabled=false;job.card.dataset.rendered='true';job.done=true;const play=job.card.querySelector('.evo-play');if(play)play.disabled=false;if(liveWanted===job.card.dataset.key&&!document.hidden)startLive(job);
+}
+function progress(){const cards=[...currentCards.values()];if(evolutionMode&&!evoPicking){const next=cards.filter(c=>c.card.dataset.key.startsWith('evo-')&&!['evo-parent','evo-previous'].includes(c.card.dataset.key)),ready=next.filter(c=>c.done&&!c.error).length,failed=next.filter(c=>c.error).length;ge('evoGenerationMessage').textContent=ready+failed===next.length?'新しい表現が'+ready+'種類できました。'+(failed?'（'+failed+'枚は描画エラー）':'静止プレビューまたは動きを確認し、次の表現を選べます。'):'新しい表現を作成中：'+ready+' / '+next.length+'種類'+(failed?'（'+failed+'枚は描画エラー）':'');}ge('renderCount').textContent=cards.length?'描画 '+cards.filter(x=>x.done&&!x.error).length+' / '+cards.length+(cards.some(x=>x.error)?' · エラー '+cards.filter(x=>x.error).length:''):''}
 function evoCurrent(){return evoStates[evoCursor]}
 function evoBuild(parent,distance='medium',colors=false,seed=++evoSeed){
  const candidates=compositionEvolutionCandidates(parent,{distance,colors,palettes:galleryPalettes},seed);candidates.forEach((v,i)=>{v.recipe.name='候補 '+(i+1)+' · '+v.label+' · '+stageName(v.recipe.stages[0]).replace(/^文字の/,'')});return {parent:copy(parent),distance,colors,seed,candidates}
@@ -142,7 +180,7 @@ function syncEvoUI(){
  for(const b of document.querySelectorAll('[data-distance]'))b.setAttribute('aria-pressed',String(b.dataset.distance===state.distance));
  ge('evoTime').value=ge('previewTime').value;ge('evoColors').checked=state.colors;ge('evoText').value=state.parent.text;
  ge('evoBack').disabled=evoCursor===0;ge('evoForward').disabled=evoCursor>=evoStates.length-1;
- ge('evoActionTitle').textContent='選んだ画像を基準に、6枚を作ります。';ge('evoStatus').textContent='左の画像はそのまま残ります。右の6枚は、左の画像の設定をコピーし、一部を変更したものです。';
+ ge('evoActionTitle').textContent='選んだ表現から、新しい6種類を作ります。';ge('evoStatus').textContent='作ったものは動く文字表現です。左は基準、右はその設定を変えた作品。「動きを見る」で再生できます。';
  const trail=ge('evoTrail');trail.replaceChildren();
  evoStates.forEach((v,i)=>{if(i){const arrow=document.createElement('span');arrow.textContent='›';trail.append(arrow)}const b=document.createElement('button');b.textContent=String(i+1);b.title=v.parent.name;b.setAttribute('aria-label','世代 '+(i+1)+'：'+v.parent.name);b.setAttribute('aria-pressed',String(i===evoCursor));b.onclick=()=>{evoCursor=i;evoRootsRefresh();renderGallery()};trail.append(b)});
 }
@@ -153,13 +191,14 @@ function buildEvoCard(r,key,label,isParent,favKeys,time,index,isStarter=false,ch
  else{art.type='button';art.disabled=true;art.setAttribute('aria-label','候補 '+(index+1)+' を選ぶ：'+label);art.onclick=()=>isStarter?evoStartFrom(r):evoChoose(index)}
  const loading=document.createElement('span');loading.className='pending';loading.textContent='画像を作成中…';art.append(loading);
  const content=document.createElement('div');content.className='recipe-content';
+ const playback=document.createElement('div');playback.className='evo-playback';const play=document.createElement('button');play.type='button';play.className='evo-play';play.textContent='▶ 動きを見る';play.setAttribute('aria-pressed','false');play.disabled=true;play.onclick=()=>toggleLive(key);const motion=document.createElement('span');motion.className='evo-motion-status';motion.textContent='静止プレビュー';playback.append(play,motion);content.append(playback);
  const title=document.createElement('div');title.className='recipe-title';const h=document.createElement('h3');h.textContent=isParent?r.name:label;title.append(h);
  const small=document.createElement('small');small.textContent=isParent?'選んだ画像':String(index+1).padStart(2,'0');title.append(small);content.append(title);
  if(isParent){const p=document.createElement('div');p.className='pipeline';for(const s of r.stages){const text=document.createElement('span');text.textContent=stageName(s);p.append(text)}content.append(p)}
  if(!isParent&&!isStarter){content.append(buildChangeList(changes,'この候補で変えたこと',1))}
- if(!isParent){const select=document.createElement('button');select.type='button';select.className='evo-select';select.textContent=isStarter?'この画像から始める →':'これを次の基準にする →';select.disabled=true;select.onclick=()=>isStarter?evoStartFrom(r):evoChoose(index);select.setAttribute('aria-label',(isStarter?'この画像から始める：':'これを次の基準にする：')+label+' '+(index+1));content.append(select)}
+ if(!isParent){const select=document.createElement('button');select.type='button';select.className='evo-select';select.textContent=isStarter?'この表現から始める →':'この表現を次の基準にする →';select.disabled=true;select.onclick=()=>isStarter?evoStartFrom(r):evoChoose(index);select.setAttribute('aria-label',(isStarter?'この表現から始める：':'この表現を次の基準にする：')+label+' '+(index+1));content.append(select)}
  const actions=document.createElement('div');actions.className='card-actions';const fav=document.createElement('button');const saved=favKeys.has(recipeSignature(r));fav.textContent=saved?'★ 保存済み':'☆ 保存';fav.className=saved?'saved':'';fav.setAttribute('aria-label',(saved?'お気に入り削除：':'お気に入り保存：')+(isParent?'現在の表現':'候補 '+(index+1)));fav.onclick=()=>favoriteAction(r,saved);
- const edit=document.createElement('a');edit.href=recipeHref(r);edit.target='_blank';edit.rel='noopener';edit.textContent='編集 ↗';actions.append(fav,edit);if(!isStarter)content.append(actions);card.append(art,content);
+ const edit=document.createElement('a');edit.href=recipeHref(r);edit.target='_blank';edit.rel='noopener';edit.textContent='PNG・GIF保存／編集 ↗';fav.textContent=saved?'★ レシピ保存済み':'☆ レシピ保存';actions.append(fav,edit);if(!isStarter)content.append(actions);card.append(art,content);
  const cacheKey=recipeSignature(r)+'@'+time;currentCards.set(key,{card,art,r,cacheKey,done:false,error:false});return card;
 }
 function buildChangeList(changes,heading,limit=2){
@@ -184,19 +223,19 @@ function renderEvolution(time,favKeys){
   ge('galleryCount').textContent='6枚から選ぶ';ge('galleryEmpty').hidden=true;return;
  }
  const state=evoCurrent();syncEvoUI();
- const heading=document.createElement('div');heading.className='evo-parent-head';const h=document.createElement('h2');h.textContent='あなたが選んだ画像';const n=document.createElement('span');n.textContent='選択 '+(evoCursor+1)+'回目';heading.append(h,n);
+ const heading=document.createElement('div');heading.className='evo-parent-head';const h=document.createElement('h2');h.textContent='あなたが選んだ文字表現';const n=document.createElement('span');n.textContent='選択 '+(evoCursor+1)+'回目';heading.append(h,n);
  const parentCard=buildEvoCard(state.parent,'evo-parent','',true,favKeys,time,-1);
  const previous=evoStates[evoCursor-1]?.parent;
  ge('evoParent').replaceChildren(heading);
  if(previous){const path=document.createElement('div');path.className='evo-path';path.append(buildPreviousCard(previous,time));const arrow=document.createElement('p');arrow.textContent='↓ 候補 '+(state.fromCandidate??'')+' を選択し、新しい基準にしました';path.append(arrow);ge('evoParent').append(path)}
  ge('evoParent').append(parentCard);
  if(previous)ge('evoParent').append(buildChangeList(compositionDescribeChanges(previous,state.parent),'前回の基準から変わったこと'));
- else{const note=document.createElement('p');note.className='evo-parent-note';note.textContent='この画像を出発点にします。右の画像を選ぶと、その画像が次の基準になります。';ge('evoParent').append(note)}
+ else{const note=document.createElement('p');note.className='evo-parent-note';note.textContent='この表現を出発点にします。右の作品を選ぶと、その表現が次の基準になります。';ge('evoParent').append(note)}
  ge('recipeGrid').replaceChildren(...state.candidates.map((v,i)=>buildEvoCard(v.recipe,'evo-'+i,v.label,false,favKeys,time,i,false,compositionDescribeChanges(state.parent,v.recipe))));
  ge('galleryCount').textContent=state.candidates.length+' 候補';ge('galleryEmpty').hidden=true;
 }
 function renderGallery(){
- epoch++;renderQueue=[];if(galleryObserver)galleryObserver.disconnect();currentCards.clear();const q=ge('gallerySearch').value.trim().toLowerCase(),time=Number(ge('previewTime').value);
+ stopLive();liveWanted=evolutionMode&&!liveMotion.matches?(evoPicking?'starter-0':'evo-parent'):null;epoch++;renderQueue=[];if(galleryObserver)galleryObserver.disconnect();currentCards.clear();const q=ge('gallerySearch').value.trim().toLowerCase(),time=Number(ge('previewTime').value);
  const rows=allRows().filter(x=>!q||[x.r.name,x.r.text,...x.r.stages.map(stageName)].join(' ').toLowerCase().includes(q)),favKeys=new Set(savedRecipes().map(recipeSignature));
  if(evolutionMode){renderEvolution(time,favKeys)}else{document.body.classList.remove('evo-picking');ge('evoWelcome').hidden=true;ge('recipeGrid').replaceChildren(...rows.map(row=>buildCard(row,favKeys,time)));ge('galleryCount').textContent=rows.length.toLocaleString()+' レシピ';ge('galleryEmpty').hidden=rows.length!==0;syncBasisCards();}
  const token=epoch;
