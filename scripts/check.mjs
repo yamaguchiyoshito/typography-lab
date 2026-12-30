@@ -34,7 +34,7 @@ const galleryFiles=[...gallery.matchAll(/<script defer src="\.\/([^"]+)"><\/scri
 assert.deepEqual(galleryFiles,["js/registry.js",...techniques,"js/palettes.js","js/renderer.js","js/composition-engine.js","js/composition-recipes.js","js/composition-source.js","js/composition-gallery.js"]);
 for(const group of [files,compositionFiles,galleryFiles])new vm.Script(group.map(f=>readFileSync(resolve(docs,f),'utf8')).join('\n;\n'));
 
-// Every public page shares the same brand and borderless navigation links.
+// Every public page shares the brand and borderless navigation. Home exposes only the core three destinations.
 const publicPages=['index.html','lab.html','catalog.html','explore.html','composition.html','composition-gallery.html'];
 const navLabels=['実験室','技法索引','組合せギャラリー','表現合成実験室','合成表現ギャラリー'];
 for(const [i,file] of publicPages.entries()){
@@ -45,10 +45,13 @@ for(const [i,file] of publicPages.entries()){
  assert(page.includes('href="./css/site-header.css?v=2"'));
  const nav=header.match(/<nav class="site-nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
  const links=[...nav.matchAll(/<a href="\.\/([^"?]+)(?:\?[^"]*)?"[^>]*>([^<]+)<\/a>/g)];
- assert.deepEqual(links.map(x=>x[1]),publicPages.slice(1));
- assert.deepEqual(links.map(x=>x[2]),navLabels);
+ const visibleCount=i===0?3:5;
+ assert.deepEqual(links.map(x=>x[1]),publicPages.slice(1,1+visibleCount));
+ assert.deepEqual(links.map(x=>x[2]),navLabels.slice(0,visibleCount));
  assert.equal((header.match(/aria-current="page"/g)||[]).length,1);
  assert(!/[↗→]/.test(header));
 }
 assert.match(readFileSync(resolve(docs,'css/site-header.css'),'utf8'),/\.site-header\s*\{[^}]*justify-content:\s*flex-start;/,'Header must override page-specific navigation alignment');
-console.log('Shared header valid: six public pages');
+assert(!/href="\.\/composition(?:-gallery)?\.html/.test(home),'Home must not link to either composition page');
+assert.equal((home.match(/class="destination"/g)||[]).length,3);
+console.log('Shared header valid: six public pages, three home destinations');
