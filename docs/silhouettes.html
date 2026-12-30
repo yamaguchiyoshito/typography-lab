@@ -1,1 +1,27 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人物素材の出典 | Typography Lab</title><link rel="icon" href="./favicon.svg"><style>body{font:16px/1.7 system-ui,sans-serif;max-width:760px;margin:4rem auto;padding:0 24px;background:#161b19;color:#efe8c9}a{color:inherit}small{opacity:.75}</style></head><body><a href="./lab.html">Typography Lab</a><h1>人物シルエット素材</h1><p>歴史的な連続写真から人物を抽出、二値化、ベクター化しました。元写真は同梱していません。</p><h2>身体動作</h2><p>Eadweard Muybridge / Wellcome Collection, V0048696 (1887). <a href="https://commons.wikimedia.org/wiki/File:A_clothed_man_digging_with_a_pickaxe._Photogravure_after_Ead_Wellcome_V0048696.jpg">原資料</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。輪郭抽出・トリミング・ベクター化を実施。公開作品に使用する際は、このクレジット・ライセンスのリンク・加工の旨を併記してください。</p><h2>運動</h2><p>Eadweard Muybridge (1887). <a href="https://commons.wikimedia.org/wiki/File:Eadweard_Muybridge_2.gif">原資料</a> · Public domain。輪郭抽出・ベクター化。</p></body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人物素材 | Typography Lab</title><link rel="icon" href="./favicon.svg">
+<style>
+:root{color-scheme:light;--bg:#eeede8;--ink:#222622;--line:#d2d1c8;--tile:#f9f8f4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,sans-serif}
+main{max-width:1320px;margin:0 auto;padding:34px clamp(16px,4vw,60px) 64px}a{color:inherit}header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}header a{font-weight:650;text-decoration:none}
+h1{font-size:clamp(26px,5vw,48px);font-weight:600;letter-spacing:-.04em;line-height:1.15;margin:16px 0 8px}p{margin:0 0 18px}.intro{color:#666b63}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 14px}.toolbar button{font:inherit;border:1px solid var(--line);border-radius:28px;padding:6px 14px;background:transparent;color:inherit;cursor:pointer}.toolbar button[aria-pressed=true]{background:var(--ink);color:var(--tile);border-color:var(--ink)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.figure{display:flex;flex-direction:column;gap:6px;background:var(--tile);text-decoration:none;padding:12px;border:1px solid transparent;transition:border-color .14s}.figure:hover,.figure:focus-visible{border-color:var(--ink)}.figure svg{width:100%;height:clamp(150px,18vw,250px);display:block;color:var(--ink)}.figure span{font-size:12px;color:#50554c;text-align:center}
+details{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;color:#60655d;font-size:13px}summary{cursor:pointer}details p{margin:12px 0 0}
+@media(max-width:450px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.figure svg{height:185px}}
+</style>
+</head>
+<body><main>
+<header><a href="./index.html">Typography Lab</a><a href="./lab.html">実験室 ↗</a></header>
+<h1>人物シルエット</h1>
+<p class="intro">外部写真を使用せず、ベジェ曲線で描いたオリジナルの輪郭。選択すると実験室で使用できます。</p>
+<div class="toolbar" id="filters" role="group" aria-label="素材カテゴリ"></div>
+<div id="grid"></div>
+<details><summary>素材の制作方法と旧バージョンの出典</summary>
+<p>現行の19素材は外部写真からのトレースではなく、ポーズごとに直接設計したベクター輪郭です。旧素材IDはURLの互換性のため保持していますが、表示される人物の形は刷新されています。</p>
+<p>旧写真版（現行の素材には含まれません）：Eadweard Muybridge / Wellcome Collection, V0048696 (1887). <a href="https://commons.wikimedia.org/wiki/File:A_clothed_man_digging_with_a_pickaxe._Photogravure_after_Ead_Wellcome_V0048696.jpg">原資料</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。輪郭抽出・加工。</p>
+<p>Eadweard Muybridge. <a href="https://commons.wikimedia.org/wiki/File:Eadweard_Muybridge_2.gif">原資料</a> · Public domain。旧写真版の作品のクレジットは出典に従ってください。</p></details>
+</main><script defer src="./js/silhouette-assets.js?v=vector2"></script><script defer src="./js/silhouette-gallery.js?v=vector2"></script></body></html>
