@@ -1,8 +1,9 @@
 # Typography Lab
 
-720種類の文字表現を選択し、入力文字、配色、2つのパラメータをリアルタイムに調整する実験室。
+750種類の文字表現を選択し、入力文字、配色、2つのパラメータをリアルタイムに調整する実験室。
 
 - 公開ページ: https://yamaguchiyoshito.github.io/typography-lab/
+- 書体: 37種類の端末フォントプリセット（書体の実体が未導入の場合は代替表示）。TTF/OTF/WOFF/WOFF2の任意ファイルを端末内で一時追加可能。
 - PNG: プレビューを現在の状態で保存
 - GIF: ループアニメーションをブラウザ内で生成。無限ループ、2〜4秒、12〜20fps、長辺360〜720px
 - 静止表現: 現在の値からランダムに選んだパラメータへ滑らかに往復。パラメータで変化しない場合は文字サイズを変化させる
@@ -19,7 +20,7 @@ docs/                    GitHub Pages (main /docs)
     registry.js          技法登録・IDの検証
     app.js               Canvas・共有描画ヘルパー・UI・状態
     gif.js               GIFエンコーダとループ出力
-    techniques/          カテゴリ別の描画・メタデータ（28ファイル）
+    techniques/          カテゴリ別の描画・メタデータ（29ファイル）
 scripts/
   check.mjs              レジストリ・スクリプト構成チェック
   build-standalone.mjs   任意: オフライン単一HTMLへ変換
@@ -41,14 +42,14 @@ npm run check
 
 1. 対応する `docs/js/techniques/NN-category.js` を編集します。
 2. `registerTechniques` の配列末尾へ ID・名前・カテゴリ・説明・パラメータ名2つ・詳細の計7要素を登録します。
-3. 同ファイルの描画関数の switch に同じIDの case を追加します。IDは0始まり、画面番号はID + 1。次のIDは720。既存IDを変更・再利用しません。
+3. 同ファイルの描画関数の switch に同じIDの case を追加します。IDは0始まり、画面番号はID + 1。次のIDは750。既存IDを変更・再利用しません。
 4. 新カテゴリの場合はファイルを作成し、`docs/index.html` の `registry.js` と `app.js` の間に script を追加してください。
 5. `npm run check` とブラウザ試験を実行します。
 
 ```js
-[720,"文字の新表現","形態","説明","強度","密度","描画の仕組み"]
+[750,"文字の新表現","形態","説明","強度","密度","描画の仕組み"]
 // 同じファイルの switch 内
-case 720: {
+case 750: {
   for (const p of pts) {
     ctx.globalAlpha = .2 + b * .8;
     dot(p.x + Math.sin(t + p.y * .03) * a * 20, p.y, step * .6);
