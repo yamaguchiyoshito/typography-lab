@@ -1,0 +1,92 @@
+// Selected axes are independent. Keep the original effect-only traversal as the
+// default, and a snapshot history so backward/forward visits replay combinations.
+const shuffleAxes={effect:'文字表現',typography:'文字組み',layout:'レイアウト',font:'フォント'};
+let fullShuffle=false,shuffleTargets=new Set(['effect']),shuffleBag=[],shuffleHistory=[],shuffleCursor=0;
+function shuffledTechniques(exclude){
+ const ids=Array.from({length:modes.length},(_,i)=>i).filter(i=>i!==exclude);
+ for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+ return ids;
+}
+function shuffleSnapshot(){
+ return {mode,typography:typographyMode,layout:layoutMode,font:$('font').value,params:values[mode].slice(),seed,time:t};
+}
+function sameShuffleAxes(a,b){return a&&a.mode===b.mode&&a.typography===b.typography&&a.layout===b.layout&&a.font===b.font}
+function resetFullShuffle(){shuffleHistory=[shuffleSnapshot()];shuffleCursor=0;shuffleBag=shuffleTargets.has('effect')?shuffledTechniques(mode):[]}
+function syncFullShuffle(){
+ const names=Object.keys(shuffleAxes).filter(key=>shuffleTargets.has(key)).map(key=>shuffleAxes[key]).join('・');
+ const btn=$('fsShuffle');btn.setAttribute('aria-pressed',String(fullShuffle));btn.title='ランダム送り：'+(fullShuffle?'オン（'+names+'）':'オフ');btn.setAttribute('aria-label','ランダム送り');
+ $('fsPrev').title=fullShuffle?'閲覧履歴を戻る (←)':'前の技法 (←)';
+ $('fsNext').title=fullShuffle?'ランダムに進む (→)':'次の技法 (→)';
+ $('fsShuffleOptions').title='ランダム送りの対象：'+names;
+ for(const button of $('fsShufflePanel').querySelectorAll('[data-shuffle-axis]')){const selected=shuffleTargets.has(button.dataset.shuffleAxis);button.setAttribute('aria-pressed',String(selected));button.title=shuffleAxes[button.dataset.shuffleAxis]+(selected&&shuffleTargets.size===1?'（対象は1つ以上必要）':'')}
+}
+function shuffleOther(list,current){const pool=list.filter(value=>value!==current);return pool.length?pool[Math.floor(Math.random()*pool.length)]:current}
+function applyShuffleSnapshot(state){
+ const priorFont=$('font').value;
+ setArrangement(state.typography,state.layout);
+ // Local fonts are permitted only while the corresponding file is still loaded.
+ if([...$('font').options].some(o=>o.value===state.font))$('font').value=state.font;
+ values[state.mode]=state.params.slice();seed=state.seed;
+ if(mode!==state.mode)selectMode(state.mode);
+ else for(let j=0;j<2;j++){$('p'+j).value=state.params[j];$('val'+j).textContent=state.params[j]}
+ t=state.time;ripple=null;pointerTrail=[];dirty=true;
+ if(!playing)render();
+ syncShareUrl();
+ if(priorFont!==$('font').value&&isStageFull())showShuffleFont();
+}
+function showShuffleFont(){
+ const notice=$('fontNotice');$('fsShareFeedback').classList.remove('visible');notice.textContent=$('font').selectedOptions[0].textContent;
+ notice.classList.add('visible');clearTimeout(fontNoticeTimer);fontNoticeTimer=setTimeout(hideFontNotice,1400);
+}
+function stepFullTechnique(direction){
+ if(gifExporting)return;
+ if(!fullShuffle){selectMode(mode+direction);return}
+ const current=shuffleSnapshot();
+ // Manual changes begin a new traversal at that composition. Parameter edits
+ // update the current visit rather than discarding the browsing history.
+ if(!sameShuffleAxes(shuffleHistory[shuffleCursor],current))resetFullShuffle();
+ shuffleHistory[shuffleCursor]=current;
+ if(direction<0){if(shuffleCursor>0)applyShuffleSnapshot(shuffleHistory[--shuffleCursor]);return}
+ if(shuffleCursor+1<shuffleHistory.length){applyShuffleSnapshot(shuffleHistory[++shuffleCursor]);return}
+ const next={...current,params:current.params.slice()};
+ if(shuffleTargets.has('effect')){
+  if(!shuffleBag.length)shuffleBag=shuffledTechniques(mode);
+  if(shuffleBag.length){next.mode=shuffleBag.pop();next.params=values[next.mode].slice();next.time=0}
+ }
+ if(shuffleTargets.has('typography'))next.typography=shuffleOther(recommendedTypographyIds,current.typography);
+ if(shuffleTargets.has('layout'))next.layout=shuffleOther(recommendedLayoutIds,current.layout);
+ if(shuffleTargets.has('font'))next.font=shuffleOther([...new Set([...$('font').options].filter(o=>!o.disabled&&o.id!=='customFontOption').map(o=>o.value))],current.font);
+ if(sameShuffleAxes(current,next))return;
+ shuffleHistory.push(next);shuffleCursor++;applyShuffleSnapshot(next);
+}
+function closeShufflePanel(restoreFocus=false){
+ if($('fsShufflePanel').hidden)return;
+ $('fsShufflePanel').hidden=true;$('fsShuffleOptions').setAttribute('aria-expanded','false');
+ if(restoreFocus)$('fsShuffleOptions').focus();
+ revealFullControl();
+}
+function initializeFullShuffle(){
+ $('fsShuffle').onclick=()=>{if(gifExporting)return;fullShuffle=!fullShuffle;if(fullShuffle)resetFullShuffle();syncFullShuffle();showShareFeedback(fullShuffle?'ランダム送り':'順次送り');revealFullControl()};
+ $('fsShuffle').addEventListener('focus',revealFullControl);
+ $('fsShuffleOptions').onclick=()=>{
+  if(gifExporting)return;
+  if(!$('fsShufflePanel').hidden){closeShufflePanel();return}
+  $('fsShufflePanel').hidden=false;$('fsShuffleOptions').setAttribute('aria-expanded','true');hideFontNotice();$('fsShareFeedback').classList.remove('visible');revealFullControl();
+ };
+ $('fsShuffleOptions').addEventListener('focus',revealFullControl);
+ for(const button of $('fsShufflePanel').querySelectorAll('[data-shuffle-axis]')){
+  button.addEventListener('focus',revealFullControl);
+  button.onclick=()=>{
+   if(gifExporting)return;
+   const axis=button.dataset.shuffleAxis;
+   if(shuffleTargets.has(axis)){
+    if(shuffleTargets.size===1){button.animate?.([{transform:'scale(1)'},{transform:'scale(.94)'},{transform:'scale(1)'}],{duration:180});return}
+    shuffleTargets.delete(axis);
+   }else shuffleTargets.add(axis);
+   if(fullShuffle)resetFullShuffle();
+   syncFullShuffle();revealFullControl();
+  };
+ }
+ stage.addEventListener('pointerdown',e=>{if(!$('fsShufflePanel').hidden&&!e.target.closest('#fsShufflePanel,#fsShuffleOptions'))closeShufflePanel()});
+ syncFullShuffle();
+}

@@ -16,10 +16,31 @@ try{
  await p.click('#fsRandom');assert.equal(await current(),ids.at(-1));assert.equal(await p.locator('#fsShuffle').getAttribute('aria-pressed'),'true');
  await p.waitForFunction(()=>stage.classList.contains('controls-faded'));await p.keyboard.press('ArrowLeft');assert.equal(await current(),ids.at(-2));assert(await p.evaluate(()=>stage.classList.contains('controls-faded')));
  await p.mouse.move(120,180);await p.click('#fsShuffle');const now=await current();await p.keyboard.press('ArrowRight');assert.equal(await current(),(now+1)%1285);
+ // Multi-axis selection, pinned axes, history replay and URL state.
+ await p.click('#fsShuffleOptions');assert.equal(await p.locator('#fsShuffleOptions').getAttribute('aria-expanded'),'true');
+ await p.waitForTimeout(1800);assert.equal(await p.evaluate(()=>stage.classList.contains('controls-faded')),false);
+ for(const axis of ['typography','layout','font'])await p.locator('[data-shuffle-axis='+axis+']').click();
+ await p.click('#fsShuffleOptions');await p.click('#fsShuffle');
+ const state=()=>p.evaluate(()=>({mode,typography:typographyMode,layout:layoutMode,font:$('font').value,params:values[mode].slice(),seed,time:t}));
+ const first=await state();await p.keyboard.press('ArrowRight');const second=await state();
+ for(const axis of ['mode','typography','layout','font'])assert.notEqual(second[axis],first[axis],axis);
+ assert(await p.evaluate(()=>isRecommendedTypography(typographyMode)&&isRecommendedLayout(layoutMode)));
+ await p.keyboard.press('ArrowLeft');assert.deepEqual(await state(),first);
+ await p.keyboard.press('ArrowRight');assert.deepEqual(await state(),second);
+ const hash=new URLSearchParams(new URL(p.url()).hash.slice(1));assert.equal(hash.get('font'),second.font);assert.equal(hash.get('typography'),second.typography);assert.equal(hash.get('layout'),second.layout);
+ await p.click('#fsShuffleOptions');for(const axis of ['effect','typography','layout'])await p.locator('[data-shuffle-axis='+axis+']').click();
+ await p.locator('[data-shuffle-axis=font]').click();assert.equal(await p.locator('[data-shuffle-axis=font]').getAttribute('aria-pressed'),'true'); // At least one axis stays selected.
+ await p.click('#fsShuffleOptions');const pinned=await state();
+ await p.keyboard.press('ArrowRight');const changed=await state();assert.notEqual(changed.font,pinned.font);for(const k of ['mode','typography','layout','params','seed','time'])assert.deepEqual(changed[k],pinned[k],k);
+ await p.keyboard.press('ArrowLeft');assert.deepEqual(await state(),pinned);
+ await p.keyboard.press('ArrowRight');assert.deepEqual(await state(),changed);
+ await p.keyboard.press('t');const manual=await state();await p.keyboard.press('ArrowRight');const afterManual=await state();assert.equal(afterManual.typography,manual.typography);await p.keyboard.press('ArrowLeft');assert.deepEqual(await state(),manual);
+ // Restore the original effect-only scope for older traversal checks.
+ await p.click('#fsShuffleOptions');await p.locator('[data-shuffle-axis=effect]').click();await p.locator('[data-shuffle-axis=font]').click();await p.click('#fsShuffleOptions');await p.click('#fsShuffle');
  await p.click('#fsExit');await p.waitForFunction(()=>!isStageFull());await p.click('#fullscreenToggle');await p.waitForFunction(()=>isStageFull());
- await p.setViewportSize({width:320,height:640});await p.mouse.move(100,100);const bounds=await p.locator('#fullscreenTools').boundingBox();assert(bounds.x>=0&&bounds.x+bounds.width<=321);
+ await p.setViewportSize({width:320,height:640});await p.mouse.move(100,100);const bounds=await p.locator('#fullscreenTools').boundingBox();assert(bounds.x>=0&&bounds.x+bounds.width<=321);await p.click('#fsShuffleOptions');const panel=await p.locator('#fsShufflePanel').boundingBox();assert(panel.x>=0&&panel.x+panel.width<=321);await p.click('#fsShuffleOptions');
  // Fallback branch with the same random traversal.
  await p.click('#fsExit');await p.waitForFunction(()=>!isStageFull());await p.evaluate(()=>stage.requestFullscreen=()=>Promise.reject(new Error('test fallback')));
  await p.click('#fullscreenToggle');await p.waitForFunction(()=>fullFallback);await p.click('#fsShuffle');const before=await current();await p.keyboard.press('ArrowRight');assert.notEqual(await current(),before);await p.keyboard.press('ArrowLeft');assert.equal(await current(),before);await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>isStageFull()),false);assert.deepEqual(errors,[]);
- console.log('Fullscreen: sequential, shuffle cycle, history, parameter dice, fade, narrow layout, CSS fallback passed');
+ console.log('Fullscreen: sequential, shuffle cycle, multi-axis scope, exact history, locked axes, URL, parameter dice, fade, narrow layout, CSS fallback passed');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

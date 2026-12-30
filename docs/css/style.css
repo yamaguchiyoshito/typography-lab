@@ -47,3 +47,19 @@
 @media(max-width:500px){.arrangement-selectors label{flex:1;flex-direction:column;align-items:stretch;gap:3px}.fullscreen-tools button{width:32px;height:34px}.stage.is-fullscreen .fullscreen-tools{gap:2px;padding:4px}}
 @media(max-width:400px){.fullscreen-tools button{width:26px;height:32px}.fullscreen-tools button svg{width:19px;height:19px}.stage.is-fullscreen .fullscreen-tools{gap:1px;padding:3px}}
 @media(max-width:320px){.fullscreen-tools button{width:26px;height:30px}}
+
+/* Fullscreen shuffle: compact split control; choices live above the toolbar. */
+.fullscreen-tools .shuffle-split{display:flex;align-items:center;gap:0;border-radius:7px;flex:none}
+.fullscreen-tools #fsShuffle{border-top-right-radius:0;border-bottom-right-radius:0}
+.fullscreen-tools #fsShuffleOptions{width:18px;border-radius:0 7px 7px 0;margin-left:-1px}
+.fullscreen-tools #fsShuffleOptions svg{width:13px;height:13px}
+.fullscreen-tools #fsShuffleOptions[aria-expanded="true"]{background:#ffffff24;border-color:#ffffff70}
+.fullscreen-tools #fsShuffleOptions[aria-expanded="true"] svg{transform:rotate(180deg)}
+.shuffle-panel{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 18px);padding:6px;border:1px solid #ffffff36;border-radius:12px;background:#161b19e8;color:#fff}
+.shuffle-panel[hidden]{display:none}
+.shuffle-targets{display:grid;grid-template-columns:repeat(4,minmax(56px,1fr));gap:4px}
+.fullscreen-tools .shuffle-targets button{width:64px;height:60px;display:flex;flex-direction:column;justify-content:center;gap:5px;color:#ddd}
+.shuffle-targets button span{font-size:10px;line-height:1.2;white-space:nowrap}
+.fullscreen-tools .shuffle-targets button[aria-pressed="true"]{color:#c4f4d1;background:#456a50;border-color:#95c1a2}
+@media(max-width:400px){.fullscreen-tools #fsShuffleOptions{width:14px}.fullscreen-tools #fsShuffleOptions svg{width:11px;height:11px}.fullscreen-tools .shuffle-targets button{width:60px;height:56px}}
+.stage:has(#fsShufflePanel:not([hidden])) .font-notice{visibility:hidden}

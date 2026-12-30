@@ -41,44 +41,19 @@ function nextArrangement(id){if(gifExporting)return;const el=$(id);el.value=next
 // Native fullscreen where supported; CSS viewport fallback for restricted browsers.
 const fullBtn=$('fullscreenToggle');let fullFallback=false,fullTimer=null,fontNoticeTimer=null;
 const isStageFull=()=>document.fullscreenElement===stage||fullFallback;
-// Shuffle cycles through every other technique before repeating. Left retraces
-// the actual visit history; right revisits its forward history before drawing again.
-let fullShuffle=false,shuffleBag=[],shuffleHistory=[],shuffleCursor=0;
-function shuffledTechniques(exclude){
- const ids=Array.from({length:modes.length},(_,i)=>i).filter(i=>i!==exclude);
- for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
- return ids;
-}
-function resetFullShuffle(){shuffleHistory=[mode];shuffleCursor=0;shuffleBag=shuffledTechniques(mode)}
-function syncFullShuffle(){
- const btn=$('fsShuffle');btn.setAttribute('aria-pressed',String(fullShuffle));btn.title='ランダム送り：'+(fullShuffle?'オン':'オフ');
- $('fsPrev').title=fullShuffle?'閲覧履歴を戻る (←)':'前の技法 (←)';
- $('fsNext').title=fullShuffle?'ランダムに進む (→)':'次の技法 (→)';
-}
-function stepFullTechnique(direction){
- if(gifExporting)return;
- if(!fullShuffle){selectMode(mode+direction);return}
- if(shuffleHistory[shuffleCursor]!==mode)resetFullShuffle();
- if(direction<0){if(shuffleCursor>0)selectMode(shuffleHistory[--shuffleCursor]);return}
- if(shuffleCursor+1<shuffleHistory.length){selectMode(shuffleHistory[++shuffleCursor]);return}
- if(!shuffleBag.length)shuffleBag=shuffledTechniques(mode);
- if(!shuffleBag.length)return;
- const next=shuffleBag.pop();shuffleHistory.push(next);shuffleCursor++;
- selectMode(next);
-}
-$('fsShuffle').onclick=()=>{fullShuffle=!fullShuffle;if(fullShuffle)resetFullShuffle();syncFullShuffle();showShareFeedback(fullShuffle?'ランダム送り':'順次送り');revealFullControl()};
-$('fsShuffle').addEventListener('focus',revealFullControl);
-syncFullShuffle();
+initializeFullShuffle();
 for(const [id,direction] of [['fsPrev',-1],['fsNext',1]]){const btn=$(id);btn.onclick=()=>{stepFullTechnique(direction);revealFullControl()};btn.addEventListener('focus',revealFullControl)}
-function revealFullControl(){if(!isStageFull())return;stage.classList.remove('controls-faded');clearTimeout(fullTimer);fullTimer=setTimeout(()=>stage.classList.add('controls-faded'),1600)}
+function revealFullControl(){if(!isStageFull())return;stage.classList.remove('controls-faded');clearTimeout(fullTimer);if($('fsShufflePanel').hidden)fullTimer=setTimeout(()=>stage.classList.add('controls-faded'),1600)}
 function hideFontNotice(){clearTimeout(fontNoticeTimer);$('fontNotice').classList.remove('visible')}
 function nextFont(){const f=$('font');f.selectedIndex=(f.selectedIndex+1)%f.options.length;f.dispatchEvent(new Event('input'));if(!playing)render();syncShareUrl();if(isStageFull()){const notice=$('fontNotice');$('fsShareFeedback').classList.remove('visible');notice.textContent=f.options[f.selectedIndex].textContent;notice.classList.add('visible');clearTimeout(fontNoticeTimer);fontNoticeTimer=setTimeout(hideFontNotice,1400)}}
-function syncFullscreen(){const active=isStageFull();stage.classList.toggle('is-fullscreen',active);document.body.classList.toggle('canvas-fullscreen',active);fullBtn.setAttribute('aria-label',active?'全画面表示を終了':'全画面表示');fullBtn.title=active?'全画面表示を終了':'全画面表示';fullBtn.setAttribute('aria-pressed',String(active));clearTimeout(fullTimer);stage.classList.remove('controls-faded');if(active)revealFullControl();else{hideFontNotice();$('fsShareFeedback').classList.remove('visible')}requestAnimationFrame(resize)}
+function syncFullscreen(){const active=isStageFull();stage.classList.toggle('is-fullscreen',active);document.body.classList.toggle('canvas-fullscreen',active);fullBtn.setAttribute('aria-label',active?'全画面表示を終了':'全画面表示');fullBtn.title=active?'全画面表示を終了':'全画面表示';fullBtn.setAttribute('aria-pressed',String(active));clearTimeout(fullTimer);stage.classList.remove('controls-faded');if(active)revealFullControl();else{closeShufflePanel(false);hideFontNotice();$('fsShareFeedback').classList.remove('visible')}requestAnimationFrame(resize)}
 fullBtn.onclick=async()=>{if(isStageFull()){if(document.fullscreenElement===stage){try{await document.exitFullscreen()}catch(err){return}}else fullFallback=false;syncFullscreen();return}try{if(!stage.requestFullscreen)throw Error('unsupported');await stage.requestFullscreen()}catch(err){fullFallback=true}syncFullscreen()};
 document.addEventListener('fullscreenchange',syncFullscreen);
 document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('fsShufflePanel').hidden){e.preventDefault();closeShufflePanel(true);return}
  if(e.key==='Escape'&&fullFallback){fullFallback=false;syncFullscreen();return}
  if(!isStageFull()||e.defaultPrevented)return;
+ if(!$('fsShufflePanel').hidden&&e.target?.closest?.('#fsShufflePanel')){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const buttons=[...$('fsShufflePanel').querySelectorAll('button')],index=buttons.indexOf(e.target);buttons[(index+(e.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length].focus();return}}
  if((e.key==='ArrowLeft'||e.key==='ArrowRight'||['f','t','l'].includes(e.key.toLowerCase()))&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.target?.matches?.('input, textarea, select, [contenteditable="true"]')){
   e.preventDefault();
   if(e.key.toLowerCase()==='f')nextFont();else if(e.key.toLowerCase()==='t')nextArrangement('typographyPreset');else if(e.key.toLowerCase()==='l')nextArrangement('layoutPreset');else stepFullTechnique(e.key==='ArrowLeft'?-1:1);
