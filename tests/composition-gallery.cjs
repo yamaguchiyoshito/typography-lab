@@ -21,12 +21,19 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await page.locator('.recipe-card').first().getByRole('button',{name:/お気に入り削除/}).click();assert.equal(await page.locator('.recipe-card').count(),0);
  await page.locator('[data-group="generated"]').click();const href=await page.locator('.recipe-art').first().getAttribute('href');
  await page.locator('#modeEvolution').click();assert.equal(await page.locator('#recipeGrid .evo-card').count(),6);assert(await page.locator('#evoWelcome').isVisible());assert(await page.locator('#evolutionControls').isHidden());
+ const artWidth=()=>page.locator('#recipeGrid .recipe-art').first().evaluate(e=>e.getBoundingClientRect().width);
+ const cols=()=>page.locator('#recipeGrid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
+ assert.equal(await cols(),2);const two=await artWidth();
+ await page.locator('[data-evo-columns="1"]').click();assert.equal(await cols(),1);assert(await artWidth()>two*1.7);
+ await page.locator('[data-evo-columns="3"]').click();assert.equal(await cols(),3);assert(await artWidth()<two);
+ await page.locator('[data-evo-columns="2"]').click();assert.equal(await cols(),2);
+
  await page.waitForSelector('#recipeGrid .evo-card[data-rendered="true"]',{timeout:60000});
  await page.locator('#recipeGrid .evo-card[data-rendered="true"] .evo-play').first().click();
  await page.waitForFunction(()=>document.querySelectorAll('.evo-live-canvas').length===1 && liveFrame>=2);
  assert.equal(await page.locator('.evo-play[aria-pressed=true]').count(),1);
  await page.locator('.evo-play[aria-pressed=true]').click();assert.equal(await page.locator('.evo-live-canvas').count(),0);
- await page.locator('#recipeGrid .evo-card[data-rendered="true"] .evo-select').first().click();assert(await page.locator('#evoWelcome').isHidden());assert(await page.locator('#evolutionControls').isVisible());assert.equal(await page.locator('#recipeGrid .evo-changes').count(),6);assert.equal(await page.locator('#evoDetails').getAttribute('open'),null);
+ await page.locator('#recipeGrid .evo-card[data-rendered="true"] .evo-select').first().click();assert(await page.locator('#evoWelcome').isHidden());assert(await page.locator('#evolutionControls').isVisible());assert.equal(await page.locator('#recipeGrid .evo-changes').count(),6);assert.equal(await page.locator('#evoDetails').getAttribute('open'),null);assert.equal(await cols(),2);
  await page.waitForSelector('#recipeGrid .evo-card[data-rendered="true"]',{timeout:60000});
  const start=await page.locator('#evoParent .recipe-art').getAttribute('href');
  await page.locator('#recipeGrid .evo-card[data-rendered="true"] button.recipe-art').first().click();
@@ -34,7 +41,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await page.locator('#evoBack').click();assert.equal(await page.locator('#evoParent .recipe-art').getAttribute('href'),start);
  await page.locator('#evoDetails summary').click();await page.locator('#evoForward').click();assert.equal(await page.locator('#evoParent .recipe-art').getAttribute('href'),next);
  await page.locator('[data-distance=near]').click();assert.equal(await page.locator('[data-distance=near]').getAttribute('aria-pressed'),'true');
- await page.setViewportSize({width:390,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ await page.setViewportSize({width:390,height:844});assert.equal(await cols(),1);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  await page.setViewportSize({width:1440,height:900});await page.locator('#modeGallery').click();
  await page.goto(new URL(href,url).href);await page.waitForFunction(()=>typeof gpu!=='undefined'&&gpu&&!seeking&&frameIndex>=0);
  const before=await page.evaluate(()=>JSON.stringify(recipe));await page.locator('#randomParams').click();await page.waitForFunction(()=>!seeking);assert.notEqual(await page.evaluate(()=>JSON.stringify(recipe)),before);await page.locator('#randomUndo').click();await page.waitForFunction(()=>!seeking);assert.equal(await page.evaluate(()=>JSON.stringify(recipe)),before);

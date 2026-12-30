@@ -24,3 +24,28 @@ button.primary:hover:not(:disabled),button[aria-pressed=true]:hover:not(:disable
 /* A preview represents a playable typographic recipe, not a static image file. */
 .evo-playback{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;margin-bottom:2px}.evo-playback .evo-play{font-size:12px;font-weight:650;padding:6px 8px;border-color:#7c9385;color:var(--accent);white-space:nowrap;background:#fff}.evo-playback .evo-play[aria-pressed=true]{background:var(--accent);color:white}.evo-motion-status{font-size:10px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}.evo-live-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;display:block}.evo-card.is-playing .recipe-art{box-shadow:inset 0 0 0 2px var(--accent)}.evo-card.is-playing .evo-motion-status{color:var(--accent);font-weight:650}.evo-card .card-actions a{white-space:normal;font-size:10px}.evo-card .card-actions button{white-space:normal}.evo-card .evo-select{font-size:12px}.evo-picking .evo-card .evo-select{font-size:13px}
 @media(max-width:680px){.evo-playback{flex-wrap:wrap;gap:3px}.evo-playback .evo-play{font-size:11px;padding:5px 6px}.evo-motion-status{font-size:9px}.evo-card .evo-select{font-size:10px}}
+
+
+/* Artwork-first layout: keep six recipes, but make their display density adjustable. */
+.evolution-mode .gallery-board{grid-template-columns:clamp(235px,22vw,320px) minmax(0,1fr);gap:20px}
+.evolution-mode.evo-picking .gallery-board,.evolution-mode.evo-picking .results-head,.evolution-mode .evo-welcome{max-width:none}
+.evolution-mode #recipeGrid,.evolution-mode.evo-picking #recipeGrid{grid-template-columns:repeat(var(--evo-columns,2),minmax(0,1fr));gap:18px}
+.evolution-mode .results-head{align-items:center;flex-wrap:wrap;margin:12px 0}
+.evo-layout-controls{display:flex;align-items:center;gap:9px;margin-left:auto}
+.evo-layout-controls>div{display:flex;gap:3px}
+.evo-layout-controls button{font-size:12px;min-width:44px;min-height:35px;padding:5px 9px}
+.evolution-mode #recipeGrid .recipe-content{padding:11px;gap:7px}
+.evolution-mode #recipeGrid .recipe-title h3{font-size:14px}
+.evolution-mode #recipeGrid .evo-select{font-size:13px}
+@media(max-width:1000px){
+ .evolution-mode .gallery-board{display:block}
+ .evolution-mode #evoParent{position:static;max-width:620px;margin-bottom:20px}
+ .evolution-mode .evo-parent-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+}
+@media(max-width:680px){
+ .evolution-mode #recipeGrid,.evolution-mode.evo-picking #recipeGrid{gap:14px}
+ .evo-layout-controls{margin-left:0;gap:6px}
+ .evo-layout-controls button{min-width:38px;padding:4px 6px}
+ .evolution-mode .results-head{gap:5px 10px}
+ .evolution-mode #recipeGrid .evo-motion-status{font-size:11px}
+}

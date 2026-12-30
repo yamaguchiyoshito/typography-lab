@@ -171,7 +171,7 @@ function evoUpdate(distance,colors,parent=evoCurrent().parent){
 function switchEvolution(on,parent=null){
  evolutionMode=on;document.body.classList.toggle('evolution-mode',on);
  ge('modeEvolution').setAttribute('aria-pressed',String(on));ge('modeGallery').setAttribute('aria-pressed',String(!on));
- document.querySelector('.generator').hidden=on;document.querySelector('.gallery-toolbar').hidden=on;ge('evolutionControls').hidden=!on;ge('evoParent').hidden=!on;ge('evoCandidateHeading').hidden=!on;
+ document.querySelector('.generator').hidden=on;document.querySelector('.gallery-toolbar').hidden=on;ge('evoLayoutControls').hidden=!on;ge('evolutionControls').hidden=!on;ge('evoParent').hidden=!on;ge('evoCandidateHeading').hidden=!on;
  const url=new URL(location.href);if(on)url.searchParams.set('mode','evolve');else url.searchParams.delete('mode');try{history.replaceState(null,'',url.href)}catch{}
  if(on&&parent)evoStartFrom(parent);else {if(on&&!evoCurrent())evoPicking=true;renderGallery()}
 }
@@ -180,7 +180,7 @@ function syncEvoUI(){
  for(const b of document.querySelectorAll('[data-distance]'))b.setAttribute('aria-pressed',String(b.dataset.distance===state.distance));
  ge('evoTime').value=ge('previewTime').value;ge('evoColors').checked=state.colors;ge('evoText').value=state.parent.text;
  ge('evoBack').disabled=evoCursor===0;ge('evoForward').disabled=evoCursor>=evoStates.length-1;
- ge('evoActionTitle').textContent='選んだ表現から、新しい6種類を作ります。';ge('evoStatus').textContent='作ったものは動く文字表現です。左は基準、右はその設定を変えた作品。「動きを見る」で再生できます。';
+ ge('evoActionTitle').textContent='選んだ表現から、新しい6種類を作ります。';ge('evoStatus').textContent='作ったものは動く文字表現です。基準と、新しく生成した作品を比較できます。「動きを見る」で再生できます。';
  const trail=ge('evoTrail');trail.replaceChildren();
  evoStates.forEach((v,i)=>{if(i){const arrow=document.createElement('span');arrow.textContent='›';trail.append(arrow)}const b=document.createElement('button');b.textContent=String(i+1);b.title=v.parent.name;b.setAttribute('aria-label','世代 '+(i+1)+'：'+v.parent.name);b.setAttribute('aria-pressed',String(i===evoCursor));b.onclick=()=>{evoCursor=i;evoRootsRefresh();renderGallery()};trail.append(b)});
 }
@@ -220,7 +220,7 @@ function renderEvolution(time,favKeys){
  if(evoPicking){
   ge('evoParent').replaceChildren();
   ge('recipeGrid').replaceChildren(...presets.slice(0,6).map((r,i)=>buildEvoCard(r,'starter-'+i,r.name,false,favKeys,time,i,true)));
-  ge('galleryCount').textContent='6枚から選ぶ';ge('galleryEmpty').hidden=true;return;
+  ge('galleryCount').textContent='6種類から選ぶ';ge('galleryEmpty').hidden=true;return;
  }
  const state=evoCurrent();syncEvoUI();
  const heading=document.createElement('div');heading.className='evo-parent-head';const h=document.createElement('h2');h.textContent='あなたが選んだ文字表現';const n=document.createElement('span');n.textContent='選択 '+(evoCursor+1)+'回目';heading.append(h,n);
@@ -230,7 +230,7 @@ function renderEvolution(time,favKeys){
  if(previous){const path=document.createElement('div');path.className='evo-path';path.append(buildPreviousCard(previous,time));const arrow=document.createElement('p');arrow.textContent='↓ 候補 '+(state.fromCandidate??'')+' を選択し、新しい基準にしました';path.append(arrow);ge('evoParent').append(path)}
  ge('evoParent').append(parentCard);
  if(previous)ge('evoParent').append(buildChangeList(compositionDescribeChanges(previous,state.parent),'前回の基準から変わったこと'));
- else{const note=document.createElement('p');note.className='evo-parent-note';note.textContent='この表現を出発点にします。右の作品を選ぶと、その表現が次の基準になります。';ge('evoParent').append(note)}
+ else{const note=document.createElement('p');note.className='evo-parent-note';note.textContent='この表現を出発点にします。候補の作品を選ぶと、その表現が次の基準になります。';ge('evoParent').append(note)}
  ge('recipeGrid').replaceChildren(...state.candidates.map((v,i)=>buildEvoCard(v.recipe,'evo-'+i,v.label,false,favKeys,time,i,false,compositionDescribeChanges(state.parent,v.recipe))));
  ge('galleryCount').textContent=state.candidates.length+' 候補';ge('galleryEmpty').hidden=true;
 }
@@ -242,7 +242,7 @@ function renderGallery(){
  galleryObserver=new IntersectionObserver(entries=>{if(token!==epoch)return;for(const entry of entries){if(!entry.isIntersecting)continue;galleryObserver.unobserve(entry.target);let job=currentCards.get(entry.target.dataset.key);if(!job||job.done)continue;renderQueue.push({...job,ref:job,token,time})}pumpGallery()},{rootMargin:'220px'});
  for(const job of currentCards.values()){let data=previewCache.get(job.cacheKey);if(data)applyPreview(job,data);else galleryObserver.observe(job.card)}progress();
 }
-const sampleCanvas=document.createElement('canvas');sampleCanvas.width=360;sampleCanvas.height=225;const sampleContext=sampleCanvas.getContext('2d');
+const sampleCanvas=document.createElement('canvas');sampleCanvas.width=720;sampleCanvas.height=450;const sampleContext=sampleCanvas.getContext('2d');
 async function renderRecipe(r,time,token){
  if(!gpuGallery)gpuGallery=new CompositionGPU(720,450);
  const last=Math.min(r.duration*12-1,Math.max(0,Math.round(time*12))),hasHistory=r.stages.some(s=>s.enabled&&compositionOperators.findIndex(o=>o[0]===s.op)>=24);
@@ -252,7 +252,7 @@ async function renderRecipe(r,time,token){
   const base=source(r.stages[0]);gpuGallery.draw(base,r.stages.slice(1),source,r.bg,s=>compositionMapped(r,s,clock));
   if(i%4===3)await gwait();
  }
- sampleContext.drawImage(gpuGallery.canvas,0,0,360,225);return sampleCanvas.toDataURL('image/webp',.88)
+ sampleContext.drawImage(gpuGallery.canvas,0,0,720,450);return sampleCanvas.toDataURL('image/webp',.88)
 }
 async function pumpGallery(){
  if(rendering)return;rendering=true;
@@ -272,6 +272,23 @@ ge('galleryTabs').addEventListener('click',e=>{const b=e.target.closest('button[
 let debounceGallery=0;ge('gallerySearch').oninput=()=>{clearTimeout(debounceGallery);debounceGallery=setTimeout(renderGallery,150)};
 ge('previewTime').onchange=renderGallery;function syncGalleryColumns(){const max=innerWidth<=520?1:innerWidth<=850?2:innerWidth<=1200?4:6;ge('recipeGrid').style.setProperty('--columns',Math.min(max,Number(ge('galleryColumns').value)))}
 ge('galleryColumns').onchange=syncGalleryColumns;window.addEventListener('resize',syncGalleryColumns);syncGalleryColumns();
+// Preview layout is independent of generation: changing columns never rerolls a recipe.
+const evoColumnKey='typographyLab.evolutionColumns';
+let evoColumns=2;
+try {const saved=Number(localStorage.getItem(evoColumnKey));if([1,2,3,4].includes(saved))evoColumns=saved}catch{}
+function syncEvoColumns(){
+ const max=innerWidth<=680?1:innerWidth<=1100?2:innerWidth<=1450?3:4;
+ const visible=Math.min(max,evoColumns);
+ ge('recipeGrid').style.setProperty('--evo-columns',visible);
+ for(const b of ge('evoLayoutControls').querySelectorAll('[data-evo-columns]')){
+  const n=Number(b.dataset.evoColumns);b.disabled=n>max;b.setAttribute('aria-pressed',String(n===visible));
+ }
+}
+for(const b of ge('evoLayoutControls').querySelectorAll('[data-evo-columns]'))b.onclick=()=>{
+ evoColumns=Number(b.dataset.evoColumns);try{localStorage.setItem(evoColumnKey,String(evoColumns))}catch{}syncEvoColumns();
+};
+window.addEventListener('resize',syncEvoColumns);syncEvoColumns();
+
 window.addEventListener('storage',e=>{if(e.key===favoriteKey){updateTemplates();renderGallery()}});
 ge('evoRestart').onclick=()=>{evoPicking=true;renderGallery()};ge('evoResume').onclick=()=>{if(evoCurrent()){evoPicking=false;renderGallery()}};
 ge('modeEvolution').onclick=()=>switchEvolution(true);ge('modeGallery').onclick=()=>switchEvolution(false);

@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Composition Gallery — 合成表現ギャラリー</title><link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./css/composition-gallery.css?v=8"></head>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Composition Gallery — 合成表現ギャラリー</title><link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./css/composition-gallery.css?v=9"></head>
 <body data-composition>
 <header class="header"><a class="brand" href="./index.html">Typography Lab</a><nav><a href="./composition.html" target="_blank" rel="noopener">表現合成実験室 ↗</a><a href="./explore.html">組合せギャラリー</a></nav></header>
 <main>
 <section class="intro"><div><h1>Composition Gallery<span>.</span></h1><p>合成表現ギャラリー</p></div><p class="intro-note">気になる表現から、次の表現を生み出す。</p></section>
 <div class="mode-switch" role="group" aria-label="探索方法"><button id="modeEvolution" aria-pressed="false">◈ 選んで探索</button><button id="modeGallery" aria-pressed="true">▦ ギャラリー比較</button></div>
 <section id="evoWelcome" class="evo-welcome" hidden>
- <div><h1>好きな文字表現を1つ選んでください。</h1><p>作るものは、時間とともに変化する文字表現です。「動きを見る」で再生し、好きな表現を選ぶと6種類の新しい表現ができます。</p><p id="evoRestartWarning" hidden>新しい画像を選ぶと、これまでの選択履歴はリセットされます。</p></div><button id="evoResume" hidden>探索に戻る →</button>
+ <div><h1>好きな文字表現を1つ選んでください。</h1><p>作るものは、時間とともに変化する文字表現です。「動きを見る」で再生し、好きな表現を選ぶと6種類の新しい表現ができます。</p><p id="evoRestartWarning" hidden>新しい文字表現を選ぶと、これまでの選択履歴はリセットされます。</p></div><button id="evoResume" hidden>探索に戻る →</button>
 </section>
 <section id="evolutionControls" class="evolution-controls" hidden aria-label="表現探索">
- <div class="evo-mainbar"><div class="evo-action-copy"><h1 id="evoActionTitle" tabindex="-1">次に好きな画像を選ぶ</h1><p id="evoStatus" role="status">選んだ画像を基準にしました。</p><p id="evoGenerationMessage" class="evo-generation-message" role="status"></p></div><div class="evo-history-actions"><button id="evoBack" aria-label="1世代戻る">← 前の選択に戻る</button><button id="evoReroll" class="primary">↻ 別の6枚を見る</button><button id="evoRestart">最初から選ぶ</button></div></div>
+ <div class="evo-mainbar"><div class="evo-action-copy"><h1 id="evoActionTitle" tabindex="-1">次に好きな文字表現を選ぶ</h1><p id="evoStatus" role="status">選んだ文字表現を基準にしました。</p><p id="evoGenerationMessage" class="evo-generation-message" role="status"></p></div><div class="evo-history-actions"><button id="evoBack" aria-label="1世代戻る">← 前の選択に戻る</button><button id="evoReroll" class="primary">↻ 別の6種類を見る</button><button id="evoRestart">最初から選ぶ</button></div></div>
  <details id="evoDetails" class="evo-details"><summary>文字・変化の幅・履歴を調整する</summary><div class="evo-settings"><div><label>探索の起点<select id="evoStart"></select></label></div><div><span class="field-label">変化の幅</span><div class="evo-distance" role="group" aria-label="変化の幅"><button data-distance="near" aria-pressed="false">小さく</button><button data-distance="medium" aria-pressed="true">ほどよく</button><button data-distance="wide" aria-pressed="false">大胆に</button></div></div><label class="evo-check"><input type="checkbox" id="evoColors"> 配色も変える</label><label>文字列<input id="evoText" maxlength="32"></label></div>
 <div class="evo-history-bar"><button id="evoForward" aria-label="1世代進む">進む →</button><div id="evoTrail" class="evo-trail" aria-label="探索履歴"></div><label class="evo-time">比較時刻<select id="evoTime"><option value="0">0秒</option><option value=".75" selected>0.75秒</option><option value="1.5">1.5秒</option></select></label></div></details>
 </section>
@@ -28,7 +28,7 @@
  <input id="gallerySearch" type="search" placeholder="レシピ・技法名を検索" aria-label="レシピ検索">
  <div class="view-controls"><label>比較時刻<select id="previewTime"><option value="0">0秒</option><option value=".75" selected>0.75秒</option><option value="1.5">1.5秒</option></select></label><label>列数<select id="galleryColumns"><option value="1">1列</option><option value="2">2列</option><option value="3" selected>3列</option><option value="4">4列</option><option value="5">5列</option><option value="6">6列</option></select></label></div>
 </section>
-<div class="results-head"><p id="galleryCount" role="status"></p><p id="renderCount" role="status"></p></div>
+<div class="results-head"><p id="galleryCount" role="status"></p><div class="evo-layout-controls" id="evoLayoutControls" hidden><span>表示列数</span><div role="group" aria-label="プレビューの表示列数"><button type="button" data-evo-columns="1" aria-pressed="false">1列</button><button type="button" data-evo-columns="2" aria-pressed="true">2列</button><button type="button" data-evo-columns="3" aria-pressed="false">3列</button><button type="button" data-evo-columns="4" aria-pressed="false">4列</button></div></div><p id="renderCount" role="status"></p></div>
 <div class="gallery-board"><aside id="evoParent" hidden aria-label="現在の表現"></aside><div class="candidate-board"><div id="evoCandidateHeading" hidden><h2>ここで作った6種類の文字表現</h2><span>再生して動きを確認できます</span></div><div id="recipeGrid" class="recipe-grid"></div></div></div><p id="galleryEmpty" hidden>一致するレシピがありません。</p>
 <footer><span>Typography Lab · Composition Gallery</span><a href="./composition.html" target="_blank" rel="noopener">表現合成実験室で編集 ↗</a></footer>
 </main>
@@ -81,5 +81,5 @@
 <script defer src="./js/composition-engine.js?v=1"></script>
 <script defer src="./js/composition-recipes.js?v=4"></script>
 <script defer src="./js/composition-source.js?v=1"></script>
-<script defer src="./js/composition-gallery.js?v=6"></script>
+<script defer src="./js/composition-gallery.js?v=7"></script>
 </body></html>
