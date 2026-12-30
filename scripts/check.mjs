@@ -21,7 +21,9 @@ assert.deepEqual(homeFiles,["js/registry.js",...techniques,"js/home.js"],"Run np
 const scope=vm.createContext({});
 for(const f of files){const source=readFileSync(resolve(docs,f),'utf8');const script=new vm.Script(source,{filename:f});if(f==='js/registry.js'||f.startsWith('js/techniques/'))script.runInContext(scope)}
 const count=vm.runInContext('validateRegistry(); modes.length',scope);
-assert(count===1096);
+assert(count===1200);
+const expectedNew=[20,16,16,16,16,12,8];
+assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(Object.values(modes.slice(1096).reduce((a,m)=>(a[m[1]]=(a[m[1]]||0)+1,a),{})))",scope)),expectedNew);
 console.log('Registry valid:',count,'techniques in',techniques.length,'files');
 
 const composition=readFileSync(resolve(docs,'composition.html'),'utf8');
@@ -67,3 +69,4 @@ assert.equal(new Set(homeThumbnails.map(m=>m[1])).size,9);
 for(const m of homeThumbnails){const bytes=Buffer.from(m[1],'base64');assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP')}
 assert(!readFileSync(resolve(docs,'js/home.js'),'utf8').includes('createElement'));
 console.log('Homepage thumbnail assets valid: nine inline WebP previews');
+

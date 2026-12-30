@@ -6,8 +6,8 @@ const path=require('node:path');
  const p=await browser.newPage({viewport:{width:1440,height:900},acceptDownloads:true});let errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.goto('file://'+path.resolve(__dirname,'../docs/lab.html'));await p.waitForTimeout(100);
  const result=await p.evaluate(()=>{playing=false;let empty=[];for(let i=0;i<modes.length;i++){mode=i;dirty=true;t=.25;render();let d=ctx.getImageData(0,0,canvas.width,canvas.height).data;let n=0;for(let j=0;j<d.length;j+=16)if(d[j]!==d[0]||d[j+1]!==d[1]||d[j+2]!==d[2]){n++;break}if(!n)empty.push(i)}return {count:modes.length,empty}});
- console.log('render',result);assert(result.count===1096);assert.deepEqual(result.empty,[]);
- const newParams=await p.evaluate(()=>{const failed=[];for(let i=660;i<1096;i++){mode=i;dirty=true;t=1.6;values[i]=[15,20];render();let a=canvas.toDataURL();values[i]=[80,20];render();let b=canvas.toDataURL();values[i]=[80,75];render();let c=canvas.toDataURL();if(a===b||b===c)failed.push(i+1)}return failed});assert.deepEqual(newParams,[]);
+ console.log('render',result);assert(result.count===1200);assert.deepEqual(result.empty,[]);
+ const newParams=await p.evaluate(()=>{const failed=[];for(let i=660;i<1200;i++){mode=i;dirty=true;t=1.6;values[i]=[15,20];render();let a=canvas.toDataURL();values[i]=[80,20];render();let b=canvas.toDataURL();values[i]=[80,75];render();let c=canvas.toDataURL();if(a===b||b===c)failed.push(i+1)}return failed});assert.deepEqual(newParams,[]);
  for(let [id,name] of [[0,'dynamic'],[480,'static'],[677,'network-dynamic'],[670,'network-static'],[718,'statistics-dynamic'],[707,'statistics-static'],[740,'optics-dynamic'],[731,'optics-static'],[774,'crystal-dynamic'],[752,'crystal-static'],[780,'fluid-dynamic'],[783,'fluid-static'],[821,'em-dynamic'],[839,'em-static'],[853,'chaos-dynamic'],[840,'chaos-static'],[891,'map-dynamic'],[870,'map-static'],[900,'mechanism-dynamic'],[925,'ornament-static'],[950,'surface-static'],[975,'complex-static']]){
    await p.evaluate(id=>{selectMode(id);playing=false;t=0;values[id]=[50,50];render()},id);
    await p.locator('#gifSettings').evaluate(e=>e.open=true);await p.selectOption('#gifSeconds','2');await p.selectOption('#gifFps','12');await p.selectOption('#gifSize','360');
@@ -22,3 +22,4 @@ const path=require('node:path');
  await p.setViewportSize({width:390,height:844});await p.waitForTimeout(100);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  console.log('errors',errors);assert.deepEqual(errors,[]);await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});
+

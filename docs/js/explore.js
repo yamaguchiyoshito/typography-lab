@@ -1,6 +1,6 @@
 validateRegistry();
 const $=id=>document.getElementById(id),all=modes.map((m,i)=>({id:i+1,name:m[0],category:m[1]})),cats=[...new Set(all.map(x=>x.category))],palettes=paletteGroups.flatMap(([group,rows])=>rows.map(([name,ink,bg])=>({group,name,ink,bg})));
-const featured=[1,74,299,418,732,854,871,901,926,951,976,1000,1005,1009,1016,1023,1026,1033,1045,1054,1060,1070,1083,1087].filter(id=>id<=all.length),batchSize=24;
+const featured=[1,74,299,418,732,854,871,901,926,951,976,1000,1097,1105,1117,1129,1133,1149,1165,1177,1181,1193,1197,1200].filter(id=>id<=all.length),batchSize=24;
 let palette=palettes[0],shown=0,order=[],debounce,shareFeedbackTimer,restoringShare=false;
 const colorKey=p=>p.ink+'|'+p.bg;
 function appendOption(select,value,name){let o=document.createElement('option');o.value=value;o.textContent=name;select.append(o)}
@@ -88,5 +88,6 @@ async function copyGalleryUrl(){
  try{if(!navigator.clipboard?.writeText)throw new Error('clipboard unavailable');await navigator.clipboard.writeText(url);showShareFeedback()}
  catch{const field=document.createElement('textarea');field.value=url;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();let copied=false;try{copied=document.execCommand('copy')}catch{}field.remove();if(copied)showShareFeedback();else window.prompt('共有URLをコピーしてください',url)}
 }
+
 
 
