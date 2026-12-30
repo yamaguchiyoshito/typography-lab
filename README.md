@@ -2,12 +2,13 @@
 
 1000種類の文字表現を選択し、入力文字、配色、2つのパラメータをリアルタイムに調整する実験室。
 
-- 公開ページ: https://yamaguchiyoshito.github.io/typography-lab/
+- トップページ: https://yamaguchiyoshito.github.io/typography-lab/
+- 実験室: https://yamaguchiyoshito.github.io/typography-lab/lab.html — パラメータ調整・全画面・PNG/GIF保存。旧 `index.html?tech=...` リンクは引き継ぎます。
 - 技法索引: https://yamaguchiyoshito.github.io/typography-lab/catalog.html — 別タブで全技法を全幅の実描画サムネイル・件数付きカテゴリ選択・横断タグ・キーワード・並び順で検索し、番号指定で実験室へ移動。
-- 組合せギャラリー: https://yamaguchiyoshito.github.io/typography-lab/explore.html — 文字列と配色を直接変更して12技法の実描画を見比べる（初期文字列：認識のかたち、1〜8列の列数選択）。カテゴリ、ページ送り、シャッフルで全1000技法を探索。選択内容をURLフラグメントで実験室へ引き継ぐ。
+- 組合せギャラリー: https://yamaguchiyoshito.github.io/typography-lab/explore.html — 文字列と配色を直接変更して実描画を見比べる（初期文字列：認識のかたち、1〜8列の列数選択）。全48配色を文字色・背景色の見本から選択。カテゴリ、無限スクロール、シャッフルで全1000技法を探索。選択内容をURLフラグメントで実験室へ引き継ぐ。
 - 書体: 37種類の端末フォントプリセット（書体の実体が未導入の場合は代替表示）。TTF/OTF/WOFF/WOFF2の任意ファイルを端末内で一時追加可能。
 - 配色: 48種類の文字色・背景色プリセット、任意色、ランダム配色、反転。技法固有の色彩は保持。
-- 全画面: キャンバス右上のアイコンで切替。全画面時は下部に前・次・ランダム・再生/一時停止・再実行・終了のアイコンを表示し、約1.6秒後に消え、マウス移動・タップ・キー操作で再表示（Escで終了）。全画面中は左右矢印キーで技法送り、Fキーでフォント順送り（末尾から先頭に循環。操作アイコンが消えている場合はそのまま維持）。
+- 全画面: キャンバス右上のアイコンで切替。全画面時は下部に前・次・フォント送り・ランダム・再生/一時停止・再実行・終了のアイコンを表示し、約1.6秒後に消え、マウス移動・タップ・キー操作で再表示（Escで終了）。全画面中は左右矢印キーで技法送り、Fキーでフォント順送り（末尾から先頭に循環。操作アイコンが消えている場合はそのまま維持。選択したフォント名だけ約1.4秒表示してフェードアウト）。
 - PNG: プレビューを現在の状態で保存
 - GIF: ループアニメーションをブラウザ内で生成。無限ループ、2〜4秒、12〜20fps、長辺360〜720px
 - 静止表現: 現在の値からランダムに選んだパラメータへ滑らかに往復。パラメータで変化しない場合は文字サイズを変化させる
@@ -18,13 +19,16 @@
 
 ```
 docs/                    GitHub Pages (main /docs)
-  favicon.svg            3ページ共通のタブアイコン
-  index.html             実験室
+  favicon.svg            4ページ共通のタブアイコン
+  index.html             トップページ（実描画プレビュー）
+  lab.html               実験室
   catalog.html           技法索引（レジストリ共有）
   explore.html           組合せギャラリー
+  css/home.css           トップページのスタイル
   css/catalog.css        索引のスタイル
   css/style.css          UIのスタイル
   js/
+    home.js              トップページの実描画プレビュー
     registry.js          技法登録・IDの検証
     catalog.js           索引の検索・横断タグ・表示
     app.js               Canvas・共有描画ヘルパー・UI・状態
@@ -55,8 +59,8 @@ npm run check
 1. 対応する `docs/js/techniques/NN-category.js` を編集します。
 2. `registerTechniques` の配列末尾へ ID・名前・カテゴリ・説明・パラメータ名2つ・詳細の計7要素を登録します。
 3. 同ファイルの描画関数の switch に同じIDの case を追加します。IDは0始まり、画面番号はID + 1。次のIDは1000。既存IDを変更・再利用しません。
-4. 新カテゴリの場合はファイルを作成し、`docs/index.html` の `registry.js` と `app.js` の間に script を追加してください。
-5. `npm run check` とブラウザ試験を実行します。
+4. 新カテゴリの場合はファイルを作成し、`docs/lab.html` の `registry.js` と `app.js` の間に script を追加してください。
+5. `npm run catalog:sync` 、`npm run check` とブラウザ試験を実行します。
 
 ```js
 [1000,"文字の新表現","形態","説明","強度","密度","描画の仕組み"]

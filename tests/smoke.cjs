@@ -4,7 +4,7 @@ const path=require('node:path');
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
  const p=await browser.newPage({viewport:{width:1440,height:900},acceptDownloads:true});let errors=[];p.on('pageerror',e=>errors.push(e.message));
- await p.goto('file://'+path.resolve(__dirname,'../docs/index.html'));await p.waitForTimeout(100);
+ await p.goto('file://'+path.resolve(__dirname,'../docs/lab.html'));await p.waitForTimeout(100);
  const result=await p.evaluate(()=>{playing=false;let empty=[];for(let i=0;i<modes.length;i++){mode=i;dirty=true;t=.25;render();let d=ctx.getImageData(0,0,canvas.width,canvas.height).data;let n=0;for(let j=0;j<d.length;j+=16)if(d[j]!==d[0]||d[j+1]!==d[1]||d[j+2]!==d[2]){n++;break}if(!n)empty.push(i)}return {count:modes.length,empty}});
  console.log('render',result);assert(result.count===1000);assert.deepEqual(result.empty,[]);
  const newParams=await p.evaluate(()=>{const failed=[];for(let i=660;i<1000;i++){mode=i;dirty=true;t=1.6;values[i]=[15,20];render();let a=canvas.toDataURL();values[i]=[80,20];render();let b=canvas.toDataURL();values[i]=[80,75];render();let c=canvas.toDataURL();if(a===b||b===c)failed.push(i+1)}return failed});assert.deepEqual(newParams,[]);

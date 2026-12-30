@@ -105,10 +105,12 @@ $('customFont').addEventListener('change',async e=>{
 for(const id of ['word','font','weight','size'])$(id).addEventListener('input',()=>{dirty=true;updateVals()});$('speed').oninput=updateVals;
 $('save').onclick=()=>{render();canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Typography-'+String(mode+1).padStart(2,'0')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)},'image/png')};
 // Native fullscreen where supported; CSS viewport fallback for restricted browsers.
-const fullBtn=$('fullscreenToggle');let fullFallback=false,fullTimer=null;
+const fullBtn=$('fullscreenToggle');let fullFallback=false,fullTimer=null,fontNoticeTimer=null;
 const isStageFull=()=>document.fullscreenElement===stage||fullFallback;
 function revealFullControl(){if(!isStageFull())return;stage.classList.remove('controls-faded');clearTimeout(fullTimer);fullTimer=setTimeout(()=>stage.classList.add('controls-faded'),1600)}
-function syncFullscreen(){const active=isStageFull();stage.classList.toggle('is-fullscreen',active);document.body.classList.toggle('canvas-fullscreen',active);fullBtn.setAttribute('aria-label',active?'全画面表示を終了':'全画面表示');fullBtn.title=active?'全画面表示を終了':'全画面表示';fullBtn.setAttribute('aria-pressed',String(active));clearTimeout(fullTimer);stage.classList.remove('controls-faded');if(active)revealFullControl();requestAnimationFrame(resize)}
+function hideFontNotice(){clearTimeout(fontNoticeTimer);$('fontNotice').classList.remove('visible')}
+function nextFont(){const f=$('font');f.selectedIndex=(f.selectedIndex+1)%f.options.length;f.dispatchEvent(new Event('input'));if(!playing)render();if(isStageFull()){const notice=$('fontNotice');notice.textContent=f.options[f.selectedIndex].textContent;notice.classList.add('visible');clearTimeout(fontNoticeTimer);fontNoticeTimer=setTimeout(hideFontNotice,1400)}}
+function syncFullscreen(){const active=isStageFull();stage.classList.toggle('is-fullscreen',active);document.body.classList.toggle('canvas-fullscreen',active);fullBtn.setAttribute('aria-label',active?'全画面表示を終了':'全画面表示');fullBtn.title=active?'全画面表示を終了':'全画面表示';fullBtn.setAttribute('aria-pressed',String(active));clearTimeout(fullTimer);stage.classList.remove('controls-faded');if(active)revealFullControl();else hideFontNotice();requestAnimationFrame(resize)}
 fullBtn.onclick=async()=>{if(isStageFull()){if(document.fullscreenElement===stage){try{await document.exitFullscreen()}catch(err){return}}else fullFallback=false;syncFullscreen();return}try{if(!stage.requestFullscreen)throw Error('unsupported');await stage.requestFullscreen()}catch(err){fullFallback=true}syncFullscreen()};
 document.addEventListener('fullscreenchange',syncFullscreen);
 document.addEventListener('keydown',e=>{
@@ -116,7 +118,7 @@ document.addEventListener('keydown',e=>{
  if(!isStageFull()||e.defaultPrevented)return;
  if((e.key==='ArrowLeft'||e.key==='ArrowRight'||e.key.toLowerCase()==='f')&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.target?.matches?.('input, textarea, select, [contenteditable="true"]')){
   e.preventDefault();
-  if(e.key.toLowerCase()==='f'){const f=$('font');f.selectedIndex=(f.selectedIndex+1)%f.options.length;f.dispatchEvent(new Event('input'));if(!playing)render()}else selectMode(mode+(e.key==='ArrowLeft'?-1:1));
+  if(e.key.toLowerCase()==='f')nextFont();else selectMode(mode+(e.key==='ArrowLeft'?-1:1));
   // Keep an already-hidden toolbar hidden so keyboard browsing is screenshot-ready.
   if(!stage.classList.contains('controls-faded'))revealFullControl();return;
  }
@@ -124,6 +126,7 @@ document.addEventListener('keydown',e=>{
 });
 for(const event of ['pointermove','pointerdown','touchstart']) stage.addEventListener(event,revealFullControl,{passive:true});
 fullBtn.addEventListener('focus',revealFullControl);
+$('fsFont').onclick=()=>{nextFont();revealFullControl()};$('fsFont').addEventListener('focus',revealFullControl);
 const fullActions={fsPrev:'prev',fsNext:'next',fsRandom:'random',fsPlay:'play',fsRestart:'restart',fsExit:'fullscreenToggle'};
 function syncFullPlay(){const btn=$('fsPlay'),label=playing?'一時停止':'再生';btn.setAttribute('aria-label',label);btn.title=label;btn.querySelector('path').setAttribute('d',playing?'M9 5v14M15 5v14':'M8 5l12 7-12 7z')}
 for(const [id,targetId] of Object.entries(fullActions)){const btn=$(id);btn.onclick=()=>{$(targetId).click();syncFullPlay();revealFullControl()};btn.addEventListener('focus',revealFullControl)}

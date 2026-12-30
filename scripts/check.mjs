@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const docs=resolve(dirname(fileURLToPath(import.meta.url)),'../docs');
-const html=readFileSync(resolve(docs,'index.html'),'utf8');
+const html=readFileSync(resolve(docs,'lab.html'),'utf8');
 const files=[...html.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
 assert(files[0]==='js/registry.js'&&files.at(-1)==='js/app.js');
 const techniques=files.filter(f=>f.startsWith('js/techniques/'));
@@ -15,6 +15,9 @@ assert.deepEqual(catalogFiles,["js/registry.js",...techniques,"js/catalog.js"],"
 const explorer=readFileSync(resolve(docs,"explore.html"),"utf8");
 const explorerFiles=[...explorer.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
 assert.deepEqual(explorerFiles,["js/registry.js",...techniques,"js/palettes.js","js/explore.js"],"Run npm run catalog:sync after adding techniques");
+const home=readFileSync(resolve(docs,"index.html"),"utf8");
+const homeFiles=[...home.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
+assert.deepEqual(homeFiles,["js/registry.js",...techniques,"js/home.js"],"Run npm run catalog:sync after adding techniques");
 const scope=vm.createContext({});
 for(const f of files){const source=readFileSync(resolve(docs,f),'utf8');const script=new vm.Script(source,{filename:f});if(f==='js/registry.js'||f.startsWith('js/techniques/'))script.runInContext(scope)}
 const count=vm.runInContext('validateRegistry(); modes.length',scope);
