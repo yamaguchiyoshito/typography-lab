@@ -11,7 +11,7 @@ const ArtDirection=(()=>{
  ['art-deco','Art Deco','対称性と幾何装飾','1285 1285 1285 1285 32 31 46','editorial-symmetry editorial-center-stack circle editorial-arc','wide optical-spacing refined-air','rings hatch grid plain','serif','d8ba79/222025 f7e2b1/183b38 6a4928/f5e8cf','400 700 65 100','25 65 22'],
  ['constructivism','Constructivism','斜線・力学的配置・強い色面','1285 1285 1285 1285 155 83 62','diagonal editorial-oblique-cross editorial-cut editorial-asym','tight stretch keyword-weight','diagonal split local-plane','bold','f5e8c7/b72d29 171717/e4cf9b ffe9bf/262626','800 900 98 140','40 80 32'],
  ['editorial','Editorial','活字の主従と洗練された誌面','1285 1285 1285 1285 82 83','editorial-asym editorial-stack editorial-reading editorial-spread','optical-spacing keyword-emphasis word-spaces original','plain grain local-plane','editorial','26231f/f6f1e6 4b3140/f8f0e9 18344a/eff4f6','400 800 72 115','20 65 15'],
- ['pop-art','Pop Art','原色・大胆な輪郭・反復','1285 1285 1285 1285 32 33 62 34','editorial-block editorial-fullbleed editorial-dual-scale grid editorial-cut','tight compact-ink rhythm keyword-weight','halftone dots split triptych diagonal misregister','bold','161616/ffdf32 ffe344/d12953 fff1d4/1d4fd1 272727/f5a5d2','800 900 100 140','40 85 46'],
+ ['pop-art','Pop Art','原色・大胆な輪郭・反復','1285 1285 1285 1285 32 33 62 34','editorial-block editorial-fullbleed editorial-dual-scale grid editorial-cut','tight compact-ink rhythm keyword-weight','halftone dots split triptych diagonal misregister','bold','171716/ffdb28 fff0d0/c91f42 fff1d4/1748b8 251c2b/f8a7d5 ad1638/95ebf2 9a1433/ffeba1 fff6da/176d48 472283/d8f33c 871653/b8e7ff 211722/ff9438 fff4d8/6734a4 153f9f/ffc3d9','800 900 100 140','40 85 46'],
  ['op-art','Op Art','反復の干渉と錯視','1285 1285 1285 1285 21 75 32 35','original grid editorial-symmetry circle','wide tight alternating original','hatch rings grid optic-diffraction interference','mono','f3f2ed/151515 151515/f4f4ed e9e7df/222222','500 900 75 120','35 80 27'],
  ['psychedelic','Psychedelic','連続する曲線と色彩のうねり','1285 1285 4 43 73 32','spiral arc sine circle editorial-spiral','wave rhythm gradient original','liquid optic-film rings diffusion','round','ffdb48/552c98 f39bd4/273ca1 7ce4c2/5a296e','600 900 82 128','40 85 40'],
  ['vaporwave','Vaporwave','人工色とデジタル的郷愁','1285 1285 1285 1285 20 73 49','editorial-overlay editorial-depth grid diagonal offset','wide stretch optical-spacing original','scanlines perspective light-band horizon','geo','ffd1e4/3d246b 91ebf5/27345d 9cf5e9/443053','400 800 75 120','35 80 35'],
@@ -47,8 +47,18 @@ const ArtDirection=(()=>{
  [1285,'editorial-stack','optical-spacing','plain'],[1285,'editorial-grid','original','grid'],[1285,'editorial-baseline','optical-spacing','plain']]},
  bauhaus:{intent:'文字と幾何学的な面を等価な造形要素として扱う。',composition:'非対称の軸と明快な二分割・斜線。主題は面の重心を作る。',type:'幾何学的なゴシック、太字。文字群を凝集させる。',color:'赤・青・黄を中心に、黒・生成りと強く対比。色面は二〜三領域に抑える。',surface:'斜めの色面、二分割、グリッド。平面的で明瞭。',avoid:'写実的な光、ぼかし、微粒子、複雑な装飾。',size:[98,128],weights:['700','900'],maxBg:36,recipes:[
  [1285,'editorial-asym','original','diagonal'],[1285,'editorial-grid','compact-ink','grid'],[1285,'editorial-block','compact-ink','split']]},
- 'pop-art':{intent:'文字を大量印刷された商品記号のように、鮮烈な色と大きな字面で提示する。',composition:'画面を占有する大見出し。二段組み、裁ち落とし、大小の反復。',type:'極太サンセリフ。密組みで面を形成し、判読できる輪郭を保持する。',color:'原色と高彩度の対比。黄×赤、黒×黄、生成り×青、黒×桃。',surface:'ベンデイドット風の網点やドット、色面。印刷の粒は背景に残す。',avoid:'細字、くすんだグレー、弱いコントラスト、主文字の粒子化。',size:[114,140],weights:['900'],maxBg:46,recipes:[
- [1285,'editorial-block','compact-ink','halftone'],[1285,'editorial-fullbleed','compact-ink','dots'],[32,'editorial-dual-scale','tight','split'],[1285,'editorial-block','tight','triptych']]},
+ 'pop-art':{intent:'文字を大衆印刷の強い記号として扱う。特色、反復、平面的な輪郭で即座に読める像を作る。',composition:'全面の太い見出し、二面の対置、斜め軸、四面の反復印刷。主題の読順と安全な外周余白を保つ。',type:'極太ゴシック。密着、幅広、縦長、強弱、跳ねる基線を明確に使い分ける。原形を粒子化しない。',color:'12組の特色配色。主文字・紙面・アクセント・紙白・キーラインの5役を固定し、背景色と主文字の対比を確保する。',surface:'ベンデイ網点、速度線、四分割、斜め罫、放射、版ずれ。背景の強度は主文字を妨げない範囲に抑える。',avoid:'ぼかし、写実的な光沢、細字、微細な粒子化、ランダムな色、全面を覆うノイズ。',size:[100,126],weights:['900'],maxBg:55,recipes:[
+ [1311,'pop-stacked','pop-packed','pop-ben-day'],
+ [1312,'pop-hero','pop-impact','pop-zigzag'],
+ [1313,'pop-diagonal','pop-condensed','pop-speed-lines'],
+ [1314,'pop-banner','pop-poster-wide','pop-registration'],
+ [1315,'pop-serial','pop-caps','pop-screen-tiles'],
+ [1316,'pop-duo','pop-condensed','pop-comic-panels'],
+ [1317,'pop-stagger','pop-step','pop-dot-ramp'],
+ [1318,'pop-cover','pop-punctuation','pop-ben-day'],
+ [1319,'pop-stacked','pop-punch','pop-sunburst'],
+ [1320,'pop-banner','pop-poster-wide','pop-speed-lines']
+ ],paletteMap:[[0,1,2],[3,5,9],[0,2,9],[4,8,10],[0,3,7],[2,6,11],[1,4,5],[0,8,11],[3,7,10],[2,6,9]]},
  'op-art':{intent:'色の情報を削り、周期性・反転・干渉そのものを知覚させる。',composition:'中央対称、等間隔、反復。視覚の中心は一つ。',type:'均質なサンセリフ。輪郭は連続し、文字の反復間隔を明確にする。',color:'黒と白に近い無彩色。色相ではなく明暗差で成立させる。',surface:'斜線、同心円、干渉縞。反復密度を管理する。',avoid:'多色、ランダムな粒子、装飾的な曲線、過剰な変形。',size:[92,124],weights:['700','900'],maxBg:29,recipes:[
  [1285,'editorial-symmetry','original','hatch'],[1285,'original','tight','rings'],[32,'original','wide','hatch'],[1285,'grid','wide','interference']]},
  'japanese-minimalism':{intent:'文字のある場所ではなく、文字の周囲に残る間を構図の主役とする。',composition:'非対称の余白、静かな縦組み、左下または上部の小さな重心。',type:'明朝を基準に、標準ウェイトと自然な字間。行や字の間を広く保つ。',color:'墨、紙、深緑、茶。低彩度で色数を制限する。',surface:'無地、微かな紙繊維。余白は均質に保つ。',avoid:'極太字、高彩度、全面充填、強い影、密集する装飾。',size:[58,88],weights:['400'],maxBg:10,recipes:[
@@ -101,10 +111,11 @@ const ArtDirection=(()=>{
      s.weight=p.rule?draw(p.rule.weights,s.weight):String(weights.length?weights[Math.floor(rand()*weights.length)]:supported.reduce((a,b)=>Math.abs(b-p.range[0])<Math.abs(a-p.range[0])?b:a));
      s.size=int(p.range[2],p.range[3]);
    }
-   if(axes.has('layout')){let pool=p.layouts.filter(id=>ids(reg.layouts).has(id));if(Array.from((s.text||' ').trim()).length<2)pool=pool.filter(id=>['original','editorial-margin','editorial-corner','vertical'].includes(id));s.layout=recipe&&pool.includes(recipe[1])?recipe[1]:draw(pool.length?pool:['original'],s.layout)}
-   if(axes.has('typography')){let pool=p.typography.filter(id=>ids(reg.typography).has(id));if(Array.from((s.text||' ').trim()).length<2)pool=['original'];if(['grid','circle','spiral','sine','vertical'].includes(s.layout))pool=pool.filter(id=>!['optical-spacing','word-spaces','word-density'].includes(id));s.typography=recipe&&pool.includes(recipe[2])?recipe[2]:draw(pool.length?pool:['original'],s.typography)}
+   if(axes.has('layout')){let pool=p.layouts.filter(id=>ids(reg.layouts).has(id));if(p.id!=='pop-art'&&Array.from((s.text||' ').trim()).length<2)pool=pool.filter(id=>['original','editorial-margin','editorial-corner','vertical'].includes(id));s.layout=recipe&&pool.includes(recipe[1])?recipe[1]:draw(pool.length?pool:['original'],s.layout)}
+   if(axes.has('typography')){let pool=p.typography.filter(id=>ids(reg.typography).has(id));if(p.id!=='pop-art'&&Array.from((s.text||' ').trim()).length<2)pool=['original'];if(['grid','circle','spiral','sine','vertical'].includes(s.layout))pool=pool.filter(id=>!['optical-spacing','word-spaces','word-density'].includes(id));s.typography=recipe&&pool.includes(recipe[2])?recipe[2]:draw(pool.length?pool:['original'],s.typography)}
    if(axes.has('palette')){
-     let pool=p.palettes.filter(([a,b])=>contrast(a,b)>=3);
+     let pairs=p.palettes;if(p.rule?.paletteMap&&recipe){const indices=p.rule.paletteMap[p.rule.recipes.indexOf(recipe)];if(indices)pairs=indices.map(i=>p.palettes[i])}
+     let pool=pairs.filter(([a,b])=>contrast(a,b)>=3);
      if(options.rapid){const safe=pool.filter(([,b])=>Math.abs(shade(b)-shade(state.bg))<48);if(safe.length)pool=safe}
      const different=pool.filter(([a,b])=>a!==s.ink||b!==s.bg);const pair=draw(different.length?different:pool,null)||p.palettes[0];[s.ink,s.bg]=pair;
    }
@@ -113,7 +124,7 @@ const ArtDirection=(()=>{
      const busy=[33,34,48,75,21,50,51].includes(s.tech)||['grid','editorial-grid','editorial-overlay','editorial-dual-scale'].includes(s.layout);
      const cap=busy?Math.min(p.maxBg,23):p.maxBg;s.bgStrength=s.background==='plain'?0:int(Math.round(cap*(p.rule?.maxBg>=30?.75:.55)),cap);s.bgScale=int(80,135);s.bgMotion=['kinetic','futurism','musical','temporal','organic','glitch','psychedelic'].includes(p.id)?int(35,75):int(10,35);
    }
-   if(axes.has('params')){s.a=s.tech===1285?int(47,60):p.rule?int(18,38):int(...p.params);s.b=s.tech===1285?int(90,100):p.rule?int(36,65):int(...p.params);s.seed=int(0,999999)}
+   if(axes.has('params')){s.a=p.id==='pop-art'?int(32,63):s.tech===1285?int(47,60):p.rule?int(18,38):int(...p.params);s.b=p.id==='pop-art'?int(38,72):s.tech===1285?int(90,100):p.rule?int(36,65):int(...p.params);s.seed=int(0,999999)}
    return s;
  }
  // A compact common selector. The live artwork itself is the authoritative preview.

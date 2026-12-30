@@ -107,8 +107,9 @@ for(const [id,name,desc,,,axis] of metaGlyphSpecs){
  if(axis==='typography'){typographyPresets.push(row);recommendedTypographyIds.push(row[0])}
  else{layoutPresets.push(row);recommendedLayoutIds.push(row[0])}
 }
+typographyPresets.push(...popTypographyRows);layoutPresets.push(...popLayoutRows);recommendedTypographyIds.push(...popTypographyRows.map(r=>r[0]));recommendedLayoutIds.push(...popLayoutRows.map(r=>r[0]));
 const isRecommendedTypography=id=>recommendedTypographyIds.includes(id);
-const isEditorialTypography=id=>!isMetaPreset(id)&&isRecommendedTypography(id)&&!['original','wide','tight','initial'].includes(id);
+const isEditorialTypography=id=>!id.startsWith('pop-')&&!isMetaPreset(id)&&isRecommendedTypography(id)&&!['original','wide','tight','initial'].includes(id);
 const orderedTypographyPresets=()=>[...recommendedTypographyIds.map(id=>typographyPresets.find(row=>row[0]===id)),...typographyPresets.filter(row=>!isRecommendedTypography(row[0]))];
 const isAdvancedTypography=id=>advancedTypographyIds.includes(id);
 const verticalTypographyLayouts=['vertical','columns','editorial-cross','editorial-marginalia'];
@@ -135,7 +136,7 @@ function nextPresetId(rows,id){const ids=rows===layoutPresets?recommendedLayoutI
 function fillPresetSelect(el,rows){
  const append=(parent,row)=>{const o=document.createElement('option');o.value=row[0];o.textContent=row[1];parent.append(o)};
  const layout=rows===layoutPresets,label=layout?'レイアウト':'文字組み';
- append(el,rows[0]);const curated=document.createElement('optgroup'),experimental=document.createElement('optgroup'),meta=document.createElement('optgroup');meta.label='字形構成';curated.label='推奨'+label;experimental.label='実験的'+label+'（従来）';
+ append(el,rows[0]);const curated=document.createElement('optgroup'),experimental=document.createElement('optgroup'),meta=document.createElement('optgroup');meta.label='字形構成';const pop=document.createElement('optgroup');pop.label='Pop Art';curated.label='推奨'+label;experimental.label='実験的'+label+'（従来）';
  const mediaGroups=new Map();
  for(const row of (layout?orderedLayoutPresets():orderedTypographyPresets()).slice(1)){
   if(layout&&row[0]==='format-auto'){append(el,row);continue}
@@ -144,7 +145,7 @@ function fillPresetSelect(el,rows){
    if(!mediaGroups.has(id)){const group=document.createElement('optgroup');group.label='媒体 · '+formatById.get(id)[1];mediaGroups.set(id,group)}
    append(mediaGroups.get(id),row);continue
   }
-  append(isMetaPreset(row[0])?meta:(layout?isRecommendedLayout:isRecommendedTypography)(row[0])?curated:experimental,row);
+  append(row[0].startsWith('pop-')?pop:isMetaPreset(row[0])?meta:(layout?isRecommendedLayout:isRecommendedTypography)(row[0])?curated:experimental,row);
  }
- el.append(curated,meta,...mediaGroups.values(),experimental);
+ el.append(curated,pop,meta,...mediaGroups.values(),experimental);
 }

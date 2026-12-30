@@ -1,6 +1,6 @@
 // Art-directed arrangements. All coordinates are relative to the artboard.
 // A run keeps natural advance widths and a common axis; arbitrary text stays intact.
-const isEditorialLayout=id=>id.startsWith('editorial-');
+const isEditorialLayout=id=>id.startsWith('editorial-')||id.startsWith('pop-');
 let editorialSegmenter=null,editorialText=null,editorialBoundaries=new Set();
 try{editorialSegmenter=new Intl.Segmenter('ja',{granularity:'word'})}catch{}
 function editorialBreaks(text){
@@ -58,6 +58,15 @@ function editorialPlan(id){
   lines.forEach((ids,j)=>{const yy=H*(y+(j-(lines.length-1)/2)*Math.min(.24,.78/count));let xx=x,aa=align;if(medium==='spread'&&count===2){xx=j===0?.10:.90;aa=j===0?'left':'right'}run(ids,{x:W*xx,y:yy,w:W*budget,em:M*em,align:aa,gap:.025})});return result
  }
  switch(id){
+
+ case 'pop-stacked':{const lines=splitAt(all,2);lines.forEach((ids,i)=>run(ids,{x:W*.5,y:H*(lines.length===1?.5:.29+i*.42),w:W*.82,em:M*.34,align:'center',gap:.025}));break}
+ case 'pop-hero':run(A,{x:W*.10,y:H*.34,w:W*.82,em:M*.42,gap:.015});run(B,{x:W*.90,y:H*.76,w:W*.68,em:M*.18,align:'right',gap:.045});break;
+ case 'pop-diagonal':rotateRun(all,{x:W*.5,y:H*.54,w:W*.88,em:M*.28,align:'center',gap:.025},-.13);break;
+ case 'pop-serial':for(let j=0;j<4;j++)run(all,{x:W*(.25+.5*(j%2)),y:H*(.25+.5*Math.floor(j/2)),w:W*.37,em:M*.16,align:'center',gap:.035});break;
+ case 'pop-banner':run(all,{x:W*.5,y:H*.5,w:W*.9,em:M*.27,align:'center',gap:.005});break;
+ case 'pop-duo':run(A,{x:W*.25,y:H*.5,w:W*.40,em:M*.35,align:'center',gap:.025});run(B,{x:W*.75,y:H*.5,w:W*.40,em:M*.35,align:'center',gap:.025});break;
+ case 'pop-stagger':run(A,{x:W*.08,y:H*.30,w:W*.71,em:M*.31,gap:.02});run(B,{x:W*.92,y:H*.70,w:W*.71,em:M*.31,align:'right',gap:.02});break;
+ case 'pop-cover':{const lines=splitAt(all,3);lines.forEach((ids,j)=>run(ids,{x:W*.1,y:H*(.22+j*.29),w:W*(.82-j*.12),em:M*(.35-j*.095),gap:.025}));break}
  case 'editorial-margin':
   run(all,{x:W*.095,y:H*.84,w:W*.63,em:M*.065,gap:.1});break;
  case 'editorial-corner':

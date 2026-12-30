@@ -64,9 +64,9 @@ function editorialTypography(p,i,n,type){
  return {...p,x:CX+dx+shift,y:CY+dy,sx:s*sx,sy:s*sy};
 }
 function currentPlacements(){
- const modern=isEditorialTypography(typographyMode),type=modern?'original':typographyMode;
+ const pop=typographyMode.startsWith('pop-'),modern=isEditorialTypography(typographyMode),type=modern||pop?'original':typographyMode;
  const placed=isEditorialLayout(layoutMode)?editorialPlan(layoutMode).map(({i,p})=>({i,g:glyphs[i],p:editorialTypography(p,i,glyphs.length,type)})):glyphs.map((g,i)=>({i,g,p:arrangedGlyph(g,i,glyphs.length,type,layoutMode)}));
- return isAdvancedTypography(typographyMode)?applyAdvancedTypography(placed,typographyMode):modern?applyEditorialTypography(placed,typographyMode):placed;
+ return pop?applyPopTypography(placed,typographyMode):isAdvancedTypography(typographyMode)?applyAdvancedTypography(placed,typographyMode):modern?applyEditorialTypography(placed,typographyMode):placed;
 }
 function placementFit(l,r,top,bottom){
  if(['editorial-cut','editorial-fullbleed','editorial-section'].includes(layoutMode))return {f:1,dx:0,dy:0}; // crop is intentional, not an overflow bug

@@ -24,4 +24,6 @@ const paletteGroups=[
   ['白と黒','#ffffff','#000000'],['黒と黄','#141414','#ffe84b'],['黄と黒','#fff24f','#000000'],['黒と水色','#14202b','#9fecff'],
   ['白と濃青','#ffffff','#22368d'],['濃青と白','#172e75','#ffffff'],['濃赤と淡黄','#8a172b','#fff5b7'],['濃紫と薄緑','#4c2867','#def4b6']
  ]]
+,
+ ['Pop Art',popPalettes.map(([name,fg,bg])=>[name,fg,bg])]
 ];

@@ -101,3 +101,5 @@
 @media(max-width:720px){.lab-page .site-header .site-actions{flex-basis:auto;margin-left:auto}.lab-page .site-header .site-nav{flex-basis:100%}.lab-page{height:100dvh;min-height:0}.lab-page:not(.thumbnail-mode) .layout{flex:1 1 0}.lab-page .main{height:100%}}
 
 .lab-direction-rule{display:grid;grid-template-columns:65px 1fr;gap:6px 8px;font-size:11px;margin:10px 0;color:var(--muted)}.lab-direction-rule dt{font-weight:650}.lab-direction-rule dd{margin:0;line-height:1.5}.lab-direction-rule:empty{display:none}
+
+.lab-pop-roles{display:flex;height:7px;overflow:hidden;border-radius:2px;min-width:0}.lab-pop-roles i{flex:1}

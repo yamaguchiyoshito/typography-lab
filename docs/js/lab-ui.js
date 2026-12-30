@@ -22,7 +22,7 @@ function labPreviewImage(el,src){const img=new Image();img.alt='';img.src=src;el
 function labPreviewPump(){
  if(!labPreviewQueue.length||labPreviewJob)return;
  if(!labPreviewFrame){
-  const frame=document.createElement('iframe');frame.title='技法プレビュー生成';frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.style.cssText='position:fixed;left:-10000px;top:0;width:640px;height:400px;visibility:hidden;pointer-events:none';const src=new URL(location.href);src.search='?thumbnail=1';src.hash='';frame.src=src.href;labPreviewFrame=frame;document.body.append(frame);return
+  const frame=document.createElement('iframe');frame.title='技法プレビュー生成';frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.style.cssText='position:fixed;left:-10000px;top:0;width:640px;height:400px;visibility:hidden;pointer-events:none';const src=new URL(location.href);src.search='?thumbnail=1&v=pop1';src.hash='';frame.src=src.href;labPreviewFrame=frame;document.body.append(frame);return
  }
  if(!labPreviewReady)return;
  let job;while(labPreviewQueue.length){job=labPreviewQueue.shift();if(job.el.isConnected)break;job=null}if(!job)return;
@@ -52,16 +52,16 @@ function labRenderChoices(){
   const ids=labUnique([$('font').value,...options.filter(o=>patterns.test(o.textContent)&&!o.disabled).map(o=>o.value),...options.filter(o=>!o.disabled).map(o=>o.value)]).slice(0,12);
   for(const id of ids){const o=options.find(o=>o.value===id);if(o)labChoice(root,o.textContent,id,id===$('font').value,{text:sample,font:id},()=>labSelect('font',id),'font')}
  }else if(labPanel==='effect'){
-  const root=labGrid('labEffectChoices'),ids=labUnique([...(profile?.effects||[]),mode+1,1285,13,33,47,62,74,1290,1310]).filter(id=>modes[id-1]).slice(0,9);
+  const root=labGrid('labEffectChoices'),ids=labUnique([...(profile?.effects||[]),mode+1,1285,13,33,47,62,74,1290,1310]).filter(id=>modes[id-1]).slice(0,Math.max(9,profile?.effects.length||0));
   for(const id of ids){const el=labChoice(root,modes[id-1][0],id,mode+1===id,{text:sample},()=>selectMode(id-1));labPreview(el,{id,typography:typographyMode,layout:layoutMode})}
  }else if(labPanel==='structure'){
   for(const [rootId,rows,ids,current,selectId,axis] of [['labTypographyChoices',typographyPresets,labUnique([...(profile?.typography||[]),typographyMode,...recommendedTypographyIds]),typographyMode,'typographyPreset','typography'],['labLayoutChoices',layoutPresets,labUnique([...(profile?.layouts||[]),layoutMode,...recommendedLayoutIds]),layoutMode,'layoutPreset','layout']]){
    const root=labGrid(rootId);
-   for(const id of ids.slice(0,9)){const row=rows.find(r=>r[0]===id);if(!row)continue;const el=labChoice(root,row[1],id,id===current,{text:sample},()=>labSelect(selectId,id));labPreview(el,{id:1285,[axis]:id})}
+   for(const id of ids.slice(0,9)){const row=rows.find(r=>r[0]===id);if(!row)continue;const el=labChoice(root,row[1],id,id===current,{text:sample},()=>labSelect(selectId,id));labPreview(el,{id:id.startsWith('pop-')?1311:1285,[axis]:id})}
   }
  }else if(labPanel==='colors'){
-  const root=labGrid('labPaletteChoices'),pairs=[...(profile?.palettes||[]).map(([f,b],i)=>['方向性 '+(i+1),f,b]),['現在の配色',ink(),bg()],...paletteGroups.flatMap(([,r])=>r.slice(0,2))],seen=new Set();
-  for(const [name,f,b] of pairs){const id=f+'|'+b;if(seen.has(id))continue;seen.add(id);labChoice(root,name,id,f===ink()&&b===bg(),{text:'Aa',ink:f,bg:b},()=>{applyPalette(f,b);dirty=true;syncShareUrl()});if(seen.size>=12)break}
+  const root=labGrid('labPaletteChoices'),pairs=[...(profile?.palettes||[]).map(([f,b],i)=>[paletteRows.find(r=>r[1]===f&&r[2]===b)?.[0]||'方向性 '+(i+1),f,b]),['現在の配色',ink(),bg()],...paletteGroups.flatMap(([,r])=>r.slice(0,2))],seen=new Set();
+  for(const [name,f,b] of pairs){const id=f+'|'+b;if(seen.has(id))continue;seen.add(id);const v=labChoice(root,name,id,f===ink()&&b===bg(),{text:'Aa',ink:f,bg:b},()=>{applyPalette(f,b);dirty=true;syncShareUrl()});const role=popPalettes.find(r=>r[1]===f&&r[2]===b);if(role){const swatches=document.createElement('span');swatches.className='lab-pop-roles';swatches.title='主文字・地色・特色・紙白・キーライン';for(const color of role.slice(1)){const chip=document.createElement('i');chip.style.background=color;swatches.append(chip)}v.after(swatches)}if(seen.size>=12)break}
  }
 }
 function labUIRefresh(){

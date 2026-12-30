@@ -1,6 +1,6 @@
 validateRegistry();
 const $=id=>document.getElementById(id),all=modes.map((m,i)=>({id:i+1,name:m[0],category:m[1]})),cats=[...new Set(all.map(x=>x.category))],palettes=paletteGroups.flatMap(([group,rows])=>rows.map(([name,ink,bg])=>({group,name,ink,bg})));
-const featured=[1285,1286,1290,1299,1305,1308,1,74,299,418,732,854,871,901,926,951,976,1000,1201,1211,1221,1231,1241,1251,1261,1264,1269,1273,1277,1284].filter(id=>id<=all.length),batchSize=24;
+const featured=[1311,1312,1313,1315,1317,1320,1285,1286,1290,1299,1305,1308,1,74,299,418,732,854,871,901,926,951,976,1000,1201,1211,1221,1231,1241,1251,1261,1264,1269,1273,1277,1284].filter(id=>id<=all.length),batchSize=24;
 fillPresetSelect($('typographyPreset'),typographyPresets);fillPresetSelect($('layoutPreset'),layoutPresets);
 for(const [id,name,,label] of formatRows)$('formatPreset').add(new Option(name+' · '+label,id));
 $('formatPreset').onchange=()=>{$('layoutPreset').value=$('formatPreset').value==='screen'?'original':'format-auto';render();syncGalleryUrl()};

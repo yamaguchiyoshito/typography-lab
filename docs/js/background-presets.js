@@ -9,6 +9,7 @@ const backgroundGroups=[
  ['印刷',[['halftone','網点'],['riso','リソグラフ'],['paper-wear','紙のかすれ'],['misregister','版ずれ'],['scanlines','走査線']]],
  ['流体',[['smoke','煙霧'],['liquid','液体勾配'],['diffusion','色の浸透'],['ripples','波紋'],['interference','光の干渉']]],
  ['文字連動',[['projection','文字の投影'],['halo','文字周辺の発光'],['echo','輪郭の残響'],['repulsion','文字による粒子反発'],['oversize','拡大字形']]],
+ ['Pop Art',popBackgroundRows],
  ...expandedBackgroundGroups,
  ['音響連動',musicBackgroundRows],['ジャケット色調',albumBackgroundRows]
 ];
@@ -37,6 +38,7 @@ function paintBackground(c,w,h,state,fg,bg,time=0,seed=321,shape=null){
  const curve=(fn,k=.6,l=.7)=>{c.strokeStyle=soft(k);c.lineWidth=l;c.beginPath();for(let x=-10;x<=250;x+=3){let y=fn(x);x===-10?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()};
  const texture=(n,r,k)=>{for(let i=0;i<n;i++)dot(rng(i*3)*W,rng(i*3+1)*H,Math.max(.15,r*s*(.35+rng(i*3+2))),k*(.35+rng(i*7+5)*.65))};
  const silhouette=(x,y,zoom,opacity,blur=0)=>{c.save();c.globalAlpha=opacity*a*.6;c.filter=blur?'blur('+blur+'px)':'none';if(shape?.canvas)c.drawImage(shape.canvas,x+(1-zoom)*W/2,y+(1-zoom)*H/2,W*zoom,H*zoom);else{c.fillStyle=fg;c.font='bold 48px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('Aa',CX+x,CY+y)}c.restore()};
+ if(id.startsWith('pop-')){paintPopBackground(id,c,a,s,fg,bg);c.restore();return}
  switch(id){
  case 'spot':radial(CX,CY,130*s,.95);break;
  case 'vignette':{let g=c.createRadialGradient(CX,CY,35*s,CX,CY,120*s);g.addColorStop(0,tint(.75));g.addColorStop(1,bg);c.fillStyle=g;c.fillRect(0,0,W,H)}break;

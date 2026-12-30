@@ -5,7 +5,7 @@ const p=await b.newPage({viewport:{width:1150,height:760},deviceScaleFactor:2,ac
 await p.goto(lab+'?tech=1286#play=0&text=認識のかたち&subtitle=知覚');
 await p.waitForFunction(()=>mode===1285);
 const result=await p.evaluate(()=>{const unique=new Set(),fail=[];for(let i=1285;i<1310;i++){mode=i;t=.8;values[i]=[50,50];render();const first=canvas.toDataURL();unique.add(first);render();if(canvas.toDataURL()!==first)fail.push([i,'determinism']);values[i]=[20,50];render();const second=canvas.toDataURL();values[i]=[20,80];render();if(second===first||second===canvas.toDataURL())fail.push([i,'parameters']);values[i]=[50,50]}return {count:modes.length,unique:unique.size,fail}});
-console.log('Metaglyph',result);assert.deepEqual(result,{count:1310,unique:25,fail:[]});
+console.log('Metaglyph',result);assert.deepEqual(result,{count:1320,unique:25,fail:[]});
 await p.goto(lab+'?tech=1286#play=0&text=認識のかたち&subtitle=知覚&layout=editorial-fullbleed&background=grid');
 await p.waitForFunction(()=>layoutMode==='editorial-fullbleed');const before=await p.evaluate(()=>{render();return canvas.toDataURL()});await p.reload();await p.waitForFunction(()=>mode===1285&&currentBackground.id==='grid');assert.equal(await p.evaluate(()=>{render();return canvas.toDataURL()}),before);
 await openLabPanel(p,'word');await p.fill('#subtitle','異なる意味');assert.notEqual(await p.evaluate(()=>{render();return canvas.toDataURL()}),before);
