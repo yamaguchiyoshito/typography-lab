@@ -23,3 +23,8 @@ for(const f of files){const source=readFileSync(resolve(docs,f),'utf8');const sc
 const count=vm.runInContext('validateRegistry(); modes.length',scope);
 assert(count===1096);
 console.log('Registry valid:',count,'techniques in',techniques.length,'files');
+
+const composition=readFileSync(resolve(docs,'composition.html'),'utf8');
+const compositionFiles=[...composition.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
+assert.deepEqual(compositionFiles,["js/registry.js",...techniques,"js/palettes.js","js/gif.js","js/renderer.js","js/composition-engine.js","js/composition.js"]);
+assert(files.includes('js/renderer.js'));
