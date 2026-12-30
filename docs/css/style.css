@@ -5,3 +5,5 @@
 @media(max-width:430px){header h1{font-size:17px}.header-actions button{font-size:12px;padding:7px}}
 
 #customFontSettings{font-size:12px;margin-top:8px}#customFontSettings summary{cursor:pointer;font-weight:600}#customFontSettings label{margin:10px 0 5px;font-size:11px}#customFont{max-width:100%;width:100%;font-size:11px}#font{min-width:0;max-width:100%}
+
+.palette-preview{height:22px;display:flex;overflow:hidden;border:1px solid var(--line);border-radius:5px;margin-top:7px}.palette-preview span{flex:1}.palette-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.palette-actions button{font-size:11px;padding:6px 8px;flex:1;white-space:nowrap}#palette{min-width:0;max-width:100%}

@@ -12,5 +12,5 @@ assert.deepEqual([...techniques].sort(),readdirSync(resolve(docs,'js/techniques'
 const scope=vm.createContext({});
 for(const f of files){const source=readFileSync(resolve(docs,f),'utf8');const script=new vm.Script(source,{filename:f});if(f==='js/registry.js'||f.startsWith('js/techniques/'))script.runInContext(scope)}
 const count=vm.runInContext('validateRegistry(); modes.length',scope);
-assert(count>=750);
+assert(count>=780);
 console.log('Registry valid:',count,'techniques in',techniques.length,'files');
