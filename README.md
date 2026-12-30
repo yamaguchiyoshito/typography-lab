@@ -1,9 +1,9 @@
 # Typography Lab
 
-840種類の文字表現を選択し、入力文字、配色、2つのパラメータをリアルタイムに調整する実験室。
+870種類の文字表現を選択し、入力文字、配色、2つのパラメータをリアルタイムに調整する実験室。
 
 - 公開ページ: https://yamaguchiyoshito.github.io/typography-lab/
-- 技法索引: https://yamaguchiyoshito.github.io/typography-lab/catalog.html — 別タブで全技法を実描画サムネイル・カテゴリ・横断タグ・キーワード・並び順で検索し、番号指定で実験室へ移動。
+- 技法索引: https://yamaguchiyoshito.github.io/typography-lab/catalog.html — 別タブで全技法を全幅の実描画サムネイル・件数付きカテゴリ選択・横断タグ・キーワード・並び順で検索し、番号指定で実験室へ移動。
 - 書体: 37種類の端末フォントプリセット（書体の実体が未導入の場合は代替表示）。TTF/OTF/WOFF/WOFF2の任意ファイルを端末内で一時追加可能。
 - 配色: 48種類の文字色・背景色プリセット、任意色、ランダム配色、反転。技法固有の色彩は保持。
 - 全画面: キャンバス右上のアイコンで切替。全画面時は下部に前・次・ランダム・再生/一時停止・再実行・終了のアイコンを表示し、約1.6秒後に消え、マウス移動・タップ・キー操作で再表示（Escで終了）。
@@ -27,7 +27,7 @@ docs/                    GitHub Pages (main /docs)
     app.js               Canvas・共有描画ヘルパー・UI・状態
     palettes.js          共通配色プリセット
     gif.js               GIFエンコーダとループ出力
-    techniques/          カテゴリ別の描画・メタデータ（32ファイル）
+    techniques/          カテゴリ別の描画・メタデータ（33ファイル）
 scripts/
   check.mjs              レジストリ・索引のスクリプト構成チェック
   sync-catalog.mjs       索引スクリプト参照を実験室から同期
@@ -51,14 +51,14 @@ npm run check
 
 1. 対応する `docs/js/techniques/NN-category.js` を編集します。
 2. `registerTechniques` の配列末尾へ ID・名前・カテゴリ・説明・パラメータ名2つ・詳細の計7要素を登録します。
-3. 同ファイルの描画関数の switch に同じIDの case を追加します。IDは0始まり、画面番号はID + 1。次のIDは840。既存IDを変更・再利用しません。
+3. 同ファイルの描画関数の switch に同じIDの case を追加します。IDは0始まり、画面番号はID + 1。次のIDは870。既存IDを変更・再利用しません。
 4. 新カテゴリの場合はファイルを作成し、`docs/index.html` の `registry.js` と `app.js` の間に script を追加してください。
 5. `npm run check` とブラウザ試験を実行します。
 
 ```js
-[840,"文字の新表現","形態","説明","強度","密度","描画の仕組み"]
+[870,"文字の新表現","形態","説明","強度","密度","描画の仕組み"]
 // 同じファイルの switch 内
-case 840: {
+case 870: {
   for (const p of pts) {
     ctx.globalAlpha = .2 + b * .8;
     dot(p.x + Math.sin(t + p.y * .03) * a * 20, p.y, step * .6);
