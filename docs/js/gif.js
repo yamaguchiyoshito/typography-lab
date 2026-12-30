@@ -54,17 +54,18 @@ async function exportLoopGif(){
  if(gifExporting)return;gifExporting=true;gifCancelled=false;
  const id=mode,original={t,playing,seed,params:values[id].slice(),size:$('size').value},button=$('saveGif'),status=$('status'),oldStatus=status.textContent,progress=$('gifProgress');
  const seconds=Number($('gifSeconds').value),fps=Number($('gifFps').value),maxSide=Number($('gifSize').value);
- const scale=Math.min(1,maxSide/Math.max(canvas.width,canvas.height)),w=Math.max(1,Math.round(canvas.width*scale)),h=Math.max(1,Math.round(canvas.height*scale));
+ const output=()=>typeof formattedOutput==='function'?formattedOutput():canvas,source=output();
+ const scale=Math.min(1,maxSide/Math.max(source.width,source.height)),w=Math.max(1,Math.round(source.width*scale)),h=Math.max(1,Math.round(source.height*scale));
  const sample=document.createElement('canvas');sample.width=w;sample.height=h;const sc=sample.getContext('2d',{willReadFrequently:true});
  const probe=document.createElement('canvas');probe.width=160;probe.height=Math.max(1,Math.round(160*h/w));const pc=probe.getContext('2d',{willReadFrequently:true});
  const delay=Math.max(1,Math.round(100/fps)),count=Math.max(2,Math.round(seconds*100/delay)),encoder=new LoopGif(w,h,delay);
  const velocity=Number($('speed').value)/100,duration=seconds*.5*(velocity||1);
- const lockEls=[...document.querySelectorAll('.rail button,.rail input,.controls input,.controls select,.controls button,.toolbar button,.arrangement-selectors select,.background-picker button,.background-picker input,#mobileTech,#save,#shareUrl')];
+ const lockEls=[...document.querySelectorAll('.rail button,.rail input,.controls input,.controls select,.controls button,.toolbar button,.arrangement-selectors select,.background-picker button,.background-picker input,.format-picker button,.format-picker input,#formatPreset,#mobileTech,#save,#shareUrl')];
  const oldDisabled=lockEls.map(el=>el.disabled);lockEls.forEach(el=>el.disabled=true);
  // Prevent pointer-dependent effects from receiving interaction while rendering offline.
  document.body.classList.add('exporting');canvas.style.pointerEvents='none';button.textContent='GIF 中止';progress.hidden=false;playing=false;
  function report(msg){progress.textContent=msg;status.textContent=msg}
- function capture(time,params){t=time;values[id]=params;render();return gifHash(canvas,pc)}
+ function capture(time,params){t=time;values[id]=params;render();return gifHash(output(),pc)}
  try{
    report('GIF: 動き判定中…');await new Promise(r=>setTimeout(r,0));
    let base=original.params,baseHash=capture(original.t,base);
@@ -88,7 +89,7 @@ async function exportLoopGif(){
      t=dynamic?original.t+duration*phase:original.t;
      values[id]=target?base.map((v,j)=>v+(target[j]-v)*phase):base.slice();
      if(sizeTarget!==null){$('size').value=String(Math.round(Number(original.size)+(sizeTarget-Number(original.size))*phase));dirty=true}
-     render();sc.clearRect(0,0,w,h);sc.drawImage(canvas,0,0,w,h);
+     render();sc.clearRect(0,0,w,h);sc.drawImage(output(),0,0,w,h);
      encoder.frame(sc.getImageData(0,0,w,h).data);
      report('GIF '+(i+1)+' / '+count+' · '+(dynamic?'時間ループ':'パラメータループ'));
      await new Promise(r=>setTimeout(r,0));

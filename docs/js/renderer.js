@@ -5,11 +5,11 @@ let ctx=canvas.getContext('2d');
 const mask=document.createElement('canvas'),mc=mask.getContext('2d',{willReadFrequently:true}),target=document.createElement('canvas'),tc=target.getContext('2d',{willReadFrequently:true});
 let W=800,H=500,fullH=500,DPR=1,mode=0,playing=true,t=0,last=performance.now(),seed=321,pts=[],edges=[],skeleton=[],glyphs=[],targetPts=[],grid=[],gw=0,gh=0,step=4,fs=80,dirty=true, mic=null,micStream=null,micCtx=null, audioData=null,targetWord="世界のかたち";
 const defaults=modes.map((_,i)=>i===16?[55,20]:i===29?[45,65]:i===30?[35,90]:i===32?[35,65]:i===52?[55,40]:i===1284?[50,100]:[50,50]), values=defaults.map(v=>v.slice());
-let ripple=null,components=null,analysisCache={};let pointer=null,pointerTrail=[];canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect();ripple={x:e.clientX-r.left,y:e.clientY-r.top,start:t}});canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();pointer={x:e.clientX-r.left,y:e.clientY-r.top};pointerTrail.push({...pointer});if(pointerTrail.length>200)pointerTrail.shift()});canvas.addEventListener('pointerleave',()=>pointer=null);
+let ripple=null,components=null,analysisCache={};let pointer=null,pointerTrail=[];canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect();ripple={x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*fullH/r.height,start:t}});canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();pointer={x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*fullH/r.height};pointerTrail.push({...pointer});if(pointerTrail.length>200)pointerTrail.shift()});canvas.addEventListener('pointerleave',()=>pointer=null);
 const TAU=Math.PI*2,clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),rand=(n)=>{let k=Math.sin(n*127.1+seed*19.19)*43758.5453;return k-Math.floor(k)},mix=(a,b,t)=>a+(b-a)*t;
 const ink=()=>$('ink').value,bg=()=>$('bg').value,word=()=>Array.from($('word').value||' ').slice(0,32).join(''),font=sz=>`${$('weight').value} ${sz}px ${$('font').value}`;
 const subtitleText=()=>Array.from($('subtitle')?.value??'').slice(0,64).join('').trim();
-function resize(){const r=stage.getBoundingClientRect();W=Math.max(100,Math.round(r.width));fullH=Math.max(100,Math.round(r.height));H=subtitleText()?Math.max(80,fullH-Math.max(28,Math.round(fullH*.17))):fullH;DPR=Math.min(2,devicePixelRatio||1);canvas.width=W*DPR;canvas.height=fullH*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);dirty=true}
+function resize(){const bounds=stage.getBoundingClientRect(),r=typeof formatResize==='function'?formatResize(bounds):bounds;W=Math.max(100,Math.round(r.width));fullH=Math.max(100,Math.round(r.height));H=subtitleText()?Math.max(80,fullH-Math.max(28,Math.round(fullH*.17))):fullH;DPR=Math.min(2,devicePixelRatio||1);canvas.width=W*DPR;canvas.height=fullH*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);dirty=true}
 function drawSubtitle(){
  const text=subtitleText();if(!text)return;
  const height=fullH-H;ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle=bg();ctx.fillRect(0,H,W,height);
@@ -117,6 +117,7 @@ function render(){
  if(dirty)rebuild();
  if(typeof typographyMode==='undefined'){paintRenderFrame();drawSubtitle();return}
  const savedType=typographyMode,savedLayout=layoutMode,metaType=metaGlyphById.get(savedType),metaLayout=metaGlyphById.get(savedLayout),metaEffect=isMetaMode(mode)?mode-1285:undefined;
+ if(savedLayout==='format-auto'&&typeof currentFormat!=='undefined')layoutMode=formatAutoLayout(currentFormat.id);
  if(metaType!==undefined)typographyMode='original';if(metaLayout!==undefined)layoutMode='original';
  try{
   const arranged=typographyMode!=='original'||layoutMode!=='original',patterns=[...new Set([metaEffect,metaLayout,metaType].filter(v=>v!==undefined))];
@@ -130,6 +131,6 @@ function render(){
    patterns.forEach((p,i)=>paintMetaGlyph(p,a,b,source,i>0,stencil));
   }else{const target=arrangementRenderTarget();paintRenderFrame(target);applyTypographyLayout(target?target.canvas:canvas,target)}
  }finally{typographyMode=savedType;layoutMode=savedLayout}
- drawSubtitle();if(typeof applyBackground==='function')applyBackground()
+ drawSubtitle();if(typeof applyBackground==='function')applyBackground();if(typeof paintFormatView==='function')paintFormatView()
 }
 

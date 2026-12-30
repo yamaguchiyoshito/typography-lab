@@ -46,6 +46,10 @@ function editorialPlan(id){
   const start=result.length;run(ids,opts);
   for(let k=start;k<result.length;k++){const p=result[k].p,dx=p.x-opts.x,dy=p.y-opts.y;p.x=opts.x+dx*Math.cos(angle)-dy*Math.sin(angle);p.y=opts.y+dx*Math.sin(angle)+dy*Math.cos(angle);p.angle=angle;p.runId=undefined;}
  }
+ if(typeof formatLayoutSpecs!=='undefined'&&formatLayoutSpecs.has(id)){
+  const {id:medium,plan:[count,x,y,budget,em,align]}=formatLayoutSpecs.get(id),lines=splitAt(all,count);
+  lines.forEach((ids,j)=>{const yy=H*(y+(j-(lines.length-1)/2)*Math.min(.24,.78/count));let xx=x,aa=align;if(medium==='spread'&&count===2){xx=j===0?.10:.90;aa=j===0?'left':'right'}run(ids,{x:W*xx,y:yy,w:W*budget,em:M*em,align:aa,gap:.025})});return result
+ }
  switch(id){
  case 'editorial-margin':
   run(all,{x:W*.095,y:H*.84,w:W*.63,em:M*.065,gap:.1});break;

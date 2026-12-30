@@ -91,6 +91,7 @@ const layoutPresets=[
  ['editorial-depth','奥行きのある文字面','空間的構成','奥の小さな淡い文字群と手前の大きな文字群で遠近を作る。'],
  ['editorial-oblique-cross','交差する二軸','実験的組版','水平と緩い斜めの文字群を交差させる。']
 ];
+if(typeof formatLayoutRows!=='undefined')layoutPresets.push(['format-auto','媒体に合わせる','媒体別レイアウト','選択中のフォーマットに適応する。'],...formatLayoutRows);
 function validPreset(rows,id){return rows.some(r=>r[0]===id)?id:'original'}
 // Preserve every former ID and its drawing. Only curation/order changes.
 const recommendedLayoutIds=['original','editorial-margin','editorial-corner','editorial-asym','editorial-stack','editorial-grid','editorial-cross','editorial-cut','editorial-scale','editorial-block','editorial-islands','editorial-echo','editorial-overlay','editorial-arc','editorial-spiral','vertical','diagonal','split','offset'];
