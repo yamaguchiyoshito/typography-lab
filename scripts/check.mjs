@@ -54,8 +54,8 @@ for(const [i,file] of publicPages.entries()){
  const nav=header.match(/<nav class="site-nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
  const links=[...nav.matchAll(/<a href="\.\/([^"?]+)(?:\?[^"]*)?"[^>]*>([^<]+)<\/a>/g)];
  const visibleCount=i<4?3:5;
- assert.deepEqual(links.map(x=>x[1]),publicPages.slice(1,1+visibleCount));
- assert.deepEqual(links.map(x=>x[2]),navLabels.slice(0,visibleCount));
+ assert.deepEqual(links.map(x=>x[1]),[...publicPages.slice(1,1+visibleCount),...(i<4?['theater.html']:[])]);
+ assert.deepEqual(links.map(x=>x[2]),[...navLabels.slice(0,visibleCount),...(i<4?['Theater']:[])]);
  assert.equal((header.match(/aria-current="page"/g)||[]).length,1);
  assert(!/[↗→]/.test(header));
 }
