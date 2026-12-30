@@ -4,9 +4,10 @@
   "version": "1.0.0",
   "scripts": {
     "check": "node scripts/check.mjs",
-    "test": "npm run check && node tests/smoke.cjs && node tests/catalog.cjs && node tests/explore.cjs && node tests/home.cjs",
+    "test": "npm run check && node tests/smoke.cjs && node tests/catalog.cjs && node tests/explore.cjs && node tests/home.cjs && node tests/webgl2.cjs",
     "build:standalone": "node scripts/build-standalone.mjs",
     "catalog:sync": "node scripts/sync-catalog.mjs",
+    "test:webgl2": "node tests/webgl2.cjs",
     "test:catalog": "node tests/catalog.cjs",
     "test:explore": "node tests/explore.cjs"
   },

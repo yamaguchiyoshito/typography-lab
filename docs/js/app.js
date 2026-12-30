@@ -11,7 +11,8 @@ function resize(){const r=stage.getBoundingClientRect();W=Math.max(100,Math.roun
 new ResizeObserver(resize).observe(stage);
 function drawMask(c,cv,str){cv.width=W;cv.height=H;c.clearRect(0,0,W,H);c.fillStyle='#fff';c.font=font(100);const max=c.measureText(str).width||100;const base=Math.min(148,H*.32,W*.81/max*100);const s=Math.max(8,base*Number($('size').value)/100);c.font=font(s);c.textAlign='center';c.textBaseline='middle';c.fillText(str,W/2,H/2);return s}
 function sample(c){let img=c.getImageData(0,0,W,H).data,out=[];for(let y=step/2;y<H;y+=step)for(let x=step/2;x<W;x+=step){if(img[(Math.floor(y)*W+Math.floor(x))*4+3]>100)out.push({x,y})}return out}
-function rebuild(){dirty=false;components=null;analysisCache={};fs=drawMask(mc,mask,word());step=Math.max(3,Math.ceil(Math.sqrt(W*H/36000)));pts=sample(mc);drawMask(tc,target,targetWord);targetPts=sample(tc);gw=Math.ceil(W/step);gh=Math.ceil(H/step);grid=new Float32Array(gw*gh);for(const p of pts)grid[Math.floor(p.y/step)*gw+Math.floor(p.x/step)]=1e4;
+let maskRevision=0;
+function rebuild(){maskRevision++;dirty=false;components=null;analysisCache={};fs=drawMask(mc,mask,word());step=Math.max(3,Math.ceil(Math.sqrt(W*H/36000)));pts=sample(mc);drawMask(tc,target,targetWord);targetPts=sample(tc);gw=Math.ceil(W/step);gh=Math.ceil(H/step);grid=new Float32Array(gw*gh);for(const p of pts)grid[Math.floor(p.y/step)*gw+Math.floor(p.x/step)]=1e4;
 for(let y=1;y<gh-1;y++)for(let x=1;x<gw-1;x++){let j=y*gw+x;if(grid[j])grid[j]=Math.min(grid[j],grid[j-1]+1,grid[j-gw]+1,grid[j-gw-1]+1.414,grid[j-gw+1]+1.414)}
 for(let y=gh-2;y>0;y--)for(let x=gw-2;x>0;x--){let j=y*gw+x;if(grid[j])grid[j]=Math.min(grid[j],grid[j+1]+1,grid[j+gw]+1,grid[j+gw+1]+1.414,grid[j+gw-1]+1.414)}
 edges=[];skeleton=[];for(const p of pts){let j=Math.floor(p.y/step)*gw+Math.floor(p.x/step),d=grid[j];p.d=d;if(d<=1.5)edges.push(p);if(d>0&&((d>=grid[j-1]&&d>=grid[j+1])||(d>=grid[j-gw]&&d>=grid[j+gw])))skeleton.push(p)}
