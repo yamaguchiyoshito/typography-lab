@@ -57,9 +57,9 @@
 .fullscreen-tools #fsShuffleOptions[aria-expanded="true"] svg{transform:rotate(180deg)}
 .shuffle-panel{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 18px);padding:6px;border:1px solid #ffffff36;border-radius:12px;background:#161b19e8;color:#fff}
 .shuffle-panel[hidden]{display:none}
-.shuffle-targets{display:grid;grid-template-columns:repeat(4,minmax(56px,1fr));gap:4px}
+.shuffle-targets{display:grid;grid-template-columns:repeat(5,minmax(48px,1fr));gap:4px}
 .fullscreen-tools .shuffle-targets button{width:64px;height:60px;display:flex;flex-direction:column;justify-content:center;gap:5px;color:#ddd}
 .shuffle-targets button span{font-size:10px;line-height:1.2;white-space:nowrap}
 .fullscreen-tools .shuffle-targets button[aria-pressed="true"]{color:#c4f4d1;background:#456a50;border-color:#95c1a2}
-@media(max-width:400px){.fullscreen-tools #fsShuffleOptions{width:14px}.fullscreen-tools #fsShuffleOptions svg{width:11px;height:11px}.fullscreen-tools .shuffle-targets button{width:60px;height:56px}}
+@media(max-width:400px){.fullscreen-tools #fsShuffleOptions{width:14px}.fullscreen-tools #fsShuffleOptions svg{width:11px;height:11px}.fullscreen-tools .shuffle-targets button{width:52px;height:56px}}
 .stage:has(#fsShufflePanel:not([hidden])) .font-notice{visibility:hidden}

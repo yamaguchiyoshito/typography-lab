@@ -1,6 +1,6 @@
 // Selected axes are independent. Keep the original effect-only traversal as the
 // default, and a snapshot history so backward/forward visits replay combinations.
-const shuffleAxes={effect:'文字表現',typography:'文字組み',layout:'レイアウト',font:'フォント'};
+const shuffleAxes={effect:'文字表現',typography:'文字組み',layout:'レイアウト',font:'フォント',palette:'配色'};
 let fullShuffle=false,shuffleTargets=new Set(['effect']),shuffleBag=[],shuffleHistory=[],shuffleCursor=0;
 function shuffledTechniques(exclude){
  const ids=Array.from({length:modes.length},(_,i)=>i).filter(i=>i!==exclude);
@@ -8,9 +8,9 @@ function shuffledTechniques(exclude){
  return ids;
 }
 function shuffleSnapshot(){
- return {mode,typography:typographyMode,layout:layoutMode,font:$('font').value,params:values[mode].slice(),seed,time:t};
+ return {mode,typography:typographyMode,layout:layoutMode,font:$('font').value,ink:ink(),bg:bg(),params:values[mode].slice(),seed,time:t};
 }
-function sameShuffleAxes(a,b){return a&&a.mode===b.mode&&a.typography===b.typography&&a.layout===b.layout&&a.font===b.font}
+function sameShuffleAxes(a,b){return a&&a.mode===b.mode&&a.typography===b.typography&&a.layout===b.layout&&a.font===b.font&&a.ink===b.ink&&a.bg===b.bg}
 function resetFullShuffle(){shuffleHistory=[shuffleSnapshot()];shuffleCursor=0;shuffleBag=shuffleTargets.has('effect')?shuffledTechniques(mode):[]}
 function syncFullShuffle(){
  const names=Object.keys(shuffleAxes).filter(key=>shuffleTargets.has(key)).map(key=>shuffleAxes[key]).join('・');
@@ -24,6 +24,7 @@ function shuffleOther(list,current){const pool=list.filter(value=>value!==curren
 function applyShuffleSnapshot(state){
  const priorFont=$('font').value;
  setArrangement(state.typography,state.layout);
+ if(state.ink!==ink()||state.bg!==bg())applyPalette(state.ink,state.bg);
  // Local fonts are permitted only while the corresponding file is still loaded.
  if([...$('font').options].some(o=>o.value===state.font))$('font').value=state.font;
  values[state.mode]=state.params.slice();seed=state.seed;
@@ -56,6 +57,7 @@ function stepFullTechnique(direction){
  if(shuffleTargets.has('typography'))next.typography=shuffleOther(recommendedTypographyIds,current.typography);
  if(shuffleTargets.has('layout'))next.layout=shuffleOther(recommendedLayoutIds,current.layout);
  if(shuffleTargets.has('font'))next.font=shuffleOther([...new Set([...$('font').options].filter(o=>!o.disabled&&o.id!=='customFontOption').map(o=>o.value))],current.font);
+ if(shuffleTargets.has('palette'))[next.ink,next.bg]=shuffleOther([...new Set(paletteRows.map(([,fg,bg])=>fg+'|'+bg))],current.ink+'|'+current.bg).split('|');
  if(sameShuffleAxes(current,next))return;
  shuffleHistory.push(next);shuffleCursor++;applyShuffleSnapshot(next);
 }
