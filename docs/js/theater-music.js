@@ -7,8 +7,10 @@
  const byId=id=>document.getElementById(id);
  const manual=byId('sourceManual'),music=byId('sourceMusic'),info=byId('musicInfo');
  const status=byId('musicStatus'),trackLabel=byId('musicTrack'),meta=byId('musicMeta');
+ const transport=byId('musicTransport'),transportToggle=byId('musicPlayPause'),upgrade=byId('musicControlUpgrade');
  const artOptions=byId('musicArtOptions'),timeOptions=byId('musicTimeOptions'),preview=byId('musicArtPreview');
  let selected=false,session=0,timer=0,controller=null,artController=null,trackKey=null,updateVersion=0;
+ let transportState='unknown',transportCompatible=false,commandBusy=false,commandController=null;
  let preset='track',textSource='track',paletteStyle='dominant',envelope='cinematic';
  let latest=null,profile=null,artKey=null,artAttempt=null,artUrl=null,visualBase=null,dirty=true,lastTime=-1,artRevision=0;
  const wantsArt=()=>selected&&['album','fusion'].includes(preset);
@@ -27,6 +29,39 @@
    byId('musicSwatches').replaceChildren();
    if(profile)for(const color of [...new Set(Object.values(TheaterMusicVisuals.palette(profile,paletteStyle)).concat([profile.dominant,profile.accent]))]){
      const s=document.createElement('span');s.style.background=color;s.title=color;byId('musicSwatches').append(s);
+   }
+ }
+
+ function renderTransport(){
+   const available=selected&&transportCompatible&&['playing','paused','stopped'].includes(transportState);
+   transport.hidden=!available;
+   const isPlaying=transportState==='playing',label='Apple Music '+(isPlaying?'一時停止':'再生');
+   transportToggle.setAttribute('aria-label',label);transportToggle.title=label;
+   transportToggle.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(isPlaying?'M9 5v14m6-14v14':'M8 5l12 7-12 7z')+'"/></svg>';
+   for(const button of transport.querySelectorAll('button'))button.disabled=commandBusy||!available;
+   upgrade.hidden=!(selected&&transportState!=='unknown'&&!transportCompatible);
+ }
+ function readTransport(data){
+   transportCompatible=Number(data.bridge)>=3;
+   transportState=data.state;renderTransport();
+ }
+ async function commandMusic(command){
+   if(!selected||!transportCompatible||commandBusy||transport.hidden)return;
+   const token=session,abort=new AbortController();commandController=abort;commandBusy=true;renderTransport();
+   const timeout=setTimeout(()=>abort.abort(),8000);
+   try{
+     const res=await fetch(local+'control',{method:'POST',mode:'cors',cache:'no-store',credentials:'omit',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({command}),signal:abort.signal});
+     const data=await res.json();
+     if(!selected||session!==token)return;
+     if(!res.ok||data.ok!==true)throw Error('Music command');
+     if(['playing','paused','stopped'].includes(data.state))transportState=data.state;
+     else if(command==='pause')transportState='paused';
+     else if(command==='play')transportState='playing';
+   }catch{
+     if(selected&&session===token)notify('Musicの操作に失敗しました。連携を確認してください。');
+   }finally{
+     clearTimeout(timeout);
+     if(commandController===abort){commandController=null;commandBusy=false;renderTransport()}
    }
  }
  function refreshControls(){
@@ -50,7 +85,7 @@
    if(musicTextPending){musicTextPending=false;resetClock();prefetch()}
  }
  function stopPolling(){
-   session++;clearTimeout(timer);controller?.abort();controller=null;artController?.abort();artController=null;cancelUpdate();
+   session++;clearTimeout(timer);controller?.abort();controller=null;commandController?.abort();commandController=null;commandBusy=false;transportState="unknown";transportCompatible=false;renderTransport();artController?.abort();artController=null;cancelUpdate();
  }
  function clearArtwork(){
    artController?.abort();artController=null;artRevision++;profile=null;artAttempt=null;
@@ -70,7 +105,7 @@
    if(artKey!==key){clearArtwork();artKey=key}
    if(profile||artAttempt===key)return;
    artAttempt=key;
-   if(data.bridge!==2){setArtStatus('連携プログラムv2が必要です');return}
+   if(Number(data.bridge)<2||!Number.isFinite(Number(data.bridge))){setArtStatus('連携プログラムv2が必要です');return}
    const abort=new AbortController(),revision=++artRevision;artController=abort;
    const timeout=setTimeout(()=>abort.abort(),8500);
    setArtStatus('ジャケット取得中…');
@@ -99,7 +134,7 @@
  // cancels the next prefetched artwork. Fast sequences use the latest envelope
  // at each cut instead.
  async function refreshTime(data,token,positionTick){
-   if(!playing||exporting||!current||advanceBusy||motionBusy||transition||workerBusy||queue.length||performance.now()+100>=deadline)return;
+   if(!playing||exporting||fontUpdating||!current||advanceBusy||motionBusy||transition||workerBusy||queue.length||performance.now()+100>=deadline)return;
    const entry=current,raw=entry.rawState??{...entry.state},state=musicTransform(raw),g=epoch,version=updateVersion;
    if(JSON.stringify(state)===JSON.stringify(entry.state)){lastTime=positionTick;return}
    motionBusy=true;
@@ -112,7 +147,7 @@
    }catch{}finally{motionBusy=false}
  }
  async function applyTrack(data,token){
-   if(!current||exporting||!selected||token!==session||musicTextPending)return;
+   if(!current||exporting||!selected||token!==session||musicTextPending||fontUpdating)return;
    const title=truncate(textSource==='album'?(data.album||data.title):data.title,32),artist=truncate(data.artist,64);
    if(!title)return;
    const key=trackIdentity(data),newTrack=key!==trackKey;
@@ -162,6 +197,8 @@
      const data=await response.json();
      if(!selected||token!==session)return;
      if(data.version!==1||!['playing','paused','stopped','not-running','error'].includes(data.state))throw Error('bridge response');
+     // An in-flight command owns the button state until its response arrives.
+     if(!commandBusy)readTransport(data);
      if(data.state==='playing'||data.state==='paused'){
        if(typeof data.title!=='string'||typeof data.artist!=='string')throw Error('track metadata');
        latest=data;
@@ -176,7 +213,7 @@
        setStatus(message,data.state!=='error');
      }
    }catch{
-     if(selected&&token===session)setStatus('未接続 · Macの連携プログラムを確認');
+     if(selected&&token===session){setStatus('未接続 · Macの連携プログラムを確認');transportState='unknown';renderTransport()}
    }finally{
      clearTimeout(timeout);
      if(controller===abort)controller=null;
@@ -189,7 +226,7 @@
    music.setAttribute('aria-pressed',String(enabled));
    info.hidden=!enabled;meta.hidden=true;
    byId('word').readOnly=enabled;byId('subtitle').readOnly=enabled;
-   refreshControls();discardPrefetch();resetClock();prefetch();
+   refreshControls();renderTransport();discardPrefetch();resetClock();prefetch();
    if(enabled){setStatus('接続中…');trackLabel.hidden=true;poll(session)}
    else{setStatus('未接続');trackLabel.hidden=true}
  }
@@ -217,10 +254,13 @@
    try{await acceptArtwork(file,key,token,revision);if(token===session&&key===artKey&&latest)changeVisual()}
    catch{if(token===session&&key===artKey)setArtStatus('画像を読み込めません（8MB以下）')}
  };
+ byId('musicPrev').onclick=()=>commandMusic('previous');
+ byId('musicNext').onclick=()=>commandMusic('next');
+ transportToggle.onclick=()=>commandMusic(transportState==='playing'?'pause':'play');
  manual.addEventListener('click',()=>{if(selected)selectMusic(false)});
  music.addEventListener('click',()=>{if(!selected)selectMusic(true)});
  byId('musicRetry').addEventListener('click',()=>{if(selected)selectMusic(true)});
  window.addEventListener('pagehide',stopPolling);
  window.addEventListener('pageshow',event=>{if(event.persisted&&selected)selectMusic(true)});
- refreshControls();
+ refreshControls();renderTransport();
 })();

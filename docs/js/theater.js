@@ -22,12 +22,12 @@ if(initial.has('axes')){const selected=initial.get('axes').split(',').filter(k=>
 const color=(k,f)=>/^#[0-9a-f]{6}$/i.test(initial.get(k)||'')?initial.get(k):f;
 const base={tech:Math.round(num('tech',1285,1,1310)),text:initial.get('text')??'More For Me, More For You',subtitle:initial.get('subtitle')??'',target:initial.get('target')??'世界のかたち',font:initial.get('font')??'sans-serif',weight:initial.get('weight')??'700',size:num('size',100,40,140),ink:color('ink','#efe8c9'),bg:color('bg','#161b19'),typography:initial.get('typography')??'original',layout:initial.get('layout')??'format-auto',background:initial.get('background')??'plain',bgStrength:num('bgStrength',30,0,100),bgScale:num('bgScale',100,50,200),bgMotion:num('bgMotion',50,0,100),format:initial.get('format')??'screen',matMargin:num('matMargin',20,5,35),a:num('a',50,0,100),b:num('b',100,0,100),seed:Math.round(num('seed',321,0,999999)),time:num('time',.8,0,1e7),silhouette:initial.get('silhouette')??'none',silLayout:initial.get('silLayout')??'center',silInteraction:initial.get('silInteraction')??'behind',silScale:num('silScale',100,20,200),silX:num('silX',50,0,100),silY:num('silY',50,0,100),silOpacity:num('silOpacity',65,0,100),play:'0'};
 $('word').value=base.text;$('subtitle').value=base.subtitle;
-let registry=null,ready=false,playing=false,history=[],cursor=-1,current=null,anchor={...base},sequence=0,epoch=0,nextJob=null,advanceBusy=false,exporting=false,deadline=0,started=0,hold=2000,lastMotion=0,motionBusy=false,transition=null,serial=0,requests=new Map(),queue=[],workerBusy=false,noticeTimer,quietTimer,fullFallback=false,musicTextPending=false,musicTimeDriven=false,musicArtworkTransform=s=>s,musicTimeTransform=s=>s;
+let registry=null,ready=false,playing=false,history=[],cursor=-1,current=null,anchor={...base},sequence=0,epoch=0,nextJob=null,advanceBusy=false,exporting=false,deadline=0,started=0,hold=2000,lastMotion=0,motionBusy=false,transition=null,serial=0,requests=new Map(),queue=[],workerBusy=false,noticeTimer,quietTimer,fullFallback=false,musicTextPending=false,fontUpdating=false,musicTimeDriven=false,musicArtworkTransform=s=>s,musicTimeTransform=s=>s,theaterFontPool=()=>registry?.fonts.map(r=>r[0])??[];
 let favorites=[];try{favorites=JSON.parse(localStorage.getItem('typography-theater-favorites-v1')||'[]');if(!Array.isArray(favorites))favorites=[]}catch{}
 function notify(text,ms=1600){$('notice').textContent=text;$('notice').classList.add('visible');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').classList.remove('visible'),ms)}
 function reveal(){stage.classList.remove('quiet');clearTimeout(quietTimer);if((playing||document.fullscreenElement===stage||fullFallback)&&$('panel').hidden&&$('favoritesPanel').hidden)quietTimer=setTimeout(()=>stage.classList.add('quiet'),1800)}
 function fitRenderer(){const r=stage.getBoundingClientRect(),scale=Math.min(1,960/Math.max(1,r.width),700/Math.max(1,r.height));renderer.style.width=Math.max(100,Math.round(r.width*scale))+'px';renderer.style.height=Math.max(100,Math.round(r.height*scale))+'px';const dpr=Math.min(2,devicePixelRatio||1);screen.width=Math.round(r.width*dpr);screen.height=Math.round(r.height*dpr);paint(performance.now())}
-new ResizeObserver(fitRenderer).observe(stage);fitRenderer();
+let fitJob=0;new ResizeObserver(()=>{cancelAnimationFrame(fitJob);fitJob=requestAnimationFrame(fitRenderer)}).observe(stage);fitRenderer();
 function drawImage(bitmap,alpha=1,blur=0){if(!bitmap)return;const w=screen.width,h=screen.height,scale=Math.min(w/bitmap.width,h/bitmap.height),dw=bitmap.width*scale,dh=bitmap.height*scale;ctx.save();ctx.globalAlpha=alpha;ctx.filter=blur?'blur('+blur+'px)':'none';ctx.drawImage(bitmap,(w-dw)/2,(h-dh)/2,dw,dh);ctx.restore()}
 function disposeTransition(){if(transition?.frames)transition.frames.forEach(b=>b.close());transition=null}
 function paint(now){ctx.fillStyle='#161b19';ctx.fillRect(0,0,screen.width,screen.height);if(!current)return;
@@ -42,7 +42,7 @@ function brightness(hex){return .2126*parseInt(hex.slice(1,3),16)+.7152*parseInt
 function colorMix(a,b,t){return '#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('')}
 function randomize(s,axis,soft=false,curated=false){switch(axis){
  case 'tech':{let pool=registry.effects.map((_,i)=>i+1);if(curated)pool=pool.filter(i=>i>=1285||/輪郭|粒子|波|光|線|文字|形/.test(registry.effects[i-1][0]));s.tech=other(pool,s.tech);break}
- case 'font':s.font=other(registry.fonts.map(r=>r[0]),s.font);break;
+ case 'font':s.font=other(theaterFontPool(),s.font);break;
  case 'typography':s.typography=other(registry.typography.filter(r=>!curated||r[0]==='original'||!['基準線','サイズ'].includes(r[2])).map(r=>r[0]),s.typography);break;
  case 'layout':{const own=registry.formatLayouts.filter(r=>r[1]===s.format).map(r=>r[0]);const general=registry.layouts.filter(r=>!r[0].startsWith('editorial-format-')).map(r=>r[0]);s.layout=other(curated&&own.length?['format-auto',...own]:[...general,...own],s.layout);break}
  case 'palette':{let pool=registry.palettes.filter(r=>!curated||Math.abs(brightness(r[1])-brightness(r[2]))>95);if(settings.duration<=.75)pool=pool.filter(r=>Math.abs(brightness(r[2])-brightness(s.bg))<48);const c=pick(pool.filter(r=>r[1]!==s.ink||r[2]!==s.bg));if(c){s.ink=soft?colorMix(s.ink,c[1],.23):c[1];s.bg=soft?colorMix(s.bg,c[2],.23):c[2]}break}
@@ -54,7 +54,6 @@ function randomize(s,axis,soft=false,curated=false){switch(axis){
  case 'params':s.a=soft?clamp(s.a+Math.round((Math.random()-.5)*18),0,100):Math.round(Math.random()*84+10);s.b=soft?clamp(s.b+Math.round((Math.random()-.5)*18),0,100):Math.round(Math.random()*84+10);if(!soft)s.seed=Math.floor(Math.random()*1000000);break;
 }}
 function musicTransform(s){return musicTimeTransform(musicArtworkTransform(s))}
-function generate(from){return musicTransform(generateRaw(from))}
 function generateRaw(from){const s={...from,text:$('word').value,subtitle:$('subtitle').value},selected=[...settings.axes],i=++sequence;
  if(settings.mode==='media'){if(settings.axes.has('format')){const ids=registry.formats.map(r=>r[0]);s.format=ids[(ids.indexOf(s.format)+1)%ids.length]}return s}
  if(settings.mode==='theme'&&i%4===0){for(const axis of selected){if(axis==='palette'){s.ink=anchor.ink;s.bg=anchor.bg}else if(axis==='params'){s.a=anchor.a;s.b=anchor.b;s.seed=anchor.seed}else if(axis==='background'){for(const k of ['background','bgStrength','bgScale','bgMotion'])s[k]=anchor[k]}else s[axis]=anchor[axis]}return s}
@@ -80,7 +79,7 @@ function theaterUrl(state=current?.state??base){
  url.hash=p.toString();return url.href;
 }
 function syncTheaterUrl(){if(!current)return;const url=theaterUrl();if(location.href!==url)try{window.history.replaceState(null,'',url)}catch{}}
-function syncState(){if(!current)return;$('edit').href=labUrl(current.state);$('favorite').setAttribute('aria-pressed',String(favorites.some(f=>identity(f)===identity(current.state))));$('prev').disabled=cursor<=0;$('next').disabled=false}
+function syncState(){if(!current)return;$('edit').href=labUrl(current.state);$('favorite').setAttribute('aria-pressed',String(favorites.some(f=>identity(f)===identity(current.state))));$('prev').disabled=cursor<=0;$('next').disabled=false;if($('activeFont'))$('activeFont').textContent=localFontName(current.state.font)??registry?.fonts.find(r=>r[0]===current.state.font)?.[1]??current.state.font}
 function identity(s){const copy={...s};delete copy.time;return JSON.stringify(copy)}
 function stepDuration(){const v=settings.timing==='random'?settings.duration*(.5+Math.random()):settings.duration;return Math.max(.2,v)*1000}
 function resetClock(){started=performance.now();hold=stepDuration();deadline=started+hold;lastMotion=started}
@@ -90,7 +89,7 @@ function discardPrefetch(){epoch++;const pending=nextJob;nextJob=null;if(pending
 function averageLuma(bitmap){
  const c=document.createElement('canvas');c.width=32;c.height=20;const x=c.getContext('2d');x.fillStyle='#161b19';x.fillRect(0,0,32,20);const factor=Math.min(32/bitmap.width,20/bitmap.height),w=bitmap.width*factor,h=bitmap.height*factor;x.drawImage(bitmap,(32-w)/2,(20-h)/2,w,h);const data=x.getImageData(0,0,32,20).data;let sum=0;for(let i=0;i<data.length;i+=4)sum+=.2126*data[i]+.7152*data[i+1]+.0722*data[i+2];return sum/640
 }
-function prefetch(force=false){if(musicTextPending||(!playing&&!force)||!ready||!current||nextJob||exporting||cursor<history.length-1)return;const generation=epoch,from={...(musicTimeDriven?(current.rawState??current.state):current.state)},luma=settings.duration<=.75?averageLuma(current.bitmap):null;
+function prefetch(force=false){if(musicTextPending||fontUpdating||(!playing&&!force)||!ready||!current||nextJob||exporting||cursor<history.length-1)return;const generation=epoch,from={...(musicTimeDriven?(current.rawState??current.state):current.state)},luma=settings.duration<=.75?averageLuma(current.bitmap):null;
  const promise=(async()=>{for(let i=0;i<4;i++){const rawState=generateRaw(from),state=musicTransform(rawState),bitmap=await requestRender(state,0,false,generation);if(generation!==epoch){bitmap.close();throw Error('stale')}if(luma===null||Math.abs(averageLuma(bitmap)-luma)<46)return {state,rawState,bitmap};bitmap.close()}throw Error('rapid luminance change')})();promise.catch(()=>{});nextJob={generation,promise}
 }
 function compatible(a,b){return ['tech','text','subtitle','font','weight','typography','layout','background','format','seed','silhouette','silLayout','silInteraction'].every(k=>a[k]===b[k])}
@@ -99,7 +98,7 @@ async function morphBetween(a,b){
  const frames=[];try{for(let i=1;i<=3;i++){const q=i/4,s={...a};for(const k of ['a','b','bgStrength','bgScale','bgMotion','size','time','matMargin'])s[k]=a[k]+(b[k]-a[k])*q;for(const k of ['ink','bg'])s[k]=colorMix(a[k],b[k],q);frames.push(await requestRender(s,0,true))}return frames}catch{frames.forEach(b=>b.close());return []}
 }
 function trim(){while(history.length>30){const removed=history.shift();if(removed!==current&&removed!==transition?.from)removed.bitmap?.close();cursor--}}
-async function advance(dir=1,manual=false){if(!ready||advanceBusy||exporting||musicTextPending||!current)return;advanceBusy=true;const attempt=epoch;try{
+async function advance(dir=1,manual=false){if(!ready||advanceBusy||exporting||musicTextPending||fontUpdating||!current)return;advanceBusy=true;const attempt=epoch;try{
  if(dir<0){if(cursor>0){discardPrefetch();display(history[--cursor],false)}return}
  if(cursor<history.length-1){discardPrefetch();display(history[++cursor]);return}
  prefetch(manual);const job=nextJob;if(!job)return;const e=await job.promise;if(job.generation!==epoch||(!playing&&!manual)){if(job===nextJob&&job.generation===epoch)return;return}nextJob=null;
@@ -129,7 +128,7 @@ function refreshUI(){
  $('mode').value=settings.mode;$('timing').value=settings.timing;$('motion').checked=settings.motion;document.querySelectorAll('[data-axis]').forEach(e=>e.checked=settings.axes.has(e.dataset.axis));$('transition').value=settings.transition;$('speedNote').textContent=settings.duration<=.75?'高速再生：同系統の明度に制限し、作品内アニメーション・暗転・白転を抑制します。':'描画に時間がかかる技法では、次の作品が準備できるまで表示を維持します。';
 }
 function setPlaying(v){playing=v;if(!v)discardPrefetch();if(!v&&transition){disposeTransition();paint(performance.now())}icon('play',v?'pause':'play');$('play').setAttribute('aria-label',v?'一時停止':'再生');if(v){resetClock();prefetch()}else syncTheaterUrl();reveal()}
-function frame(now){if(current){if(transition)paint(now);if(playing&&!exporting&&!musicTextPending){if(now>=deadline)advance();else if(!musicTimeDriven&&settings.motion&&settings.duration>.75&&!advanceBusy&&!motionBusy&&!transition&&now-lastMotion>150&&now<deadline-160&&queue.length===0&&!workerBusy){lastMotion=now;motionBusy=true;const e=current,g=epoch,s={...e.state,time:e.state.time+.15};requestRender(s).then(bitmap=>{if(playing&&g===epoch&&current===e&&!exporting){e.bitmap.close();e.bitmap=bitmap;e.state=s;paint(performance.now());syncState()}else bitmap.close()}).catch(()=>{}).finally(()=>motionBusy=false)}}}requestAnimationFrame(frame)}
+function frame(now){if(current){if(transition)paint(now);if(playing&&!exporting&&!musicTextPending&&!fontUpdating){if(now>=deadline)advance();else if(!musicTimeDriven&&settings.motion&&settings.duration>.75&&!advanceBusy&&!motionBusy&&!transition&&now-lastMotion>150&&now<deadline-160&&queue.length===0&&!workerBusy){lastMotion=now;motionBusy=true;const e=current,g=epoch,s={...e.state,time:e.state.time+.15};requestRender(s).then(bitmap=>{if(playing&&g===epoch&&current===e&&!exporting){e.bitmap.close();e.bitmap=bitmap;e.state=s;paint(performance.now());syncState()}else bitmap.close()}).catch(()=>{}).finally(()=>motionBusy=false)}}}requestAnimationFrame(frame)}
 function init(){if(current)return;base.tech=clamp(base.tech,1,registry.effects.length);requestRender(base).then(bitmap=>{const e={state:{...base},bitmap};history=[e];cursor=0;display(e,false);notify('Space 再生・停止 · ← → 作品送り',2200);reveal()}).catch(()=>notify('初期描画に失敗しました',5000))}
 const modesUi=[
  ['random','完全ランダム','複数の要素を一度に変える'],['variation','連続変奏','近い表現を少しずつ変える'],
@@ -177,4 +176,4 @@ $('full').onclick=async()=>{try{if(document.fullscreenElement===stage)await docu
 document.addEventListener('fullscreenchange',()=>{icon('full',document.fullscreenElement===stage?'exit':'full');fitRenderer();reveal()});
 for(const event of ['pointermove','pointerdown','touchstart','focusin'])stage.addEventListener(event,reveal,{passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePanels();return}if(e.target.matches('input,select,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key===' '){if(e.target.matches('button'))return;e.preventDefault();setPlaying(!playing)}else if(e.key==='ArrowLeft'){e.preventDefault();advance(-1,true)}else if(e.key==='ArrowRight'){e.preventDefault();advance(1,true)}else if(e.key.toLowerCase()==='h')$('favorite').click();else if(e.key.toLowerCase()==='f')$('full').click();else if(e.key.toLowerCase()==='s')$('settings').click()});
-window.addEventListener('hashchange',()=>location.reload());refreshUI();$('notice').classList.add('visible');setTimeout(()=>{if(!ready)notify('描画エンジンを準備できませんでした。ページを再読み込みしてください。',10000)},15000);renderer.src='./lab.html?thumbnail=1&theater=1&v=theaterShare5';requestAnimationFrame(frame);
+window.addEventListener('hashchange',()=>location.reload());refreshUI();$('notice').classList.add('visible');setTimeout(()=>{if(!ready)notify('描画エンジンを準備できませんでした。ページを再読み込みしてください。',10000)},15000);renderer.src='./lab.html?thumbnail=1&theater=1&v=theaterLocalFont1';requestAnimationFrame(frame);

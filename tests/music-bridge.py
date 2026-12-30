@@ -25,6 +25,12 @@ class TestBridge(unittest.TestCase):
             self.art_calls += 1
             return {"mime": "image/png", "image": "dummy"}
         self.server.artwork = bridge.ArtworkCache(artwork)
+        self.commands = []
+        def control(command):
+            self.commands.append(command)
+            return {"ok": True, "state": "paused" if command == "pause" else "playing"}
+        self.server.control = control
+        self.server.control_lock = threading.Lock()
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
 
@@ -34,12 +40,12 @@ class TestBridge(unittest.TestCase):
         self.thread.join()
         bridge.PORT = self.old_port
 
-    def request(self, method="GET", origin=bridge.ORIGIN, path=bridge.ENDPOINT, extra=None):
+    def request(self, method="GET", origin=bridge.ORIGIN, path=bridge.ENDPOINT, extra=None, body=None):
         conn = HTTPConnection(bridge.HOST, bridge.PORT, timeout=2)
         headers = dict(extra or {})
         if origin is not None:
             headers["Origin"] = origin
-        conn.request(method, path, headers=headers)
+        conn.request(method, path, body=body, headers=headers)
         response = conn.getresponse()
         result = response.status, dict(response.getheaders()), response.read()
         conn.close()
@@ -71,6 +77,27 @@ class TestBridge(unittest.TestCase):
         self.assertTrue(json.loads(body)["available"])
         self.request(path=bridge.ARTWORK_ENDPOINT)
         self.assertEqual(self.art_calls, 1)
+
+    def test_control_strict_and_explicit(self):
+        headers = {"Content-Type": "application/json"}
+        path = bridge.CONTROL_ENDPOINT
+        self.assertEqual(self.request(path=path)[0], 403)
+        self.assertEqual(self.request("POST", path=path, origin="https://example.org", extra=headers, body='{"command":"next"}')[0], 403)
+        self.assertEqual(self.request("POST", path=path, body='{"command":"next"}')[0], 415)
+        for body in ('{"command":"anything"}', '{"command":"play","script":"x"}', '{"command":[]}', 'x'*129):
+            self.assertEqual(self.request("POST", path=path, extra=headers, body=body)[0], 400)
+        self.assertEqual(self.commands, [])
+        status, headers_out, _ = self.request("OPTIONS", path=path, extra={"Access-Control-Request-Method":"POST"})
+        self.assertEqual(status, 204)
+        self.assertEqual(headers_out["Access-Control-Allow-Headers"], "Content-Type")
+        self.request()
+        for command in ("previous", "next", "pause", "play"):
+            code, _, body = self.request("POST", path=path, extra=headers, body=json.dumps({"command":command}))
+            self.assertEqual(code, 200)
+            self.assertTrue(json.loads(body)["ok"])
+        self.request()
+        self.assertEqual(self.calls, 2)  # The command invalidated cached metadata.
+        self.assertEqual(self.commands, ["previous", "next", "pause", "play"])
 
     def test_preflight(self):
         code, headers, _ = self.request("OPTIONS", extra={"Access-Control-Request-Method": "GET", "Access-Control-Request-Private-Network": "true"})

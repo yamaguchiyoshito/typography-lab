@@ -235,7 +235,7 @@ https://yamaguchiyoshito.github.io/typography-lab/composition-gallery.html
 
 ### Apple Music / iTunes 連携（macOS）
 - [Mac用連携プログラム](docs/tools/music-bridge.py) をダウンロードし、Python 3で `python3 ~/Downloads/music-bridge.py` を実行。Musicアプリで曲を再生し、[Theater](https://yamaguchiyoshito.github.io/typography-lab/theater.html) の再生設定 → 文字列の取得元 → Apple Music を選択。初回のmacOS操作許可・ブラウザのローカルネットワーク接続許可を承認する。Ctrl+Cで連携終了。
-- ループバックのみに待ち受ける読み取り専用HTTPサーバーがmacOSのJavaScript for Automation（osascript）で曲名・アーティスト・再生状態を取得。公開Pagesのオリジンからのみ接続を許可し、情報を外部サーバーには送信しない。Python標準ライブラリのみ使用。Apple Music API資格情報は不要。
+- ループバックのみに待ち受けるローカルHTTPサーバーがmacOSのJavaScript for Automation（osascript）で曲名・アーティスト・再生状態を取得。公開Pagesのオリジンからのみ接続を許可し、情報を外部サーバーには送信しない。Python標準ライブラリのみ使用。Apple Music API資格情報は不要。
 - 曲変更を約1秒間隔で検知し、主題・副題だけを置き換える。再生／停止・技法・配色・媒体などを維持し、新曲は新しい作品履歴を開始する。一時停止・接続切断でも最後の文字を保持する。手動入力へ戻すと接続を終了する。
 - 共有URLは表示中の曲名・アーティストを通常の文字列として保存する。共有先で自動的にMusicに接続することはない。既存描画の主題32文字・副題64文字の制限は維持（長い曲名は接続欄で確認可能）。
 - `npm run test:theater-music`（模擬音楽データによるブラウザ検証）と `python3 tests/music-bridge.py`（HTTP/CORS検証）。macOS実機ではMusic操作許可と実曲取得を要確認。
@@ -247,6 +247,16 @@ https://yamaguchiyoshito.github.io/typography-lab/composition-gallery.html
 - Time Flowは曲の再生位置から5段階の時間的変奏を生成する。展開・ダイナミック・呼吸の3曲線。Theaterを手動再生している間、約1秒間隔でサイズ・A/B・背景強度・描画時間を更新する。Musicの一時停止中は保持し、シークに追従。Time Flow/Fusion中も通常の滞在時間・再生モード・ランダム対象・手動送りを維持する。作品ごとの基準パラメータに時間変奏を重ね、時間更新は送りのタイマーをリセットしない。高速再生では次の作品に最新の変奏を適用し、Musicの一時停止中もTheaterの作品送りは継続する。作品内の独立したモーション時計のみ停止する。音響解析・実際のサビ検出ではない。
 - Fusionはジャケット配色／構図とTime Flowの組合せ。旧Trackモードはこれまでどおり曲名のみ追従。共有URLは演出の結果の静止状態を保存し、第三者のPCでローカル接続は開始しない。歌詞/LRCは次段階。
 - `npm run test:theater-music-visuals` で模擬楽曲・画像・時間・シーク・停止・画像指定、`python3 tests/music-bridge.py` でHTTP/CORS・画像のオプトインとキャッシュを検証。実際のmacOSジャケット取得は環境ごとに確認する。
+
+### Apple Music操作（Mac連携 v3）
+- 連携プログラムをv3に更新すると、Apple Musicに接続中だけTheater右下に前の曲・一時停止／再開・次の曲のアイコンが表示される。Theaterの作品送り・再生／停止とは独立。全画面鑑賞中は他の操作ボタンと同じようにフェードアウトする。狭い画面では中央の作品コントローラの上に配置する。
+- 操作は明示的なクリック時だけ、ローカルの `POST /v1/control` に固定コマンド `previous/next/pause/play` を送る。Host・Origin・JSON形式・コマンドを検証し、任意スクリプトや他オリジンの操作は許可しない。音楽ファイル・音声は取得しない。旧v1/v2でも既存の曲名・配色連動は引き続き使用可能。
+- `npm run test:theater-music-transport` で独立した曲送り・一時停止再開・レスポンシブ配置を検証する。Mac実機での操作は未検証。
+
+### TheaterのMacローカルフォント
+- 再生設定→フォント→Macのフォント一覧を取得。対応ブラウザのLocal Font Access APIを明示的なクリックで呼び、インストール済みファミリーを取得して重複を除く。文字列検索、チェックによるランダム対象設定、書体名クリックによる現在作品への適用に対応。標準／Mac／両方のプールを切り替える。空のMacプールは標準にフォールバックする。
+- API非対応・権限拒否時はFont Bookに表示される書体名を直接指定できる。フォントファイルの読込み・転送は行わない。URLには選択中の書体名だけを `local:family` として保存し、同じ端末のLab/Theaterで再現する。未インストールの端末ではsans-serifにフォールバックする。全フォントリストはURLや外部に送信しない。
+- `npm run test:theater-local-fonts` で模擬一覧、許可前の未取得、検索・選択・ランダム・直接適用・Lab連携の復元を検証。Mac実機でのブラウザ許可は要確認。
 
 ### 人物シルエット
 独立した人物レイヤー（24素材・8人物構図＋標準（手動）・20文字との関係）。写実的な人物シルエットを生成し、輪郭をサブピクセルで抽出・平滑化して三次ベジェ曲線に変換した。素材IDは従来通り（旧URLは同じIDで新しい形を表示する）。輪郭パスは `docs/js/silhouette-assets.js`、構図・URL状態は `silhouette-presets.js`、描画は `silhouette-engine.js`。現行素材は外部写真・素材不使用。生成した白背景のシルエットアトラスを再処理する場合は scripts/vectorize-silhouettes.py（Pillow、NumPy、SciPy、contourpy が必要）を使用する。[素材一覧](docs/silhouettes.html) で輪郭単独の拡大プレビューと旧写真版の出典を確認できる。

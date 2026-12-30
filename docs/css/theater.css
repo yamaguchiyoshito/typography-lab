@@ -80,3 +80,31 @@
 .music-upload{position:relative;cursor:pointer;display:grid;gap:4px}
 .music-upload input[type=file]{width:100%;font-size:11px;color:#c6d9ca}
 #musicPhase{color:#dcf0dc}
+
+/* A separate, low-profile transport dock: only available on a connected Mac. */
+.music-transport{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:max(23px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:1px;padding:4px 5px;background:#1418169c;border:1px solid #ffffff24;border-radius:10px;color:#e7ebe3;backdrop-filter:blur(12px);opacity:.78;transition:opacity .35s}
+.music-transport[hidden]{display:none}
+.music-transport:hover,.music-transport:focus-within{opacity:1}
+.music-transport button{display:grid;place-items:center;border:0;background:transparent;color:inherit;border-radius:6px;width:32px;height:34px;padding:0}
+.music-transport button:hover,.music-transport button:focus-visible{background:#ffffff20}
+.music-transport button:focus-visible{outline:2px solid #c9e5c9;outline-offset:1px}
+.music-transport button:disabled{opacity:.35;cursor:default}
+.music-transport svg{width:17px;height:17px;display:block}
+.transport-mark{padding:0 4px;opacity:.55}
+.transport-mark svg{width:15px;height:15px}
+.theater.quiet .music-transport{opacity:0;pointer-events:none}
+.theater.quiet .music-transport:has(:focus-visible){opacity:1;pointer-events:auto}
+@media(max-width:820px){.music-transport{right:12px;bottom:max(84px,calc(env(safe-area-inset-bottom) + 65px))}}
+@media(max-width:500px){.music-transport{bottom:max(79px,calc(env(safe-area-inset-bottom) + 66px));right:9px}.music-transport button{width:32px;height:32px}}
+@media(prefers-reduced-motion:reduce){.music-transport{transition:none}}
+
+.font-pool button{flex:1;white-space:nowrap}
+.local-font-picker{display:grid;gap:6px}
+.local-font-picker[hidden]{display:none}
+.local-font-list{max-height:165px;overflow:auto;border:1px solid #ffffff20;border-radius:6px;scrollbar-width:thin;padding:3px}
+.local-font-row{display:flex;align-items:center;gap:6px;padding:2px 4px;color:#e4eae3}
+.local-font-row input{accent-color:#bad6bf}
+.local-font-row button{background:none;color:inherit;border:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:5px;flex:1;min-width:0}
+.local-font-row:hover{background:#ffffff0b}
+.font-manual{font-size:11px;color:#aeb8af}.font-manual summary{cursor:pointer}
+.font-manual-row{display:flex;gap:6px;margin-top:6px}.font-manual-row input{min-width:0;flex:1}.font-manual-row button{white-space:nowrap}

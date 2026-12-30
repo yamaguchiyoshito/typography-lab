@@ -14,7 +14,7 @@ function initializeTheaterBridge(origin){
    $('word').value=Array.from(String(s.text??'認識のかたち')).slice(0,32).join('');
    $('subtitle').value=Array.from(String(s.subtitle??'')).slice(0,64).join('');
    $('ink').value=validColor(s.ink,'#efe8c9');$('bg').value=validColor(s.bg,'#161b19');
-   $('font').value=fonts.some(([v])=>v===s.font)?s.font:'sans-serif';$('weight').value=[...$('weight').options].some(o=>o.value===String(s.weight))?String(s.weight):'700';$('size').value=n(s.size,100,40,140);
+   if(!applyInstalledFont($('font'),s.font))$('font').value=fonts.some(([v])=>v===s.font)?s.font:'sans-serif';$('weight').value=[...$('weight').options].some(o=>o.value===String(s.weight))?String(s.weight):'700';$('size').value=n(s.size,100,40,140);
    targetWord=Array.from(String(s.target??'世界のかたち')).slice(0,32).join('');
    const f=formatState({id:s.format,margin:s.matMargin});
    if(JSON.stringify(f)!==JSON.stringify(currentFormat)||subtitleBefore!==!!subtitleText())setFormat(f);

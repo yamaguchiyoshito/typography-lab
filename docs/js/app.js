@@ -124,7 +124,7 @@ function restoreShareUrl(){
  const p=shareParams();setFormat(formatFromParams(p));setBackground(backgroundFromParams(p));setSilhouette(silhouetteFromParams(p));setArrangement(p.get('typography'),p.get('layout')??(currentFormat.id==='screen'?'original':'format-auto'));const rawId=p.get('tech'),id=Number(rawId);
  const chosen=Number.isInteger(id)&&id>=1&&id<=modes.length?id-1:0;
  const limit=s=>Array.from(s).slice(0,32).join('');
- const select=(key,fallback)=>{const el=$(key),wanted=p.get(key);el.value=[...el.options].some(o=>o.id!=='customFontOption'&&o.value===wanted)?wanted:fallback};
+ const select=(key,fallback)=>{const el=$(key),wanted=p.get(key);if(key==='font'&&applyInstalledFont(el,wanted))return;el.value=[...el.options].some(o=>o.id!=='customFontOption'&&o.value===wanted)?wanted:fallback};
  $('word').value=limit(p.get('text')??'認識のかたち');
  $('subtitle').value=Array.from(p.get('subtitle')??'').slice(0,64).join('');
  targetWord=limit(p.get('target')??'世界のかたち');
@@ -145,7 +145,7 @@ function makeShareUrl(){
  url.search='';url.searchParams.set('tech',mode+1);
  url.hash=new URLSearchParams({
   v:'1',text:$('word').value,...(subtitleText()?{subtitle:subtitleText()}:{}),a:values[mode][0],b:values[mode][1],
-  ink:ink(),bg:bg(),font:fontOption?.id==='customFontOption'?'sans-serif':$('font').value,
+  ink:ink(),bg:bg(),font:fontOption?.dataset.localFontToken??(fontOption?.id==='customFontOption'?'sans-serif':$('font').value),
   weight:$('weight').value,size:$('size').value,speed:$('speed').value,
   seed,target:targetWord,...backgroundParams(currentBackground),typography:typographyMode,layout:layoutMode,...formatParams(currentFormat),...silhouetteParams(currentSilhouette),play:playing?'1':'0',time:Number(t.toFixed(6))
  }).toString();
