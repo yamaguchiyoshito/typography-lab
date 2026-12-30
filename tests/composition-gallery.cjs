@@ -1,0 +1,22 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path');
+(async()=>{
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--enable-unsafe-swiftshader']});
+ const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const url='file://'+path.resolve(__dirname,'../docs/composition-gallery.html');await page.goto(url);
+ await page.waitForSelector('.recipe-card[data-rendered="true"]',{timeout:60000});
+ assert.equal(await page.locator('.recipe-card').count(),8);
+ await page.locator('#variation').selectOption('order');await page.locator('#generate').click();
+ assert.equal(await page.locator('.recipe-card').count(),1);assert(await page.locator('#appendGenerated').isDisabled());
+ await page.locator('#variation').selectOption('all');await page.locator('#generate').click();
+ assert.equal(await page.locator('.recipe-card').count(),12);
+ const links=()=>page.locator('.recipe-art').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
+ const a=await links();await page.locator('#generate').click();assert.deepEqual(await links(),a);
+ await page.locator('#appendGenerated').click();assert.equal(await page.locator('.recipe-card').count(),24);assert.deepEqual((await links()).slice(0,12),a);
+ const first=page.locator('.recipe-card').first();await first.getByRole('button',{name:/お気に入り保存/}).click();await page.locator('[data-group="favorite"]').click();assert.equal(await page.locator('.recipe-card').count(),1);
+ await page.locator('.recipe-card').first().getByRole('button',{name:/お気に入り削除/}).click();assert.equal(await page.locator('.recipe-card').count(),0);
+ await page.locator('[data-group="generated"]').click();const href=await page.locator('.recipe-art').first().getAttribute('href');
+ await page.goto(new URL(href,url).href);await page.waitForFunction(()=>typeof gpu!=='undefined'&&gpu&&!seeking&&frameIndex>=0);
+ const before=await page.evaluate(()=>JSON.stringify(recipe));await page.locator('#randomParams').click();await page.waitForFunction(()=>!seeking);assert.notEqual(await page.evaluate(()=>JSON.stringify(recipe)),before);await page.locator('#randomUndo').click();await page.waitForFunction(()=>!seeking);assert.equal(await page.evaluate(()=>JSON.stringify(recipe)),before);
+ await page.setViewportSize({width:390,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ assert.deepEqual(errors,[]);await browser.close();console.log('Gallery rendering, order uniqueness, seed replay, append, favorites, handoff, editor random/undo passed');
+})().catch(e=>{console.error(e);process.exit(1)});

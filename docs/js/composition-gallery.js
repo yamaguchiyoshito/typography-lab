@@ -1,0 +1,125 @@
+'use strict';
+const ge=id=>document.getElementById(id), galleryFontValues=[...ge('font').options].map(o=>o.value),galleryPalettes=paletteGroups.flatMap(([,rows])=>rows);
+const galleryNormalize=r=>normalizeRecipe(r,galleryFontValues);
+const goptions=(node,rows)=>node.replaceChildren(...rows.map(([v,n])=>{let o=document.createElement('option');o.value=v;o.textContent=n;return o}));
+const gnotice=message=>{ge('galleryNotice').textContent=message;clearTimeout(gnoticeTimer);gnoticeTimer=setTimeout(()=>ge('galleryNotice').textContent='',3500)};
+let gnoticeTimer=0,group='all',generated=[],basis=copy(presets[0]),customBasis=null,activeGeneration=null,gpuGallery=null,rendering=false,epoch=0,renderQueue=[],galleryObserver=null;
+const previewCache=new Map(), MAX_GENERATED=240, gwait=()=>new Promise(r=>setTimeout(r,0));
+const recipeSignature=compositionRecipeSignature;
+function savedRecipes(){return getFavorites().flatMap(raw=>{try{return [galleryNormalize(raw)]}catch{return []}})}
+function recipeHref(r){return './composition.html#'+new URLSearchParams({recipe:JSON.stringify(r)})}
+function updateTemplates(preferred){
+ const selected=preferred??ge('template').value;const rows=presets.map((p,i)=>['p'+i,p.name]);if(customBasis)rows.unshift(['custom','現在の基準：'+customBasis.name]);
+ savedRecipes().forEach((p,i)=>rows.push(['f'+i,'★ '+p.name]));goptions(ge('template'),rows);
+ ge('template').value=rows.some(([v])=>v===selected)?selected:rows[0][0];
+}
+function getTemplate(){const v=ge('template').value;if(v==='custom'&&customBasis)return copy(customBasis);if(v.startsWith('f'))return copy(savedRecipes()[Number(v.slice(1))]||presets[0]);return copy(presets[Number(v.slice(1))]||presets[0])}
+function setTemplate(r){customBasis=copy(r);updateTemplates('custom');ge('galleryText').value=r.text;ge('galleryFont').value='';ge('galleryPalette').value='template';invalidateGeneration();gnotice('基準レシピを変更しました')}
+try{const raw=new URLSearchParams(location.hash.slice(1)).get('recipe');if(raw)customBasis=galleryNormalize(JSON.parse(raw))}catch{gnotice('共有レシピを読み込めませんでした')}
+goptions(ge('family'),[['','全30演算'],...[...new Set(compositionOperators.map(o=>o[2]))].map(c=>[c,c])]);
+goptions(ge('galleryPalette'),[['template','基準レシピの配色'],['random','ランダム配色'],...galleryPalettes.map(([n,f,b])=>[f+'|'+b,n])]);
+updateTemplates(customBasis?'custom':'p0');if(customBasis)ge('galleryText').value=customBasis.text;else ge('galleryText').value=presets[0].text;
+function configSnapshot(){
+ const ref=getTemplate(),kind=ge('variation').value,pal=ge('galleryPalette').value;
+ ref.text=Array.from(ge('galleryText').value).slice(0,32).join('');
+ if(ge('galleryFont').value)ref.font=ge('galleryFont').value;
+ if(pal.includes('|'))[ref.ink,ref.bg]=pal.split('|');
+ return {ref,config:{kind,count:Number(ge('operatorCount').value),family:ge('family').value,base:ge('basePolicy').value,colors:pal,palettes:galleryPalettes},seed:Math.max(0,Math.min(999999,Math.round(Number(ge('gallerySeed').value)||0)))};
+}
+function invalidateGeneration(){
+ activeGeneration=null;ge('appendGenerated').disabled=true;
+ ge('generationHint').textContent='条件を変更しました。「生成」で新しい結果を作成します。';
+ const kind=ge('variation').value;
+ ge('operatorCount').disabled=kind!=='all';ge('family').disabled=!['all','operators'].includes(kind);
+ ge('basePolicy').disabled=kind!=='all';
+ // Palette randomization is meaningful only for all; explicit palette still applies to reference.
+ const randomOption=ge('galleryPalette').querySelector('option[value="random"]');
+ randomOption.disabled=kind!=='all';if(kind!=='all'&&ge('galleryPalette').value==='random')ge('galleryPalette').value='template';
+}
+function generateBatch(append=false){
+ if(!append||!activeGeneration){generated=[];const c=configSnapshot();activeGeneration={...c,index:0,keys:new Set(),permutations:c.config.kind==='order'?compositionOrderPermutations(c.ref,compositionRng(c.seed)):null,exhausted:false}}
+ const s=activeGeneration,goal=Math.min(MAX_GENERATED,generated.length+Number(ge('batch').value));
+ let tries=0;
+ while(generated.length<goal&&!s.exhausted&&tries++<1000){
+  const id=s.index++;let r;
+  if(s.permutations){if(id>=s.permutations.length){s.exhausted=true;break}r=copy(s.ref);r.stages=[r.stages[0],...copy(s.permutations[id])]}
+  else r=randomizeComposition(s.ref,s.config,s.seed,id);
+  const signature=recipeSignature(r);if(s.keys.has(signature))continue;s.keys.add(signature);
+  r.name='探索 '+String(generated.length+1).padStart(3,'0')+' · '+stageName(r.stages[0]).replace(/^文字の/,'');
+  generated.push(r);
+ }
+ ge('appendGenerated').disabled=s.exhausted||generated.length>=MAX_GENERATED||(s.permutations&&s.index>=s.permutations.length);
+ ge('generationHint').textContent='シード '+s.seed+' · '+generated.length+'件生成'+(s.permutations?'（元の順序を除く異なる順序 '+s.permutations.length+'件）':generated.length===MAX_GENERATED?'（上限240件）':'')+(generated.length===0?' — 基準に2つ以上の異なる演算が必要です。':'');
+ setGroup('generated');
+}
+function setGroup(key){group=key;for(const b of ge('galleryTabs').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.group===key));renderGallery()}
+function allRows(){
+ const rows=presets.map((r,i)=>({r,kind:'sample',key:'p'+i}));if(customBasis)rows.unshift({r:customBasis,kind:'sample',key:'custom'});
+ const gen=generated.map((r,i)=>({r,kind:'generated',key:'g'+i})),favs=savedRecipes().map((r,i)=>({r,kind:'favorite',key:'f'+i}));
+ if(group==='sample')return rows;if(group==='generated')return gen;if(group==='favorite')return favs;
+ const used=new Set([...rows,...gen].map(x=>recipeSignature(x.r)));
+ return [...rows,...gen,...favs.filter(x=>!used.has(recipeSignature(x.r)))];
+}
+function favoriteAction(r,remove=false){
+ try{let fav=getFavorites(),key=recipeSignature(r),idx=fav.findIndex(x=>{try{return recipeSignature(galleryNormalize(x))===key}catch{return false}});
+  if(remove){if(idx>=0)fav.splice(idx,1);else return}
+  else {if(idx>=0){gnotice('すでにお気に入りにあります');return}if(fav.length>=40){gnotice('お気に入りは最大40件です。先に不要なレシピを削除してください');return}fav.push(copy(r))}
+  localStorage.setItem(favoriteKey,JSON.stringify(fav));updateTemplates();renderGallery();gnotice(remove?'お気に入りを削除しました':'お気に入りに保存しました')
+ }catch{gnotice('ブラウザの保存領域を利用できません')}
+}
+const currentCards=new Map();
+function buildCard(row,favoriteKeys,time){
+ const r=row.r,card=document.createElement('article');card.className='recipe-card';card.dataset.key=row.key;
+ const art=document.createElement('a');art.className='recipe-art';art.href=recipeHref(r);art.target='_blank';art.rel='noopener';art.setAttribute('aria-label',r.name+'を合成実験室で開く');art.style.background=r.bg;art.style.color=r.ink;
+ const loading=document.createElement('span');loading.className='pending';loading.textContent='描画待ち';art.append(loading);
+ const content=document.createElement('div');content.className='recipe-content';const head=document.createElement('div');head.className='recipe-title';const name=document.createElement('h3');name.textContent=r.name;const badge=document.createElement('small');badge.textContent=(row.kind==='sample'?'サンプル':row.kind==='favorite'?'お気に入り':'生成')+' · '+r.stages.length+'段';head.append(name,badge);
+ const pipeline=document.createElement('div');pipeline.className='pipeline';r.stages.forEach((s,i)=>{if(i){let arrow=document.createElement('i');arrow.textContent='→';pipeline.append(arrow)}let label=document.createElement('span');label.className=(i===0?'base':'')+(!s.enabled?' off':'');label.textContent=stageName(s)+(s.op==='layer'?'（レイヤー）':'');label.title='a '+s.a+' / b '+s.b+' / 強度 '+s.strength;pipeline.append(label)});
+ const actions=document.createElement('div');actions.className='card-actions';const edit=document.createElement('a');edit.textContent='編集 ↗';edit.href=art.href;edit.target='_blank';edit.rel='noopener';
+ const fav=document.createElement('button');const saved=favoriteKeys.has(recipeSignature(r));fav.textContent=saved?'★ 保存済み':'☆ 保存';fav.className=saved?'saved':'';fav.setAttribute('aria-label',(saved?'お気に入り削除：':'お気に入り保存：')+r.name);fav.onclick=()=>favoriteAction(r,saved);
+ const ref=document.createElement('button');ref.textContent='基準にする';ref.onclick=()=>setTemplate(r);
+ actions.append(edit,fav,ref);content.append(head,pipeline,actions);card.append(art,content);
+ const cacheKey=recipeSignature(r)+'@'+time;currentCards.set(row.key,{card,art,r,cacheKey,done:false,error:false});
+ return card;
+}
+function applyPreview(job,data){
+ const img=document.createElement('img');img.alt=job.r.name+'の合成描画';img.src=data;job.art.replaceChildren(img);job.card.dataset.rendered='true';job.done=true;
+}
+function progress(){const cards=[...currentCards.values()];ge('renderCount').textContent=cards.length?'描画 '+cards.filter(x=>x.done&&!x.error).length+' / '+cards.length+(cards.some(x=>x.error)?' · エラー '+cards.filter(x=>x.error).length:''):''}
+function renderGallery(){
+ epoch++;renderQueue=[];if(galleryObserver)galleryObserver.disconnect();currentCards.clear();const q=ge('gallerySearch').value.trim().toLowerCase(),time=Number(ge('previewTime').value);
+ const rows=allRows().filter(x=>!q||[x.r.name,x.r.text,...x.r.stages.map(stageName)].join(' ').toLowerCase().includes(q)),favKeys=new Set(savedRecipes().map(recipeSignature));
+ ge('recipeGrid').replaceChildren(...rows.map(row=>buildCard(row,favKeys,time)));ge('galleryCount').textContent=rows.length.toLocaleString()+' レシピ';ge('galleryEmpty').hidden=rows.length!==0;
+ const token=epoch;
+ galleryObserver=new IntersectionObserver(entries=>{if(token!==epoch)return;for(const entry of entries){if(!entry.isIntersecting)continue;galleryObserver.unobserve(entry.target);let job=currentCards.get(entry.target.dataset.key);if(!job||job.done)continue;renderQueue.push({...job,ref:job,token,time})}pumpGallery()},{rootMargin:'220px'});
+ for(const job of currentCards.values()){let data=previewCache.get(job.cacheKey);if(data)applyPreview(job,data);else galleryObserver.observe(job.card)}progress();
+}
+const sampleCanvas=document.createElement('canvas');sampleCanvas.width=360;sampleCanvas.height=225;const sampleContext=sampleCanvas.getContext('2d');
+async function renderRecipe(r,time,token){
+ if(!gpuGallery)gpuGallery=new CompositionGPU(720,450);
+ const last=Math.min(r.duration*12-1,Math.max(0,Math.round(time*12))),hasHistory=r.stages.some(s=>s.enabled&&compositionOperators.findIndex(o=>o[0]===s.op)>=24);
+ gpuGallery.reset();
+ for(let i=hasHistory?0:last;i<=last;i++){
+  if(epoch!==token)return null;const clock=i/12, source=s=>renderCompositionSource(r,s,compositionMapped(r,s,clock),720,450);
+  const base=source(r.stages[0]);gpuGallery.draw(base,r.stages.slice(1),source,r.bg,s=>compositionMapped(r,s,clock));
+  if(i%4===3)await gwait();
+ }
+ sampleContext.drawImage(gpuGallery.canvas,0,0,360,225);return sampleCanvas.toDataURL('image/webp',.88)
+}
+async function pumpGallery(){
+ if(rendering)return;rendering=true;
+ try{while(renderQueue.length){const job=renderQueue.shift();if(job.token!==epoch||!job.card.isConnected)continue;
+  try{const data=previewCache.get(job.cacheKey)||await renderRecipe(job.r,job.time,job.token);if(job.token!==epoch||!data||!job.card.isConnected)continue;previewCache.set(job.cacheKey,data);if(previewCache.size>150)previewCache.delete(previewCache.keys().next().value);applyPreview(job.ref,data)}
+  catch(e){if(job.token!==epoch)continue;job.art.replaceChildren(document.createTextNode('描画できません'));job.art.title=e.message;job.ref.done=true;job.ref.error=true;job.card.dataset.rendered='error'}
+  progress();await gwait()
+ }}finally{rendering=false;if(renderQueue.length)pumpGallery()}
+}
+ge('generate').onclick=()=>generateBatch(false);ge('appendGenerated').onclick=()=>generateBatch(true);
+ge('newSeed').onclick=()=>{ge('gallerySeed').value=Math.floor(Math.random()*1000000);invalidateGeneration()};
+for(const id of ['variation','gallerySeed','operatorCount','family','basePolicy','galleryPalette','galleryText','galleryFont'])ge(id).addEventListener('input',invalidateGeneration);
+ge('template').onchange=()=>{basis=getTemplate();ge('galleryText').value=basis.text;invalidateGeneration()};
+ge('galleryTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-group]');if(b)setGroup(b.dataset.group)});
+let debounceGallery=0;ge('gallerySearch').oninput=()=>{clearTimeout(debounceGallery);debounceGallery=setTimeout(renderGallery,150)};
+ge('previewTime').onchange=renderGallery;function syncGalleryColumns(){const max=innerWidth<=520?1:innerWidth<=850?2:innerWidth<=1200?4:6;ge('recipeGrid').style.setProperty('--columns',Math.min(max,Number(ge('galleryColumns').value)))}
+ge('galleryColumns').onchange=syncGalleryColumns;window.addEventListener('resize',syncGalleryColumns);syncGalleryColumns();
+window.addEventListener('storage',e=>{if(e.key===favoriteKey){updateTemplates();renderGallery()}});
+invalidateGeneration();renderGallery();

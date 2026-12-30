@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Composition Gallery — 合成表現ギャラリー</title><link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./css/composition-gallery.css?v=1"></head>
+<body data-composition>
+<header class="header"><a class="brand" href="./index.html">Typography Lab</a><nav><a href="./composition.html" target="_blank" rel="noopener">表現合成実験室 ↗</a><a href="./explore.html">組合せギャラリー</a></nav></header>
+<main>
+<section class="intro"><div><h1>Composition Gallery<span>.</span></h1><p>合成表現ギャラリー</p></div><p class="intro-note">技法の組合せ・順序・パラメータを変え、同じ時刻の描画結果を比較する。</p></section>
+<section class="generator" aria-label="ランダム生成">
+ <div class="generator-head"><h2>ランダム生成</h2><div class="generator-actions"><button id="generate" class="primary">生成</button><button id="appendGenerated">さらに生成</button></div></div>
+ <div class="generation-grid">
+  <label>基準レシピ<select id="template"></select></label>
+  <label>変化させる軸<select id="variation"><option value="all">一括生成</option><option value="operators">演算子のみ</option><option value="order">演算順序のみ</option><option value="parameters">パラメータのみ</option></select></label>
+  <label>生成シード<div class="seed-group"><input id="gallerySeed" type="number" min="0" max="999999" value="321"><button id="newSeed" aria-label="新しい生成シード">↻</button></div></label>
+  <label>生成数<select id="batch"><option selected>12</option><option>24</option><option>48</option></select></label>
+  <label>演算数<select id="operatorCount"><option value="1">1 段</option><option value="2">2 段</option><option value="3" selected>3 段</option><option value="4">4 段</option><option value="5">5 段</option><option value="6">6 段</option><option value="7">7 段</option></select></label>
+  <label>演算カテゴリ<select id="family"></select></label>
+  <label>一括生成のベース<select id="basePolicy"><option value="keep" selected>基準を維持</option><option value="curated">おすすめから抽選</option><option value="all">全1,096技法</option></select></label>
+  <label>配色<select id="galleryPalette"></select></label>
+  <label class="text-field">文字列<input id="galleryText" maxlength="32" value="認識のかたち"></label>
+  <label>書体<select id="galleryFont"><option value="">基準レシピの書体</option><optgroup label="基本書体"><option value="sans-serif">ゴシック（標準）</option><option value="serif">明朝（標準）</option><option value="monospace">等幅（標準）</option><option value="system-ui, sans-serif">システムUI</option><option value="ui-rounded, &quot;Hiragino Maru Gothic ProN&quot;, &quot;Arial Rounded MT Bold&quot;, sans-serif">丸みのあるUI</option></optgroup><optgroup label="和文・ゴシック"><option value="&quot;Hiragino Sans&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, sans-serif">ヒラギノ角ゴ</option><option value="&quot;Yu Gothic&quot;, &quot;YuGothic&quot;, sans-serif">游ゴシック</option><option value="Meiryo, sans-serif">メイリオ</option><option value="&quot;Noto Sans JP&quot;, &quot;Noto Sans CJK JP&quot;, sans-serif">Noto Sans JP</option><option value="&quot;MS Gothic&quot;, monospace">MS ゴシック</option><option value="&quot;Hiragino Maru Gothic ProN&quot;, &quot;Hiragino Maru Gothic Pro&quot;, &quot;M PLUS Rounded 1c&quot;, sans-serif">ヒラギノ丸ゴ</option></optgroup><optgroup label="和文・明朝／手書き"><option value="&quot;Hiragino Mincho ProN&quot;, &quot;Hiragino Mincho Pro&quot;, serif">ヒラギノ明朝</option><option value="&quot;Yu Mincho&quot;, &quot;YuMincho&quot;, serif">游明朝</option><option value="&quot;Noto Serif JP&quot;, &quot;Noto Serif CJK JP&quot;, serif">Noto Serif JP</option><option value="&quot;MS Mincho&quot;, serif">MS 明朝</option><option value="&quot;YuKyokasho&quot;, &quot;Yu Kyokasho&quot;, &quot;UD Digi Kyokasho N-R&quot;, serif">教科書体</option><option value="&quot;Klee&quot;, &quot;Klee One&quot;, cursive">クレー（手書き）</option><option value="&quot;HGP行書体&quot;, &quot;HG行書体&quot;, &quot;YuKyokasho&quot;, cursive">行書体</option></optgroup><optgroup label="欧文・サンセリフ"><option value="&quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif">Helvetica Neue</option><option value="Arial, sans-serif">Arial</option><option value="&quot;Avenir Next&quot;, Avenir, sans-serif">Avenir Next</option><option value="Futura, &quot;Century Gothic&quot;, sans-serif">Futura</option><option value="&quot;Gill Sans&quot;, &quot;Gill Sans MT&quot;, sans-serif">Gill Sans</option><option value="Verdana, sans-serif">Verdana</option></optgroup><optgroup label="欧文・セリフ"><option value="Georgia, serif">Georgia</option><option value="&quot;Times New Roman&quot;, Times, serif">Times New Roman</option><option value="Baskerville, &quot;Baskerville Old Face&quot;, serif">Baskerville</option><option value="Garamond, &quot;Cormorant Garamond&quot;, serif">Garamond</option><option value="Palatino, &quot;Palatino Linotype&quot;, serif">Palatino</option></optgroup><optgroup label="欧文・装飾／等幅"><option value="Impact, &quot;Arial Black&quot;, sans-serif">Impact（極太）</option><option value="&quot;Arial Black&quot;, Impact, sans-serif">Arial Black</option><option value="Copperplate, &quot;Copperplate Gothic Light&quot;, fantasy">Copperplate</option><option value="&quot;Brush Script MT&quot;, &quot;Segoe Script&quot;, cursive">Brush Script（筆記体）</option><option value="&quot;Comic Sans MS&quot;, cursive">Comic Sans（手書き）</option><option value="&quot;Courier New&quot;, Courier, monospace">Courier New</option><option value="Menlo, Consolas, &quot;DejaVu Sans Mono&quot;, monospace">Menlo / Consolas</option><option value="&quot;OCR A Extended&quot;, &quot;OCR A Std&quot;, monospace">OCR風等幅</option></optgroup></select></label>
+ </div>
+ <p id="generationHint" class="hint" role="status">生成条件を指定して比較できます。</p>
+</section>
+<section class="gallery-toolbar" aria-label="表示設定">
+ <div id="galleryTabs" class="tabs" role="group" aria-label="レシピの種類"><button data-group="all" aria-pressed="true">すべて</button><button data-group="sample" aria-pressed="false">サンプル</button><button data-group="generated" aria-pressed="false">生成結果</button><button data-group="favorite" aria-pressed="false">お気に入り</button></div>
+ <input id="gallerySearch" type="search" placeholder="レシピ・技法名を検索" aria-label="レシピ検索">
+ <div class="view-controls"><label>比較時刻<select id="previewTime"><option value="0">0秒</option><option value=".75" selected>0.75秒</option><option value="1.5">1.5秒</option></select></label><label>列数<select id="galleryColumns"><option value="1">1列</option><option value="2">2列</option><option value="3" selected>3列</option><option value="4">4列</option><option value="5">5列</option><option value="6">6列</option></select></label></div>
+</section>
+<div class="results-head"><p id="galleryCount" role="status"></p><p id="renderCount" role="status"></p></div>
+<div id="recipeGrid" class="recipe-grid"></div><p id="galleryEmpty" hidden>一致するレシピがありません。</p>
+<footer><span>Typography Lab · Composition Gallery</span><a href="./composition.html" target="_blank" rel="noopener">表現合成実験室で編集 ↗</a></footer>
+</main>
+<div hidden id="sourceControls"><input id="word"><input id="weight"><input id="size"><input id="ink" type="color"><input id="bg" type="color"><select id="font"><optgroup label="基本書体"><option value="sans-serif">ゴシック（標準）</option><option value="serif">明朝（標準）</option><option value="monospace">等幅（標準）</option><option value="system-ui, sans-serif">システムUI</option><option value="ui-rounded, &quot;Hiragino Maru Gothic ProN&quot;, &quot;Arial Rounded MT Bold&quot;, sans-serif">丸みのあるUI</option></optgroup><optgroup label="和文・ゴシック"><option value="&quot;Hiragino Sans&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, sans-serif">ヒラギノ角ゴ</option><option value="&quot;Yu Gothic&quot;, &quot;YuGothic&quot;, sans-serif">游ゴシック</option><option value="Meiryo, sans-serif">メイリオ</option><option value="&quot;Noto Sans JP&quot;, &quot;Noto Sans CJK JP&quot;, sans-serif">Noto Sans JP</option><option value="&quot;MS Gothic&quot;, monospace">MS ゴシック</option><option value="&quot;Hiragino Maru Gothic ProN&quot;, &quot;Hiragino Maru Gothic Pro&quot;, &quot;M PLUS Rounded 1c&quot;, sans-serif">ヒラギノ丸ゴ</option></optgroup><optgroup label="和文・明朝／手書き"><option value="&quot;Hiragino Mincho ProN&quot;, &quot;Hiragino Mincho Pro&quot;, serif">ヒラギノ明朝</option><option value="&quot;Yu Mincho&quot;, &quot;YuMincho&quot;, serif">游明朝</option><option value="&quot;Noto Serif JP&quot;, &quot;Noto Serif CJK JP&quot;, serif">Noto Serif JP</option><option value="&quot;MS Mincho&quot;, serif">MS 明朝</option><option value="&quot;YuKyokasho&quot;, &quot;Yu Kyokasho&quot;, &quot;UD Digi Kyokasho N-R&quot;, serif">教科書体</option><option value="&quot;Klee&quot;, &quot;Klee One&quot;, cursive">クレー（手書き）</option><option value="&quot;HGP行書体&quot;, &quot;HG行書体&quot;, &quot;YuKyokasho&quot;, cursive">行書体</option></optgroup><optgroup label="欧文・サンセリフ"><option value="&quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif">Helvetica Neue</option><option value="Arial, sans-serif">Arial</option><option value="&quot;Avenir Next&quot;, Avenir, sans-serif">Avenir Next</option><option value="Futura, &quot;Century Gothic&quot;, sans-serif">Futura</option><option value="&quot;Gill Sans&quot;, &quot;Gill Sans MT&quot;, sans-serif">Gill Sans</option><option value="Verdana, sans-serif">Verdana</option></optgroup><optgroup label="欧文・セリフ"><option value="Georgia, serif">Georgia</option><option value="&quot;Times New Roman&quot;, Times, serif">Times New Roman</option><option value="Baskerville, &quot;Baskerville Old Face&quot;, serif">Baskerville</option><option value="Garamond, &quot;Cormorant Garamond&quot;, serif">Garamond</option><option value="Palatino, &quot;Palatino Linotype&quot;, serif">Palatino</option></optgroup><optgroup label="欧文・装飾／等幅"><option value="Impact, &quot;Arial Black&quot;, sans-serif">Impact（極太）</option><option value="&quot;Arial Black&quot;, Impact, sans-serif">Arial Black</option><option value="Copperplate, &quot;Copperplate Gothic Light&quot;, fantasy">Copperplate</option><option value="&quot;Brush Script MT&quot;, &quot;Segoe Script&quot;, cursive">Brush Script（筆記体）</option><option value="&quot;Comic Sans MS&quot;, cursive">Comic Sans（手書き）</option><option value="&quot;Courier New&quot;, Courier, monospace">Courier New</option><option value="Menlo, Consolas, &quot;DejaVu Sans Mono&quot;, monospace">Menlo / Consolas</option><option value="&quot;OCR A Extended&quot;, &quot;OCR A Std&quot;, monospace">OCR風等幅</option></optgroup></select><div id="stage"><canvas id="canvas"></canvas></div></div>
+<div id="galleryNotice" role="status" aria-live="polite"></div>
+<!-- BEGIN TECHNIQUE SCRIPTS (generated) -->
+<script defer src="./js/registry.js"></script>
+<script defer src="./js/techniques/01-form.js"></script>
+<script defer src="./js/techniques/02-physics.js"></script>
+<script defer src="./js/techniques/03-time.js"></script>
+<script defer src="./js/techniques/04-generative.js"></script>
+<script defer src="./js/techniques/05-optics.js"></script>
+<script defer src="./js/techniques/06-space.js"></script>
+<script defer src="./js/techniques/07-relationship.js"></script>
+<script defer src="./js/techniques/08-interaction.js"></script>
+<script defer src="./js/techniques/09-material.js"></script>
+<script defer src="./js/techniques/10-typography.js"></script>
+<script defer src="./js/techniques/11-perception.js"></script>
+<script defer src="./js/techniques/12-information.js"></script>
+<script defer src="./js/techniques/13-reading.js"></script>
+<script defer src="./js/techniques/14-math-transform.js"></script>
+<script defer src="./js/techniques/15-print-drawing.js"></script>
+<script defer src="./js/techniques/16-city-architecture.js"></script>
+<script defer src="./js/techniques/17-landscape.js"></script>
+<script defer src="./js/techniques/18-biology.js"></script>
+<script defer src="./js/techniques/19-signal.js"></script>
+<script defer src="./js/techniques/20-time-memory.js"></script>
+<script defer src="./js/techniques/21-editorial.js"></script>
+<script defer src="./js/techniques/22-astronomy.js"></script>
+<script defer src="./js/techniques/23-materials-processing.js"></script>
+<script defer src="./js/techniques/24-film-stage.js"></script>
+<script defer src="./js/techniques/25-geometry-topology.js"></script>
+<script defer src="./js/techniques/26-geology.js"></script>
+<script defer src="./js/techniques/27-network-society.js"></script>
+<script defer src="./js/techniques/28-probability-statistics.js"></script>
+<script defer src="./js/techniques/29-wave-optics.js"></script>
+<script defer src="./js/techniques/30-crystal-structures.js"></script>
+<script defer src="./js/techniques/31-fluid-transport.js"></script>
+<script defer src="./js/techniques/32-electromagnetism.js"></script>
+<script defer src="./js/techniques/33-nonlinear-dynamics.js"></script>
+<script defer src="./js/techniques/34-cartographic-projections.js"></script>
+<script defer src="./js/techniques/35-mechanical-motion.js"></script>
+<script defer src="./js/techniques/36-ornament.js"></script>
+<script defer src="./js/techniques/37-parametric-surfaces.js"></script>
+<script defer src="./js/techniques/38-complex-maps.js"></script>
+<script defer src="./js/techniques/39-webgl2.js?v=1096a"></script>
+<!-- END TECHNIQUE SCRIPTS -->
+<script defer src="./js/palettes.js"></script>
+<script defer src="./js/renderer.js?v=composition1"></script>
+<script defer src="./js/composition-engine.js?v=1"></script>
+<script defer src="./js/composition-recipes.js?v=1"></script>
+<script defer src="./js/composition-source.js?v=1"></script>
+<script defer src="./js/composition-gallery.js?v=1"></script>
+</body></html>

@@ -1,0 +1,94 @@
+const blends=['normal','screen','add','multiply','difference','mask'];
+const opInfo=key=>compositionOperators.find(x=>x[0]===key);
+const baseStage=(tech=370,a=65,b=50)=>({op:'base',tech,a,b,strength:100,enabled:true,blend:'normal',time:'normal',speed:1,offset:0,mod:0});
+const stageEffect=(op,a=50,b=50,strength=70)=>({...baseStage(370,a,b),op,strength});
+const stageName=s=>s.op==='base'||s.op==='layer'?modes[s.tech][0]:opInfo(s.op)?.[1]||'演算';
+const preset=(name,tech,steps,extra={})=>({version:1,name,text:'認識のかたち',font:'sans-serif',weight:'700',size:100,ink:'#e8d6b0',bg:'#101820',seed:321,duration:4,time:'normal',stages:[baseStage(tech),...steps],...extra});
+const presets=[
+ preset('都市の記憶',370,[stageEffect('decay',78,62,65),stageEffect('aniso',42,70,85)]),
+ preset('認識的残響',30,[stageEffect('spectral',65,78,82),stageEffect('drift',40,60,50)]),
+ preset('光の堆積',0,[stageEffect('trail',60,74,82),stageEffect('bloom',65,70,80)]),
+ preset('流れる記号',3,[stageEffect('curl',65,58,80),stageEffect('chromatic',38,62,62)]),
+ preset('時間の結晶',5,[stageEffect('thinfilm',64,70,85),stageEffect('memory',40,70,40)],{time:'discrete'}),
+ preset('霧の中の認識',1010,[stageEffect('blur',50,42,50),stageEffect('absorb',45,60,75)]),
+ preset('二重の都市',370,[{...baseStage(370,38,85),op:'layer',blend:'screen',strength:65,time:'reverse',mod:25},stageEffect('bloom',50,68,63)]),
+ preset('光の窓',370,[{...baseStage(0,50,55),op:'layer',blend:'mask',strength:85,time:'pingpong'},stageEffect('fresnel',48,72,80)])
+];
+presets[0].stages[0].mod=24;
+const copy=x=>JSON.parse(JSON.stringify(x)),num=(v,d,min,max)=>typeof v==='number'&&Number.isFinite(v)?Math.min(max,Math.max(min,v)):d;
+const validHex=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v);
+function normalizeRecipe(raw,fontValues){
+ if(!raw||raw.version!==1||!Array.isArray(raw.stages)||raw.stages.length<1||raw.stages.length>8)throw Error('対応するレシピ形式ではありません');
+ const p=presets[0],r={version:1,name:typeof raw.name==='string'?raw.name.slice(0,80):p.name,text:typeof raw.text==='string'?Array.from(raw.text).slice(0,32).join(''):p.text,font:fontValues.includes(raw.font)?raw.font:p.font,weight:['400','700','900'].includes(raw.weight)?raw.weight:p.weight,size:num(raw.size,100,40,140),ink:validHex(raw.ink)?raw.ink:p.ink,bg:validHex(raw.bg)?raw.bg:p.bg,seed:Math.round(num(raw.seed,321,0,999999)),duration:[2,4,6,8].includes(raw.duration)?raw.duration:4,time:compositionTimeModes.includes(raw.time)?raw.time:'normal',stages:[]};
+ r.stages=raw.stages.map((s,i)=>{
+  if(!s||typeof s!=='object'||(i===0&&s.op!=='base')||(i>0&&s.op!=='layer'&&!opInfo(s.op)))throw Error('不明な演算です');
+  return {op:s.op,tech:Math.round(num(s.tech,370,0,modes.length-1)),a:num(s.a,50,0,100),b:num(s.b,50,0,100),strength:i?num(s.strength,75,0,100):100,enabled:i?s.enabled!==false:true,blend:blends.includes(s.blend)?s.blend:'normal',time:compositionTimeModes.includes(s.time)?s.time:'normal',speed:num(s.speed,1,0,2),offset:num(s.offset,0,-2,2),mod:num(s.mod,0,0,100)};
+ });return r;
+}
+const favoriteKey='typography-composition-recipes-v1';function getFavorites(){try{const a=JSON.parse(localStorage.getItem(favoriteKey)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x.name==='string'):[]}catch{return []}}
+
+
+// Seeded variation is independent of rendering, browser globals and storage.
+const compositionVariationModes=['all','operators','order','parameters'];
+const compositionCuratedBases=[0,1,3,5,10,14,18,30,31,36,40,47,49,59,62,71,72,80,108,112,115,136,147,171,200,205,257,280,298,369,370,366,375,379,385,391,418,720,780,840,1000,1008,1010,1034,1058,1063,1082,1086];
+function compositionRng(seed,index=0){
+ let state=(Math.trunc(seed)^(Math.imul(index+1,0x9e3779b9)))>>>0;
+ return ()=>{state=(state+0x6d2b79f5)>>>0;let x=state;x=Math.imul(x^x>>>15,x|1);x^=x+Math.imul(x^x>>>7,x|61);return ((x^x>>>14)>>>0)/4294967296};
+}
+function compositionShuffle(items,rng){let v=items.slice();for(let i=v.length-1;i>0;i--){let j=Math.floor(rng()*(i+1));[v[i],v[j]]=[v[j],v[i]]}return v}
+function compositionRecipeSignature(r){return JSON.stringify([r.text,r.font,r.weight,r.size,r.ink,r.bg,r.seed,r.duration,r.time,r.stages]);}
+function randomizeComposition(input,config,seed,index=0){
+ const r=copy(input),rng=compositionRng(seed,index),kind=compositionVariationModes.includes(config.kind)?config.kind:'all';
+ const int=(min,max)=>min+Math.floor(rng()*(max-min+1));
+ const pick=a=>a[int(0,a.length-1)];
+ const pool=compositionOperators.filter(o=>!config.family||o[2]===config.family);
+ if(!pool.length)throw Error('演算カテゴリが見つかりません');
+ if(kind==='all'){
+  if(config.base==='curated')r.stages[0].tech=pick(compositionCuratedBases.filter(i=>i<modes.length));
+  else if(config.base==='all')r.stages[0].tech=int(0,modes.length-1);
+  r.seed=int(0,999999);
+  if(config.colors==='random'&&Array.isArray(config.palettes)&&config.palettes.length){const p=pick(config.palettes);r.ink=p[1];r.bg=p[2]}
+ }
+ if(kind==='all'){
+  const count=Math.max(1,Math.min(7,pool.length,Math.round(Number(config.count)||3)));
+  const ids=compositionShuffle(pool,rng).slice(0,count);
+  r.stages=[r.stages[0],...ids.map(([id],j)=>{
+   const old=r.stages[j+1];return old&&old.op!=='layer'?{...old,op:id,enabled:true}:stageEffect(id);
+  })];
+ }
+ if(kind==='operators'){
+  // Change only effect identifiers; keep base, independent layers, order and each slot's settings.
+  let bag=compositionShuffle(pool,rng);
+  r.stages=r.stages.map((s,i)=>{
+   if(i===0||s.op==='layer')return s;
+   if(!bag.length)bag=compositionShuffle(pool,rng);
+   let at=bag.findIndex(o=>o[0]!==s.op);if(at<0)at=0;
+   return {...s,op:bag.splice(at,1)[0][0]};
+  });
+  if(!r.stages.some((s,i)=>i>0&&s.op!=='layer')&&r.stages.length<8)r.stages.push(stageEffect(pick(pool)[0]));
+ }
+ if(kind==='order'){
+  const steps=r.stages.slice(1);if(steps.length>1){
+   let order=compositionShuffle(steps,rng);
+   if(JSON.stringify(order)===JSON.stringify(steps))order=[...order.slice(1),order[0]];
+   r.stages=[r.stages[0],...order];
+  }
+ }
+ if(kind==='all'||kind==='parameters'){
+  r.stages=r.stages.map((s,i)=>({...s,a:int(12,88),b:int(12,88),strength:i?int(35,90):100,
+   mod:s.op==='base'||s.op==='layer'?int(0,45):s.mod,
+   speed:int(5,16)/10,offset:int(-5,5)/10,
+   time:kind==='all'&&rng()<.25?pick(compositionTimeModes):s.time}));
+ }
+ return r;
+}
+
+function compositionOrderPermutations(ref,rng){
+ // Build each distinct permutation exactly once; at most 7! = 5,040.
+ const src=ref.stages.slice(1),out=[],seen=new Set(),original=JSON.stringify(src);
+ function walk(rest,acc){
+  if(!rest.length){const k=JSON.stringify(acc);if(!seen.has(k)){seen.add(k);if(k!==original)out.push(acc)}return}
+  const used=new Set();for(let i=0;i<rest.length;i++){const key=JSON.stringify(rest[i]);if(used.has(key))continue;used.add(key);walk([...rest.slice(0,i),...rest.slice(i+1)],[...acc,rest[i]])}
+ }
+ walk(src,[]);return compositionShuffle(out,rng);
+}

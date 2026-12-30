@@ -1,36 +1,11 @@
 'use strict';
 const el=id=>document.getElementById(id), out=el('preview'), outCtx=out.getContext('2d'), FPS=12, WIDTH=720, HEIGHT=450;
-const timeLabels=['通常','逆行','往復','凍結','離散','緩急'], blends=['normal','screen','add','multiply','difference','mask'],blendLabels=['通常（被写体）','スクリーン','加算','乗算','差の絶対値','マスク'];
+const timeLabels=['通常','逆行','往復','凍結','離散','緩急'],blendLabels=['通常（被写体）','スクリーン','加算','乗算','差の絶対値','マスク'];
 const options=(node,rows)=>{node.replaceChildren(...rows.map(([v,n])=>{const o=document.createElement('option');o.value=v;o.textContent=n;return o}));};
 const optsTime=node=>options(node,compositionTimeModes.map((x,i)=>[x,timeLabels[i]]));
-const opInfo=key=>compositionOperators.find(x=>x[0]===key);
-const baseStage=(tech=370,a=65,b=50)=>({op:'base',tech,a,b,strength:100,enabled:true,blend:'normal',time:'normal',speed:1,offset:0,mod:0});
-const stageEffect=(op,a=50,b=50,strength=70)=>({...baseStage(370,a,b),op,strength});
-const stageName=s=>s.op==='base'||s.op==='layer'?modes[s.tech][0]:opInfo(s.op)?.[1]||'演算';
-const preset=(name,tech,steps,extra={})=>({version:1,name,text:'認識のかたち',font:'sans-serif',weight:'700',size:100,ink:'#e8d6b0',bg:'#101820',seed:321,duration:4,time:'normal',stages:[baseStage(tech),...steps],...extra});
-const presets=[
- preset('都市の記憶',370,[stageEffect('decay',78,62,65),stageEffect('aniso',42,70,85)]),
- preset('認識的残響',30,[stageEffect('spectral',65,78,82),stageEffect('drift',40,60,50)]),
- preset('光の堆積',0,[stageEffect('trail',60,74,82),stageEffect('bloom',65,70,80)]),
- preset('流れる記号',3,[stageEffect('curl',65,58,80),stageEffect('chromatic',38,62,62)]),
- preset('時間の結晶',5,[stageEffect('thinfilm',64,70,85),stageEffect('memory',40,70,40)],{time:'discrete'}),
- preset('霧の中の認識',1010,[stageEffect('blur',50,42,50),stageEffect('absorb',45,60,75)]),
- preset('二重の都市',370,[{...baseStage(370,38,85),op:'layer',blend:'screen',strength:65,time:'reverse',mod:25},stageEffect('bloom',50,68,63)]),
- preset('光の窓',370,[{...baseStage(0,50,55),op:'layer',blend:'mask',strength:85,time:'pingpong'},stageEffect('fresnel',48,72,80)])
-];
-presets[0].stages[0].mod=24;
-const copy=x=>JSON.parse(JSON.stringify(x)),num=(v,d,min,max)=>typeof v==='number'&&Number.isFinite(v)?Math.min(max,Math.max(min,v)):d;
-const validHex=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v);
 const fontValues=[...el('font').options].map(o=>o.value);
-function normalize(raw){
- if(!raw||raw.version!==1||!Array.isArray(raw.stages)||raw.stages.length<1||raw.stages.length>8)throw Error('対応するレシピ形式ではありません');
- const p=presets[0],r={version:1,name:typeof raw.name==='string'?raw.name.slice(0,80):p.name,text:typeof raw.text==='string'?Array.from(raw.text).slice(0,32).join(''):p.text,font:fontValues.includes(raw.font)?raw.font:p.font,weight:['400','700','900'].includes(raw.weight)?raw.weight:p.weight,size:num(raw.size,100,40,140),ink:validHex(raw.ink)?raw.ink:p.ink,bg:validHex(raw.bg)?raw.bg:p.bg,seed:Math.round(num(raw.seed,321,0,999999)),duration:[2,4,6,8].includes(raw.duration)?raw.duration:4,time:compositionTimeModes.includes(raw.time)?raw.time:'normal',stages:[]};
- r.stages=raw.stages.map((s,i)=>{
-  if(!s||typeof s!=='object'||(i===0&&s.op!=='base')||(i>0&&s.op!=='layer'&&!opInfo(s.op)))throw Error('不明な演算です');
-  return {op:s.op,tech:Math.round(num(s.tech,370,0,modes.length-1)),a:num(s.a,50,0,100),b:num(s.b,50,0,100),strength:i?num(s.strength,75,0,100):100,enabled:i?s.enabled!==false:true,blend:blends.includes(s.blend)?s.blend:'normal',time:compositionTimeModes.includes(s.time)?s.time:'normal',speed:num(s.speed,1,0,2),offset:num(s.offset,0,-2,2),mod:num(s.mod,0,0,100)};
- });return r;
-}
-let recipe=copy(presets[0]),selected=0,view=-1,tab='source',compPlaying=!matchMedia('(prefers-reduced-motion: reduce)').matches,exporting=false,cancelGif=false,frameIndex=-1,gpu=null,sourceKey='',timer=0,seekToken=0,seeking=false,noticeTimer=0,lastFrame=0,dragIndex=-1;
+const normalize=raw=>normalizeRecipe(raw,fontValues);
+let recipe=copy(presets[0]),selected=0,view=-1,tab='source',compPlaying=!matchMedia('(prefers-reduced-motion: reduce)').matches,exporting=false,cancelGif=false,frameIndex=-1,gpu=null,timer=0,seekToken=0,seeking=false,noticeTimer=0,lastFrame=0,dragIndex=-1;
 function notify(text){el('notice').textContent=text;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>el('notice').textContent='',3500)}
 function initRecipe(){
  try{
@@ -50,17 +25,8 @@ function syncFields(){
 }
 function syncPalette(){const v=recipe.ink+'|'+recipe.bg;el('palette').value=paletteRows.some(([,f,b])=>f+'|'+b===v)?v:'custom'}
 function setPlaying(p){compPlaying=p;el('playPause').textContent=p?'一時停止':'再生';lastFrame=performance.now()}
-function sourceDraw(s,clock){
- const key=JSON.stringify([recipe.text,recipe.font,recipe.weight,recipe.size,WIDTH,HEIGHT]);
- if(key!==sourceKey){sourceKey=key;dirty=true}
- if(W!==WIDTH||H!==HEIGHT||DPR!==1||canvas.width!==WIDTH){W=WIDTH;H=HEIGHT;DPR=1;canvas.width=W;canvas.height=H;ctx.setTransform(1,0,0,1,0,0);dirty=true}
- mode=s.tech;t=clock;seed=recipe.seed;
- const modulation=s.mod*.35*Math.sin(clock*2.2);
- values[mode]=[clamp(s.a+modulation,0,100),s.b];
- ctx.save();try{ctx.setTransform(1,0,0,1,0,0);render()}finally{ctx.restore()}
- return canvas;
-}
-function mapped(s,clock){let global=mapCompositionTime(clock,recipe.duration,recipe.time);return mapCompositionTime(global,recipe.duration,s.time,s.speed,s.offset)}
+function sourceDraw(s,clock){return renderCompositionSource(recipe,s,clock,WIDTH,HEIGHT)}
+function mapped(s,clock){return compositionMapped(recipe,s,clock)}
 function drawFrame(i,show=true){
  const clock=i/FPS,base=recipe.stages[0];const source=sourceDraw(base,mapped(base,clock));
  gpu.draw(source,recipe.stages.slice(1),s=>sourceDraw(s,mapped(s,clock)),recipe.bg,s=>mapped(s,clock),show?view:-1);
@@ -128,7 +94,6 @@ function saveBlob(blob,ext){const url=URL.createObjectURL(blob),a=document.creat
 el('saveRecipe').onclick=()=>saveBlob(new Blob([JSON.stringify(recipe,null,2)],{type:'application/json'}),'json');
 el('share').onclick=async()=>{const url=new URL(location.href);url.search='';url.hash=new URLSearchParams({recipe:JSON.stringify(recipe)}).toString();try{await navigator.clipboard.writeText(url.href);notify('共有URLをコピーしました')}catch{window.prompt('共有URLをコピーしてください',url.href)}};
 el('importButton').onclick=()=>el('importFile').click();el('importFile').onchange=async()=>{try{let f=el('importFile').files[0];if(!f)return;if(f.size>100000)throw Error('レシピが大きすぎます');loadRecipe(JSON.parse(await f.text()));notify('レシピを読み込みました')}catch(e){notify(e.message)}finally{el('importFile').value=''}};
-const favoriteKey='typography-composition-recipes-v1';function getFavorites(){try{const a=JSON.parse(localStorage.getItem(favoriteKey)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x.name==='string'):[]}catch{return []}}
 function updateFavorites(){options(el('favorites'),[['','お気に入りを選択'],...getFavorites().map((r,i)=>[i,r.name])])}
 el('saveLocal').onclick=()=>{try{let list=getFavorites();list.push(copy(recipe));localStorage.setItem(favoriteKey,JSON.stringify(list.slice(-40)));updateFavorites();notify('お気に入りに保存しました')}catch{notify('ブラウザの保存領域を利用できません')}};
 el('loadLocal').onclick=()=>{if(el('favorites').value==='')return;try{loadRecipe(getFavorites()[Number(el('favorites').value)])}catch(e){notify(e.message)}};
@@ -143,5 +108,18 @@ el('gif').onclick=async()=>{
   saveBlob(encoder.finish(),'gif');notify('GIFを保存しました')
  }catch(e){notify(e.message)}finally{view=oldView;exporting=false;lock.forEach((e,i)=>e.disabled=states[i]);el('gif').textContent='GIF 保存';await seek(oldFrame);setPlaying(wasPlaying)}
 };
+
+let beforeRandom=null;
+options(el('randomFamily'),[['','全30演算'],...[...new Set(compositionOperators.map(o=>o[2]))].map(c=>[c,c])]);
+function editorSeed(){return Math.max(0,Math.min(999999,Math.round(Number(el('randomSeed').value)||0)))}
+el('newRandomSeed').onclick=()=>{el('randomSeed').value=Math.floor(Math.random()*1000000)};
+function randomEditor(kind){
+ if(exporting)return;const next=randomizeComposition(recipe,{kind,count:Number(el('randomCount').value),family:el('randomFamily').value,base:el('randomBase').value},editorSeed());
+ if(compositionRecipeSignature(next)===compositionRecipeSignature(recipe)){notify('この構成では変更可能な順序がありません');return}
+ beforeRandom=copy(recipe);el('randomUndo').disabled=false;loadRecipe(next);notify('シード '+editorSeed()+' · '+({all:'一括生成',operators:'演算子変更',order:'順序変更',parameters:'パラメータ変更'}[kind]));
+}
+for(const [id,kind] of [['randomAll','all'],['randomOperators','operators'],['randomOrder','order'],['randomParams','parameters']])el(id).onclick=()=>randomEditor(kind);
+el('randomUndo').onclick=()=>{if(!beforeRandom)return;const previous=beforeRandom;beforeRandom=null;el('randomUndo').disabled=true;loadRecipe(previous);notify('ランダム生成前のレシピに戻しました')};
+el('galleryLink').addEventListener('click',()=>{el('galleryLink').href='./composition-gallery.html#'+new URLSearchParams({recipe:JSON.stringify(recipe)})});
 syncFields();switchTab('source');renderStack();updateFavorites();setPlaying(compPlaying);
 try{gpu=new CompositionGPU(WIDTH,HEIGHT);seek(0);requestAnimationFrame(tick)}catch(e){fail(e);el('renderStatus').textContent='WebGL2非対応 — 対応ブラウザで開いてください'}
