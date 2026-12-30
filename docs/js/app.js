@@ -111,7 +111,16 @@ function revealFullControl(){if(!isStageFull())return;stage.classList.remove('co
 function syncFullscreen(){const active=isStageFull();stage.classList.toggle('is-fullscreen',active);document.body.classList.toggle('canvas-fullscreen',active);fullBtn.setAttribute('aria-label',active?'全画面表示を終了':'全画面表示');fullBtn.title=active?'全画面表示を終了':'全画面表示';fullBtn.setAttribute('aria-pressed',String(active));clearTimeout(fullTimer);stage.classList.remove('controls-faded');if(active)revealFullControl();requestAnimationFrame(resize)}
 fullBtn.onclick=async()=>{if(isStageFull()){if(document.fullscreenElement===stage){try{await document.exitFullscreen()}catch(err){return}}else fullFallback=false;syncFullscreen();return}try{if(!stage.requestFullscreen)throw Error('unsupported');await stage.requestFullscreen()}catch(err){fullFallback=true}syncFullscreen()};
 document.addEventListener('fullscreenchange',syncFullscreen);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fullFallback){fullFallback=false;syncFullscreen();return}if(isStageFull())revealFullControl()});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&fullFallback){fullFallback=false;syncFullscreen();return}
+ if(!isStageFull()||e.defaultPrevented)return;
+ if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.target?.matches?.('input, textarea, select, [contenteditable="true"]')){
+  e.preventDefault();selectMode(mode+(e.key==='ArrowLeft'?-1:1));
+  // Keep an already-hidden toolbar hidden so keyboard browsing is screenshot-ready.
+  if(!stage.classList.contains('controls-faded'))revealFullControl();return;
+ }
+ revealFullControl();
+});
 for(const event of ['pointermove','pointerdown','touchstart']) stage.addEventListener(event,revealFullControl,{passive:true});
 fullBtn.addEventListener('focus',revealFullControl);
 const fullActions={fsPrev:'prev',fsNext:'next',fsRandom:'random',fsPlay:'play',fsRestart:'restart',fsExit:'fullscreenToggle'};
