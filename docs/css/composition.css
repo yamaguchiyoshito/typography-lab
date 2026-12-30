@@ -9,3 +9,54 @@ button.primary:hover:not(:disabled),button[aria-pressed=true]:hover:not(:disable
 @media(max-width:460px){.random-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.material-quick{grid-template-columns:1fr}.swatches button.swatch{width:35px;height:35px}}
 /* Keep the two inspection actions separate from the five stage-management actions. */
 .item-actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.item-actions button{width:100%;min-width:0;white-space:nowrap;padding:7px 2px}.item-actions .pick{grid-column:span 2}.item-actions .until{grid-column:span 3}.item-actions .pick,.item-actions .until{font-size:12px}
+
+/* Main composition editor: large live artwork, compact layer stack, on-demand picker. */
+.workspace{grid-template-columns:minmax(0,1fr) minmax(305px,355px);gap:18px;padding:16px clamp(14px,2vw,28px);max-width:1800px}
+.center{gap:10px}.preview-header{padding:0}.preview-header h1{font-size:clamp(21px,2.3vw,30px)}
+.preview-actions{flex-wrap:wrap}.preview-actions select{max-width:155px}.preview-actions button{font-size:12px}
+.preview-box{max-height:65vh;min-height:0;aspect-ratio:8/5}
+.preview-box canvas{height:100%;width:100%;object-fit:contain}
+.preview-box:fullscreen{max-height:none}
+.material-wrap{display:grid;grid-template-columns:minmax(160px,0.65fr) minmax(0,1.8fr);gap:10px;align-items:start}
+.sample-bar{display:flex;align-items:end;gap:5px;background:var(--panel);padding:10px;border:1px solid var(--line);border-radius:7px}
+.sample-bar label{flex:1;min-width:0}.sample-bar button{white-space:nowrap;font-size:12px}
+.material{padding:10px}.material-quick{grid-template-columns:minmax(130px,1fr) minmax(0,1.35fr);gap:10px}
+.material-details{margin-top:6px;padding-top:5px}
+.transport button{white-space:nowrap}.transport #playPause{min-width:94px}
+.stack{max-height:calc(100vh - 30px);padding:14px;overflow:auto}
+.stack-title h2{font-size:16px;margin:0}.stack-help{margin-top:5px;font-size:12px}
+#stackList{gap:7px;margin:12px 0}
+.stack-item{padding:5px;gap:5px;cursor:default;position:relative}
+.stage-row{display:flex;align-items:center;gap:5px}
+.stage-pick{display:flex;gap:8px;align-items:center;text-align:left;flex:1;min-width:0;border:0;background:transparent;padding:5px;min-height:46px}
+.stage-pick[aria-pressed=true]{color:var(--ink);background:transparent;border:0}
+.stage-pick[aria-pressed=true]:hover:not(:disabled){background:#e0e7dd;color:var(--ink)}
+.stage-number{flex:0 0 25px;width:25px;height:25px;display:grid;place-items:center;border-radius:5px;background:#dfe6db;color:#355b46;font-size:11px;font-weight:700}
+.stage-text{display:grid;min-width:0;gap:1px}.stage-text b{font-size:13px;overflow-wrap:anywhere}.stage-text small{font-size:10px;color:var(--muted);overflow-wrap:anywhere}
+.stage-toggle{font-size:10px;font-weight:700;padding:5px;min-width:39px}
+.stage-toggle[aria-pressed=true]{background:#e1eadf;color:#355b46;border-color:#a5b7a6}
+.stack-item.off{opacity:1}.stack-item.off .stage-text,.stack-item.off .stage-number{opacity:.55}
+.selected-actions.item-actions{grid-template-columns:repeat(4,minmax(0,1fr))}
+.selected-actions.item-actions .pick,.selected-actions.item-actions .until{grid-column:span 2;font-size:11px}
+.selected-actions button{min-height:31px}
+.add-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}.add-actions .add{margin:0;min-height:40px;font-weight:650;border-style:solid}
+.inspector-title{font-size:14px;line-height:1.4;margin-top:14px}
+#inspector label{margin-bottom:9px}.inspector-field input{min-height:26px;margin:0}
+.stage-more,.recipe-name-details{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.stage-more summary,.recipe-name-details summary{font-weight:600;font-size:12px;color:var(--accent);cursor:pointer}
+.stage-more[open] summary,.recipe-name-details[open] summary{margin-bottom:10px}
+.library#techPicker{position:fixed;inset:0;max-height:min(82vh,760px);width:min(860px,calc(100vw - 24px));max-width:none;margin:auto;padding:18px;overflow:auto;border:1px solid var(--line);box-shadow:0 20px 80px #0004}
+.library#techPicker::backdrop{background:#18251e80}
+.picker-head{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:14px}
+.picker-head h2{font-size:22px;margin:0 0 3px}.picker-head button{white-space:nowrap}
+.picker-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,.6fr) auto;gap:6px;align-items:start}
+.picker-filters input,.picker-filters select{margin:0}.picker-filters button{white-space:nowrap}
+#techList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:54vh;margin-top:10px;padding:2px}
+#techList .tech{display:grid;grid-template-columns:36px minmax(0,1fr);gap:2px 6px;background:#fff;border:1px solid var(--line);padding:9px;min-height:56px}
+#techList .tech span{grid-row:span 2;align-self:center}#techList .tech b{font-size:13px;font-weight:650}#techList .tech small{font-size:11px;color:var(--muted)}
+#techList .tech:hover{border-color:var(--accent);background:#edf2e9}
+.picker-empty{grid-column:1/-1;padding:22px;text-align:center}
+.random-actions button{min-height:50px}.random-actions strong{font-size:13px}
+@media(max-width:1120px){.workspace{grid-template-columns:minmax(0,1fr) 310px}.material-wrap{grid-template-columns:1fr}.material-quick{grid-template-columns:minmax(100px,1fr) minmax(0,1.4fr)}}
+@media(max-width:800px){.workspace{display:flex}.stack,.center{width:100%;max-height:none;position:static}.preview-box{max-height:none}.material-wrap{grid-template-columns:1fr}.picker-filters{grid-template-columns:1fr 1fr}.picker-filters input{grid-column:1/-1}.picker-head h2{font-size:18px}.library#techPicker{padding:12px}.preview-actions select{max-width:130px}.stack{overflow:visible}}
+@media(max-width:480px){.material-quick{grid-template-columns:1fr}.preview-actions{width:100%}.preview-actions select{flex:1}.preview-actions #fullscreen{flex:none}.sample-bar{padding:7px}.transport{gap:4px}.transport #playPause{min-width:auto}.transport input{min-width:90px}.transport output{font-size:11px}#techList{grid-template-columns:1fr}.picker-head{gap:6px}.random-actions strong{font-size:12px}}
