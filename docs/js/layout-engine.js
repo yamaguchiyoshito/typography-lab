@@ -75,8 +75,8 @@ function placementFit(l,r,top,bottom){
 }
 // The neutral glyph source can be drawn directly, without slicing. This keeps
 // punctuation, overhangs and anti-aliased glyph edges intact in layout studies.
-function drawNeutralArrangement(){
- const n=glyphs.length,a=values[mode][0]/100,b=values[mode][1]/100;
+function drawNeutralArrangement(a=values[mode][0]/100,b=values[mode][1]/100){
+ const n=glyphs.length;
  const placed=currentPlacements();
  let l=Infinity,r=-Infinity,top=Infinity,bottom=-Infinity;ctx.font=font(fs);
  for(const {g,p} of placed){if(p.skipNeutral)continue;const m=ctx.measureText(p.renderText??g.ch),w=Math.max(p.shapedWidth??g.w,m.width,fs*.25)*(.5+a)*p.sx/2,h=fs*(.5+a)*p.sy*.62,c=Math.abs(Math.cos(p.angle)),s=Math.abs(Math.sin(p.angle));l=Math.min(l,p.x-w*c-h*s);r=Math.max(r,p.x+w*c+h*s);top=Math.min(top,p.y-w*s-h*c);bottom=Math.max(bottom,p.y+w*s+h*c)}

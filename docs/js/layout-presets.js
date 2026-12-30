@@ -101,8 +101,13 @@ const orderedLayoutPresets=()=>[...recommendedLayoutIds.map(id=>layoutPresets.fi
 const recommendedTypographyIds=['original','optical-spacing','refined-air','compact-ink','word-spaces','kanji-kana','keyword-emphasis','scale-junction','particle-small','keyword-weight','script-weight','optical-baseline','ink-bottom','word-density','asymmetric-space','punctuation-fit','mixed-script','wide','tight','initial'];
 const advancedTypographyIds=typographyPresets.slice(typographyPresets.findIndex(r=>r[0]==='contour-kerning')).map(r=>r[0]);
 recommendedTypographyIds.push(...advancedTypographyIds);
+for(const [id,name,desc,,,axis] of metaGlyphSpecs){
+ const row=['meta-'+id,name,'字形構成',desc];
+ if(axis==='typography'){typographyPresets.push(row);recommendedTypographyIds.push(row[0])}
+ else{layoutPresets.push(row);recommendedLayoutIds.push(row[0])}
+}
 const isRecommendedTypography=id=>recommendedTypographyIds.includes(id);
-const isEditorialTypography=id=>isRecommendedTypography(id)&&!['original','wide','tight','initial'].includes(id);
+const isEditorialTypography=id=>!isMetaPreset(id)&&isRecommendedTypography(id)&&!['original','wide','tight','initial'].includes(id);
 const orderedTypographyPresets=()=>[...recommendedTypographyIds.map(id=>typographyPresets.find(row=>row[0]===id)),...typographyPresets.filter(row=>!isRecommendedTypography(row[0]))];
 const isAdvancedTypography=id=>advancedTypographyIds.includes(id);
 const verticalTypographyLayouts=['vertical','columns','editorial-cross','editorial-marginalia'];
@@ -111,7 +116,7 @@ const advancedSamples={'contour-kerning':'AVATAR かたち','script-boundary':'�
 const layoutApplicable=(id,text)=>!advancedLayoutIds.includes(id)||Array.from(text.trim()).length>=2;
 function typographyApplicable(id,text,layout){
  const ja=/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(text),latin=/[A-Za-z0-9]/.test(text),vertical=verticalTypographyLayouts.includes(layout);
- if(id==='original')return true;
+ if(id==='original'||isMetaPreset(id))return true;
  const strictlyVertical=['vertical','columns'].includes(layout),runless=['diagonal','split','editorial-arc','circle','spiral','arc','sine','orbit','constellation','corners','grid','snake'].includes(layout);
  if(['contour-kerning','script-boundary','proportional-kana','mixed-baseline','latin-shaping'].includes(id)&&(strictlyVertical||runless))return false;
  if(['mixed-script','script-boundary','mixed-baseline'].includes(id))return ja&&latin;
@@ -129,7 +134,7 @@ function nextPresetId(rows,id){const ids=rows===layoutPresets?recommendedLayoutI
 function fillPresetSelect(el,rows){
  const append=(parent,row)=>{const o=document.createElement('option');o.value=row[0];o.textContent=row[1];parent.append(o)};
  const layout=rows===layoutPresets,label=layout?'レイアウト':'文字組み';
- append(el,rows[0]);const curated=document.createElement('optgroup'),experimental=document.createElement('optgroup');curated.label='推奨'+label;experimental.label='実験的'+label+'（従来）';
- for(const row of (layout?orderedLayoutPresets():orderedTypographyPresets()).slice(1))append((layout?isRecommendedLayout:isRecommendedTypography)(row[0])?curated:experimental,row);
- el.append(curated,experimental);
+ append(el,rows[0]);const curated=document.createElement('optgroup'),experimental=document.createElement('optgroup'),meta=document.createElement('optgroup');meta.label='字形構成';curated.label='推奨'+label;experimental.label='実験的'+label+'（従来）';
+ for(const row of (layout?orderedLayoutPresets():orderedTypographyPresets()).slice(1))append(isMetaPreset(row[0])?meta:(layout?isRecommendedLayout:isRecommendedTypography)(row[0])?curated:experimental,row);
+ el.append(curated,meta,experimental);
 }
