@@ -47,7 +47,14 @@ function editorialPlan(id){
   for(let k=start;k<result.length;k++){const p=result[k].p,dx=p.x-opts.x,dy=p.y-opts.y;p.x=opts.x+dx*Math.cos(angle)-dy*Math.sin(angle);p.y=opts.y+dx*Math.sin(angle)+dy*Math.cos(angle);p.angle=angle;p.runId=undefined;}
  }
  if(typeof formatLayoutSpecs!=='undefined'&&formatLayoutSpecs.has(id)){
-  const {id:medium,plan:[count,x,y,budget,em,align]}=formatLayoutSpecs.get(id),lines=splitAt(all,count);
+  const {id:medium,plan}=formatLayoutSpecs.get(id);
+  if(plan.runs){
+   const groups=splitAt(all,plan.runs.length);
+   groups.forEach((ids,i)=>{const r=plan.runs[i],o={x:r.x*W,y:r.y*H,w:r.w*(r.vertical?H:W),em:r.em*M,align:r.align,vertical:!!r.vertical,gap:.025};
+    if(r.justify)justified(ids,o.x,o.y,o.w,o.em);else if(r.angle)rotateRun(ids,o,r.angle);else run(ids,o)
+   });return result
+  }
+  const [count,x,y,budget,em,align]=plan,lines=splitAt(all,count);
   lines.forEach((ids,j)=>{const yy=H*(y+(j-(lines.length-1)/2)*Math.min(.24,.78/count));let xx=x,aa=align;if(medium==='spread'&&count===2){xx=j===0?.10:.90;aa=j===0?'left':'right'}run(ids,{x:W*xx,y:yy,w:W*budget,em:M*em,align:aa,gap:.025})});return result
  }
  switch(id){

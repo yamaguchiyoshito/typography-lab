@@ -136,6 +136,15 @@ function fillPresetSelect(el,rows){
  const append=(parent,row)=>{const o=document.createElement('option');o.value=row[0];o.textContent=row[1];parent.append(o)};
  const layout=rows===layoutPresets,label=layout?'レイアウト':'文字組み';
  append(el,rows[0]);const curated=document.createElement('optgroup'),experimental=document.createElement('optgroup'),meta=document.createElement('optgroup');meta.label='字形構成';curated.label='推奨'+label;experimental.label='実験的'+label+'（従来）';
- for(const row of (layout?orderedLayoutPresets():orderedTypographyPresets()).slice(1))append(isMetaPreset(row[0])?meta:(layout?isRecommendedLayout:isRecommendedTypography)(row[0])?curated:experimental,row);
- el.append(curated,meta,experimental);
+ const mediaGroups=new Map();
+ for(const row of (layout?orderedLayoutPresets():orderedTypographyPresets()).slice(1)){
+  if(layout&&row[0]==='format-auto'){append(el,row);continue}
+  if(layout&&typeof formatLayoutSpecs!=='undefined'&&formatLayoutSpecs.has(row[0])){
+   const id=formatLayoutSpecs.get(row[0]).id;
+   if(!mediaGroups.has(id)){const group=document.createElement('optgroup');group.label='媒体 · '+formatById.get(id)[1];mediaGroups.set(id,group)}
+   append(mediaGroups.get(id),row);continue
+  }
+  append(isMetaPreset(row[0])?meta:(layout?isRecommendedLayout:isRecommendedTypography)(row[0])?curated:experimental,row);
+ }
+ el.append(curated,meta,...mediaGroups.values(),experimental);
 }
