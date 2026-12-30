@@ -27,19 +27,45 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await p.click('#close');await p.click('#next');await p.waitForTimeout(800);assert.deepEqual(await p.evaluate(()=>[current.state.ink,current.state.bg]),artPalette);
  await p.click('#settings');await p.click('[data-music-text=album]');await p.waitForFunction(()=>current.state.text==='Album One');
  await p.click('[data-music-preset=fusion]');await p.waitForFunction(()=>musicTimeDriven&&current.state.time===10);
- assert.equal(await p.locator('#next').isDisabled(),true);
- const initial=await p.evaluate(()=>({a:current.state.a,b:current.state.b,size:current.state.size,tech:current.state.tech}));
- await p.click('#close');await p.click('#play');song={...song,position:78};
- await p.waitForFunction(()=>current.state.time===78);assert.equal(await p.evaluate(()=>current.state.tech),initial.tech);assert.notEqual(await p.evaluate(()=>current.state.size),initial.size);
- song={...song,state:'paused',position:78};await p.waitForFunction(()=>document.querySelector('#musicStatus').textContent.includes('一時停止'));
- const frozen=await p.evaluate(()=>JSON.stringify(current.state));await p.waitForTimeout(1400);assert.equal(await p.evaluate(()=>JSON.stringify(current.state)),frozen);
- // Seek backwards, resume, and ensure deterministic position mapping.
- song={...song,state:'playing',position:10};await p.waitForFunction(()=>current.state.time===10);assert.equal(await p.evaluate(()=>current.state.size),initial.size);
+ assert.equal(await p.locator('#next').isDisabled(),false);
+ // Use font-only randomization to isolate the musical parameter envelope.
+ await p.evaluate(()=>{selectAxes(['font']);settings.motion=true;refreshUI();changeSettings()});
+ await p.click('#close');
+ const initial=await p.evaluate(()=>({a:current.state.a,b:current.state.b,size:current.state.size,tech:current.state.tech,font:current.state.font}));
+ await p.click('#next');await p.waitForFunction(old=>current.state.font!==old,initial.font);
+ assert.equal(await p.evaluate(()=>current.state.time),10);
+ assert.equal(await p.locator('#prev').isDisabled(),false);
+ await p.click('#prev');await p.waitForFunction(old=>current.state.font===old,initial.font);
+ await p.click('#next');await p.waitForFunction(old=>current.state.font!==old,initial.font);
+ await p.click('#play');song={...song,position:78};
+ await p.waitForFunction(()=>current.state.time===78);
+ assert.equal(await p.evaluate(()=>current.state.tech),initial.tech);assert.notEqual(await p.evaluate(()=>current.state.size),initial.size);
+ assert.deepEqual(await p.evaluate(()=>[current.state.ink,current.state.bg]),artPalette);
+ // Consecutive music ticks must not reset the artwork switching deadline.
+ const startHistory=await p.evaluate(()=>history.length);
+ for(const position of [79,80,81,82]){song={...song,position};await p.waitForTimeout(850)}
+ await p.waitForFunction(n=>history.length>n,startHistory);
+ song={...song,state:'paused',position:82};await p.waitForFunction(()=>document.querySelector('#musicStatus').textContent.includes('一時停止'));
+ const pausedStart=await p.evaluate(()=>history.length);
+ await p.waitForFunction(n=>history.length>n,pausedStart,{timeout:8000});
+ assert.equal(await p.evaluate(()=>current.state.time),82);
+ // Seek backwards and ensure deterministic non-cumulative position mapping.
+ song={...song,state:'playing',position:10};await p.waitForFunction(()=>current.state.time===10);
+ assert.equal(await p.evaluate(()=>current.state.size),initial.size);
  await p.mouse.move(500,720);await p.click('#play');song={...song,position:50};await p.waitForTimeout(1800);assert.equal(await p.evaluate(()=>current.state.time),10);
- await p.click('#settings');available=false;song={...song,id:'2',title:'Next',album:'Album Two',position:0};
+ // Time Flow (without cover) retains 0.2-second next/previous and automatic
+ // switching despite constantly changing bridge playback positions.
+ await p.click('#settings');await p.click('[data-music-preset=time]');await p.waitForFunction(()=>current.state.time===50);
+ await p.click('[data-duration="0.2"]');await p.click('#close');
+ await p.click('#play');const fastStart=await p.evaluate(()=>history.length);song={...song,position:51};
+ await p.waitForFunction(n=>history.length>=n+3,fastStart,{timeout:10000});
+ await p.waitForFunction(()=>current.state.time===51);
+ await p.mouse.move(500,720);await p.click('#play');
+ await p.click('#settings');await p.click('[data-music-preset=fusion]');
+ available=false;song={...song,id:'2',title:'Next',album:'Album Two',position:0};
  await p.waitForFunction(()=>current.state.text==='Album Two'&&document.querySelector('#musicArtStatus').textContent.includes('取得できません'));
  await p.locator('#musicArtFile').setInputFiles({name:'local.png',mimeType:'image/png',buffer:Buffer.from(artData,'base64')});
  await p.waitForFunction(()=>document.querySelector('#musicArtStatus').textContent==='ジャケット解析済み'&&current.state.bg!=='#161b19');
  await p.click('#sourceManual');assert.equal(await p.evaluate(()=>musicTimeDriven),false);assert.equal(await p.locator('#next').isDisabled(),false);
- assert.deepEqual(errors,[]);console.log('Album Art / Time Flow: opt-in artwork, palette, structure, album text, playback/seek/pause, missing cover and local upload passed');
+ assert.deepEqual(errors,[]);console.log('Album Art / Time Flow: opt-in artwork, palette, structure, album text, simultaneous random/time, seek/pause, 0.2s, missing cover and local upload passed');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

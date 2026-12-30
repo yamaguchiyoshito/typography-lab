@@ -36,6 +36,7 @@
    for(const b of document.querySelectorAll('[data-music-envelope]'))b.setAttribute('aria-pressed',String(b.dataset.musicEnvelope===envelope));
    artOptions.hidden=!wantsArt();timeOptions.hidden=!wantsTime();
    musicTimeDriven=wantsTime();
+   musicTimeTransform=s=>wantsTime()&&validTime(latest)?TheaterMusicVisuals.timeState(s,latest.position,latest.duration,envelope,settings.motion):s;
    musicArtworkTransform=s=>{
      if(!wantsArt()||!profile)return s;
      const result={...s,...TheaterMusicVisuals.palette(profile,paletteStyle)};
@@ -93,6 +94,23 @@
    byId('musicTimeStatus').textContent=validTime(data)?fmt(data.position)+' / '+fmt(data.duration):'再生位置なし · 連携v2を確認';
    byId('musicPhase').textContent=validTime(data)?TheaterMusicVisuals.envelope(data.position,data.duration,envelope).phase:'';
  }
+ // A music tick only refreshes the current work if the renderer has spare
+ // capacity. It never resets the artwork deadline, clears the history, or
+ // cancels the next prefetched artwork. Fast sequences use the latest envelope
+ // at each cut instead.
+ async function refreshTime(data,token,positionTick){
+   if(!playing||exporting||!current||advanceBusy||motionBusy||transition||workerBusy||queue.length||performance.now()+100>=deadline)return;
+   const entry=current,raw=entry.rawState??{...entry.state},state=musicTransform(raw),g=epoch,version=updateVersion;
+   if(JSON.stringify(state)===JSON.stringify(entry.state)){lastTime=positionTick;return}
+   motionBusy=true;
+   try{
+     const bitmap=await requestRender(state,0,false,g);
+     if(!selected||!wantsTime()||!playing||exporting||session!==token||current!==entry||g!==epoch||version!==updateVersion){bitmap.close();return}
+     if(settings.duration<=.75&&Math.abs(averageLuma(bitmap)-averageLuma(entry.bitmap))>=46){bitmap.close();return}
+     entry.bitmap.close();entry.bitmap=bitmap;entry.state=state;entry.rawState=raw;
+     lastTime=positionTick;paint(performance.now());syncState();syncTheaterUrl();
+   }catch{}finally{motionBusy=false}
+ }
  async function applyTrack(data,token){
    if(!current||exporting||!selected||token!==session||musicTextPending)return;
    const title=truncate(textSource==='album'?(data.album||data.title):data.title,32),artist=truncate(data.artist,64);
@@ -101,16 +119,15 @@
    const sourceChanged=current.state.text!==title||current.state.subtitle!==artist;
    const positionTick=validTime(data)?Math.floor(data.position*2):-1;
    const timeUpdate=wantsTime()&&playing&&data.state==='playing'&&validTime(data)&&positionTick!==lastTime;
-   if(!newTrack&&!sourceChanged&&!dirty&&!timeUpdate)return;
-   if(!visualBase||newTrack)visualBase={...current.state,
-     ...(wantsTime()&&visualBase?Object.fromEntries(['a','b','size','bgStrength','time'].map(k=>[k,visualBase[k]])):{}),
+   if(!newTrack&&!sourceChanged&&!dirty){if(timeUpdate)await refreshTime(data,token,positionTick);return}
+   const underlying=current.rawState??current.state;
+   if(!visualBase||newTrack)visualBase={...underlying,
      ...(wantsArt()&&visualBase?{ink:visualBase.ink,bg:visualBase.bg,layout:visualBase.layout}:{})};
    // Track mode has exactly the old behavior: no unnecessary render.
    if(preset==='track'&&newTrack&&!sourceChanged&&trackKey===null){trackKey=key;dirty=false;return}
-   let state={...(wantsTime()?visualBase:current.state),text:title,subtitle:artist};
-   if(wantsArt()&&!profile&&visualBase)state={...state,ink:visualBase.ink,bg:visualBase.bg,layout:visualBase.layout};
-   state=musicArtworkTransform(state);
-   if(wantsTime()&&validTime(data))state=TheaterMusicVisuals.timeState(state,data.position,data.duration,envelope,settings.motion);
+   let rawState={...(current.rawState??current.state),text:title,subtitle:artist};
+   if(wantsArt()&&!profile&&visualBase)rawState={...rawState,ink:visualBase.ink,bg:visualBase.bg,layout:visualBase.layout};
+   const state=musicTransform(rawState);
    if(!newTrack&&!sourceChanged&&JSON.stringify(state)===JSON.stringify(current.state)){dirty=false;lastTime=positionTick;return}
    const version=++updateVersion;
    dirty=false;musicTextPending=true;clearTimeout(textTimer);discardPrefetch();
@@ -118,10 +135,10 @@
      const bitmap=await requestRender(state,0,true);
      if(!selected||session!==token||version!==updateVersion){bitmap.close();return}
      byId('word').value=title;byId('subtitle').value=artist;
-     const entry={state,bitmap};
+     const entry={state,rawState,bitmap};
      if(newTrack||sourceChanged){
        const previous=new Set(history);if(transition?.from)previous.add(transition.from);
-       history=[entry];cursor=0;anchor={...state};sequence=0;display(entry,false);
+       history=[entry];cursor=0;anchor={...rawState};sequence=0;display(entry,false);
        previous.forEach(e=>{if(e!==entry)e.bitmap?.close()});
      }else{
        const previous=current;
@@ -167,7 +184,7 @@
    }
  }
  function selectMusic(enabled){
-   stopPolling();selected=enabled;trackKey=null;latest=null;visualBase=null;lastTime=-1;dirty=true;clearArtwork();artKey=null;
+   stopPolling();selected=enabled;if(current)delete current.rawState;trackKey=null;latest=null;visualBase=null;lastTime=-1;dirty=true;clearArtwork();artKey=null;
    manual.setAttribute('aria-pressed',String(!enabled));
    music.setAttribute('aria-pressed',String(enabled));
    info.hidden=!enabled;meta.hidden=true;
@@ -178,7 +195,7 @@
  }
  function choosePreset(value){
    if(value===preset)return;
-   cancelUpdate();visualBase=current?{...current.state}:null;preset=value;dirty=true;lastTime=-1;
+   cancelUpdate();visualBase=current?{...(current.rawState??current.state)}:null;preset=value;dirty=true;lastTime=-1;
    if(!wantsArt()){artController?.abort();artController=null;artRevision++;artAttempt=null}
    refreshControls();discardPrefetch();resetClock();prefetch();
    if(latest&&wantsArt())fetchArtwork(latest,session);
