@@ -16,7 +16,7 @@
    const token=localFontToken(family);
    if(!token||!current||exporting||musicTextPending||busy)return;
    busy=true;fontUpdating=true;discardPrefetch();
-   const rawState={...(musicTimeDriven?(current.rawState??current.state):current.state),font:token};
+   const rawState={...((musicTimeDriven||audioBgModeActive)?(current.rawState??current.state):current.state),font:token};
    const state=musicTransform(rawState),g=epoch,previous=current;
    try{
      const bitmap=await requestRender(state,0,true,g);

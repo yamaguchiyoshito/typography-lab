@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Typography Theater</title><link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./css/theater.css?v=music5"></head>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Typography Theater</title><link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./css/theater.css?v=musicbg1"></head>
 <body><main id="theater" class="theater" aria-label="Typography Theater">
 <canvas id="screen" aria-label="再生中の文字表現"></canvas>
 <header class="theater-head"><a href="./index.html">Typography Lab<span>.</span></a><span>THEATER</span><a id="edit" href="./lab.html" target="_blank" rel="noopener" aria-label="実験室で開く" title="実験室で開く"></a></header>
@@ -59,6 +59,13 @@
    <label>主題<input id="word" maxlength="32" value="More For Me, More For You"></label>
    <label>副題<input id="subtitle" maxlength="64" placeholder="任意"></label>
  </section>
+ <section class="settings-section audio-background">
+   <div class="section-heading"><h2>音響背景</h2><span id="audioBgStatus" class="axis-count" role="status">未接続</span></div>
+   <div class="segmented" role="group" aria-label="音声入力"><button type="button" id="audioSystem">システム音声</button><button type="button" id="audioMic">マイク</button><button type="button" id="audioStop" disabled>解除</button></div>
+   <div class="audio-meter" aria-hidden="true"><span id="audioMeter"></span></div>
+   <p id="audioBgDetail" class="detail">音声を保存・送信せず、音の強さと周波数で背景を描画します。未接続時はサンプルです。</p>
+   <div id="audioPatterns" class="audio-patterns" role="group" aria-label="音響背景パターン"></div>
+ </section>
  <section class="settings-section local-fonts">
    <div class="section-heading"><h2>フォント</h2><span id="activeFont" class="axis-count"></span></div>
    <div class="segmented font-pool" role="group" aria-label="ランダム送りのフォント範囲"><button type="button" data-font-pool="standard" aria-pressed="true">標準</button><button type="button" data-font-pool="local" aria-pressed="false">Macのフォント</button><button type="button" data-font-pool="both" aria-pressed="false">両方</button></div>
@@ -99,4 +106,4 @@
 </aside>
 <aside id="favoritesPanel" class="panel" hidden aria-label="お気に入り一覧"><div class="panel-head"><h1>お気に入り</h1><button id="closeFavorites" aria-label="お気に入りを閉じる"></button></div><div id="favoriteList" class="panel-content"></div></aside>
 </main><iframe id="renderer" title="文字表現描画エンジン" aria-hidden="true" tabindex="-1"></iframe>
-<script defer src="./js/gif.js?v=format1"></script><script defer src="./js/local-font-family.js?v=1"></script><script defer src="./js/theater.js?v=music5"></script><script defer src="./js/theater-fonts.js?v=1"></script><script defer src="./js/theater-music-visuals.js?v=music5"></script><script defer src="./js/theater-music.js?v=music5"></script></body></html>
+<script defer src="./js/gif.js?v=format1"></script><script defer src="./js/local-font-family.js?v=1"></script><script defer src="./js/music-backgrounds.js?v=1"></script><script defer src="./js/theater.js?v=musicbg1"></script><script defer src="./js/theater-fonts.js?v=musicbg1"></script><script defer src="./js/theater-music-visuals.js?v=music5"></script><script defer src="./js/theater-music.js?v=musicbg1"></script><script defer src="./js/theater-audio-background.js?v=1"></script></body></html>

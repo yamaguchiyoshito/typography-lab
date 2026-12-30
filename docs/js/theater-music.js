@@ -134,7 +134,7 @@
  // cancels the next prefetched artwork. Fast sequences use the latest envelope
  // at each cut instead.
  async function refreshTime(data,token,positionTick){
-   if(!playing||exporting||fontUpdating||!current||advanceBusy||motionBusy||transition||workerBusy||queue.length||performance.now()+100>=deadline)return;
+   if(!playing||exporting||fontUpdating||audioBgUpdating||!current||advanceBusy||motionBusy||transition||workerBusy||queue.length||performance.now()+100>=deadline)return;
    const entry=current,raw=entry.rawState??{...entry.state},state=musicTransform(raw),g=epoch,version=updateVersion;
    if(JSON.stringify(state)===JSON.stringify(entry.state)){lastTime=positionTick;return}
    motionBusy=true;
@@ -147,7 +147,7 @@
    }catch{}finally{motionBusy=false}
  }
  async function applyTrack(data,token){
-   if(!current||exporting||!selected||token!==session||musicTextPending||fontUpdating)return;
+   if(!current||exporting||!selected||token!==session||musicTextPending||fontUpdating||audioBgUpdating)return;
    const title=truncate(textSource==='album'?(data.album||data.title):data.title,32),artist=truncate(data.artist,64);
    if(!title)return;
    const key=trackIdentity(data),newTrack=key!==trackKey;

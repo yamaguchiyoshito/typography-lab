@@ -108,3 +108,9 @@
 .local-font-row:hover{background:#ffffff0b}
 .font-manual{font-size:11px;color:#aeb8af}.font-manual summary{cursor:pointer}
 .font-manual-row{display:flex;gap:6px;margin-top:6px}.font-manual-row input{min-width:0;flex:1}.font-manual-row button{white-space:nowrap}
+
+.audio-patterns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px}
+.audio-patterns button{min-width:0;font:inherit;font-size:12px;line-height:1.35;padding:9px 4px;border:1px solid var(--line,#414441);border-radius:7px;background:transparent;color:inherit;cursor:pointer}
+.audio-patterns button[aria-pressed=true]{background:#e7e4d9;color:#171a18;border-color:#e7e4d9}
+.audio-meter{height:3px;border-radius:4px;background:#ffffff18;overflow:hidden;margin-top:10px}
+.audio-meter span{display:block;width:0;height:100%;background:#b9c9ae;transition:width .12s linear}
