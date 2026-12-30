@@ -30,7 +30,7 @@ function normalize(raw){
   return {op:s.op,tech:Math.round(num(s.tech,370,0,modes.length-1)),a:num(s.a,50,0,100),b:num(s.b,50,0,100),strength:i?num(s.strength,75,0,100):100,enabled:i?s.enabled!==false:true,blend:blends.includes(s.blend)?s.blend:'normal',time:compositionTimeModes.includes(s.time)?s.time:'normal',speed:num(s.speed,1,0,2),offset:num(s.offset,0,-2,2),mod:num(s.mod,0,0,100)};
  });return r;
 }
-let recipe=copy(presets[0]),selected=0,view=-1,tab='source',playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,exporting=false,cancelGif=false,frameIndex=-1,gpu=null,sourceKey='',timer=0,seekToken=0,seeking=false,noticeTimer=0,lastFrame=0,dragIndex=-1;
+let recipe=copy(presets[0]),selected=0,view=-1,tab='source',compPlaying=!matchMedia('(prefers-reduced-motion: reduce)').matches,exporting=false,cancelGif=false,frameIndex=-1,gpu=null,sourceKey='',timer=0,seekToken=0,seeking=false,noticeTimer=0,lastFrame=0,dragIndex=-1;
 function notify(text){el('notice').textContent=text;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>el('notice').textContent='',3500)}
 function initRecipe(){
  try{
@@ -49,7 +49,7 @@ function syncFields(){
  el('recipeTitle').textContent=recipe.name||'無題のレシピ';syncPalette();el('scrub').max=recipe.duration*FPS-1;el('previewLabel').textContent='合成結果';
 }
 function syncPalette(){const v=recipe.ink+'|'+recipe.bg;el('palette').value=paletteRows.some(([,f,b])=>f+'|'+b===v)?v:'custom'}
-function setPlaying(p){playing=p;el('playPause').textContent=p?'一時停止':'再生';lastFrame=performance.now()}
+function setPlaying(p){compPlaying=p;el('playPause').textContent=p?'一時停止':'再生';lastFrame=performance.now()}
 function sourceDraw(s,clock){
  const key=JSON.stringify([recipe.text,recipe.font,recipe.weight,recipe.size,WIDTH,HEIGHT]);
  if(key!==sourceKey){sourceKey=key;dirty=true}
@@ -66,7 +66,7 @@ function drawFrame(i,show=true){
  gpu.draw(source,recipe.stages.slice(1),s=>sourceDraw(s,mapped(s,clock)),recipe.bg,s=>mapped(s,clock),show?view:-1);
  frameIndex=i;if(show)present();
 }
-function present(){gpu.present(view);outCtx.drawImage(gpu.canvas,0,0,out.width,out.height);el('scrub').value=Math.max(0,frameIndex);el('timeLabel').textContent=(Math.max(0,frameIndex)/FPS).toFixed(2)+' / '+recipe.duration.toFixed(2)+'s';el('renderStatus').textContent=playing?'LIVE':'PAUSED'}
+function present(){gpu.present(view);outCtx.drawImage(gpu.canvas,0,0,out.width,out.height);el('scrub').value=Math.max(0,frameIndex);el('timeLabel').textContent=(Math.max(0,frameIndex)/FPS).toFixed(2)+' / '+recipe.duration.toFixed(2)+'s';el('renderStatus').textContent=compPlaying?'LIVE':'PAUSED'}
 const nextTask=()=>new Promise(r=>setTimeout(r,0));
 function fail(e){setPlaying(false);el('renderStatus').textContent='描画エラー';notify(e.message);console.error(e)}
 async function seek(i){
@@ -76,7 +76,7 @@ async function seek(i){
  catch(e){fail(e)}finally{if(token===seekToken)seeking=false}
 }
 function invalidate(reset=false){clearTimeout(timer);seekToken++;seeking=true;const i=reset?0:Math.max(0,frameIndex);timer=setTimeout(()=>seek(i),55)}
-function tick(now){requestAnimationFrame(tick);if(!gpu||seeking||exporting||!playing||now-lastFrame<1000/FPS)return;lastFrame=now;try{let n=frameIndex+1;if(n>=recipe.duration*FPS||n===0){gpu.reset();n=0}drawFrame(n)}catch(e){fail(e)}}
+function tick(now){requestAnimationFrame(tick);if(!gpu||seeking||exporting||!compPlaying||now-lastFrame<1000/FPS)return;lastFrame=now;try{let n=frameIndex+1;if(n>=recipe.duration*FPS||n===0){gpu.reset();n=0}drawFrame(n)}catch(e){fail(e)}}
 function renderLibrary(){
  const isSource=tab==='source',cat=el('category').value,q=el('searchTech').value.trim().toLowerCase();
  const rows=isSource?modes.map((m,i)=>({id:i,name:m[0],category:m[1],text:[i+1,...m].join(' ')})):compositionOperators.map((o,i)=>({id:o[0],name:o[1],category:o[2],text:o.join(' ')}));
@@ -120,7 +120,7 @@ el('palette').onchange=()=>{if(el('palette').value==='custom')return;[recipe.ink
 el('sourceTab').onclick=()=>switchTab('source');el('effectTab').onclick=()=>switchTab('effect');el('category').onchange=renderLibrary;el('searchTech').oninput=renderLibrary;
 el('addEffect').onclick=()=>{switchTab('effect');addStage(stageEffect('wave'))};el('addLayer').onclick=()=>{switchTab('source');addStage({...baseStage(370),op:'layer',blend:'screen',strength:60})};
 el('viewStage').onchange=()=>{view=Number(el('viewStage').value);el('previewLabel').textContent=view<0?'合成結果':(view+1)+'段目の中間結果';if(gpu&&!seeking&&frameIndex>=0)present()};
-el('playPause').onclick=()=>{setPlaying(!playing);if(!playing&&!seeking)present()};el('rewind').onclick=()=>{setPlaying(false);seek(0)};el('scrub').oninput=()=>{setPlaying(false);seek(Number(el('scrub').value))};
+el('playPause').onclick=()=>{setPlaying(!compPlaying);if(!compPlaying&&!seeking)present()};el('rewind').onclick=()=>{setPlaying(false);seek(0)};el('scrub').oninput=()=>{setPlaying(false);seek(Number(el('scrub').value))};
 el('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await el('previewBox').requestFullscreen()}catch(e){notify('全画面を利用できません')}};
 function loadRecipe(r){recipe=normalize(r);selected=0;view=-1;syncFields();renderStack();invalidate(true)}
 el('loadPreset').onclick=()=>loadRecipe(presets[Number(el('presets').value)]);
@@ -136,12 +136,12 @@ el('deleteLocal').onclick=()=>{if(el('favorites').value==='')return;try{let list
 el('png').onclick=()=>{if(!gpu||seeking||frameIndex<0){notify('描画完了後に保存できます');return}out.toBlob(b=>{if(b)saveBlob(b,'png')},'image/png')};
 el('gif').onclick=async()=>{
  if(exporting){cancelGif=true;return}if(!gpu||seeking||frameIndex<0){notify('描画完了後に保存できます');return}
- exporting=true;cancelGif=false;seekToken++;clearTimeout(timer);const wasPlaying=playing,oldFrame=frameIndex,oldView=view;setPlaying(false);view=-1;
+ exporting=true;cancelGif=false;seekToken++;clearTimeout(timer);const wasPlaying=compPlaying,oldFrame=frameIndex,oldView=view;setPlaying(false);view=-1;
  const lock=[...document.querySelectorAll('button,input,select')].filter(e=>e!==el('gif')),states=lock.map(e=>e.disabled);lock.forEach(e=>e.disabled=true);el('gif').textContent='GIF 中止';
  try{let w=Number(el('gifSize').value),h=Math.round(w*HEIGHT/WIDTH),sample=document.createElement('canvas');sample.width=w;sample.height=h;let sc=sample.getContext('2d',{willReadFrequently:true}),encoder=new LoopGif(w,h,Math.round(100/FPS));gpu.reset();
   for(let i=0;i<recipe.duration*FPS;i++){if(cancelGif)throw Error('GIFを中止しました');drawFrame(i,false);gpu.present(-1);sc.drawImage(gpu.canvas,0,0,w,h);encoder.frame(sc.getImageData(0,0,w,h).data);el('renderStatus').textContent='GIF '+(i+1)+' / '+recipe.duration*FPS;outCtx.drawImage(gpu.canvas,0,0,WIDTH,HEIGHT);await nextTask()}
   saveBlob(encoder.finish(),'gif');notify('GIFを保存しました')
  }catch(e){notify(e.message)}finally{view=oldView;exporting=false;lock.forEach((e,i)=>e.disabled=states[i]);el('gif').textContent='GIF 保存';await seek(oldFrame);setPlaying(wasPlaying)}
 };
-syncFields();switchTab('source');renderStack();updateFavorites();setPlaying(playing);
+syncFields();switchTab('source');renderStack();updateFavorites();setPlaying(compPlaying);
 try{gpu=new CompositionGPU(WIDTH,HEIGHT);seek(0);requestAnimationFrame(tick)}catch(e){fail(e);el('renderStatus').textContent='WebGL2非対応 — 対応ブラウザで開いてください'}
