@@ -1,0 +1,27 @@
+.background-field{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);min-width:0}
+.background-picker{position:relative;min-width:0}
+.background-trigger{display:flex!important;align-items:center;gap:6px;padding:3px 6px!important;min-height:32px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font-size:12px;white-space:nowrap}
+.background-trigger canvas{width:32px;height:20px;border-radius:3px;flex:none}
+.background-panel{position:fixed;top:clamp(70px,17vh,145px);left:50%;transform:translateX(-50%);width:min(510px,calc(100vw - 24px));max-height:75vh;display:flex;flex-direction:column;z-index:200;background:var(--paper,#fff);color:var(--ink,#222);border:1px solid var(--line,#ccc);border-radius:12px;box-shadow:0 12px 45px #0003;padding:12px;gap:9px}
+.background-panel[hidden]{display:none}
+.background-panel-top{display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.background-close{border:0;background:transparent;color:inherit;font-size:20px;padding:2px 7px;cursor:pointer}
+.background-options{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:2px}
+.background-options h4{margin:10px 0 6px;font-size:11px;font-weight:600;color:var(--muted)}
+.background-options h4:first-child{margin-top:0}
+.background-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.background-grid button{display:flex;flex-direction:column;gap:4px;padding:3px;border:1px solid transparent;border-radius:5px;background:transparent;color:inherit;cursor:pointer;min-width:0;align-items:center}
+.background-grid button[aria-pressed=true]{border-color:currentColor;background:#80808015}
+.background-grid canvas{width:100%;aspect-ratio:8/5;border-radius:3px;display:block}
+.background-grid span{font-size:10px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.background-sliders{border-top:1px solid var(--line,#ddd);padding-top:8px;display:grid;gap:5px}
+.background-sliders label{display:grid!important;grid-template-columns:70px 1fr 40px;align-items:center;gap:6px;font-size:11px;color:inherit}
+.background-sliders input{width:100%;min-width:0;margin:0}
+.background-sliders output{text-align:right;font-variant-numeric:tabular-nums}
+.shuffle-targets{grid-template-columns:repeat(6,minmax(40px,1fr))}
+@media(max-width:500px){.background-field{flex-direction:column;align-items:flex-start;gap:3px}.background-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.shuffle-targets{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:400px){.stage.is-fullscreen .fullscreen-tools{gap:1px;padding:3px}.fullscreen-tools button{width:24px}.fullscreen-tools #fsShuffleOptions{width:13px}.fullscreen-tools .shuffle-targets button{width:64px}}
+/* The lab's stage canvas is absolutely positioned; picker canvases are not. */
+.background-picker canvas{position:static;inset:auto;pointer-events:none}
+.background-grid canvas{height:auto}
+.background-trigger canvas{height:20px}

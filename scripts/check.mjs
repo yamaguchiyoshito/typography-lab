@@ -14,7 +14,7 @@ const catalogFiles=[...catalog.matchAll(/<script defer src="\.\/([^"]+)"><\/scri
 assert.deepEqual(catalogFiles,["js/registry.js",...techniques,"js/layout-presets.js","js/catalog.js"],"Run npm run catalog:sync after adding techniques");
 const explorer=readFileSync(resolve(docs,"explore.html"),"utf8");
 const explorerFiles=[...explorer.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
-assert.deepEqual(explorerFiles,["js/registry.js",...techniques,"js/palettes.js","js/layout-presets.js","js/explore.js"],"Run npm run catalog:sync after adding techniques");
+assert.deepEqual(explorerFiles,["js/registry.js",...techniques,"js/palettes.js","js/layout-presets.js","js/background-presets.js","js/explore.js"],"Run npm run catalog:sync after adding techniques");
 const home=readFileSync(resolve(docs,"index.html"),"utf8");
 const homeFiles=[...home.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
 assert.deepEqual(homeFiles,["js/registry.js",...techniques,"js/home.js"],"Run npm run catalog:sync after adding techniques");
