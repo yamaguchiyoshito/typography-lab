@@ -233,4 +233,4 @@ https://yamaguchiyoshito.github.io/typography-lab/composition-gallery.html
 - `npm run test:theater` で高速再生、固定軸、履歴、保存、媒体巡回、画面表示等を検証する。
 
 ### 人物シルエット
-独立した人物レイヤー（19素材・40構図・20文字との関係）。写真抽出から直接描画した三次ベジェ曲線のオリジナル輪郭に置き換えた。素材IDは従来通り（旧URLは同じIDで新しい形を表示する）。輪郭パスは `docs/js/silhouette-assets.js`、構図・URL状態は `silhouette-presets.js`、描画は `silhouette-engine.js`。現行素材は外部写真・素材不使用。[素材一覧](docs/silhouettes.html) で輪郭単独の拡大プレビューと旧写真版の出典を確認できる。
+独立した人物レイヤー（24素材・40構図・20文字との関係）。写実的な人物シルエットを生成し、輪郭をサブピクセルで抽出・平滑化して三次ベジェ曲線に変換した。素材IDは従来通り（旧URLは同じIDで新しい形を表示する）。輪郭パスは `docs/js/silhouette-assets.js`、構図・URL状態は `silhouette-presets.js`、描画は `silhouette-engine.js`。現行素材は外部写真・素材不使用。生成した白背景のシルエットアトラスを再処理する場合は scripts/vectorize-silhouettes.py（Pillow、NumPy、SciPy、contourpy が必要）を使用する。[素材一覧](docs/silhouettes.html) で輪郭単独の拡大プレビューと旧写真版の出典を確認できる。
