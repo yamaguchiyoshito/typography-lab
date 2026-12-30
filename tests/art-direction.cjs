@@ -1,3 +1,4 @@
+const {openLabPanel,openLabSave}=require('./lab-ui-helpers.cjs');
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path');
 (async()=>{const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});try{
  const p=await browser.newPage({viewport:{width:1200,height:780},acceptDownloads:true}),errors=[];p.on('pageerror',e=>errors.push(e.message));
@@ -23,8 +24,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    return {count:samples.length,active:active.length,groups:ArtDirection.groups.length,bad,unique:new Set(all).size};
  });
  console.log(registryProof);assert.equal(registryProof.count,30);assert.equal(registryProof.active,10);assert.equal(registryProof.groups,6);assert.deepEqual(registryProof.bad,[]);assert(registryProof.unique>300);
- await p.locator('#labArtDirection [data-art-mode=fixed]').click();await p.waitForFunction(()=>labArtCurrent==='pop-art');
- const initial=await p.evaluate(()=>shuffleSnapshot());await p.locator('#labArtDirection [data-art-generate]').click();const next=await p.evaluate(()=>shuffleSnapshot());assert.notDeepEqual(initial,next);assert.equal(next.artDirection,'pop-art');
+ await openLabPanel(p,'direction');await p.locator('#labArtDirection [data-art-mode=fixed]').click();await p.waitForFunction(()=>labArtCurrent==='pop-art');
+ const initial=await p.evaluate(()=>shuffleSnapshot());await p.click('#labVariation');const next=await p.evaluate(()=>shuffleSnapshot());assert.notDeepEqual(initial,next);assert.equal(next.artDirection,'pop-art');
  const shared=await p.evaluate(()=>makeShareUrl());await p.goto(shared);await p.waitForFunction(()=>labArtCurrent==='pop-art');assert.deepEqual(await p.evaluate(()=>shuffleSnapshot()),next);
  const shuffleProof=await p.evaluate(()=>{fullShuffle=true;shuffleTargets=new Set(['effect','palette','params']);resetFullShuffle();const before=shuffleSnapshot();stepFullTechnique(1);const after=shuffleSnapshot();stepFullTechnique(-1);const back=shuffleSnapshot();fullShuffle=false;return {before,after,back,allowed:ArtDirection.byId.get('pop-art').effects.includes(after.mode+1)}});assert(shuffleProof.allowed);assert.equal(shuffleProof.after.font,shuffleProof.before.font);assert.equal(shuffleProof.after.layout,shuffleProof.before.layout);assert.deepEqual(shuffleProof.before,shuffleProof.back);
  // Verify every profile produces real, visibly different images. Use fixed seed stream.

@@ -1,0 +1,105 @@
+'use strict';
+// UI only: renderer and state remain owned by app.js. Visual previews use the
+// same thumbnail renderer as the catalogue, lazily and one request at a time.
+let labUIReady=false,labPanel=null,labTrigger=null,labGridKey='',labPreviewFrame=null,labPreviewReady=false,labPreviewQueue=[],labPreviewJob=null,labPreviewTimer=null,labPreviewSeq=0;
+const labPreviewCache=new Map();
+const labPanelTitles={direction:'Art Direction',word:'文字',effect:'表現',structure:'構成',colors:'配色',background:'背景',format:'媒体',shuffle:'ランダム送りの対象'};
+const labUnique=xs=>[...new Set(xs)];
+const labProfile=()=>ArtDirection.byId.get(labArtMode==='random'?labArtCurrent:labArtMode);
+function labSelect(id,value){const el=$(id);el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));dirty=true;if(!playing)render()}
+function labChoice(root,label,value,active,visual,action,kind=''){
+ const b=document.createElement('button');b.type='button';b.className='lab-choice '+(kind?'lab-choice-'+kind:'');b.dataset.value=value;b.setAttribute('aria-pressed',String(active));b.title=label;
+ const v=document.createElement('span');v.className='lab-choice-visual';v.style.background=visual.bg||bg();v.style.color=visual.ink||ink();v.textContent=visual.text??word().slice(0,6);if(visual.font)v.style.fontFamily=visual.font;
+ const l=document.createElement('span');l.className='lab-choice-label';l.textContent=label;b.append(v,l);b.onclick=()=>{if(!gifExporting)action()};root.append(b);return v;
+}
+function labPreview(el,opts){
+ const state={type:'typography-preview',text:word(),subtitle:subtitleText(),font:$('font').value,weight:$('weight').value,ink:ink(),bg:bg(),size:Number($('size').value),time:.8,seed:321,typography:'original',layout:'original',background:{id:'plain'},...opts};
+ const key=JSON.stringify(state),cached=labPreviewCache.get(key);
+ if(cached){labPreviewImage(el,cached);return}
+ labPreviewQueue.push({el,state,key});labPreviewPump()
+}
+function labPreviewImage(el,src){const img=new Image();img.alt='';img.src=src;el.replaceChildren(img)}
+function labPreviewPump(){
+ if(!labPreviewQueue.length||labPreviewJob)return;
+ if(!labPreviewFrame){
+  const frame=document.createElement('iframe');frame.title='技法プレビュー生成';frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.style.cssText='position:fixed;left:-10000px;top:0;width:640px;height:400px;visibility:hidden;pointer-events:none';const src=new URL(location.href);src.search='?thumbnail=1';src.hash='';frame.src=src.href;labPreviewFrame=frame;document.body.append(frame);return
+ }
+ if(!labPreviewReady)return;
+ let job;while(labPreviewQueue.length){job=labPreviewQueue.shift();if(job.el.isConnected)break;job=null}if(!job)return;
+ job.requestId='lab-'+(++labPreviewSeq);labPreviewJob=job;
+ labPreviewFrame.contentWindow.postMessage({...job.state,requestId:job.requestId},location.protocol==='file:'?'*':location.origin);
+ labPreviewTimer=setTimeout(()=>{labPreviewJob=null;labPreviewPump()},3500)
+}
+function labPreviewReceive(e){
+ if(e.source!==labPreviewFrame?.contentWindow||(location.protocol!=='file:'&&e.origin!==location.origin))return;
+ if(e.data?.type==='typography-preview-ready'){labPreviewReady=true;labPreviewPump();return}
+ const job=labPreviewJob;if(e.data?.type!=='typography-preview-result'||!job||e.data.requestId!==job.requestId)return;
+ clearTimeout(labPreviewTimer);labPreviewJob=null;
+ if(typeof e.data.image==='string'&&e.data.image.startsWith('data:image/')){labPreviewCache.set(job.key,e.data.image);if(labPreviewCache.size>100)labPreviewCache.delete(labPreviewCache.keys().next().value);if(job.el.isConnected)labPreviewImage(job.el,e.data.image)}
+ labPreviewPump()
+}
+function labGrid(id){const el=$(id);el.replaceChildren();return el}
+function labRenderChoices(){
+ if(!labPanel)return;
+ const profile=labProfile(),sample=word().slice(0,6)||'Aa';
+ const key=JSON.stringify([labPanel,profile?.id,mode,typographyMode,layoutMode,$('font').value,$('weight').value,$('size').value,ink(),bg(),sample,subtitleText()]);
+ if(labGridKey===key)return;labGridKey=key;labPreviewQueue=[];
+ if(labPanel==='direction'){
+  const root=labGrid('labDirectionChoices');const rule=$('labDirectionRule');rule.replaceChildren();if(profile?.rule){for(const [key,label] of [['intent','意図'],['composition','構成'],['type','文字'],['color','配色'],['surface','質感'],['avoid','避ける表現']]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=profile.rule[key];rule.append(dt,dd)}}
+  for(const p of ArtDirection.activeProfiles){const [fg,b]=p.palettes[0];labChoice(root,p.name,p.id,profile?.id===p.id,{text:'Aa',bg:b,ink:fg},()=>labArtApply(p.id),'direction')}
+ }else if(labPanel==='word'){
+  const root=labGrid('labFontChoices'),options=[...$('font').options],patterns=profile?.font==='serif'||profile?.font==='mincho'?/明朝|Mincho|serif|Times|Georgia/i:profile?.font==='mono'?/Mono|等幅|Courier/i:/ゴシック|Gothic|sans|Helvetica|Futura|Avenir/i;
+  const ids=labUnique([$('font').value,...options.filter(o=>patterns.test(o.textContent)&&!o.disabled).map(o=>o.value),...options.filter(o=>!o.disabled).map(o=>o.value)]).slice(0,12);
+  for(const id of ids){const o=options.find(o=>o.value===id);if(o)labChoice(root,o.textContent,id,id===$('font').value,{text:sample,font:id},()=>labSelect('font',id),'font')}
+ }else if(labPanel==='effect'){
+  const root=labGrid('labEffectChoices'),ids=labUnique([...(profile?.effects||[]),mode+1,1285,13,33,47,62,74,1290,1310]).filter(id=>modes[id-1]).slice(0,9);
+  for(const id of ids){const el=labChoice(root,modes[id-1][0],id,mode+1===id,{text:sample},()=>selectMode(id-1));labPreview(el,{id,typography:typographyMode,layout:layoutMode})}
+ }else if(labPanel==='structure'){
+  for(const [rootId,rows,ids,current,selectId,axis] of [['labTypographyChoices',typographyPresets,labUnique([...(profile?.typography||[]),typographyMode,...recommendedTypographyIds]),typographyMode,'typographyPreset','typography'],['labLayoutChoices',layoutPresets,labUnique([...(profile?.layouts||[]),layoutMode,...recommendedLayoutIds]),layoutMode,'layoutPreset','layout']]){
+   const root=labGrid(rootId);
+   for(const id of ids.slice(0,9)){const row=rows.find(r=>r[0]===id);if(!row)continue;const el=labChoice(root,row[1],id,id===current,{text:sample},()=>labSelect(selectId,id));labPreview(el,{id:1285,[axis]:id})}
+  }
+ }else if(labPanel==='colors'){
+  const root=labGrid('labPaletteChoices'),pairs=[...(profile?.palettes||[]).map(([f,b],i)=>['方向性 '+(i+1),f,b]),['現在の配色',ink(),bg()],...paletteGroups.flatMap(([,r])=>r.slice(0,2))],seen=new Set();
+  for(const [name,f,b] of pairs){const id=f+'|'+b;if(seen.has(id))continue;seen.add(id);labChoice(root,name,id,f===ink()&&b===bg(),{text:'Aa',ink:f,bg:b},()=>{applyPalette(f,b);dirty=true;syncShareUrl()});if(seen.size>=12)break}
+ }
+}
+function labUIRefresh(){
+ if(!labUIReady)return;
+ const p=labProfile();$('labDirectionLabel').textContent=p?.name||(labArtMode==='random'?'ランダム':'自由');$('labDirectionSwatch').style.background=p?.palettes[0][1]||'';$('labDirectionSwatch').style.color=p?.palettes[0][0]||'';
+ const textOf=id=>$(id).selectedOptions[0]?.textContent||'';
+ const summaries={word:word(),effect:modes[mode][0],structure:textOf('layoutPreset'),colors:textOf('palette')||'カスタム',background:backgroundRows.find(r=>r.id===currentBackground.id)?.name,format:formatById.get(currentFormat.id)?.[1]};
+ for(const [id,label] of Object.entries(summaries))$('labSummary-'+id).textContent=label||'';
+ labRenderChoices()
+}
+function labUISyncShuffle(){
+ if(!labUIReady)return;
+ $('labShuffle').setAttribute('aria-pressed',String(fullShuffle));for(const b of $('labShuffleTargets').children)b.setAttribute('aria-pressed',String(shuffleTargets.has(b.dataset.labShuffleAxis)))
+}
+function labCloseEditor(focus=false){
+ if(!labPanel)return;labPanel=null;labGridKey='';labPreviewQueue=[];$('labEditor').hidden=true;backgroundPicker.close();
+ document.querySelectorAll('[data-lab-panel]').forEach(b=>b.setAttribute('aria-expanded','false'));
+ if(focus)labTrigger?.focus();labTrigger=null
+}
+function labOpenPanel(key,trigger){
+ if(gifExporting)return;if(labPanel===key){labCloseEditor();return}labCloseEditor();labPanel=key;labTrigger=trigger;labGridKey='';
+ $('labEditorTitle').textContent=labPanelTitles[key];$('labEditor').hidden=false;
+ document.querySelectorAll('[data-lab-section]').forEach(s=>s.hidden=s.dataset.labSection!==key);
+ document.querySelectorAll('[data-lab-panel]').forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.labPanel===key)));
+ if(key==='background'){backgroundPicker.recommend(labProfile()?.backgrounds||[]);backgroundPicker.open();}if(key==='format')$('formatPicker').open=true;
+ $('labEditor').querySelector('.lab-editor-body').scrollTop=0;labUIRefresh()
+}
+function initLabUI(){
+ labUIReady=true;$('labAllTech').addEventListener('toggle',()=>{if($('labAllTech').open)buildList()});window.addEventListener('message',labPreviewReceive);
+ document.querySelectorAll('[data-lab-panel]').forEach(b=>b.addEventListener('click',()=>labOpenPanel(b.dataset.labPanel,b)));
+ $('labCloseEditor').onclick=()=>labCloseEditor(true);
+ $('labShuffle').onclick=()=>$('fsShuffle').click();
+ for(const [axis,label] of Object.entries(shuffleAxes)){const b=document.createElement('button');b.type='button';b.dataset.labShuffleAxis=axis;b.textContent=label;b.onclick=()=>$('fsShufflePanel').querySelector('[data-shuffle-axis="'+axis+'"]').click();$('labShuffleTargets').append(b)}
+ $('labVariation').onclick=()=>{if(gifExporting)return;if(labArtMode!=='free'){labArtApply(labArtMode);return}if(!fullShuffle)$('fsShuffle').click();stepFullTechnique(1)};
+ $('fullscreenToggle').addEventListener('click',()=>labCloseEditor(),true);
+ document.addEventListener('pointerdown',e=>{if(labPanel&&!e.target.closest('#labEditor,[data-lab-panel],.lab-topline,.toolbar,.site-actions'))labCloseEditor();if($('labSaveMenu').open&&!gifExporting&&!e.target.closest('#labSaveMenu'))$('labSaveMenu').open=false});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&labPanel&&!isStageFull()){e.preventDefault();labCloseEditor(true)}});
+ $('labSaveMenu').querySelector('summary').addEventListener('click',e=>{if(gifExporting)e.preventDefault()});
+ $('save').addEventListener('click',()=>{$('labSaveMenu').open=false});
+ labUISyncShuffle();labUIRefresh()
+}

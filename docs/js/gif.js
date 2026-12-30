@@ -60,10 +60,10 @@ async function exportLoopGif(){
  const probe=document.createElement('canvas');probe.width=160;probe.height=Math.max(1,Math.round(160*h/w));const pc=probe.getContext('2d',{willReadFrequently:true});
  const delay=Math.max(1,Math.round(100/fps)),count=Math.max(2,Math.round(seconds*100/delay)),encoder=new LoopGif(w,h,delay);
  const velocity=Number($('speed').value)/100,duration=seconds*.5*(velocity||1);
- const lockEls=[...document.querySelectorAll('.rail button,.rail input,.controls input,.controls select,.controls button,.toolbar button,.arrangement-selectors select,.background-picker button,.background-picker input,.format-picker button,.format-picker input,#formatPreset,.sil-picker input,.sil-picker select,.sil-picker button,#fsSilhouette,#mobileTech,#save,#shareUrl')];
+ const lockEls=[...document.querySelectorAll('.lab-editor input,.lab-editor select,.lab-editor button,.lab-topline button,.lab-dock button,.rail button,.rail input,.controls input,.controls select,.controls button,.toolbar button,.arrangement-selectors select,.background-picker button,.background-picker input,.format-picker button,.format-picker input,#formatPreset,.sil-picker input,.sil-picker select,.sil-picker button,#fsSilhouette,#mobileTech,#save,#shareUrl')];
  const oldDisabled=lockEls.map(el=>el.disabled);lockEls.forEach(el=>el.disabled=true);
  // Prevent pointer-dependent effects from receiving interaction while rendering offline.
- document.body.classList.add('exporting');canvas.style.pointerEvents='none';button.textContent='GIF 中止';progress.hidden=false;playing=false;
+ document.body.classList.add('exporting');canvas.style.pointerEvents='none';button.textContent='GIF 中止';progress.hidden=false;clearTimeout(progress._hideTimer);playing=false;
  function report(msg){progress.textContent=msg;status.textContent=msg}
  function capture(time,params){t=time;values[id]=params;render();return gifHash(output(),pc)}
  try{
@@ -98,7 +98,7 @@ async function exportLoopGif(){
    report('GIF 保存完了 · '+(dynamic?'時間':'パラメータ')+'ループ');
  }catch(e){report(e.message==='cancelled'?'GIF 出力を中止しました':'GIF 出力失敗: '+e.message);console.error(e)}
  finally{
-   values[id]=original.params;t=original.t;seed=original.seed;playing=original.playing;$('size').value=original.size;dirty=true;render();last=performance.now();gifExporting=false;gifCancelled=false;canvas.style.pointerEvents='';button.textContent='GIF 保存';document.body.classList.remove('exporting');lockEls.forEach((el,i)=>el.disabled=oldDisabled[i]);status.textContent=oldStatus;
+   values[id]=original.params;t=original.t;seed=original.seed;playing=original.playing;$('size').value=original.size;dirty=true;render();last=performance.now();gifExporting=false;gifCancelled=false;canvas.style.pointerEvents='';button.textContent='GIF 保存';document.body.classList.remove('exporting');lockEls.forEach((el,i)=>el.disabled=oldDisabled[i]);status.textContent=oldStatus;if(document.body.classList.contains('lab-page'))progress._hideTimer=setTimeout(()=>{if(!gifExporting)progress.hidden=true},4000);
  }
 }
 

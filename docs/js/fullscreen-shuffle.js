@@ -19,6 +19,7 @@ function syncFullShuffle(){
  $('fsNext').title=fullShuffle?'ランダムに進む (→)':'次の技法 (→)';
  $('fsShuffleOptions').title='ランダム送りの対象：'+names;
  for(const button of $('fsShufflePanel').querySelectorAll('[data-shuffle-axis]')){const selected=shuffleTargets.has(button.dataset.shuffleAxis);button.setAttribute('aria-pressed',String(selected));button.title=shuffleAxes[button.dataset.shuffleAxis]+(selected&&shuffleTargets.size===1?'（対象は1つ以上必要）':'')}
+ if(typeof labUISyncShuffle==='function')labUISyncShuffle();
 }
 function shuffleOther(list,current){const pool=list.filter(value=>value!==current);return pool.length?pool[Math.floor(Math.random()*pool.length)]:current}
 function applyShuffleSnapshot(state){
