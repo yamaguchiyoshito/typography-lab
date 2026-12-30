@@ -35,6 +35,16 @@ try{
  await p.keyboard.press('ArrowRight');const changed=await state();assert.notEqual(changed.font,pinned.font);for(const k of ['mode','typography','layout','ink','bg','params','seed','time'])assert.deepEqual(changed[k],pinned[k],k);
  await p.keyboard.press('ArrowLeft');assert.deepEqual(await state(),pinned);
  await p.keyboard.press('ArrowRight');assert.deepEqual(await state(),changed);
+ // Random forward/back never displays font names, even when a manual notice
+ // was visible just before the traversal. Manual F/toolbar still display it.
+ const notice=()=>p.evaluate(()=>({visible:$('fontNotice').classList.contains('visible'),text:$('fontNotice').textContent}));
+ assert.deepEqual(await notice(),{visible:false,text:''});
+ await p.keyboard.press('f');assert((await notice()).visible);assert.equal((await notice()).text,await p.locator('#font option:checked').textContent());
+ await p.keyboard.press('ArrowRight');assert.deepEqual(await notice(),{visible:false,text:''});
+ await p.keyboard.press('ArrowLeft');assert.deepEqual(await notice(),{visible:false,text:''});
+ await p.click('#fsFont');assert((await notice()).visible);
+ await p.keyboard.press('ArrowRight');assert.deepEqual(await notice(),{visible:false,text:''});
+ 
  await p.keyboard.press('t');const manual=await state();await p.keyboard.press('ArrowRight');const afterManual=await state();assert.equal(afterManual.typography,manual.typography);await p.keyboard.press('ArrowLeft');assert.deepEqual(await state(),manual);
  // Palette-only changes, exact user-defined color restoration and URL sync.
  await p.click('#fsShuffleOptions');await p.locator('[data-shuffle-axis=palette]').click();await p.locator('[data-shuffle-axis=font]').click();await p.click('#fsShuffleOptions');

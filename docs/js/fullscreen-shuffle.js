@@ -22,7 +22,6 @@ function syncFullShuffle(){
 }
 function shuffleOther(list,current){const pool=list.filter(value=>value!==current);return pool.length?pool[Math.floor(Math.random()*pool.length)]:current}
 function applyShuffleSnapshot(state){
- const priorFont=$('font').value;
  setArrangement(state.typography,state.layout);setBackground(state.background);
  if(state.ink!==ink()||state.bg!==bg())applyPalette(state.ink,state.bg);
  // Local fonts are permitted only while the corresponding file is still loaded.
@@ -33,15 +32,13 @@ function applyShuffleSnapshot(state){
  t=state.time;ripple=null;pointerTrail=[];dirty=true;
  if(!playing)render();
  syncShareUrl();
- if(priorFont!==$('font').value&&isStageFull())showShuffleFont();
-}
-function showShuffleFont(){
- const notice=$('fontNotice');$('fsShareFeedback').classList.remove('visible');notice.textContent=$('font').selectedOptions[0].textContent;
- notice.classList.add('visible');clearTimeout(fontNoticeTimer);fontNoticeTimer=setTimeout(hideFontNotice,1400);
 }
 function stepFullTechnique(direction){
  if(gifExporting)return;
  if(!fullShuffle){selectMode(mode+direction);return}
+ // Random traversal is a screenshot-ready preview, including history replay.
+ // Clear a manual font label immediately rather than fading stale text.
+ hideFontNotice();$('fontNotice').textContent='';
  const current=shuffleSnapshot();
  // Manual changes begin a new traversal at that composition. Parameter edits
  // update the current visit rather than discarding the browsing history.
