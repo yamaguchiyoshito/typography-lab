@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Read-only macOS Music/iTunes bridge for Typography Theater. No dependencies."""
+import base64
 import json
+import tempfile
+from pathlib import Path
 import platform
 import subprocess
 import threading
@@ -11,13 +14,15 @@ HOST = "127.0.0.1"
 PORT = 8765
 ORIGIN = "https://yamaguchiyoshito.github.io"
 ENDPOINT = "/v1/now-playing"
+ARTWORK_ENDPOINT = "/v1/artwork"
+MAX_ART_BYTES = 8 * 1024 * 1024
 SCRIPT = r"""
 function run() {
-  var app = null;
+  var app = null, appName = "";
   for (var i = 0; i < 2; i++) {
     try {
       var candidate = Application(["Music", "iTunes"][i]);
-      if (candidate.running()) { app = candidate; break; }
+      if (candidate.running()) { app = candidate; appName = ["Music", "iTunes"][i]; break; }
     } catch (e) {}
   }
   if (!app) return JSON.stringify({state: "not-running"});
@@ -31,7 +36,13 @@ function run() {
     var artist = String(track.artist() || "");
     var id = "";
     try { id = String(track.persistentID() || ""); } catch (e) {}
-    return JSON.stringify({state: state, title: title, artist: artist, id: id});
+    var result = {state: state, title: title, artist: artist, id: id, app: appName};
+    try { result.album = String(track.album() || ""); } catch (e) {}
+    try { result.genre = String(track.genre() || ""); } catch (e) {}
+    try { result.composer = String(track.composer() || ""); } catch (e) {}
+    try { result.duration = Number(track.duration()); } catch (e) {}
+    try { result.position = Number(app.playerPosition()); } catch (e) {}
+    return JSON.stringify(result);
   } catch (e) {
     return JSON.stringify({state: "error", reason: e.errorNumber === -1743 ? "permission" : "music-unavailable"});
   }
@@ -70,13 +81,92 @@ class MusicCache:
             return dict(self.data)
 
 
+
+# Read only artwork that Music makes available through its scripting interface.
+# Never scrape Apple Music or bypass unavailable streaming artwork.
+ART_SCRIPT = r"""
+on run argv
+  set outPath to POSIX file (item 1 of argv)
+  tell application "APP_NAME"
+    set bytes to raw data of artwork 1 of current track
+  end tell
+  set outFile to open for access outPath with write permission
+  try
+    set eof outFile to 0
+    write bytes to outFile
+    close access outFile
+  on error errMsg number errNum
+    try
+      close access outFile
+    end try
+    error errMsg number errNum
+  end try
+end run
+"""
+
+
+def track_identity(data):
+    return tuple(data.get(k, "") for k in ("id", "title", "artist", "album"))
+
+
+def read_artwork(track):
+    app = track.get("app")
+    if app not in ("Music", "iTunes"):
+        return None
+    try:
+        with tempfile.TemporaryDirectory(prefix="theater-art-") as tmp:
+            file = Path(tmp) / "artwork"
+            subprocess.run(
+                ["/usr/bin/osascript", "-e", ART_SCRIPT.replace("APP_NAME", app), str(file)],
+                capture_output=True, timeout=6, check=True,
+            )
+            if not file.is_file() or file.stat().st_size > MAX_ART_BYTES:
+                return None
+            data = file.read_bytes()
+            if data.startswith(b"\x89PNG\r\n\x1a\n"):
+                mime = "image/png"
+            elif data.startswith(b"\xff\xd8\xff"):
+                mime = "image/jpeg"
+            elif data.startswith(b"GIF87a") or data.startswith(b"GIF89a"):
+                mime = "image/gif"
+            else:
+                return None
+            # Re-read the song after extraction; a track may have changed meanwhile.
+            if track_identity(read_music()) != track_identity(track):
+                return None
+            return {"mime": mime, "image": base64.b64encode(data).decode("ascii")}
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+class ArtworkCache:
+    """One in-memory artwork at a time; metadata polling never includes image bytes."""
+    def __init__(self, provider=read_artwork):
+        self.provider = provider
+        self.lock = threading.Lock()
+        self.key = None
+        self.result = None
+        self.updated = float("-inf")
+
+    def get(self, track):
+        identity = track_identity(track)
+        if track.get("state") not in ("playing", "paused") or not track.get("title"):
+            return {"available": False}
+        with self.lock:
+            if self.key != identity or (self.result is None and time.monotonic() - self.updated >= 10):
+                self.result = self.provider(track)
+                self.key = identity
+                self.updated = time.monotonic()
+            return {"available": bool(self.result), **dict(zip(("id", "title", "artist", "album"), identity)), **(self.result or {})}
+
+
 class Handler(BaseHTTPRequestHandler):
     def allowed(self):
         # Exact browser origin and Host. Do not accept LAN access, DNS rebinding,
         # arbitrary websites, file:// origins, or requests with a missing Origin.
         return (self.headers.get("Host") == f"{HOST}:{PORT}"
                 and self.headers.get("Origin") == ORIGIN
-                and self.path == ENDPOINT)
+                and self.path in (ENDPOINT, ARTWORK_ENDPOINT))
 
     def cors(self):
         self.send_header("Access-Control-Allow-Origin", ORIGIN)
@@ -98,7 +188,9 @@ class Handler(BaseHTTPRequestHandler):
         if not self.allowed():
             self.send_error(403)
             return
-        body = json.dumps({"version": 1, **self.server.cache.get()}, ensure_ascii=False).encode("utf-8")
+        track = self.server.cache.get()
+        payload = self.server.artwork.get(track) if self.path == ARTWORK_ENDPOINT else track
+        body = json.dumps({"version": 1, "bridge": 2, **payload}, ensure_ascii=False).encode("utf-8")
         self.send_response(200)
         self.cors()
         self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -116,6 +208,7 @@ def main():
     try:
         with ThreadingHTTPServer((HOST, PORT), Handler) as server:
             server.cache = MusicCache()
+            server.artwork = ArtworkCache()
             print("Typography Theater — Apple Music bridge")
             print("Open https://yamaguchiyoshito.github.io/typography-lab/theater.html")
             print("再生設定 → Apple Music。初回の操作許可を承認してください。")

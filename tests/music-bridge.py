@@ -20,6 +20,11 @@ class TestBridge(unittest.TestCase):
             self.calls += 1
             return {"state": "playing", "title": "楽曲", "artist": "作曲家", "id": "1"}
         self.server.cache = bridge.MusicCache(provider)
+        self.art_calls = 0
+        def artwork(track):
+            self.art_calls += 1
+            return {"mime": "image/png", "image": "dummy"}
+        self.server.artwork = bridge.ArtworkCache(artwork)
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
 
@@ -55,6 +60,17 @@ class TestBridge(unittest.TestCase):
         self.assertEqual(self.request(extra={"Host": "example.org"})[0], 403)
         self.assertEqual(self.request(path="/")[0], 403)
         self.assertEqual(self.calls, 0)
+
+    def test_artwork_opt_in_and_cache(self):
+        self.request()
+        self.assertEqual(self.art_calls, 0)
+        self.assertEqual(self.request(path=bridge.ARTWORK_ENDPOINT, origin="https://example.org")[0], 403)
+        code, headers, body = self.request(path=bridge.ARTWORK_ENDPOINT)
+        self.assertEqual(code, 200)
+        self.assertEqual(json.loads(body)["title"], "楽曲")
+        self.assertTrue(json.loads(body)["available"])
+        self.request(path=bridge.ARTWORK_ENDPOINT)
+        self.assertEqual(self.art_calls, 1)
 
     def test_preflight(self):
         code, headers, _ = self.request("OPTIONS", extra={"Access-Control-Request-Method": "GET", "Access-Control-Request-Private-Network": "true"})

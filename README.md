@@ -240,6 +240,14 @@ https://yamaguchiyoshito.github.io/typography-lab/composition-gallery.html
 - 共有URLは表示中の曲名・アーティストを通常の文字列として保存する。共有先で自動的にMusicに接続することはない。既存描画の主題32文字・副題64文字の制限は維持（長い曲名は接続欄で確認可能）。
 - `npm run test:theater-music`（模擬音楽データによるブラウザ検証）と `python3 tests/music-bridge.py`（HTTP/CORS検証）。macOS実機ではMusic操作許可と実曲取得を要確認。
 
+### Album Art / Time Flow（Mac連携 v2）
+- 旧連携プログラムをCtrl+Cで停止し、最新版の [music-bridge.py](docs/tools/music-bridge.py) を再ダウンロードして起動する。v1でも旧Trackモードは動作する。v2はアルバム名、ジャンル、作曲者、再生位置（秒）、曲の長さ（秒）を追加取得する。
+- 再生設定→Apple Music→Track / Album Art / Time Flow / Fusion。主題には曲名・アルバム名を選択でき、副題はアーティスト名。
+- Album ArtはMusicのスクリプトインターフェースで取得可能なジャケットのみ読み込む（JPEG/PNG/GIF、8MB以下）。配信曲で取得不可の場合はローカル画像の指定に切り替える。画像を64×64で分析し、代表色・補色・明暗・色面の4配色、任意の重心連動構図を生成する。曲が変わっても同じアルバム／アーティストでは同じ画像を再利用する。画像はメモリ内のみで扱い、PNG/GIF/共有URLには派生パラメータだけを含める。
+- Time Flowは曲の再生位置から5段階の時間的変奏を生成する。展開・ダイナミック・呼吸の3曲線。Theaterを手動再生している間、約1秒間隔でサイズ・A/B・背景強度・描画時間を更新する。Musicの一時停止中は保持し、シークに追従。Time Flow/Fusion中は通常のランダム送り・作品内モーションの独立した時計を止める。技法・フォント等は維持する。音響解析・実際のサビ検出ではない。
+- Fusionはジャケット配色／構図とTime Flowの組合せ。旧Trackモードはこれまでどおり曲名のみ追従。共有URLは演出の結果の静止状態を保存し、第三者のPCでローカル接続は開始しない。歌詞/LRCは次段階。
+- `npm run test:theater-music-visuals` で模擬楽曲・画像・時間・シーク・停止・画像指定、`python3 tests/music-bridge.py` でHTTP/CORS・画像のオプトインとキャッシュを検証。実際のmacOSジャケット取得は環境ごとに確認する。
+
 ### 人物シルエット
 独立した人物レイヤー（24素材・8人物構図＋標準（手動）・20文字との関係）。写実的な人物シルエットを生成し、輪郭をサブピクセルで抽出・平滑化して三次ベジェ曲線に変換した。素材IDは従来通り（旧URLは同じIDで新しい形を表示する）。輪郭パスは `docs/js/silhouette-assets.js`、構図・URL状態は `silhouette-presets.js`、描画は `silhouette-engine.js`。現行素材は外部写真・素材不使用。生成した白背景のシルエットアトラスを再処理する場合は scripts/vectorize-silhouettes.py（Pillow、NumPy、SciPy、contourpy が必要）を使用する。[素材一覧](docs/silhouettes.html) で輪郭単独の拡大プレビューと旧写真版の出典を確認できる。
 

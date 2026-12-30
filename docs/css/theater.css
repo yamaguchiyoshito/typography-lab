@@ -66,3 +66,17 @@
 .music-info code{display:block;user-select:all;padding:8px;margin-top:6px;background:#101513;border-radius:6px;overflow-wrap:anywhere}
 .music-download{display:inline-block;color:#cce8d1;text-decoration:underline;text-underline-offset:3px}
 .subjects input:read-only{opacity:.72;cursor:default}
+
+.music-meta{font-size:11px;color:#aeb8af;overflow-wrap:anywhere}
+.music-preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.music-text-choice button{flex:1}
+.music-options{border:1px solid #ffffff18;border-radius:8px;padding:10px;display:grid;gap:9px;font-size:11px;color:#bfcac0;min-width:0}
+.music-options[hidden],.music-meta[hidden],.music-art-row img[hidden]{display:none}
+.music-art-row{display:flex;gap:10px;align-items:center;min-height:32px}
+.music-art-row img{width:48px;height:48px;object-fit:cover;border-radius:5px}
+.music-swatches{display:flex;gap:4px;margin-top:6px}
+.music-swatches span{width:20px;height:20px;border:1px solid #ffffff38;border-radius:50%}
+.music-options .segmented button{flex:1;padding:5px 3px}
+.music-upload{position:relative;cursor:pointer;display:grid;gap:4px}
+.music-upload input[type=file]{width:100%;font-size:11px;color:#c6d9ca}
+#musicPhase{color:#dcf0dc}

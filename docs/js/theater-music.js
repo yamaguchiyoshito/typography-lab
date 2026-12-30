@@ -1,52 +1,136 @@
 'use strict';
-// Local Apple Music metadata only. A shared URL keeps the rendered text, but
-// cannot initiate a connection on another person's computer.
+// Explicitly opt-in local metadata and artwork. Shared URLs contain only the
+// rendered ordinary Lab parameters, never artwork or a live local connection.
 (()=>{
- const endpoint='http://127.0.0.1:8765/v1/now-playing';
+ const local='http://127.0.0.1:8765/v1/';
  const pollInterval=1000;
  const byId=id=>document.getElementById(id);
  const manual=byId('sourceManual'),music=byId('sourceMusic'),info=byId('musicInfo');
- const status=byId('musicStatus'),trackLabel=byId('musicTrack'),setup=byId('musicSetup');
- let selected=false,session=0,timer=0,controller=null,trackKey=null,updateVersion=0;
+ const status=byId('musicStatus'),trackLabel=byId('musicTrack'),meta=byId('musicMeta');
+ const artOptions=byId('musicArtOptions'),timeOptions=byId('musicTimeOptions'),preview=byId('musicArtPreview');
+ let selected=false,session=0,timer=0,controller=null,artController=null,trackKey=null,updateVersion=0;
+ let preset='track',textSource='track',paletteStyle='dominant',envelope='cinematic';
+ let latest=null,profile=null,artKey=null,artAttempt=null,artUrl=null,visualBase=null,dirty=true,lastTime=-1,artRevision=0;
+ const wantsArt=()=>selected&&['album','fusion'].includes(preset);
+ const wantsTime=()=>selected&&['time','fusion'].includes(preset);
  const setStatus=(message,connected=false)=>{
    if(status.textContent!==message)status.textContent=message;
    status.dataset.connected=String(connected);
  };
+ const truncate=(value,length)=>Array.from(String(value??'').replace(/[\r\n\u0000-\u001f]+/g,' ').trim()).slice(0,length).join('');
+ const trackIdentity=d=>JSON.stringify([d.id??'',d.title,d.artist]);
+ const albumIdentity=d=>d.album?JSON.stringify([d.album,d.artist]):trackIdentity(d);
+ const validTime=d=>typeof d?.position==='number'&&typeof d?.duration==='number'&&Number.isFinite(d.position)&&Number.isFinite(d.duration)&&d.duration>0&&d.position>=0;
+ const fmt=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
+ function setArtStatus(text){byId('musicArtStatus').textContent=text}
+ function updateSwatches(){
+   byId('musicSwatches').replaceChildren();
+   if(profile)for(const color of [...new Set(Object.values(TheaterMusicVisuals.palette(profile,paletteStyle)).concat([profile.dominant,profile.accent]))]){
+     const s=document.createElement('span');s.style.background=color;s.title=color;byId('musicSwatches').append(s);
+   }
+ }
+ function refreshControls(){
+   for(const b of document.querySelectorAll('[data-music-preset]'))b.setAttribute('aria-pressed',String(b.dataset.musicPreset===preset));
+   for(const b of document.querySelectorAll('[data-music-text]'))b.setAttribute('aria-pressed',String(b.dataset.musicText===textSource));
+   for(const b of document.querySelectorAll('[data-music-palette]'))b.setAttribute('aria-pressed',String(b.dataset.musicPalette===paletteStyle));
+   for(const b of document.querySelectorAll('[data-music-envelope]'))b.setAttribute('aria-pressed',String(b.dataset.musicEnvelope===envelope));
+   artOptions.hidden=!wantsArt();timeOptions.hidden=!wantsTime();
+   musicTimeDriven=wantsTime();
+   musicArtworkTransform=s=>{
+     if(!wantsArt()||!profile)return s;
+     const result={...s,...TheaterMusicVisuals.palette(profile,paletteStyle)};
+     if(byId('musicComposition').checked&&registry?.layouts.some(r=>r[0]===profile.layout))result.layout=profile.layout;
+     return result;
+   };
+   updateSwatches();syncState();
+ }
  function cancelUpdate(){
    updateVersion++;
    if(musicTextPending){musicTextPending=false;resetClock();prefetch()}
  }
  function stopPolling(){
-   session++;clearTimeout(timer);controller?.abort();controller=null;cancelUpdate();
+   session++;clearTimeout(timer);controller?.abort();controller=null;artController?.abort();artController=null;cancelUpdate();
  }
- const truncate=(value,length)=>Array.from(value.replace(/[\r\n\u0000-\u001f]+/g,' ').trim()).slice(0,length).join('');
- async function applyTrack(data,token){
-   if(!current||exporting||!selected||token!==session)return;
-   const title=truncate(data.title,32),artist=truncate(data.artist,64);
-   if(!title)return;
-   const key=JSON.stringify([data.id??'',data.title,data.artist]);
-   if(key===trackKey&&current.state.text===title&&current.state.subtitle===artist)return;
-   if(current.state.text===title&&current.state.subtitle===artist&&trackKey===null){
-     trackKey=key;return;
+ function clearArtwork(){
+   artController?.abort();artController=null;artRevision++;profile=null;artAttempt=null;
+   if(artUrl)URL.revokeObjectURL(artUrl);artUrl=null;preview.hidden=true;preview.removeAttribute('src');
+   byId('musicArtFile').value='';updateSwatches();
+ }
+ async function acceptArtwork(blob,key,token,revision){
+   if(blob.size>8*1024*1024)throw Error('image too large');
+   const result=await TheaterMusicVisuals.imageProfile(blob);
+   if(!selected||token!==session||key!==artKey||revision!==artRevision||!wantsArt())return;
+   if(artUrl)URL.revokeObjectURL(artUrl);artUrl=URL.createObjectURL(blob);preview.src=artUrl;preview.hidden=false;
+   profile=result;dirty=true;setArtStatus('ジャケット解析済み');updateSwatches();discardPrefetch();
+ }
+ async function fetchArtwork(data,token){
+   if(!wantsArt()||!data||!selected||token!==session)return;
+   const key=albumIdentity(data);
+   if(artKey!==key){clearArtwork();artKey=key}
+   if(profile||artAttempt===key)return;
+   artAttempt=key;
+   if(data.bridge!==2){setArtStatus('連携プログラムv2が必要です');return}
+   const abort=new AbortController(),revision=++artRevision;artController=abort;
+   const timeout=setTimeout(()=>abort.abort(),8500);
+   setArtStatus('ジャケット取得中…');
+   try{
+     const response=await fetch(local+'artwork',{mode:'cors',cache:'no-store',credentials:'omit',redirect:'error',signal:abort.signal});
+     if(!response.ok)throw Error('artwork HTTP');
+     const result=await response.json();
+     if(!selected||token!==session||key!==artKey||revision!==artRevision||abort.signal.aborted)return;
+     if(!result.available||albumIdentity(result)!==key||!['image/jpeg','image/png','image/gif'].includes(result.mime)||typeof result.image!=='string'||result.image.length>12*1024*1024)throw Error('artwork unavailable');
+     const binary=atob(result.image),bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+     await acceptArtwork(new Blob([bytes],{type:result.mime}),key,token,revision);
+   }catch{
+     if(selected&&token===session&&key===artKey&&revision===artRevision&&!profile&&wantsArt())setArtStatus('取得できません · 画像を指定');
+   }finally{
+     clearTimeout(timeout);if(artController===abort)artController=null;
    }
+ }
+ function updateMetadata(data){
+   meta.hidden=false;
+   meta.textContent=[data.album,data.genre,data.composer&&data.composer!==data.artist?data.composer:''].filter(Boolean).join(' · ');
+   byId('musicTimeStatus').textContent=validTime(data)?fmt(data.position)+' / '+fmt(data.duration):'再生位置なし · 連携v2を確認';
+   byId('musicPhase').textContent=validTime(data)?TheaterMusicVisuals.envelope(data.position,data.duration,envelope).phase:'';
+ }
+ async function applyTrack(data,token){
+   if(!current||exporting||!selected||token!==session||musicTextPending)return;
+   const title=truncate(textSource==='album'?(data.album||data.title):data.title,32),artist=truncate(data.artist,64);
+   if(!title)return;
+   const key=trackIdentity(data),newTrack=key!==trackKey;
+   const sourceChanged=current.state.text!==title||current.state.subtitle!==artist;
+   const positionTick=validTime(data)?Math.floor(data.position*2):-1;
+   const timeUpdate=wantsTime()&&playing&&data.state==='playing'&&validTime(data)&&positionTick!==lastTime;
+   if(!newTrack&&!sourceChanged&&!dirty&&!timeUpdate)return;
+   if(!visualBase||newTrack)visualBase={...current.state,
+     ...(wantsTime()&&visualBase?Object.fromEntries(['a','b','size','bgStrength','time'].map(k=>[k,visualBase[k]])):{}),
+     ...(wantsArt()&&visualBase?{ink:visualBase.ink,bg:visualBase.bg,layout:visualBase.layout}:{})};
+   // Track mode has exactly the old behavior: no unnecessary render.
+   if(preset==='track'&&newTrack&&!sourceChanged&&trackKey===null){trackKey=key;dirty=false;return}
+   let state={...(wantsTime()?visualBase:current.state),text:title,subtitle:artist};
+   if(wantsArt()&&!profile&&visualBase)state={...state,ink:visualBase.ink,bg:visualBase.bg,layout:visualBase.layout};
+   state=musicArtworkTransform(state);
+   if(wantsTime()&&validTime(data))state=TheaterMusicVisuals.timeState(state,data.position,data.duration,envelope,settings.motion);
+   if(!newTrack&&!sourceChanged&&JSON.stringify(state)===JSON.stringify(current.state)){dirty=false;lastTime=positionTick;return}
    const version=++updateVersion;
-   musicTextPending=true;clearTimeout(textTimer);discardPrefetch();
-   const state={...current.state,text:title,subtitle:artist};
+   dirty=false;musicTextPending=true;clearTimeout(textTimer);discardPrefetch();
    try{
      const bitmap=await requestRender(state,0,true);
      if(!selected||session!==token||version!==updateVersion){bitmap.close();return}
-     // A track change starts a fresh artwork history, preserving the exact
-     // visual settings and the user's play/pause state. Old-song favorites remain.
-     const previous=new Set(history);
-     if(transition?.from)previous.add(transition.from);
      byId('word').value=title;byId('subtitle').value=artist;
      const entry={state,bitmap};
-     history=[entry];cursor=0;anchor={...state};sequence=0;
-     display(entry,false);
-     previous.forEach(e=>{if(e!==entry)e.bitmap?.close()});
-     trackKey=key;
+     if(newTrack||sourceChanged){
+       const previous=new Set(history);if(transition?.from)previous.add(transition.from);
+       history=[entry];cursor=0;anchor={...state};sequence=0;display(entry,false);
+       previous.forEach(e=>{if(e!==entry)e.bitmap?.close()});
+     }else{
+       const previous=current;
+       const abandoned=transition?.from&&!history.includes(transition.from)?transition.from:null;
+       history[cursor]=entry;display(entry,false);previous.bitmap?.close();abandoned?.bitmap?.close();
+     }
+     trackKey=key;lastTime=positionTick;
    }catch{
-     if(selected&&session===token&&version===updateVersion)setStatus('文字の更新を再試行します',true);
+     if(selected&&session===token&&version===updateVersion){dirty=true;setStatus('文字の更新を再試行します',true)}
    }finally{
      if(version===updateVersion){musicTextPending=false;resetClock();prefetch()}
    }
@@ -56,17 +140,19 @@
    const abort=new AbortController();controller=abort;
    const timeout=setTimeout(()=>abort.abort(),8000);
    try{
-     const response=await fetch(endpoint,{method:'GET',mode:'cors',cache:'no-store',credentials:'omit',redirect:'error',signal:abort.signal});
-     if(!response.ok)throw Error('bridge HTTP '+response.status);
+     const response=await fetch(local+'now-playing',{method:'GET',mode:'cors',cache:'no-store',credentials:'omit',redirect:'error',signal:abort.signal});
+     if(!response.ok)throw Error('bridge HTTP');
      const data=await response.json();
      if(!selected||token!==session)return;
      if(data.version!==1||!['playing','paused','stopped','not-running','error'].includes(data.state))throw Error('bridge response');
      if(data.state==='playing'||data.state==='paused'){
        if(typeof data.title!=='string'||typeof data.artist!=='string')throw Error('track metadata');
+       latest=data;
        setStatus(data.state==='playing'?'接続済み · 再生中':'接続済み · 一時停止中',true);
        const label=[data.title,data.artist].filter(Boolean).join(' — ');
        if(trackLabel.textContent!==label)trackLabel.textContent=label;
-       trackLabel.hidden=!label;
+       trackLabel.hidden=!label;updateMetadata(data);
+       if(wantsArt())fetchArtwork(data,token);
        if(data.title)await applyTrack(data,token);
      }else{
        const message=data.state==='not-running'?'Musicアプリの起動を待っています':data.state==='stopped'?'接続済み · 曲の再生を待っています':data.reason==='permission'?'MacのMusic操作許可を確認してください':'Musicの再生情報を取得できません';
@@ -81,20 +167,43 @@
    }
  }
  function selectMusic(enabled){
-   stopPolling();selected=enabled;trackKey=null;
+   stopPolling();selected=enabled;trackKey=null;latest=null;visualBase=null;lastTime=-1;dirty=true;clearArtwork();artKey=null;
    manual.setAttribute('aria-pressed',String(!enabled));
    music.setAttribute('aria-pressed',String(enabled));
-   info.hidden=!enabled;
+   info.hidden=!enabled;meta.hidden=true;
    byId('word').readOnly=enabled;byId('subtitle').readOnly=enabled;
-   if(enabled){
-     setStatus('接続中…');trackLabel.hidden=true;poll(session);
-   }else{
-     setStatus('未接続');trackLabel.hidden=true;
-   }
+   refreshControls();discardPrefetch();resetClock();prefetch();
+   if(enabled){setStatus('接続中…');trackLabel.hidden=true;poll(session)}
+   else{setStatus('未接続');trackLabel.hidden=true}
  }
+ function choosePreset(value){
+   if(value===preset)return;
+   cancelUpdate();visualBase=current?{...current.state}:null;preset=value;dirty=true;lastTime=-1;
+   if(!wantsArt()){artController?.abort();artController=null;artRevision++;artAttempt=null}
+   refreshControls();discardPrefetch();resetClock();prefetch();
+   if(latest&&wantsArt())fetchArtwork(latest,session);
+   if(latest)applyTrack(latest,session);
+ }
+ function changeVisual(){
+   cancelUpdate();dirty=true;refreshControls();discardPrefetch();
+   if(latest)applyTrack(latest,session);
+ }
+ for(const b of document.querySelectorAll('[data-music-preset]'))b.onclick=()=>choosePreset(b.dataset.musicPreset);
+ for(const b of document.querySelectorAll('[data-music-text]'))b.onclick=()=>{textSource=b.dataset.musicText;changeVisual()};
+ for(const b of document.querySelectorAll('[data-music-palette]'))b.onclick=()=>{paletteStyle=b.dataset.musicPalette;changeVisual()};
+ for(const b of document.querySelectorAll('[data-music-envelope]'))b.onclick=()=>{envelope=b.dataset.musicEnvelope;changeVisual()};
+ byId('musicComposition').onchange=changeVisual;
+ byId('musicArtFile').onchange=async e=>{
+   const file=e.target.files?.[0];if(!file||!wantsArt()||!latest)return;
+   artController?.abort();artController=null;artKey=albumIdentity(latest);artAttempt=artKey;
+   const token=session,key=artKey,revision=++artRevision;
+   try{await acceptArtwork(file,key,token,revision);if(token===session&&key===artKey&&latest)changeVisual()}
+   catch{if(token===session&&key===artKey)setArtStatus('画像を読み込めません（8MB以下）')}
+ };
  manual.addEventListener('click',()=>{if(selected)selectMusic(false)});
  music.addEventListener('click',()=>{if(!selected)selectMusic(true)});
  byId('musicRetry').addEventListener('click',()=>{if(selected)selectMusic(true)});
  window.addEventListener('pagehide',stopPolling);
  window.addEventListener('pageshow',event=>{if(event.persisted&&selected)selectMusic(true)});
+ refreshControls();
 })();
