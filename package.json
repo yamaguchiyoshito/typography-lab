@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "scripts": {
     "check": "node scripts/check.mjs",
-    "test": "npm run check && node tests/smoke.cjs && node tests/catalog.cjs && node tests/explore.cjs && node tests/home.cjs && node tests/webgl2.cjs && node tests/composition.cjs && node tests/composition-random.cjs && node tests/composition-gallery.cjs && node tests/share.cjs && node tests/recognition.cjs && node tests/structure.cjs && node tests/observation.cjs && node tests/fullscreen-shuffle.cjs && node tests/layout.cjs && node tests/detail-subtitle.cjs && node tests/background.cjs && node tests/metaglyph.cjs && node tests/formats.cjs && node tests/theater.cjs && node tests/silhouette.cjs && node tests/theater-music.cjs && node tests/theater-music-visuals.cjs && node tests/theater-music-transport.cjs && node tests/theater-local-fonts.cjs && node tests/theater-audio-background.cjs",
+    "test": "npm run check && node tests/smoke.cjs && node tests/catalog.cjs && node tests/explore.cjs && node tests/home.cjs && node tests/webgl2.cjs && node tests/composition.cjs && node tests/composition-random.cjs && node tests/composition-gallery.cjs && node tests/share.cjs && node tests/recognition.cjs && node tests/structure.cjs && node tests/observation.cjs && node tests/fullscreen-shuffle.cjs && node tests/layout.cjs && node tests/detail-subtitle.cjs && node tests/background.cjs && node tests/metaglyph.cjs && node tests/formats.cjs && node tests/theater.cjs && node tests/silhouette.cjs && node tests/theater-music.cjs && node tests/theater-music-visuals.cjs && node tests/theater-music-transport.cjs && node tests/theater-local-fonts.cjs && node tests/theater-audio-background.cjs && node tests/theater-lyrics.cjs",
     "build:standalone": "node scripts/build-standalone.mjs",
     "catalog:sync": "node scripts/sync-catalog.mjs",
     "test:webgl2": "node tests/webgl2.cjs",
@@ -29,7 +29,8 @@
     "test:theater-music-visuals": "node tests/theater-music-visuals.cjs",
     "test:theater-music-transport": "node tests/theater-music-transport.cjs",
     "test:theater-local-fonts": "node tests/theater-local-fonts.cjs",
-    "test:theater-audio-background": "node tests/theater-audio-background.cjs"
+    "test:theater-audio-background": "node tests/theater-audio-background.cjs",
+    "test:theater-lyrics": "node tests/theater-lyrics.cjs"
   },
   "devDependencies": {
     "playwright": "^1.56.0"

@@ -23,7 +23,7 @@ function initializeTheaterBridge(origin){
    mode=id;t=n(s.time,.8,0,10000000);seed=Math.round(n(s.seed,321,0,999999));values[mode]=[n(s.a,defaults[id][0],0,100),n(s.b,defaults[id][1],0,100)];dirty=true;
    const prior={DPR,w:canvas.width,h:canvas.height};
    if(longSide){DPR=Math.min(8,Math.max(DPR,n(longSide,960,200,2400)/Math.max(W,fullH)));canvas.width=Math.round(W*DPR);canvas.height=Math.round(fullH*DPR);ctx.setTransform(DPR,0,0,DPR,0,0)}
-   try{render();const source=formattedOutput(),bitmap=await createImageBitmap(source);send({type:'theater-result',requestId,bitmap},[bitmap])}
+   try{render();const source=formattedOutput(),bitmap=await createImageBitmap(renderLyricFrame(source,s));send({type:'theater-result',requestId,bitmap},[bitmap])}
    finally{if(longSide){DPR=prior.DPR;canvas.width=prior.w;canvas.height=prior.h;ctx.setTransform(DPR,0,0,DPR,0,0);dirty=true}}
   }catch(err){send({type:'theater-result',requestId,error:String(err?.message??err)})}
  });

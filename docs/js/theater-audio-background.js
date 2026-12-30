@@ -18,7 +18,7 @@
  const originalUrl=theaterUrl;
  theaterUrl=function(state=current?.state??base){const url=new URL(originalUrl(state)),p=new URLSearchParams(url.hash.slice(1));if(mode!=='normal')p.set('audioBgMode',mode);url.hash=p.toString();return url.href};
  async function refresh(){
-   if(!current||exporting||musicTextPending||fontUpdating||audioBgUpdating)return;
+   if(!current||exporting||musicTextPending||fontUpdating||lyricsUpdating||audioBgUpdating)return;
    audioBgUpdating=true;discardPrefetch();const g=epoch,entry=current,raw=audioBgPrepare({...entry.rawState??entry.state});
    try{
      const state=musicTransform(raw);if(!musicTimeDriven)state.time=entry.state.time;const bitmap=await requestRender(state,0,true,g);
@@ -72,7 +72,7 @@
  $('audioSystem').onclick=()=>connect('system');$('audioMic').onclick=()=>connect('mic');$('audioStop').onclick=()=>stop();
  addEventListener('pagehide',()=>{token++;release()});
  audioBgTick=now=>{
-   if(!stream||mode==='normal'||!settings.motion||!current||motionBusy||advanceBusy||transition||workerBusy||queue.length||now-lastPaint<120||deadline-now<150||current.state.bgSignal===signal)return false;
+   if(lyricsUpdating||!stream||mode==='normal'||!settings.motion||!current||motionBusy||advanceBusy||transition||workerBusy||queue.length||now-lastPaint<120||deadline-now<150||current.state.bgSignal===signal)return false;
    lastPaint=now;motionBusy=true;const e=current,g=epoch,state={...e.state,bgSignal:signal};
    requestRender(state,0,false,g).then(bitmap=>{
      if(!playing||current!==e||g!==epoch||exporting){bitmap.close();return}

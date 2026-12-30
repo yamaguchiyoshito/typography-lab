@@ -268,3 +268,10 @@ https://yamaguchiyoshito.github.io/typography-lab/composition-gallery.html
 - Chrome等で「システム音声」を押し、共有ダイアログに音声共有オプションがあれば有効にする。利用できない場合は「マイク」で周囲の音を解析できる。音声が取得できない環境や保護された音源には反応しない。画面共有の映像は使用しない。音声を保存・送信・再生しない。解除で全トラックを停止。
 - Web Audio APIの音量・8帯域・重心・立ち上がり・平滑化値で描画。未接続時はサンプル、解除後は直前の状態を保持。URLは量子化した特徴量スナップショットのみ共有（再生音声・入力権限は共有しない）。公開ページの技法索引と実験室でも背景を選択できる。
 - `npm run test:theater-audio-background` で模擬音声入力を検証。Mac実機のシステム音声取得はブラウザ・OS・共有元によるため未検証。
+
+### Theater 歌詞連動
+- 再生設定 → 文字列の取得元 → Apple Music を選択し、既存のMac連携プログラム v3 を起動。歌詞連動で手元のLRC/TXTを読み込むか、歌詞を入力して適用する。Apple Musicの配信歌詞自体は取得せず、利用できる歌詞ファイルを本人が指定する方式。
+- LRCの複数時刻タグ、offset、空の歌詞行に対応。プレーンテキストは選択した秒数間隔で仮のタイムラインを生成。同期補正で早める（正値）・遅らせる（負値）。連携なしでもTheaterの再生時間でプレビュー可能。
+- 14個の個別演出（Focus / Timeline / Composition / Echo / Keyword / Texture / Fragment / Accumulation / Dissolve / Contrast / Typography / Resonance / Silence / Spatial Memory）とRandom。既存の音響背景、Time Flow、Album Art、フォント、配色、フォーマットと併用。歌詞切替・滞在時間・両方を選択できる。
+- 現在の曲に歌詞を紐付け、別の曲ではその歌詞を使わない。同じタブで元の曲へ戻ると復元。歌詞データはタブのメモリ内にのみ保持し、外部送信・永続保存しない。共有URLは設定と通常の曲名/副題のみ。受信側は同じ歌詞を読み込む必要がある。Labリンクは通常の曲名による作品設定を開く。歌詞付きの完成画像はTheaterのPNG/GIFを使用。
+- `npm run test:theater-lyrics` で模擬Music再生位置、LRC、曲切替、全モード、URL、PNG、手動入力を検証。実機の再生位置取得・音響同期は未検証。

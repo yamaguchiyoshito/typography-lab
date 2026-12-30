@@ -134,7 +134,7 @@
  // cancels the next prefetched artwork. Fast sequences use the latest envelope
  // at each cut instead.
  async function refreshTime(data,token,positionTick){
-   if(!playing||exporting||fontUpdating||audioBgUpdating||!current||advanceBusy||motionBusy||transition||workerBusy||queue.length||performance.now()+100>=deadline)return;
+   if(!playing||exporting||fontUpdating||audioBgUpdating||lyricsUpdating||!current||advanceBusy||motionBusy||transition||workerBusy||queue.length||performance.now()+100>=deadline)return;
    const entry=current,raw=entry.rawState??{...entry.state},state=musicTransform(raw),g=epoch,version=updateVersion;
    if(JSON.stringify(state)===JSON.stringify(entry.state)){lastTime=positionTick;return}
    motionBusy=true;
@@ -147,11 +147,11 @@
    }catch{}finally{motionBusy=false}
  }
  async function applyTrack(data,token){
-   if(!current||exporting||!selected||token!==session||musicTextPending||fontUpdating||audioBgUpdating)return;
+   if(!current||exporting||!selected||token!==session||musicTextPending||fontUpdating||audioBgUpdating||lyricsUpdating)return;
    const title=truncate(textSource==='album'?(data.album||data.title):data.title,32),artist=truncate(data.artist,64);
    if(!title)return;
    const key=trackIdentity(data),newTrack=key!==trackKey;
-   const sourceChanged=current.state.text!==title||current.state.subtitle!==artist;
+   const sourceState=lyricsActive?(current.rawState??current.state):current.state;const sourceChanged=sourceState.text!==title||sourceState.subtitle!==artist;
    const positionTick=validTime(data)?Math.floor(data.position*2):-1;
    const timeUpdate=wantsTime()&&playing&&data.state==='playing'&&validTime(data)&&positionTick!==lastTime;
    if(!newTrack&&!sourceChanged&&!dirty){if(timeUpdate)await refreshTime(data,token,positionTick);return}
@@ -201,7 +201,7 @@
      if(!commandBusy)readTransport(data);
      if(data.state==='playing'||data.state==='paused'){
        if(typeof data.title!=='string'||typeof data.artist!=='string')throw Error('track metadata');
-       latest=data;
+       latest=data;lyricsObserve(data);
        setStatus(data.state==='playing'?'接続済み · 再生中':'接続済み · 一時停止中',true);
        const label=[data.title,data.artist].filter(Boolean).join(' — ');
        if(trackLabel.textContent!==label)trackLabel.textContent=label;
@@ -209,11 +209,11 @@
        if(wantsArt())fetchArtwork(data,token);
        if(data.title)await applyTrack(data,token);
      }else{
-       const message=data.state==='not-running'?'Musicアプリの起動を待っています':data.state==='stopped'?'接続済み · 曲の再生を待っています':data.reason==='permission'?'MacのMusic操作許可を確認してください':'Musicの再生情報を取得できません';
+       lyricsObserve(null);const message=data.state==='not-running'?'Musicアプリの起動を待っています':data.state==='stopped'?'接続済み · 曲の再生を待っています':data.reason==='permission'?'MacのMusic操作許可を確認してください':'Musicの再生情報を取得できません';
        setStatus(message,data.state!=='error');
      }
    }catch{
-     if(selected&&token===session){setStatus('未接続 · Macの連携プログラムを確認');transportState='unknown';renderTransport()}
+     if(selected&&token===session){lyricsObserve(null);setStatus('未接続 · Macの連携プログラムを確認');transportState='unknown';renderTransport()}
    }finally{
      clearTimeout(timeout);
      if(controller===abort)controller=null;
@@ -221,7 +221,7 @@
    }
  }
  function selectMusic(enabled){
-   stopPolling();selected=enabled;if(current)delete current.rawState;trackKey=null;latest=null;visualBase=null;lastTime=-1;dirty=true;clearArtwork();artKey=null;
+   stopPolling();selected=enabled;lyricsConnection(enabled);if(current&&!lyricsActive)delete current.rawState;trackKey=null;latest=null;visualBase=null;lastTime=-1;dirty=true;clearArtwork();artKey=null;
    manual.setAttribute('aria-pressed',String(!enabled));
    music.setAttribute('aria-pressed',String(enabled));
    info.hidden=!enabled;meta.hidden=true;
