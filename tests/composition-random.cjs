@@ -34,6 +34,20 @@ const result=vm.runInContext(`(()=>{
  assert(randomizeComposition(noops,{kind:'operators'},9).stages.length===2,'one operation from empty');
  const group=randomizeComposition(input,{kind:'all',count:7,family:'光学・物質'},9);
  assert(group.stages.length===7&&group.stages.slice(1).every(s=>opInfo(s.op)[2]==='光学・物質'),'family pool cap');
+ for(const distance of ['near','medium','wide'])for(let seed=0;seed<100;seed++){
+  const c=compositionEvolutionCandidates(input,{distance},seed),d=compositionEvolutionCandidates(input,{distance},seed);
+  assert(c.length===6,'evolution size '+distance+seed);
+  assert(new Set(c.map(x=>sig(x.recipe))).size===6,'evolution uniqueness '+distance+seed);
+  assert(JSON.stringify(c)===JSON.stringify(d),'evolution determinism '+distance+seed);
+  for(const {recipe:r} of c){
+   assert(sig(r)!==sig(input)&&r.text===input.text&&r.font===input.font&&r.ink===input.ink&&r.bg===input.bg,'evolution preserved material');
+   assert(r.stages.every(s=>s.a>=0&&s.a<=100&&s.b>=0&&s.b<=100&&s.strength>=0&&s.strength<=100),'evolution bounds');
+   if(distance==='near')assert(r.stages.every((s,i)=>s.op===input.stages[i].op&&s.tech===input.stages[i].tech&&Math.abs(s.a-input.stages[i].a)<=12&&Math.abs(s.b-input.stages[i].b)<=12&&Math.abs(s.strength-input.stages[i].strength)<=12),'near mutation bounds');
+  }
+ }
+ const colors=compositionEvolutionCandidates(input,{distance:'near',colors:true,palettes:[['test','#ffffff','#000000']]},321);
+ assert(colors.length===6&&colors.some(x=>x.recipe.ink==='#ffffff'),'palette mutation');
+ assert(JSON.stringify(input)===original,'evolution parent immutable');
  return {failures,distinct:seen.size,iterations:500}
 })()`,scope);
-assert.equal(result.failures.length,0,result.failures.slice(0,8).join('\n'));assert.equal(result.distinct,500);console.log('Random composition:',result.iterations,'seeds,',result.distinct,'distinct recipes; axis invariants, permutation counts, immutability passed');
+assert.equal(result.failures.length,0,result.failures.slice(0,8).join('\n'));assert.equal(result.distinct,500);console.log('Random composition:',result.iterations,'seeds,',result.distinct,'distinct recipes; axis invariants, permutation counts, immutability and 300 evolution batches passed');

@@ -92,3 +92,35 @@ function compositionOrderPermutations(ref,rng){
  }
  walk(src,[]);return compositionShuffle(out,rng);
 }
+
+// Evolution: local, bounded mutations; the parent and its text/font are never modified.
+function compositionEvolutionCandidates(parent,{distance='medium',colors=false,palettes=[]}={},seed=321,count=6){
+ let failedSlot=0;const out=[],seen=new Set([compositionRecipeSignature(parent)]),range=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+ for(let attempt=0;out.length<count&&attempt<500;attempt++){
+  const rng=compositionRng(seed,attempt),pick=a=>a[Math.floor(rng()*a.length)],r=copy(parent),slot=out.length;
+  let label='質感・動き',kind=distance==='near'?'local':distance==='wide'?(slot%3===2?'base':'all'):['local','operator','order','local','operator','local'][slot%6];
+  if(colors&&slot%3===2&&palettes.length&&failedSlot<8)kind='palette';if(failedSlot>=8)kind='local';
+  let result=r;
+  if(kind==='palette'){
+   const p=pick(palettes.filter(([,f,b])=>f!==r.ink||b!==r.bg));if(!p){failedSlot++;continue;}[,r.ink,r.bg]=p;label='配色';
+  }else if(kind==='all'||kind==='base'){
+   result=randomizeComposition(r,{kind:'all',count:Math.max(1,r.stages.length-1),base:kind==='base'?'curated':'keep'},seed,attempt);
+   label=kind==='base'?'ベースと組合せ':'新しい組合せ';
+  }else if(kind==='operator'){
+   const indices=r.stages.map((s,i)=>i>0&&s.op!=='layer'?i:-1).filter(i=>i>=0);
+   if(indices.length){const i=pick(indices),op=pick(compositionOperators.filter(([id])=>id!==r.stages[i].op));r.stages[i].op=op[0];label='技法を1つ変更'}
+   else if(r.stages.length<8){r.stages.push(stageEffect(pick(compositionOperators)[0]));label='技法を1つ追加'}
+   else kind='local';
+  }else if(kind==='order'){
+   const p=compositionOrderPermutations(r,rng);
+   if(p.length){r.stages=[r.stages[0],...copy(p[0])];label='演算順序'}else kind='local';
+  }
+  if(kind==='local'){
+   const indices=r.stages.map((s,i)=>s.enabled?i:-1).filter(i=>i>=0);
+   const limit=distance==='near'?12:30,change=v=>{const d=5+Math.floor(rng()*(limit-4));return range(v+(rng()<.5?-d:d),0,100)};
+   for(let j=0;j<(distance==='near'?1:2);j++){const i=pick(indices),s=r.stages[i],key=pick(i>0?['a','b','strength']:['a','b','mod']);s[key]=change(s[key])}
+  }
+  const sig=compositionRecipeSignature(result);if(seen.has(sig)){failedSlot++;continue;}seen.add(sig);out.push({recipe:result,label});failedSlot=0;
+ }
+ return out;
+}
