@@ -104,7 +104,7 @@ function buildCard(row,favoriteKeys,time){
 function applyPreview(job,data){
  const img=document.createElement('img');img.alt=job.r.name+'の合成描画';img.src=data;job.art.replaceChildren(img);if(job.art.tagName==='BUTTON')job.art.disabled=false;const choose=job.card.querySelector('.evo-select');if(choose)choose.disabled=false;job.card.dataset.rendered='true';job.done=true;
 }
-function progress(){const cards=[...currentCards.values()];ge('renderCount').textContent=cards.length?'描画 '+cards.filter(x=>x.done&&!x.error).length+' / '+cards.length+(cards.some(x=>x.error)?' · エラー '+cards.filter(x=>x.error).length:''):''}
+function progress(){const cards=[...currentCards.values()];if(evolutionMode&&!evoPicking){const next=cards.filter(c=>c.card.dataset.key.startsWith('evo-')&&!['evo-parent','evo-previous'].includes(c.card.dataset.key)),ready=next.filter(c=>c.done&&!c.error).length,failed=next.filter(c=>c.error).length;ge('evoGenerationMessage').textContent=ready+failed===next.length?'新しい'+ready+'枚ができました。'+(failed?'（'+failed+'枚は描画エラー）':'次の1枚を選べます。'):'新しい画像を作成中：'+ready+' / '+next.length+'枚'+(failed?'（'+failed+'枚は描画エラー）':'');}ge('renderCount').textContent=cards.length?'描画 '+cards.filter(x=>x.done&&!x.error).length+' / '+cards.length+(cards.some(x=>x.error)?' · エラー '+cards.filter(x=>x.error).length:''):''}
 function evoCurrent(){return evoStates[evoCursor]}
 function evoBuild(parent,distance='medium',colors=false,seed=++evoSeed){
  const candidates=compositionEvolutionCandidates(parent,{distance,colors,palettes:galleryPalettes},seed);candidates.forEach((v,i)=>{v.recipe.name='候補 '+(i+1)+' · '+v.label+' · '+stageName(v.recipe.stages[0]).replace(/^文字の/,'')});return {parent:copy(parent),distance,colors,seed,candidates}
@@ -121,14 +121,14 @@ function evoStartFrom(parent){
 function evoChoose(i){
  const state=evoCurrent(),candidate=state?.candidates[i];if(!candidate)return;
  const next=copy(candidate.recipe);next.name='探索 '+String(evoCursor+2).padStart(2,'0')+' · '+stageName(next.stages[0]).replace(/^文字の/,'');
- evoStates.splice(evoCursor+1);evoStates.push(evoBuild(next,state.distance,state.colors));evoCursor++;
+ evoStates.splice(evoCursor+1);evoStates.push({...evoBuild(next,state.distance,state.colors),fromCandidate:i+1});evoCursor++;
  // Keep recent history bounded without losing the current branch.
  if(evoStates.length>40){evoStates.shift();evoCursor--}
  evoRootsRefresh();renderGallery();focusEvoAction();
 }
 function focusEvoAction(){const h=ge('evoActionTitle');h.focus({preventScroll:true});if(h.getBoundingClientRect().top<0)window.scrollTo({top:0,behavior:'instant'})}
 function evoUpdate(distance,colors,parent=evoCurrent().parent){
- evoStates.splice(evoCursor+1);evoStates[evoCursor]=evoBuild(parent,distance,colors);renderGallery();
+ evoStates.splice(evoCursor+1);evoStates[evoCursor]={...evoBuild(parent,distance,colors),fromCandidate:evoCurrent().fromCandidate};renderGallery();
 }
 function switchEvolution(on,parent=null){
  evolutionMode=on;document.body.classList.toggle('evolution-mode',on);
@@ -142,11 +142,11 @@ function syncEvoUI(){
  for(const b of document.querySelectorAll('[data-distance]'))b.setAttribute('aria-pressed',String(b.dataset.distance===state.distance));
  ge('evoTime').value=ge('previewTime').value;ge('evoColors').checked=state.colors;ge('evoText').value=state.parent.text;
  ge('evoBack').disabled=evoCursor===0;ge('evoForward').disabled=evoCursor>=evoStates.length-1;
- ge('evoActionTitle').textContent='次に好きな画像を1枚選んでください。';ge('evoStatus').textContent='選択 '+(evoCursor+1)+'回目 · 選んだ画像から、新しい6枚が作られます。';
+ ge('evoActionTitle').textContent='選んだ画像を基準に、6枚を作ります。';ge('evoStatus').textContent='左の画像はそのまま残ります。右の6枚は、左の画像の設定をコピーし、一部を変更したものです。';
  const trail=ge('evoTrail');trail.replaceChildren();
  evoStates.forEach((v,i)=>{if(i){const arrow=document.createElement('span');arrow.textContent='›';trail.append(arrow)}const b=document.createElement('button');b.textContent=String(i+1);b.title=v.parent.name;b.setAttribute('aria-label','世代 '+(i+1)+'：'+v.parent.name);b.setAttribute('aria-pressed',String(i===evoCursor));b.onclick=()=>{evoCursor=i;evoRootsRefresh();renderGallery()};trail.append(b)});
 }
-function buildEvoCard(r,key,label,isParent,favKeys,time,index,isStarter=false){
+function buildEvoCard(r,key,label,isParent,favKeys,time,index,isStarter=false,changes=[]){
  const card=document.createElement('article');card.className='recipe-card evo-card'+(isParent?' evo-parent-card':'');card.dataset.key=key;
  const art=document.createElement(isParent?'a':'button');art.className='recipe-art';art.style.background=r.bg;art.style.color=r.ink;art.style.setProperty('--art-bg',r.bg);
  if(isParent){art.href=recipeHref(r);art.target='_blank';art.rel='noopener';art.setAttribute('aria-label','現在の表現を編集')}
@@ -156,10 +156,23 @@ function buildEvoCard(r,key,label,isParent,favKeys,time,index,isStarter=false){
  const title=document.createElement('div');title.className='recipe-title';const h=document.createElement('h3');h.textContent=isParent?r.name:label;title.append(h);
  const small=document.createElement('small');small.textContent=isParent?'選んだ画像':String(index+1).padStart(2,'0');title.append(small);content.append(title);
  if(isParent){const p=document.createElement('div');p.className='pipeline';for(const s of r.stages){const text=document.createElement('span');text.textContent=stageName(s);p.append(text)}content.append(p)}
- if(!isParent){const select=document.createElement('button');select.type='button';select.className='evo-select';select.textContent=isStarter?'この画像から始める →':'この画像から次の6枚を作る →';select.disabled=true;select.onclick=()=>isStarter?evoStartFrom(r):evoChoose(index);select.setAttribute('aria-label',(isStarter?'この画像から始める：':'この画像から次の6枚を作る：')+label+' '+(index+1));content.append(select)}
+ if(!isParent&&!isStarter){content.append(buildChangeList(changes,'この候補で変えたこと',1))}
+ if(!isParent){const select=document.createElement('button');select.type='button';select.className='evo-select';select.textContent=isStarter?'この画像から始める →':'これを次の基準にする →';select.disabled=true;select.onclick=()=>isStarter?evoStartFrom(r):evoChoose(index);select.setAttribute('aria-label',(isStarter?'この画像から始める：':'これを次の基準にする：')+label+' '+(index+1));content.append(select)}
  const actions=document.createElement('div');actions.className='card-actions';const fav=document.createElement('button');const saved=favKeys.has(recipeSignature(r));fav.textContent=saved?'★ 保存済み':'☆ 保存';fav.className=saved?'saved':'';fav.setAttribute('aria-label',(saved?'お気に入り削除：':'お気に入り保存：')+(isParent?'現在の表現':'候補 '+(index+1)));fav.onclick=()=>favoriteAction(r,saved);
  const edit=document.createElement('a');edit.href=recipeHref(r);edit.target='_blank';edit.rel='noopener';edit.textContent='編集 ↗';actions.append(fav,edit);if(!isStarter)content.append(actions);card.append(art,content);
  const cacheKey=recipeSignature(r)+'@'+time;currentCards.set(key,{card,art,r,cacheKey,done:false,error:false});return card;
+}
+function buildChangeList(changes,heading,limit=2){
+ const block=document.createElement('div');block.className='evo-changes';const title=document.createElement('strong');title.textContent=heading;block.append(title);
+ const list=document.createElement('ul');for(const change of changes.slice(0,limit)){const li=document.createElement('li');li.textContent=change;list.append(li)}if(!changes.length){const li=document.createElement('li');li.textContent='変更なし';list.append(li)}block.append(list);
+ if(changes.length>limit){const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent='ほか '+(changes.length-limit)+'件';details.append(summary);const more=document.createElement('ul');for(const change of changes.slice(limit)){const li=document.createElement('li');li.textContent=change;more.append(li)}details.append(more);block.append(details)}
+ return block;
+}
+function buildPreviousCard(previous,time){
+ const card=document.createElement('div');card.className='evo-previous';card.dataset.key='evo-previous';
+ const art=document.createElement('div');art.className='evo-previous-art';art.style.background=previous.bg;art.textContent='前回の画像';card.append(art);
+ const info=document.createElement('div');const label=document.createElement('strong');label.textContent='前回の基準';const name=document.createElement('small');name.textContent=previous.name;info.append(label,name);card.append(info);
+ currentCards.set('evo-previous',{card,art,r:previous,cacheKey:recipeSignature(previous)+'@'+time,done:false,error:false});return card;
 }
 function renderEvolution(time,favKeys){
  document.body.classList.toggle('evo-picking',evoPicking);
@@ -172,8 +185,14 @@ function renderEvolution(time,favKeys){
  }
  const state=evoCurrent();syncEvoUI();
  const heading=document.createElement('div');heading.className='evo-parent-head';const h=document.createElement('h2');h.textContent='あなたが選んだ画像';const n=document.createElement('span');n.textContent='選択 '+(evoCursor+1)+'回目';heading.append(h,n);
- ge('evoParent').replaceChildren(heading,buildEvoCard(state.parent,'evo-parent','',true,favKeys,time,-1));
- ge('recipeGrid').replaceChildren(...state.candidates.map((v,i)=>buildEvoCard(v.recipe,'evo-'+i,v.label,false,favKeys,time,i)));
+ const parentCard=buildEvoCard(state.parent,'evo-parent','',true,favKeys,time,-1);
+ const previous=evoStates[evoCursor-1]?.parent;
+ ge('evoParent').replaceChildren(heading);
+ if(previous){const path=document.createElement('div');path.className='evo-path';path.append(buildPreviousCard(previous,time));const arrow=document.createElement('p');arrow.textContent='↓ 候補 '+(state.fromCandidate??'')+' を選択し、新しい基準にしました';path.append(arrow);ge('evoParent').append(path)}
+ ge('evoParent').append(parentCard);
+ if(previous)ge('evoParent').append(buildChangeList(compositionDescribeChanges(previous,state.parent),'前回の基準から変わったこと'));
+ else{const note=document.createElement('p');note.className='evo-parent-note';note.textContent='この画像を出発点にします。右の画像を選ぶと、その画像が次の基準になります。';ge('evoParent').append(note)}
+ ge('recipeGrid').replaceChildren(...state.candidates.map((v,i)=>buildEvoCard(v.recipe,'evo-'+i,v.label,false,favKeys,time,i,false,compositionDescribeChanges(state.parent,v.recipe))));
  ge('galleryCount').textContent=state.candidates.length+' 候補';ge('galleryEmpty').hidden=true;
 }
 function renderGallery(){

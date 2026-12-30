@@ -126,3 +126,31 @@ function compositionEvolutionCandidates(parent,{distance='medium',colors=false,p
  }
  return out;
 }
+
+// Describe actual recipe differences, not a guess based on the generator's category.
+function compositionDescribeChanges(before,after){
+ const changes=[],fmt=v=>typeof v==='number'?String(Math.round(v*100)/100):String(v);
+ const stepName=s=>stageName(s),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const x=before.stages,y=after.stages;
+ const effectA=x.slice(1),effectB=y.slice(1),ordered=a=>a.map(s=>JSON.stringify(s)).sort();
+ const reordered=effectA.length===effectB.length&&!same(effectA,effectB)&&same(ordered(effectA),ordered(effectB));
+ if(reordered)changes.push('加工順序：'+effectA.map(stepName).join(' → ')+' から '+effectB.map(stepName).join(' → '));
+ if(x.length!==y.length)changes.push('加工の数：'+(x.length-1)+' → '+(y.length-1));
+ const timeNames={normal:'通常',reverse:'逆再生',pingpong:'往復',freeze:'停止',discrete:'コマ送り',ease:'緩急'};
+ function compareStep(a,b,i){
+  if(!a||!b){if(b)changes.push('追加：'+stepName(b));if(a)changes.push('削除：'+stepName(a));return}
+  if(a.op!==b.op||(['base','layer'].includes(a.op)&&a.tech!==b.tech)){changes.push((i===0?'元になる表現：':'加工の入れ替え：')+stepName(a)+' → '+stepName(b));return}
+  const info=['base','layer'].includes(b.op)?modes[b.tech]:opInfo(b.op);
+  const keys=[['a',info?.[3]||'調整1'],['b',info?.[4]||'調整2'],['strength','加工の強さ'],['mod','時間変調'],['speed','動きの速さ'],['offset','動きの開始位置'],['time','時間の進み方'],['blend','重ね方'],['enabled','加工の有効状態']];
+  for(const [k,label] of keys)if(a[k]!==b[k]){
+   const value=v=>k==='time'?(timeNames[v]||v):k==='enabled'?(v?'有効':'無効'):fmt(v);
+   changes.push(stepName(b)+'・'+label+'：'+value(a[k])+' → '+value(b[k]));
+  }
+ }
+ compareStep(x[0],y[0],0);
+ if(!reordered)for(let i=1;i<Math.max(x.length,y.length);i++)compareStep(x[i],y[i],i);
+ if(before.ink!==after.ink||before.bg!==after.bg)changes.push('配色：'+before.ink+'/'+before.bg+' → '+after.ink+'/'+after.bg);
+ if(before.seed!==after.seed)changes.push('ランダムな模様の種：'+before.seed+' → '+after.seed);
+ for(const [k,label] of [['text','文字列'],['font','書体'],['weight','太さ'],['size','文字サイズ'],['duration','再生時間'],['time','全体の時間設定']])if(before[k]!==after[k])changes.push(label+'：'+fmt(before[k])+' → '+fmt(after[k]));
+ return changes;
+}

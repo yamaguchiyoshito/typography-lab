@@ -21,11 +21,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await page.locator('.recipe-card').first().getByRole('button',{name:/お気に入り削除/}).click();assert.equal(await page.locator('.recipe-card').count(),0);
  await page.locator('[data-group="generated"]').click();const href=await page.locator('.recipe-art').first().getAttribute('href');
  await page.locator('#modeEvolution').click();assert.equal(await page.locator('#recipeGrid .evo-card').count(),6);assert(await page.locator('#evoWelcome').isVisible());assert(await page.locator('#evolutionControls').isHidden());
- await page.waitForSelector('#recipeGrid .evo-card[data-rendered="true"]',{timeout:60000});await page.locator('#recipeGrid .evo-card[data-rendered="true"] .evo-select').first().click();assert(await page.locator('#evoWelcome').isHidden());assert(await page.locator('#evolutionControls').isVisible());assert.equal(await page.locator('#evoDetails').getAttribute('open'),null);
+ await page.waitForSelector('#recipeGrid .evo-card[data-rendered="true"]',{timeout:60000});await page.locator('#recipeGrid .evo-card[data-rendered="true"] .evo-select').first().click();assert(await page.locator('#evoWelcome').isHidden());assert(await page.locator('#evolutionControls').isVisible());assert.equal(await page.locator('#recipeGrid .evo-changes').count(),6);assert.equal(await page.locator('#evoDetails').getAttribute('open'),null);
  await page.waitForSelector('#recipeGrid .evo-card[data-rendered="true"]',{timeout:60000});
  const start=await page.locator('#evoParent .recipe-art').getAttribute('href');
  await page.locator('#recipeGrid .evo-card[data-rendered="true"] button.recipe-art').first().click();
- const next=await page.locator('#evoParent .recipe-art').getAttribute('href');assert.notEqual(start,next);
+ const next=await page.locator('#evoParent .recipe-art').getAttribute('href');assert.notEqual(start,next);assert(await page.locator('#evoParent .evo-previous').isVisible());assert(await page.locator('#evoParent .evo-changes').isVisible());
  await page.locator('#evoBack').click();assert.equal(await page.locator('#evoParent .recipe-art').getAttribute('href'),start);
  await page.locator('#evoDetails summary').click();await page.locator('#evoForward').click();assert.equal(await page.locator('#evoParent .recipe-art').getAttribute('href'),next);
  await page.locator('[data-distance=near]').click();assert.equal(await page.locator('[data-distance=near]').getAttribute('aria-pressed'),'true');
