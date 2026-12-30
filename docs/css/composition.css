@@ -60,3 +60,10 @@ button.primary:hover:not(:disabled),button[aria-pressed=true]:hover:not(:disable
 @media(max-width:1120px){.workspace{grid-template-columns:minmax(0,1fr) 310px}.material-wrap{grid-template-columns:1fr}.material-quick{grid-template-columns:minmax(100px,1fr) minmax(0,1.4fr)}}
 @media(max-width:800px){.workspace{display:flex}.stack,.center{width:100%;max-height:none;position:static}.preview-box{max-height:none}.material-wrap{grid-template-columns:1fr}.picker-filters{grid-template-columns:1fr 1fr}.picker-filters input{grid-column:1/-1}.picker-head h2{font-size:18px}.library#techPicker{padding:12px}.preview-actions select{max-width:130px}.stack{overflow:visible}}
 @media(max-width:480px){.material-quick{grid-template-columns:1fr}.preview-actions{width:100%}.preview-actions select{flex:1}.preview-actions #fullscreen{flex:none}.sample-bar{padding:7px}.transport{gap:4px}.transport #playPause{min-width:auto}.transport input{min-width:90px}.transport output{font-size:11px}#techList{grid-template-columns:1fr}.picker-head{gap:6px}.random-actions strong{font-size:12px}}
+
+/* Let the transport remain within the first desktop viewport. */
+.preview-header .word-quick{flex:1;min-width:140px;max-width:290px}
+.preview-box{width:100%;max-height:min(74vh,calc(100vh - 205px))}
+.material-wrap .material-quick{grid-template-columns:1fr}
+@media(max-width:800px){.preview-box{max-height:none}.preview-header .word-quick{max-width:none}}
+@media(max-width:480px){.preview-header .word-quick{flex-basis:100%}}
