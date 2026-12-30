@@ -27,6 +27,41 @@ const specs=[
  ['文字の位置依存時間','時間・履歴処理','位置ごとに異なる時刻の字形を重ねる。','時間勾配','変位幅'],
  ['文字の履歴エッジ保存','時間・履歴処理','局所の色差を重みとし輪郭を保存しながら履歴を拡散する。','拡散距離','エッジ保存']
 ];
+// Each row names the original WebGL2 Lab operator or primitive (not a parameter preset).
+const extraSpecs=[
+ ['文字の円筒周期接続','座標・境界処理','左右端が接続する座標で字形を循環させる。','周方向倍率','移動速度','円筒周期境界'],
+ ['文字の円環周期再標本化','座標・境界処理','角度と半径を独立した周期座標として字形を読み出す。','環の反復','角度倍率','円環の周期再標本化'],
+ ['文字の菱形折返し格子','座標・境界処理','斜交格子上で隣接セルを反転して連続的な字形タイルをつくる。','格子密度','斜交角','菱形折返し格子'],
+ ['文字の双極座標再配置','座標・境界処理','二焦点までの距離比と角度差を標本位置に変える。','焦点間隔','写像混合','双極座標変換'],
+ ['文字の二焦点距離和差','座標・境界処理','二焦点への距離の和と差を直交座標として字形に対応づける。','焦点間隔','変換量','二焦点の距離差写像'],
+ ['文字の非等方レンズ圧縮','座標・境界処理','楕円距離に依存する局所倍率で文字を非一様に圧縮する。','方向比','圧縮強度','非等方レンズ圧縮'],
+ ['文字の円弧帯くり抜き','座標・境界処理','動く円弧帯に含まれる字形だけを残す。','帯の間隔','帯幅','円弧帯のくり抜き'],
+ ['文字の斜め境界ゲート','座標・境界処理','斜めに移動する周期領域の境界で字形を選別する。','ゲート密度','開口率','斜め帯の境界ゲート'],
+ ['文字の極座標縞変調','周波数・信号表現','半径波と角度波の積を文字の明度に変換する。','角度波数','半径波数','極座標の縞変調'],
+ ['文字の振幅変調窓','周波数・信号表現','搬送波と低周波の包絡の積を字形内で可視化する。','搬送波数','包絡波数','場の振幅変調窓'],
+ ['文字の輝度位相変調','周波数・信号表現','局所的な字形密度で搬送波の位相を変える。','波数','位相偏移','輝度搬送波の位相変調'],
+ ['文字の輝度色相搬送','周波数・信号表現','字形の局所平均の明度を周期色の位相に割り当てる。','色相周波数','位相強度','色相搬送の明度制御'],
+ ['文字の分光周期透過','周波数・信号表現','波長ごとに異なる周期透過率で字形を彩る。','透過周期','位相差','分光の周期透過率'],
+ ['文字の位相・群速度','周波数・信号表現','二つの近接波数による移動縞と包絡の速度差を表す。','波数','波数差','位相速度と群速度風'],
+ ['文字の矩形波源干渉','周波数・信号表現','複数の矩形配置の波源からの距離波を字形内で重ねる。','波源間隔','波数','矩形の波源列'],
+ ['文字の干渉節点網','周波数・信号表現','二方向の波の相殺点を交差する節線として字形に刻む。','節線密度','交差角','干渉の節点網'],
+ ['字形の斜めブラー','画素・字形処理','斜め方向だけのサンプル平均で字形を伸ばす。','距離','方向','斜めマスク平均'],
+ ['字形の符号付き方向微分','画素・字形処理','指定方向の明度差の符号によって輪郭の両面を分ける。','サンプル距離','方向','字形の方向微分'],
+ ['字形の内側細線抽出','画素・字形処理','中心値と近傍最小値の差で字形の内縁を選ぶ。','近傍幅','抽出強度','字形の局所細線抽出'],
+ ['字形の対角形態勾配','画素・字形処理','斜めの最大値と最小値の差から方向性を持つ輪郭を得る。','近傍幅','方向','字形の斜め膨張・字形の対角収縮'],
+ ['字形のエッジ保存平滑化','画素・字形処理','近傍明度差を重みに用いて境界を保ちながら平滑化する。','近傍幅','境界保持','先行のエッジ保存平均'],
+ ['字形の確率的濃淡間引き','画素・字形処理','局所濃度と疑似乱数によって標本の生存確率を変える。','粒度','残存率','確率的な濃淡間引き'],
+ ['字形の確率的階調量子化','画素・字形処理','量子化の境界を乱数で分散し、階調を粒子状に残す。','階調数','乱れ幅','色階調の乱数量子化'],
+ ['字形の斜交格子標本化','画素・字形処理','直交しない格子で字形を離散標本に再構成する。','標本密度','斜交量','先行の斜交格子標本化'],
+ ['文字の領域別解像度','多尺度・レイヤー','左から右へ非線形にサンプリング解像度を変える。','解像度範囲','変化曲線','領域別解像度'],
+ ['文字の離散尺度帯','多尺度・レイヤー','同心帯ごとに離散した倍率で字形を読み出す。','帯の数','倍率差','離散的な尺度帯'],
+ ['文字の局所尺度切替','多尺度・レイヤー','セルごとに粗い・細かい標本尺度を切り替える。','セル密度','縮尺差','フラクタル尺度の局所切替'],
+ ['文字の方位依存解像度','多尺度・レイヤー','角度ごとに周期的なサンプリング解像度を割り当てる。','角度分割','解像度差','方位依存の解像度'],
+ ['文字の中央周辺倍率差','多尺度・レイヤー','視野中央を拡大し周辺を圧縮する連続的な倍率場。','中心範囲','倍率差','中央と周辺の可変視野'],
+ ['文字の粗粒・細粒二層','多尺度・レイヤー','異なる空間尺度のノイズを同じ字形内に重ねる。','粗粒尺度','細粒比','細粒と粗粒の色層'],
+ ['文字の暖冷色二層','多尺度・レイヤー','暖色と冷色の透過層を空間位置で切り替える。','層密度','色温度差','二重色温度レイヤー'],
+ ['文字の局所十字多重露光','多尺度・レイヤー','直交方向へずらした像を局所濃度に応じて加重平均する。','露光距離','露光配分','局所の十字多重露光']
+];
 const VS=`#version 300 es
 out vec2 uv;
 void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));uv=p;gl_Position=vec4(p*2.-1.,0.,1.);}`;
@@ -66,6 +101,38 @@ void main(){
  else if(mode==13){float n=noise(p*(4.+a*45.)+vec2(time*.17,0));vec2 center=.5+vec2(sin(time*.55),cos(time*.41))*.25;float l=exp(-dot(p-center,p-center)/(0.015+b*.45));c=tint(ink*(.15+.85*smoothstep(.25,.8,n)*l),m);}
  else if(mode==14){float occ=mean9(p,h*1.5);float edge=length(grad(p,h));c=tint(ink*(1.-(.15+.82*b)*occ*.75)+vec3(.12)*edge,m);c=mix(c,bg,clamp(occ-m,0.,1.)*b);}
  else if(mode==15){float edge=length(grad(p,h));float n=noise(p*(10.+b*120.)+time*.7);c=tint(mix(ink,vec3(1),.5),clamp(edge*1.5*n+.10*m,0.,1.));}
+ else if(mode==24){float scale=.6+a*2.8;vec2 q=vec2(fract((p.x-.5)*scale+.5+time*(.06+.30*b)),p.y);c=shade(M(q));}
+ else if(mode==25){vec2 q=(p-.5)*vec2(res.x/res.y,1.);float r=length(q),ang=atan(q.y,q.x)/6.2831853+.5;vec2 s=vec2(fract(ang*(1.+floor(b*5.))+time*.08),fract(r*(1.3+a*5.)));c=shade(M(s));}
+ else if(mode==26){float den=1.5+a*5.;mat2 skew=mat2(1.,0.,.2+b*.75,1.);vec2 q=skew*(p-.5)*den+vec2(.5+time*.04,.5);vec2 f=1.-abs(mod(q,2.)-1.);c=shade(M(inverse(skew)*(f-.5)+.5));}
+ else if(mode==27){vec2 q=(p-.5)*vec2(res.x/res.y,1.);float f=.08+a*.34;vec2 x=q-vec2(f,0),y=q+vec2(f,0);float l=log(max(length(x),.006)/max(length(y),.006));float ang=atan(x.y,x.x)-atan(y.y,y.x);vec2 coord=vec2(.5+.22*l,.5+.18*sin(ang+time*.12));c=shade(M(mix(p,coord,.2+.8*b)));}
+ else if(mode==28){vec2 q=(p-.5)*vec2(res.x/res.y,1.);float f=.08+a*.35;float l=length(q-vec2(f,0)),r=length(q+vec2(f,0));vec2 coord=vec2(.5+(l-r)*.65,.5+sign(q.y)*(l+r-2.*f)*.72);c=shade(M(mix(p,coord,.25+.75*b)));}
+ else if(mode==29){vec2 q=p-.5;float ratio=.35+a*3.;float r=length(q*vec2(ratio,1./ratio));float k=1.+b*3.*exp(-r*r*9.);c=shade(M(q*k+.5));}
+ else if(mode==30){vec2 q=(p-.5)*vec2(res.x/res.y,1.);float r=length(q);float f=fract(r*(3.+a*15.)-time*.18);float ang=atan(q.y,q.x)+time*.37;float arc=smoothstep(-.7,-.45,sin(ang*2.));c=shade(m*arc*(1.-smoothstep(.05+b*.4,.09+b*.4,abs(f-.5))));}
+ else if(mode==31){float f=fract(dot(p,vec2(.8,1.4))*(4.+a*28.)-time*.7);c=shade(m*(1.-smoothstep(.08+.72*b,.12+.72*b,f)));}
+ else if(mode==32){vec2 q=(p-.5)*vec2(res.x/res.y,1.);float r=length(q),ang=atan(q.y,q.x);float z=.5+.5*sin(ang*(2.+floor(a*20.))+time)*cos(r*(8.+b*80.)-time);c=shade(m*(.18+.82*z));}
+ else if(mode==33){float x=p.x*6.2831853;float carrier=.5+.5*sin(x*(8.+a*54.)-time*3.);float env=.5+.5*cos(x*(1.+b*8.)+time*.7);c=shade(m*(.1+.9*carrier*env));}
+ else if(mode==34){float v=mean9(p,vec2(6.)/res);float wave=.5+.5*sin(p.x*(25.+a*250.)+p.y*30.+v*(1.+b*22.)+time*2.);c=shade(m*(.12+.88*wave));}
+ else if(mode==35){float v=mean9(p,vec2(2.+a*15.)/res);float k=v*(1.+b*4.)+time*.17;vec3 hue=.5+.5*cos(6.2831853*(k+vec3(0,.33,.67)));c=tint(mix(ink,hue,.7),m*(.35+.65*v));}
+ else if(mode==36){float x=(p.x+.25*p.y)*(12.+a*80.)-time*2.;vec3 trans=.5+.5*sin(x+vec3(0.,1.,2.)*(.3+b*2.7));c=tint(mix(ink*.2,trans,.8),m);}
+ else if(mode==37){float k=20.+a*100.,dk=2.+b*32.;float s=sin(p.x*k-time*3.)+sin(p.x*(k+dk)-time*(3.+dk*.18));c=shade(m*(.12+.88*abs(s)*.5));}
+ else if(mode==38){vec2 q=(p-.5)*vec2(res.x/res.y,1.);float d=.06+a*.42,s=0.;for(int i=0;i<4;i++){vec2 pos=vec2(mod(float(i),2.)-.5,floor(float(i)/2.)-.5)*d;s+=sin(length(q-pos)*(22.+b*110.)-time*3.);}c=shade(m*(.2+.8*abs(s)*.25));}
+ else if(mode==39){float angle=.25+b*1.3;vec2 d=vec2(cos(angle),sin(angle));float k=20.+a*145.;float w=sin(p.x*k-time)+sin(dot(p,d)*k+time);c=shade(m*(.1+.9*exp(-abs(w)*6.)));}
+ else if(mode==40){float ang=.2+b*2.7;vec2 d=vec2(cos(ang),sin(ang))*(1.+a*24.)/res;float s=0.;for(int i=-4;i<=4;i++)s+=M(p+d*float(i)*.25)/9.;c=shade(s);}
+ else if(mode==41){float ang=b*3.14159265;vec2 d=vec2(cos(ang),sin(ang))*(1.+a*20.)/res;float g=M(p+d)-M(p-d);c=tint(mix(ink,vec3(.25,.7,1.),step(0.,g)*.8),abs(g));}
+ else if(mode==42){float mn=m;for(int i=0;i<8;i++){float angle=float(i)*.78539816;mn=min(mn,M(p+h*vec2(cos(angle),sin(angle))));}c=shade((m-mn)*(.25+.75*b));}
+ else if(mode==43){float ang=.4+b*2.6;vec2 d=vec2(cos(ang),sin(ang))*(1.+a*16.)/res;float l=M(p-d),r=M(p+d);c=shade(max(max(l,r),m)-min(min(l,r),m));}
+ else if(mode==44){float total=0.,weight=0.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){float q=M(p+vec2(x,y)*h);float w=exp(-abs(q-m)*(1.+b*22.));total+=w*q;weight+=w;}c=shade(total/max(weight,.001));}
+ else if(mode==45){float n=12.+a*150.;vec2 g=floor(p*vec2(n,n*res.y/res.x));float density=mean9(p,vec2(4.)/res);float prob=clamp((.1+.9*b)*(.3+.7*density),0.,1.);c=shade(m*step(rnd(g),prob));}
+ else if(mode==46){float n=2.+floor(a*11.);float q=mean9(p,vec2(8.)/res);float d=(rnd(floor(p*res))-.5)*b;float val=clamp(floor(clamp(q+d,0.,.999)*n+.5)/n,0.,1.);c=shade(val*smoothstep(0.,.12,q));}
+ else if(mode==47){float n=12.+a*95.;mat2 skew=mat2(1.,0.,b*.8,1.);vec2 q=skew*p*vec2(n,n*res.y/res.x);vec2 coord=inverse(skew)*((floor(q)+.5)/vec2(n,n*res.y/res.x));c=shade(M(coord)*(1.-smoothstep(.38,.49,max(abs(fract(q.x)-.5),abs(fract(q.y)-.5)))));}
+ else if(mode==48){float n=mix(10.+a*35.,65.+a*120.,pow(clamp(p.x,0.,1.),.35+b*3.));vec2 grid=vec2(n,n*res.y/res.x);c=shade(M((floor(p*grid)+.5)/grid));}
+ else if(mode==49){vec2 q=p-.5;float r=length(q*vec2(res.x/res.y,1.));float k=floor(r*(3.+floor(a*17.)));float sc=.8+b*.8*sin(k*2.3+time*.4);c=shade(M(q*max(.22,sc)+.5));}
+ else if(mode==50){vec2 cell=floor(p*(3.+floor(a*18.)));float n=mix(18.,150.,step(.5,rnd(cell))*b);vec2 grid=vec2(n,n*res.y/res.x);c=shade(M((floor(p*grid)+.5)/grid));}
+ else if(mode==51){vec2 q=p-.5;float ang=atan(q.y,q.x);float wave=.5+.5*sin(ang*(2.+floor(a*14.))+time*.35);float n=mix(130.,10.+120.*(1.-b),wave);vec2 grid=vec2(n,n*res.y/res.x);c=shade(M((floor(p*grid)+.5)/grid));}
+ else if(mode==52){vec2 q=p-.5;float r=length(q*vec2(res.x/res.y,1.));float k=mix(.45+.45*(1.-b),1.+b*1.7,smoothstep(.03+.22*a,.2+.45*a,r));c=shade(M(q*k+.5));}
+ else if(mode==53){float coarse=noise(p*(4.+a*32.)+time*.08),fine=noise(p*(55.+b*175.)-time*.14);vec3 layer=mix(ink*.28,mix(ink,vec3(1),.28),coarse);c=tint(layer*(.52+.48*fine),m);}
+ else if(mode==54){float w=.5+.5*sin((p.x+p.y*.35)*(4.+a*35.)+time*.4);vec3 warm=mix(ink,vec3(1.,.55,.19),b*.85),cool=mix(ink,vec3(.19,.63,1.),b*.85);c=tint(mix(warm,cool,w),m);}
+ else if(mode==55){vec2 d=vec2(.007+a*.09);float x=.5*(M(p+vec2(d.x,0))+M(p-vec2(d.x,0))),y=.5*(M(p+vec2(0,d.y))+M(p-vec2(0,d.y)));float mixv=mix(x,y,b);c=shade(m*.35+mixv*.65);}
  else{
  float now=time,source=motion(p,now,.07),keep=.68+.29*a;vec3 prev=H(p),fresh=vec3(source);
  if(mode==16){prev*=smoothstep(.08+b*.6,.18+b*.6,max(max(prev.r,prev.g),prev.b))*keep;c=max(fresh,prev);}
@@ -97,7 +164,7 @@ function drawGPU(a,b){
  if(unavailable){glyphFallback();return}
  try{
  const g=gpu||(gpu=setup()),{gl,u,surface,maskTexture,history,fb}=g,m=mode-1000;
- const cap=m>=16?480:900,scale=Math.min(1,cap/Math.max(W,H)),w=Math.max(1,Math.round(W*scale)),h=Math.max(1,Math.round(H*scale));
+ const isHistory=m>=16&&m<24,cap=isHistory?480:900,scale=Math.min(1,cap/Math.max(W,H)),w=Math.max(1,Math.round(W*scale)),h=Math.max(1,Math.round(H*scale));
  if(w!==g.w||h!==g.h){surface.width=g.w=w;surface.height=g.h=h;gl.viewport(0,0,w,h);g.key='';g.last='';for(let i=0;i<2;i++){gl.bindTexture(gl.TEXTURE_2D,history[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.bindFramebuffer(gl.FRAMEBUFFER,fb[i]);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,history[i],0);if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Framebuffer incomplete');}gl.bindFramebuffer(gl.FRAMEBUFFER,null);}
  const key=JSON.stringify([W,H,word(),$('weight').value,$('font').value,$('size').value,mask.width,mask.height,typeof maskRevision==='number'?maskRevision:0]);
  if(key!==g.key){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,maskTexture);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,mask);g.key=key;g.last='';}
@@ -105,7 +172,7 @@ function drawGPU(a,b){
  if(g.last!==stamp){
  gl.uniform1i(u.maskTex,0);gl.uniform1i(u.hist,1);gl.uniform2f(u.res,w,h);gl.uniform3fv(u.ink,rgb(ink()));gl.uniform3fv(u.bg,rgb(bg()));gl.uniform1f(u.a,a);gl.uniform1f(u.b,b);gl.uniform1i(u.mode,m);gl.uniform1f(u.seed,seed);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,maskTexture);gl.activeTexture(gl.TEXTURE1);
- if(m<16){gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,history[0]);gl.uniform1i(u.pass,0);gl.uniform1f(u.time,t);gl.drawArrays(gl.TRIANGLES,0,3);}
+ if(!isHistory){gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,history[0]);gl.uniform1i(u.pass,0);gl.uniform1f(u.time,t);gl.drawArrays(gl.TRIANGLES,0,3);}
  else{
  // Deterministic bounded history: replay 10 samples over 1.2 seconds.
  // Reversing time, thumbnail requests and GIF exports cannot leak old frames.
@@ -122,4 +189,5 @@ function drawGPU(a,b){
 }
 function glyphFallback(){ctx.fillStyle=ink();ctx.font=font(fs);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(word(),W/2,H/2);ctx.font='12px sans-serif';ctx.fillText('WebGL2 を利用できません',W/2,H-20);}
 registerTechniques(specs.map(([name,category,desc,p1,p2],i)=>[1000+i,name,category,desc,p1,p2,'WebGL2 Labからの移植。'+(i>=16?'10回の固定サンプル履歴を再構成するため、時間逆行・GIF出力でも再現可能。':'文字マスクへのGLSL画素処理。光学表現は視覚的近似。')]),drawGPU);
+registerTechniques(extraSpecs.map(([name,category,desc,p1,p2,source],i)=>[1024+i,name,category,desc,p1,p2,"WebGL2 Labの演算を字形マスクに適用した移植・再構成。移植元："+source+"。"]),drawGPU);
 })();
