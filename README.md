@@ -1,10 +1,12 @@
 # Typography Lab
 
-810種類の文字表現を選択し、入力文字、配色、2つのパラメータをリアルタイムに調整する実験室。
+840種類の文字表現を選択し、入力文字、配色、2つのパラメータをリアルタイムに調整する実験室。
 
 - 公開ページ: https://yamaguchiyoshito.github.io/typography-lab/
+- 技法索引: https://yamaguchiyoshito.github.io/typography-lab/catalog.html — 別タブで全技法をカテゴリ・横断タグ・キーワード・並び順で検索し、番号指定で実験室へ移動。
 - 書体: 37種類の端末フォントプリセット（書体の実体が未導入の場合は代替表示）。TTF/OTF/WOFF/WOFF2の任意ファイルを端末内で一時追加可能。
 - 配色: 48種類の文字色・背景色プリセット、任意色、ランダム配色、反転。技法固有の色彩は保持。
+- 全画面: キャンバス右上のアイコンで切替。全画面時は操作アイコンが約1.6秒後に消え、マウス移動・タップ・キー操作で再表示（Escで終了）。
 - PNG: プレビューを現在の状態で保存
 - GIF: ループアニメーションをブラウザ内で生成。無限ループ、2〜4秒、12〜20fps、長辺360〜720px
 - 静止表現: 現在の値からランダムに選んだパラメータへ滑らかに往復。パラメータで変化しない場合は文字サイズを変化させる
@@ -15,16 +17,20 @@
 
 ```
 docs/                    GitHub Pages (main /docs)
-  index.html             1ページのアプリ
+  index.html             実験室
+  catalog.html           技法索引（レジストリ共有）
+  css/catalog.css        索引のスタイル
   css/style.css          UIのスタイル
   js/
     registry.js          技法登録・IDの検証
+    catalog.js           索引の検索・横断タグ・表示
     app.js               Canvas・共有描画ヘルパー・UI・状態
     palettes.js          共通配色プリセット
     gif.js               GIFエンコーダとループ出力
-    techniques/          カテゴリ別の描画・メタデータ（31ファイル）
+    techniques/          カテゴリ別の描画・メタデータ（32ファイル）
 scripts/
-  check.mjs              レジストリ・スクリプト構成チェック
+  check.mjs              レジストリ・索引のスクリプト構成チェック
+  sync-catalog.mjs       索引スクリプト参照を実験室から同期
   build-standalone.mjs   任意: オフライン単一HTMLへ変換
 tests/
   smoke.cjs              全技法・PNG/GIF・モバイル表示の実ブラウザ試験
@@ -37,6 +43,7 @@ tests/
 ```sh
 python3 -m http.server 8000 --directory docs
 # http://localhost:8000/
+npm run catalog:sync
 npm run check
 ```
 
@@ -44,14 +51,14 @@ npm run check
 
 1. 対応する `docs/js/techniques/NN-category.js` を編集します。
 2. `registerTechniques` の配列末尾へ ID・名前・カテゴリ・説明・パラメータ名2つ・詳細の計7要素を登録します。
-3. 同ファイルの描画関数の switch に同じIDの case を追加します。IDは0始まり、画面番号はID + 1。次のIDは810。既存IDを変更・再利用しません。
+3. 同ファイルの描画関数の switch に同じIDの case を追加します。IDは0始まり、画面番号はID + 1。次のIDは840。既存IDを変更・再利用しません。
 4. 新カテゴリの場合はファイルを作成し、`docs/index.html` の `registry.js` と `app.js` の間に script を追加してください。
 5. `npm run check` とブラウザ試験を実行します。
 
 ```js
-[810,"文字の新表現","形態","説明","強度","密度","描画の仕組み"]
+[840,"文字の新表現","形態","説明","強度","密度","描画の仕組み"]
 // 同じファイルの switch 内
-case 810: {
+case 840: {
   for (const p of pts) {
     ctx.globalAlpha = .2 + b * .8;
     dot(p.x + Math.sin(t + p.y * .03) * a * 20, p.y, step * .6);
@@ -78,3 +85,5 @@ npm run build:standalone
 - 実際の時間変化をサンプル描画で判定。遅延して動く技法は静止と判定される可能性があります。
 - 書き出し中の画面操作は一時停止され、終了・中止時に元の時刻と設定に戻ります。
 - 音声はGIFに含まれません。音声依存・操作依存の表現は現在の入力状態で生成します。
+
+技法のタグは索引でメタデータ中のキーワードをルール分類して生成する。技法を追加したら `npm run catalog:sync` と `npm run check` を実行する。

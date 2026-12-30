@@ -103,5 +103,15 @@ $('customFont').addEventListener('change',async e=>{
 });
 for(const id of ['word','font','weight','size'])$(id).addEventListener('input',()=>{dirty=true;updateVals()});$('speed').oninput=updateVals;
 $('save').onclick=()=>{render();canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Typography-'+String(mode+1).padStart(2,'0')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)},'image/png')};
+// Native fullscreen where supported; CSS viewport fallback for restricted browsers.
+const fullBtn=$('fullscreenToggle');let fullFallback=false,fullTimer=null;
+const isStageFull=()=>document.fullscreenElement===stage||fullFallback;
+function revealFullControl(){if(!isStageFull())return;stage.classList.remove('controls-faded');clearTimeout(fullTimer);fullTimer=setTimeout(()=>stage.classList.add('controls-faded'),1600)}
+function syncFullscreen(){const active=isStageFull();stage.classList.toggle('is-fullscreen',active);document.body.classList.toggle('canvas-fullscreen',active);fullBtn.setAttribute('aria-label',active?'全画面表示を終了':'全画面表示');fullBtn.title=active?'全画面表示を終了':'全画面表示';fullBtn.setAttribute('aria-pressed',String(active));clearTimeout(fullTimer);stage.classList.remove('controls-faded');if(active)revealFullControl();requestAnimationFrame(resize)}
+fullBtn.onclick=async()=>{if(isStageFull()){if(document.fullscreenElement===stage){try{await document.exitFullscreen()}catch(err){return}}else fullFallback=false;syncFullscreen();return}try{if(!stage.requestFullscreen)throw Error('unsupported');await stage.requestFullscreen()}catch(err){fullFallback=true}syncFullscreen()};
+document.addEventListener('fullscreenchange',syncFullscreen);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fullFallback){fullFallback=false;syncFullscreen();return}if(isStageFull())revealFullControl()});
+for(const event of ['pointermove','pointerdown','touchstart']) stage.addEventListener(event,revealFullControl,{passive:true});
+fullBtn.addEventListener('focus',revealFullControl);
 initializeGifExport();
-window.addEventListener('pagehide',disconnectMic);resize();updateVals();selectMode(0);requestAnimationFrame(frame);
+window.addEventListener('pagehide',disconnectMic);resize();updateVals();const initialTech=Number(new URLSearchParams(location.search).get("tech"));selectMode(Number.isInteger(initialTech)&&initialTech>=1&&initialTech<=modes.length?initialTech-1:0);requestAnimationFrame(frame);
