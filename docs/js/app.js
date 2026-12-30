@@ -138,7 +138,7 @@ if(thumbMode){
   const validColor=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v);
   $('word').value=typeof e.data.text==='string'?e.data.text.slice(0,32):'文字表現';
   $('ink').value=validColor(e.data.ink)?e.data.ink:'#efe8c9';$('bg').value=validColor(e.data.bg)?e.data.bg:'#161b19';
-  mode=id-1;t=.8;seed=321;values[mode]=defaults[mode].slice();dirty=true;render();previewContext.drawImage(canvas,0,0,320,200);parent.postMessage({type:'typography-preview-result',id,requestId,image:previewCanvas.toDataURL('image/webp',.82)},origin)}catch(err){parent.postMessage({type:'typography-preview-result',id,requestId,error:true},origin)}
+  mode=id-1;t=.8;seed=321;values[mode]=defaults[mode].slice();dirty=true;render();const width=e.data.previewWidth===640?640:320;if(previewCanvas.width!==width){previewCanvas.width=width;previewCanvas.height=width*5/8}previewContext.drawImage(canvas,0,0,previewCanvas.width,previewCanvas.height);parent.postMessage({type:'typography-preview-result',id,requestId,image:previewCanvas.toDataURL('image/webp',.82)},origin)}catch(err){parent.postMessage({type:'typography-preview-result',id,requestId,error:true},origin)}
  });
  parent.postMessage({type:'typography-preview-ready'},origin);
 }else{
