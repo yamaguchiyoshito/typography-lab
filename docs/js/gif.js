@@ -59,7 +59,7 @@ async function exportLoopGif(){
  const probe=document.createElement('canvas');probe.width=160;probe.height=Math.max(1,Math.round(160*h/w));const pc=probe.getContext('2d',{willReadFrequently:true});
  const delay=Math.max(1,Math.round(100/fps)),count=Math.max(2,Math.round(seconds*100/delay)),encoder=new LoopGif(w,h,delay);
  const velocity=Number($('speed').value)/100,duration=seconds*.5*(velocity||1);
- const lockEls=[...document.querySelectorAll('.rail button,.rail input,.controls input,.controls select,.controls button,.toolbar button,#mobileTech,#save')];
+ const lockEls=[...document.querySelectorAll('.rail button,.rail input,.controls input,.controls select,.controls button,.toolbar button,#mobileTech,#save,#shareUrl')];
  const oldDisabled=lockEls.map(el=>el.disabled);lockEls.forEach(el=>el.disabled=true);
  // Prevent pointer-dependent effects from receiving interaction while rendering offline.
  document.body.classList.add('exporting');canvas.style.pointerEvents='none';button.textContent='GIF 中止';progress.hidden=false;playing=false;
@@ -100,3 +100,4 @@ async function exportLoopGif(){
    values[id]=original.params;t=original.t;seed=original.seed;playing=original.playing;$('size').value=original.size;dirty=true;render();last=performance.now();gifExporting=false;gifCancelled=false;canvas.style.pointerEvents='';button.textContent='GIF 保存';document.body.classList.remove('exporting');lockEls.forEach((el,i)=>el.disabled=oldDisabled[i]);status.textContent=oldStatus;
  }
 }
+

@@ -21,3 +21,10 @@
 .stage.is-fullscreen .font-notice{display:block;position:absolute;z-index:4;left:50%;bottom:calc(max(22px,env(safe-area-inset-bottom)) + 66px);transform:translateX(-50%);max-width:calc(100% - 40px);padding:5px 12px;border-radius:20px;background:#161b195c;color:#fff;font-size:12px;letter-spacing:.075em;line-height:1.5;text-align:center;opacity:0;transition:opacity .42s ease;text-shadow:0 1px 3px #0008}
 .stage.is-fullscreen .font-notice.visible{opacity:.85;transition:opacity .18s ease}
 @media(prefers-reduced-motion:reduce){.stage.is-fullscreen .font-notice{transition:none}}
+
+
+/* Non-modal share confirmation; does not change the canvas dimensions. */
+.share-feedback{position:fixed;z-index:1100;bottom:20px;left:50%;transform:translateX(-50%);background:#1b2821e8;color:#fff;font-size:12px;line-height:1.6;padding:7px 14px;border-radius:6px;max-width:calc(100vw - 32px);width:max-content;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.share-feedback.visible{opacity:1}
+.thumbnail-mode .share-feedback{display:none}
+@media(prefers-reduced-motion:reduce){.share-feedback{transition:none}}

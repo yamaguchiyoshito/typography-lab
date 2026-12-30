@@ -1,14 +1,15 @@
+let shareReady=false,shareTimer=null,shareFeedbackTimer=null;
 function frame(now){if(gifExporting){last=now;requestAnimationFrame(frame);return;}const dt=Math.min(.06,(now-last)/1000);last=now;if(playing)t+=dt*Number($('speed').value)/100;render();requestAnimationFrame(frame)}
 function buildList(){if(thumbMode)return;let el=$('list');el.innerHTML='';const query=$('search').value.trim().toLowerCase();for(const group of [...new Set(modes.map(m=>m[1]))]){let ids=modes.map((m,i)=>[m,i]).filter(([m])=>m[1]===group&&(m.join(' ').toLowerCase().includes(query)));if(!ids.length)continue;let label=document.createElement('div');label.className='group';label.textContent=group;el.append(label);for(const [m,i] of ids){let btn=document.createElement('button');btn.className='tech'+(mode===i?' active':'');btn.setAttribute('aria-pressed',mode===i);btn.innerHTML='<span class="num">'+String(i+1).padStart(2,'0')+'</span>'+m[0];btn.onclick=()=>selectMode(i);el.append(btn)}}}
 function disconnectMic(){if(micStream)micStream.getTracks().forEach(x=>x.stop());if(micCtx)micCtx.close().catch(()=>{});mic=micStream=micCtx=audioData=null}
-function selectMode(i){if(mode===27&&i!==27)disconnectMic();mode=((i%modes.length)+modes.length)%modes.length;t=0;ripple=null;pointerTrail=[];const m=modes[mode];$('name').textContent=m[0];$('desc').textContent=m[2];$('count').textContent=String(mode+1).padStart(2,'0')+' / '+modes.length;$('detail').textContent=m[5];$('mobileTech').value=mode;buildList();$('params').innerHTML='';m.slice(3,5).forEach((label,j)=>{const d=document.createElement('div');d.className='field';d.innerHTML='<label for="p'+j+'">'+label+' <span class="value" id="val'+j+'">'+values[mode][j]+'</span></label><input id="p'+j+'" type="range" min="0" max="100" value="'+values[mode][j]+'">';$('params').append(d);$('p'+j).oninput=e=>{$('val'+j).textContent=e.target.value;values[mode][j]=Number(e.target.value)}});$('extra').innerHTML='';if(mode===16||(mode>=340&&mode<=345)||mode===448||mode===449||mode===468||mode===478||[480,481,482,483,484,485,486,490,491,506,572,573,574,575,576,577,590,591,592].includes(mode)){$('extra').innerHTML='<div class="field"><label for="target">変換先</label><input id="target" type="text" value="世界のかたち" maxlength="32"></div>';$('target').value=targetWord;$('target').oninput=()=>{targetWord=$('target').value;dirty=true}}if(mode===27){$('extra').innerHTML='<button class="mic" id="mic">マイクを使用（任意）</button><div class="note" id="micNote">現在：擬似信号</div>';$('mic').onclick=async()=>{if(mic){disconnectMic();$('mic').textContent='マイクを使用（任意）';$('micNote').textContent='現在：擬似信号';return}try{if(!navigator.mediaDevices?.getUserMedia)throw Error('マイクAPI非対応');let stream=await navigator.mediaDevices.getUserMedia({audio:true});if(mode!==27){stream.getTracks().forEach(track=>track.stop());return}micStream=stream;micCtx=new AudioContext();await micCtx.resume();mic=micCtx.createAnalyser();mic.fftSize=1024;micCtx.createMediaStreamSource(micStream).connect(mic);audioData=new Uint8Array(mic.frequencyBinCount);$('mic').textContent='マイクを停止';$('micNote').textContent='現在：実測信号（録音・送信なし）'}catch(e){disconnectMic();if($('micNote'))$('micNote').textContent='マイクを利用できません。擬似信号で継続。'}}}dirty=true}
-$('mobileTech').innerHTML=modes.map((m,i)=>'<option value="'+i+'">'+String(i+1).padStart(2,'0')+' '+m[0]+'</option>').join('');$('mobileTech').onchange=e=>selectMode(Number(e.target.value));$('search').oninput=buildList;$('prev').onclick=()=>selectMode(mode-1);$('next').onclick=()=>selectMode(mode+1);$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'一時停止':'再生';$('status').textContent=playing?'実行中':'一時停止中';$('tag').textContent=playing?'LIVE CANVAS':'PAUSED CANVAS'};$('restart').onclick=()=>{t=0;ripple=null};$('random').onclick=()=>{seed=Math.floor(Math.random()*1000000);values[mode]=[Math.floor(rand(1)*85+10),Math.floor(rand(2)*85+10)];selectMode(mode)};$('reset').onclick=()=>{values[mode]=defaults[mode].slice();$('speed').value=100;$('size').value=100;updateVals();selectMode(mode)};
+function selectMode(i){if(mode===27&&i!==27)disconnectMic();mode=((i%modes.length)+modes.length)%modes.length;t=0;ripple=null;pointerTrail=[];const m=modes[mode];$('name').textContent=m[0];$('desc').textContent=m[2];$('count').textContent=String(mode+1).padStart(2,'0')+' / '+modes.length;$('detail').textContent=m[5];$('mobileTech').value=mode;buildList();$('params').innerHTML='';m.slice(3,5).forEach((label,j)=>{const d=document.createElement('div');d.className='field';d.innerHTML='<label for="p'+j+'">'+label+' <span class="value" id="val'+j+'">'+values[mode][j]+'</span></label><input id="p'+j+'" type="range" min="0" max="100" value="'+values[mode][j]+'">';$('params').append(d);$('p'+j).oninput=e=>{$('val'+j).textContent=e.target.value;values[mode][j]=Number(e.target.value)}});$('extra').innerHTML='';if(mode===16||(mode>=340&&mode<=345)||mode===448||mode===449||mode===468||mode===478||[480,481,482,483,484,485,486,490,491,506,572,573,574,575,576,577,590,591,592].includes(mode)){$('extra').innerHTML='<div class="field"><label for="target">変換先</label><input id="target" type="text" value="世界のかたち" maxlength="32"></div>';$('target').value=targetWord;$('target').oninput=()=>{targetWord=$('target').value;dirty=true}}if(mode===27){$('extra').innerHTML='<button class="mic" id="mic">マイクを使用（任意）</button><div class="note" id="micNote">現在：擬似信号</div>';$('mic').onclick=async()=>{if(mic){disconnectMic();$('mic').textContent='マイクを使用（任意）';$('micNote').textContent='現在：擬似信号';return}try{if(!navigator.mediaDevices?.getUserMedia)throw Error('マイクAPI非対応');let stream=await navigator.mediaDevices.getUserMedia({audio:true});if(mode!==27){stream.getTracks().forEach(track=>track.stop());return}micStream=stream;micCtx=new AudioContext();await micCtx.resume();mic=micCtx.createAnalyser();mic.fftSize=1024;micCtx.createMediaStreamSource(micStream).connect(mic);audioData=new Uint8Array(mic.frequencyBinCount);$('mic').textContent='マイクを停止';$('micNote').textContent='現在：実測信号（録音・送信なし）'}catch(e){disconnectMic();if($('micNote'))$('micNote').textContent='マイクを利用できません。擬似信号で継続。'}}}dirty=true;scheduleShareUrl()}
+$('mobileTech').innerHTML=modes.map((m,i)=>'<option value="'+i+'">'+String(i+1).padStart(2,'0')+' '+m[0]+'</option>').join('');$('mobileTech').onchange=e=>selectMode(Number(e.target.value));$('search').oninput=buildList;$('prev').onclick=()=>selectMode(mode-1);$('next').onclick=()=>selectMode(mode+1);$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'一時停止':'再生';$('status').textContent=playing?'実行中':'一時停止中';$('tag').textContent=playing?'LIVE CANVAS':'PAUSED CANVAS';syncShareUrl()};$('restart').onclick=()=>{t=0;ripple=null;syncShareUrl()};$('random').onclick=()=>{seed=Math.floor(Math.random()*1000000);values[mode]=[Math.floor(rand(1)*85+10),Math.floor(rand(2)*85+10)];selectMode(mode)};$('reset').onclick=()=>{values[mode]=defaults[mode].slice();$('speed').value=100;$('size').value=100;updateVals();selectMode(mode)};
 function updateVals(){$('sizeVal').textContent=$('size').value+'%';$('speedVal').textContent=(Number($('speed').value)/100).toFixed(2)+'×'}
 // Global foreground/background presets preserve manual color editing.
 const paletteRows=paletteGroups.flatMap(([,rows])=>rows);
 for(const [group,rows] of paletteGroups){const optgroup=document.createElement('optgroup');optgroup.label=group;for(const [name,fg,bg] of rows){const option=document.createElement('option');option.value=fg+'|'+bg;option.textContent=name;optgroup.append(option)}$('palette').append(optgroup)}
 function updatePalette(){let val=ink()+'|'+bg();$('palette').value=paletteRows.some(([,f,b])=>f+'|'+b===val)?val:'custom';$('paletteInk').style.backgroundColor=ink();$('paletteBg').style.backgroundColor=bg()}
-function applyPalette(f,b){$('ink').value=f;$('bg').value=b;updatePalette()}
+function applyPalette(f,b){$('ink').value=f;$('bg').value=b;updatePalette();scheduleShareUrl()}
 $('palette').onchange=()=>{if($('palette').value!=='custom')applyPalette(...$('palette').value.split('|'))};
 $('paletteRandom').onclick=()=>{let rows=paletteRows.filter(([,f,b])=>f!==ink()||b!==bg());let [,f,b]=rows[Math.floor(Math.random()*rows.length)];applyPalette(f,b)};
 $('paletteSwap').onclick=()=>{let f=ink(),b=bg();applyPalette(b,f)};
@@ -26,7 +27,7 @@ $('customFont').addEventListener('change',async e=>{
   document.fonts.add(face);if(customFace)document.fonts.delete(customFace);customFace=face;
   let option=$('customFontOption');if(!option){option=document.createElement('option');option.id='customFontOption';$('font').append(option)}
   option.value='"'+family+'", sans-serif';option.textContent='追加：'+file.name;$('font').value=option.value;dirty=true;
-  status.textContent='適用済み：'+file.name+'（このページを開いている間のみ）';
+  status.textContent='適用済み：'+file.name+'（このページを開いている間のみ）';scheduleShareUrl();
  }catch(err){if(id===fontLoadId)status.textContent='読み込めませんでした。対応するフォントファイルを選択してください。'}
 });
 for(const id of ['word','font','weight','size'])$(id).addEventListener('input',()=>{dirty=true;updateVals()});$('speed').oninput=updateVals;
@@ -36,7 +37,7 @@ const fullBtn=$('fullscreenToggle');let fullFallback=false,fullTimer=null,fontNo
 const isStageFull=()=>document.fullscreenElement===stage||fullFallback;
 function revealFullControl(){if(!isStageFull())return;stage.classList.remove('controls-faded');clearTimeout(fullTimer);fullTimer=setTimeout(()=>stage.classList.add('controls-faded'),1600)}
 function hideFontNotice(){clearTimeout(fontNoticeTimer);$('fontNotice').classList.remove('visible')}
-function nextFont(){const f=$('font');f.selectedIndex=(f.selectedIndex+1)%f.options.length;f.dispatchEvent(new Event('input'));if(!playing)render();if(isStageFull()){const notice=$('fontNotice');notice.textContent=f.options[f.selectedIndex].textContent;notice.classList.add('visible');clearTimeout(fontNoticeTimer);fontNoticeTimer=setTimeout(hideFontNotice,1400)}}
+function nextFont(){const f=$('font');f.selectedIndex=(f.selectedIndex+1)%f.options.length;f.dispatchEvent(new Event('input'));if(!playing)render();syncShareUrl();if(isStageFull()){const notice=$('fontNotice');notice.textContent=f.options[f.selectedIndex].textContent;notice.classList.add('visible');clearTimeout(fontNoticeTimer);fontNoticeTimer=setTimeout(hideFontNotice,1400)}}
 function syncFullscreen(){const active=isStageFull();stage.classList.toggle('is-fullscreen',active);document.body.classList.toggle('canvas-fullscreen',active);fullBtn.setAttribute('aria-label',active?'全画面表示を終了':'全画面表示');fullBtn.title=active?'全画面表示を終了':'全画面表示';fullBtn.setAttribute('aria-pressed',String(active));clearTimeout(fullTimer);stage.classList.remove('controls-faded');if(active)revealFullControl();else hideFontNotice();requestAnimationFrame(resize)}
 fullBtn.onclick=async()=>{if(isStageFull()){if(document.fullscreenElement===stage){try{await document.exitFullscreen()}catch(err){return}}else fullFallback=false;syncFullscreen();return}try{if(!stage.requestFullscreen)throw Error('unsupported');await stage.requestFullscreen()}catch(err){fullFallback=true}syncFullscreen()};
 document.addEventListener('fullscreenchange',syncFullscreen);
@@ -72,10 +73,80 @@ if(thumbMode){
  });
  parent.postMessage({type:'typography-preview-ready'},origin);
 }else{
- const fragment=new URLSearchParams(location.hash.slice(1));const sharedText=fragment.get('text');if(sharedText!==null)$('word').value=sharedText.slice(0,32);
- const sharedInk=fragment.get('ink'),sharedBg=fragment.get('bg');if(sharedInk&&sharedBg&&/^#[0-9a-f]{6}$/i.test(sharedInk)&&/^#[0-9a-f]{6}$/i.test(sharedBg))applyPalette(sharedInk,sharedBg);
- resize();updateVals();const initialTech=Number(new URLSearchParams(location.search).get("tech"));selectMode(Number.isInteger(initialTech)&&initialTech>=1&&initialTech<=modes.length?initialTech-1:0);requestAnimationFrame(frame);
+ restoreShareUrl();
+ shareReady=true;
+ // Keep the address bar current without navigation or an entry per slider movement.
+ const shareFields=new Set(['word','target','font','weight','size','speed','p0','p1','ink','bg','palette']);
+ document.addEventListener('input',e=>{if(shareFields.has(e.target.id))scheduleShareUrl()});
+ document.addEventListener('change',e=>{if(shareFields.has(e.target.id))syncShareUrl()});
+ window.addEventListener('hashchange',()=>{clearTimeout(shareTimer);shareReady=false;restoreShareUrl();shareReady=true});
+ $('shareUrl').onclick=copyShareUrl;
+ requestAnimationFrame(frame);
 }
 
 const compositionLink=$('compositionLink');
 compositionLink?.addEventListener('click',()=>{compositionLink.href='./composition.html?'+new URLSearchParams({tech:mode+1,text:word(),ink:ink(),bg:bg(),font:$('font').value,weight:$('weight').value,size:$('size').value,a:values[mode][0],b:values[mode][1]})});
+
+
+// URL state v1. Keep text and settings in the fragment so only the technique ID
+// is sent in the initial HTTP request. Read query parameters too for hand-written
+// links; fragments take precedence and remain compatible with the galleries.
+function shareParams(){
+ const params=new URLSearchParams(location.search);
+ for(const [key,value] of new URLSearchParams(location.hash.slice(1)))params.set(key,value);
+ return params;
+}
+function shareNumber(params,key,min,max,fallback,integer=true){
+ const raw=params.get(key);
+ if(raw===null||!raw.trim())return fallback;
+ const n=Number(raw);
+ if(!Number.isFinite(n))return fallback;
+ return Math.min(max,Math.max(min,integer?Math.round(n):n));
+}
+function restoreShareUrl(){
+ const p=shareParams(),rawId=p.get('tech'),id=Number(rawId);
+ const chosen=Number.isInteger(id)&&id>=1&&id<=modes.length?id-1:0;
+ const limit=s=>Array.from(s).slice(0,32).join('');
+ const select=(key,fallback)=>{const el=$(key),wanted=p.get(key);el.value=[...el.options].some(o=>o.id!=='customFontOption'&&o.value===wanted)?wanted:fallback};
+ $('word').value=limit(p.get('text')??'認識のかたち');
+ targetWord=limit(p.get('target')??'世界のかたち');
+ select('font','sans-serif');select('weight','700');
+ $('size').value=shareNumber(p,'size',40,140,100);
+ $('speed').value=shareNumber(p,'speed',0,200,100);
+ const validColor=(value,fallback)=>/^#[0-9a-f]{6}$/i.test(value??'')?value:fallback;
+ applyPalette(validColor(p.get('ink'),'#efe8c9'),validColor(p.get('bg'),'#161b19'));
+ seed=shareNumber(p,'seed',0,999999,321);
+ values[chosen]=[shareNumber(p,'a',0,100,defaults[chosen][0]),shareNumber(p,'b',0,100,defaults[chosen][1])];
+ disconnectMic();selectMode(chosen);t=shareNumber(p,'time',0,10000000,0,false);
+ playing=p.get('play')!=='0';
+ $('play').textContent=playing?'一時停止':'再生';$('status').textContent=playing?'実行中':'一時停止中';$('tag').textContent=playing?'LIVE CANVAS':'PAUSED CANVAS';syncFullPlay();
+ resize();updateVals();dirty=true;last=performance.now();render();
+}
+function makeShareUrl(){
+ const url=new URL(location.href),fontOption=$('font').selectedOptions[0];
+ url.search='';url.searchParams.set('tech',mode+1);
+ url.hash=new URLSearchParams({
+  v:'1',text:$('word').value,a:values[mode][0],b:values[mode][1],
+  ink:ink(),bg:bg(),font:fontOption?.id==='customFontOption'?'sans-serif':$('font').value,
+  weight:$('weight').value,size:$('size').value,speed:$('speed').value,
+  seed,target:targetWord,play:playing?'1':'0',time:Number(t.toFixed(6))
+ }).toString();
+ return url.href;
+}
+function syncShareUrl(){
+ clearTimeout(shareTimer);
+ if(!shareReady||thumbMode||gifExporting)return null;
+ const url=makeShareUrl();
+ try{if(url!==location.href)history.replaceState(history.state,'',url)}catch{}
+ return url;
+}
+function scheduleShareUrl(){if(!shareReady||thumbMode||gifExporting)return;clearTimeout(shareTimer);shareTimer=setTimeout(syncShareUrl,120)}
+function showShareFeedback(message){
+ const el=$('shareFeedback');el.textContent=message;el.classList.add('visible');clearTimeout(shareFeedbackTimer);shareFeedbackTimer=setTimeout(()=>el.classList.remove('visible'),3200);
+}
+async function copyShareUrl(){
+ const url=syncShareUrl();if(!url)return;
+ const warning=$('font').selectedOptions[0]?.id==='customFontOption'?'（ローカルフォントは共有先で標準書体になります）':mic?'（マイク入力は共有されません）':'';
+ try{if(!navigator.clipboard?.writeText)throw new Error('clipboard unavailable');await navigator.clipboard.writeText(url);showShareFeedback('URLをコピーしました'+warning)}
+ catch{const field=document.createElement('textarea');field.value=url;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();let copied=false;try{copied=document.execCommand('copy')}catch{}field.remove();if(copied)showShareFeedback('URLをコピーしました'+warning);else window.prompt('共有URLをコピーしてください'+warning,url)}
+}
