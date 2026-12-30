@@ -233,6 +233,13 @@ https://yamaguchiyoshito.github.io/typography-lab/composition-gallery.html
 - 初期表示・共有URLからの訪問時は停止し、再生ボタンまたはSpaceで開始する。下部には進捗スライダーを置かない。再生設定は秒数ボタン、モード・転換カード、軸別チェックチップで選択する。URLには現在の作品に加え、`duration`、`transition`、`transitionTime`、`mode`、`timing`、`motion`、`axes` を保存し、操作時に更新する。共有後も再生順序そのものはランダムに生成する。
 - `npm run test:theater` で高速再生、固定軸、履歴、保存、媒体巡回、画面表示等を検証する。
 
+### Apple Music / iTunes 連携（macOS）
+- [Mac用連携プログラム](docs/tools/music-bridge.py) をダウンロードし、Python 3で `python3 ~/Downloads/music-bridge.py` を実行。Musicアプリで曲を再生し、[Theater](https://yamaguchiyoshito.github.io/typography-lab/theater.html) の再生設定 → 文字列の取得元 → Apple Music を選択。初回のmacOS操作許可・ブラウザのローカルネットワーク接続許可を承認する。Ctrl+Cで連携終了。
+- ループバックのみに待ち受ける読み取り専用HTTPサーバーがmacOSのJavaScript for Automation（osascript）で曲名・アーティスト・再生状態を取得。公開Pagesのオリジンからのみ接続を許可し、情報を外部サーバーには送信しない。Python標準ライブラリのみ使用。Apple Music API資格情報は不要。
+- 曲変更を約1秒間隔で検知し、主題・副題だけを置き換える。再生／停止・技法・配色・媒体などを維持し、新曲は新しい作品履歴を開始する。一時停止・接続切断でも最後の文字を保持する。手動入力へ戻すと接続を終了する。
+- 共有URLは表示中の曲名・アーティストを通常の文字列として保存する。共有先で自動的にMusicに接続することはない。既存描画の主題32文字・副題64文字の制限は維持（長い曲名は接続欄で確認可能）。
+- `npm run test:theater-music`（模擬音楽データによるブラウザ検証）と `python3 tests/music-bridge.py`（HTTP/CORS検証）。macOS実機ではMusic操作許可と実曲取得を要確認。
+
 ### 人物シルエット
 独立した人物レイヤー（24素材・8人物構図＋標準（手動）・20文字との関係）。写実的な人物シルエットを生成し、輪郭をサブピクセルで抽出・平滑化して三次ベジェ曲線に変換した。素材IDは従来通り（旧URLは同じIDで新しい形を表示する）。輪郭パスは `docs/js/silhouette-assets.js`、構図・URL状態は `silhouette-presets.js`、描画は `silhouette-engine.js`。現行素材は外部写真・素材不使用。生成した白背景のシルエットアトラスを再処理する場合は scripts/vectorize-silhouettes.py（Pillow、NumPy、SciPy、contourpy が必要）を使用する。[素材一覧](docs/silhouettes.html) で輪郭単独の拡大プレビューと旧写真版の出典を確認できる。
 

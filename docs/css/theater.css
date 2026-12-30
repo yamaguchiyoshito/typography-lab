@@ -51,3 +51,18 @@
 .mode-card:hover,.transition-card:hover,.axis-chips .check:hover,.choices button:hover{border-color:#9cb7a0}
 .settings-section button:focus-visible{outline:2px solid #c9e5c9;outline-offset:2px}
 @media(max-width:500px){#panel{width:calc(100vw - 16px)}.playback-settings{padding:0 12px 12px}.settings-section{padding:12px 0}.duration-group{grid-template-columns:33px 1fr;gap:5px}.duration-group .choices button{font-size:11px}.axis-group{grid-template-columns:45px 1fr;gap:5px}}
+
+/* Music integration is opt-in and does not obscure the artwork. */
+.music-source .segmented button{white-space:nowrap}
+.music-info{display:grid;gap:8px}
+.music-info[hidden],.music-track[hidden]{display:none}
+.music-status-row{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#bfcac0;font-size:12px}
+.music-status-row [data-connected="true"]{color:#c5e7ce}
+.music-status-row .text-button{font-size:11px;padding:4px 8px}
+.music-track{margin:0;overflow-wrap:anywhere;font-size:12px;color:#d9e8dd}
+.music-info details{font-size:11px;color:#aeb8af}
+.music-info details summary{cursor:pointer;color:#dce6dc}
+.music-info details p{margin:8px 0}
+.music-info code{display:block;user-select:all;padding:8px;margin-top:6px;background:#101513;border-radius:6px;overflow-wrap:anywhere}
+.music-download{display:inline-block;color:#cce8d1;text-decoration:underline;text-underline-offset:3px}
+.subjects input:read-only{opacity:.72;cursor:default}
