@@ -18,6 +18,7 @@
 
 ```
 docs/                    GitHub Pages (main /docs)
+  favicon.svg            3ページ共通のタブアイコン
   index.html             実験室
   catalog.html           技法索引（レジストリ共有）
   explore.html           組合せギャラリー
