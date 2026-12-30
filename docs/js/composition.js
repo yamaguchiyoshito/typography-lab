@@ -18,12 +18,15 @@ function initRecipe(){
 initRecipe();
 const paletteRows=paletteGroups.flatMap(([,rows])=>rows);
 options(el('palette'),[['custom','任意色'],...paletteRows.map(([n,f,b])=>[f+'|'+b,n])]);
+for(const i of [0,1,8,16,18,24,26,32,40]){
+ const [name,fg,bg]=paletteRows[i],b=document.createElement('button');b.type='button';b.className='swatch';b.dataset.palette=fg+'|'+bg;b.textContent='字';b.title=name;b.setAttribute('aria-label',name);b.style.setProperty('--swatch-ink',fg);b.style.setProperty('--swatch-bg',bg);b.onclick=()=>{el('palette').value=b.dataset.palette;el('palette').dispatchEvent(new Event('change'))};el('editorSwatches').append(b)
+}
 optsTime(el('globalTime'));options(el('presets'),presets.map((p,i)=>[i,p.name]));
 function syncFields(){
  for(const [id,k] of [['recipeName','name'],['word','text'],['font','font'],['weight','weight'],['size','size'],['ink','ink'],['bg','bg'],['duration','duration'],['globalTime','time']])el(id).value=recipe[k];
  el('recipeTitle').textContent=recipe.name||'無題のレシピ';syncPalette();el('scrub').max=recipe.duration*FPS-1;el('previewLabel').textContent='合成結果';
 }
-function syncPalette(){const v=recipe.ink+'|'+recipe.bg;el('palette').value=paletteRows.some(([,f,b])=>f+'|'+b===v)?v:'custom'}
+function syncPalette(){const v=recipe.ink+'|'+recipe.bg;el('palette').value=paletteRows.some(([,f,b])=>f+'|'+b===v)?v:'custom';for(const b of el('editorSwatches').children)b.setAttribute('aria-pressed',String(b.dataset.palette===v))}
 function setPlaying(p){compPlaying=p;el('playPause').textContent=p?'一時停止':'再生';lastFrame=performance.now()}
 function sourceDraw(s,clock){return renderCompositionSource(recipe,s,clock,WIDTH,HEIGHT)}
 function mapped(s,clock){return compositionMapped(recipe,s,clock)}
@@ -58,7 +61,8 @@ function renderStack(){
   const title=document.createElement('div');title.className='item-title';const n=document.createElement('span'),b=document.createElement('b');n.textContent=String(i+1).padStart(2,'0')+' · '+(i===0?'ベース':s.op==='layer'?'レイヤー':opInfo(s.op)[2]);b.textContent=stageName(s);title.append(n,b);
   const actions=document.createElement('div');actions.className='item-actions';
   function button(name,label,fn,disabled=false){const e=document.createElement('button');e.textContent=name;e.title=label;e.setAttribute('aria-label',label);e.disabled=disabled;e.onclick=event=>{event.stopPropagation();fn()};actions.append(e);return e}
-  button('編集','段'+(i+1)+'を編集',()=>{selected=i;renderStack()}).className='pick';
+  const pick=button('編集','段'+(i+1)+'を編集',()=>{selected=i;renderStack()});pick.className='pick';pick.setAttribute('aria-pressed',String(selected===i));
+  const until=button('ここまで','段'+(i+1)+'まで表示',()=>setView(i));until.className='until';until.setAttribute('aria-pressed',String(view===i));
   button(s.enabled?'表示':'非表示','段'+(i+1)+'の有効切替',()=>{s.enabled=!s.enabled;renderStack();invalidate()},i===0);
   button('↑','段'+(i+1)+'を上へ',()=>moveStage(i,i-1),i<2);
   button('↓','段'+(i+1)+'を下へ',()=>moveStage(i,i+1),i===0||i===recipe.stages.length-1);
@@ -67,7 +71,7 @@ function renderStack(){
   item.append(title,actions);item.onclick=()=>{selected=i;renderStack()};item.ondragstart=e=>{dragIndex=i;e.dataTransfer.setData('text/plain',String(i));e.dataTransfer.effectAllowed='move'};item.ondragover=e=>{if(i>0)e.preventDefault()};item.ondrop=e=>{e.preventDefault();moveStage(dragIndex,i);dragIndex=-1};root.append(item)
  });
  el('addEffect').disabled=el('addLayer').disabled=recipe.stages.length===8;
- options(el('viewStage'),[[-1,'最終合成'],...recipe.stages.map((s,i)=>[i,(i+1)+' '+stageName(s)])]);el('viewStage').value=String(view);el('previewLabel').textContent=view<0?'合成結果':(view+1)+'段目の中間結果';
+ options(el('viewStage'),[[-1,'最終合成'],...recipe.stages.map((s,i)=>[i,(i+1)+' '+stageName(s)])]);el('viewStage').value=String(view);el('previewLabel').textContent=view<0?'合成結果':(view+1)+'段目の中間結果';el('showFinal').setAttribute('aria-pressed',String(view<0));
  renderInspector();
 }
 function renderInspector(){
@@ -82,10 +86,11 @@ function renderInspector(){
 for(const [id,key] of [['word','text'],['font','font'],['weight','weight'],['size','size'],['ink','ink'],['bg','bg'],['recipeName','name'],['duration','duration'],['globalTime','time']]){
  el(id).addEventListener('input',()=>{recipe[key]=['size','duration'].includes(key)?Number(el(id).value):el(id).value;if(key==='name'){el('recipeTitle').textContent=recipe.name||'無題のレシピ';return}if(key==='ink'||key==='bg')syncPalette();if(key==='duration')el('scrub').max=recipe.duration*FPS-1;invalidate(key==='duration')});
 }
-el('palette').onchange=()=>{if(el('palette').value==='custom')return;[recipe.ink,recipe.bg]=el('palette').value.split('|');el('ink').value=recipe.ink;el('bg').value=recipe.bg;invalidate()};
+el('palette').onchange=()=>{if(el('palette').value==='custom')return;[recipe.ink,recipe.bg]=el('palette').value.split('|');el('ink').value=recipe.ink;el('bg').value=recipe.bg;syncPalette();invalidate()};
 el('sourceTab').onclick=()=>switchTab('source');el('effectTab').onclick=()=>switchTab('effect');el('category').onchange=renderLibrary;el('searchTech').oninput=renderLibrary;
 el('addEffect').onclick=()=>{switchTab('effect');addStage(stageEffect('wave'))};el('addLayer').onclick=()=>{switchTab('source');addStage({...baseStage(370),op:'layer',blend:'screen',strength:60})};
-el('viewStage').onchange=()=>{view=Number(el('viewStage').value);el('previewLabel').textContent=view<0?'合成結果':(view+1)+'段目の中間結果';if(gpu&&!seeking&&frameIndex>=0)present()};
+function setView(i){view=i;renderStack();if(gpu&&!seeking&&frameIndex>=0)present()}
+el('viewStage').onchange=()=>setView(Number(el('viewStage').value));el('showFinal').onclick=()=>setView(-1);
 el('playPause').onclick=()=>{setPlaying(!compPlaying);if(!compPlaying&&!seeking)present()};el('rewind').onclick=()=>{setPlaying(false);seek(0)};el('scrub').oninput=()=>{setPlaying(false);seek(Number(el('scrub').value))};
 el('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await el('previewBox').requestFullscreen()}catch(e){notify('全画面を利用できません')}};
 function loadRecipe(r){recipe=normalize(r);selected=0;view=-1;syncFields();renderStack();invalidate(true)}

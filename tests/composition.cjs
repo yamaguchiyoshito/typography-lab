@@ -10,13 +10,13 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
  const ready=()=>page.waitForFunction(()=>!seeking&&frameIndex>=0);
  assert.equal(await page.locator('#stackCount').innerText(),'3 / 8');
  assert.equal(await page.locator('#techList .tech').count(),1096);
- const result=await hash();await page.selectOption('#viewStage','0');assert.notEqual(await hash(),result);await page.selectOption('#viewStage','-1');assert.equal(await hash(),result);
+ const result=await hash();await page.getByRole('button',{name:'段1まで表示',exact:true}).click();assert.notEqual(await hash(),result);await page.locator('#showFinal').click();assert.equal(await hash(),result);
  await page.getByRole('button',{name:'段3を上へ',exact:true}).click();await ready();assert.notEqual(await hash(),result);
  await page.getByRole('button',{name:'段2を下へ',exact:true}).click();await ready();assert.equal(await hash(),result);
  await page.locator('#effectTab').click();assert.equal(await page.locator('#techList .tech').count(),30);
  await page.locator('#techList .tech').filter({hasText:'色軸回転'}).click();await ready();assert.equal(await page.locator('#stackCount').innerText(),'4 / 8');
  await page.locator('#addLayer').click();await ready();assert.equal(await page.locator('#stackCount').innerText(),'5 / 8');await page.locator('#inspector select').nth(1).selectOption('mask');await ready();
- await page.locator('#duration').selectOption('2');await ready();
+ await page.locator('.time-details summary').click();await page.locator('#duration').selectOption('2');await ready();
  await page.evaluate(()=>seek(5));await ready();const f=await hash();await page.evaluate(()=>seek(5));await ready();assert.equal(await hash(),f);
  const saved=await page.evaluate(()=>JSON.stringify(recipe));
  const jsonWait=page.waitForEvent('download');await page.locator('#saveRecipe').click();const json=await jsonWait;assert.deepEqual(JSON.parse(await fs.readFile(await json.path(),'utf8')),JSON.parse(saved));
