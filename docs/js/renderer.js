@@ -1,6 +1,7 @@
 validateRegistry();
 const thumbMode=new URLSearchParams(location.search).get("thumbnail")==="1";
-const $=id=>document.getElementById(id),canvas=$('canvas'),ctx=canvas.getContext('2d'),stage=$('stage');
+const $=id=>document.getElementById(id),canvas=$('canvas'),stage=$('stage');
+let ctx=canvas.getContext('2d');
 const mask=document.createElement('canvas'),mc=mask.getContext('2d',{willReadFrequently:true}),target=document.createElement('canvas'),tc=target.getContext('2d',{willReadFrequently:true});
 let W=800,H=500,DPR=1,mode=0,playing=true,t=0,last=performance.now(),seed=321,pts=[],edges=[],skeleton=[],glyphs=[],targetPts=[],grid=[],gw=0,gh=0,step=4,fs=80,dirty=true, mic=null,micStream=null,micCtx=null, audioData=null,targetWord="世界のかたち";
 const defaults=modes.map((_,i)=>i===16?[55,20]:i===29?[45,65]:i===30?[35,90]:i===32?[35,65]:i===52?[55,40]:i===1284?[50,100]:[50,50]), values=defaults.map(v=>v.slice());
@@ -70,6 +71,6 @@ function geoPath(fn,n=100,alpha=.5){ctx.globalAlpha=alpha;ctx.beginPath();for(le
 function geoProject(x,y,z,ang,depth=1){let X=x*Math.cos(ang)+z*Math.sin(ang),Z=-x*Math.sin(ang)+z*Math.cos(ang),Y=y*Math.cos(.35)-Z*Math.sin(.35),D=y*Math.sin(.35)+Z*Math.cos(.35);let r=Math.min(W,H)*.31,k=1/(1+depth*D*.16);return [W/2+X*r*k,H/2+Y*r*k,D]}
 function geoGlyphPath(fn){let n=glyphs.length;let data=glyphs.map((g,i)=>({g,p:fn(i/n*TAU+t*.18)})).sort((a,b)=>(b.p[2]||0)-(a.p[2]||0));for(let {g,p} of data)glyph(g.ch,p[0],p[1],.55,0,.82)}
 function geo4(v,a,b,dist=3.5){let [x,y,z,w]=v,c=Math.cos(a),d=Math.sin(a);[x,w]=[x*c-w*d,x*d+w*c];c=Math.cos(b);d=Math.sin(b);[y,z]=[y*c-z*d,y*d+z*c];let k=dist/(dist-w);return geoProject(x*k*.65,y*k*.65,z*k*.65,.4,1)}
-function render(){if(dirty)rebuild();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle=bg();ctx.fillRect(0,0,W,H);ctx.fillStyle=ink();ctx.strokeStyle=ink();ctx.lineWidth=1;const a=values[mode][0]/100,b=values[mode][1]/100,CX=W/2,CY=H/2;
-renderers[mode](a,b,CX,CY);ctx.globalAlpha=1;ctx.lineWidth=1;if(typeof applyTypographyLayout==='function')applyTypographyLayout()}
+function render(){if(dirty)rebuild();const target=typeof arrangementRenderTarget==='function'?arrangementRenderTarget():null,displayCtx=ctx;if(target)ctx=target.ctx;try{ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle=bg();ctx.fillRect(0,0,W,H);ctx.fillStyle=ink();ctx.strokeStyle=ink();ctx.lineWidth=1;const a=values[mode][0]/100,b=values[mode][1]/100,CX=W/2,CY=H/2;
+renderers[mode](a,b,CX,CY);ctx.globalAlpha=1;ctx.lineWidth=1}finally{ctx=displayCtx}if(typeof applyTypographyLayout==='function')applyTypographyLayout(target?target.canvas:canvas)}
 

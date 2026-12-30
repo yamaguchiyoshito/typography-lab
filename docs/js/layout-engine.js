@@ -64,8 +64,9 @@ function editorialTypography(p,i,n,type){
  return {...p,x:CX+dx+shift,y:CY+dy,sx:s*sx,sy:s*sy};
 }
 function currentPlacements(){
- if(isEditorialLayout(layoutMode))return editorialPlan(layoutMode).map(({i,p})=>({i,g:glyphs[i],p:editorialTypography(p,i,glyphs.length,typographyMode)}));
- return glyphs.map((g,i)=>({i,g,p:arrangedGlyph(g,i,glyphs.length,typographyMode,layoutMode)}));
+ const modern=isEditorialTypography(typographyMode),type=modern?'original':typographyMode;
+ const placed=isEditorialLayout(layoutMode)?editorialPlan(layoutMode).map(({i,p})=>({i,g:glyphs[i],p:editorialTypography(p,i,glyphs.length,type)})):glyphs.map((g,i)=>({i,g,p:arrangedGlyph(g,i,glyphs.length,type,layoutMode)}));
+ return modern?applyEditorialTypography(placed,typographyMode):placed;
 }
 function placementFit(l,r,top,bottom){
  if(layoutMode==='editorial-cut')return {f:1,dx:0,dy:0}; // crop is intentional, not an overflow bug
@@ -81,16 +82,30 @@ function drawNeutralArrangement(){
  for(const {g,p} of placed){const m=ctx.measureText(g.ch),w=Math.max(g.w,m.width,fs*.25)*(.5+a)*p.sx/2,h=fs*(.5+a)*p.sy*.62,c=Math.abs(Math.cos(p.angle)),s=Math.abs(Math.sin(p.angle));l=Math.min(l,p.x-w*c-h*s);r=Math.max(r,p.x+w*c+h*s);top=Math.min(top,p.y-w*s-h*c);bottom=Math.max(bottom,p.y+w*s+h*c)}
  const {f,dx,dy}=placementFit(l,r,top,bottom);
  ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle=bg();ctx.fillRect(0,0,W,H);ctx.translate(dx,dy);ctx.scale(f,f);ctx.fillStyle=ink();ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=font(fs);ctx.globalAlpha=.2+.8*b;
- for(const {g,p} of placed){ctx.save();ctx.globalAlpha=(.2+.8*b)*(p.alpha??1);ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.scale(p.sx*(.5+a),p.sy*(.5+a));ctx.fillText(g.ch,0,0);ctx.restore()}ctx.restore()
+ for(const {g,p} of placed){ctx.save();ctx.globalAlpha=(.2+.8*b)*(p.alpha??1);ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.scale(p.sx*(.5+a),p.sy*(.5+a));if(p.fontWeight)ctx.font=p.fontWeight+' '+fs+'px '+$('font').value;ctx.fillText(g.ch,0,0);if(p.weight){ctx.lineJoin="round";ctx.strokeStyle=ink();ctx.lineWidth=fs*p.weight;ctx.strokeText(g.ch,0,0)}ctx.restore()}ctx.restore()
 }
-function applyTypographyLayout(){
+// Draw an enlarged effect directly into a higher-resolution backing surface,
+ // never upscale the already rasterized display. Bound memory and per-frame reads.
+ const highResSource=document.createElement('canvas'),highResCtx=highResSource.getContext('2d');
+ function arrangementRenderTarget(){
+  if(mode===1284||layoutMode==='original'||!glyphs.length)return null;
+  const enlargement=Math.max(1,...currentPlacements().map(({p})=>Math.max(p.sx,p.sy)));
+  if(enlargement<1.08)return null;
+  const ratio=Math.min(4,DPR*enlargement,3072/Math.max(W,H),Math.sqrt(4000000/(W*H)));
+  if(ratio<=Math.min(DPR,1280/Math.max(W,H))*1.08)return null;
+  const width=Math.round(W*ratio),height=Math.round(H*ratio);
+  if(highResSource.width!==width||highResSource.height!==height){highResSource.width=width;highResSource.height=height}
+  highResCtx.setTransform(width/W,0,0,height/H,0,0);
+  return {canvas:highResSource,ctx:highResCtx};
+ }
+ function applyTypographyLayout(source=canvas){
  if(typographyMode==='original'&&layoutMode==='original'||!glyphs.length)return;
  if(mode===1284){drawNeutralArrangement();return}
  // One bounded pixel read, even on high-DPI displays. Remove only the exact
  // background color, preserving all effect colors including non-foreground hues.
- const ratio=Math.min(DPR,1280/Math.max(W,H)),sw=Math.max(1,Math.round(W*ratio)),sh=Math.max(1,Math.round(H*ratio));
+ const ratio=Math.min(DPR,1280/Math.max(W,H)),sw=source===canvas?Math.max(1,Math.round(W*ratio)):source.width,sh=source===canvas?Math.max(1,Math.round(H*ratio)):source.height;
  if(arrangementCanvas.width!==sw||arrangementCanvas.height!==sh){arrangementCanvas.width=sw;arrangementCanvas.height=sh}
- arrangementCtx.clearRect(0,0,sw,sh);arrangementCtx.drawImage(canvas,0,0,sw,sh);
+ arrangementCtx.clearRect(0,0,sw,sh);arrangementCtx.drawImage(source,0,0,sw,sh);
  const image=arrangementCtx.getImageData(0,0,sw,sh),data=image.data,hex=Number.parseInt(bg().slice(1),16),R=hex>>16,G=hex>>8&255,B=hex&255;
  const n=glyphs.length,rx=sw/W,ry=sh/H,parts=glyphs.map((g,i)=>({g,left:i?Math.round((glyphs[i-1].x+g.x)*.5*rx):0,right:i<n-1?Math.round((g.x+glyphs[i+1].x)*.5*rx):sw,minX:sw,minY:sh,maxX:-1,maxY:-1}));
  for(let x=0,k=0;x<sw;x++){
@@ -99,13 +114,15 @@ function applyTypographyLayout(){
  }
  arrangementCtx.putImageData(image,0,0);
  const active=currentPlacements().map(({i,p})=>({...parts[i],p})).filter(p=>p.maxX>=p.minX);
- if(!active.length)return;
+ if(!active.length){if(source!==canvas){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.drawImage(source,0,0,W,H);ctx.restore()}return;}
  // Preserve source glyph centre; fit the derived composition only when it
  // overflows. This keeps sparse/offset compositions sparse rather than zooming.
  let l=Infinity,r=-Infinity,top=Infinity,bottom=-Infinity;
  for(const part of active){const {g,p,minX,minY,maxX,maxY}=part,c=Math.cos(p.angle),s=Math.sin(p.angle);for(const X of [minX,maxX+1])for(const Y of [minY,maxY+1]){const x=(X/rx-g.x)*p.sx,y=(Y/ry-H/2)*p.sy,ax=p.x+x*c-y*s,ay=p.y+x*s+y*c;l=Math.min(l,ax);r=Math.max(r,ax);top=Math.min(top,ay);bottom=Math.max(bottom,ay)}}
  const {f,dx,dy}=placementFit(l,r,top,bottom);
  ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle=bg();ctx.fillRect(0,0,W,H);ctx.translate(dx,dy);ctx.scale(f,f);
- for(const part of active){const {g,p,minX,minY,maxX,maxY}=part,w=maxX-minX+1,h=maxY-minY+1;ctx.save();ctx.globalAlpha=p.alpha??1;ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.scale(p.sx,p.sy);ctx.drawImage(arrangementCanvas,minX,minY,w,h,minX/rx-g.x,minY/ry-H/2,w/rx,h/ry);ctx.restore()}
+ for(const part of active){const {g,p,minX,minY,maxX,maxY}=part,w=maxX-minX+1,h=maxY-minY+1;ctx.save();ctx.globalAlpha=p.alpha??1;ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.scale(p.sx,p.sy);if(source!==canvas)ctx.imageSmoothingQuality='high';
+ const draw=(dx=0,dy=0)=>ctx.drawImage(arrangementCanvas,minX,minY,w,h,minX/rx-g.x+dx,minY/ry-H/2+dy,w/rx,h/ry);
+ if(p.weight){const d=fs*p.weight*.35;for(const [x,y] of [[-d,0],[d,0],[0,-d],[0,d]])draw(x,y)}draw();ctx.restore()}
  ctx.restore();
 }

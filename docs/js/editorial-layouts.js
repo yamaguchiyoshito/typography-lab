@@ -8,7 +8,7 @@ function editorialBreaks(text){
  return editorialBoundaries
 }
 function editorialPlan(id){
- const result=[],n=glyphs.length,all=Array.from({length:n},(_,i)=>i);
+ let runSerial=0;const result=[],n=glyphs.length,all=Array.from({length:n},(_,i)=>i);
  // Prefer word boundaries when available, but always preserve all input glyphs.
  const boundaries=editorialBreaks(glyphs.map(g=>g.ch).join(''));
  function splitAt(ids,count){
@@ -26,10 +26,10 @@ function editorialPlan(id){
  function run(ids,{x,y,w,em,align='left',gap=.015,alpha=1,vertical=false}){
   if(!ids.length)return;
   const units=ids.reduce((s,i)=>s+(vertical?1:widths[i]),0)+gap*Math.max(0,ids.length-1);
-  const e=Math.max(1,Math.min(em,w/Math.max(.1,units))*sizeFactor),sum=units*e;
+  const e=Math.max(1,Math.min(em,w/Math.max(.1,units))*sizeFactor),sum=units*e,runId=++runSerial;
   let start=(vertical?y:x)-(align==='center'?sum/2:align==='right'?sum:0);
   for(const i of ids){const advance=(vertical?1:widths[i])*e,c=start+advance/2;
-   result.push({i,p:{...identity,x:vertical?x:c,y:vertical?c:y,sx:e/fs,sy:e/fs,alpha,anchorX:x,anchorY:y}});start+=advance+gap*e}
+   result.push({i,p:{...identity,x:vertical?x:c,y:vertical?c:y,sx:e/fs,sy:e/fs,alpha,anchorX:x,anchorY:y,runId,vertical,align}});start+=advance+gap*e}
  }
  function glyphAt(i,x,y,em,alpha=1,angle=0){
   const s=em*sizeFactor/fs;result.push({i,p:{x,y,sx:s,sy:s,alpha,angle,anchorX:x,anchorY:y}})
