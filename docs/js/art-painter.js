@@ -82,7 +82,19 @@ function drawArtStudy({direction,index},a,b){
   'letterpress':paintLetterpress,
   'constructivism':paintConstructivism,
   'futurism':paintFuturism,
-  'psychedelic':paintPsychedelic
+  'psychedelic':paintPsychedelic,
+  chirashi:paintChirashi,
+  jazz:paintJazz,
+  map:paintMap,
+  cartouche:paintCartouche,
+  zuan:paintZuan,
+  nouveau:paintNouveau,
+  secession:paintSecession,
+  polish:paintPolish,
+  typewriter:paintTypewriter,
+  isotype:paintIsotype,
+  plate:paintPlate,
+  fluxus:paintFluxus
  };
  ctx.save();
  try{

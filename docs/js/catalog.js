@@ -36,6 +36,18 @@ function silPreview(e){
 // A representative, reproducible composition per direction. The same snapshot powers
 // both its actual Canvas thumbnail and the Lab link. No second rendering implementation.
 const artAliases={
+ chirashi:"散し書き 散らし書き 仮名 和歌 古筆 色紙 Chirashigaki Scattered Kana",
+ jazz:"ジャズジャケット レコード アルバム ジャズ スリーブ Blue Note Jazz album covers",
+ map:"文字地図 活字地図 地形 街路 川 都市 タイポグラフィックマップ",
+ cartouche:"浮世絵の題簽 題箋 錦絵 広重 北斎 Ukiyo-e Cartouches",
+ zuan:"近代図案文字 昭和初期 大正モダン 杉浦非水 Japanese Display Lettering Zuan Moji",
+ nouveau:"アールヌーボー アール・ヌーヴォー アールヌーヴォー ミュシャ 植物 曲線 蔓 花",
+ secession:"ウィーン分離派 ウイーン分離派 分離派 建築 正方形",
+ polish:"ポーランドのポスター ポーランド派 ポーランドポスター 映画 演劇 切り絵",
+ typewriter:"タイプライターアート タイプライター タイプ打ち 打鍵 等幅 紙送り",
+ isotype:"アイソタイプ 図統計 統計図表 ピクトグラム 絵文字 字数",
+ plate:"博物図譜 標本 自然図譜 細部 解剖 拡大 図版",
+ fluxus:"フルクサス イベント スコア 指示カード 指示書 ジョージ ブレクト event score",
  wayfinding:'交通サイン 道案内 駅 サイン計画 ウェイファインディング',
  'concrete-poetry':'具体詩 コンクリートポエトリー 視覚詩',
  'edo-lettering':'江戸文字 勘亭流 寄席文字 千社札',blackletter:'ブラックレター フラクトゥール 黒文字',
@@ -101,7 +113,8 @@ for(const p of ArtDirection.activeProfiles){
  for(const e of allEntries.values())if(e.category===p.name)e.search+=' '+(artAliases[p.id]||'');
 }
 const refFilter=$('refDirection');
-refFilter.append(new Option('追加した12方向','editions'));
+const collections=new Map([['folios','新着12方向'],['editions','第2弾の12方向']]);
+for(const [id,label] of collections)refFilter.append(new Option(label,id));
 for(const e of artEntries)refFilter.append(new Option(e.name,e.preset));
 refFilter.onchange=()=>{state.category='';$('category').value='';saveCatalogView();render()};
 const state={category:'',query:'',sort:'category',tags:new Set(),view:'grid'};
@@ -136,7 +149,7 @@ function card(e){let a=document.createElement('a');a.className='entry';a.href=e.
 function render(){const words=normalize(state.query.trim()).split(/\s+/).filter(Boolean);let list=entries.filter(e=>(!state.category||e.category===state.category)&&words.every(w=>e.search.includes(w))&&[...state.tags].every(tag=>e.tags.includes(tag)));if(state.sort==='newest')list.sort((a,b)=>(b.number??b.id)-(a.number??a.id));else if(state.sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'ja'));else if(state.sort==='category')list.sort((a,b)=>cats.indexOf(a.category)-cats.indexOf(b.category)||(a.number??a.id)-(b.number??b.id));
  const gallery=state.view==='references';
  refFilter.hidden=axis!=='artDirection';
- if(refFilter.value==='editions')list=list.filter(e=>ArtDirection.byId.get(e.preset)?.collection==='editions');
+ if(collections.has(refFilter.value))list=list.filter(e=>ArtDirection.byId.get(e.preset)?.collection===refFilter.value);
  else if(refFilter.value)list=list.filter(e=>e.preset===refFilter.value);
  $('results').closest('.browse').classList.toggle('has-refs',axis==='artDirection');
  // A direction match includes all its works. Other terms must match the
@@ -170,7 +183,7 @@ $('backTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});$('backTop')
  else if(state.view==='references')state.view='grid';
  selectAxis(Object.hasOwn(libraries,initialAxis)?initialAxis:'effect');
  const direction=p.get('direction'),category=p.get('category');
- if(axis==='artDirection'&&(direction==='editions'||artEntries.some(e=>e.preset===direction))){refFilter.value=direction;render()}
+ if(axis==='artDirection'&&(collections.has(direction)||artEntries.some(e=>e.preset===direction))){refFilter.value=direction;render()}
  else if(cats.includes(category)){state.category=category;$('category').value=category;render()}
 }
 window.addEventListener('hashchange',restoreCatalogHash);restoreCatalogHash();

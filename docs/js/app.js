@@ -1,6 +1,22 @@
 let shareReady=false,shareTimer=null,shareFeedbackTimer=null;
 let pausedFrameKey='';
-function frame(now){if(gifExporting){last=now;requestAnimationFrame(frame);return;}const dt=Math.min(.06,(now-last)/1000);last=now;if(playing)t+=dt*Number($('speed').value)/100;const key=!playing&&(typographyMode!=='original'||layoutMode!=='original'||currentBackground.id!=='plain'||currentSilhouette.id!=='none')?JSON.stringify([mode,t,seed,values[mode],typographyMode,layoutMode,currentBackground,currentSilhouette,ink(),bg(),subtitleText(),pointer,ripple,pointerTrail.at(-1)]):'';if(!key||dirty||key!==pausedFrameKey)render();pausedFrameKey=key;requestAnimationFrame(frame)}
+function frame(now){
+ if(gifExporting){last=now;requestAnimationFrame(frame);return}
+ const dt=Math.min(.06,(now-last)/1000);last=now;
+ if(playing)t+=dt*Number($('speed').value)/100;
+ const plain=typographyMode==='original'&&layoutMode==='original'&&currentBackground.id==='plain'&&currentSilhouette.id==='none';
+ // A printed study can contain thousands of glyphs. Keep its finished frame
+ // until an input changes. Timed layers and explicit export renders stay live.
+ let key='';
+ if(plain&&artStudies[mode-artStudyFirst]?.still&&currentFormat.id==='screen'){
+  key=JSON.stringify([mode,values[mode],seed,word(),subtitleText(),$('font').value,$('weight').value,$('size').value,ink(),bg(),W,fullH,DPR]);
+ }else if(!playing&&!plain){
+  key=JSON.stringify([mode,t,seed,values[mode],typographyMode,layoutMode,currentBackground,currentSilhouette,ink(),bg(),subtitleText(),pointer,ripple,pointerTrail.at(-1)]);
+ }
+ if(!key||dirty||key!==pausedFrameKey)render();
+ pausedFrameKey=key;
+ requestAnimationFrame(frame);
+}
 function buildList(){if(thumbMode||!$('labAllTech').open)return;let el=$('list');el.innerHTML='';const query=$('search').value.trim().toLowerCase();for(const group of [...new Set(modes.map(m=>m[1]))]){let ids=modes.map((m,i)=>[m,i]).filter(([m])=>m[1]===group&&(m.join(' ').toLowerCase().includes(query)));if(!ids.length)continue;let label=document.createElement('div');label.className='group';label.textContent=group;el.append(label);for(const [m,i] of ids){let btn=document.createElement('button');btn.className='tech'+(mode===i?' active':'');btn.setAttribute('aria-pressed',mode===i);btn.innerHTML='<span class="num">'+String(i+1).padStart(2,'0')+'</span>'+m[0];btn.onclick=()=>selectMode(i);el.append(btn)}}}
 function disconnectMic(){if(micStream)micStream.getTracks().forEach(x=>x.stop());if(micCtx)micCtx.close().catch(()=>{});mic=micStream=micCtx=audioData=null}
 function selectMode(i){if(mode===27&&i!==27)disconnectMic();mode=((i%modes.length)+modes.length)%modes.length;t=0;ripple=null;pointerTrail=[];const m=modes[mode];$('name').textContent=m[0];$('desc').textContent=m[2];$('count').textContent=String(mode+1).padStart(2,'0')+' / '+modes.length;$('detail').textContent=m[5];$('mobileTech').value=mode;buildList();$('params').innerHTML='';m.slice(3,5).forEach((label,j)=>{const d=document.createElement('div');d.className='field';d.innerHTML='<label for="p'+j+'">'+label+' <span class="value" id="val'+j+'">'+values[mode][j]+'</span></label><input id="p'+j+'" type="range" min="0" max="100" value="'+values[mode][j]+'">';$('params').append(d);$('p'+j).oninput=e=>{$('val'+j).textContent=e.target.value;values[mode][j]=Number(e.target.value)}});$('extra').innerHTML='';if(mode===16||(mode>=340&&mode<=345)||mode===448||mode===449||mode===468||mode===478||[480,481,482,483,484,485,486,490,491,506,572,573,574,575,576,577,590,591,592].includes(mode)){$('extra').innerHTML='<div class="field"><label for="target">変換先</label><input id="target" type="text" value="世界のかたち" maxlength="32"></div>';$('target').value=targetWord;$('target').oninput=()=>{targetWord=$('target').value;dirty=true}}if(mode===27){$('extra').innerHTML='<button class="mic" id="mic">マイクを使用（任意）</button><div class="note" id="micNote">現在：擬似信号</div>';$('mic').onclick=async()=>{if(mic){disconnectMic();$('mic').textContent='マイクを使用（任意）';$('micNote').textContent='現在：擬似信号';return}try{if(!navigator.mediaDevices?.getUserMedia)throw Error('マイクAPI非対応');let stream=await navigator.mediaDevices.getUserMedia({audio:true});if(mode!==27){stream.getTracks().forEach(track=>track.stop());return}micStream=stream;micCtx=new AudioContext();await micCtx.resume();mic=micCtx.createAnalyser();mic.fftSize=1024;micCtx.createMediaStreamSource(micStream).connect(mic);audioData=new Uint8Array(mic.frequencyBinCount);$('mic').textContent='マイクを停止';$('micNote').textContent='現在：実測信号（録音・送信なし）'}catch(e){disconnectMic();if($('micNote'))$('micNote').textContent='マイクを利用できません。擬似信号で継続。'}}}dirty=true;scheduleShareUrl()}

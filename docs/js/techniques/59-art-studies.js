@@ -38,10 +38,10 @@ const artStudyGroups=[
 ];
 const artStudies=[];
 const isArtStudy=id=>id>=artStudyFirst&&id<artStudyFirst+artStudies.length;
-function registerArtStudies(firstId,groups){
+function registerArtStudies(firstId,groups,{still=false}={}){
  if(firstId!==artStudyFirst+artStudies.length)throw Error('Unexpected Art Direction ID '+firstId);
  const additions=groups.flatMap(([direction,category,p1,p2,styles])=>
-  styles.map(([name,description],index)=>({direction,category,index,name,description,p1,p2})));
+  styles.map(([name,description],index)=>({direction,category,index,name,description,p1,p2,still})));
  artStudies.push(...additions);
  registerTechniques(additions.map((r,i)=>[firstId+i,r.name,r.category,r.description,r.p1,r.p2,'Art Direction · '+r.category+'。'+r.description]),
   (a,b)=>drawArtStudy(artStudies[mode-artStudyFirst],a,b));

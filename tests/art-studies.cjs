@@ -11,7 +11,27 @@ async function fromCatalog(page){
  const links=await page.locator('.art-card').evaluateAll(cards=>cards.map(card=>({
   category:card.querySelector('.entry strong').textContent,href:card.querySelector('.art-compositions').href
  })));
- assert.equal(links.length,22);
+ assert.equal(links.length,34);
+ await page.selectOption('#refDirection','folios');
+ const folios=await page.locator('.art-card .entry').evaluateAll(els=>els.map(el=>el.href));
+ assert.equal(folios.length,12);
+ for(const [i,href] of folios.entries()){
+  const url=new URL(href),params=new URLSearchParams(url.hash.slice(1));
+  assert.equal(+url.searchParams.get('tech'),1381+3*i);
+  assert(params.get('text')&&params.get('artMode')===params.get('artDirection'));
+ }
+ await page.click('#showReferences');
+ await page.reload();
+ await page.waitForSelector('.ref-direction');
+ assert.equal(await page.locator('#refDirection').inputValue(),'folios');
+ assert.equal(await page.locator('#resultCount').innerText(),'12方向・36点');
+ assert.deepEqual(await page.locator('.ref-direction').evaluateAll(els=>els.map(el=>el.querySelectorAll('.ref-image').length)),Array(12).fill(3));
+ await page.fill('#query','杉浦非水');
+ await page.waitForFunction(()=>document.querySelectorAll('.ref-direction').length===1);
+ assert.equal(await page.locator('.ref-direction').getAttribute('data-direction'),'zuan');
+ await page.fill('#query','');
+ await page.waitForFunction(()=>document.querySelectorAll('.ref-image').length===36);
+ await page.click('[data-view=grid]');
  await page.selectOption('#refDirection','editions');
  assert.equal(await page.locator('.art-card').count(),12);
  const added=await page.locator('.art-card .entry').evaluateAll(els=>els.map(el=>el.href));
@@ -106,9 +126,9 @@ async function renderStudies(p){
   return {ids,groups,issues,unique:images.size};
  });
  assert.deepEqual(proof.issues,[]);
- assert.deepEqual(proof.ids.sort((a,b)=>a-b),Array.from({length:70},(_,i)=>1311+i));
- assert.equal(proof.groups.length,20);
- assert.equal(proof.unique,61);
+ assert.deepEqual(proof.ids.sort((a,b)=>a-b),Array.from({length:106},(_,i)=>1311+i));
+ assert.equal(proof.groups.length,32);
+ assert.equal(proof.unique,97);
  return proof.groups;
 }
 
@@ -141,7 +161,7 @@ async function restore(p){
  const before=await snapshot();
  await p.goto('about:blank');
  await p.goto(before.url);
- await p.waitForFunction(()=>labUIReady&&labArtCurrent==='psychedelic'&&!playing);
+ await p.waitForFunction(()=>labUIReady&&labArtCurrent==='fluxus'&&!playing);
  await p.evaluate(()=>document.fonts.ready);
  const after=await snapshot();
  assert.equal(after.url,before.url);
@@ -169,7 +189,7 @@ async function exportsForStudy(p){
 }
 
 (async()=>{
- const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--disable-accelerated-2d-canvas']});
  try{
   const context=await browser.newContext({viewport:{width:1000,height:700},acceptDownloads:true});
   const errors=[];
@@ -182,6 +202,6 @@ async function exportsForStudy(p){
   await restore(lab);
   await exportsForStudy(lab);
   assert.deepEqual(errors,[]);
-  console.log('Art studies: 70 native IDs, 61 distinct renderings, both sliders, 20 style grids, gallery, URL, PNG and GIF passed');
+  console.log('Art studies: 106 native IDs, 97 distinct renderings, both sliders, 32 style grids, gallery, URL, PNG and GIF passed');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

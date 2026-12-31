@@ -264,6 +264,66 @@ const artReferences={
   {"title":"The Young Bloods, The Seigal Schwall Band · 1967","credit":"Victor Moscoso / MoMA","url":"https://www.moma.org/collection/works/200002","note":"写真を囲む上部のアーチに沿う文字と、下部の狭い長方形に繰り返す文字の向きを比べる。"},
   {"title":"New Year Bash, 1966–67 · 1966","credit":"Wes Wilson / MoMA","url":"https://www.moma.org/collection/works/8898","note":"両側の顔の間で、赤い文字列がひょうたん形に膨らむ。上下に置いた直線的な見出しと数字が枠を作る。"},
   {"title":"Clean-In, Spring Mobilization, Haight-Ashbury Neighborhood · 1967","credit":"Victor Moscoso / MoMA","url":"https://www.moma.org/collection/works/187017","note":"中央の緑の長方形を囲む花と、対角の二隅を斜めに埋める桃色の文字を見分ける。"}
+ ],
+ 'chirashi':[
+  {"title":"継色紙「なつのよは」 · 11世紀","credit":"伝小野道風筆 / 東京国立博物館","note":"上の句を右上から、下の句を左の低い位置から書き出す。中央の広い空きと左上の余白が、句の切れ目を示す。","url":"https://emuseum.nich.go.jp/detail?content_base_id=100414&content_part_id=0&content_pict_id=0&langId=ja&webView=0"},
+  {"title":"寸松庵色紙「ちはやふる」 · 11世紀","credit":"伝紀貫之筆 / 京都国立博物館","note":"紙の右下と左上に文字を分ける。各列の書き出しを少しずつずらし、二つのまとまりの間に斜めの余白を通す。","url":"https://emuseum.nich.go.jp/detail?content_base_id=101354&content_part_id=0&content_pict_id=0&langId=ja"},
+  {"title":"古今和歌集（元永本）上帖 · 12世紀","credit":"藤原定実筆と推定 / 東京国立博物館","note":"金銀の箔が散る見開きで、上端から始まる列と中ほどに置いた短い列を見比べる。行間の幅を変えて歌のまとまりを作る。","url":"https://emuseum.nich.go.jp/detail?content_base_id=100171&content_part_id=0&content_pict_id=0&langId=ja&webView="}
+ ],
+ 'jazz':[
+  {"title":"John Coltrane, Blue Train","credit":"Reid Miles, Francis Wolff, Blue Note Records / German Historical Institute","note":"画面いっぱいの青い肖像の上で、白い大文字のアルバム名と緑の小文字の奏者名が一本の基線を共有する。","url":"https://www.immigrantentrepreneurship.org/images/john-coltrane-blue-train-album-cover-1957/"},
+  {"title":"Freddie Hubbard, Hub-Tones · 1962","credit":"Reid Miles, Francis Wolff, Blue Note Records / MoMA","note":"並んだ黒い縦帯の一本だけが下へ伸び、赤い演奏写真がのぞく。その下の赤い奏者名まで視線を通す。","url":"https://www.moma.org/collection/works/185424"},
+  {"title":"Jackie McLean, It’s Time! · 1964","credit":"Reid Miles, Blue Note Records / MoMA","note":"右上の小さな肖像と赤い名前を起点に、題名の末尾の感嘆符が下へ何行も反復する様子を見る。","url":"https://www.moma.org/collection/works/185718"}
+ ],
+ 'map':[
+  {"title":"Boston Typographic Map（部分）","credit":"Axis Maps / ICA Commission on Map Design","note":"青い文字列が水域を埋める。大きな赤い通りの名が細い文字列を横切る場所で、道の幅を読む。","url":"https://mapdesign.icaci.org/2014/06/mapcarte-179365-typographic-maps-by-axis-maps-2010/"},
+  {"title":"London’s Kerning Map","credit":"NB: Studio / LABoral","note":"同じ白地に細かな活字が集まる。離れて見たときに浮かぶ道筋と、近くで読む地名を往復する。","url":"https://laboralcentrodearte.org/en/artworks/londons-kerning-map-1996-2/"},
+  {"title":"Philadelphia Explained","credit":"Paula Scher・Tyler School of Artの参加者 / Pentagram","note":"太い幹線と細い街路を壁から床までたどる。文字が向きを変えながら道の分岐を知らせる。","url":"https://www.pentagram.com/work/philadelphia-explained/story"}
+ ],
+ 'cartouche':[
+  {"title":"名所江戸百景 大はしあたけの夕立 · 1857","credit":"歌川広重 / メトロポリタン美術館","note":"右上に赤い縦長のシリーズ名と黄色い地名札を寄せ、左下の署名にも赤を使う。二つの赤を結ぶと橋と同じ右上がりになる。","url":"https://www.metmuseum.org/art/collection/search/37386"},
+  {"title":"冨嶽三十六景 神奈川沖浪裏 · 1830〜32年頃","credit":"葛飾北斎 / メトロポリタン美術館","note":"左上の波が立ち上がる手前に細い枠を収める。枠内でシリーズ名を一列、地名を小さな二列に分ける。","url":"https://www.metmuseum.org/art/collection/search/36491"},
+  {"title":"東海道五十三駅名画之書分 神奈川 · 1864","credit":"歌川国貞（三代豊国） / メトロポリタン美術館","note":"右上の黒い題簽に赤い地名札を添える。下段では役者の顔を囲むように、細い色札を左右の縁に振り分ける。","url":"https://www.metmuseum.org/art/collection/search/73611"}
+ ],
+ 'zuan':[
+  {"title":"東洋唯一の地下鉄道 上野浅草間開通 · 1927","credit":"杉浦非水 / 愛媛県美術館","note":"天井の横帯に白い見出しと青い開通区間を二段で収める。左下の縦長の社名はホームの奥行きに沿わせる。","url":"https://www.ehime-art.jp/sugiurahisui/detail/9471"},
+  {"title":"『大阪の三越』第七年第一號 · 1931","credit":"杉浦非水 / 愛媛県美術館","note":"雪をかぶる松の幹のすぐ脇に、赤い誌名を縦に組む。小さな「の」を挟み、太い漢字を二字ずつまとめる。","url":"https://www.ehime-art.jp/sugiurahisui/detail/14071"},
+  {"title":"『蕾』表紙 · 1913","credit":"西村渚山著・竹久夢二絵 / 国立国会図書館","note":"中央上の赤い一字と下の小さな花を同じ軸に置く。題字と挿絵の間には、名前を字間の広い横一列で通す。","url":"https://ndlsearch.ndl.go.jp/books/R100000002-I000000809005"}
+ ],
+ 'nouveau':[
+  {"title":"XXᵉ Exposition du Salon des Cent · 1896","credit":"Alphonse Mucha / MoMA","note":"帽子のつばに沿って細くなる上の題字と、垂れた髪の先でふくらむ下の文字の輪郭を追う。","url":"https://www.moma.org/collection/works/5465"},
+  {"title":"Salon des Cent, Exposition E. Grasset · 1894","credit":"Eugène Grasset / MoMA","note":"上端の細い題字と下端の大きな名前が枠を作る。枠の内側では垂れる髪と花の茎が左右で曲がる。","url":"https://www.moma.org/collection/works/5372"},
+  {"title":"JOB · 1897","credit":"Alphonse Mucha / MoMA","note":"円形の枠を越えて髪と煙が巻く。上端の大きな三文字のどこが隠れ、どこで読めるかを確かめる。","url":"https://www.moma.org/collection/works/5445"}
+ ],
+ 'secession':[
+  {"title":"Poster for the Second Secession Exhibition · 1898","credit":"Joseph Maria Olbrich / MoMA","note":"正方形の壁面から下の文字へ目を移す。細く間を空けた SECESSION の下で、密な案内文が同じ幅に収まる。","url":"https://www.moma.org/collection/works/6294"},
+  {"title":"Poster for the Sixteenth Secession Exhibition · 1902","credit":"Alfred Roller / MoMA","note":"上端の S から長く伸びた黒い線が、下端の隙間なく詰めた文字の塊につながる。","url":"https://www.moma.org/collection/works/133908"},
+  {"title":"Poster for the 14th Secession Exhibition, Vienna · 1902","credit":"Alfred Roller / MoMA","note":"左下の四角い欄に詰めた白い文字と、右の衣の連続模様を比べる。等間隔の行が模様の一部に見える。","url":"https://www.moma.org/collection/works/133912"}
+ ],
+ 'polish':[
+  {"title":"Wozzeck · 1964","credit":"Jan Lenica / MoMA","note":"小さな口から外へ広がる赤と黒の輪郭をたどり、下端に並ぶ白い題字のうねりと見比べる。","url":"https://www.moma.org/collection/works/7203"},
+  {"title":"50ème Anniversaire de l’Union Internationale de la Marionnette · 1978","credit":"Henryk Tomaszewski / MoMA","note":"椅子から垂れる人形の細長い脚と、上部に小さく手書きした白い文字の間に広い空白が残る。","url":"https://www.moma.org/collection/works/6089"},
+  {"title":"Varsovie 1975, Théâtre des Nations, Entrée · 1975","credit":"Henryk Tomaszewski / MoMA","note":"二つの案内板を上から読み、枠を離れて赤い地に直接書いた太い ENTRÉE と白い矢印へ進む。","url":"https://www.moma.org/collection/works/8855"}
+ ],
+ 'typewriter':[
+  {"title":"ACHE · 1976年頃","credit":"Dom Sylvester Houédard / Mudam Luxembourg","note":"細い打鍵の列が重なった正方形を遠目で見る。水色の四文字が左上から右下に階段状に浮かぶ。","url":"https://www.mudam.com/collection/dom-sylvester-houedard"},
+  {"title":"Untitled from Typed Writings (Datiloscritos) · 1970年代頃","credit":"Mira Schendel / MoMA","note":"上端を横切る小さな丸の列と、二本の黒線の間を縦に下る大きな丸を見比べる。打鍵と手描きで密度が変わる。","url":"https://www.moma.org/collection/works/114226"},
+  {"title":"Typewriter Drawings 2012（組作品より） · 2012","credit":"Lenka Clayton, Michael Crowe / Lenka Clayton 公式サイト","note":"左は斜めの記号を何行も打って面を埋め、右は点と線で輪郭だけを打つ。同じ長方形の内側が正反対の濃さになる。","url":"https://www.lenkaclayton.com/typewriter-drawings-2012"}
+ ],
+ 'isotype':[
+  {"title":"Handelsmarinen der Erde · 1930","credit":"Otto Neurath（編集）、Gerd Arntz（美術監督） / Gerd Arntz Web Archive","note":"四つの年の横に同じ大きさの船が並ぶ。左下の凡例で一隻分の値を確かめ、国旗の幅と船の数を対応させる。","url":"https://www.gerdarntz.org/node/705/"},
+  {"title":"Wohndichte in Großstädten · 1930","credit":"Otto Neurath（編集）、Gerd Arntz（美術監督） / Gerd Arntz Web Archive","note":"都市ごとに赤い建物を一つ置き、黒い人型の数だけを変える。小さな都市名が建物の左下の斜辺に沿う。","url":"https://www.gerdarntz.org/node/714/"},
+  {"title":"Streiks und Aussperrungen · 1930","credit":"Otto Neurath（編集）、Gerd Arntz（美術監督） / Gerd Arntz Web Archive","note":"工場の下に三つの国名、左端に年を置く。1926年の英国の行を横に追うと、赤い拳が十個でひと区切りになる。","url":"https://www.gerdarntz.org/node/719/"}
+ ],
+ 'plate':[
+  {"title":"Kunstformen der Natur, Plate 67 · 1904","credit":"Ernst Haeckel・Adolf Giltsch / The Public Domain Review","note":"中央の大きな形と周囲の変種を対照する。小さな番号と下端の標題が二つの読み方を作る。","url":"https://publicdomainreview.org/collection/ernst-haeckel-s-bats-1904/"},
+  {"title":"The American Cowslip · 1807","credit":"Robert John Thornton / The Public Domain Review","note":"暗い風景の下に細い文字のための白場を残す。図版の中心と題名の中心が縦に揃う。","url":"https://publicdomainreview.org/product/the-american-cowslip/"},
+  {"title":"Werner’s Nomenclature of Colours, Red","credit":"Patrick Syme / The Public Domain Review","note":"色見本が一つの列に収まり、右側に動物・植物・鉱物の例が続く。目と文字で同じ色を探せる。","url":"https://publicdomainreview.org/collection/werner-s-nomenclature-of-colours-1814"}
+ ],
+ 'fluxus':[
+  {"title":"Word Event（Water Yam より） · 1963","credit":"George Brecht / MoMA","note":"見出しの下に黒丸と一語だけを置く。右へ寄せた指示から左下の署名までの空白に注目する。","url":"https://www.moma.org/collection/works/156553"},
+  {"title":"Chair Event（Water Yam より） · 1963","credit":"George Brecht / MoMA","note":"椅子の指定、四つの品目、色の指定へと字下げと行間が変わる。印刷された枠がなくても、段落の役割が読み取れる。","url":"https://www.moma.org/collection/works/156490"},
+  {"title":"Mirror（Water Yam より） · 1963","credit":"George Brecht / MoMA","note":"題の下で同じ黒丸と一語が縦に二度並ぶ。二行を揃えるだけで、反射という行為を紙の上に示す。","url":"https://www.moma.org/collection/works/156507"}
  ]
 };
 

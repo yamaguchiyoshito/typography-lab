@@ -21,7 +21,19 @@ const artStudyColors={
  "letterpress":[["#211c16","#f3e5bf","#b62f1c","#845730"],["#152c41","#f6e9cb","#e44520","#85453c"],["#e9dcba","#212624","#ff6946","#e6b551"]],
  "constructivism":[["#19191a","#f4e4c6","#d43221","#a78e66"],["#f7edcd","#ad251a","#15171b","#e99a56"],["#f6eacf","#202222","#df4123","#a8a797"]],
  "futurism":[["#1b1b18","#eba834","#972711","#45352a"],["#221e19","#f4ebd4","#c23119","#675143"],["#ede4c8","#142137","#f17449","#c1b79f"]],
- "psychedelic":[["#ffdb65","#42155e","#f46278","#e879c9"],["#f9cddd","#192974","#fb6743","#72e2d4"],["#251440","#f7ac4f","#ba214e","#6e2a7d"]]
+ "psychedelic":[["#ffdb65","#42155e","#f46278","#e879c9"],["#f9cddd","#192974","#fb6743","#72e2d4"],["#251440","#f7ac4f","#ba214e","#6e2a7d"]],
+ chirashi:[["#282529","#f6f2e8","#b69451","#61766e"],["#212520","#f0ebd8","#b39457","#6c776f"],["#302333","#f5eef1","#b19058","#795c72"]],
+ jazz:[["#111719","#f4ecdc","#dc391d","#a02a15"],["#0b1521","#f1ecdc","#1161ab","#00376b"],["#211521","#f3dec5","#c5264c","#8b1834"]],
+ map:[["#142725","#f5f0df","#a12f1a","#075356"],["#102b41","#f5efde","#b13422","#156465"],["#1f281c","#f6f4e9","#86370e","#354c86"]],
+ cartouche:[["#142c3a","#f3ebcd","#b93a21","#447582"],["#192d3c","#f4ecd6","#c54325","#386684"],["#28372d","#eee3c8","#943225","#527260"]],
+ zuan:[["#19273b","#f7df9e","#c54922","#235440"],["#102a38","#f6e6bd","#c04024","#18513d"],["#2b1a13","#ecd6b7","#ad2019","#334680"]],
+ nouveau:[["#3b2819","#f4e3bf","#697344","#b58547"],["#263721","#f5e9ce","#68744c","#b78844"],["#382131","#f8e6d6","#974f53","#927340"]],
+ secession:[["#1e1b16","#faf4e8","#a78038","#8c3626"],["#171711","#f7f3e8","#a38139","#813929"],["#19272c","#f2ecda","#95712f","#8d3828"]],
+ polish:[["#181410","#f4e8cd","#d43124","#245858"],["#231919","#f5ecd4","#c92716","#34445a"],["#17241f","#f0ead7","#14518a","#c62b1e"]],
+ typewriter:[["#2c2420","#f5ead7","#96281d","#243e73"],["#262827","#f7f4e9","#9d3029","#2b4768"],["#2b3047","#e7ecf0","#9e1c35","#22365a"]],
+ isotype:[["#1b2224","#f6eedd","#b02c18","#165380"],["#12262d","#f5efdf","#b5321c","#155a8a"],["#17171d","#f1f1eb","#0b5e54","#963613"]],
+ plate:[["#21251f","#f3edd9","#953a20","#344564"],["#192a2b","#f5efdf","#933e23","#25465b"],["#25232e","#f3f0e7","#6e342e","#274c52"]],
+ fluxus:[["#23211b","#f5efdc","#22201c","#46413c"],["#1e1f20","#f6f4ec","#1e1f20","#48493f"],["#252b28","#e8edeb","#252b28","#424645"]]
 };
 // Art directions are curated generators, not new technique IDs. Stable IDs and
 // independent candidate pools allow more profiles to be added without renderer changes.
@@ -291,10 +303,132 @@ const ArtDirection=(()=>{
    avoid:"一字ずつの不規則な回転、読めないほどの圧縮、激しい明滅。"
   }
  ];
- for(const {id,name,group,example,...rule} of editions){
+ const folios=[
+  {
+   id:"chirashi",name:"かなの散らし書き",group:groups[2],example:["なつのよはまだ宵ながら","月のありか"],
+   ...study(1381,"mincho",["400"],[[35,84],[21,63]]),
+   intent:"行頭の高低差で、右上から左下へと次の句を探す時間をつくる。",
+   composition:"《継色紙》の離れた行頭に倣い、二行の間、三段の雁行、中央から折り返す結びを使い分ける。",
+   type:"行書体や明朝体で句ごとにまとめて組む。短い句の周りには筆を置く間を残す。",
+   color:"温かな紙、淡い黄、薄い紅を地に、墨の濃さを保つ。",
+   surface:"句と句の空白が一筋の流れに見えるように、高さと間隔を決める。",
+   avoid:"文字ごとの無作為な散布、偽の落款、入力にない和歌の挿入。"
+  },
+  {
+   id:"jazz",name:"Jazz Sleeves",group:groups[1],example:["BLUE HOURS","Midnight Session"],
+   ...study(1384,"sans",["700","900"],[[34,78],[16,64]]),
+   intent:"一字の拡大像と題名が占める面積を入れ替えて、演奏の強弱を見せる。",
+   composition:"《Blue Train》の近接した像と《Hub-Tones》の反復を、片側の拡大像、縦の切れ目、上下のコーラスへ展開する。",
+   type:"太いサンセリフで一字を大胆に裁ち落とし、別の位置に題名の全文を置く。",
+   color:"墨と紙の間に鮮やかな青、赤、紅のうち一色を選ぶ。",
+   surface:"写真の役を拡大した字面に持たせる。小さな副題は題名から一段離す。",
+   avoid:"架空のレーベル、演奏者の補完、楽器のアイコン、題名全体の裁ち落とし。"
+  },
+  {
+   id:"map",name:"Typographic Maps",group:groups[5],example:["街の記憶","CITY OF WORDS"],
+   ...study(1387,"sans",["700"],[[28,76],[24,77]]),
+   intent:"遠くからは街路、近くからは言葉が見える密度で、文字の街区を組む。",
+   composition:"《Boston Typographic Map》の水際を手がかりに、両岸の文字、環状の街区、分岐する水路を組み立てる。",
+   type:"大きな題名を幹線に、繰り返す小さな語を支線に見立てる。",
+   color:"淡い地に墨や濃紺を置き、主な道を朱や深い青緑で分ける。",
+   surface:"川や広場の形は文字を置かない帯で示す。",
+   avoid:"実在しない地名や縮尺の補完、どこを見ても同じ密度の反復。"
+  },
+  {
+   id:"cartouche",name:"浮世絵の題簽",group:groups[3],example:["大橋あたけの夕立","名所江戸百景"],
+   ...study(1390,"mincho",["700"],[[28,70],[23,65]]),
+   intent:"風景に残った余白を選んで主札と脇札を差し、絵と字の読み順を作る。",
+   composition:"《大はしあたけの夕立》の橋、《神奈川沖浪裏》の波に着目。橋の斜線、波の縁、山の稜線と札を対置する。",
+   type:"明朝体を縦に組む。主札を太く、脇の列を細く扱う。",
+   color:"藍や深緑を風景に使い、札の朱で視線を止める。",
+   surface:"紙の色を残し、重なる面を限られた色で分ける。",
+   avoid:"版元や署名の創作、札の無関係な増殖、主札で風景を隠す構図。"
+  },
+  {
+   id:"zuan",name:"近代図案文字",group:groups[0],example:["認識のかたち","都市と文字"],
+   ...study(1393,"bold",["900"],[[24,72],[12,57]]),
+   intent:"語と語の間にある小さな一字を、看板の柱や梁に見立てて画面をつなぐ。",
+   composition:"杉浦非水の地下鉄開通ポスターで建物と字の縦軸が重なる点に注目。縦の柱、横の梁、二枚の扉に展開する。",
+   type:"太いゴシックで両側の語を揃え、「の」などの小さな接続部を区別する。",
+   color:"黄味の紙に濃紺、柿色、深緑。接続する一字の地を切り替える。",
+   surface:"字画と色面が同じ辺を共有するように合わせる。",
+   avoid:"入力にない助詞や屋号、陰影による擬似的な厚み。"
+  },
+  {
+   id:"nouveau",name:"Art Nouveau",group:groups[1],example:["FLORA BELLA","夜の庭"],
+   ...study(1396,"serif",["700"],[[25,76],[15,62]]),
+   intent:"曲線の内側を文字の基線にし、題名で一つの空間を包む。",
+   composition:"《Salon des Cent》の輪郭と題字の関係から、上下の弧、片側へ流れる蔓、左右の葉を組む。",
+   type:"縦横に強弱のある書体を使い、文字の向きを曲線に沿わせる。",
+   color:"生成りの地にオリーブとくすんだ金、または赤茶を差す。",
+   surface:"文字と輪郭の間に細い空白を保ち、中央を開く。",
+   avoid:"意味のない額縁、文字を覆い尽くす植物、金属光沢。"
+  },
+  {
+   id:"secession",name:"Vienna Secession",group:groups[0],example:["SECESSION WIEN","Ausstellung"],
+   ...study(1399,"geo",["700","900"],[[28,72],[7,49]]),
+   intent:"揃えた活字の面から一画だけを伸ばし、空白の広さを測る。",
+   composition:"分離派展ポスターの文字の塊を正方形の一辺に合わせ、下から上、上から下、横から内へ線を延ばす。",
+   type:"幾何学的な角ゴシックで段の幅を揃え、行間を狭く取る。",
+   color:"白に近い紙に墨。渋金と赤茶で線や面を分ける。",
+   surface:"四角い活字面と、その外に残す広い余白の割合を変える。",
+   avoid:"全面に広がる金の装飾、文字の端を揃えない配置。"
+  },
+  {
+   id:"polish",name:"Polish Poster",group:groups[1],example:["声の入口","THE VOICE"],
+   ...study(1402,"serif",["700"],[[33,79],[14,76]]),
+   intent:"題名から一字を取り出して大きな形に変え、縁に沿う小さな文字で読み直す。",
+   composition:"《Wozzeck》の強い一形を手がかりに、切り抜き、折れた座面、裂け目の入口へ展開する。",
+   type:"クレーや行書体の揺れを活かし、小さい題字には元の一字も含めて全文を残す。",
+   color:"紙色と墨に朱または青の強い一色を加える。",
+   surface:"色面を切った隙間に紙を見せる。",
+   avoid:"意味の異なる記号の寄せ集め、均一な汚し、元の題の欠落。"
+  },
+  {
+   id:"typewriter",name:"Typewriter Art",group:groups[3],example:["AFTER IMAGE","打鍵のあと"],
+   ...study(1405,"mono",["400","700"],[[26,86],[18,68]]),
+   intent:"打鍵を重ねたところだけを黒くして、文字の集まりから大きな図を浮かべる。",
+   composition:"《ACHE》の行の密度と《Typed Writings》の反復に着目し、頭文字の像、波の稜線、対角線の折り返しを打つ。",
+   type:"一打の幅を揃え、行の送りを変えて文字の重なりを作る。",
+   color:"紙の白と墨の濃淡を基本に、リボンの赤や青を添える。",
+   surface:"一字ごとの跡が読み取れる大きさを保つ。",
+   avoid:"無関係な記号で作る濃淡、文字を潰すぼかし、打鍵幅のばらつき。"
+  },
+  {
+   id:"isotype",name:"Isotype",group:groups[0],example:["ことば の かたち","WORDS IN UNITS"],
+   ...study(1408,"sans",["700"],[[15,68],[12,65]]),
+   intent:"語の長さを同じ大きさの記号に置き換え、一文字ずつ数えられるようにする。",
+   composition:"《Handelsmarinen der Erde》の同じ単位の反復に着目し、横に並べる、積む、一続きにする構図を使い分ける。",
+   type:"語と対応する記号を近づけ、句切りと一段の上限を区別する。",
+   color:"紙地と墨に赤・青、または緑・茶を差し、語の境を示す。",
+   surface:"記号の面積を固定し、入り切らない列は折り返す。",
+   avoid:"記号自体の大小による量の表現、無関係な統計値の創作。"
+  },
+  {
+   id:"plate",name:"Specimen Plates",group:groups[0],example:["識の標本","Anatomy of Type"],
+   ...study(1411,"serif",["400","700"],[[20,82],[23,69]]),
+   intent:"一字を標本として眺め、部分を拡大して元の字画と見比べる。",
+   composition:"《Kunstformen der Natur》の全体図と部分図の配置から、片側に並べる、取り囲む、下段にまとめる三通りを作る。",
+   type:"線の強弱がわかる明朝体やセリフ体を選び、見出しで入力した語に戻る。",
+   color:"温かな紙に墨と弁柄、藍。番号と標本の関係を色で示す。",
+   surface:"余白を使って接写と全体の縮尺を分ける。",
+   avoid:"原字と対応しない装飾図、根拠のない学名や単位、拡大時の画素の荒れ。"
+  },
+  {
+   id:"fluxus",name:"Fluxus Event Cards",group:groups[2],example:["Listen to the room","耳をすます"],
+   ...study(1414,"mono",["400"],[[29,85],[11,71]]),
+   intent:"一行のあとで手を止める時間を、次の行までの空白で示す。",
+   composition:"《Water Yam》の短いカードから、一つの指示、段階的な字下げ、左右の応答を作る。",
+   type:"小さな活字で入力順を保ち、署名の位置は任意の副題に使う。",
+   color:"墨と紙の二色。白、生成り、青みのある淡い紙を使う。",
+   surface:"黒丸、空行、字下げだけで視線の方向を作る。",
+   avoid:"指示文の自動補完、架空の署名、装飾的なアイコン。"
+  }
+ ];
+ for(const [collection,entries] of Object.entries({editions,folios}))for(const {id,name,group,example,...rule} of entries){
   let profile=profiles.find(p=>p.id===id);
   if(!profile){profile={id};profiles.push(profile)}
-  Object.assign(profile,{name,group,example,collection:'editions',params:rule.params[0]});
+  Object.assign(profile,{name,group,example,collection,params:rule.params[0]});
   curation[id]=rule;
  }
  for(const p of profiles){const rule=curation[p.id];if(!rule)continue;
@@ -332,7 +466,19 @@ const ArtDirection=(()=>{
    letterpress:pair(['Noto Serif JP','Hiragino Mincho ProN'],['Alfa Slab One','Georgia']),
    constructivism:pair(['Dela Gothic One','Hiragino Sans'],['Impact','Futura']),
    futurism:pair(['Noto Sans JP','Hiragino Sans'],['Impact','Gill Sans']),
-   psychedelic:pair(['ui-rounded','Hiragino Maru Gothic ProN'],['ui-rounded','Futura'])
+   psychedelic:pair(['ui-rounded','Hiragino Maru Gothic ProN'],['ui-rounded','Futura']),
+   chirashi:pair(["HGP行書体","Yu Mincho","YuKyokasho"],["Garamond","Palatino"]),
+   jazz:pair(["Hiragino Sans","Yu Gothic"],["Helvetica Neue","Arial Black"]),
+   map:pair(["Yu Gothic","Hiragino Sans"],["Avenir Next","Helvetica Neue"]),
+   cartouche:pair(["Hiragino Mincho ProN","HGP行書体"],["Baskerville","Palatino"]),
+   zuan:pair(["Dela Gothic One","Hiragino Sans"],["Futura","Arial Black"]),
+   nouveau:pair(["Yu Mincho","Hiragino Mincho ProN"],["Garamond","Baskerville"]),
+   secession:pair(["Hiragino Sans","Yu Gothic"],["Futura","Gill Sans"]),
+   polish:pair(["Klee","HGP行書体"],["Palatino","Georgia"]),
+   typewriter:pair(["MS Gothic","monospace"],["Courier New","Menlo"]),
+   isotype:pair(["Noto Sans JP","Hiragino Sans"],["Gill Sans","Helvetica Neue"]),
+   plate:pair(["Hiragino Mincho ProN","Yu Mincho"],["Baskerville","Garamond"]),
+   fluxus:pair(["Yu Mincho","YuKyokasho"],["Courier New","Menlo"])
  };
  // Archived directions retain their broad families, without inheriting any
  // bundled display faces. Keep their saved CSS stacks intact on URL restore.
