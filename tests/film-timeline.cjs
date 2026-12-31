@@ -20,10 +20,10 @@ const timeline = new URL('timeline.html', library).href;
     await page.waitForURL(timeline);
     await fits();
     assert.equal(await count('.rbtn'), 15);
-    assert.equal(await count('.diamond'), 42);
-    assert.equal(await count('#grid .tile'), 797);
+    assert.equal(await count('.diamond'), 46);
+    assert.equal(await count('#grid .tile'), 897);
     assert.equal(await page.locator('.node').evaluateAll(nodes =>
-      nodes.reduce((total, node) => total + Number(node.dataset.n), 0)), 797);
+      nodes.reduce((total, node) => total + Number(node.dataset.n), 0)), 897);
     await click('[data-ev="0"]');
     assert.match(await page.textContent('#content'), /Kool Herc/);
     await page.keyboard.press('ArrowRight');
@@ -34,8 +34,11 @@ const timeline = new URL('timeline.html', library).href;
       nodes.map(n => [n.dataset.mv, n.querySelector('img').getAttribute('src')]).sort());
     const catalog = await page.evaluate(() => filmDirections.flatMap(d => d.works.map((w, i) =>
       [i ? d.id + '.' + (i + 1) : String(d.id), 'images/' + w.frames[0].file])).sort());
-    assert.equal(points.length, 797);
-    assert.deepEqual(points, catalog);
+    assert.equal(points.length, 897);
+    assert.deepEqual(points.filter(([key]) => !key.startsWith('JP')), catalog);
+    const japan = await page.evaluate(() => japanFilms.map(f => [f.uid, 'images/jp/' + f.uid + '.webp']).sort());
+    assert.equal(japan.length, 100);
+    assert.deepEqual(points.filter(([key]) => key.startsWith('JP')), japan);
     await click('[data-z="0"]');
     await click('.node[data-n="2"]');
     assert.equal(await count('#content .tile'), 2);
@@ -51,9 +54,83 @@ const timeline = new URL('timeline.html', library).href;
     await click('#clear');
     await page.selectOption('#region', 'JP');
     await page.selectOption('#decade', '2020');
-    assert.equal(await count('.rbtn'), 1);
+    assert.equal(await count('.rbtn'), 9);
     assert.equal(await count('#grid [data-open="325"]'), 1);
+    await click('#japanAll');
+    assert.equal(new URL(page.url()).hash, '#japan');
+    assert.equal(await count('#grid .tile'), 115);
+    assert.equal(await count('.diamond'), 6);
+    assert.equal(await page.locator('.node').evaluateAll(nodes =>
+      nodes.reduce((total, node) => total + Number(node.dataset.n), 0)), 115);
+    await click('[data-r="JPC"]');
+    assert.equal(await count('.rbtn'), 1);
+    assert.equal(await count('#grid [data-open="JP089"]'), 1);
+    await click('[data-r="JPC"]');
+    await click('#japanOnly');
+    assert.equal(new URL(page.url()).hash, '#japan-100');
+    assert.equal(await count('#grid .tile'), 100);
+    await click('[data-z="2"]');
+    assert.equal(await count('.fpoint'), 100);
+    const scan = await page.evaluate(async () => {
+      const films = visible.slice(), years = [], ids = [], sources = [], pictures = [];
+      for (const w of films) {
+        openMovie(w, films);
+        const pic = document.querySelector('#panel .hero img');
+        await pic.decode();
+        if (!pic.naturalWidth || !w.proof || !w.idea || !w.title || !w.area || !w.place ||
+            document.querySelector('#panel .library-link') ||
+            document.querySelector('#panel .hero h3').textContent !== w.work ||
+            !document.querySelector('#panel .hero a[href="' + w.video + '"]') ||
+            !document.querySelector('#panel .hero a[href="' + w.imageSource + '"]') ||
+            /undefined|null/.test(document.querySelector('#panel').innerText)) {
+          throw Error('Invalid MV ' + w.uid);
+        }
+        ids.push(w.uid);
+        years.push(w.year);
+        pictures.push(pic.src);
+        sources.push(w.video);
+      }
+      return { ids: ids.sort(), years, pictures, sources };
+    });
+    assert.deepEqual(scan.ids, Array.from({length: 100}, (_, i) => 'JP' + String(i + 1).padStart(3, '0')));
+    assert.equal(new Set(scan.pictures).size, 100);
+    assert.equal(new Set(scan.sources).size, 100);
+    assert.equal(Math.min(...scan.years), 1993);
+    assert.equal(Math.max(...scan.years), 2026);
+    await click('#close');
+    await click('[data-mode="history"]');
+    assert.equal(await count('#grid .entry'), 6);
+    await click('#world');
+    assert.equal(await count('#grid .tile'), 897);
+    await page.goto('about:blank');
+    await page.goto(timeline + '#japan-100');
+    assert.equal(await count('#grid .tile'), 100);
+    await page.fill('#q', 'JP089');
+    await page.waitForFunction(() => document.querySelectorAll('#grid .tile').length === 1);
+    await click('#grid [data-open="JP089"]');
+    await click('#panel [data-fav]');
+    await click('#close');
+    await click('[data-mode="stars"]');
+    assert.equal(await count('#grid .tile'), 1);
+    const [download] = await Promise.all([page.waitForEvent('download'), click('#data')]);
+    const [film] = JSON.parse(require('node:fs').readFileSync(await download.path(), 'utf8'));
+    assert.equal(film.uid, 'JP089');
+    assert.equal(film.library, '');
+    assert.equal(film.timeline, timeline + '#JP089');
+    await page.goto('about:blank');
+    await page.goto(timeline + '#JP089');
+    assert.equal(await page.textContent('#panel .hero h3'), 'チーム友達（東海 Remix）');
+    await click('#close');
+    await page.waitForSelector('#stage .located');
+    await click('#world');
+    await click('#jpGo');
+    assert.equal(await count('#grid .tile'), 100);
     await page.setViewportSize({ width: 390, height: 844 });
+    await fits();
+    await click('#japanAll');
+    await fits();
+    await click('#world');
+    await fits();
     for (const [route, key] of [['71/2','71.2'], ['325/1','325'], ['818/1','818']]) {
       await page.goto(library + '#' + route);
       const work = '#work-' + route.split('/')[1];
@@ -74,7 +151,7 @@ const timeline = new URL('timeline.html', library).href;
     assert.equal(await count('#stage .located'), 1);
     await fits();
     assert.deepEqual(errors, []);
-    console.log('film timeline: 15 branches, 42 milestones, all 797 plots, filters and mobile round trips passed');
+    console.log('film timeline: 15 branches, 46 milestones, all 897 plots including 100 Japan films, filters and mobile round trips passed');
   } finally {
     await browser.close();
   }

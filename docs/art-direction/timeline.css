@@ -1295,3 +1295,56 @@ body:has(dialog[open]) {
     transition: none;
   }
 }
+
+/* The Japan filter shares its color with Japan's global branch. */
+#jpGo {
+  flex: none;
+  font-weight: 700;
+  color: #ffacb7;
+  white-space: nowrap;
+}
+#jpGo b {
+  font: bold 12px var(--mono);
+}
+#japanBar, #japanBar > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#japanBar {
+  padding: 10px 0;
+  font-size: 13px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--edge);
+}
+#japanBar strong {
+  margin-right: auto;
+  color: #ffacb7;
+  font-size: 16px;
+}
+#japanBar button {
+  border: 1px solid var(--edge);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+#japanBar button[aria-pressed='true'] {
+  background: #ffacb7;
+  color: #13160f;
+}
+#japanBar button:hover {
+  border-color: #ffacb7;
+}
+@media (max-width: 600px) {
+  #filters button { grid-column: span 2; }
+  #filters #more { text-align: center; }
+  #japanBar { font-size: 12px; }
+  #japanBar > div { width: 100%; gap: 5px; }
+  #japanBar button { flex: 1; min-height: 32px; padding: 4px 0; }
+  #japanBar strong { font-size: 14px; }
+}
+@media (max-width: 600px) {
+  #filters #jpGo[hidden] ~ button { grid-column: span 3; }
+  #filters #jpGo[hidden] ~ #more { text-align: left; }
+  #japanBar strong { display: none; }
+  #japanBar button { font-size: clamp(11px, 3vw, 12px); }
+}

@@ -8,13 +8,14 @@
     <meta name="referrer" content="no-referrer" />
     <meta
       name="description"
-      content="1973年のブロンクスから2026年まで、ヒップホップの歴史を地域で枝分かれする年表でたどる。797作品のMVと42の節目を、監督、地域、年代で探せます。"
+      content="1973年のブロンクスから2026年まで、ヒップホップの歴史を地域で枝分かれする年表でたどる。897作品と46の節目を、監督、地域、年代で探せます。"
     />
     <link rel="icon" href="mark.svg" />
-    <link rel="stylesheet" href="timeline.css?v=7" />
+    <link rel="stylesheet" href="timeline.css?v=8" />
     <script defer src="collection.js?v=7"></script>
     <script defer src="timeline-data.js?v=7"></script>
-    <script defer src="timeline.js?v=7"></script>
+    <script defer src="timeline-japan.js?v=8"></script>
+    <script defer src="timeline.js?v=8"></script>
   </head>
   <body>
     <header>
@@ -28,7 +29,7 @@
       </div>
       <div class="mast">
         <h1>HIP HOP <span>TIMELINE</span></h1>
-        <div class="period">1973 <i></i> 2026</div>
+        <div class="period"><span id="fromYear">1973</span> <i></i> 2026</div>
         <nav aria-label="表示方法">
           <button data-mode="tree" aria-pressed="true">地域ツリー</button
           ><button data-mode="history">年表</button><button data-mode="wall">作品一覧</button
@@ -46,9 +47,10 @@
           ><input id="q" type="search" aria-label="検索" placeholder="作品・アーティスト・監督・都市・番号"
         /></label>
         <select id="collection" aria-label="収録範囲">
-          <option value="">全797作品</option>
-          <option value="new">追加 500作品</option>
-          <option value="old">既存 297作品</option>
+          <option value="">全897作品</option>
+          <option value="jp">日本編 100</option>
+          <option value="new">第7集 500</option>
+          <option value="old">第1〜6集 297</option>
         </select>
         <select id="region" aria-label="地域">
           <option value="">全地域</option>
@@ -56,25 +58,34 @@
         <select id="decade" aria-label="年代">
           <option value="">全年代</option>
         </select>
+        <button id="jpGo">日本編 <b>+100</b></button>
         <button id="more" aria-expanded="false">詳細条件 ＋</button><button id="clear">リセット</button>
         <div id="extra" hidden>
-          <select id="subject" aria-label="追加分の切り口">
-            <option value="">追加分の切り口</option>
+          <select id="subject" aria-label="第7集の切り口">
+            <option value="">第7集の切り口</option>
           </select>
-          <select id="proof" aria-label="追加分の評価">
-            <option value="">追加分の評価</option>
+          <select id="proof" aria-label="第7集の評価">
+            <option value="">第7集の評価</option>
           </select>
-          <select id="span5" aria-label="追加分の番号">
-            <option value="">追加分の番号</option>
+          <select id="span5" aria-label="第7集の番号">
+            <option value="">第7集の番号</option>
           </select>
-          <span>この3条件は追加500作品が対象です。</span>
+          <span>この3条件は第7集の500作品が対象です。</span>
         </div>
       </section>
+      <div id="japanBar" hidden>
+        <strong>日本のヒップホップ</strong>
+        <div role="group" aria-label="日本編の表示範囲">
+          <button id="japanAll">国内全115本</button>
+          <button id="japanOnly">新着100本</button>
+          <button id="world">世界に戻る ↗</button>
+        </div>
+      </div>
       <section id="map">
         <div class="maphead">
           <div class="key">
             <span class="symbol">◆</span> 歴史 <b id="hc"></b><span class="symbol">●</span> MV <b id="mc"></b
-            ><small>丸の数字は同じ年・地域の作品数</small>
+            ><small>数字は同じ年・地域の作品数</small>
           </div>
           <div class="zoom">
             <button data-z="0">全景</button><button data-z="1">拡大</button><button data-z="2">1作ずつ</button
@@ -104,7 +115,7 @@
             <select id="sort" aria-label="並べ替え">
               <option value="chrono">古い順</option>
               <option value="latest">新しい順</option>
-              <option value="num">方向番号順</option>
+              <option value="num">収録番号順</option>
               <option value="makers">監督名順</option></select
             ><button id="export">CSV ↓</button><button id="data">JSON ↓</button>
           </div>
@@ -131,7 +142,7 @@
       ><div class="article text">
         <h2>地域と映像を同じ時間軸で読む</h2>
         <p>
-          左端は1973年のブロンクスです。一本の線から各地域へ枝を伸ばし、歴史の節目を◆、収録作品を丸と画像で配置しました。年は等間隔です。「1作ずつ」で全作品が個別の画像に展開します。
+          世界の左端は1973年のブロンクス、日本編は1983年の『ワイルド・スタイル』日本公開です。一本の線から各地域へ枝を伸ばし、歴史の節目を◆、収録作品を丸と画像で配置しました。年は等間隔です。「1作ずつ」で全作品が個別の画像に展開します。
         </p>
         <h3>枝の起点と地域</h3>
         <p>
@@ -142,12 +153,18 @@
         </p>
         <h3>収録した映像</h3>
         <p>
+          日本編のJP001〜JP100はタイムラインに追加した100本です。作品の発表当時の資料を優先し、古いMVで公開年を特定できない場合は楽曲の初出年に置きました。再掲載された年とは異なる場合があります。確認できた監督だけを表示します。
+        </p>
+        <p>
+          国内の枝は主な活動地や出身地をもとに整理しています。「全国・広域」には複数の地域にまたがる共作や全国的な出来事をまとめました。「関東ほか」は東京都を除く関東です。地域名を選ぶと、その地域に絞り込めます。
+        </p>
+        <p>
           第1〜6集の71〜318は248方向・297作品。319〜818は第7集で追加した500方向・500作品です。番号は演出の識別子で、制作順ではありません。複数の作品がある方向は枝番号で区別しています。MVは収録資料の公開年を優先し、一部は記事掲載年を使用。画像は作品を識別するための掲載スチルや動画サムネイルで、解説にある瞬間とは異なる場合があります。
         </p>
         <p>
           ヒップホップのMV監督、ラッパーの共作や関連する短編・ライブ映像も含みます。英国の専門誌と映像賞を多く参照しており、地域ごとの点数は本調査の収録数です。世界の制作数や影響力の順位は読み取れません。
         </p>
-        <h3>追加分の読み方</h3>
+        <h3>第7集の読み方</h3>
         <p>
           演出名は作品の中で起こることに付けた名前です。一般化したジャンル名や技術名を避けて、場所・人物・時間の組み合わせを抽出しました。第1〜6集と似たモチーフは比較先のカードと見比べてください。
         </p>
@@ -158,10 +175,10 @@
         </p>
         <h3>使い方と出典</h3>
         <p>
-          年代・地域・出演者・監督で検索できます。作品の詳細からライブラリの同じ作品を直接開けます。監督名を選ぶと、同じ監督の作品を地域をまたいで追えます。★はこのブラウザ内の選択です。CSVとJSONは表示中の作品情報・出典URLを保存します。画像は書き出しません。
+          年代・地域・出演者・監督で検索できます。第1〜7集の作品は詳細からライブラリの同じ作品を開けます。監督名を選ぶと、同じ監督の作品を地域をまたいで追えます。★はこのブラウザ内の選択です。CSVとJSONは表示中の作品情報・出典URLを保存します。画像は書き出しません。
         </p>
         <p>
-          図版は調査・比較のために縮小して収録しました。作品ごとに画像出典・映像または別資料・評価の出典を、年表の各項目には歴史資料を添えました。外部の再生には通信が必要で、公開停止や地域制限のある場合があります。作品には暴力描写や強い言葉、点滅を含むものがあります。自動再生は行いません。
+          図版は調査・比較のために縮小して収録しました。作品ごとに画像出典・映像または別資料・作品情報の出典を、年表の各項目には歴史資料を添えました。外部の再生には通信が必要で、公開停止や地域制限のある場合があります。作品には暴力描写や強い言葉、点滅を含むものがあります。自動再生は行いません。
         </p>
       </div></template
     >

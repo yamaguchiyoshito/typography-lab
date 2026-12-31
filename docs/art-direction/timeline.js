@@ -2,8 +2,13 @@
 
 // Join timeline metadata to the same works, art direction descriptions,
 // references and local image files used by the main library.
-const regs = timelineRegions,
-  milestones = timelineMilestones;
+const regs = { ...timelineRegions, ...japanAreas };
+const areaKeys = Object.keys(japanAreas);
+const inJapan = r => r === 'JP' || areaKeys.includes(r);
+const branch = w => w.area || w.r;
+// Retain the original history links even when earlier events are inserted.
+const historyKeys = [...timelineMilestones, ...japanMilestones];
+const milestones = [...historyKeys].sort((a, b) => a.year - b.year);
 const directionsById = new Map(filmDirections.map((d) => [d.id, d]));
 const items = filmDirections.flatMap((d) =>
   d.works
@@ -16,8 +21,10 @@ const items = filmDirections.flatMap((d) =>
       const frame = w.frames[0];
       return {
         id: d.id,
+        set: added ? 'new' : 'old',
         uid,
         r,
+        area: japanLibraryAreas[uid],
         place: city,
         title: d.title,
         group: d.group,
@@ -42,6 +49,17 @@ const items = filmDirections.flatMap((d) =>
     })
     .filter(Boolean)
 );
+for (const film of japanFilms) {
+  items.push({
+    ...film,
+    id: film.uid,
+    r: 'JP',
+    set: 'jp',
+    group: japanAreas[film.area][0],
+    basis: '作品背景',
+    image: 'images/jp/' + film.uid + '.webp'
+  });
+}
 
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)],
@@ -66,19 +84,23 @@ const cover = [325, 396, 324, 405, 489, 526, 454, 596, 402, 799],
 const idx = new Map(
   items.map((w) => [
     w.uid,
-    norm([w.artist, w.work, w.dir, w.year, w.place, reg(w.r), w.group, w.title, w.idea, w.proof].join(' '))
+    norm([w.artist, w.work, w.dir, w.year, w.place, reg(w.r), w.area && reg(w.area), w.group, w.title, w.idea, w.proof].join(' '))
   ])
 );
-const keys = Object.keys(regs),
+const keys = Object.keys(timelineRegions),
   opt = (s, a, b) => $(s).add(new Option(b, a));
 keys.forEach((r) => opt('#region', r, reg(r)));
+const localOptions = document.createElement('optgroup');
+localOptions.label = '日本のエリア';
+for (const key of areaKeys) localOptions.append(new Option(reg(key), key));
+$('#region').append(localOptions);
 for (let n = 1970; n <= 2020; n += 10) {
   opt('#decade', n, n + '年代');
   opt('#jump', Math.max(1973, n), n + '年代');
 }
 opt('#jump', 2026, '2026年');
 for (let i = 319; i < 819; i += 100) opt('#span5', i, i + '–' + (i + 99));
-for (const s of [...new Set(items.filter((w) => w.id > 318).map((w) => w.group))].sort((a, b) =>
+for (const s of [...new Set(items.filter((w) => w.set === 'new').map((w) => w.group))].sort((a, b) =>
   a.localeCompare(b, 'ja')
 ))
   opt('#subject', s, s);
@@ -116,9 +138,10 @@ const img = (w, more = '') =>
 const fav = (w) =>
   `<button class="fav" data-fav="${w.uid}" aria-label="選択に加える" aria-pressed="${stars.has(w.uid)}">${stars.has(w.uid) ? '★' : '☆'}</button>`;
 const filmname = (w) => w.artist + ' — ' + w.work;
-const note = (w) => (w.id < 319 ? '既存' : '追加');
+const note = (w) => (w.set === 'jp' ? '日本編' : w.set === 'old' ? '第1〜6集' : '第7集');
+const scene = w => inJapan(pick('#region')) && w.area ? reg(w.area) : reg(w.r);
 const tile = (w) =>
-  `<article class="tile" style="--c:${col(w.r)}"><button data-open="${w.uid}"><div class="still">${img(w, 'loading="lazy" decoding="async"')}<span class="tag">${w.uid}</span></div><div class="caption">${w.year}　/　${esc(w.place)}　·　${note(w)}</div><h3>${esc(w.title)}</h3><p>${esc(filmname(w))}</p><p class="by">監督　${esc(w.dir)}</p></button>${fav(w)}</article>`;
+  `<article class="tile" style="--c:${col(w.r)}"><button data-open="${w.uid}"><div class="still">${img(w, 'loading="lazy" decoding="async"')}<span class="tag">${w.uid}</span></div><div class="caption">${w.year}　/　${esc(w.place)}　·　${note(w)}</div><h3>${esc(w.title)}</h3><p>${esc(filmname(w))}</p>${w.dir ? `<p class="by">監督　${esc(w.dir)}</p>` : ''}</button>${fav(w)}</article>`;
 const cards = (a) => a.map(tile).join('');
 function link(url, label) {
   return /^https:\/\//.test(url || '')
@@ -146,7 +169,8 @@ function extra(show) {
   $('#more').setAttribute('aria-expanded', show);
   $('#more').textContent = show ? '詳細条件 −' : '詳細条件 ＋';
 }
-const chronology = (a, b) => a.year - b.year || a.id - b.id || a.uid.localeCompare(b.uid),
+const serial = (a, b) => a.uid.localeCompare(b.uid, 'en', { numeric: true }),
+  chronology = (a, b) => a.year - b.year || serial(a, b),
   dec = (y) => !pick('#decade') || Math.floor(y / 10) * 10 == pick('#decade');
 // Keep filters identical for the chart, film list and exported results.
 function draw() {
@@ -159,24 +183,34 @@ function draw() {
     b = pick('#proof'),
     s = Number(pick('#span5')),
     sort = pick('#sort');
-  const inReg = (k) => !r || r === k,
+  const japan = inJapan(r),
+    inReg = w => !r || r === w.r || r === w.area,
     dim = g || b || s;
   for (const v of $$('#filters select')) v.classList.toggle('on', !!v.value);
   $('#more').classList.toggle('on', !!dim);
+  $('#japanBar').hidden = !japan;
+  $('#jpGo').hidden = japan;
+  $('#fromYear').textContent = japan ? '1983' : '1973';
+  $('#jump').options[1].hidden = $('#decade').options[1].hidden = japan;
+  $('.quick [data-to="1973"]').hidden = japan;
+  const early = $('.quick button:nth-of-type(2)');
+  early.dataset.to = early.textContent = japan ? '1983' : '1984';
+  $('#japanAll').setAttribute('aria-pressed', r === 'JP' && !c);
+  $('#japanOnly').setAttribute('aria-pressed', r === 'JP' && c === 'jp');
   const test = (w) =>
     director
       ? w.dir.split(' / ').some((d) => norm(d) === norm(director))
       : terms.every((z) =>
-          /^#?\d{2,3}(\.\d)?$/.test(z)
-            ? [w.uid, String(w.id)].includes(z.replace('#', ''))
+          /^#?(?:JP\d{3}|\d{2,3}(\.\d)?)$/i.test(z)
+            ? [w.uid, String(w.id)].includes(z.replace('#', '').toUpperCase())
             : idx.get(w.uid).includes(norm(z))
         );
   const filtered = items.filter(
     (w) =>
-      inReg(w.r) &&
+      inReg(w) &&
       dec(w.year) &&
-      (!c || (c === 'new') === w.id > 318) &&
-      (!dim || w.id > 318) &&
+      (!c || c === w.set) &&
+      (!dim || w.set === 'new') &&
       (!g || g === w.group) &&
       (!b || b === w.basis) &&
       (!s || (w.id >= s && w.id < s + 100)) &&
@@ -189,14 +223,14 @@ function draw() {
       {
         chrono: chronology,
         latest: (a, b) => chronology(b, a),
-        num: (a, b) => a.id - b.id || a.uid.localeCompare(b.uid),
+        num: serial,
         makers: (a, b) => a.dir.localeCompare(b.dir, 'en') || chronology(a, b)
       }[sort]
     );
   evs = milestones.filter(
     (e) =>
       dec(e.year) &&
-      inReg(e.r) &&
+      (japan ? e.r === 'JP' : inReg(e)) &&
       terms.every(
         (z) =>
           norm(e.year + reg(e.r) + e.title + e.desc).includes(norm(z)) || (e.related && test(get(e.related)))
@@ -214,8 +248,9 @@ function draw() {
     mode === 'stars' && !stars.size
       ? '作品カードの☆で、ここに見返したい作品を集められます。'
       : 'この条件の作品はありません。検索語や絞り込みを変更してください。';
+  const historyList = japan ? milestones.filter(e => e.r === 'JP') : milestones;
   let heading = hist
-    ? 'ヒップホップの歩み　' + milestones.length + 'の節目'
+    ? (japan ? '日本のヒップホップ　' : 'ヒップホップの歩み　') + historyList.length + 'の節目'
     : (mode === 'stars' ? '選んだ作品' : r ? reg(r) : '作品一覧') + '　' + visible.length + '作品';
   flow = visible;
   if (mode === 'tree' && !active && sort === 'chrono') {
@@ -231,8 +266,8 @@ function draw() {
   } else $('#sort').options[0].text = '古い順';
   $('#heading').textContent = heading;
   $('#export').disabled = $('#data').disabled = !visible.length;
-  if (!dlg.open && location.hash === '#319-818' && c !== 'new') routeHash('');
-  $('#grid').innerHTML = hist ? milestones.map(entry).join('') : cards(flow);
+  if (!dlg.open && /^#(japan|319-818)/.test(location.hash)) routeHash('');
+  $('#grid').innerHTML = hist ? historyList.map(entry).join('') : cards(flow);
   reflectStars();
 }
 function moveTo(y, smooth = false) {
@@ -245,17 +280,22 @@ const st = (x, y) => `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px`;
 // Each slot is one region in one year. Film view expands these slots
 // vertically, retaining a single year scale across all branches.
 function renderMap() {
-  const left = parseInt(getComputedStyle(stage).getPropertyValue('--l')),
+  const selected = pick('#region'),
+    japan = inJapan(selected),
+    lane = japan ? branch : w => w.r,
+    first = japan ? 1983 : 1973,
+    yearsWide = 2026 - first,
+    left = parseInt(getComputedStyle(stage).getPropertyValue('--l')),
     ww = view.clientWidth,
-    base = (ww - left - 52) / 53,
+    base = (ww - left - 52) / yearsWide,
     unit =
       zoom === 0
-        ? Math.max(ww < 780 ? 22 : 16.7, base)
+        ? Math.max(ww < 780 ? 22 : japan ? 19.5 : 16.7, base)
         : zoom === 1
           ? Math.max(base * 2, 57)
           : Math.max(168, base * 5),
-    wide = Math.ceil(unit * 53 + left + (zoom === 2 ? 190 : 52)),
-    x = (y) => left + (zoom === 2 ? 95 : 26) + (y - 1973) * unit,
+    wide = Math.ceil(unit * yearsWide + left + (zoom === 2 ? 190 : 52)),
+    x = (y) => left + (zoom === 2 ? 95 : 26) + (y - first) * unit,
     prevLayout = layout;
   layout = { left, unit, x };
   buckets = [];
@@ -265,37 +305,36 @@ function renderMap() {
     ruler = '',
     lanes = '',
     guides = '';
-  const selected = pick('#region'),
-    branches = selected ? [selected] : keys,
+  const branches = selected === 'JP' ? areaKeys : selected ? [selected] : keys,
     one = branches.length === 1,
     film = zoom === 2;
   const group = {};
-  for (const w of visible) (group[w.r + '-' + w.year] ??= []).push(w);
+  for (const w of visible) (group[lane(w) + '-' + w.year] ??= []).push(w);
   const baseRow = one
     ? 110
     : zoom === 0
-      ? Math.max(34, Math.min(47, Math.floor((window.innerHeight - 282) / keys.length)))
+      ? Math.max(japan ? 62 : 34, Math.min(japan ? 67 : 47, Math.floor((window.innerHeight - 282) / branches.length)))
       : 61;
   let yOffset = 31;
   const rows = [];
   for (const r of branches) {
     let count = 0,
       m = 0,
-      has = evs.filter((e) => e.r === r);
-    for (let j = 1973; j <= 2026; j++) {
+      has = evs.filter(e => japan ? (one || r === 'JPM') : e.r === r);
+    for (let j = first; j <= 2026; j++) {
       let k = group[r + '-' + j]?.length || 0;
       count += k;
       m = Math.max(m, k);
     }
     const h = film ? Math.max(80, Math.ceil(m / 2) * 77 + 49) : baseRow;
-    rows.push({ r, h, y: yOffset + (film ? 24 : Math.floor(h / 2) + 2), count, has, off: yOffset });
+    rows.push({ r, h, y: yOffset + (film ? 24 : Math.floor(h / 2) + (japan ? 0 : 2)), count, has, off: yOffset });
     yOffset += h;
   }
   const H = yOffset + 3,
     startY = rows[0].y;
-  for (let y = 1973; y <= 2026; y++) {
-    let major = y % 5 === 0 || y === 1973 || y === 2026;
-    if ((unit >= 46 || major) && !(y === 2025 && unit < 42) && !(y === 1975 && unit < 19)) {
+  for (let y = first; y <= 2026; y++) {
+    let major = y % 5 === 0 || y === first || y === 2026;
+    if ((unit >= 46 || major) && !(y === 2025 && unit < 42) && !(y === first + 2 && unit < 19)) {
       ruler += `<span class="year ${major ? 'big' : ''}" style="left:${x(y)}px">${y}</span>`;
     }
     guides += `<path stroke="${major ? '#343b35' : '#ffffff09'}" stroke-width="1" stroke-dasharray="${major ? '2 4' : '1 8'}" d="M${x(y)} 31 V${H}"/>`;
@@ -304,20 +343,20 @@ function renderMap() {
     const { r, h, y, count, has, off } = o,
       c = col(r),
       start = Math.min(
-        ...milestones.filter((e) => e.r === r).map((e) => e.year),
-        ...items.filter((w) => w.r === r).map((w) => w.year)
+        ...milestones.filter(e => japan ? (one || r === 'JPM') && e.r === 'JP' : e.r === r).map(e => e.year),
+        ...items.filter(w => lane(w) === r).map(w => w.year)
       ),
-      originX = x(1973),
+      originX = x(first),
       endX = x(start);
     labels += `<button data-r="${r}" class="rbtn" style="--c:${c};top:${y - 31}px" title="${reg(r)}　${count}作品">${regs[r][1]}<b>${count}</b></button>`;
     lanes += `<div class="lane" data-line="${r}" style="--c:${c};top:${off}px;height:${h}px"></div>`;
     let begin =
       one || index === 0
         ? 'M' + (one ? endX : originX) + ' ' + y
-        : `M${originX} ${startY} C${originX + unit * 6} ${startY} ${originX + unit * 0.75} ${y} ${Math.min(endX, x(1983))} ${y} H${endX}`;
+        : `M${originX} ${startY} C${originX + unit * 6} ${startY} ${originX + unit * 0.75} ${y} ${Math.min(endX, x(first + 10))} ${y} H${endX}`;
     paths += `<path data-track="${r}" d="${begin} H${x(2026) + (film ? 62 : 17)}" stroke="${c}" opacity="${count || has.length ? 0.64 : 0.14}" stroke-width="1.45"/>`;
     const busy = [],
-      years = Array.from({ length: 54 }, (_, i) => i + 1973);
+      years = Array.from({ length: yearsWide + 1 }, (_, i) => i + first);
     for (const yr of years) {
       let a = group[r + '-' + yr];
       if (!a) continue;
@@ -331,9 +370,14 @@ function renderMap() {
         .filter((t) => t !== yr && (group[r + '-' + t] || has.some((e) => e.year === t)))
         .map((t) => Math.abs(t - yr) * unit);
       const dist = Math.min(...ed, 2 * (px - left - 4), 2 * (wide - px - 4));
-      const wi = Math.min(zoom === 0 ? 48 : 80, dist - 7),
+      // Alternate adjacent years above and below the line in dense Japanese scenes.
+      // Keep the exact x coordinate and reserve the top row for history labels.
+      const stagger = japan && !zoom && !has.length && dist < 37;
+      const wi = stagger ? Math.min(41, 2 * unit - 7) : Math.min(zoom === 0 ? 48 : 80, dist - 7),
         hi = Math.min(h - 8, wi * 0.59),
-        photo = !film && wi >= 30 && !ev;
+        photo = !film && wi >= 30 && !ev,
+        offset = stagger ? (yr % 2 ? -15 : 15) : ev ? 6 : 0;
+      if (stagger) paths += `<path d="M${px} ${y} v${offset}" stroke="${c}" stroke-width="1"/>`;
       busy.push([px - (photo ? wi : d) / 2 - 3, px + (photo ? wi : d) / 2 + 3]);
       if (film) {
         paths += `<path d="M${px} ${y} V${y + Math.ceil(n / 2) * 77}" stroke="${c}" stroke-width="1" opacity=".6"/>`;
@@ -344,7 +388,7 @@ function renderMap() {
         });
       }
       const title = yr + ' ' + reg(r) + ' ' + (n === 1 ? filmname(a[0]) : n + '作品');
-      things += `<button class="node ${photo ? 'pic' : n === 1 ? 'solo' : ''}" style="${st(px, y + (ev ? 6 : 0))};--c:${c};--d:${d}px;--wi:${wi}px;--hi:${hi}px" data-b="${j}" data-region="${r}" data-n="${n}" aria-label="${esc(title)}">${photo ? img(a[0], 'loading="lazy"') : ''}${n > 1 ? (photo ? '<strong>' + n + '</strong>' : n) : ''}</button>`;
+      things += `<button class="node ${photo ? 'pic' : n === 1 ? 'solo' : ''}" style="${st(px, y + offset)};--c:${c};--d:${d}px;--wi:${wi}px;--hi:${hi}px" data-b="${j}" data-region="${r}" data-n="${n}" aria-label="${esc(title)}">${photo ? img(a[0], 'loading="lazy"') : ''}${n > 1 ? (photo ? '<strong>' + n + '</strong>' : n) : ''}</button>`;
     }
     has.forEach((e) => busy.push([x(e.year) - 8, x(e.year) + 8]));
     for (const e of has) {
@@ -371,6 +415,7 @@ function renderMap() {
         continue;
       }
       let pos = right ? xx + 11 : xx - actual - 11;
+      if (japan && ww < 600 && e.year === 1983) continue;
       if (!one && pos < originX + unit * 5.3 && index > 0) continue;
       busy.push([pos - 5, pos + actual + 4]);
       things += `<button class="hlabel ${e.year === 1973 ? 'root' : ''}" ${a} style="--c:${c};${st(pos, y - 1)}">${full ? '<b>' + e.year + '</b>' : ''}${esc(label)}</button>`;
@@ -378,7 +423,7 @@ function renderMap() {
   }
   stage.style.width = wide + 'px';
   stage.style.height = H + 'px';
-  stage.innerHTML = `<div class="axis"><div class="corner">REGION　/　MV</div>${ruler}</div><div class="labels" style="height:${H - 31}px">${labels}</div>${lanes}<svg class="lines" width="${wide}" height="${H}" fill="none" aria-hidden="true">${guides}${paths}</svg>${things}`;
+  stage.innerHTML = `<div class="axis"><div class="corner">${japan ? 'JAPAN' : 'REGION'}　/　MV</div>${ruler}</div><div class="labels" style="height:${H - 31}px">${labels}</div>${lanes}<svg class="lines" width="${wide}" height="${H}" fill="none" aria-hidden="true">${guides}${paths}</svg>${things}`;
   $('#hc').textContent = evs.length;
   $('#mc').textContent = visible.length;
   $('#hint').textContent = film
@@ -405,7 +450,10 @@ function showDialog(heading, txt, nav = false) {
   reflectStars(dlg);
 }
 function routeHash(s) {
-  if (!s && pick('#collection') === 'new') s = '319-818';
+  if (!s && inJapan(pick('#region'))) {
+    s = pick('#collection') === 'jp' ? 'japan-100' : 'japan';
+    if (areaKeys.includes(pick('#region'))) s += '-' + pick('#region');
+  } else if (!s && pick('#collection') === 'new') s = '319-818';
   try {
     history.replaceState(null, '', location.pathname + location.search + (s ? '#' + s : ''));
   } catch {}
@@ -425,7 +473,7 @@ function openGroup(j) {
   routeHash('');
   const w = list[0];
   showDialog(
-    w.year + '　/　' + reg(w.r) + '　·　' + list.length + '作品',
+    w.year + '　/　' + scene(w) + '　·　' + list.length + '作品',
     `<div class="cards">${cards(list)}</div>`
   );
 }
@@ -433,9 +481,9 @@ function openHistory(i) {
   const ev = milestones[i];
   if (!ev) return;
   opened = 'event';
-  contextArr = milestones;
-  current = i;
-  routeHash('history-' + i);
+  contextArr = inJapan(pick('#region')) && ev.r === 'JP' ? milestones.filter(e => e.r === 'JP') : milestones;
+  current = contextArr.indexOf(ev);
+  routeHash('history-' + historyKeys.indexOf(ev));
   const nearby = items
     .filter((w) => w.r === ev.r && w.uid !== ev.related)
     .sort((a, b) => Math.abs(a.year - ev.year) - Math.abs(b.year - ev.year) || chronology(a, b));
@@ -457,16 +505,16 @@ function openMovie(w, sequence) {
     ? `<div class="compare"><small>既存の方向と比較　/　${w.near}</small><button data-open="${earlier.uid}" class="comp">${img(earlier)}<span>${esc(earlier.title)}<small>${esc(earlier.principle)}</small></span></button></div>`
     : '';
   const crew = w.dir
-    .split(' / ')
+    .split(' / ').filter(Boolean)
     .map((d) => `<button class="maker" data-maker="${esc(d)}">${esc(d)} ↗</button>`)
     .join('　');
   const back = typeof origin === 'number' ? `<button data-b="${origin}">年・地域の一覧に戻る</button>` : '';
   const credits =
-    `<a class="library-link" href="${w.live}">ライブラリで見る →</a>` +
+    (w.live ? `<a class="library-link" href="${w.live}">ライブラリで見る →</a>` : '') +
     link(w.backup, '別資料') +
     link(w.video, w.backup ? '元の映像リンク' : '作品を見る') +
-    link(w.url, w.id < 319 ? '評価出典' : w.url?.includes('complex.com') ? '選出記事' : '作品記事') +
-    link(w.more, w.id > 318 ? '受賞・候補の資料' : '関連資料') +
+    link(w.url, w.set === 'jp' ? '作品資料' : w.set === 'old' ? '評価出典' : w.url?.includes('complex.com') ? '選出記事' : '作品記事') +
+    link(w.more, w.set === 'new' ? '受賞・候補の資料' : '関連資料') +
     link(w.imageSource, '画像出典');
   const related = items.filter((v) => v.id === w.id && v !== w);
   const ret =
@@ -478,14 +526,14 @@ function openMovie(w, sequence) {
     : '';
   showDialog(
     note(w) + ' ' + w.uid + '　/　' + w.year + '　' + regs[w.r][1],
-    `<div class="article film" style="--c:${col(w.r)}"><div class="hero">${img(w)}<h3>${esc(w.work)}</h3><p>${esc(w.artist)}</p><div style="margin-top:7px"><small>監督　</small>${crew}<div><small>監督名でほかの作品を探す</small></div></div><div class="links">${credits}</div>${w.backup ? '<p class="linknote">元の映像の公開状態を確認できないため、別資料も併記しています。</p>' : ''}</div><div class="details"><div class="filmhead"><span>${esc(w.group)}　/　${esc(w.place)}</span>${fav(w)}</div><h2>${esc(w.title)}</h2><p>${esc(w.idea)}</p><p class="source"><b>${esc(w.basis)}</b>${esc(w.proof)}</p>${comp}${also}<div class="links"><button data-scene="${w.r}" data-year="${w.year}">${reg(w.r)}の枝へ</button>${ret}${back}</div></div></div>`,
+    `<div class="article film" style="--c:${col(w.r)}"><div class="hero">${img(w)}<h3>${esc(w.work)}</h3><p>${esc(w.artist)}</p>${crew ? `<div style="margin-top:7px"><small>監督　</small>${crew}<div><small>監督名でほかの作品を探す</small></div></div>` : ''}<div class="links">${credits}</div>${w.backup ? '<p class="linknote">元の映像の公開状態を確認できないため、別資料も併記しています。</p>' : ''}</div><div class="details"><div class="filmhead"><span>${esc(w.group)}　/　${esc(w.place)}</span>${fav(w)}</div><h2>${esc(w.title)}</h2><p>${esc(w.idea)}</p><p class="source"><b>${esc(w.basis)}</b>${esc(w.proof)}</p>${comp}${also}<div class="links"><button data-scene="${w.r}" data-year="${w.year}">${reg(w.r)}の枝へ</button>${ret}${back}</div></div></div>`,
     contextArr.length > 1
   );
 }
 function step(n) {
   let i = current + n;
   if (i < 0 || i >= contextArr.length) return;
-  if (opened === 'event') openHistory(i);
+  if (opened === 'event') openHistory(milestones.indexOf(contextArr[i]));
   else if (opened === 'film') openMovie(contextArr[i], contextArr);
 }
 function hideTip() {
@@ -525,6 +573,7 @@ function follow(r, y) {
   if (dlg.open) dlg.close();
   clearFilters();
   $('#region').value = r;
+  routeHash('');
   selectMode('tree');
   view.scrollTop = 0;
   moveTo(y || Math.min(...visible.map((w) => w.year), ...evs.map((e) => e.year)));
@@ -540,20 +589,41 @@ function locateFilm(w) {
   moveTo(w.year);
   node.scrollIntoView({block: 'nearest', inline: 'nearest'});
 }
+function showJapan(onlyNew, area) {
+  clearFilters();
+  $('#region').value = areaKeys.includes(area) ? area : 'JP';
+  if (onlyNew) $('#collection').value = 'jp';
+  zoom = 0;
+  selectMode('tree');
+  routeHash('');
+  view.scrollTop = 0;
+  if (area) moveTo(visible[0]?.year || 1993);
+  else view.scrollLeft = Math.max(0, layout.x(1990) - layout.left - 21);
+}
 function applyRoute() {
   const hash = location.hash.slice(1);
   // Accept both the shared timeline key (#71.2) and library key (#71/2).
-  const uid = hash.replace(/\/1$/, '').replace('/', '.');
+  const uid = hash.toUpperCase().replace(/\/1$/, '').replace('/', '.');
   if (get(uid)) {
+    if (get(uid).set === 'jp' && (!inJapan(pick('#region')) || !visible.includes(get(uid)))) {
+      clearFilters();
+      $('#region').value = 'JP';
+      selectMode('tree');
+    }
     if (mode === 'tree') locateFilm(get(uid));
     openMovie(get(uid), visible);
     return;
   }
   if (/^history-\d+$/.test(hash)) {
-    openHistory(Number(hash.slice(8)));
+    openHistory(milestones.indexOf(historyKeys[Number(hash.slice(8))]));
     return;
   }
   if (dlg.open) dlg.close();
+  const japanRoute = /^japan(-100)?(?:-(JP[A-Z]))?$/.exec(hash);
+  if (japanRoute) {
+    showJapan(!!japanRoute[1], japanRoute[2]);
+    return;
+  }
   if (hash === '319-818') {
     clearFilters();
     $('#collection').value = 'new';
@@ -570,6 +640,7 @@ function exportWorks(type) {
     collection: note(w),
     year: w.year,
     region: reg(w.r),
+    area: w.area ? reg(w.area) : '',
     place: w.place,
     artist: w.artist,
     work: w.work,
@@ -583,10 +654,11 @@ function exportWorks(type) {
     prior: w.prior || '',
     movie: w.video,
     alternate: w.backup || '',
-    source: w.url,
+    source: w.url || w.video,
     reference: w.more || '',
     image: w.imageSource,
-    library: new URL(w.live, location.href).href,
+    library: w.live ? new URL(w.live, location.href).href : '',
+    timeline: new URL('#' + w.uid, location.href).href,
     starred: stars.has(w.uid)
   }));
   if (!records.length) return;
@@ -682,15 +754,13 @@ document.addEventListener('click', (e) => {
     return;
   }
   if (d.r) {
-    if (pick('#region') === d.r) {
-      $('#region').value = '';
-      draw();
-    } else {
-      $('#region').value = d.r;
-      draw();
-      view.scrollTop = 0;
-      if (visible.length) moveTo(Math.min(...visible.map((w) => w.year)));
-    }
+    if (d.r === 'JP' && pick('#decade') === '1970') $('#decade').value = '';
+    const next = pick('#region') === d.r ? (areaKeys.includes(d.r) ? 'JP' : '') : d.r;
+    $('#region').value = next;
+    routeHash('');
+    draw();
+    view.scrollTop = 0;
+    if (visible.length) moveTo(Math.min(...visible.map(w => w.year)));
     return;
   }
   if ('ev' in d) {
@@ -709,6 +779,19 @@ document.addEventListener('click', (e) => {
   switch (el.id) {
     case 'more':
       extra($('#extra').hidden);
+      break;
+    case 'jpGo':
+    case 'japanOnly':
+      showJapan(true);
+      break;
+    case 'japanAll':
+      showJapan(false);
+      break;
+    case 'world':
+      clearFilters();
+      zoom = 0;
+      selectMode('tree');
+      view.scrollTo(0, 0);
       break;
     case 'clear':
       clearFilters();
@@ -762,7 +845,10 @@ for (const t of $$('#filters select,#sort'))
     if (t.id === 'collection' && t.value !== 'new')
       for (const k of ['#subject', '#proof', '#span5']) $(k).value = '';
     if (['subject', 'proof', 'span5'].includes(t.id) && t.value) $('#collection').value = 'new';
-    if (t.id === 'collection') routeHash('');
+    if (t.id === 'collection' && t.value === 'jp') $('#region').value = 'JP';
+    if (t.id === 'region' && !inJapan(t.value) && pick('#collection') === 'jp') $('#collection').value = '';
+    if (inJapan(pick('#region')) && pick('#decade') === '1970') $('#decade').value = '';
+    if (t.id === 'collection' || t.id === 'region') routeHash('');
     draw();
     view.scrollTop = 0;
     if (mode === 'tree' && t.id !== 'sort') {
@@ -820,7 +906,7 @@ window.addEventListener('resize', () => {
   }, 180);
 });
 window.addEventListener('hashchange', applyRoute);
-if (location.hash === '#319-818') applyRoute();
+if (location.hash === '#319-818' || /^#japan(-100)?(?:-JP[A-Z])?$/.test(location.hash)) applyRoute();
 else {
   draw();
   applyRoute();
