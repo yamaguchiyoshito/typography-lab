@@ -24,7 +24,8 @@ const colorKey=p=>p.ink+'|'+p.bg;
 function appendOption(select,value,name){let o=document.createElement('option');o.value=value;o.textContent=name;select.append(o)}
 for(let c of cats)appendOption($('category'),c,c+'（'+all.filter(e=>e.category===c).length+'）');
 const quick=[0,8,16,24,27,40].map(i=>palettes[i]),more=document.querySelector('.more-colors'),summary=more.querySelector('summary');
-const displayText=()=>$('textInput').value.trim()||'認識のかたち';
+const defaultGalleryText=$('textInput').defaultValue;
+const displayText=()=>$('textInput').value.trim()||defaultGalleryText;
 const displaySubtitle=()=>Array.from($('subtitleInput').value).slice(0,64).join('').trim();
 for(let p of quick){let btn=document.createElement('button');btn.type='button';btn.className='swatch';btn.style.backgroundColor=p.bg;btn.style.color=p.ink;btn.textContent='Aa';btn.dataset.color=colorKey(p);btn.title=p.name;btn.setAttribute('aria-label',p.name);btn.onclick=()=>setPalette(p);$('swatches').append(btn)}
 for(let [group,rows] of paletteGroups){
@@ -93,7 +94,7 @@ function restoreGalleryUrl(){
  if(gallerySilhouette.id!=='none'&&!row)figureSelect.add(new Option('共有された人物設定','legacy'));
  figureSelect.value=gallerySilhouette.id==='none'?'none':row?.[0]||'legacy';
  backgroundPicker.set(backgroundFromParams(p));$('formatPreset').value=formatFromParams(p).id;$('typographyPreset').value=validPreset(typographyPresets,p.get('typography'));$('layoutPreset').value=validPreset(layoutPresets,p.get('layout'));
- $('textInput').value=Array.from(p.get('text')??'認識のかたち').slice(0,32).join('');
+ $('textInput').value=Array.from(p.get('text')??defaultGalleryText).slice(0,32).join('');
  $('subtitleInput').value=Array.from(p.get('subtitle')??'').slice(0,64).join('');
  const color=(key,fallback)=>/^#[0-9a-f]{6}$/i.test(p.get(key)??'')?p.get(key).toLowerCase():fallback;
  const ink=color('ink',palettes[0].ink),bg=color('bg',palettes[0].bg);

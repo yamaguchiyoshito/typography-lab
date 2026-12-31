@@ -6,7 +6,7 @@
 - 実験室: https://yamaguchiyoshito.github.io/typography-lab/lab.html — パラメータ調整・全画面・PNG/GIF保存。旧 `index.html?tech=...` リンクは引き継ぎます。
 - 技法索引: https://yamaguchiyoshito.github.io/typography-lab/catalog.html — 別タブで全技法を全幅の実描画サムネイル・件数付きカテゴリ選択・横断タグ・キーワード・並び順で検索し、番号指定で実験室へ移動。
 - URL共有: 実験室の「URL コピー」（全画面時は下部リンクアイコン）で現在の技法・文字・2パラメータ・配色・書体・サイズ・太さ・速度・乱数シード・変換先・再生状態・時刻を共有。操作直後はアドレスバーも更新（ページ再読み込みなし）。
-- 組合せギャラリー: https://yamaguchiyoshito.github.io/typography-lab/explore.html — 文字列と配色を直接変更して実描画を見比べる（初期文字列：認識のかたち、1〜8列の列数選択）。全61配色を文字色・背景色の見本から選択。カテゴリ、無限スクロール、シャッフルで全1452技法を探索。選択内容をURLフラグメントで実験室へ引き継ぐ。
+- 組合せギャラリー: https://yamaguchiyoshito.github.io/typography-lab/explore.html — 文字列と配色を直接変更して実描画を見比べる（初期文字列：I told you 響くbeats K to da M、1〜8列の列数選択）。全61配色を文字色・背景色の見本から選択。カテゴリ、無限スクロール、シャッフルで全1452技法を探索。選択内容をURLフラグメントで実験室へ引き継ぐ。
 - 書体は標準35項目。端末の32プリセットと同梱の [UnifrakturMaguntia](docs/assets/fonts/UnifrakturMaguntia-OFL.txt)、[Dela Gothic One](docs/assets/fonts/DelaGothicOne-OFL.txt)、[Alfa Slab One](docs/assets/fonts/AlfaSlabOne-OFL.txt)。端末にない書体は代替表示。TTF/OTF/WOFF/WOFF2ファイルを端末内で一時追加できる。
 - 配色: 61種類の文字色・背景色プリセット、任意色、ランダム配色、反転。技法固有の色彩は保持。
 - 全画面: キャンバス右上のアイコンで切替。全画面時は下部に前・次・フォント送り・ランダム・再生/一時停止・再実行・終了のアイコンを表示し、約1.6秒後に消え、マウス移動・タップ・キー操作で再表示（Escで終了）。全画面中は左右矢印キーで技法送り、Fキーでフォント順送り（末尾から先頭に循環。操作アイコンが消えている場合はそのまま維持。選択したフォント名だけ約1.4秒表示してフェードアウト）。

@@ -6,7 +6,9 @@ const {chromium}=require('playwright');const assert=require('node:assert/strict'
  await page.goto(url);await page.waitForSelector('.combination');assert.equal(await page.locator('.combination').count(),24);assert.equal(await page.locator('#resultCount').innerText(),'24 / 1452');
  await page.waitForFunction(()=>document.querySelectorAll('.combination img.preview').length>=3);assert.equal(await page.locator('.combination img.preview').first().evaluate(el=>el.naturalWidth),640);
  assert(new Set(await page.locator('.combination img.preview').evaluateAll(els=>els.map(x=>x.src))).size>=3);
- assert.equal(await page.locator('#textInput').inputValue(),'認識のかたち');
+ const initialText='I told you 響くbeats K to da M';
+ assert.equal(await page.locator('#textInput').inputValue(),initialText);
+ assert.deepEqual(await page.locator('.combination').evaluateAll(cards=>[...new Set(cards.map(a=>new URLSearchParams(a.hash.slice(1)).get('text')))]),[initialText]);
  for(let n of ['6','1','4']){await page.locator('#columnCount').selectOption(n);assert.equal(await page.locator('#gallery').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),Number(n))}
  await page.locator('#textInput').fill('新しい文字');await page.waitForFunction(()=>decodeURIComponent(document.querySelector('.combination').href).includes('新しい文字'));
  await page.locator('#swatches button').nth(1).click();assert.equal(await page.locator('#swatches button').nth(1).getAttribute('aria-pressed'),'true');

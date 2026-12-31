@@ -9,10 +9,6 @@ main{display:block;max-width:none;padding:13px clamp(12px,2.6vw,36px) 56px}.cata
 
 .catalog-nav{display:flex;gap:5px;align-items:center}.catalog-nav .open-lab{padding:6px 10px;font-size:12px}@media(max-width:650px){.catalog-nav .open-lab{font-size:10px;padding:5px 6px}.header{gap:5px}}
 
-/* The catalog brand is a label, not a navigation link. */
-.site-header span.site-brand:hover{text-decoration:none}
-
-
 .axis-tabs{display:flex;gap:5px;margin:12px 0 0;flex-wrap:wrap}
 .axis-tabs button{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:7px 12px;color:var(--muted);font-size:13px}
 .axis-tabs button[aria-pressed=true]{background:var(--tint);color:var(--accent);border-color:#a3b49e}

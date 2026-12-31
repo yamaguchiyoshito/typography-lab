@@ -47,7 +47,7 @@ for(const [i,file] of publicPages.entries()){
  assert(header,file+' has shared header');
  assert(page.includes('href="./css/site-header.css?v=2"'));
  if(file==='catalog.html'){
-  assert.equal(header,'<span class="site-brand">Typography Lab.</span>','Catalog header must have no navigation');
+  assert.equal(header,'<a class="site-brand" href="./index.html">Typography Lab.</a>','Catalog header should contain only the brand link to the homepage');
   continue;
  }
  assert(header.includes('>Typography Lab.</a>'),file+' has exact brand');
