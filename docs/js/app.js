@@ -19,24 +19,76 @@ function frame(now){
 }
 function buildList(){if(thumbMode||!$('labAllTech').open)return;let el=$('list');el.innerHTML='';const query=$('search').value.trim().toLowerCase();for(const group of [...new Set(modes.map(m=>m[1]))]){let ids=modes.map((m,i)=>[m,i]).filter(([m])=>m[1]===group&&(m.join(' ').toLowerCase().includes(query)));if(!ids.length)continue;let label=document.createElement('div');label.className='group';label.textContent=group;el.append(label);for(const [m,i] of ids){let btn=document.createElement('button');btn.className='tech'+(mode===i?' active':'');btn.setAttribute('aria-pressed',mode===i);btn.innerHTML='<span class="num">'+String(i+1).padStart(2,'0')+'</span>'+m[0];btn.onclick=()=>selectMode(i);el.append(btn)}}}
 function disconnectMic(){if(micStream)micStream.getTracks().forEach(x=>x.stop());if(micCtx)micCtx.close().catch(()=>{});mic=micStream=micCtx=audioData=null}
-// Lab interaction is scoped to the two studies that invite direct manipulation.
-// Export and thumbnail frames use only their own explicit parameters.
+// Local light source for Phototone. Keep only a downsampled bitmap in the Lab.
+// Never include file data or its name in shared URLs, previews or stored settings.
+let labPhoto=null;
+function initPhotoSource(){
+ const picker=$('photoFile'),choose=$('choosePhoto'),remove=$('clearPhoto'),hint=$('photoHint');
+ const initial=hint.textContent;
+ let revision=0;
+ function use(photo){
+  labPhoto=photo;
+  choose.textContent=photo?'写真を変更':'写真を選ぶ';
+  remove.hidden=!photo;
+  hint.textContent=photo?'このタブのみ。写真は共有URLに含まれません。':initial;
+  dirty=true;
+ }
+ choose.onclick=()=>{if(!gifExporting)picker.click()};
+ remove.onclick=()=>{if(!gifExporting){revision++;use(null);choose.focus()}};
+ picker.onchange=async()=>{
+  const file=picker.files[0];
+  picker.value='';
+  if(!file||gifExporting)return;
+  const request=++revision;
+  if(!['image/jpeg','image/png','image/webp','image/avif'].includes(file.type)){
+   hint.textContent='JPEG・PNG・WebP・AVIFを選んでください。';return;
+  }
+  const src=URL.createObjectURL(file);
+  try{
+   const img=new Image();img.src=src;await img.decode();
+   if(request!==revision)return;
+   if(gifExporting){hint.textContent='GIFの保存後にもう一度選んでください。';return}
+   const scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
+   const photo=document.createElement('canvas');
+   photo.width=Math.max(1,Math.round(img.naturalWidth*scale));
+   photo.height=Math.max(1,Math.round(img.naturalHeight*scale));
+   const c=photo.getContext('2d');
+   c.fillStyle='#fff';c.fillRect(0,0,photo.width,photo.height);c.drawImage(img,0,0,photo.width,photo.height);
+   use(photo);
+  }catch{
+   if(request===revision)hint.textContent='読み込めません。別の画像を選んでください。';
+  }finally{URL.revokeObjectURL(src)}
+ };
+}
+
+// Dragging updates the regular first slider so still frames, downloads and
+// shared links use precisely the same parameter as the interactive canvas.
 let fieldPointer=null;
 function fieldInteraction(){
  const study=artStudies[mode-artStudyFirst];
- return study?.direction==='gesture'?'gesture':study?.direction==='lenticular'&&study.index<2?'view':'';
+ if(!study)return '';
+ if(study.direction==='lenticular')return study.index<2?'view':'';
+ if(study.direction==='binding')return study.index===2?'across':'down';
+ if(study.direction==='gesture')return 'gesture';
+ return ArtDirection.byId.get(study.direction)?.collection==='conditions'?'parameter':'';
 }
 function setFieldInteraction(){
  fieldPointer=null;
- const kind=fieldInteraction();
- canvas.style.touchAction=kind?'pan-y':'';
- canvas.style.cursor=kind?'ew-resize':'';
- if(kind==='view'){
+ const kind=fieldInteraction(),study=artStudies[mode-artStudyFirst];
+ $('photoBar').hidden=thumbMode||study?.direction!=='phototone';
+ canvas.style.touchAction=kind==='down'?'pan-x':kind?'pan-y':'';
+ canvas.style.cursor=kind==='down'?'ns-resize':kind?'ew-resize':'';
+ if(kind&&kind!=='gesture'){
   canvas.tabIndex=0;
-  canvas.setAttribute('aria-label','見る位置を左右キーで変更。左は主題、右は副題。');
+  const hint=kind==='view'?'見る位置を左右キーで変更。左は主題、右は副題。':
+    kind==='down'?'上下キーで目次を選択。':kind==='across'?'左右キーで目次を選択。':
+    study.p1+'を横ドラッグか左右キーで調整。';
+  canvas.setAttribute('aria-label',hint);
+  canvas.title=hint;
  }else{
   canvas.removeAttribute('tabindex');
   canvas.removeAttribute('aria-label');
+  canvas.removeAttribute('title');
  }
 }
 function setFieldView(value){
@@ -65,7 +117,10 @@ function moveFieldPointer(e){
  const drag=fieldPointer;
  if(!drag||drag.id!==e.pointerId||drag.end!=null||gifExporting)return;
  const r=canvas.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width);
- if(drag.kind==='view')setFieldView(100*x);
+ if(drag.kind==='down'){
+  const y=(e.clientY-r.top)/r.height;
+  setFieldView(100*(y-.07)/.86);
+ }else if(drag.kind!=='gesture')setFieldView(100*x);
  else{
   const time=performance.now();
   drag.samples.push({x:2*x-1,time});
@@ -83,8 +138,18 @@ canvas.addEventListener('lostpointercapture',e=>{
  if(fieldPointer?.id===e.pointerId)fieldPointer.end=performance.now();
 });
 canvas.addEventListener('keydown',e=>{
- if(fieldInteraction()!=='view'||gifExporting||isStageFull()||!['ArrowLeft','ArrowRight'].includes(e.key))return;
- e.preventDefault();setFieldView(values[mode][0]+(e.key==='ArrowLeft'?-5:5));
+ const kind=fieldInteraction();
+ if(!kind||kind==='gesture'||gifExporting||isStageFull())return;
+ const keys=kind==='down'?['ArrowUp','ArrowDown']:['ArrowLeft','ArrowRight'];
+ if(!keys.includes(e.key))return;
+ e.preventDefault();
+ const value=values[mode][0],step=e.key===keys[0]?-1:1;
+ if(kind==='across'||kind==='down'){
+  const n=bindingItems(word(),s=>swissBreakData(s).chars).length;
+  if(!n)return;
+  const at=Math.min(n-1,Math.floor(value*n/100));
+  setFieldView(100*(clamp(at+step,0,n-1)+.5)/n);
+ }else setFieldView(value+5*step);
 });
 
 function selectMode(i){if(mode===27&&i!==27)disconnectMic();mode=((i%modes.length)+modes.length)%modes.length;t=0;ripple=null;pointerTrail=[];setFieldInteraction();const m=modes[mode];$('name').textContent=m[0];$('desc').textContent=m[2];$('count').textContent=String(mode+1).padStart(2,'0')+' / '+modes.length;$('detail').textContent=m[5];$('mobileTech').value=mode;buildList();$('params').innerHTML='';m.slice(3,5).forEach((label,j)=>{const d=document.createElement('div');d.className='field';d.innerHTML='<label for="p'+j+'">'+label+' <span class="value" id="val'+j+'">'+values[mode][j]+'</span></label><input id="p'+j+'" type="range" min="0" max="100" value="'+values[mode][j]+'">';$('params').append(d);$('p'+j).oninput=e=>{$('val'+j).textContent=e.target.value;values[mode][j]=Number(e.target.value)}});$('extra').innerHTML='';if(mode===16||(mode>=340&&mode<=345)||mode===448||mode===449||mode===468||mode===478||[480,481,482,483,484,485,486,490,491,506,572,573,574,575,576,577,590,591,592].includes(mode)){$('extra').innerHTML='<div class="field"><label for="target">変換先</label><input id="target" type="text" value="世界のかたち" maxlength="32"></div>';$('target').value=targetWord;$('target').oninput=()=>{targetWord=$('target').value;dirty=true}}if(mode===27){$('extra').innerHTML='<button class="mic" id="mic">マイクを使用（任意）</button><div class="note" id="micNote">現在：擬似信号</div>';$('mic').onclick=async()=>{if(mic){disconnectMic();$('mic').textContent='マイクを使用（任意）';$('micNote').textContent='現在：擬似信号';return}try{if(!navigator.mediaDevices?.getUserMedia)throw Error('マイクAPI非対応');let stream=await navigator.mediaDevices.getUserMedia({audio:true});if(mode!==27){stream.getTracks().forEach(track=>track.stop());return}micStream=stream;micCtx=new AudioContext();await micCtx.resume();mic=micCtx.createAnalyser();mic.fftSize=1024;micCtx.createMediaStreamSource(micStream).connect(mic);audioData=new Uint8Array(mic.frequencyBinCount);$('mic').textContent='マイクを停止';$('micNote').textContent='現在：実測信号（録音・送信なし）'}catch(e){disconnectMic();if($('micNote'))$('micNote').textContent='マイクを利用できません。擬似信号で継続。'}}}dirty=true;scheduleShareUrl()}
@@ -184,6 +249,7 @@ if(thumbMode){
   parent.postMessage({type:'typography-preview-ready'},origin);
  });
 }else{
+ initPhotoSource();
  restoreShareUrl();
  artFontReady.then(()=>{
   if(!gifExporting&&usesBundledFont()){dirty=true;render()}

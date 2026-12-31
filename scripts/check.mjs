@@ -21,14 +21,15 @@ assert.deepEqual(homeFiles,["js/registry.js",...techniques,"js/home.js"],"Run np
 const scope=vm.createContext({});
 for(const f of files){const source=readFileSync(resolve(docs,f),'utf8');const script=new vm.Script(source,{filename:f});if(f==='js/registry.js'||f.startsWith('js/techniques/'))script.runInContext(scope)}
 const count=vm.runInContext('validateRegistry(); modes.length',scope);
-assert(count===1488);
+assert(count===1524);
 const expectedNew=[20,16,16,16,16,12,8];
 assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(Object.values(modes.slice(1096,1200).reduce((a,m)=>(a[m[1]]=(a[m[1]]||0)+1,a),{})))",scope)),expectedNew);
 assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(Object.values(modes.slice(1200,1260).reduce((a,m)=>(a[m[1]]=(a[m[1]]||0)+1,a),{})))",scope)),[10,10,10,10,10,10]);
 assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(Object.values(modes.slice(1260,1284).reduce((a,m)=>(a[m[1]]=(a[m[1]]||0)+1,a),{})))",scope)),[8,8,8]);
 console.log('Registry valid:',count,'techniques in',techniques.length,'files');
 
-const fieldPainters=['js/art-field-time.js','js/art-field-material.js','js/art-field-print.js'];
+const fieldPainters=['js/art-field-time.js','js/art-field-material.js','js/art-field-print.js',
+ 'js/art-conditions-glyphs.js','js/art-conditions-paper.js','js/art-conditions-reading.js'];
 const painterIndex=files.indexOf('js/art-painter.js');
 assert(painterIndex>=fieldPainters.length);
 assert.deepEqual(files.slice(painterIndex-fieldPainters.length,painterIndex),fieldPainters);
@@ -81,9 +82,10 @@ console.log('Homepage thumbnail assets valid: nine inline WebP previews');
 const refData=['art-field-references.js','art-references.js'].map(f=>readFileSync(resolve(docs,'js',f),'utf8')).join('\n;\n');
 const [refSet,selection]=vm.runInNewContext(refData+'\n;[artReferences,tokyoSelection]');
 const active=vm.runInNewContext(readFileSync(resolve(docs,'js/art-direction.js'),'utf8')+'\nArtDirection.activeProfiles',{window:{}});
-assert.equal(active.length,58);
+assert.equal(active.length,70);
 assert.equal(active.filter(p=>p.collection==='readings').length,12);
 assert.equal(active.filter(p=>p.collection==='emerging').length,12);
+assert.equal(active.filter(p=>p.collection==='conditions').length,12);
 assert.deepEqual(Object.keys(refSet).sort(),Array.from(active,p=>p.id).sort());
 const images=new Set(),sources=new Set(),fieldImages=new Map(),fieldWorks=new Set();
 function checkImage(file){
@@ -112,11 +114,15 @@ function checkFieldWork(ref){
 }
 for(const {id:key,collection} of active){
  const refs=refSet[key];
- assert.equal(refs?.length,collection==='emerging'?2:collection==='readings'?3:10,'Unexpected reference count for '+key);
+ assert.equal(refs?.length,['emerging','conditions'].includes(collection)?2:collection==='readings'?3:10,'Unexpected reference count for '+key);
  for(const [i,ref] of refs.entries()){
   assert(ref.title&&ref.note&&ref.credit&&new URL(ref.url).protocol==='https:',key);
   const file=key+'-'+i+'.webp';
-  if(collection==='emerging'){
+  if(['emerging','conditions'].includes(collection)){
+   if(collection==='conditions'){
+    assert.equal(ref.images.length,ref.captions.length);
+    assert(ref.captions.every(c=>c.trim()));
+   }
    assert.equal(ref.images[0],file);
    checkFieldWork(ref);
   }else checkImage(file);
@@ -124,17 +130,17 @@ for(const {id:key,collection} of active){
   sources.add(ref.url);
  }
 }
-assert.equal(sources.size,400);
-assert.equal(fieldWorks.size,24);
-assert.equal(fieldImages.size,62);
+assert.equal(sources.size,424);
+assert.equal(fieldWorks.size,48);
+assert.equal(fieldImages.size,122);
 assert.equal(selection.length,11);
 assert.equal(new Set(selection.map(ref=>ref.title)).size,11);
 for(const ref of selection){
  assert.equal(ref.images.length,1);
  checkFieldWork(ref);
 }
-assert.equal(fieldWorks.size,32);
-assert.equal(fieldImages.size,70);
-assert.equal(images.size,446);
+assert.equal(fieldWorks.size,56);
+assert.equal(fieldImages.size,130);
+assert.equal(images.size,506);
 assert.deepEqual([...images].sort(),readdirSync(resolve(docs,'assets/references')).filter(name=>name.endsWith('.webp')).sort());
 console.log('Art Direction references:',sources.size,'direction sources,',selection.length,'Tokyo selections,',images.size,'local images');

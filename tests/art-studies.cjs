@@ -11,7 +11,7 @@ async function fromCatalog(page){
  const links=await page.locator('.art-card').evaluateAll(cards=>cards.map(card=>({
   category:card.querySelector('.entry strong').textContent,href:card.querySelector('.art-compositions').href
  })));
- assert.equal(links.length,58);
+ assert.equal(links.length,70);
  await page.selectOption('#refDirection','readings');
  const readings=await page.locator('.art-card .entry').evaluateAll(els=>els.map(el=>el.href));
  assert.equal(readings.length,12);
@@ -152,9 +152,9 @@ async function renderStudies(p){
   return {ids,groups,issues,unique:images.size};
  });
  assert.deepEqual(proof.issues,[]);
- assert.deepEqual(proof.ids.sort((a,b)=>a-b),Array.from({length:178},(_,i)=>1311+i));
- assert.equal(proof.groups.length,56);
- assert.equal(proof.unique,169);
+ assert.deepEqual(proof.ids.sort((a,b)=>a-b),Array.from({length:214},(_,i)=>1311+i));
+ assert.equal(proof.groups.length,68);
+ assert.equal(proof.unique,205);
  return proof.groups;
 }
 
@@ -216,7 +216,7 @@ async function restore(p){
  const before=await snapshot();
  await p.goto('about:blank');
  await p.goto(before.url);
- await p.waitForFunction(()=>labUIReady&&labArtCurrent==='lenticular'&&!playing);
+ await p.waitForFunction(()=>labUIReady&&labArtCurrent==='rephrase'&&!playing);
  await p.evaluate(()=>document.fonts.ready);
  const after=await snapshot();
  assert.equal(after.url,before.url);
@@ -258,6 +258,6 @@ async function exportsForStudy(p){
   await restore(lab);
   await exportsForStudy(lab);
   assert.deepEqual(errors,[]);
-  console.log('Art studies: 178 native IDs, 169 distinct renderings, both sliders, 56 style grids, gallery, URL, PNG and GIF passed');
+  console.log('Art studies: 214 native IDs, 205 distinct renderings, both sliders, 68 style grids, gallery, URL, PNG and GIF passed');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

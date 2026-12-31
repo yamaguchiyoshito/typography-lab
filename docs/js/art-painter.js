@@ -57,6 +57,7 @@ function artPainterData(direction,index,a,b){
   ink:ink(),bg:bg(),font:$('font').value,weight:$('weight').value,size:Number($('size').value)/100,
   a,b,t,seed,index,format:typeof currentFormat==='undefined'?'screen':currentFormat.id,
   split:text=>artWrap(text,2),wrap:artWrap,chars:text=>swissBreakData(text).chars.slice()};
+ if(direction==='phototone'&&typeof labPhoto!=='undefined')d.photo=labPhoto;
  const colors=artStudyColors[direction];
  const pair=colors.find(p=>p[0]===d.ink&&p[1]===d.bg)||colors[0];
  d.accent=pair[2];d.accent2=pair[3];
@@ -118,7 +119,19 @@ function drawArtStudy({direction,index},a,b){
   toolpath:paintToolpath,
   duplex:paintDuplex,
   coalesce:paintCoalesce,
-  lenticular:paintLenticular
+  lenticular:paintLenticular,
+  aspect:paintAspect,
+  phototone:paintPhototone,
+  coverage:paintCoverage,
+  inlay:paintInlay,
+  signal:paintSignal,
+  decline:paintDecline,
+  exposure:paintExposure,
+  footnote:paintFootnote,
+  binding:paintBinding,
+  emboss:paintEmboss,
+  ligature:paintLigature,
+  rephrase:paintRephrase
  };
  ctx.save();
  try{

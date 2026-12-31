@@ -106,3 +106,9 @@
 .lab-pop-roles{display:flex;height:7px;overflow:hidden;border-radius:2px;min-width:0}.lab-pop-roles i{flex:1}
 
 .lab-pop-heading{font-size:12px;margin:14px 0 6px}.lab-pop-heading[hidden],.lab-choice-grid[hidden]{display:none}
+
+#photoBar:not([hidden]){display:flex;align-items:center;gap:8px;min-width:0;padding:0 0 5px;color:var(--muted);font-size:12px;line-height:1.45}
+#photoBar button{flex:none;min-height:34px;padding:5px 12px;font-size:12px;border:1px solid var(--lab-border);color:var(--ink);background:var(--panel)}
+#photoBar button:hover{background:#e8e9e2}
+#photoBar [hidden]{display:none}
+@media(max-width:540px){#photoBar:not([hidden]){font-size:11px;gap:6px}#photoBar button{padding:4px 7px}}

@@ -545,6 +545,10 @@ function openReference(ref,i=0){
   i=(index+ref.images.length)%ref.images.length;
   const position=(i+1)+' / '+ref.images.length;
   body.src='./assets/references/'+ref.images[i];body.alt=ref.title+'（'+position+'）';
+  if(ref.captions){
+   body.alt+=' '+ref.captions[i];
+   credit.textContent=ref.captions[i]+'　｜　'+ref.credit;
+  }
   viewer.querySelector('output').textContent=position;
   source.href=ref.imageSources[i];source.textContent='画像の出典 · '+new URL(source.href).hostname.replace(/^www\./,'')+' ↗';
  }
@@ -566,7 +570,8 @@ function referenceViews(ref,hero){
  strip.className='ref-views';
  for(const [i,file] of ref.images.entries()){
   const btn=document.createElement('button');
-  btn.type='button';btn.setAttribute('aria-label',ref.title+'の画像 '+(i+1)+' を拡大');
+  btn.type='button';btn.setAttribute('aria-label',ref.title+'の画像 '+(i+1)+' を拡大'+(ref.captions?'　'+ref.captions[i]:''));
+  if(ref.captions)btn.title=ref.captions[i];
   btn.onclick=()=>openReference(ref,i);
   if(i===0){
    btn.className='ref-cover';

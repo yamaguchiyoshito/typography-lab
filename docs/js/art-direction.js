@@ -57,6 +57,18 @@ const artStudyColors={
  duplex:[["#17191c","#f8f5ed","#ca3228","#2256ac"],["#efede3","#201e30","#e7a452","#a5b5f6"],["#222f53","#f5ebdf","#ab342b","#3455a6"]],
  coalesce:[["#1e242d","#f2ede0","#dc452d","#2542bd"],["#e4f7fb","#111e2a","#64d6c6","#f9aa58"],["#261b3f","#fee7dc","#aa2c37","#5130ac"]],
  lenticular:[["#e0f7ff","#111531","#ff9754","#7599fb"],["#131d39","#e9eceb","#c0402f","#26599e"],["#fdf0d5","#2d1b31","#f5829d","#a885fd"]],
+ aspect:[["#102341","#f2e9d7","#c52f1a","#879598"],["#e3f1d6","#1b3438","#f4be55","#73bfba"],["#3f1b35","#fce6ed","#b32645","#7b68ad"]],
+ phototone:[["#192231","#f6efdf","#db462a","#1e848b"],["#eff3e0","#1e3248","#fdac69","#60c7b7"],["#2c103c","#ffc9cf","#742785","#38614b"]],
+ coverage:[["#153b28","#ece9d8","#cc412b","#a7bd9a"],["#fcf4da","#172742","#f56e54","#8a9ddf"],["#2a2225","#f6c559","#923431","#1b6154"]],
+ inlay:[["#f6e8b8","#111e30","#fa7256","#6fcced"],["#283251","#f9f0da","#bb3926","#218a94"],["#bcebd9","#221532","#fcce82","#f57db0"]],
+ signal:[["#f5efa9","#17152d","#f561a8","#8a7fff"],["#1a3130","#ecf2da","#8a2258","#1168a0"],["#dbfff5","#182422","#fbb656","#49cdd8"]],
+ decline:[["#e7f6fc","#0a2544","#69dbeb","#e57280"],["#25375d","#e7eff1","#137f76","#b1402a"],["#fcdee4","#301b39","#ffa071","#ca8de7"]],
+ exposure:[["#691e18","#faf0d8","#c94826","#ffca83"],["#23356b","#f5d7cb","#9f416a","#f1b4b8"],["#192915","#ddc797","#457055","#c29242"]],
+ footnote:[["#192724","#f4f2e9","#c83821","#2b7478"],["#13243d","#f1e7cd","#264f9c","#ac5332"],["#fff4d9","#2f243a","#ff9472","#7fd0cd"]],
+ binding:[["#223926","#efe8d6","#b53d20","#606734"],["#eee6cd","#152f31","#eebc6d","#78beb0"],["#271c38","#e9dded","#8b1c49","#34427a"]],
+ emboss:[["#102f45","#ddf0ef","#007780","#b53c32"],["#fff3dd","#192734","#72dbbe","#ff9f88"],["#31213b","#f7ecf8","#9d3572","#32579c"]],
+ ligature:[["#261437","#f6eade","#b02665","#1859ad"],["#fff3b8","#211640","#f69acb","#8cb5ff"],["#102c31","#d7f3d0","#ad3f1d","#06735d"]],
+ rephrase:[["#1d2023","#f9efdd","#bc301c","#2451af"],["#fbf7ed","#1e223e","#fca34a","#60d7d1"],["#20231f","#f4f69b","#7e2c48","#315678"]],
  rebus:[["#272622","#f6f0e1","#b63724","#293b51"],["#141b24","#e5eded","#963830","#1b4e70"],["#efdaac","#2c2330","#f07843","#a6cfdb"]]
 };
 // Art directions are curated generators, not new technique IDs. Stable IDs and
@@ -693,7 +705,129 @@ const ArtDirection=(()=>{
    avoid:"一方の語しか読めない構図に固定すること。"
   }
  ];
- for(const [collection,entries] of Object.entries({editions,folios,readings,emerging}))for(const {id,name,group,example,...rule} of entries){
+ const conditions=[
+  {
+   id:"aspect",name:"和文の正方形をほどく",group:groups[0],example:["認識のかたち","字の余白"],
+   ...study(1489,"sans",["700","400"],[[15,85],[18,82]]),preview:[32,55],
+   intent:"背の縦組みと帯の横組みで、一字の幅と高さを反対向きに変える。",
+   composition:"《百千鳥》と『書評飛行』から、背・帯・表紙、三つの字幅、連続する升の組み方を試す。",
+   type:"正方形から縦長・横長に動かし、線の太さを別に調整して内側の白を守る。",
+   color:"紙と墨を基本に、基準となる面や一字だけに差し色を置く。",
+   surface:"同じ入力を組み直す。字形の補正は画面上の近似で、百千鳥の書体データは使わない。",
+   avoid:"一つの方向に縮め続けて、かなの輪を閉じること。"
+  },
+  {
+   id:"phototone",name:"写真が一画の太さを決める",group:groups[5],example:["光と影","LIGHT / SHADE"],
+   ...study(1492,"bold",["900"],[[15,85],[18,82]]),preview:[46,55],
+   intent:"写真を横切る一画の中で、明るさに応じて点径と線幅を変える。",
+   composition:"《A Type of Image》の一画の細部と《Photomaton》の肖像を手掛かりに、網点・平行線・二色で濃度を移す。",
+   type:"太い画線の中に、写真の明部と暗部を一緒に収める。",
+   color:"明部には地色を残し、暗部では点を大きくする。",
+   surface:"「写真を選ぶ」で手元の画像を使える。未選択時は明暗を生成する。選んだ写真はこのタブだけで使い、共有URLには入らない。",
+   avoid:"全体を同じ太さにして一字の途中の変化を消すこと。"
+  },
+  {
+   id:"coverage",name:"塗る面積から字を逆算する",group:groups[3],example:["余白","INK"],
+   ...study(1495,"bold",["900"],[[15,85],[18,82]]),preview:[67,47],
+   intent:"字の内側を削るか外側を広げるかを、先に決めた塗り率から逆算する。",
+   composition:"《Sans Waste》では元の字の内側、《Chillboards》では屋根の全面に着目。二つの分母で同じ割合を比べる。",
+   type:"細い白を残せる太い字を選ぶ。",
+   color:"字と地の境界を明瞭にし、計測の印を第三の色で置く。",
+   surface:"塗り率は画面上の面積を使う。実物のインク消費量や反射率の測定には使えない。",
+   avoid:"分母の違う割合を直接比較すること。"
+  },
+  {
+   id:"inlay",name:"一画の中に、もう一本の線を引く",group:groups[5],example:["&","INSIDE"],
+   ...study(1498,"bold",["900"],[[15,85],[18,82]]),preview:[45,53],
+   intent:"字の骨格を保ちながら、画線の内部で別の線を巻き、面を折る。",
+   composition:"Underware の《Herby》と《Flux》を手掛かりに、輪の反復と小さな面の切り替わりを作る。",
+   type:"一字か短い語を大きく置き、輪郭と内側の線の二つを見せる。",
+   color:"内部の線や面に二つの差し色を使う。",
+   surface:"反復数と線幅を動かし、内側だけを変えても大きな字が読める境目を探す。",
+   avoid:"内部の模様を画線の外まで均一に延ばすこと。"
+  },
+  {
+   id:"signal",name:"音や脈を、固有の字形にする",group:groups[4],example:["響","PULSE STUDIES"],
+   ...study(1501,"sans",["700","900"],[[15,85],[18,82]]),preview:[48,64],
+   intent:"速さや強弱の異なる信号を、字幅・傾き・太さの違いに置き換える。",
+   composition:"《Rejenerated》と《Types per Minute》の複数の入力を、一列、円、時差のある反復に写す。",
+   type:"同じ語の輪郭を基準に、信号の違いだけを見せる。",
+   color:"波形と対応する字の色を揃える。",
+   surface:"三つの模擬信号を使う。マイクや身体のセンサーは使用しない。",
+   avoid:"信号と変形の対応が分からない無関係な揺れを加えること。"
+  },
+  {
+   id:"decline",name:"失われる量を、字の残り方で示す",group:groups[4],example:["氷","移ろう輪郭"],
+   ...study(1504,"sans",["900"],[[15,85],[18,82]]),preview:[20,47],
+   intent:"同じ輪郭から段階ごとに粒を減らし、残量を読める部分の違いとして示す。",
+   composition:"《Zael》の段階と《The Climate Crisis Font》の比較から、標本・境界・地層を組む。",
+   type:"元の形を覚えていられるよう、同じ言葉を同じ位置や幅で反復する。",
+   color:"欠けた部分に地色を通し、比較する位置だけに色を置く。",
+   surface:"数値は実験用の模擬値。最終段の残量と粒の大きさを変えられる。",
+   avoid:"統計や視覚の症状を再現したものとして扱うこと。"
+  },
+  {
+   id:"exposure",name:"光に当たった履歴を残す",group:groups[3],example:["記憶","陽のあたる場所"],
+   ...study(1507,"sans",["700","900"],[[15,85],[18,82]]),preview:[76,64],
+   intent:"同じ文字に二度光を当て、途中で覆いを動かした跡を残す。",
+   composition:"《HEATWAVE》の折り返しと《Certified by the Sun》の看板から、帯・窓・円の影を作る。",
+   type:"覆いの境界が複数の字の途中を通るように組む。",
+   color:"光が当たった回数ごとに紙と印刷面の濃さを変える。",
+   surface:"一度目の位置を固定し、二度目だけをずらす。二回分の露光を画面上で合成する。",
+   avoid:"一律に色を薄くして置かれた場所の差を消すこと。"
+  },
+  {
+   id:"footnote",name:"脚注が本文を追い越す",group:groups[2],example:["海まで歩いた","潮が満ちるまで"],
+   ...study(1510,"mincho",["700"],[[15,85],[18,82]]),preview:[22,65],
+   intent:"注の出発点を本文の一字に残し、注そのものに一頁分の面積を与える。",
+   composition:"《Footnote》の一行への応答と《Size Matters》の脚注を、引き出し線・見開き・欄外で読み替える。",
+   type:"主題を本文、副題を大きな注として組む。副題が空のときは選んだ一字を使う。",
+   color:"添字と本文の参照位置を同じ差し色で結ぶ。",
+   surface:"最初のつまみで出発点を移し、次のつまみで本文と注の力関係を変える。",
+   avoid:"どの字から始まった注なのか分からなくすること。"
+  },
+  {
+   id:"binding",name:"背を開くと、目次になる",group:groups[0],example:["窓・波・夜・灯","光の目次"],
+   ...study(1513,"mincho",["700"],[[15,85],[18,82]]),preview:[65,45],
+   intent:"一冊の背を索引にして、選んだ語を隣の見開きで読む。",
+   composition:"《Anthology for Listening Vol. II》の背の内側と《Everything Is a Projection》の背の外側を手掛かりに綴じ目を組む。",
+   type:"主題は「・」で項目に分ける。区切りがない場合は一字が一項目になる。",
+   color:"選んだ項目と対応する本文に同じ差し色を使う。",
+   surface:"背をドラッグして見開きを送り、背の幅を変えて一覧と本文の配分を決める。",
+   avoid:"見開きを切り替えたときに目次まで隠すこと。"
+  },
+  {
+   id:"emboss",name:"点字と活字を一枚に組む",group:groups[3],example:["ひかり","hikari"],
+   ...study(1516,"sans",["700"],[[15,85],[18,82]]),preview:[65,65],
+   intent:"点の位置を保ち、盛り上がる面とその下の活字の関係を比べる。",
+   composition:"《点字フォント》と《The Unsceen》から、浮き上がる版・縦の照合・打刻見本を作る。",
+   type:"かな・英字などを一字ずつ六点と対照する。未対応の文字は×で示す。",
+   color:"光と影の対で凹凸を見せる。",
+   surface:"点と文字の位置を見るための画面模型。文章の点訳や触読性の検証には使えない。",
+   avoid:"未対応の文字に架空の点字をあてること。"
+  },
+  {
+   id:"ligature",name:"二つの語形を一字に編む",group:groups[5],example:["lecteur","lectrice"],
+   ...study(1519,"serif",["700"],[[15,85],[18,82]]),preview:[56,52],
+   intent:"二つの綴りを比べ、異なる部分だけを同じ字面の中で分岐させる。",
+   composition:"《LEADER PRIDE 2》と《Multi-Gender Hebrew》を手掛かりに、二つの語形を分岐・縞・合流で組む。",
+   type:"主題と副題に二つの綴りを入力。共通する語頭や語尾を一度だけ組む。",
+   color:"分岐する部分に二色、共通部分には一色を使う。",
+   surface:"文字を重ねて見る試作。参考作品の合字や言語ごとの文法規則を自動生成する機能は持たない。",
+   avoid:"元の二つの綴りを見失わせること。"
+  },
+  {
+   id:"rephrase",name:"書体が言葉を言い換える",group:groups[5],example:["ぜったい、晴れる","ぜったい→たぶん"],
+   ...study(1522,"sans",["700"],[[15,85],[18,82]]),preview:[85,55],
+   intent:"原文を残したまま、指定した一語だけを別の語や記号に置き換えて読ませる。",
+   composition:"《NotWithMyType》の星印と《The Polite Type》の置き換えから、表示と原文の間を往復する。",
+   type:"副題に「原語→置換語」と書く。一語だけなら主題全体と対にする。",
+   color:"元の語と置き換えた箇所を差し色で区別する。",
+   surface:"つまみで表示を戻せる。入力欄の原文は変更しない。",
+   avoid:"原文を隠したまま言い換えを自動適用すること。"
+  }
+ ];
+ for(const [collection,entries] of Object.entries({editions,folios,readings,emerging,conditions}))for(const {id,name,group,example,...rule} of entries){
   let profile=profiles.find(p=>p.id===id);
   if(!profile){profile={id};profiles.push(profile)}
   Object.assign(profile,{name,group,example,collection,params:rule.params[0]});
@@ -770,6 +904,18 @@ const ArtDirection=(()=>{
    duplex:pair(["Noto Sans JP","Hiragino Sans"],["Helvetica Neue","Arial"]),
    coalesce:pair(["Noto Sans JP","Hiragino Sans"],["Helvetica Neue","Arial"]),
    lenticular:pair(["Noto Sans JP","Hiragino Sans"],["Helvetica Neue","Arial"]),
+   aspect:pair(["Noto Sans JP","Hiragino Sans"],["Helvetica Neue","Arial"]),
+   phototone:pair(["Dela Gothic One","Noto Sans JP"],["Arial Black","Impact"]),
+   coverage:pair(["Dela Gothic One","Noto Sans JP"],["Arial Black","Impact"]),
+   inlay:pair(["Dela Gothic One","Noto Sans JP"],["Arial Black","Impact"]),
+   signal:pair(["Noto Sans JP","Hiragino Sans"],["Helvetica Neue","Arial"]),
+   decline:pair(["Noto Sans JP","Hiragino Sans"],["Helvetica Neue","Arial"]),
+   exposure:pair(["Noto Sans JP","Hiragino Sans"],["Helvetica Neue","Arial"]),
+   footnote:pair(["Yu Mincho","Hiragino Mincho ProN"],["Baskerville","Georgia"]),
+   binding:pair(["Yu Mincho","Hiragino Mincho ProN"],["Baskerville","Georgia"]),
+   emboss:pair(["Noto Sans JP","Hiragino Sans"],["Helvetica Neue","Arial"]),
+   ligature:pair(["Yu Mincho","Hiragino Mincho ProN"],["Baskerville","Georgia"]),
+   rephrase:pair(["Noto Sans JP","Hiragino Sans"],["Helvetica Neue","Arial"]),
    rebus:pair(["Yu Mincho","Hiragino Mincho ProN"],["Baskerville","Garamond"])
  };
  // Archived directions retain their broad families, without inheriting any

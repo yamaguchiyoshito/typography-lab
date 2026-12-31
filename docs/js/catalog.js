@@ -36,6 +36,18 @@ function silPreview(e){
 // A representative, reproducible composition per direction. The same snapshot powers
 // both its actual Canvas thumbnail and the Lab link. No second rendering implementation.
 const artAliases={
+ aspect:"可変書体 長体 平体 仮想ボディ 縦横比 和文",
+ phototone:"画像 写真 網点 ハーフトーン 肖像 陰影 濃度",
+ coverage:"塗り率 面積率 省インク 反射 屋根 被覆率",
+ inlay:"巻き線 螺旋 ループ カリグラフィー 多面体",
+ signal:"波形 脈拍 テンポ 音楽 ロゴ 信号",
+ decline:"欠損 残量 海氷 気候 変化 データ",
+ exposure:"褪色 退色 露光 日焼け 光と影 経年変化",
+ footnote:"注釈 欄外 参照 索引",
+ binding:"目次 索引 背表紙 製本 装丁",
+ emboss:"点字 触覚 活字 凹凸 ブレイル Braille",
+ ligature:"合字 語形 分岐 ジェンダー 書記体系",
+ rephrase:"言い換え 置換 原文 辞書 星印",
  erasure:"Erasure Poetry 消去詩 抹消 黒塗り 墨消し blackout poetry 行間",
  perspective:"Anamorphic Type 空間文字 錯視 遠近法 遠近 透視図法 アナモルフォーシス 建築 サイン",
  micro:"Micrography 微細書 微小文字 極小文字 文字絵 マイクログラフィー 輪郭 筆写",
@@ -96,7 +108,7 @@ const artEntries=ArtDirection.activeProfiles.map((p,i)=>{
  const sample=artSample(p),source=[p.name,p.id,p.id.replace(/-/g,' '),artAliases[p.id]||'',...(p.example||[]),p.group,p.description,...['intent','composition','type','fontGuide','color','surface'].map(k=>p.rule[k]),'Art Direction',...p.effects.map(id=>modes[id-1]?.[0]),...p.layouts.map(id=>layoutPresets.find(r=>r[0]===id)?.[1]),...p.backgrounds.map(id=>backgroundRows.find(r=>r.id===id)?.name)].join(' ');
  const tags=tagRules.filter(([,re])=>re.test(source)).map(([tag])=>tag);
  const profileSearch=normalize(source+' '+tags.join(' '));
- const references=(artReferences[p.id]||[]).map((r,index)=>({index,work:normalize(r.title+' '+r.credit),search:normalize([r.title,r.credit,r.note].join(' '))}));
+ const references=(artReferences[p.id]||[]).map((r,index)=>({index,work:normalize(r.title+' '+r.credit),search:normalize([r.title,r.credit,r.note,...(r.captions||[])].join(' '))}));
  return {id:'artDirection-'+p.id,number:i+1,name:p.name,category:p.group,description:p.rule.intent,tags,rule:p.rule,axis:'artDirection',preset:p.id,sample,profileSearch,references,search:[profileSearch,...references.map(r=>r.search)].join(' ')};
 });
 function artPreview(s){return {id:s.tech,text:s.text,subtitle:s.subtitle,font:s.font,weight:s.weight,size:s.size,ink:s.ink,bg:s.bg,typography:s.typography,layout:s.layout,background:{...backgroundDefault,id:s.background,strength:s.bgStrength,scale:s.bgScale,motion:s.bgMotion},params:[s.a,s.b],seed:s.seed,time:s.time,previewWidth:640}}
@@ -140,7 +152,7 @@ for(const p of ArtDirection.activeProfiles){
  for(const e of allEntries.values())if(e.category===p.name)e.search+=' '+normalize(artAliases[p.id]||'');
 }
 const refFilter=$('refDirection');
-const collections=new Map([['emerging','新着12方向｜ジャンルになる前。'],['readings','第4弾の12方向'],['folios','第3弾の12方向'],['editions','第2弾の12方向']]);
+const collections=new Map([['conditions','新着12方向｜ジャンルになる前。Ⅱ'],['emerging','第5弾の12方向｜ジャンルになる前。'],['readings','第4弾の12方向'],['folios','第3弾の12方向'],['editions','第2弾の12方向']]);
 for(const [id,label] of collections)refFilter.append(new Option(label,id));
 refFilter.append(new Option('東京TDC賞2027 全11作','tokyo'));
 for(const e of artEntries)refFilter.append(new Option(e.name,e.preset));
@@ -189,8 +201,11 @@ function render(){const words=normalize(state.query.trim()).split(/\s+/).filter(
  const gallery=state.view==='references',tokyo=refFilter.value==='tokyo';
  const nav=document.querySelector('.field-links');
  nav.hidden=axis!=='artDirection';
- const focus=tokyo?2:refFilter.value==='emerging'?(gallery?1:0):-1;
- [...nav.children].forEach((link,i)=>i===focus?link.setAttribute('aria-current','page'):link.removeAttribute('aria-current'));
+ for(const link of nav.children){
+  const q=new URLSearchParams(link.hash.slice(1));
+  if(q.get('direction')===refFilter.value&&q.has('refs')===gallery)link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
+ }
  $('results').closest('.browse').classList.toggle('tokyo-selection',tokyo);
  refFilter.hidden=axis!=='artDirection';
  if(collections.has(refFilter.value))list=list.filter(e=>ArtDirection.byId.get(e.preset)?.collection===refFilter.value);
@@ -208,7 +223,7 @@ function render(){const words=normalize(state.query.trim()).split(/\s+/).filter(
   }).filter(e=>e.indices.length);
  }
  if(tokyo){
-  const indices=tokyoSelection.map((r,i)=>({i,search:normalize([r.title,r.credit,r.note].join(' '))}))
+  const indices=tokyoSelection.map((r,i)=>({i,search:normalize([r.title,r.credit,r.note,...(r.captions||[])].join(' '))}))
    .filter(r=>words.every(w=>r.search.includes(w))).map(r=>r.i);
   list=indices.length?[{preset:'tokyo',name:'東京TDC賞2027',category:'受賞作品',indices}]:[];
  }
