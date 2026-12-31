@@ -8,14 +8,14 @@
     <meta name="referrer" content="no-referrer" />
     <meta
       name="description"
-      content="1973年のブロンクスから2026年まで、ヒップホップの歴史を地域で枝分かれする年表でたどる。997作品と46の節目を、監督、地域、年代で探せます。"
+      content="1973年のブロンクスから2026年まで、ヒップホップの歴史を地域で枝分かれする年表でたどる。1497作品と46の節目を、監督、地域、年代で探せます。"
     />
     <link rel="icon" href="mark.svg" />
-    <link rel="stylesheet" href="timeline.css?v=9" />
+    <link rel="stylesheet" href="timeline.css?v=10" />
     <script defer src="collection.js?v=7"></script>
     <script defer src="timeline-data.js?v=7"></script>
-    <script defer src="timeline-japan.js?v=9"></script>
-    <script defer src="timeline.js?v=9"></script>
+    <script defer src="timeline-japan.js?v=10"></script>
+    <script defer src="timeline.js?v=10"></script>
   </head>
   <body>
     <header>
@@ -47,8 +47,9 @@
           ><input id="q" type="search" aria-label="検索" placeholder="作品・アーティスト・監督・都市・番号"
         /></label>
         <select id="collection" aria-label="収録範囲">
-          <option value="">全997作品</option>
-          <option value="jp2">日本・新着</option>
+          <option value="">全1497作品</option>
+          <option value="jp3">日本・追加500本</option>
+          <option value="jp2">日本・第2集100本</option>
           <option value="jp">日本・初回</option>
           <option value="new">第7集 500</option>
           <option value="old">第1〜6集 297</option>
@@ -59,7 +60,7 @@
         <select id="decade" aria-label="年代">
           <option value="">全年代</option>
         </select>
-        <button id="jpGo">日本編 <b>+100</b></button>
+        <button id="jpGo">日本編 <b>+500</b></button>
         <button id="more" aria-expanded="false">詳細条件 ＋</button><button id="clear">リセット</button>
         <div id="extra" hidden>
           <select id="subject" aria-label="第7集の切り口">
@@ -77,8 +78,9 @@
       <div id="japanBar" hidden>
         <strong>日本のヒップホップ</strong>
         <div role="group" aria-label="日本編の表示範囲">
-          <button id="japanAll">全215本</button>
-          <button id="japanNew">新着100本</button>
+          <button id="japanAll">全715本</button>
+          <button id="japan500">追加500本</button>
+          <button id="japanNew">第2集100本</button>
           <button id="japanOnly">初回100本</button>
           <button id="world">世界へ ↗</button>
         </div>
@@ -155,10 +157,10 @@
         </p>
         <h3>収録した映像</h3>
         <p>
-          日本編はライブラリと共通の15本、初回の100本（JP001〜JP100）、新着100本（JP101〜JP200）の計215本です。作品の発表当時の資料を優先し、古いMVで公開年を特定できない場合は楽曲の初出年に置きました。再掲載された年とは異なる場合があります。確認できた監督だけを表示します。
+          日本編はライブラリと共通の15本、初回100本（JP001〜JP100）、第2集100本（JP101〜JP200）、今回の500本（JP201〜JP700）の計715本です。今回分は作品発表・資料年、記事掲載年、動画掲載年のいずれかを個別に表示します。再掲載年と初出年が異なる場合があります。監督は確認できた範囲のみ収録しています。今回分の色・明暗メモは掲載サムネイルの中央領域を分析した比較用の情報であり、MV全編の演出評価ではありません。
         </p>
         <p>
-          国内の枝は主な活動地や出身地をもとに整理しています。「全国・広域」には複数の地域にまたがる共作や全国的な出来事をまとめました。「関東ほか」は東京都を除く関東です。地域名を選ぶと、その地域に絞り込めます。
+          国内の枝は主な活動地や出身地をもとに整理しています。「全国・広域」には複数の地域にまたがる共作や全国的な出来事、活動地域が未確認の作品をまとめました。「関東ほか」は東京都を除く関東です。地域名を選ぶと、その地域に絞り込めます。
         </p>
         <p>
           第1〜6集の71〜318は248方向・297作品。319〜818は第7集で追加した500方向・500作品です。番号は演出の識別子で、制作順ではありません。複数の作品がある方向は枝番号で区別しています。MVは収録資料の公開年を優先し、一部は記事掲載年を使用。画像は作品を識別するための掲載スチルや動画サムネイルで、解説にある瞬間とは異なる場合があります。

@@ -5,9 +5,9 @@
 const regs = { ...timelineRegions, ...japanAreas };
 const areaKeys = Object.keys(japanAreas);
 const inJapan = r => r === 'JP' || areaKeys.includes(r);
-const japanEditions = { jp: 'japan-100', jp2: 'japan-101-200' };
+const japanEditions = { jp: 'japan-100', jp2: 'japan-101-200', jp3: 'japan-201-700' };
 const isJapanEdition = key => Object.hasOwn(japanEditions, key);
-const japanRoutePattern = /^#(japan(?:-101-200|-100)?)(?:-(JP[A-Z]))?$/;
+const japanRoutePattern = /^#(japan(?:-201-700|-101-200|-100)?)(?:-(JP[A-Z]))?$/;
 const branch = w => w.area || w.r;
 // Retain the original history links even when earlier events are inserted.
 const historyKeys = [...timelineMilestones, ...japanMilestones];
@@ -57,10 +57,10 @@ for (const film of japanFilms) {
     ...film,
     id: film.uid,
     r: 'JP',
-    set: Number(film.uid.slice(2)) <= 100 ? 'jp' : 'jp2',
+    set: Number(film.uid.slice(2)) <= 100 ? 'jp' : Number(film.uid.slice(2)) <= 200 ? 'jp2' : 'jp3',
     group: japanAreas[film.area][0],
-    basis: '作品背景',
-    image: 'images/jp/' + film.uid + '.webp'
+    basis: film.yearBasis || '作品背景',
+    image: 'images/jp/' + film.uid + (Number(film.uid.slice(2)) > 200 ? '.svg' : '.webp')
   });
 }
 
@@ -87,7 +87,7 @@ const cover = [325, 396, 324, 405, 489, 526, 454, 596, 402, 799],
 const idx = new Map(
   items.map((w) => [
     w.uid,
-    norm([w.artist, w.work, w.dir, w.year, w.place, reg(w.r), w.area && reg(w.area), w.group, w.title, w.idea, w.proof].join(' '))
+    norm([w.artist, w.work, w.dir, w.year, w.place, reg(w.r), w.area && reg(w.area), w.group, w.title, w.idea, w.proof, w.publisher].join(' '))
   ])
 );
 const keys = Object.keys(timelineRegions),
@@ -201,6 +201,7 @@ function draw() {
   $('#japanAll').setAttribute('aria-pressed', r === 'JP' && !c);
   $('#japanOnly').setAttribute('aria-pressed', r === 'JP' && c === 'jp');
   $('#japanNew').setAttribute('aria-pressed', r === 'JP' && c === 'jp2');
+  $('#japan500').setAttribute('aria-pressed', r === 'JP' && c === 'jp3');
   const test = (w) =>
     director
       ? w.dir.split(' / ').some((d) => norm(d) === norm(director))
@@ -531,7 +532,7 @@ function openMovie(w, sequence) {
     : '';
   showDialog(
     note(w) + ' ' + w.uid + '　/　' + w.year + '　' + regs[w.r][1],
-    `<div class="article film" style="--c:${col(w.r)}"><div class="hero">${img(w)}<h3>${esc(w.work)}</h3><p>${esc(w.artist)}</p>${crew ? `<div style="margin-top:7px"><small>監督　</small>${crew}<div><small>監督名でほかの作品を探す</small></div></div>` : ''}<div class="links">${credits}</div>${w.backup ? '<p class="linknote">元の映像の公開状態を確認できないため、別資料も併記しています。</p>' : ''}</div><div class="details"><div class="filmhead"><span>${esc(w.group)}　/　${esc(w.place)}</span>${fav(w)}</div><h2>${esc(w.title)}</h2><p>${esc(w.idea)}</p><p class="source"><b>${esc(w.basis)}</b>${esc(w.proof)}</p>${comp}${also}<div class="links"><button data-scene="${w.r}" data-year="${w.year}">${reg(w.r)}の枝へ</button>${ret}${back}</div></div></div>`,
+    `<div class="article film" style="--c:${col(w.r)}"><div class="hero">${img(w)}<h3>${esc(w.work)}</h3><p>${esc(w.artist)}</p>${crew ? `<div style="margin-top:7px"><small>監督　</small>${crew}<div><small>監督名でほかの作品を探す</small></div></div>` : ''}<div class="links">${credits}</div>${w.backup ? '<p class="linknote">元の映像の公開状態を確認できないため、別資料も併記しています。</p>' : ''}</div><div class="details"><div class="filmhead"><span>${esc(w.group)}　/　${esc(w.place)}</span>${fav(w)}</div><h2>${esc(w.title)}</h2><p>${esc(w.idea)}</p><p class="source"><b>${esc(w.basis)}</b>${esc(w.proof)}${w.publisher ? `<br><small>動画掲載元：${esc(w.publisher)}</small>` : ''}</p>${comp}${also}<div class="links"><button data-scene="${w.r}" data-year="${w.year}">${reg(w.r)}の枝へ</button>${ret}${back}</div></div></div>`,
     contextArr.length > 1
   );
 }
@@ -645,6 +646,9 @@ function exportWorks(type) {
     id: w.id,
     collection: note(w),
     year: w.year,
+    year_basis: w.yearBasis || '',
+    publisher: w.publisher || '',
+    source_title: w.sourceTitle || '',
     region: reg(w.r),
     area: w.area ? reg(w.area) : '',
     place: w.place,
@@ -787,6 +791,9 @@ document.addEventListener('click', (e) => {
       extra($('#extra').hidden);
       break;
     case 'jpGo':
+    case 'japan500':
+      showJapan('jp3');
+      break;
     case 'japanNew':
       showJapan('jp2');
       break;

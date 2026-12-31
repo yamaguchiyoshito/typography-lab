@@ -1348,3 +1348,9 @@ body:has(dialog[open]) {
   #japanBar strong { display: none; }
   #japanBar button { font-size: clamp(11px, 3vw, 12px); }
 }
+
+/* Five edition controls must wrap comfortably at phone width. */
+@media (max-width: 600px) {
+  #japanBar > div { flex-wrap: wrap; }
+  #japanBar button { flex: 1 1 29%; }
+}
