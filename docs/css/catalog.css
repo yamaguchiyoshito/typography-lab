@@ -77,3 +77,6 @@ main{display:block;max-width:none;padding:13px clamp(12px,2.6vw,36px) 56px}.cata
  .result-head:has(#showReferences:not([hidden])){gap:6px;justify-content:space-between}
  .result-head:has(#showReferences:not([hidden])) #clear{margin:0;padding:0}
 }
+.art-compositions{display:block;border-top:1px solid var(--line);color:var(--accent);font-size:11px;padding:8px 10px;font-weight:600;text-decoration:none}
+.art-compositions::after{content:"→";float:right}
+.art-compositions:hover{text-decoration:underline}

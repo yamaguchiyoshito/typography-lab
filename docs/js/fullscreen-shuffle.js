@@ -61,7 +61,11 @@ function stepFullTechnique(direction){
  if(labArtMode==='free'&&shuffleTargets.has('palette'))[next.ink,next.bg]=shuffleOther([...new Set(paletteRows.map(([,fg,bg])=>fg+'|'+bg))],current.ink+'|'+current.bg).split('|');
  if(labArtMode==='free'&&shuffleTargets.has('background'))next.background={...current.background,id:shuffleOther(backgroundIds,current.background.id)};
  if(shuffleTargets.has('format'))next.format={...current.format,id:shuffleOther(formatIds,current.format.id)};
- if(shuffleTargets.has('silhouette')){const id=shuffleOther(silhouetteIds,current.silhouette.id);next.silhouette={...current.silhouette,id,layout:id==='none'?'center':shuffleOther(silhouetteOptionsFor(id).filter(l=>l!=='center'),current.silhouette.layout),interaction:shuffleOther(silhouetteInteractionIds,current.silhouette.interaction)}}
+ if(shuffleTargets.has('silhouette')){
+  const choices=silhouetteLayouts.filter(row=>row[0]!==current.silhouette.layout);
+  const [layout,,,,id]=choices[Math.floor(Math.random()*choices.length)];
+  next.silhouette={...current.silhouette,id,layout,interaction:shuffleOther(silhouetteInteractionIds,current.silhouette.interaction)};
+ }
  if(labArtMode==='free'&&shuffleTargets.has('params')){
   // Match the manual dice's range (10–94) and random seed, but do not
   // restart the current technique or modify any unselected composition axis.

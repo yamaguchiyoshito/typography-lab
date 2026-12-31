@@ -21,9 +21,11 @@ function labArtApply(modeChoice,recipeIndex){
  if(labArtMode==='swiss'&&labArtCurrent!=='swiss'&&!Number.isInteger(recipeIndex)){
   recipeIndex=swissFormatIndex[currentFormat.id]??2;
  }
- const options=Number.isInteger(recipeIndex)?{recipeIndex,...(labArtMode==='swiss'?{random:()=>.41}:{})}:{};
+ const study=!!artStudyColors[labArtMode];
+ if(study&&labArtCurrent!==labArtMode&&!Number.isInteger(recipeIndex))recipeIndex=0;
+ const options=Number.isInteger(recipeIndex)?{recipeIndex,...(labArtMode==='swiss'||study?{random:()=>.41}:{})}:{};
  // Compare compositions using the current font and colours. Variation stays random.
- const axes=labArtMode==='swiss'&&labArtCurrent==='swiss'&&Number.isInteger(recipeIndex)?['tech','typography','layout','params']:ArtDirection.allAxes;
+ const axes=(labArtMode==='swiss'||study)&&labArtCurrent===labArtMode&&Number.isInteger(recipeIndex)?['tech','typography','layout','params']:ArtDirection.allAxes;
  const next=labArtConstrain(shuffleSnapshot(),axes,options);next.time=.8;
  applyShuffleSnapshot(next);resetFullShuffle();labArtSync();syncShareUrl();
 }

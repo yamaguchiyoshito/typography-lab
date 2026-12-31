@@ -5,7 +5,19 @@ fillPresetSelect($('typographyPreset'),typographyPresets);fillPresetSelect($('la
 for(const [id,name,,label] of formatRows)$('formatPreset').add(new Option(name+' · '+label,id));
 $('formatPreset').onchange=()=>{$('layoutPreset').value=$('formatPreset').value==='screen'?'original':'format-auto';render();syncGalleryUrl()};
 for(const id of ['typographyPreset','layoutPreset'])$(id).onchange=()=>{render();syncGalleryUrl()};
-let gallerySilhouette={...silhouetteDefault};for(const [id,name] of [['none','なし'],...silhouetteAssets.map(a=>[a.id,a.name])])$('silMaterial').add(new Option(name,id));$('silMaterial').onchange=()=>{gallerySilhouette={...gallerySilhouette,id:$('silMaterial').value};render();syncGalleryUrl()};
+let gallerySilhouette={...silhouetteDefault};
+const figureSelect=$('silMaterial');
+figureSelect.add(new Option('なし','none'));
+for(const [layout,label,,,id] of silhouetteLayouts){
+ const name=silhouetteActiveAssets.find(a=>a.id===id).name;
+ figureSelect.add(new Option(name+' ／ '+label,layout));
+}
+figureSelect.onchange=()=>{
+ const row=silhouetteLayouts.find(r=>r[0]===figureSelect.value);
+ gallerySilhouette=row?silhouetteState({id:row[4],layout:row[0],opacity:100}):{...silhouetteDefault};
+ figureSelect.querySelector('[value=legacy]')?.remove();
+ render();syncGalleryUrl();
+};
 let palette=palettes[0],shown=0,order=[],debounce,shareFeedbackTimer,restoringShare=false;
 const backgroundPicker=mountBackgroundPicker($('backgroundPicker'),{getColors:()=>[palette.ink,palette.bg],onChange:()=>{render();syncGalleryUrl()}});
 const colorKey=p=>p.ink+'|'+p.bg;
@@ -75,7 +87,12 @@ function restoreGalleryUrl(){
  clearTimeout(debounce);restoringShare=true;
  const p=new URLSearchParams(location.search);
  for(const [k,v] of new URLSearchParams(location.hash.slice(1)))p.set(k,v);
- gallerySilhouette=silhouetteFromParams(p);$('silMaterial').value=gallerySilhouette.id;backgroundPicker.set(backgroundFromParams(p));$('formatPreset').value=formatFromParams(p).id;$('typographyPreset').value=validPreset(typographyPresets,p.get('typography'));$('layoutPreset').value=validPreset(layoutPresets,p.get('layout'));
+ gallerySilhouette=silhouetteFromParams(p);
+ figureSelect.querySelector('[value=legacy]')?.remove();
+ const row=silhouetteLayouts.find(r=>r[0]===gallerySilhouette.layout&&r[4]===gallerySilhouette.id);
+ if(gallerySilhouette.id!=='none'&&!row)figureSelect.add(new Option('共有された人物設定','legacy'));
+ figureSelect.value=gallerySilhouette.id==='none'?'none':row?.[0]||'legacy';
+ backgroundPicker.set(backgroundFromParams(p));$('formatPreset').value=formatFromParams(p).id;$('typographyPreset').value=validPreset(typographyPresets,p.get('typography'));$('layoutPreset').value=validPreset(layoutPresets,p.get('layout'));
  $('textInput').value=Array.from(p.get('text')??'認識のかたち').slice(0,32).join('');
  $('subtitleInput').value=Array.from(p.get('subtitle')??'').slice(0,64).join('');
  const color=(key,fallback)=>/^#[0-9a-f]{6}$/i.test(p.get(key)??'')?p.get(key).toLowerCase():fallback;

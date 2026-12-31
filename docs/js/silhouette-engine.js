@@ -14,16 +14,81 @@ function paintSilhouette(){const s=currentSilhouette,a=silhouetteAssets.find(a=>
  else if(kind==='negative'){o.drawImage(canvas,0,0);o.globalCompositeOperation='difference';o.fillStyle='#fff';o.fillRect(0,0,w,h)}
  else{o.fillRect(0,0,w,h)}o.globalCompositeOperation='destination-in';o.drawImage(silMask,0,0);if(kind==='behind'){o.globalCompositeOperation='destination-out';o.drawImage(silText,0,0,w,h)}}
  o.restore();ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=s.opacity/100;ctx.drawImage(silOverlay,0,0);ctx.restore()}
-function nextSilhouette(){if(gifExporting)return;setSilhouette({...currentSilhouette,id:silhouetteIds[(silhouetteIds.indexOf(currentSilhouette.id)+1)%silhouetteIds.length]});if(!playing)render();syncShareUrl()}
-function syncSilhouetteChoices(){
- const select=$('silLayout');if(!select)return;
- const s=currentSilhouette,choices=silhouetteOptionsFor(s.id);
- select.replaceChildren(new Option('標準（手動）','center'));
- for(const [id,name] of silhouetteLayouts)if(choices.includes(id))select.append(new Option(name,id));
- if(!choices.includes(s.layout)&&silhouetteLegacyIds.includes(s.layout)){const old=silhouetteLegacyLayouts.find(r=>r[0]===s.layout);select.append(new Option('旧構図 · '+old[1],s.layout))}
- select.value=s.layout;
- const description=$('silLayoutDesc'),row=silhouetteLayouts.find(r=>r[0]===s.layout);
- if(description)description.textContent=row?row[3]:'人物の位置と大きさを手動調整';
- const interaction=$('silInteraction');if(interaction){const inside=['body-flow','body-title'].includes(s.layout);interaction.disabled=inside;interaction.title=inside?'人物内部の文字組みを優先する構図':'文字との重なり方'}
+function chooseSilhouette(id,layout=silhouetteDefaultLayout(id)){
+ if(gifExporting||!silhouetteIds.includes(id)||!silhouetteCompatible(id,layout))return;
+ setSilhouette({...currentSilhouette,id,layout});
+ if(!playing)render();
+ syncShareUrl();
 }
-function initSilhouette(){const options=(id,list)=>{for(const [v,n] of list)$(id).append(new Option(n,v))};options('silMaterial',[['none','なし'],...silhouetteAssets.map(a=>[a.id,a.name])]);options('silInteraction',silhouetteInteractions);const fields={id:'silMaterial',layout:'silLayout',interaction:'silInteraction',scale:'silScale',x:'silX',y:'silY',opacity:'silOpacity'};const change=(event)=>{if(gifExporting)return;const state=Object.fromEntries(Object.entries(fields).map(([k,id])=>[k,$(id).value]));if(currentSilhouette.id==='none'&&state.id!=='none'&&state.layout==='center')state.layout='editorial-person';if(event?.target?.id==='silLayout'&&state.id==='none'&&state.layout!=='center'){state.id=silhouetteLayouts.find(r=>r[0]===state.layout)?.[4]||'work-03'}setSilhouette(state);if(!playing)render();syncShareUrl()};for(const id of Object.values(fields))$(id).addEventListener('input',change);for(const a of silhouetteAssets){const b=document.createElement('button');b.type='button';b.title=a.name;b.dataset.silhouette=a.id;b.setAttribute('aria-label',a.name);const c=document.createElement('canvas');c.width=100;c.height=100;const g=c.getContext('2d'),q=84/Math.max(a.w,a.h);g.translate(50,50);g.scale(q,q);g.translate(-(a.x||0)-a.w/2,-(a.y||0)-a.h/2);g.fillStyle='#eee';g.fill(silPath(a),'evenodd');b.append(c);b.onclick=()=>{$('silMaterial').value=a.id;change()};$('silThumbs').append(b)}$('fsSilhouette').onclick=()=>{nextSilhouette();revealFullControl()};setSilhouette(silhouetteDefault)}
+function nextSilhouette(){
+ const current=silhouetteIds.indexOf(currentSilhouette.id);
+ chooseSilhouette(silhouetteIds[(Math.max(0,current)+1)%silhouetteIds.length]);
+}
+function syncSilhouetteChoices(){
+ const select=$('silLayout'),material=$('silMaterial');if(!select||!material)return;
+ const s=currentSilhouette,retired=!silhouetteIds.includes(s.id);
+ // A linked legacy item is visible only while it is being displayed. Replacing
+ // the selection removes the disabled option, including on browser navigation.
+ const old=material.querySelector('option:disabled');
+ if(old&&old.value!==s.id)old.remove();
+ if(retired&&old?.value!==s.id){
+  const a=silhouetteAssets.find(a=>a.id===s.id);
+  const option=new Option('旧素材 · '+a.name,a.id);option.disabled=true;material.append(option);
+ }
+ const active=silhouetteLayouts.find(row=>row[0]===s.layout);
+ const choices=s.id==='none'?silhouetteLayoutIds:silhouetteOptionsFor(s.id);
+ const legacy=retired||!choices.includes(s.layout);
+ select.replaceChildren();
+ for(const [id,name,,,asset] of silhouetteLayouts)if(choices.includes(id)){
+  const label=s.id==='none'?name+' · '+silhouetteActiveAssets.find(a=>a.id===asset).name:name;
+  select.append(new Option(label,id));
+ }
+ if(!retired)select.append(new Option('手動配置','center'));
+ select.disabled=retired;
+ if(legacy){
+  const name=active?.[1]||silhouetteLegacyLayouts.find(row=>row[0]===s.layout)?.[1]||'人物と余白';
+  const option=new Option('旧構図 · '+name,s.layout);option.disabled=true;select.append(option);
+ }
+ select.value=s.layout;
+ const desc=$('silLayoutDesc');
+ if(desc)desc.textContent=retired?'共有リンクの旧素材を表示中。素材を選ぶと新しい構図に切り替わります。':legacy?'共有リンクの旧構図を表示中':s.id==='none'?'人物か構図を選ぶと、両方が切り替わります。':active?.[3]||'人物の位置と大きさを手動調整';
+ const interaction=$('silInteraction');
+ if(interaction){
+  const inside=['body-flow','body-title'].includes(s.layout);
+  interaction.disabled=inside;
+  interaction.title=inside?'人物内部の文字組みを優先する構図':'文字との重なり方';
+ }
+}
+function initSilhouette(){
+ const assets=silhouetteActiveAssets,material=$('silMaterial'),layouts=$('silLayout');
+ material.append(new Option('なし','none'));
+ for(const a of assets)material.append(new Option(a.name,a.id));
+ for(const [id,name] of silhouetteInteractions)$('silInteraction').append(new Option(name,id));
+ material.addEventListener('input',()=>chooseSilhouette(material.value));
+ layouts.addEventListener('input',()=>{
+  const row=silhouetteLayouts.find(r=>r[0]===layouts.value);
+  if(row)chooseSilhouette(row[4],row[0]);
+  else if(layouts.value==='center'&&silhouetteIds.includes(currentSilhouette.id))chooseSilhouette(currentSilhouette.id,'center');
+ });
+ // Changing a slider must not replace an older linked composition with a new one.
+ for(const [key,id] of Object.entries({interaction:'silInteraction',scale:'silScale',x:'silX',y:'silY',opacity:'silOpacity'})){
+  $(id).addEventListener('input',e=>{
+   if(gifExporting)return;
+   setSilhouette({...currentSilhouette,[key]:e.target.value});
+   if(!playing)render();syncShareUrl();
+  });
+ }
+ for(const a of assets){
+  const b=document.createElement('button');b.type='button';b.dataset.silhouette=a.id;
+  b.title=a.name+' · '+silhouetteLayouts.filter(r=>r[4]===a.id).map(r=>r[1]).join(' / ');
+  b.setAttribute('aria-label',a.name);
+  const c=document.createElement('canvas');c.width=128;c.height=128;
+  const g=c.getContext('2d'),q=108/Math.max(a.w,a.h);
+  g.translate(64,64);g.scale(q,q);g.translate(-(a.x||0)-a.w/2,-(a.y||0)-a.h/2);
+  g.fillStyle='#eee';g.fill(silPath(a),'evenodd');b.append(c);
+  b.onclick=()=>chooseSilhouette(a.id);
+  $('silThumbs').append(b);
+ }
+ $('fsSilhouette').onclick=()=>{nextSilhouette();revealFullControl()};
+ setSilhouette(silhouetteDefault);
+}

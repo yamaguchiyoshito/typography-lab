@@ -1,4 +1,16 @@
 'use strict';
+// Ink, ground and two spot colours. Rendering and the shared URL resolve
+// secondary colours from the same pair, so exports need no extra state.
+const artStudyColors={
+ bauhaus:[['#1c2021','#f3e8cb','#d43c25','#254683'],['#161918','#f1c238','#ce3120','#19375b'],['#f7eed9','#17396b','#ea5537','#f2bd35']],
+ 'op-art':[['#121211','#faf8ee','#23221e','#555552'],['#101d47','#f8f7f0','#243581','#31487f'],['#f2ede3','#161615','#eee6cb','#dadada']],
+ 'japanese-minimalism':[['#18251f','#f3efe4','#bd3d27','#66736b'],['#171916','#fcfcf8','#b72614','#697478'],['#f8f3e7','#173027','#f49270','#a4bca7']],
+ 'riso-print':[['#1245c9','#fbf4dc','#ff4934','#f83686'],['#213579','#fff5ea','#fa357b','#ff8e10'],['#005b62','#f5efdd','#ff6432','#e03996']],
+ brutalism:[['#181916','#d7d2c6','#b0260e','#312e29'],['#171816','#e5ef39','#111111','#464932'],['#f1efe6','#1c1c1b','#d7ed53','#fcfbf4']],
+ cinematic:[['#f8e6be','#160d13','#e94825','#f58c46'],['#e4f2ef','#071320','#50acba','#aac8e1'],['#f5e7de','#160a0e','#a31836','#fb683c']],
+ organic:[['#143c30','#eeeed4','#4d7950','#bc6031'],['#ffefbf','#102c26','#61bf89','#e79b60'],['#2c2362','#f5dfcc','#9361a4','#c24234']],
+ glitch:[['#f6f4e8','#12111b','#24e6dc','#fa4371'],['#d7f9b1','#121814','#83ec73','#f7b9df'],['#dfe7fb','#14102f','#61bfff','#ff568d']]
+};
 // Art directions are curated generators, not new technique IDs. Stable IDs and
 // independent candidate pools allow more profiles to be added without renderer changes.
 const ArtDirection=(()=>{
@@ -42,10 +54,15 @@ const ArtDirection=(()=>{
  // Active art directions are deliberately limited. Each recipe couples an effect,
  // a composition, a typography treatment and a surface. Archived IDs still open
  // old shared URLs but do not participate in the picker or random direction.
+ // Each study owns its geometry, lettering, and ground as one composition.
+ const study=(start,font,weights,params,count=3)=>({
+   font,weights,params,size:[96,106],maxBg:0,
+   recipes:Array.from({length:count},(_,i)=>[start+i,'original','original','plain'])
+ });
  const curation={
  swiss:{
-   intent:'主題と副題が共有する軸で、視線を次の行へ送る。',
-   composition:'左端揃えは主題と副題の左端を揃える。共通基線は主題の一行目と右の副題の基線を合わせる。行末折り返しは上段の右端から下段を始め、その左端に副題を置く。副題が空なら主題だけで組み直す。',
+   intent:'離れた文字の端や基線を揃えて、視線を次の行へ送る。',
+   composition:'《Der Film》の離れた活字の左端を手掛かりにする。左端揃えは主題と副題の左端を揃える。共通基線は主題の一行目と右の副題の基線を合わせる。行末折り返しは上段の右端から下段を始め、その左端に副題を置く。副題が空なら主題だけで組み直す。',
    type:'太い角ゴシックとサンセリフ。字面の端を実測し、和文の助詞や欧文の単語が不自然に分かれない位置で改行する。主題が小さくなりすぎる場合は副題を折り返す。',
    color:'生成り・白・淡い灰青に黒や濃紺を置く。朱のアクセント、朱地、暗い地に紙白を使う構成を含む五組。単色でも揃えの規則を保つ。',
    surface:'無地。文字の位置と余白だけで段組みを示す。書影では上下の距離、正方形では左右の均衡、スマホ壁紙では上部の空きを重視する。',
@@ -57,9 +74,16 @@ const ArtDirection=(()=>{
     [1319,'swiss-step','swiss-type-tight','plain']
    ],paletteMap:[[1,0,2],[2,0,3],[1,0,4]]
  },
- bauhaus:{intent:'文字と幾何学的な面を等価な造形要素として扱う。',composition:'非対称の軸と明快な二分割・斜線。主題は面の重心を作る。',type:'幾何学的なゴシック、太字。文字群を凝集させる。',color:'赤・青・黄を中心に、黒・生成りと強く対比。色面は二〜三領域に抑える。',surface:'斜めの色面、二分割、グリッド。平面的で明瞭。',avoid:'写実的な光、ぼかし、微粒子、複雑な装飾。',size:[98,128],weights:['700','900'],maxBg:36,recipes:[
- [1285,'editorial-asym','original','diagonal'],[1285,'editorial-grid','compact-ink','grid'],[1285,'editorial-block','compact-ink','split']]},
- 'pop-art':{intent:'活字そのものを大衆印刷の強い像へ変える。平面色、余白、反復、尺度、正負の関係で成立させる。',composition:'Monumental / Serial / Color Field / Screenprint / Cropped / Negative の六つの造形規則。裁ち落とし以外は全文の判読を保つ。裁ち落としには全文の小さな活字面を残す。',type:'太いサンセリフ。実測した行幅とインク境界で組む。文字の不規則な大小・回転は行わない。',color:'8組の限定特色。彩度は高くても色数を抑え、各色面の文字コントラストを確保する。',surface:'無地を原則とし、必要なときだけ紙の微細な粒子を加える。色面自体が構図であり装飾ではない。',avoid:'太い縁取り、二重輪郭、擬似立体影、漫画の集中線、放射、ジグザグ、全面網点、跳ねる基線。',size:[96,110],weights:['900'],maxBg:18,recipes:[
+ bauhaus:{
+   ...study(1320,'geo',['700','900'],[[33,73],[25,68]]),
+   intent:'円や帯の形から、題字が始まる場所と一行の長さを決める。',
+   composition:'《Bauhaus Exhibition》の円と文字の接点に注目。接線に揃える、帯に沿って傾ける、円の内側で行幅を変える、の三構図。',
+   type:'均一な太さのゴシック。副題の位置も主題と同じ軸で決める。',
+   color:'生成り、黄、群青の地。朱を基準に、黒や青の面で釣り合いを取る。',
+   surface:'輪郭をくっきり切り分ける。色面の境界を文字の基準線として使う。',
+   avoid:'文字と接点を持たない図形、立体的な陰影、飾りの罫線。'
+ },
+ 'pop-art':{intent:'一語を画面いっぱいに拡大したり、同じ形を刷り重ねたりして、活字を一枚の絵にする。',composition:'《OOF》の一語が占める面積と《Marilyn Monroe》の色の置換に着目。Monumental / Serial / Color Field / Screenprint / Cropped / Negative の六つの造形規則。裁ち落とし以外は全文の判読を保つ。裁ち落としには全文の小さな活字面を残す。',type:'太いサンセリフ。実測した行幅とインク境界で組む。文字の不規則な大小・回転は行わない。',color:'8組の限定特色。彩度は高くても色数を抑え、各色面の文字コントラストを確保する。',surface:'無地を原則とし、必要なときだけ紙の微細な粒子を加える。色面自体が構図であり装飾ではない。',avoid:'太い縁取り、二重輪郭、擬似立体影、漫画の集中線、放射、ジグザグ、全面網点、跳ねる基線。',size:[96,110],weights:['900'],maxBg:18,recipes:[
  [1311,'pop-graphic-monumental','pop-type-optical','plain'],
  [1312,'pop-graphic-serial','pop-type-tall','plain'],
  [1313,'pop-graphic-field','pop-type-expanded','plain'],
@@ -67,22 +91,77 @@ const ArtDirection=(()=>{
  [1315,'pop-graphic-crop','pop-type-air','plain'],
  [1316,'pop-graphic-negative','pop-type-tall','plain']
  ],params:[[32,63],[38,72]],paletteMap:[[0,1,5],[1,3,5],[0,3,7],[1,2,7],[2,4,6],[3,4,6]]},
- 'op-art':{intent:'色の情報を削り、周期性・反転・干渉そのものを知覚させる。',composition:'中央対称、等間隔、反復。視覚の中心は一つ。',type:'均質なサンセリフ。輪郭は連続し、文字の反復間隔を明確にする。',color:'黒と白に近い無彩色。色相ではなく明暗差で成立させる。',surface:'斜線、同心円、干渉縞。反復密度を管理する。',avoid:'多色、ランダムな粒子、装飾的な曲線、過剰な変形。',size:[92,124],weights:['700','900'],maxBg:29,recipes:[
- [1285,'editorial-symmetry','original','hatch'],[1285,'original','tight','rings'],[32,'original','wide','hatch'],[1285,'grid','wide','interference']]},
- 'japanese-minimalism':{intent:'文字のある場所ではなく、文字の周囲に残る間を構図の主役とする。',composition:'非対称の余白、静かな縦組み、左下または上部の小さな重心。',type:'明朝を基準に、標準ウェイトと自然な字間。行や字の間を広く保つ。',color:'墨、紙、深緑、茶。低彩度で色数を制限する。',surface:'無地、微かな紙繊維。余白は均質に保つ。',avoid:'極太字、高彩度、全面充填、強い影、密集する装飾。',size:[58,88],weights:['400'],maxBg:10,recipes:[
- [1285,'editorial-margin','refined-air','plain'],[1285,'vertical','original','fiber'],[1285,'editorial-upper','optical-spacing','plain']]},
- 'riso-print':{intent:'機械的に完璧でない印刷の色重なりと紙の手触りを作品の個性にする。',composition:'明快な二段・左揃え。印刷面を大きく、その外側に紙の余白を残す。',type:'太字ゴシック。太い筆画の中に小さな印刷の欠けを許す。',color:'温かい紙色と赤・青・赤茶のインク。純白・ネオンは使わない。',surface:'リソグラフ、網点、版ずれ、紙のかすれ。機械的な繰り返しを残す。',avoid:'光沢、金属的な立体、強いぼかし、デジタル発光色。',size:[94,125],weights:['700','900'],maxBg:39,recipes:[
- [1285,'editorial-stack','compact-ink','riso'],[1285,'editorial-block','original','paper-wear'],[1285,'editorial-asym','tight','misregister']]},
- brutalism:{intent:'字の重さと裁ち落としを建築的な量塊として見せる。',composition:'巨大な文字面、画面端の裁ち落とし、断面。別の行を残して意味を読ませる。',type:'極太サンセリフ。字間を詰め、主要文字を巨大化。',color:'黒・コンクリート色・生成り。警告色の黄は例外。',surface:'無地、粗い紙、細いグリッド。構造を隠さない。',avoid:'繊細な明朝、飾り罫、甘いグラデーション、均等な小文字群。',size:[122,140],weights:['900'],maxBg:23,recipes:[
- [1285,'editorial-section','tight','grid'],[1285,'editorial-cut','compact-ink','plain'],[62,'editorial-block','compact-ink','grain']]},
- cinematic:{intent:'映画のタイトルカードのように、静かな広がりと時間の予感を作る。',composition:'大きな中央の題、または遠近を持つ二層の文字面。余白を画角として扱う。',type:'明朝・セリフ。標準〜太字、整った字間。',color:'深い青・黒・赤褐色に、暖かい白または淡い光。',surface:'柔らかな中央光、周辺減光、霧、フィルム。明部を限定する。',avoid:'極端な裁ち落とし、網点、格子、ビビッド原色、切断された字形。',size:[96,124],weights:['400','700'],maxBg:37,recipes:[
- [1285,'original','wide','vignette'],[1285,'editorial-center-stack','optical-spacing','spot'],[1285,'editorial-depth','original','mist']]},
- organic:{intent:'文字と背景を有機的な流れの中に置き、規則的な反復から離れる。',composition:'緩い弧、連続する流線、非対称な重心。読み順を大きく崩さない。',type:'丸みのあるゴシック。自然な字間と穏やかな伸縮。',color:'深緑、土色、水色、淡い生成り。自然由来の低〜中彩度。',surface:'流れ、枝分かれ、拡散。滑らかな曲線を重ねる。',avoid:'鋭角の格子、ネオン、硬い直線、文字の飛散。',size:[94,124],weights:['400','700'],maxBg:34,recipes:[
- [1285,'editorial-arc','original','org-flow'],[13,'original','wave','org-branch'],[4,'arc','original','org-reaction']]},
- glitch:{intent:'情報伝達の破綻を見せながら、元のメッセージの痕跡を残す。',composition:'水平断層、部分的なずれ、明瞭な主文字群と別尺度の断片。',type:'等幅または太いゴシック。原形の一部は必ず読めるようにする。',color:'暗い無彩色に緑・ピンク・シアン。強い信号色は局所に限定。',surface:'走査線、信号、版ずれ。小面積の誤差を反復する。',avoid:'全面ノイズ、過度なランダム飛散、白い発光点滅、全文字の消失。',size:[98,130],weights:['700','900'],maxBg:30,recipes:[
- [50,'original','tight','scanlines'],[26,'original','tight','info-signal'],[1285,'editorial-overlay','tight','misregister']]}
+ 'op-art':{
+   ...study(1323,'sans',['700','900'],[[30,69],[35,76]],4),
+   intent:'縞の太さと間隔の変化だけで、文字を地から浮かび上がらせる。',
+   composition:'《Current》では線の屈曲、《Capella 4B》では密度の変化を追う。縦縞、横縞、交差する格子、同心の波紋の四構図。',
+   type:'太いサンセリフの字面を境に、線が曲がる量や太る場所を反転する。',
+   color:'黒と紙白、紺と白、墨地と白の三組。線と地の明度差を大きく取る。',
+   surface:'画面の端から端まで線を通す。小さい画面では縞の本数を抑える。',
+   avoid:'文字の外側だけを覆う縞、独立した影、細かすぎて潰れる線。'
+ },
+ 'japanese-minimalism':{
+   ...study(1327,'mincho',['400','700'],[[36,70],[29,70]]),
+   intent:'一字の重みと、そこから次の文字までの空白を読む。',
+   composition:'《JAPAN HOUSE》の文字のまとまりと無印良品「地平線」の空きに着目。一字を離す、二列に間を取る、紙端に寄せる。',
+   type:'明朝を軸に、強い一字と細い行を対置する。副題は小さく離す。',
+   color:'紙白、生成りに墨を置く。濃緑の地では主従の明暗を返す。',
+   surface:'平らな地を広く残し、視線の止まる場所を一つに絞る。',
+   avoid:'余白を埋める小物、飾りの落款、均等な全面配置。'
+ },
+ 'riso-print':{
+   ...study(1330,'sans',['700','900'],[[48,81],[20,61]]),
+   intent:'紙の上で二つの版が重なる場所に、第三の色を生む。',
+   composition:'《Riso colors and overprint》の重なりを、網点を横切る題字、傾きの違う二版、分版見本の三通りに展開。',
+   type:'太い字の中に網点や下の版が見える面積を確保する。',
+   color:'生成りの紙に、青と朱、紺と桃、深緑と橙の二色を組む。',
+   surface:'インクを重ねた領域の濃さと、紙が見える版の縁を描き分ける。',
+   avoid:'一律の色収差、発光、紙全体を一様に汚すノイズ。'
+ },
+ brutalism:{
+   ...study(1333,'bold',['900'],[[29,74],[30,66]]),
+   intent:'活字を押し縮め、行の密度と画面の端に緊張を作る。',
+   composition:'《The Public Theater, 95–96 Season》の太さと幅の衝突に着目。両端を揃える圧縮、巨大な一字の切断、文字を抜く反転ブロック。',
+   type:'極太字の幅を行ごとに変える。一字を裁ち落とすときは別の位置に全文を残す。',
+   color:'墨と灰白、黄緑と黒、黒地と生成り。文字と面を明確に分ける。',
+   surface:'文字の外縁をそのまま面の境界に使う。',
+   avoid:'装飾のための破損、細い飾り線、全文の裁ち落とし。'
+ },
+ cinematic:{
+   ...study(1336,'serif',['700','900'],[[41,79],[25,69]]),
+   intent:'暗い画面のどこに光を通すかで、題字の現れ方を変える。',
+   composition:'《Alien》の離れた文字と《The Dead Zone》の文字型の窓に注目。水平線の残光、字面から見える遠景、縁に残る光の三構図。',
+   type:'セリフ体の字間を開ける。窓になる字には奥の景色が見える太い画を使う。',
+   color:'深い紺や赤褐色に、青白い光、琥珀、赤を一系統ずつ組む。',
+   surface:'暗部を広く残し、光源と文字の距離で明るさを変える。',
+   avoid:'全面の白い光、字幕を模した余計な文字、均一なドロップシャドウ。'
+ },
+ organic:{
+   ...study(1339,'round',['700','900'],[[35,71],[31,66]]),
+   intent:'文字と葉脈や花弁が一続きに見えるよう、輪郭を同じ曲線に沿わせる。',
+   composition:'《Floraform》の縁のうねりと《The Yardbirds, The Doors》の曲線を、流線の帯、茎が伸びる縦の構図、花弁の環へ展開。',
+   type:'丸みのある字を、曲線の間隔に従って伸縮させる。中心に抜けを残す。',
+   color:'草木の濃淡と生成り、紫と桃色。隣り合う色の明度をずらす。',
+   surface:'曲線の間隔や分岐を少しずつ変え、文字から背景に同じ流れを通す。',
+   avoid:'均一な波形、文字から離れた植物の飾り、読めないほどの飛散。'
+ },
+ glitch:{
+   ...study(1342,'mono',['700','900'],[[24,57],[24,64]]),
+   intent:'情報のずれを一部に集め、残った文字から何が欠けたかを感じさせる。',
+   composition:'《Magnet TV》の局所変形と《Se7en》の残像に注目。走査のずれ、欠けた画素、信号の残像を別々に扱う。',
+   type:'太い等幅書体を基準に、切断や遅れの前後で同じ字形を追える範囲を残す。',
+   color:'暗い地に明るい主文字。青緑、桃、緑などの信号色はずれた断片に絞る。',
+   surface:'横帯、矩形の粒、色のずれを局所的に動かす。',
+   avoid:'全面の点滅、全行を覆うノイズ、常時三重に見える字。'
+ }
  };
- for(const p of profiles){const rule=curation[p.id];if(!rule)continue;p.rule=rule;p.effects=[...new Set(rule.recipes.map(r=>r[0]))];p.layouts=[...new Set(rule.recipes.map(r=>r[1]))];p.typography=[...new Set(rule.recipes.map(r=>r[2]))];p.backgrounds=[...new Set(rule.recipes.map(r=>r[3]))];p.maxBg=rule.maxBg;p.range=[Math.min(...rule.weights.map(Number)),Math.max(...rule.weights.map(Number)),...rule.size];}
+ for(const p of profiles){const rule=curation[p.id];if(!rule)continue;
+   p.rule=rule;p.description=rule.intent;
+   if(artStudyColors[p.id]){
+     p.font=rule.font;
+     p.palettes=artStudyColors[p.id].map(row=>row.slice(0,2));
+   }
+   p.effects=[...new Set(rule.recipes.map(r=>r[0]))];p.layouts=[...new Set(rule.recipes.map(r=>r[1]))];p.typography=[...new Set(rule.recipes.map(r=>r[2]))];p.backgrounds=[...new Set(rule.recipes.map(r=>r[3]))];p.maxBg=rule.maxBg;p.range=[Math.min(...rule.weights.map(Number)),Math.max(...rule.weights.map(Number)),...rule.size];}
  // Curated order balances restrained, expressive, print and digital choices.
  const activeProfiles=Object.keys(curation).map(id=>profiles.find(p=>p.id===id));
  const byId=new Map(profiles.map(p=>[p.id,p]));

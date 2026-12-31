@@ -117,16 +117,17 @@ function render(){
  if(dirty)rebuild();
  if(typeof typographyMode==='undefined'){paintRenderFrame();drawSubtitle();return}
  const savedType=typographyMode,savedLayout=layoutMode,metaType=metaGlyphById.get(savedType),metaLayout=metaGlyphById.get(savedLayout),metaEffect=isMetaMode(mode)?mode-1285:undefined;
- const swiss=isSwissEffect(mode),integrated=swiss&&swissNative()&&metaType===undefined&&metaLayout===undefined;
- if(!swiss&&savedLayout==='format-auto'&&typeof currentFormat!=='undefined')layoutMode=formatAutoLayout(currentFormat.id);
+ const swiss=isSwissEffect(mode),study=isArtStudy(mode)&&artStudyNative();
+ const integrated=(study||swiss&&swissNative())&&metaType===undefined&&metaLayout===undefined;
+ if(!swiss&&!study&&savedLayout==='format-auto'&&typeof currentFormat!=='undefined')layoutMode=formatAutoLayout(currentFormat.id);
  if(metaType!==undefined)typographyMode='original';if(metaLayout!==undefined)layoutMode='original';
  try{
   const arranged=typographyMode!=='original'||layoutMode!=='original',patterns=[...new Set([metaEffect,metaLayout,metaType].filter(v=>v!==undefined))];
-  if((swiss||isPopEffect(mode))&&!patterns.length){paintRenderFrame()}else if(patterns.length){
+  if((swiss||study||isPopEffect(mode))&&!patterns.length){paintRenderFrame()}else if(patterns.length){
    const a=values[mode][0]/100,b=values[mode][1]/100;
    let source=null;
    if(arranged&&(metaEffect!==undefined||mode===1284)){drawNeutralArrangement(.5,1);source=canvas}
-   else if(swiss||isPopEffect(mode)){paintRenderFrame();source=canvas}
+   else if(swiss||study||isPopEffect(mode)){paintRenderFrame();source=canvas}
    else if(metaEffect===undefined&&mode!==1284){const target=arrangementRenderTarget();paintRenderFrame(target);applyTypographyLayout(target?target.canvas:canvas,target);source=canvas}
    // Capture once; multiple selected patterns share the same macro stencil.
    const stencil=metaMacro(a,b,source);

@@ -21,7 +21,7 @@ settings.timing=readChoice('timing',['fixed','random'],settings.timing);
 if(initial.has('motion'))settings.motion=initial.get('motion')!=='0';
 if(initial.has('axes')){const selected=initial.get('axes').split(',').filter(k=>Object.hasOwn(axes,k));if(selected.length)settings.axes=new Set(selected)}
 const color=(k,f)=>/^#[0-9a-f]{6}$/i.test(initial.get(k)||'')?initial.get(k):f;
-const base={tech:Math.round(num('tech',1285,1,1319)),text:initial.get('text')??'More For Me, More For You',subtitle:initial.get('subtitle')??'',target:initial.get('target')??'世界のかたち',font:initial.get('font')??'sans-serif',weight:initial.get('weight')??'700',size:num('size',100,40,140),ink:color('ink','#efe8c9'),bg:color('bg','#161b19'),typography:initial.get('typography')??'original',layout:initial.get('layout')??'format-auto',background:initial.get('background')??'plain',bgStrength:num('bgStrength',30,0,100),bgScale:num('bgScale',100,50,200),bgMotion:num('bgMotion',50,0,100),format:initial.get('format')??'screen',matMargin:num('matMargin',20,5,35),a:num('a',50,0,100),b:num('b',100,0,100),seed:Math.round(num('seed',321,0,999999)),time:num('time',.8,0,1e7),silhouette:initial.get('silhouette')??'none',silLayout:initial.get('silLayout')??'center',silInteraction:initial.get('silInteraction')??'behind',silScale:num('silScale',100,20,200),silX:num('silX',50,0,100),silY:num('silY',50,0,100),silOpacity:num('silOpacity',65,0,100),play:'0'};
+const base={tech:Math.round(num('tech',1285,1,1344)),text:initial.get('text')??'More For Me, More For You',subtitle:initial.get('subtitle')??'',target:initial.get('target')??'世界のかたち',font:initial.get('font')??'sans-serif',weight:initial.get('weight')??'700',size:num('size',100,40,140),ink:color('ink','#efe8c9'),bg:color('bg','#161b19'),typography:initial.get('typography')??'original',layout:initial.get('layout')??'format-auto',background:initial.get('background')??'plain',bgStrength:num('bgStrength',30,0,100),bgScale:num('bgScale',100,50,200),bgMotion:num('bgMotion',50,0,100),format:initial.get('format')??'screen',matMargin:num('matMargin',20,5,35),a:num('a',50,0,100),b:num('b',100,0,100),seed:Math.round(num('seed',321,0,999999)),time:num('time',.8,0,1e7),silhouette:initial.get('silhouette')??'none',silLayout:initial.get('silLayout')??'center',silInteraction:initial.get('silInteraction')??'behind',silScale:num('silScale',100,20,200),silX:num('silX',50,0,100),silY:num('silY',50,0,100),silOpacity:num('silOpacity',65,0,100),play:'0'};
 if(artMode!=='free'&&ArtDirection.byId.has(initial.get('artDirection')))base.artDirection=initial.get('artDirection');
 if(albumToneDecode(initial.get('bgTone'))&&albumBackgroundIds.has(base.background))base.bgTone=initial.get('bgTone');
 if(musicSignalDecode(initial.get('bgSignal'))&&musicBackgroundIds.has(base.background))base.bgSignal=initial.get('bgSignal');
@@ -52,8 +52,14 @@ function randomize(s,axis,soft=false,curated=false){switch(axis){
  case 'palette':{let pool=registry.palettes.filter(r=>!curated||Math.abs(brightness(r[1])-brightness(r[2]))>95);if(settings.duration<=.75)pool=pool.filter(r=>Math.abs(brightness(r[2])-brightness(s.bg))<48);const c=pick(pool.filter(r=>r[1]!==s.ink||r[2]!==s.bg));if(c){s.ink=soft?colorMix(s.ink,c[1],.23):c[1];s.bg=soft?colorMix(s.bg,c[2],.23):c[2]}break}
  case 'background':if(soft){s.bgStrength=clamp(s.bgStrength+Math.round((Math.random()-.5)*18),8,65);s.bgScale=clamp(s.bgScale+Math.round((Math.random()-.5)*20),50,200)}else{s.background=other(registry.backgrounds.filter(r=>!musicBackgroundIds.has(r.id)&&!albumBackgroundIds.has(r.id)).map(r=>r.id),s.background);if(curated)s.bgStrength=22;delete s.bgTone}break;
  case 'format':{let pool=registry.formats;if(settings.duration<=.75){const matte=registry.formats.find(r=>r[0]===s.format)?.[4]==='mat';pool=pool.filter(r=>(r[4]==='mat')===matte)}s.format=other(pool.map(r=>r[0]),s.format);break}
- case 'silhouette':{const pool=registry.silhouettes.filter(id=>!registry.silhouetteLayouts.includes(s.silLayout)||(registry.silhouetteOptions[id]||[]).includes(s.silLayout));s.silhouette=other(pool,s.silhouette);break}
- case 'silLayout':s.silLayout=other(registry.silhouetteOptions[s.silhouette]||registry.silhouetteLayouts,s.silLayout);break;
+ case 'silhouette':
+ case 'silLayout':{
+  // An active figure and its type placement travel together. A change of
+  // layout can also switch between the two treatments of the seated figure.
+  const choices=registry.silhouettePairs.filter(pair=>pair[axis]!==s[axis]);
+  Object.assign(s,pick(choices));
+  break;
+ }
  case 'silInteraction':s.silInteraction=other(registry.silhouetteInteractions,s.silInteraction);break;
  case 'params':s.a=soft?clamp(s.a+Math.round((Math.random()-.5)*18),0,100):Math.round(Math.random()*84+10);s.b=soft?clamp(s.b+Math.round((Math.random()-.5)*18),0,100):Math.round(Math.random()*84+10);if(!soft)s.seed=Math.floor(Math.random()*1000000);break;
 }}
@@ -61,11 +67,11 @@ function musicTransform(s){return lyricsTransform(audioBgTransform(musicTimeTran
 function directionGenerate(s,chosen,rapid=true){return artMode==='free'?s:ArtDirection.generate(s,registry,artMode,{axes:chosen,fonts:theaterFontPool(),rapid:rapid&&settings.duration<=.75})}
 function generateRaw(from){const s={...from,text:$('word').value,subtitle:$('subtitle').value},selected=[...settings.axes],i=++sequence;
  if(settings.mode==='media'){if(settings.axes.has('format')){const ids=registry.formats.map(r=>r[0]);s.format=ids[(ids.indexOf(s.format)+1)%ids.length]}return artMode==='random'?directionGenerate(s,[]):s}
- if(settings.mode==='theme'&&i%4===0){for(const axis of selected){if(axis==='palette'){s.ink=anchor.ink;s.bg=anchor.bg}else if(axis==='params'){s.a=anchor.a;s.b=anchor.b;s.seed=anchor.seed}else if(axis==='background'){for(const k of ['background','bgStrength','bgScale','bgMotion'])s[k]=anchor[k]}else s[axis]=anchor[axis]}return artMode==='random'?directionGenerate(s,[]):s}
+ if(settings.mode==='theme'&&i%4===0){for(const axis of selected){if(axis==='palette'){s.ink=anchor.ink;s.bg=anchor.bg}else if(axis==='params'){s.a=anchor.a;s.b=anchor.b;s.seed=anchor.seed}else if(axis==='background'){for(const k of ['background','bgStrength','bgScale','bgMotion'])s[k]=anchor[k]}else if(axis==='silhouette'||axis==='silLayout'){s.silhouette=anchor.silhouette;s.silLayout=anchor.silLayout}else s[axis]=anchor[axis]}return artMode==='random'?directionGenerate(s,[]):s}
  let chosen=settings.mode==='single'?(selected.length?[pick(selected)]:[]):settings.mode==='variation'?selected.filter(a=>['params','palette','background'].includes(a)):selected;
  if(settings.mode==='variation'&&!chosen.length&&selected.length)chosen=[pick(selected)];
  if(chosen.includes('format'))randomize(s,'format',false,settings.mode==='curated');
- for(const axis of chosen.filter(a=>a!=='format'&&(artMode==='free'||!ArtDirection.allAxes.includes(a))))randomize(s,axis,settings.mode==='variation',settings.mode==='curated');
+ for(const axis of chosen.filter(a=>a!=='format'&&!(a==='silLayout'&&chosen.includes('silhouette'))&&(artMode==='free'||!ArtDirection.allAxes.includes(a))))randomize(s,axis,settings.mode==='variation',settings.mode==='curated');
  // Each state has a reproducible phase; time is not changed if motion is disabled.
  if(settings.motion)s.time=settings.mode==='variation'?from.time+.35:.8;
  return directionGenerate(s,chosen);
@@ -223,4 +229,4 @@ async function applyArtDirection(value){
  finally{artDirectionUpdating=false;artControl?.sync(artMode,current?.state.artDirection);syncTheaterUrl();prefetch()}
 }
 artControl=ArtDirection.mount($('theaterArtDirection'),artMode,applyArtDirection,applyArtDirection);
-window.addEventListener('hashchange',()=>location.reload());refreshUI();$('notice').classList.add('visible');setTimeout(()=>{if(!ready)notify('描画エンジンを準備できませんでした。ページを再読み込みしてください。',10000)},15000);renderer.src='./lab.html?thumbnail=1&theater=1&v=theaterSwiss1';requestAnimationFrame(frame);
+window.addEventListener('hashchange',()=>location.reload());refreshUI();$('notice').classList.add('visible');setTimeout(()=>{if(!ready)notify('描画エンジンを準備できませんでした。ページを再読み込みしてください。',10000)},15000);renderer.src='./lab.html?thumbnail=1&theater=1&v=theaterStudies1';requestAnimationFrame(frame);

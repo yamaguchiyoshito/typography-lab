@@ -21,7 +21,7 @@ assert.deepEqual(homeFiles,["js/registry.js",...techniques,"js/home.js"],"Run np
 const scope=vm.createContext({});
 for(const f of files){const source=readFileSync(resolve(docs,f),'utf8');const script=new vm.Script(source,{filename:f});if(f==='js/registry.js'||f.startsWith('js/techniques/'))script.runInContext(scope)}
 const count=vm.runInContext('validateRegistry(); modes.length',scope);
-assert(count===1319);
+assert(count===1344);
 const expectedNew=[20,16,16,16,16,12,8];
 assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(Object.values(modes.slice(1096,1200).reduce((a,m)=>(a[m[1]]=(a[m[1]]||0)+1,a),{})))",scope)),expectedNew);
 assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(Object.values(modes.slice(1200,1260).reduce((a,m)=>(a[m[1]]=(a[m[1]]||0)+1,a),{})))",scope)),[10,10,10,10,10,10]);
@@ -30,12 +30,12 @@ console.log('Registry valid:',count,'techniques in',techniques.length,'files');
 
 const composition=readFileSync(resolve(docs,'composition.html'),'utf8');
 const compositionFiles=[...composition.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
-assert.deepEqual(compositionFiles,["js/registry.js",...techniques,"js/palettes.js","js/gif.js","js/renderer.js","js/composition-engine.js","js/composition-recipes.js","js/composition-source.js","js/composition.js"]);
+assert.deepEqual(compositionFiles,["js/registry.js",...techniques,"js/palettes.js","js/gif.js","js/art-direction.js","js/art-construct.js","js/art-optical.js","js/art-print-nature.js","js/art-painter.js","js/renderer.js","js/composition-engine.js","js/composition-recipes.js","js/composition-source.js","js/composition.js"]);
 assert(files.includes('js/renderer.js'));assert(files.includes('js/layout-engine.js'));assert(files.includes('js/editorial-layouts.js'));assert(files.includes('js/editorial-typography.js'));assert(files.includes('js/advanced-typography.js'));assert(files.includes('js/layout-presets.js'));assert(files.indexOf('js/fullscreen-shuffle.js')>=0&&files.indexOf('js/fullscreen-shuffle.js')<files.indexOf('js/app.js'));
 // Classic scripts share a single global lexical scope in the browser.
 const gallery=readFileSync(resolve(docs,"composition-gallery.html"),"utf8");
 const galleryFiles=[...gallery.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
-assert.deepEqual(galleryFiles,["js/registry.js",...techniques,"js/palettes.js","js/renderer.js","js/composition-engine.js","js/composition-recipes.js","js/composition-source.js","js/composition-gallery.js"]);
+assert.deepEqual(galleryFiles,["js/registry.js",...techniques,"js/palettes.js","js/art-direction.js","js/art-construct.js","js/art-optical.js","js/art-print-nature.js","js/art-painter.js","js/renderer.js","js/composition-engine.js","js/composition-recipes.js","js/composition-source.js","js/composition-gallery.js"]);
 for(const group of [files,catalogFiles,compositionFiles,galleryFiles])new vm.Script(group.map(f=>readFileSync(resolve(docs,f),'utf8')).join('\n;\n'));
 
 // Every public page shares the brand and borderless navigation. Home exposes only the core three destinations.

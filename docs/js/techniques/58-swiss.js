@@ -2,8 +2,8 @@
 // defines each axis. Text stays in whole runs for shaping and DPI independence.
 const swissEffectSpecs=[
  ['左端揃え','主題の各行と副題の左端を揃え、余白と大きさで階層を作る。'],
- ['共通基線','主題と小さな副題を同じ基線に置く。副題が空なら主題の後半を右欄に組む。'],
- ['行末折り返し','上段の終端を下段と副題の始点に変える。副題がないときは下段に色を移す。']
+ ['共通基線','主題と副題を同じ基線に置く。副題が空なら主題の後半を右欄に組み、単語一つなら右端に揃える。'],
+ ['行末折り返し','上段の終端を下段の始点に変える。単語一つなら上部の段に寄せ、副題を行末から始める。']
 ];
 const swissLayoutRows=[
  ['swiss-left','左端を共有','Swiss Modernism','二段の文字を字面の左端で揃える。'],
@@ -142,6 +142,24 @@ function swissPlan({title,sub,width:w,height:h,family,weight,type,layout,style,a
    return best;
   }
   const rowBlock=rows=>swissBlock(rows.map(titleMetric),leading);
+  // An indivisible title still has an edge and a baseline. Use a low,
+  // right-aligned baseline or a raised inset on the twelve-column grid.
+  // Never split a single word just to make a second line.
+  if(lines.length===1&&((kind===1&&!sub)||kind===2)){
+   const block=rowBlock(lines),step=kind===2;
+   const indent=step?area*(sub?1:3)/12:0;
+   const span=area-indent-(sub?area*.33:0);
+   const em=Math.min(span/block.width,height*(step?.46:.60)/block.height)*zoom;
+   const x=step?pad+indent:w-pad-block.width*em;
+   const y=top+(height-block.height*em)*(step?.055+b*.13:.73+b*.24);
+   place(block,x,y,em,titleColor,'title');
+   if(sub){
+    const axis=x+block.width*em;
+    const caption=fitSub(sub,w-pad-axis,Math.max(em*.32,w*.034),height*.36,4);
+    place(caption.block,axis,y+block.height*em+height*(.07+.08*b),caption.em,secondary,'subtitle');
+   }
+   return {kind,runs:placed};
+  }
   const leftLimit=kind===1&&sub?.555:1;
   // Extra lines are admitted only when they materially improve legibility.
   if(!single&&!clauseBreak&&kind!==2&&(n>10||glyphWidth(source)>9)){
@@ -157,10 +175,14 @@ function swissPlan({title,sub,width:w,height:h,family,weight,type,layout,style,a
   // Each run's x measures the visible left edge, y is the baseline.
   if(kind===1&&(sub||lines.length>1)){
    const left=rowBlock(sub?lines:lines.slice(0,1));
-   const rightText=sub||source.slice(lines[0].length).trim();
-   const column=area*(.57+(b-.5)*.10),gap=area*.055,available=area-column-gap;
+   const longWord=sub&&single&&glyphWidth(source)>9;
+   const column=area*((longWord?.69:.57)+(b-.5)*.10),gap=area*.055,available=area-column-gap;
    const em=Math.min(column/left.width,height*.82/left.height,h*.35)*Math.min(1.015,zoom);
-   const right=sub?fitSub(sub,available,em*.29,height*.39,3):{block:rowBlock([rightText]),em:Math.min(available/titleMetric(rightText).width,em*.50)};
+   // Retain the balanced lines from the first pass. Concatenating all
+   // remaining lines into a single run made the right column microscopic.
+   const rest=sub?null:rowBlock(lines.slice(1));
+   const right=sub?fitSub(sub,available,Math.max(em*.29,Math.min(w,h)*.035),height*.39,3):
+    {block:rest,em:Math.min(available/rest.width,em*.53,height*.68/rest.height)};
    const baseline=left.lines[0].base*em;
    const topShift=Math.max(0,right.block.lines[0].base*right.em-baseline);
    const total=topShift+Math.max(left.height*em,baseline+(right.block.height-right.block.lines[0].base)*right.em);

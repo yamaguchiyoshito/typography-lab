@@ -31,7 +31,7 @@ const popBackgroundRows=[
 ];
 const popEffectSpecs=[
  ['Monumental Pop','巨大な活字の面積と余白で強度を作る。縁取りなし。','占有率','行間・字間'],
- ['Serial Pop','同一の文字列を四版で反復し、色の順列で記号化する。','各版の占有率','色版の順列'],
+ ['Serial Pop','同じ字面を四回刷り、一面だけ紙とインクを反転する。','各版の占有率','反転する版'],
  ['Color Field Pop','非対称の平面色を文字が横断し、面と文字の境界を共有する。','色面の面積','分割の重心'],
  ['Screenprint Pop','平たい特色インクを微細に重ねる。輪郭線ではなく印刷の重なり。','版の移動量','印刷密度'],
  ['Cropped Pop','巨大な字形の部分と読める全文を二尺度で対置する。','断面の拡大','断面の焦点'],
@@ -55,9 +55,10 @@ function popReadable(ground,colors,preferred=colors.ink){
 }
 // Fit entire text as shaped runs rather than individual raster slices. Balanced
 // lines prefer spaces / locale word boundaries; both CJK and Latin use actual
-// ink bounds. Long unbroken strings may be split by grapheme.
+// ink bounds. Keep the local fallback for standalone technique previews.
 function popLines(text,count){
  const chars=Array.from(text.trim()),n=chars.length;if(!n)return [' '];count=Math.min(count,n);
+ if(typeof artWrap==='function')return artWrap(text,count);
  const breaks=new Set();const source=chars.join('');
  try{let k=0;for(const part of new Intl.Segmenter('ja',{granularity:'word'}).segment(source)){k+=Array.from(part.segment).length;breaks.add(k)}}catch{}
  const lines=[];let start=0;
@@ -86,7 +87,9 @@ function popFitRuns(text,rect,options={}){
   const metrics=lines.map(measure),width=Math.max(...metrics.map(m=>Math.max(m.width,m.left+m.right)))*ratio;
   const first=metrics[0],last=metrics.at(-1),height=first.top+last.bottom+100*leading*(lines.length-1);
   const px=Math.min(w/Math.max(1,width),h/Math.max(1,height))*100;
-  const score=px*(1-.035*(lines.length-1));
+  const orphan=lines.length>1&&lines.some(line=>/^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]$/u.test(line));
+  const clause=lines.length===2&&/[,，、:：]$/u.test(lines[0]);
+  const score=px*(1-.035*(lines.length-1))*(orphan?.60:1)*(clause?1.3:1);
   if(!best||score>best.score)best={metrics,px,score,height};
  }
  ctx.restore();if(!best)return [];
@@ -108,12 +111,13 @@ function popPlan(layout,a,b){
  const opts={...popTypeOptions(type,b),scale:Math.min(.99,(.76+a*.23)*Number($('size').value)/100)};
  const fit=(r,o={})=>popFitRuns(text,r,{...opts,...o});
  if(layout==='pop-graphic-serial'){
-  const q=[];for(let i=0;i<4;i++)q.push(...fit(popRect(.5*(i%2)+.037,.5*Math.floor(i/2)+.038,.426,.424),{maxLines:4,scale:Math.min(.96,opts.scale)}));return q;
+  const master=fit(popRect(.037,.038,.426,.424),{maxLines:4,scale:Math.min(.96,opts.scale)});
+  return [0,1,2,3].flatMap(i=>master.map(r=>({...r,x:r.x+W*.5*(i%2),y:r.y+H*.5*Math.floor(i/2)})));
  }
  if(layout==='pop-graphic-field')return fit(popRect(.075,.14,.84,.69),{align:'left',maxLines:4});
  if(layout==='pop-graphic-print')return fit(popRect(.10,.12,.80,.76),{align:'left'});
  if(layout==='pop-graphic-crop'){
-  const first=Array.from(text.trim())[0]||' ';
+  const first=(typeof swissBreakData==='function'?swissBreakData(text.trim()).chars:Array.from(text.trim()))[0]||' ';
   // crop graphic intentionally extends outside the top-left region; intact
   // text is separately drawn in the bottom strip.
   const em=Math.max(W*.69,H*1.16)*(1.03+a*.62),family=$('font').value,weight=$('weight').value;
@@ -135,7 +139,7 @@ function popPlaced(a,b){
  return (color,ox=0,oy=0)=>{ctx.save();ctx.translate(dx+ox,dy+oy);ctx.scale(f,f);ctx.fillStyle=color;ctx.textAlign='center';ctx.textBaseline='middle';for(const {g,p} of placed){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle||0);ctx.scale(p.sx*sz*(.94+.12*b),p.sy*sz);ctx.globalAlpha=p.alpha??1;ctx.font=(p.fontWeight||$('weight').value)+' '+fs+'px '+$('font').value;ctx.fillText(p.renderText??g.ch,0,0);ctx.restore()}ctx.restore()}
 }
 function drawPopEffect(index,a,b){
- const colors=popColors(ink(),bg()),{ink:main,bg:ground,accent,paper,key}=colors;
+ const colors=popColors(ink(),bg()),{ink:main,bg:ground,accent,paper}=colors;
  const layout=typeof layoutMode==='undefined'?'original':layoutMode,native=layout==='original'?popNativeLayouts[index]:layout;
  const runs=popNativeLayouts.includes(native)?popPlan(native,a,b):null;
  const draw=runs?((color,dx=0,dy=0)=>popDrawRuns(runs,color,dx,dy)):popPlaced(a,b)??((color)=>popDrawRuns(popPlan(popNativeLayouts[index],a,b),color));
@@ -145,9 +149,11 @@ function drawPopEffect(index,a,b){
  switch(index){
  case 0:draw(main);break;
  case 1:{
-  const palettes=[ground,accent,paper,key],shift=Math.min(3,Math.floor(b*4));
-  const order=[0,1,2,3].map((_,i)=>palettes[(i+shift)%4]);
-  for(let i=0;i<4;i++)region(W*.5*(i%2),H*.5*Math.floor(i/2),W*.5,H*.5,order[i]);
+  // One changed impression against three stable impressions, including
+  // pairs where the palette's paper and ground happen to be identical.
+  const reverse=Math.min(3,Math.floor(b*4)),solid=popReadable(ground,colors);
+  draw(solid);
+  region(W*.5*(reverse%2),H*.5*Math.floor(reverse/2),W*.5,H*.5,solid,()=>draw(ground));
   break
  }
  case 2:{

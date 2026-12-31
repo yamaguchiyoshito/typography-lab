@@ -1,6 +1,6 @@
 # Typography Lab
 
-1319種類の文字表現を選択し、入力文字、配色、2つのパラメータをリアルタイムに調整する実験室。
+1344種類の文字表現を選択し、入力文字、配色、2つのパラメータをリアルタイムに調整する実験室。
 
 - トップページ: https://yamaguchiyoshito.github.io/typography-lab/
 - 実験室: https://yamaguchiyoshito.github.io/typography-lab/lab.html — パラメータ調整・全画面・PNG/GIF保存。旧 `index.html?tech=...` リンクは引き継ぎます。
@@ -68,14 +68,14 @@ npm run check
 
 1. 対応する `docs/js/techniques/NN-category.js` を編集します。
 2. `registerTechniques` の配列末尾へ ID・名前・カテゴリ・説明・パラメータ名2つ・詳細の計7要素を登録します。
-3. 同ファイルの描画関数の switch に同じIDの case を追加します。IDは0始まり、画面番号はID + 1。次のIDは1319。既存IDを変更・再利用しません。
+3. 同ファイルの描画関数の switch に同じIDの case を追加します。IDは0始まり、画面番号はID + 1。次のIDは1344。既存IDを変更・再利用しません。
 4. 新カテゴリの場合はファイルを作成し、`docs/lab.html` の `registry.js` と `app.js` の間に script を追加してください。
 5. `npm run catalog:sync` 、`npm run check` とブラウザ試験を実行します。
 
 ```js
-[1319,"文字の新表現","形態","説明","強度","密度","描画の仕組み"]
+[1344,"文字の新表現","形態","説明","強度","密度","描画の仕組み"]
 // 同じファイルの switch 内
-case 1319: {
+case 1344: {
   for (const p of pts) {
     ctx.globalAlpha = .2 + b * .8;
     dot(p.x + Math.sin(t + p.y * .03) * a * 20, p.y, step * .6);
@@ -259,9 +259,20 @@ https://yamaguchiyoshito.github.io/typography-lab/composition-gallery.html
 - `npm run test:theater-local-fonts` で模擬一覧、許可前の未取得、検索・選択・ランダム・直接適用・Lab連携の復元を検証。Mac実機でのブラウザ許可は要確認。
 
 ### 人物シルエット
-独立した人物レイヤー（24素材・8人物構図＋標準（手動）・20文字との関係）。写実的な人物シルエットを生成し、輪郭をサブピクセルで抽出・平滑化して三次ベジェ曲線に変換した。素材IDは従来通り（旧URLは同じIDで新しい形を表示する）。輪郭パスは `docs/js/silhouette-assets.js`、構図・URL状態は `silhouette-presets.js`、描画は `silhouette-engine.js`。現行素材は外部写真・素材不使用。生成した白背景のシルエットアトラスを再処理する場合は scripts/vectorize-silhouettes.py（Pillow、NumPy、SciPy、contourpy が必要）を使用する。[素材一覧](docs/silhouettes.html) で輪郭単独の拡大プレビューと旧写真版の出典を確認できる。
+[人物素材一覧](https://yamaguchiyoshito.github.io/typography-lab/silhouettes.html) と [技法索引の人物構図](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=silhouette&category=人物構図) から、主題と人物を連動させた**6素材・7構図**を開ける。手動配置と20種類の重ね方も利用できる。人物内部に組む2構図では文字のマスクを優先する。
 
-人物構図は人体の視線・運動・接地・負形・人体内部の組版を基準とする8種類。素材別の適用条件を silhouette-presets.js、人物と文字の連動・内部組版を silhouette-composition.js で管理。旧40構図のIDは共有URL互換のため残すが、新規選択・索引・ランダム送りからは除外する。
+| 素材 | 専用構図 | 共有URLの設定 |
+| --- | --- | --- |
+| 横顔 | 視線の先 | `work-17` / `gaze` |
+| ロングコートの歩行者 | 文字のスケール | `work-05` / `human-scale` |
+| 床に座って読む人 | 文字に腰掛ける | `work-11` / `body-contact` |
+| 片膝をついて手を伸ばす人 | 動きの先 | `work-14` / `body-motion` |
+| アラベスク | 身体の余白 | `motion-08` / `body-void` |
+| 膝を抱える人 | 人物の中の主題、文字でできた人物 | `work-12` / `body-title`、`body-flow` |
+
+素材と構図の組を `docs/js/silhouette-presets.js` で管理する。実験室、組合せギャラリー、技法索引、全画面とTheaterのランダム送りで共有する。旧18素材と「人物と余白」、過去の組み合わせは共有URLの復元に限り受け付ける。旧URLのために全24素材の輪郭を `silhouette-assets.js` に残す。
+
+表示は `silhouette-engine.js`、構図と文字の配置は `silhouette-composition.js` で扱う。現行素材は生成した人物の輪郭を平滑化して三次ベジェ曲線に変換したもの。外部写真は使用していない。原画の再処理には `scripts/vectorize-silhouettes.py` を使用する。
 
 ### Theater 音響背景
 - 再生設定 → 音響背景で10技法（共鳴波紋、周波数地形、音響勾配、リズム格子、音響霧、音の粒子、音響干渉、音響流線、静寂の場、音の残響）を固定、または作品ごとにランダム選択。通常のランダム送りやApple Musicの曲名連携と独立。
@@ -283,6 +294,23 @@ https://yamaguchiyoshito.github.io/typography-lab/composition-gallery.html
 LabとTheaterの **Art Direction** は、作品の美的方向性を選ぶ上位の生成軸。単なる技法の寄せ集めではなく、候補を制約付きで組み合わせる。自由（従来どおり）、指定（同じ方向性で変奏）、ランダム（作品ごとに方向性を変更）から選択できる。Labでは変奏ボタン・全画面ランダム送り、Theaterでは変奏ボタン・通常の作品送りに対応。指定時の初回適用は全対象軸を生成し、その後は選択されたランダム対象だけを変える。方向性自体をランダムにする場合は全対象軸を生成する。人物・媒体は元の設定または個別のランダム設定に従う。
 
 [10方向・100点の参考画像を開く](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images)。各方向を10点ずつ掲載。作品名・作家名・収蔵先・着眼点を入力すると、該当する作品を表示する。「全方向」から方向性を選ぶと、絞り込んだ状態のURLを共有できる。資料は造形上の比較のために選定しており、各作家を特定の様式に分類する意図はない。リンクと着眼点は `docs/js/art-references.js` で管理する。比較用の縮小図版は `docs/assets/references/{方向性ID}-{連番}.webp` に長辺360px以内で保存する。各図版から出典を開ける。各作品の権利は原作者・権利者に帰属する。
+
+[デザイン規則](design/ART_DIRECTION.md) に沿い、10方向に固有の34構図を使用する。各カードの「構図を比較する」から同じ主題の作例を一覧できる。実験室の方向性パネルでは入力した主題をそのまま比較する。
+
+| 方向 | 技法番号 | 構図の決め方 |
+| --- | --- | --- |
+| Swiss Modernism | 1317–1319 | 左端、共通基線、行末から次の行へ |
+| Bauhaus | 1320–1322 | 円の接線、帯の斜軸、円の内幅 |
+| Pop Art | 1311–1316 | 一語の拡大、反復と反転、色面、印刷、裁ち落とし、正負 |
+| Op Art | 1323–1326 | 屈曲、線幅、格子の交差、波紋 |
+| Japanese Minimalism | 1327–1329 | 一字の重み、縦組みの間隔、紙端への寄せ |
+| Riso Print | 1330–1332 | 二色の重なり、版の角度、分版 |
+| Brutalism | 1333–1335 | 行幅の圧縮、切断、反転 |
+| Cinematic | 1336–1338 | 水平線、字形の窓、輪郭の光 |
+| Organic | 1339–1341 | 帯の伸縮、植物の茎、花弁の環 |
+| Glitch | 1342–1344 | 水平走査、画素の欠損、残像 |
+
+[追加候補12方向と参考作品36点](design/ART_DIRECTION_CANDIDATES.md) は検討中。選択メニューやランダム再生には含めていない。
 
 旧版を含む方向性の一覧
 

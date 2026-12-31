@@ -1,0 +1,61 @@
+// Measure actual ink at a stable reference size. Every poster uses the export
+// context's existing pixel ratio, including when it draws through a mask.
+const artBreaks=new Map();
+function artWrap(text,count){
+ const source=text.trim(),key=count+'|'+source;
+ if(artBreaks.has(key))return artBreaks.get(key).slice();
+ const latin=/^[\p{Script=Latin}\d\s'’.,!?&:‑–—-]+$/u.test(source);
+ const limit=latin?source.split(/\s+/).length:swissBreakData(source).chars.length;
+ let rows=[];
+ for(let n=Math.min(count,limit);n>1;n--){
+  const lines=swissLines(source,n,s=>/^[\x00-\x7f]+$/.test(s)?.56:1);
+  if(!lines.length||lines.some((s,i)=>i>0&&(/^[のをはへがにともでや。、]$/u.test(s)||/^[。、，.!?]/.test(s))))continue;
+  if(latin&&lines.join(' ').replace(/\s+/g,' ')!==source.replace(/\s+/g,' '))continue;
+  rows=lines;break;
+ }
+ if(!rows.length)rows=[source];
+ if(artBreaks.size>96)artBreaks.clear();
+ artBreaks.set(key,rows);return rows.slice();
+}
+function artFit(d,text,x,y,w,h,o={}){
+ const c=o.ctx||d.ctx,tracking=o.tracking||0;
+ c.save();
+ c.textBaseline='alphabetic';c.textAlign='left';c.font=(o.weight||d.weight)+' 256px '+(o.font||d.font);
+ if('letterSpacing' in c)c.letterSpacing=tracking*256+'px';
+ const m=c.measureText(text),left=m.actualBoundingBoxLeft||0,top=m.actualBoundingBoxAscent||0;
+ const width=Math.max(1,left+(m.actualBoundingBoxRight||m.width)),height=Math.max(1,top+(m.actualBoundingBoxDescent||0));
+ const f=Math.max(0,Math.min(w/width,h/height,(o.maxEm??Infinity)/256));
+ const box={x:x+(w-width*f)*(o.align==='left'?0:o.align==='right'?1:.5),y:y+(h-height*f)*(o.valign==='top'?0:o.valign==='bottom'?1:.5),w:width*f,h:height*f,em:f*256};
+ box.baseline=box.y+top*f;
+ if(!o.measure&&f>0){
+  c.translate(box.x,box.baseline);c.scale(f,f);c.fillStyle=o.color||d.ink;c.fillText(text,left,0);
+ }
+ c.restore();return box;
+}
+function artPainterData(direction,index,a,b){
+ const h=typeof typographyMode==='undefined'?H:fullH;
+ const d={ctx,w:W,h,u:Math.min(W,h),title:word().trim(),sub:typeof typographyMode==='undefined'?'':subtitleText(),
+  ink:ink(),bg:bg(),font:$('font').value,weight:$('weight').value,size:Number($('size').value)/100,
+  a,b,t,seed,index,format:typeof currentFormat==='undefined'?'screen':currentFormat.id,
+  split:text=>artWrap(text,2),wrap:artWrap,chars:text=>swissBreakData(text).chars.slice()};
+ const colors=artStudyColors[direction];
+ const pair=colors.find(p=>p[0]===d.ink&&p[1]===d.bg)||colors[0];
+ d.accent=pair[2];d.accent2=pair[3];
+ d.fit=(...args)=>artFit(d,...args);
+ return d;
+}
+
+function artStudyNative(){
+ return typeof typographyMode==='undefined'||(typographyMode==='original'&&(layoutMode==='original'||layoutMode==='format-auto'));
+}
+function drawArtStudy({direction,index},a,b){
+ const d=artPainterData(direction,index,a,b);
+ if(!artStudyNative()){d.h=H;d.u=Math.min(W,H);d.sub=''}
+ const painters={bauhaus:paintBauhaus,'op-art':paintOp,'japanese-minimalism':paintJapanese,'riso-print':paintRiso,brutalism:paintBrutalism,cinematic:paintCinematic,organic:paintOrganic,glitch:paintGlitch};
+ ctx.save();
+ try{
+  ctx.fillStyle=d.bg;ctx.fillRect(0,0,d.w,d.h);
+  if(d.title)painters[direction](d);
+  else if(d.sub)d.fit(d.sub,W*.08,d.h*.15,W*.84,d.h*.7);
+ }finally{ctx.restore()}
+}

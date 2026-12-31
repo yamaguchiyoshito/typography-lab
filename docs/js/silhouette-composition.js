@@ -18,11 +18,21 @@ function silhouetteCompositionPlan(s,a,w,h,mainH=h){
   const right=figureRight?Math.max(.22*w,fig.rect.x-gap):w-margin;
   return {x:left,y:top*mainH,w:Math.max(.12*w,right-left),h:maxH*mainH,align:figureRight?'left':'left'};
  }
+ // Locate the heading from a landmark on the transformed pose. The same
+ // relationship then holds after switching to a portrait or changing scale.
+ function landmarkTitle(fig,anchor,maxHeight){
+  const mid=fig.rect.y+fig.rect.h*anchor;
+  const hh=Math.max(1,Math.min(mainH*maxHeight,2*(Math.min(mid,mainH-mid)-mainH*.035)));
+  return sideTitle(fig,false,(mid-hh/2)/mainH,hh/mainH);
+ }
  let f,title=null,special=null;
  switch(s.layout){
  case 'gaze':{
   const right=side(p.face),cx=right?.76:.24;
-  f=person(cx,.91,.82,.39);
+  f=person(cx,p.eye!=null?Math.min(.91,.585+.24*w/mainH):.91,.82,.39);
+  if(p.eye!=null){
+   title=landmarkTitle(f,p.eye,.39);break;
+  }
   // The heading sits around the subject's head height, not their geometric center.
   const head=Math.max(.08,Math.min(.45,(f.rect.y+f.rect.h*.14)/mainH));
   title=sideTitle(f,right,head,.39);break;
@@ -34,6 +44,11 @@ function silhouetteCompositionPlan(s,a,w,h,mainH=h){
  }
  case 'body-motion':{
   const right=side(p.motion||p.face),cx=right?.69:.31;
+  if(p.fingertip!=null){
+   // Keep the extended arm and the heading as a single group on narrow pages.
+   f=person(cx,Math.min(.91,.54+.26*w/mainH),.72,.56);
+   title=landmarkTitle(f,p.fingertip,.41);break;
+  }
   f=person(cx,.91,.72,.56);
   title=sideTitle(f,right,.11,.41);break;
  }
@@ -58,18 +73,27 @@ function silhouetteCompositionPlan(s,a,w,h,mainH=h){
 }
 function currentSilhouetteComposition(){
  const s=currentSilhouette,a=silhouetteAssets.find(a=>a.id===s.id);
- if(!a||!silhouetteCuratedIds.includes(s.layout))return null;
+ if(!a||silhouetteLegacyIds.includes(s.layout))return null;
  return silhouetteCompositionPlan(s,a,canvas.width,canvas.height,Math.min(canvas.height,Math.round(H*DPR)));
 }
 function silGraphemes(text){return typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('ja',{granularity:'grapheme'}).segment(text)].map(v=>v.segment):Array.from(text)}
 function silTitleDraw(c,box,text,color,opts={}){
- const chars=silGraphemes(text.trim()||' '),n=chars.length;
- if(!n||box.w<3||box.h<3)return;
+ const source=text.trim()||' ',chars=silGraphemes(source),n=chars.length;
+ const roman=/^[\p{Script=Latin}\p{M}\d\s\p{P}]+$/u.test(source);
+ const words=roman?source.split(/\s+/):null;
+ if(!source.trim()||box.w<3||box.h<3)return;
  const inset=opts.inset??.04,pad=Math.min(box.w,box.h)*inset,w=box.w-2*pad,h=box.h-2*pad;
  let best=null;
  // Maximize readable type size over plausible line breaks; no distortion.
- for(let lines=1;lines<=Math.min(n,10);lines++){
-  const len=Math.ceil(n/lines),rows=[];for(let i=0;i<n;i+=len)rows.push(chars.slice(i,i+len).join(''));
+ for(let lines=1;lines<=Math.min(words?.length??n,10);lines++){
+  let rows=[];
+  if(words){
+   // Never break a word, even when a narrow side column would fit more lines.
+   rows=artWrap(words.join(' '),lines);
+   if(rows.join(' ')!==words.join(' '))continue;
+  }else{
+   const len=Math.ceil(n/lines);for(let i=0;i<n;i+=len)rows.push(chars.slice(i,i+len).join(''));
+  }
   c.font=font(100);const measure=Math.max(1,...rows.map(row=>c.measureText(row).width));
   let fs=Math.min(w*100/measure,h/(rows.length*1.11));
   if(box.align==='left'&&rows.length>1)fs*=.99;
