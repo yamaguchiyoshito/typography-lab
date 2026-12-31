@@ -2736,5 +2736,850 @@ const filmDirections = [
         ]
       }
     ]
+  },
+  {
+    "id": 107,
+    "title": "猛獣との間合いで強さを見せる",
+    "group": "人と自然",
+    "edition": 4,
+    "short": "同じ高さでこちらを見る一人と一頭。森の奥へ、そろって背を向ける群れ。猛獣と目線や歩幅を合わせるだけで、人の強さが伝わってくる。",
+    "principle": "人と猛獣のあいだにどれだけ床を空けるか、どちらを前に歩かせるかを決める。手を触れなくても、相手を従えているのか、群れに属しているのかが見えてくる。",
+    "compare": "Cardi Bとチーターは、少し離れて同じ正面をにらむ。Kendrickは黒豹と一緒にこちらに背を向け、森の奥へ進む。一人で猛獣に並ぶ強さと、群れの一員になる強さが見える。",
+    "ask": "人と獣のあいだに線を引くなら、横に並べるか、前後に連ねるか。",
+    "near": 72,
+    "difference": "72は仲間同士の親しさが肩の距離に表れる。ここでは人のほうが襲われかねない相手を置き、そのそばで平然と振る舞う姿を見せる。",
+    "works": [
+      {
+        "title": "Bodak Yellow",
+        "artist": "Cardi B",
+        "year": 2017,
+        "directors": [
+          "Picture Perfect"
+        ],
+        "video": "https://www.youtube.com/watch?v=PEGccV-NOm8",
+        "look": "石の段の左にチーターが伏せ、右にCardi Bが両手をついて座る。むき出しの床を挟み、どちらもこちらを見据えている。",
+        "focus": "チーター・中庭・石段",
+        "proof": "BET Hip Hop Awards 2017で最優秀ヒップホップビデオ賞候補。",
+        "proofLink": "https://www.xxlmag.com/2017-bet-hip-hop-awards-winners-list/",
+        "credit": "https://www.thefader.com/2018/02/09/bodak-yellow-director-says-cardi-was-attacked-by-a-cheetah-on-set",
+        "colors": [
+          "#111920",
+          "#443c31",
+          "#6c543d",
+          "#a58052",
+          "#d1b37c"
+        ],
+        "frames": [
+          {
+            "file": "107-0-0.webp",
+            "caption": "石の段の左にチーターが伏せ、右にCardi Bが両手をついて座る。むき出しの床を挟み、どちらもこちらを見据えている。",
+            "source": "https://www.xxlmag.com/cardi-b-first-female-rapper-diamond-certified-song/"
+          }
+        ]
+      },
+      {
+        "title": "All The Stars",
+        "artist": "Kendrick Lamar & SZA",
+        "year": 2018,
+        "directors": [
+          "Dave Meyers",
+          "The Little Homies"
+        ],
+        "video": "https://www.youtube.com/watch?v=JQbjS0_ZfJ0",
+        "look": "黒い幹が立ち並ぶ森で、Kendrickの背中を黒豹が左右から挟む。幹の間で黒い服と毛並みが一つの群れに見える。",
+        "focus": "黒豹・森・群れ",
+        "proof": "MTV Video Music Awards 2018で視覚効果賞を受賞。",
+        "proofLink": "https://pitchfork.com/news/mtv-vmas-2018-winners-the-full-list/",
+        "credit": "https://www.promonews.tv/videos/2018/02/08/kendrick-lamar-sza-all-stars-dave-meyers-and-little-homies/51670",
+        "colors": [
+          "#13191c",
+          "#2b353a",
+          "#444f55",
+          "#5b676d",
+          "#798388"
+        ],
+        "frames": [
+          {
+            "file": "107-1-0.webp",
+            "caption": "黒い幹が立ち並ぶ森で、Kendrickの背中を黒豹が左右から挟む。幹の間で黒い服と毛並みが一つの群れに見える。",
+            "source": "https://www.metalocus.es/en/news/all-stars-kendrick-lamar-and-sza"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 108,
+    "title": "庭で恋人を育てる",
+    "group": "人と自然",
+    "edition": 4,
+    "short": "蝶をまとって花に近づいた人が、次の作品では地面から芽を出す。同じ二人の恋の駆け引きを、庭の生き物に演じさせる。",
+    "principle": "花に引かれる蝶、種まき、水やり。庭で起こることを二人の身体に一つずつ割り振り、どちらが相手を求めているかを見せる。",
+    "compare": "同じ二人が再び共演すると、ヒマワリに囲まれていたKaliが水をやる側に、蝶をまとっていたTylerが育てられる植物になる。",
+    "ask": "花と蝶のどちらを演じさせるか。二人が役を交換すると、どちらの気持ちが見えてくるか。",
+    "near": 102,
+    "difference": "102では画面の境を越える動作が二つの日常をつなぐ。ここでは一枚の庭に二人を収めても、花と蝶、水をやる人と芽の関係が残る。",
+    "works": [
+      {
+        "title": "PERFECT",
+        "artist": "Tyler, The Creator feat. Kali Uchis & Austin Feinstein",
+        "year": 2016,
+        "directors": [
+          "Tyler Okonma"
+        ],
+        "video": "https://www.youtube.com/watch?v=XIqVCJWSoeE",
+        "look": "ヒマワリがKaliの肩を囲む。彼女の指先と、花のほうへ顔を寄せたTylerの眉に同じ柄の蝶がとまり、ピンクとミント色の両側をつなぐ。",
+        "focus": "ヒマワリ・蝶・画面分割",
+        "crew": "監督名義　Wolf Haley",
+        "crewLink": "https://pitchfork.com/news/63423-tyler-the-creator-covers-himself-in-butterflies-in-his-perfect-video/",
+        "proof": "FACTが2016年2月14日付の週間ベストMVに選出。",
+        "proofLink": "https://www.factmag.com/2016/02/14/the-weeks-best-videos/",
+        "colors": [
+          "#815f31",
+          "#70998f",
+          "#7cbdb9",
+          "#d5b06e",
+          "#edc6c7"
+        ],
+        "frames": [
+          {
+            "file": "108-0-0.webp",
+            "caption": "ヒマワリがKaliの肩を囲む。彼女の指先と、花のほうへ顔を寄せたTylerの眉に同じ柄の蝶がとまり、ピンクとミント色の両側をつなぐ。",
+            "source": "https://i.ytimg.com/vi/XIqVCJWSoeE/maxresdefault.jpg"
+          }
+        ]
+      },
+      {
+        "title": "After The Storm",
+        "artist": "Kali Uchis feat. Tyler, The Creator & Bootsy Collins",
+        "year": 2018,
+        "directors": [
+          "Nadia Lee Cohen"
+        ],
+        "video": "https://www.youtube.com/watch?v=9f5zD7ZSNpQ",
+        "look": "芝生に開いた土の穴からTylerの顔だけがのぞく。真上から見ると、青いじょうろを傾けるKaliの手と、彼女を見上げる目が向かい合う。",
+        "focus": "じょうろ・芝生・種まき・俯瞰",
+        "proof": "D&AD Awards 2018のMusic Videos部門でWood Pencilを受賞。",
+        "proofLink": "https://www.dandad.org/work/d-ad-awards-archive/after-the-storm",
+        "review": "https://www.xxlmag.com/tyler-the-creator-kali-uchis-after-the-storm-video/",
+        "colors": [
+          "#1d2c15",
+          "#2f461d",
+          "#505c2d",
+          "#bc9e80",
+          "#b0d4d9"
+        ],
+        "frames": [
+          {
+            "file": "108-1-0.webp",
+            "caption": "芝生に開いた土の穴からTylerの顔だけがのぞく。真上から見ると、青いじょうろを傾けるKaliの手と、彼女を見上げる目が向かい合う。",
+            "source": "https://www.nylon.com/entertainment/tyler-the-creators-most-memorable-music-video-moments"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 109,
+    "title": "馬の速さで風景の広さを測る",
+    "group": "人と自然",
+    "edition": 4,
+    "short": "住宅街では、馬の隣に車が来た途端に道が短い競走路になる。草原では、どれだけ駆けても後ろの山が動かない。",
+    "principle": "馬が駆ける距離を観客が想像できるよう、道路の中央線や山の稜線を残す。ひづめが何度地面を蹴っても動かないものが、土地の広さを教えてくれる。",
+    "compare": "住宅街では車と馬を正面に並べるだけでゴールを思い描ける。山では横から走り続ける馬を追っても、いつまでも同じ峰が背景に残る。",
+    "ask": "馬が一歩進む間に、手前を何が横切り、奥には何が残るか。",
+    "near": 86,
+    "difference": "86では乗り物の外側に人が立つ場所を探す。ここでは馬の走りと町並みや山の動きを見比べ、目的地までの距離を想像させる。",
+    "works": [
+      {
+        "title": "Old Town Road (Official Movie)",
+        "artist": "Lil Nas X feat. Billy Ray Cyrus",
+        "year": 2019,
+        "directors": [
+          "Calmatic"
+        ],
+        "video": "https://www.youtube.com/watch?v=w2Ov5jzm3j8",
+        "look": "一本道の黄色い中央線を挟んで、車の鼻先と馬の前脚をそろえる。左右に人が退くと、住宅街の一画がそのまま競走路になる。",
+        "focus": "競走・自動車・住宅街",
+        "proof": "第62回グラミー賞で最優秀ミュージックビデオ賞を受賞。",
+        "proofLink": "https://www.grammy.com/news/lil-nas-x-billy-ray-cyrus-win-best-music-video-old-town-road-2020-grammys/",
+        "credit": "https://www.sonymusic.co.uk/lil-nas-x-releases-video-for-old-town-road-ft-billy-ray-cyrus/",
+        "colors": [
+          "#252120",
+          "#56564f",
+          "#7e837a",
+          "#9eb2af",
+          "#b0c4be"
+        ],
+        "frames": [
+          {
+            "file": "109-0-0.webp",
+            "caption": "一本道の黄色い中央線を挟んで、車の鼻先と馬の前脚をそろえる。左右に人が退くと、住宅街の一画がそのまま競走路になる。",
+            "source": "https://www.unblock.coffee/campaign/lil-nas-x-old-town-road-ft-billy-ray-cyrus/"
+          }
+        ]
+      },
+      {
+        "title": "Number One Candidate",
+        "artist": "AntsLive",
+        "year": 2023,
+        "directors": [
+          "Tom Emmerson"
+        ],
+        "video": "https://www.youtube.com/watch?v=mOpf3pIb2pY",
+        "look": "馬と並走してAntsLiveを画面の中央にとどめる。足元の草は筋になって流れ、ドロミーティの岩肌には凹凸までくっきり残る。",
+        "focus": "乗馬・山脈・並走撮影",
+        "proof": "UK Music Video Awards 2023で英国のヒップホップ／グライム／ラップ部門最優秀ビデオを受賞。",
+        "proofLink": "https://www.promonews.tv/news/2023/10/26/uk-music-video-awards-2023-all-winners-announced-ceremony-tonight/83903",
+        "credit": "https://www.promonews.tv/videos/2023/01/16/antslive-number-one-candidate-tom-emmerson/79967",
+        "colors": [
+          "#111821",
+          "#2e2212",
+          "#4b381f",
+          "#624e30",
+          "#726a52"
+        ],
+        "frames": [
+          {
+            "file": "109-1-0.webp",
+            "caption": "馬と並走してAntsLiveを画面の中央にとどめる。足元の草は筋になって流れ、ドロミーティの岩肌には凹凸までくっきり残る。",
+            "source": "https://www.lbbonline.com/news/rapping-on-horseback-through-the-dolomite-alps-for-antslive-number-one-candidate"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 110,
+    "title": "長い食卓で主役とよそ者を分ける",
+    "group": "席と役割",
+    "edition": 4,
+    "short": "横に長い卓の真ん中に座る人と、奥へ続く卓の外に立つ人。椅子と食器が整然と並ぶほど、特別な一人が見つかりやすい。",
+    "principle": "長い卓に椅子と皿を等間隔に並べると、一人だけ違う場所にいる人がすぐ見つかる。視線を集める力がある人と、視線を浴びて孤立する人を、同じ道具で描ける。",
+    "compare": "『HUMBLE.』は卓の長辺を画面の下端と平行に置き、中央の高い背もたれに目を集める。『Runaway』は卓を奥へ延ばし、白い席の列から外に広がる翼に目を向けさせる。",
+    "ask": "卓の長辺を縦にするか横にするかで、主役を探す場所はどう変わるか。",
+    "near": 84,
+    "difference": "84では審査する側とされる側が、あらかじめ席で分かれている。この二作では一つの卓を共有し、客の視線や空いた場所から、そこに誰を迎えるかが見える。",
+    "works": [
+      {
+        "title": "HUMBLE.",
+        "artist": "Kendrick Lamar",
+        "year": 2017,
+        "directors": [
+          "Dave Meyers",
+          "The Little Homies"
+        ],
+        "video": "https://www.youtube.com/watch?v=tvTRZJ-4EyI",
+        "look": "赤い卓布を水平に引き、窓を背に、中央の席だけ背もたれを高くする。《最後の晩餐》のキリストの位置をラマーが占める。",
+        "focus": "最後の晩餐・赤い卓布・宗教画",
+        "crew": "The Little Homies　／　Kendrick Lamar、Dave Free",
+        "crewLink": "https://pitchfork.com/news/72462-kendrick-lamar-shares-video-for-new-song-humble-watch/",
+        "proof": "2017年MTV Video Music Awardsで年間最優秀ビデオ賞、監督賞、美術賞などを受賞。Pitchforkも《最後の晩餐》を引いた構図に言及した。",
+        "proofLink": "https://pitchfork.com/news/mtv-vma-2017-kendrick-lamar-wins-video-of-the-year/",
+        "review": "https://pitchfork.com/reviews/tracks/18947-kendrick-lamar-humble/",
+        "colors": [
+          "#181716",
+          "#342e2b",
+          "#4f4f48",
+          "#7f7768",
+          "#dad7c6"
+        ],
+        "frames": [
+          {
+            "file": "110-0-0.webp",
+            "caption": "赤い卓布を水平に引き、窓を背に、中央の席だけ背もたれを高くする。《最後の晩餐》のキリストの位置をラマーが占める。",
+            "source": "https://www.theguardian.com/music/2017/apr/14/rap-religion-stormzy-kendrick-lamar-humble"
+          }
+        ]
+      },
+      {
+        "title": "Runaway（長編版）",
+        "artist": "Kanye West",
+        "year": 2010,
+        "directors": [
+          "Kanye West"
+        ],
+        "video": "https://www.youtube.com/watch?v=Jg5wkZ-dJXA",
+        "look": "白い服と食器が二列に並ぶ。フェニックスの羽根だけが列の外に広がる。客たちが一斉にそちらを向くので、招かれた人が見世物になる。",
+        "focus": "会食・白い衣装・翼・フェニックス",
+        "proof": "Pitchforkが2010〜2014年のベストMV50選に選出。約35分の音楽短編から、会食とバレエが続く場面を取り上げた。",
+        "proofLink": "https://pitchfork.com/features/lists-and-guides/9482-the-50-best-music-videos-of-the-decade-so-far-2010-2014",
+        "source": "https://uk.complex.com/music/a/ernest-baker/ranking-all-42-of-kanye-wests-music-videos",
+        "review": "https://jack-g-king.medium.com/how-kanye-tricked-the-world-with-my-beautiful-dark-twisted-fantasy-e1099d2310cb",
+        "colors": [
+          "#482751",
+          "#70676d",
+          "#8f8b83",
+          "#a9ad9d",
+          "#c5cfb9"
+        ],
+        "frames": [
+          {
+            "file": "110-1-0.webp",
+            "caption": "白い服と食器が二列に並ぶ。フェニックスの羽根だけが列の外に広がる。客たちが一斉にそちらを向くので、招かれた人が見世物になる。",
+            "source": "https://miro.medium.com/v2/resize%3Afit%3A1400/1%2Abs-zdITyjRQpAhlLiRb0WA.png"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 111,
+    "title": "スターを接客する側に置く",
+    "group": "席と役割",
+    "edition": 4,
+    "short": "一方の厨房では、働きながらいつか撮るMVの話をする。もう一方では、客が見下した人たちが店じゅうを自分の舞台に変える。",
+    "principle": "厨房、給仕、清掃。食事や暮らしを支える人たちの制服をスターに着せ、仕事場の真ん中に立たせる。その人が手を止めると、誰が困るのかが見えてくる。",
+    "compare": "フューチャーとドレイクは、仕事の合間にスタジオ代を貯めようと話す。ミーガンの仲間たちは、自分たちを中傷した議員の暮らしを支える側にいる。同じ制服が、夢の手前にある仕事にも、相手の弱みを握る立場にもなる。",
+    "ask": "カウンターの客を映さなくても、誰が誰を必要としているか伝わるか。",
+    "near": 106,
+    "difference": "106では乱闘のうちに制服の権威が薄れる。この二作は、制服からわかる仕事の内容が重要だ。食べる人と、食事を用意する人の関係が浮かぶ。",
+    "works": [
+      {
+        "title": "Life Is Good",
+        "artist": "Future feat. Drake",
+        "year": 2020,
+        "directors": [
+          "Director X"
+        ],
+        "video": "https://www.youtube.com/watch?v=l0U7SxXHkPY",
+        "look": "白いコック服を着た二人。ドレイクがボウルの上で手を高く上げ、隣のフューチャーは作業台に目を落とす。職場が替わっても、二人は同僚として並ぶ。",
+        "focus": "厨房・同僚・仕事・制服",
+        "proof": "第63回グラミー賞の最優秀ミュージックビデオ部門にノミネート。公式解説は、働いて稼いだ二人が最後に自身のMVを作る構成に注目した。",
+        "proofLink": "https://www.grammy.com/news/best-music-video-2021-grammys-award-nominees/",
+        "credit": "https://www.promonews.tv/videos/2020/01/17/future-ft-drake-life-good-director-x/62763",
+        "colors": [
+          "#17241a",
+          "#254443",
+          "#5c6c60",
+          "#889687",
+          "#c4cfbd"
+        ],
+        "frames": [
+          {
+            "file": "111-0-0.webp",
+            "caption": "白いコック服を着た二人。ドレイクがボウルの上で手を高く上げ、隣のフューチャーは作業台に目を落とす。職場が替わっても、二人は同僚として並ぶ。",
+            "source": "https://www.independent.co.uk/arts-entertainment/music/news/drake-future-life-is-good-video-watch-stream-21-savage-lil-yachty-lyrics-a9277666.html"
+          }
+        ]
+      },
+      {
+        "title": "Thot Shit",
+        "artist": "Megan Thee Stallion",
+        "year": 2021,
+        "directors": [
+          "Aube Perrie"
+        ],
+        "video": "https://www.youtube.com/watch?v=KynkMn5Hv3Q",
+        "look": "白いエプロンと帽子の形を揃え、中央の一人だけをピンクにする。配膳するはずの人たちが、テーブルと椅子まで舞台にして踊る。",
+        "focus": "ダイナー・店員・政治家・エプロン",
+        "proof": "2022年Webby AwardsのMusic Video部門で審査員賞と一般投票賞を受賞。",
+        "proofLink": "https://winners.webbyawards.com/2022/video/general-video/music-video/211226/megan-thee-stallion-thot-shit",
+        "source": "https://www.harpersbazaar.com/culture/art-books-music/a36699658/megan-thee-stallion-thot-shit-video/",
+        "review": "https://hypebae.com/2021/6/megan-thee-stallion-thot-shit-song-music-video-watch-listen-stream-release",
+        "credit": "https://www.promonews.tv/videos/2021/06/14/megan-thee-stallion-thot-shit-aube-perrie/72272",
+        "colors": [
+          "#3c2019",
+          "#67402c",
+          "#946c51",
+          "#34b2a1",
+          "#c3bfb3"
+        ],
+        "frames": [
+          {
+            "file": "111-1-0.webp",
+            "caption": "白いエプロンと帽子の形を揃え、中央の一人だけをピンクにする。配膳するはずの人たちが、テーブルと椅子まで舞台にして踊る。",
+            "source": "https://afrotech.com/black-tiktokers-strike-uncredited-viral-dances"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 112,
+    "title": "花嫁を残して式の意味を変える",
+    "group": "席と役割",
+    "edition": 4,
+    "short": "ウエディングドレスを見たとき、隣には誰が立つと思ったか。もう一人の花嫁や黒いベールが現れると、誓いの言葉まで違って聞こえる。",
+    "principle": "白いドレス、花束、参列者が揃うと、観客は自然に花婿の場所を探す。その場所に何が現れるかで、花嫁が誰に何を誓っていたかを考え直すことになる。",
+    "compare": "リゾは花嫁の視線をたどった先に、自分自身を置く。カーディは同じ礼拝堂に黒い衣装で戻り、結婚相手を弔う。前者は相手を、後者は式の種類を替える。",
+    "ask": "指輪の相手を画面の外に置いたまま、何秒まで結婚式だと思わせられるか。",
+    "near": 104,
+    "difference": "104ではどの分身が本物かを競う。ここでは花嫁と対になる席を誰が占めるかが決定的だ。もう一人の自分も、棺に横たわる相手も、結婚式の約束を読み替えさせる。",
+    "works": [
+      {
+        "title": "Truth Hurts",
+        "artist": "Lizzo",
+        "year": 2017,
+        "directors": [
+          "Asha Efia",
+          "Quinn Wilson"
+        ],
+        "video": "https://www.youtube.com/watch?v=P00HMxdsVZI",
+        "look": "ブーケを抱えた花嫁が参列者の前で振り返る。観客がその視線の先に想像する結婚相手も、最後に姿を現すとリゾ本人だ。",
+        "focus": "挙式・ブーケ・自分との結婚",
+        "proof": "The FADERが歴代の結婚式MV15選に選出。式の定番を自己愛のコメディーに変えた点を評価した。共同監督名はAsha Efiaの公開クレジットに従った。",
+        "proofLink": "https://www.thefader.com/2018/05/23/best-wedding-music-videos",
+        "review": "https://www.thefader.com/2017/09/25/lizzo-truth-hurts-video",
+        "credit": "https://vimeo.com/247497346",
+        "colors": [
+          "#242b28",
+          "#525249",
+          "#827a72",
+          "#9fa6a6",
+          "#c8c7c3"
+        ],
+        "frames": [
+          {
+            "file": "112-0-0.webp",
+            "caption": "ブーケを抱えた花嫁が参列者の前で振り返る。観客がその視線の先に想像する結婚相手も、最後に姿を現すとリゾ本人だ。",
+            "source": "https://www.papermag.com/rapper-lizzo-marries-herself-in-self-love-anthem-truth-hurts"
+          }
+        ]
+      },
+      {
+        "title": "Be Careful",
+        "artist": "Cardi B",
+        "year": 2018,
+        "directors": [
+          "Jora Frantzis"
+        ],
+        "video": "https://www.youtube.com/watch?v=8zSRkr1nQNw",
+        "look": "左右の窓の間に、風でベールが広がる白い花嫁を一人置く。後半に同じ場所で黒いベールと棺が現れ、最初の白い姿が過去のものになる。",
+        "focus": "教会・葬儀・喪服・棺",
+        "proof": "Pitchforkが2018年5月のベストMV8選に選出。花嫁から喪服の妻へと移る表情と衣装の対比を論じた。",
+        "proofLink": "https://pitchfork.com/thepitch/the-best-8-videos-of-may-2018/",
+        "source": "https://www.grammy.com/news/watch-cardi-bs-new-western-themed-video-be-careful/",
+        "colors": [
+          "#5c2a1c",
+          "#7d452e",
+          "#9c694c",
+          "#bd9271",
+          "#f3d2ac"
+        ],
+        "frames": [
+          {
+            "file": "112-1-0.webp",
+            "caption": "左右の窓の間に、風でベールが広がる白い花嫁を一人置く。後半に同じ場所で黒いベールと棺が現れ、最初の白い姿が過去のものになる。",
+            "source": "https://www.nylon.com/articles/cardi-b-be-careful-video"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 113,
+    "title": "画面の端から伸びる手を観客の手にする",
+    "group": "視点と放送",
+    "edition": 4,
+    "short": "画面のすぐ手前から伸びた腕が相手の顔に触れる。あるいは銃口を前に、両手が上がる。観客は腕の持ち主の目で相手を見る。",
+    "principle": "主人公の顔を画面の外に置く。レンズの脇から伸びる手と、それを見返す相手の反応で、観客に主人公の立ち位置を渡す。",
+    "compare": "空港で恋人の眼鏡に触れる指と、夜の路上で両端に上がる手。どちらも腕一本の距離から、親密さと危険が正反対に伝わる。",
+    "ask": "主人公の顔を一度も正面から撮らずに、誰が誰に何をしたかを手の動きだけで伝えられるか。",
+    "near": 74,
+    "difference": "74は集団の輪に入って周囲の熱を感じる。ここでは手が相手に触れたり、相手に向けて上がったりするたびに、観客が一人の登場人物として扱われる。",
+    "works": [
+      {
+        "title": "All Falls Down",
+        "artist": "Kanye West feat. Syleena Johnson",
+        "year": 2004,
+        "directors": [
+          "Chris Milk"
+        ],
+        "video": "https://www.youtube.com/watch?v=8kyWDhB_QeI",
+        "look": "恋人のサングラスに右上から手が伸びる。眼鏡や窓、洗面台の鏡に映った瞬間だけ、視点の主であるKanyeの顔が見える。",
+        "focus": "一人称視点・主観撮影・空港・サングラス・鏡",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で30位。反射像を重ねる撮影技術と、別れの切なさを両立した点を評価した。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#1d1917",
+          "#4d3b2d",
+          "#7f664e",
+          "#ad9e87",
+          "#e5eadc"
+        ],
+        "frames": [
+          {
+            "file": "113-0-0.webp",
+            "caption": "恋人のサングラスに右上から手が伸びる。眼鏡や窓、洗面台の鏡に映った瞬間だけ、視点の主であるKanyeの顔が見える。",
+            "source": "https://i.ytimg.com/vi/8kyWDhB_QeI/hq3.jpg"
+          }
+        ]
+      },
+      {
+        "title": "Under Pressure",
+        "artist": "Logic",
+        "year": 2014,
+        "directors": [
+          "Stephen Wayne Mallett"
+        ],
+        "video": "https://www.youtube.com/watch?v=dSD-oq9krRs",
+        "look": "警官の銃口がこちらを向き、左右の上隅に黒い手袋がかすかに見える。ダイヤ強奪の一部始終を追った観客自身が、手を上げて包囲される位置にいる。",
+        "focus": "一人称視点・主観撮影・強盗・警察・ゲーム",
+        "proof": "Hypebeastが一人称の強奪劇を精密に組み立て、観客をゲームの中に入った気分にさせると評した。",
+        "proofLink": "https://hypebeast.com/2014/10/logic-under-pressure-2",
+        "credit": "https://www.stephenwaynemallett.com/",
+        "colors": [
+          "#312825",
+          "#594c49",
+          "#8a756a",
+          "#afa59f",
+          "#d2d0d0"
+        ],
+        "frames": [
+          {
+            "file": "113-1-0.webp",
+            "caption": "警官の銃口がこちらを向き、左右の上隅に黒い手袋がかすかに見える。ダイヤ強奪の一部始終を追った観客自身が、手を上げて包囲される位置にいる。",
+            "source": "https://i.ytimg.com/vi/dSD-oq9krRs/maxres3.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 114,
+    "title": "監視カメラの前を自分の舞台にする",
+    "group": "視点と放送",
+    "edition": 4,
+    "short": "玄関のレンズまで顔を寄せる。金網にいくつもレンズを並べる。見張るためにあったカメラに向かって、自分から歌い出す。",
+    "principle": "高い壁際、玄関先、金網の向こう。防犯カメラ特有の角度を残し、演者が自分からレンズの正面に立つ。監視される人が、カメラに何を見せるかを決める。",
+    "compare": "『Cutlery』では街のレンズを探してAntsLiveが移動する。『need help』では監督のKalina Pulitが演者の周囲にカメラを集める。追われるはずの人が、映る場所を自分で決めている。",
+    "ask": "カメラの位置を動かせないとき、演者はどこに立ち、どこまで顔を近づければ画面を支配できるか。",
+    "near": 83,
+    "difference": "83は最後に街の映像を見ていた人物を明かす。ここでは最初からカメラの存在を意識し、取り付け位置に合わせて顔の向きや身体の距離を決める。",
+    "works": [
+      {
+        "title": "Cutlery",
+        "artist": "AntsLive",
+        "year": 2024,
+        "directors": [
+          "Billy King"
+        ],
+        "video": "https://www.youtube.com/watch?v=-2bZ4qdj8zQ",
+        "look": "玄関カメラの丸く歪む端に門柱と通りを残し、顔をレンズの正面まで寄せる。交通・庭・玄関の配信カメラを48時間にわたって活用した。",
+        "focus": "防犯カメラ・ドアベル・ロンドン・CCTV",
+        "proof": "制作会社Torrianoがカンヌライオンズ銀賞の受賞を記載。Creative Reviewも街の監視網をラッパーに開放した企画を紹介した。",
+        "proofLink": "https://www.torrianogroup.com/motion/cutlery",
+        "credit": "https://www.creativereview.co.uk/antslive-cutlery-music-video/",
+        "colors": [
+          "#393839",
+          "#666460",
+          "#8e8d8a",
+          "#b6b5b7",
+          "#e3e3e4"
+        ],
+        "frames": [
+          {
+            "file": "114-0-0.webp",
+            "caption": "玄関カメラの丸く歪む端に門柱と通りを残し、顔をレンズの正面まで寄せる。交通・庭・玄関の配信カメラを48時間にわたって活用した。",
+            "source": "https://i.ytimg.com/vi/-2bZ4qdj8zQ/maxres1.jpg"
+          }
+        ]
+      },
+      {
+        "title": "need help",
+        "artist": "schafter feat. Houston X",
+        "year": 2020,
+        "directors": [
+          "Kalina Pulit"
+        ],
+        "video": "https://www.youtube.com/watch?v=F2QACKbvT8E",
+        "look": "金網に取り付けたカメラが顔の周りを囲む。監視カメラ12台とテレビ25台を使い、ワルシャワとロンドンで撮った二人を同じ監視下に置く。",
+        "focus": "防犯カメラ・金網・モニター・CCTV",
+        "proof": "New Wave Magazineが、逃げようとしても逃げ切れない曲の主題を映像で明快に見せた点を評価した。",
+        "proofLink": "https://www.newwavemagazine.com/single-post/polish-hailing-schafter-taps-uk-s-newcomer-houston-x-for-need-help",
+        "credit": "https://www.promonews.tv/videos/2020/10/14/schafter-ft-houston-x-need-help-kalina-pulit/67185",
+        "colors": [
+          "#202b1f",
+          "#5c5c4f",
+          "#848075",
+          "#a2a19a",
+          "#cfcdc9"
+        ],
+        "frames": [
+          {
+            "file": "114-1-0.webp",
+            "caption": "金網に取り付けたカメラが顔の周りを囲む。監視カメラ12台とテレビ25台を使い、ワルシャワとロンドンで撮った二人を同じ監視下に置く。",
+            "source": "https://freight.cargo.site/t/original/i/53f4b5cb83f8c1e74df289cf66b5d71e5c2fbc50790659175e1dd016bbab82b8/schafter-Need-Help-Kalina-Pulit-01-s.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 115,
+    "title": "ラップの掛け合いをニュース中継にする",
+    "group": "視点と放送",
+    "edition": 4,
+    "short": "歌い手が替わるたびに、スタジオと現場の間を声が行き来する。事件を伝えるはずの二人が、少しずつその渦中に入っていく。",
+    "principle": "スタジオの正面顔から現場のマイクへ、声が替わるたびに中継先を切り替える。放送を平然と続ける顔が、事件の当事者に変わる瞬間を作る。",
+    "compare": "Jmeは進行役と騒動の当事者を兼ねて笑いを作る。&Moreは実際の報道映像を挟み、平静を保とうとする二人の顔に疲労を刻む。",
+    "ask": "現場の異変を見せた直後、スタジオの顔を何秒残せば、冷静さが崩れる瞬間を拾えるか。",
+    "near": 93,
+    "difference": "93は架空の芸能史を年月をまたいで記録する。ここではスタジオと現場が同じ瞬間を共有し、片方の出来事にもう片方が即座に反応する。",
+    "works": [
+      {
+        "title": "Live",
+        "artist": "Jme feat. Merky Ace",
+        "year": 2020,
+        "directors": [
+          "Matt Walker"
+        ],
+        "video": "https://www.youtube.com/watch?v=L5ICy1O6C48",
+        "look": "白髪のキャスターと屋外の抗議を二画面で同時に見せる。伝える二人が中継先の事件にも登場し、報道の体裁が崩れていく。",
+        "focus": "テレビ・キャスター・二画面・報道",
+        "proof": "Promonewsが『Grime MC』のMVシリーズで最も野心的で笑える一本と評した。",
+        "proofLink": "https://www.promonews.tv/videos/2020/06/11/jme-ft-merky-ace-live-matt-walker/65223",
+        "colors": [
+          "#22232f",
+          "#585159",
+          "#87818a",
+          "#a5a8ae",
+          "#cdd8e2"
+        ],
+        "frames": [
+          {
+            "file": "115-0-0.webp",
+            "caption": "白髪のキャスターと屋外の抗議を二画面で同時に見せる。伝える二人が中継先の事件にも登場し、報道の体裁が崩れていく。",
+            "source": "https://i.ytimg.com/vi/L5ICy1O6C48/maxres2.jpg"
+          }
+        ]
+      },
+      {
+        "title": "WHOA",
+        "artist": "&More feat. Chuck D",
+        "year": 2019,
+        "directors": [
+          "Aaron Lemle"
+        ],
+        "video": "https://www.youtube.com/watch?v=TVn-YkG-4UU",
+        "look": "デスクのDonn Tから夜道のChill Moodyへ中継を渡す。顔とマイクだけを照らした路上の映像に、抗議行動や記者会見の記録が割り込む。",
+        "focus": "ニュース番組・記者・抗議・マイク",
+        "proof": "NPRのWorld Cafeが初公開し、24時間流れ続けるニュースへの疲弊を鋭く風刺したと評した。",
+        "proofLink": "https://www.nprillinois.org/generationlisten/2019-02-06/love-keeps-more-on-the-brink-in-new-video-whoa",
+        "colors": [
+          "#170e11",
+          "#351414",
+          "#2e2b39",
+          "#6a3535",
+          "#8d5d5e"
+        ],
+        "frames": [
+          {
+            "file": "115-1-0.webp",
+            "caption": "デスクのDonn Tから夜道のChill Moodyへ中継を渡す。顔とマイクだけを照らした路上の映像に、抗議行動や記者会見の記録が割り込む。",
+            "source": "https://i.ytimg.com/vi/TVn-YkG-4UU/maxres2.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 116,
+    "title": "ラップの身振りを筆の跡で追う",
+    "group": "手で作る映像",
+    "edition": 4,
+    "short": "頬を渡る青い絵の具と、指先を走る白い線。口や手が一拍でどれだけ動いたか、描き直された跡から読み取れる。",
+    "principle": "歌う口や振り上げた手を一コマずつ描く。輪郭線の太さや絵の具の揺れで、声を張った瞬間を目で追えるようにする。",
+    "compare": "頬の陰影まで塗り直す『Shadrach』と、実写の手に白い線だけを走らせる『Lie, Cheat, Steal』。どちらも一瞬の身振りに力が残る。",
+    "ask": "一拍だけ線を太くするなら、口元と指先のどちらを選ぶか。",
+    "near": 94,
+    "difference": "94は生前の映像の先へ絵で進む。ここではラップしている同じ瞬間を手で描き直す。",
+    "works": [
+      {
+        "title": "Shadrach (Abstract Impressionist Version)",
+        "artist": "Beastie Boys",
+        "year": 1989,
+        "directors": [
+          "Adam Yauch（Nathaniel Hornblower）"
+        ],
+        "video": "https://www.youtube.com/watch?v=MEVfHmjKOrM",
+        "look": "顎を上げた顔の青に注目。口の形と一緒に頬のハイライトまで一コマずつ変わる。",
+        "focus": "手描き・彩色・ロトスコープ・絵の具",
+        "proof": "全コマを手で彩色した作品が第22回 International Tournée of Animation に選出。",
+        "proofLink": "https://hiphopgoldenage.com/beastie-boys-shadrach-1989/",
+        "colors": [
+          "#0c0735",
+          "#12116d",
+          "#1d21a0",
+          "#7973b5",
+          "#ddcdde"
+        ],
+        "frames": [
+          {
+            "file": "116-0-0.webp",
+            "caption": "顎を上げた顔の青に注目。口の形と一緒に頬のハイライトまで一コマずつ変わる。",
+            "source": "https://i.ytimg.com/vi/MEVfHmjKOrM/maxres2.jpg"
+          }
+        ]
+      },
+      {
+        "title": "Lie, Cheat, Steal",
+        "artist": "Run The Jewels",
+        "year": 2015,
+        "directors": [
+          "RUFFMERCY（Russ Murphy）"
+        ],
+        "video": "https://www.youtube.com/watch?v=BEOximWoFd0",
+        "look": "手前の手に沿って白線が走る。先端を伸ばすだけで、指が奥の顔に触れる距離まで届く。",
+        "focus": "ドローイング・実写合成・白線",
+        "proof": "Promonews がロンドンで撮った実写と手描きの線を重ねた映像の吸引力を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2015/02/02/run-jewels-lie-cheat-steal-ruff-mercy/31483",
+        "colors": [
+          "#151e1a",
+          "#40361c",
+          "#714826",
+          "#9c5c37",
+          "#c57147"
+        ],
+        "frames": [
+          {
+            "file": "116-1-0.webp",
+            "caption": "手前の手に沿って白線が走る。先端を伸ばすだけで、指が奥の顔に触れる距離まで届く。",
+            "source": "https://www.vice.com/sv/article/run-the-jewels-lie-cheat-steal-video-premiere/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 117,
+    "title": "模型の街で大人を縮め、子どもを巨人にする",
+    "group": "手で作る映像",
+    "edition": 4,
+    "short": "駅のホームに収まる二人と、ビルを見下ろす幼い子。街の寸法を決めると、どちらが怖くてどちらがかわいいかまで変わる。",
+    "principle": "街のほうを玩具の寸法で作る。そこに置く人を縮めるか、元の大きさで残すかで、強そうな大人がかわいくなり、遊ぶ子どもが巨人に見える。",
+    "compare": "『TMNT』の二人は模型のホームにぴったり収まる。『Blaxploitation』の子どもはビルの高さに届き、街が黒人の子どもに向ける過剰な恐怖を映す。",
+    "ask": "人を小さく見せる目盛りになるのは、線路の幅か、街灯の高さか。",
+    "near": 79,
+    "difference": "79では部屋に身体が収まらない違和感が残る。こちらは模型とわかる街を使い、人物に感じる親しみや恐れを変える。",
+    "works": [
+      {
+        "title": "TMNT",
+        "artist": "Jme & 8syn",
+        "year": 2024,
+        "directors": [
+          "Will Norman"
+        ],
+        "video": "https://www.youtube.com/watch?v=jpYHc9jSjvc",
+        "look": "模型の駅のホームで、二人のラッパーが大まじめに並ぶ。線路の砂利やホームの切り口を手前に残すと、二人までミニチュアに見える。",
+        "focus": "ミニチュア・鉄道模型・地下鉄",
+        "proof": "UK Music Video Awards 2025 のヒップホップ／グライム／ラップ部門で新人賞候補。",
+        "proofLink": "https://awards.ukmva.com/years/2025",
+        "credit": "https://www.promonews.tv/videos/2024/12/13/jme-8syn-tmnt-will-norman/89442",
+        "colors": [
+          "#253c22",
+          "#8c6729",
+          "#678b99",
+          "#b5b5a1",
+          "#cbe7fb"
+        ],
+        "frames": [
+          {
+            "file": "117-0-0.webp",
+            "caption": "模型の駅のホームで、二人のラッパーが大まじめに並ぶ。線路の砂利やホームの切り口を手前に残すと、二人までミニチュアに見える。",
+            "source": "https://i.ytimg.com/vi/jpYHc9jSjvc/maxresdefault.jpg"
+          }
+        ]
+      },
+      {
+        "title": "Blaxploitation",
+        "artist": "Noname",
+        "year": 2018,
+        "directors": [
+          "Alex Lill"
+        ],
+        "video": "https://www.youtube.com/watch?v=syi60tUIP48",
+        "look": "大通りの正面から、ビルの間を歩く幼い子を見る。窓の明かりが子どもの背丈を測る目盛りになる。",
+        "focus": "ミニチュア・ビル・巨大化・シカゴ",
+        "proof": "CLIPPED が模型の街の実在感を評価。監督は子どもの想像の中にある玩具らしさを意図したと説明。",
+        "proofLink": "https://clipped.tv/feature-noname-blaxploitation/",
+        "credit": "https://www.wbez.org/arts/2018/12/04/nonames-first-ever-video-is-a-clever-read-of-racist-fear-mongering",
+        "colors": [
+          "#040a16",
+          "#0b1422",
+          "#152133",
+          "#25354c",
+          "#4a5b73"
+        ],
+        "frames": [
+          {
+            "file": "117-1-0.webp",
+            "caption": "大通りの正面から、ビルの間を歩く幼い子を見る。窓の明かりが子どもの背丈を測る目盛りになる。",
+            "source": "https://highclouds.org/noname-blaxploitation-video/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 118,
+    "title": "先輩のレコードジャケットに入る",
+    "group": "手で作る映像",
+    "edition": 4,
+    "short": "ひびの入ったガラスや紙幣柄の背景に、別の時代の顔が収まる。好きなレコードを一枚ずつ選ぶことが、そのまま自分の来歴を語ることになる。",
+    "principle": "名盤の構図、色、小道具を残し、主役を自分に替える。どの一枚を選んだかで、自分のラップのルーツを語る。",
+    "compare": "『Clout』でNinesが再現するジャケットには、図版の50 CentのほかにSnoop Doggの『Doggystyle』もある。そのSnoop自身が『Look Around』では、さらに上の世代の作品に入る。",
+    "ask": "アルバム名を隠しても、どの小道具や配色から原盤を言い当てられるか。",
+    "near": 91,
+    "difference": "91は拡散した一枚の前後に物語を足す。こちらは何枚ものジャケットで人物を入れ替え、世代のつながりを見せる。",
+    "works": [
+      {
+        "title": "Clout",
+        "artist": "Nines",
+        "year": 2020,
+        "directors": [
+          "Nines",
+          "Charlie Di Placido"
+        ],
+        "video": "https://www.youtube.com/watch?v=kgUV1MaD_M8",
+        "look": "赤い背景と弾痕のあるガラスを残し、50 Cent『Get Rich or Die Tryin’』の中央に Nines が立つ。",
+        "focus": "アルバム・弾痕・50 Cent・Doggystyle・引用",
+        "proof": "MOBO Awards 2020 の Video of the Year にノミネート。",
+        "proofLink": "https://beta.mobo.com/news/mobo-awards-2020-see-full-list-nominees",
+        "review": "https://www.thelineofbestfit.com/news/latest-news/nines-recreates-classic-rap-album-covers-in-new-cut-clout",
+        "colors": [
+          "#2a0b0c",
+          "#91100e",
+          "#695143",
+          "#c17166",
+          "#d6bdba"
+        ],
+        "frames": [
+          {
+            "file": "118-0-0.webp",
+            "caption": "赤い背景と弾痕のあるガラスを残し、50 Cent『Get Rich or Die Tryin’』の中央に Nines が立つ。",
+            "source": "https://i.ytimg.com/vi/kgUV1MaD_M8/maxres2.jpg"
+          }
+        ]
+      },
+      {
+        "title": "Look Around",
+        "artist": "Snoop Dogg feat. J Black",
+        "year": 2021,
+        "directors": [
+          "Dah Dah（The Bakery）"
+        ],
+        "video": "https://www.youtube.com/watch?v=2aVOOirpvus",
+        "look": "Eric B. & Rakim『Paid in Full』の緑の紙幣柄と太い金鎖。二人並びの右に Snoop が収まる。",
+        "focus": "アルバム・紙幣・Paid in Full・Eric B. & Rakim・引用",
+        "proof": "REVOLT は、名場面をたどる Snoop 自身もその歴史を築いた一人である点を評価。",
+        "proofLink": "https://www.revolt.tv/article/2021-04-21/55195/snoop-dogg-takes-us-through-history-in-look-around-visual",
+        "colors": [
+          "#33261c",
+          "#94694c",
+          "#54af5a",
+          "#b1b794",
+          "#e4e5d9"
+        ],
+        "frames": [
+          {
+            "file": "118-1-0.webp",
+            "caption": "Eric B. & Rakim『Paid in Full』の緑の紙幣柄と太い金鎖。二人並びの右に Snoop が収まる。",
+            "source": "https://i.ytimg.com/vi/2aVOOirpvus/maxres3.jpg"
+          }
+        ]
+      }
+    ]
   }
 ];

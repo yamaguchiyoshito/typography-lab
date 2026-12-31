@@ -70,7 +70,7 @@ select {width:180px;padding:0 10px}
 #groups button {padding:7px 15px;line-height:1.45;font-size:13px;border:1px solid var(--rule);border-radius:24px}
 #groups button:hover {border-color:var(--ink)}
 #groups button[aria-pressed=true] {background:var(--ink);border-color:var(--ink);color:white}
-#groups [data-edition="3"] {font-weight:700;border-color:#acba82;background:#e7f6bc}
+#groups [data-group] + [data-edition] {font-weight:700;border-color:#acba82;background:#e7f6bc}
 #groups [data-edition][aria-pressed=true] {color:var(--ink);background:var(--accent)}
 #theme {height:38px;margin-left:6px;padding:0 8px;font-size:14px;width:184px}
 #groups {flex:1;min-width:min(100%,560px)}
@@ -260,10 +260,14 @@ dialog form button {width:44px;height:44px;font:32px/1 Arial,sans-serif}
   #photo-title {font-size:18px}
   #caption {font-size:14px}
 }
+@media(min-width:581px) {
+  #cover img[data-id="108"] {top:auto;height:123%;object-position:50% 95%}
+}
 @media(min-width:581px) and (max-width:760px) {
   .intro h1 {font-size:10vw}
+  #cover img[data-id="108"] {left:32%;width:68%;object-position:34% bottom}
   #cover img[data-id="86"] {left:32%;width:68%;object-position:42% top}
-  #cover:has(img[data-id="86"])::after {background:linear-gradient(90deg,var(--film) 32%,transparent 66%),linear-gradient(0deg,#0f100ee8,transparent 40%)}
+  #cover:has(img:is([data-id="86"],[data-id="108"]))::after {background:linear-gradient(90deg,var(--film) 32%,transparent 66%),linear-gradient(0deg,#0f100ee8,transparent 40%)}
 }
 @media(max-width:580px) {
   .feature {display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;min-height:clamp(330px,89vw,422px)}
@@ -285,9 +289,9 @@ dialog form button {width:44px;height:44px;font:32px/1 Arial,sans-serif}
   .modes {justify-content:space-around;gap:8px}
   .modes button {flex:1}
   .modes span {font-size:13px}
-  #groups {gap:7px 6px}
-  #groups button {padding:7px 10px}
-  #theme {flex-basis:100%}
+  #groups {display:grid;grid-template-columns:1fr minmax(96px,1.15fr) minmax(118px,1.4fr);gap:7px 6px}
+  #groups button {padding:7px 6px;min-height:38px}
+  #theme {width:100%;min-width:0;font-size:13px}
   .arrows {gap:7px}
   .arrows button {width:40px;height:40px}
   .slide {gap:8px}

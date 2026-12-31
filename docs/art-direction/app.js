@@ -13,6 +13,7 @@ const works = filmDirections.flatMap(d => d.works);
 const directors = unique(works.flatMap(w => w.directors)).sort((a,b) => a.localeCompare(b, 'en'));
 // Keep the original shared links for the second edition.
 const editions = [
+  {id:4, range:'107-118'},
   {id:3, range:'95-106'},
   {id:2, range:'83-94', alias:'new'},
   {id:1, range:'71-82'}
@@ -41,7 +42,7 @@ for (const d of filmDirections) {
   }
 }
 
-const features = [[95,1],[99,0],[98,0],[103,1],[86,0],[89,0],[87,1],[94,0],[76,0],[73,0],[81,0],[82,1],[72,0],[71,0]];
+const features = [[108,1],[114,1],[118,1],[110,0],[95,1],[99,0],[98,0],[103,1],[86,0],[89,0],[87,1],[94,0],[76,0],[73,0],[81,0],[82,1],[72,0],[71,0]];
 let featured = 0;
 function showFeature(step) {
   featured = (featured + step + features.length) % features.length;
