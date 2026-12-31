@@ -23,12 +23,9 @@ const artAliases={
  generative:'ジェネラティブ 生成',organic:'オーガニック',glitch:'グリッチ',surrealism:'シュルレアリスム 超現実主義',deconstructivism:'脱構築主義 デコンストラクティビズム'
 };
 const artFonts={sans:'sans-serif',geo:'Futura, "Century Gothic", sans-serif',bold:'"Noto Sans JP", "Noto Sans CJK JP", sans-serif',serif:'serif',editorial:'serif',mincho:'serif',mono:'monospace',round:'ui-rounded, "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", sans-serif'};
-function artSample(p){
+function artSample(p,recipeIndex=0){
  const font=artFonts[p.font]||'sans-serif',reg={effects:modes,layouts:layoutPresets,typography:typographyPresets,backgrounds:backgroundRows,fonts:[[font,font]]};
- const s=ArtDirection.generate({text:'認識のかたち',time:.8},reg,p.id,{random:()=>.41,recipeIndex:0});
- // Showcase Pop Art through its bold color field and printed dots rather than a
- // delicate outline: choose a representative combination from its own candidate pools.
- if(p.id==='pop-art'){[s.ink,s.bg]=p.palettes[1];s.bgStrength=48;s.weight='900';s.a=52;s.b=65}
+ const s=ArtDirection.generate({text:'認識のかたち',time:.8},reg,p.id,{random:()=>.41,recipeIndex});
  return s;
 }
 const artEntries=ArtDirection.activeProfiles.map((p,i)=>{
@@ -41,12 +38,11 @@ function artLink(s){const {tech,...params}=s;return './lab.html?tech='+tech+'#'+
 const paletteEntries=paletteGroups.flatMap(([group,rows])=>rows.map(([name,fg,bg])=>({name,group,fg,bg}))).map((p,i)=>({id:'palette-'+i,number:i+1,name:p.name,category:p.group,description:p.fg.toUpperCase()+' / '+p.bg.toUpperCase(),axis:'palette',preset:p.fg+'|'+p.bg,tags:p.group==='Pop Art'?['Pop Art','光・色']:['光・色'],search:normalize(p.name+' '+p.group+' '+p.fg+' '+p.bg),fg:p.fg,bg:p.bg}));
 function popCatalogSample(e){
  if(e.category!=='Pop Art')return null;
- const p=ArtDirection.byId.get('pop-art'),s=artSample(p);
- if(!e.axis){s.tech=e.id;s.layout='original';s.typography='original';s.background='plain';s.bgStrength=0}
- else if(e.axis==='typography'){s.tech=1311;s.typography=e.preset;s.layout='pop-banner';s.background='plain';s.bgStrength=0}
- else if(e.axis==='layout'){s.tech=1311;s.layout=e.preset;s.typography='pop-packed';s.background='plain';s.bgStrength=0}
- else if(e.axis==='background'){s.tech=1311;s.layout='pop-banner';s.typography='pop-packed';s.background=e.preset;s.bgStrength=60}
- else if(e.axis==='palette'){s.tech=1312;s.layout='pop-stacked';s.typography='pop-packed';s.background='pop-ben-day';s.bgStrength=48; s.ink=e.fg;s.bg=e.bg}
+ const p=ArtDirection.byId.get('pop-art'),index=!e.axis?p.rule.recipes.findIndex(r=>r[0]===e.id):e.axis==='layout'?p.rule.recipes.findIndex(r=>r[1]===e.preset):0,s=artSample(p,Math.max(0,index));
+ if(e.axis==='typography'){s.tech=1311;s.typography=e.preset;s.layout='pop-graphic-monumental';s.background='plain';s.bgStrength=0}
+ else if(e.axis==='layout'){s.layout=e.preset}
+ else if(e.axis==='background'){s.tech=1311;s.layout='pop-graphic-print';s.typography='pop-type-optical';s.background=e.preset;s.bgStrength=e.preset==='pop-field-paper'?45:35}
+ else if(e.axis==='palette'){s.tech=1311;s.layout='pop-graphic-monumental';s.typography='pop-type-optical';s.background='plain';s.bgStrength=0;s.ink=e.fg;s.bg=e.bg}
  return s;
 }
 function catalogSample(e){if(e.axis==='background'&&albumBackgroundIds.has(e.preset))return {tech:1285,text:'認識のかたち',ink:'#fff9e8',bg:'#35374a',typography:'original',layout:'original',background:e.preset,bgStrength:100,bgScale:100,bgMotion:0,font:'sans-serif',weight:'700',size:100,a:50,b:100,time:.8,seed:321};return e.axis==='artDirection'?e.sample:popCatalogSample(e)??(e.axis==='palette'?{tech:1285,text:'認識のかたち',ink:e.fg,bg:e.bg,typography:'original',layout:'original',background:'plain',bgStrength:0,font:'sans-serif',weight:'700',size:100,a:50,b:100,time:.8,seed:321}:null)}

@@ -92,24 +92,17 @@ function applyEditorialTypography(placed,id){
 function applyPopTypography(placed,id){
  for(const {items,vertical,align} of typographyRuns(placed)){
   const axis=vertical?'y':'x',cross=vertical?'x':'y',scale=vertical?'sy':'sx',original=items.map(({p})=>({...p}));
-  const punctuation=items.some(({g})=>/[!?！？。・]/.test(g.ch));
   for(let k=0;k<items.length;k++){
-   const {g,p,i}=items[k],base=original[k];let x=1,y=1,shift=0;
-   if(id==='pop-packed'){x=1.04;y=1.12;p.weight=.016}
-   if(id==='pop-poster-wide'){x=1.27;y=.92}
-   if(id==='pop-condensed'){x=.73;y=1.28}
-   if(id==='pop-impact'){x=y=i===0?1.38:.91}
-   if(id==='pop-step'){shift=(k%2?1:-1)*fs*base.sy*.13}
-   if(id==='pop-punch'){x=y=k%2?.78:1.16}
-   if(id==='pop-caps'){const m=inkMetrics(g);y=clamp(fs*.82/Math.max(fs*.35,m.bottom-m.top),.82,1.45);shift=-(m.top+m.bottom)*base.sy*y*.5}
-   if(id==='pop-punctuation'){x=y=(punctuation?/[!?！？。・]/.test(g.ch):k===items.length-1)?1.32:.94}
+   const {p}=items[k];let x=1,y=1,shift=0;
+   if(id==='pop-type-expanded')x=1.16;
+   if(id==='pop-type-tall')x=.72;
    p.sx*=x;p.sy*=y;p[cross]+=shift;
   }
   if(items.length<2)continue;
   const offsets=[0];let em=fs*original.reduce((s,p)=>s+p[scale],0)/items.length;
   const advance=(k,p)=>(vertical?fs:items[k].g.w)*p[scale];
   for(let k=1;k<items.length;k++){
-   const gap=id==='pop-packed'?-.065:id==='pop-poster-wide'?.035:.018;
+   const gap=id==='pop-type-optical'?-.035:id==='pop-type-air'?.085:id==='pop-type-expanded'?.015:0;
    const delta=(advance(k-1,items[k-1].p)+advance(k,items[k].p)-advance(k-1,original[k-1])-advance(k,original[k]))/2+em*gap;offsets.push(offsets[k-1]+delta)
   }
   const last=items.length-1,left=-(advance(0,items[0].p)-advance(0,original[0]))/2,right=offsets[last]+(advance(last,items[last].p)-advance(last,original[last]))/2,anchor=align==='left'?left:align==='right'?right:(left+right)/2;

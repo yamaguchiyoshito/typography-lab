@@ -6,7 +6,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await p.goto(base+'?tech=1285#play=0&text=認識のかたち&subtitle=知覚と意味のあいだ');
  await p.waitForFunction(()=>mode===1284);
  const proof=await p.evaluate(()=>{const images=[];let base=canvas.toDataURL();for(const id of backgroundIds){setBackground({...backgroundDefault,id});render();images.push(canvas.toDataURL())}setBackground(backgroundDefault);render();return {count:backgroundIds.length,unique:new Set(images).size,restored:base===canvas.toDataURL()}});
- console.log('All backgrounds',proof);assert.deepEqual(proof,{count:113,unique:113,restored:true});
+ console.log('All backgrounds',proof);assert.deepEqual(proof,{count:114,unique:114,restored:true});
  await openLabPanel(p,'background');await p.locator('[data-id="grid"]').click();await p.locator('.background-sliders input[data-field="strength"]').fill('66');await p.click('#labCloseEditor');
  await p.waitForFunction(()=>new URLSearchParams(location.hash.slice(1)).get('bgStrength')==='66');
  const image=await p.evaluate(()=>{render();return canvas.toDataURL()});await p.reload();await p.waitForFunction(()=>currentBackground.id==='grid');assert.equal(await p.evaluate(()=>{render();return canvas.toDataURL()}),image);

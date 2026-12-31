@@ -75,7 +75,13 @@ const albumBackgroundRows=[
  ['album-atmosphere','色彩大気','明暗の分布を柔らかい光と霧の奥行きに変換。'],
  ['album-planes','色面構成','色の面積比を非対称なハードエッジ色面として再構成。'],
  ['album-strata','色彩地層','色の重心と明暗を有機的な層の厚みと曲率に変換。'],
- ['album-veil','透過色面','色調を半透明の面として重ね、印刷物のような色面を形成。']
+ ['album-veil','透過色面','色調を半透明の面として重ね、印刷物のような色面を形成。'],
+ ['album-contours','色調の等高面','局所色の強さを段階化し、境界を持つ有機的な色面へ展開。'],
+ ['album-current','色彩の流線','色の重量と重心を滑らかな斜めの流線へ変換。'],
+ ['album-horizon','色の地平','明暗と上下の色分布を連続した地平のグラデーションに再構成。'],
+ ['album-mosaic','色のモザイク','局所色の分布を細かな矩形セルで再構成。'],
+ ['album-radial','色彩の焦点','色の重心を中心とし、面積比に従って色調を放射状に拡張。'],
+ ['album-spectrum','色のスペクトラム','色の面積比を正確な幅の縦帯に翻訳する。']
 ];
 const albumBackgroundIds=new Set(albumBackgroundRows.map(r=>r[0]));
 function albumToneEncode(entries,detail=0,contrast=0){
@@ -144,7 +150,7 @@ function paintAlbumBackground(id,o,token){
  const key=[id,token||albumPreviewTone,fg,bg,s,seed].join('|');
  let field=albumFieldCache.get(key);
  if(!field){
-   field=document.createElement('canvas');const vector=['album-planes','album-strata','album-veil'].includes(id);field.width=vector?960:id==='album-pigment'?360:240;field.height=vector?600:id==='album-pigment'?225:150;
+   field=document.createElement('canvas');const vector=['album-planes','album-strata','album-veil','album-current','album-horizon','album-mosaic','album-radial','album-spectrum'].includes(id);field.width=vector?960:id==='album-pigment'?360:240;field.height=vector?600:id==='album-pigment'?225:150;
    const g=field.getContext('2d'),w=field.width,h=field.height;
    const rgb=v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)),paper=rgb(bg),ink=rgb(fg);
    const mix=(u,v,t)=>u.map((n,i)=>n+(v[i]-n)*t);
@@ -175,14 +181,43 @@ function paintAlbumBackground(id,o,token){
    }else if(id==='album-veil'){
      g.fillStyle=css(anchors[0].color);g.fillRect(0,0,w,h);
      for(const e of [...anchors].sort((a,b)=>b.weight-a.weight)){const ww=w*Math.min(1.5,(.16+Math.sqrt(e.weight)*1.55)*s),hh=h*Math.min(1.6,(.24+e.spread*1.8)*s);g.fillStyle=css(e.color,.78);g.fillRect(w*e.x-ww/2,h*e.y-hh/2,ww,hh)}
+   }else if(id==='album-spectrum'){
+     const ordered=[...anchors].sort((a,b)=>a.x-b.x||a.y-b.y);let x=0;
+     for(const e of ordered){const ww=e.weight*w;g.fillStyle=css(e.color);g.fillRect(x,0,ww+.5,h);x+=ww}
+   }else if(id==='album-horizon'){
+     const grad=g.createLinearGradient(0,0,0,h);let y=0;
+     for(const e of sorted){grad.addColorStop(Math.min(1,y+e.weight*.5),css(e.color));y+=e.weight}
+     g.fillStyle=grad;g.fillRect(0,0,w,h)
+   }else if(id==='album-radial'){
+     const cx=anchors.reduce((n,e)=>n+e.x*e.weight,0)*w,cy=anchors.reduce((n,e)=>n+e.y*e.weight,0)*h;
+     const radius=Math.max(Math.hypot(cx,cy),Math.hypot(w-cx,cy),Math.hypot(cx,h-cy),Math.hypot(w-cx,h-cy));
+     const ordered=[...anchors].sort((a,b)=>Math.hypot(a.x-cx/w,a.y-cy/h)-Math.hypot(b.x-cx/w,b.y-cy/h));
+     const grad=g.createRadialGradient(cx,cy,0,cx,cy,radius);let q=0;
+     for(const e of ordered){const start=Math.sqrt(q),end=Math.sqrt(q+e.weight);grad.addColorStop(Math.min(1,start+(end-start)*.12),css(e.color));grad.addColorStop(Math.min(1,end-(end-start)*.12),css(e.color));q+=e.weight}
+     g.fillStyle=grad;g.fillRect(0,0,w,h)
+   }else if(id==='album-current'){
+     // A single diagonal direction; weighted ribbons fill the surface.
+     const ordered=[...anchors].sort((a,b)=>a.y-a.x-(b.y-b.x)),span=w+h,angle=-.35+(.18-profile.contrast)*.35;
+     const extent=Math.abs(w*Math.sin(angle))+Math.abs(h*Math.cos(angle));g.save();g.translate(w/2,h/2);g.rotate(angle);g.fillStyle=css(ordered[0].color);g.fillRect(-span/2,-span/2,span,span);let y=-extent/2;
+     for(const e of ordered){const size=extent*e.weight;g.fillStyle=css(e.color);g.beginPath();g.moveTo(-span/2,y);for(let x=-span/2;x<=span/2+6;x+=6)g.lineTo(x,y+Math.sin(x/span*6*s+e.phase)*h*.09*e.spread+Math.sin(x/span*3)*h*.13);g.lineTo(span/2,span);g.lineTo(-span/2,span);g.closePath();g.fill();y+=size}
+     g.restore()
+   }else if(id==='album-mosaic'){
+     const cols=Math.round(16/s),rows=Math.round(10/s),ww=w/cols,hh=h/rows;
+     for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+       const x=(i+.5)/cols,y=(j+.5)/rows,weights=anchors.map(e=>e.weight/(.035+(x-e.x)**2+(y-e.y)**2+e.spread*.03)),total=weights.reduce((a,b)=>a+b,0);let q=rand()*total,k=0;while(k<weights.length-1&&(q-=weights[k])>0)k++;
+       g.fillStyle=css(anchors[k].color);g.fillRect(i*ww,j*hh,ww+.5,hh+.5)
+     }
    }else{
      const image=g.createImageData(w,h),d=image.data,atmosphere=id==='album-atmosphere',pigment=id==='album-pigment';
      const prepared=anchors.map(e=>({...e,reach2:((.10+e.spread*.38+Math.sqrt(e.weight)*.35+(1-profile.contrast)*.04)*s*(atmosphere?1.65:1))**2,mass:Math.pow(e.weight,.65)}));
      for(let y=0;y<h;y++)for(let x=0;x<w;x++){
        const u=x/w,v=y/h;let r=0,b=0,gr=0,sum=0,dominant=null,peak=0;
-       const warp=pigment?.045+profile.detail*.05:atmosphere?.012:.025;
+       const warp=id==='album-contours'?.035:pigment?.045+profile.detail*.05:atmosphere?.012:.025;
        for(const e of prepared){const dx=u-e.x+Math.sin(v*9+e.phase)*warp,dy=v-e.y+Math.cos(u*8+e.phase)*warp;const q=1+(dx*dx+dy*dy)/(e.reach2||.01);const k=e.mass/(atmosphere?q*q:pigment?q*q*q*q:q*q*q*Math.sqrt(q));sum+=k;r+=k*e.color[0];gr+=k*e.color[1];b+=k*e.color[2];if(k>peak){peak=k;dominant=e}}
        let out=[r/sum,gr/sum,b/sum];
+       if(id==='album-contours'){
+         const q=peak/sum,band=Math.floor(q*5)/5;out=mix(out,dominant.color,.46+band*.46)
+       }
        if(pigment){const grain=rand(),separation=.18+profile.detail*.35;out=mix(out,dominant.color,separation);if(grain<.28+profile.detail*.27){const e=prepared[Math.floor(rand()*prepared.length)];out=mix(out,e.color,.10+rand()*.20)}}
        if(atmosphere){const veil=.08+(.5-Math.hypot(u-.5,v-.5))*.12;out=mix(out,safePaper,Math.max(0,veil))}
        const j=(y*w+x)*4;d[j]=out[0];d[j+1]=out[1];d[j+2]=out[2];d[j+3]=255;

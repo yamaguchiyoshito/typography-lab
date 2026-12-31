@@ -103,3 +103,5 @@
 .lab-direction-rule{display:grid;grid-template-columns:65px 1fr;gap:6px 8px;font-size:11px;margin:10px 0;color:var(--muted)}.lab-direction-rule dt{font-weight:650}.lab-direction-rule dd{margin:0;line-height:1.5}.lab-direction-rule:empty{display:none}
 
 .lab-pop-roles{display:flex;height:7px;overflow:hidden;border-radius:2px;min-width:0}.lab-pop-roles i{flex:1}
+
+.lab-pop-heading{font-size:12px;margin:14px 0 6px}.lab-pop-heading[hidden],#labPopStyles[hidden]{display:none}

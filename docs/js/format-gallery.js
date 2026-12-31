@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id),p=new URLSearchParams(location.search);
 for(const [k,v] of new URLSearchParams(location.hash.slice(1)))p.set(k,v);
-const id=Math.max(1,Math.min(1320,Math.round(Number(p.get('tech')))||1285)),origin=location.protocol==='file:'?'*':location.origin;
+const id=Math.max(1,Math.min(1316,Math.round(Number(p.get('tech')))||1285)),origin=location.protocol==='file:'?'*':location.origin;
 for(const key of ['word','subtitle','ink','bg']){const v=p.get(key==='word'?'text':key);if(v!==null)$(key).value=v}
 $('mockup').checked=p.get('mockup')==='1';
 const study=$('formatStudy'),categories=[...new Set(Object.values(formatCategories))];

@@ -11,7 +11,7 @@ const ArtDirection=(()=>{
  ['art-deco','Art Deco','対称性と幾何装飾','1285 1285 1285 1285 32 31 46','editorial-symmetry editorial-center-stack circle editorial-arc','wide optical-spacing refined-air','rings hatch grid plain','serif','d8ba79/222025 f7e2b1/183b38 6a4928/f5e8cf','400 700 65 100','25 65 22'],
  ['constructivism','Constructivism','斜線・力学的配置・強い色面','1285 1285 1285 1285 155 83 62','diagonal editorial-oblique-cross editorial-cut editorial-asym','tight stretch keyword-weight','diagonal split local-plane','bold','f5e8c7/b72d29 171717/e4cf9b ffe9bf/262626','800 900 98 140','40 80 32'],
  ['editorial','Editorial','活字の主従と洗練された誌面','1285 1285 1285 1285 82 83','editorial-asym editorial-stack editorial-reading editorial-spread','optical-spacing keyword-emphasis word-spaces original','plain grain local-plane','editorial','26231f/f6f1e6 4b3140/f8f0e9 18344a/eff4f6','400 800 72 115','20 65 15'],
- ['pop-art','Pop Art','原色・大胆な輪郭・反復','1285 1285 1285 1285 32 33 62 34','editorial-block editorial-fullbleed editorial-dual-scale grid editorial-cut','tight compact-ink rhythm keyword-weight','halftone dots split triptych diagonal misregister','bold','171716/ffdb28 fff0d0/c91f42 fff1d4/1748b8 251c2b/f8a7d5 ad1638/95ebf2 9a1433/ffeba1 fff6da/176d48 472283/d8f33c 871653/b8e7ff 211722/ff9438 fff4d8/6734a4 153f9f/ffc3d9','800 900 100 140','40 85 46'],
+ ['pop-art','Pop Art','巨大な活字・特色面・反復','1311 1312 1313 1314 1315 1316','pop-graphic-monumental pop-graphic-serial pop-graphic-field pop-graphic-print pop-graphic-crop pop-graphic-negative','pop-type-optical pop-type-expanded pop-type-tall pop-type-air','plain pop-field-paper','sans','20201e/ef805d 2340ac/f5edda a22d35/fae5aa 203485/edb8c8 fff0d8/205941 222126/dce75b fff1dc/523b82 182f59/b9dcdf','700 900 94 108','30 75 18'],
  ['op-art','Op Art','反復の干渉と錯視','1285 1285 1285 1285 21 75 32 35','original grid editorial-symmetry circle','wide tight alternating original','hatch rings grid optic-diffraction interference','mono','f3f2ed/151515 151515/f4f4ed e9e7df/222222','500 900 75 120','35 80 27'],
  ['psychedelic','Psychedelic','連続する曲線と色彩のうねり','1285 1285 4 43 73 32','spiral arc sine circle editorial-spiral','wave rhythm gradient original','liquid optic-film rings diffusion','round','ffdb48/552c98 f39bd4/273ca1 7ce4c2/5a296e','600 900 82 128','40 85 40'],
  ['vaporwave','Vaporwave','人工色とデジタル的郷愁','1285 1285 1285 1285 20 73 49','editorial-overlay editorial-depth grid diagonal offset','wide stretch optical-spacing original','scanlines perspective light-band horizon','geo','ffd1e4/3d246b 91ebf5/27345d 9cf5e9/443053','400 800 75 120','35 80 35'],
@@ -47,18 +47,14 @@ const ArtDirection=(()=>{
  [1285,'editorial-stack','optical-spacing','plain'],[1285,'editorial-grid','original','grid'],[1285,'editorial-baseline','optical-spacing','plain']]},
  bauhaus:{intent:'文字と幾何学的な面を等価な造形要素として扱う。',composition:'非対称の軸と明快な二分割・斜線。主題は面の重心を作る。',type:'幾何学的なゴシック、太字。文字群を凝集させる。',color:'赤・青・黄を中心に、黒・生成りと強く対比。色面は二〜三領域に抑える。',surface:'斜めの色面、二分割、グリッド。平面的で明瞭。',avoid:'写実的な光、ぼかし、微粒子、複雑な装飾。',size:[98,128],weights:['700','900'],maxBg:36,recipes:[
  [1285,'editorial-asym','original','diagonal'],[1285,'editorial-grid','compact-ink','grid'],[1285,'editorial-block','compact-ink','split']]},
- 'pop-art':{intent:'文字を大衆印刷の強い記号として扱う。特色、反復、平面的な輪郭で即座に読める像を作る。',composition:'全面の太い見出し、二面の対置、斜め軸、四面の反復印刷。主題の読順と安全な外周余白を保つ。',type:'極太ゴシック。密着、幅広、縦長、強弱、跳ねる基線を明確に使い分ける。原形を粒子化しない。',color:'12組の特色配色。主文字・紙面・アクセント・紙白・キーラインの5役を固定し、背景色と主文字の対比を確保する。',surface:'ベンデイ網点、速度線、四分割、斜め罫、放射、版ずれ。背景の強度は主文字を妨げない範囲に抑える。',avoid:'ぼかし、写実的な光沢、細字、微細な粒子化、ランダムな色、全面を覆うノイズ。',size:[100,126],weights:['900'],maxBg:55,recipes:[
- [1311,'pop-stacked','pop-packed','pop-ben-day'],
- [1312,'pop-hero','pop-impact','pop-zigzag'],
- [1313,'pop-diagonal','pop-condensed','pop-speed-lines'],
- [1314,'pop-banner','pop-poster-wide','pop-registration'],
- [1315,'pop-serial','pop-caps','pop-screen-tiles'],
- [1316,'pop-duo','pop-condensed','pop-comic-panels'],
- [1317,'pop-stagger','pop-step','pop-dot-ramp'],
- [1318,'pop-cover','pop-punctuation','pop-ben-day'],
- [1319,'pop-stacked','pop-punch','pop-sunburst'],
- [1320,'pop-banner','pop-poster-wide','pop-speed-lines']
- ],paletteMap:[[0,1,2],[3,5,9],[0,2,9],[4,8,10],[0,3,7],[2,6,11],[1,4,5],[0,8,11],[3,7,10],[2,6,9]]},
+ 'pop-art':{intent:'活字そのものを大衆印刷の強い像へ変える。平面色、余白、反復、尺度、正負の関係で成立させる。',composition:'Monumental / Serial / Color Field / Screenprint / Cropped / Negative の六つの造形規則。裁ち落とし以外は全文の判読を保つ。裁ち落としには全文の小さな活字面を残す。',type:'太いサンセリフ。実測した行幅とインク境界で組む。文字の不規則な大小・回転は行わない。',color:'8組の限定特色。彩度は高くても色数を抑え、各色面の文字コントラストを確保する。',surface:'無地を原則とし、必要なときだけ紙の微細な粒子を加える。色面自体が構図であり装飾ではない。',avoid:'太い縁取り、二重輪郭、擬似立体影、漫画の集中線、放射、ジグザグ、全面網点、跳ねる基線。',size:[96,110],weights:['900'],maxBg:18,recipes:[
+ [1311,'pop-graphic-monumental','pop-type-optical','plain'],
+ [1312,'pop-graphic-serial','pop-type-tall','plain'],
+ [1313,'pop-graphic-field','pop-type-expanded','plain'],
+ [1314,'pop-graphic-print','pop-type-optical','pop-field-paper'],
+ [1315,'pop-graphic-crop','pop-type-air','plain'],
+ [1316,'pop-graphic-negative','pop-type-tall','plain']
+ ],paletteMap:[[0,1,5],[1,3,5],[0,3,7],[1,2,7],[2,4,6],[3,4,6]]},
  'op-art':{intent:'色の情報を削り、周期性・反転・干渉そのものを知覚させる。',composition:'中央対称、等間隔、反復。視覚の中心は一つ。',type:'均質なサンセリフ。輪郭は連続し、文字の反復間隔を明確にする。',color:'黒と白に近い無彩色。色相ではなく明暗差で成立させる。',surface:'斜線、同心円、干渉縞。反復密度を管理する。',avoid:'多色、ランダムな粒子、装飾的な曲線、過剰な変形。',size:[92,124],weights:['700','900'],maxBg:29,recipes:[
  [1285,'editorial-symmetry','original','hatch'],[1285,'original','tight','rings'],[32,'original','wide','hatch'],[1285,'grid','wide','interference']]},
  'japanese-minimalism':{intent:'文字のある場所ではなく、文字の周囲に残る間を構図の主役とする。',composition:'非対称の余白、静かな縦組み、左下または上部の小さな重心。',type:'明朝を基準に、標準ウェイトと自然な字間。行や字の間を広く保つ。',color:'墨、紙、深緑、茶。低彩度で色数を制限する。',surface:'無地、微かな紙繊維。余白は均質に保つ。',avoid:'極太字、高彩度、全面充填、強い影、密集する装飾。',size:[58,88],weights:['400'],maxBg:10,recipes:[
@@ -105,7 +101,7 @@ const ArtDirection=(()=>{
    if(axes.has('tech')){const pool=p.effects.filter(i=>i>0&&i<=reg.effects.length);s.tech=recipe?recipe[0]:axes.size===1?draw(pool,s.tech):pool[Math.floor(rand()*pool.length)]??s.tech;}
    if(axes.has('font')){
      const pool=options.fonts||reg.fonts.map(r=>r[0]),matches=pool.filter(f=>{const label=reg.fonts.find(r=>r[0]===f)?.[1]||f;return fonts[p.font].test(label.replace(/sans-serif/ig,p.font==='serif'||p.font==='mincho'?'sans':'sans-serif'))||((p.font==='serif'||p.font==='mincho')&&/(^|,\s*)serif$/.test(f))});
-     const strong=p.font==='bold'?matches.filter(f=>/Impact|Arial Black|極太|Hiragino Sans|Noto Sans JP/i.test(f+' '+(reg.fonts.find(r=>r[0]===f)?.[1]||''))):[];
+     const strong=p.id==='pop-art'?matches.filter(f=>/Noto Sans|Hiragino Sans|Helvetica|Arial|ゴシック|sans-serif/i.test(f+' '+(reg.fonts.find(r=>r[0]===f)?.[1]||''))&&!/Impact|Arial Black|丸|Rounded/i.test(f)) :p.font==='bold'?matches.filter(f=>/Impact|Arial Black|極太|Hiragino Sans|Noto Sans JP/i.test(f+' '+(reg.fonts.find(r=>r[0]===f)?.[1]||''))):[];
      s.font=draw(strong.length?strong:matches.length?matches:pool,s.font);
      const supported=[400,700,900],weights=supported.filter(w=>w>=p.range[0]&&w<=p.range[1]);
      s.weight=p.rule?draw(p.rule.weights,s.weight):String(weights.length?weights[Math.floor(rand()*weights.length)]:supported.reduce((a,b)=>Math.abs(b-p.range[0])<Math.abs(a-p.range[0])?b:a));

@@ -10,24 +10,28 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    if(!profile.rule.recipes.some(r=>r[0]===state.tech&&r[1]===state.layout&&r[2]===state.typography&&r[3]===state.background))bad.push('recipe '+i);
    if(ArtDirection.contrast(state.ink,state.bg)<3)bad.push('contrast '+i);
    all.push({name:modes[state.tech-1][0],image:snap(state),state});
+
   }
   const axes=[];
   for(const [name,ids,field] of [['effect',popEffectIds,'tech'],['typography',popTypographyRows.map(r=>r[0]),'typography'],['layout',popLayoutRows.map(r=>r[0]),'layout'],['background',popBackgroundRows.map(r=>r[0]),'background']]){
    const images=new Set();
-   for(const id of ids){const s={tech:1311,typography:'original',layout:'original',background:'plain',bgStrength:60,bgScale:100,ink:'#fff0d0',bg:'#c91f42',a:40,b:55,size:110,font:'sans-serif',[field]:id};
+   for(const id of ids){const s={tech:1311,typography:'original',layout:'original',background:'plain',bgStrength:60,bgScale:100,ink:'#2340ac',bg:'#f5edda',a:40,b:55,size:110,font:'sans-serif',[field]:id};
     const a=snap(s);images.add(a);if(name==='effect'){const b=snap({...s,a:78});const c=snap({...s,a:78,b:85});if(a===b||b===c)bad.push('parameter '+id)}}
    axes.push([name,ids.length,images.size]);
   }
   for(const [name,f,b] of popPalettes){if(ArtDirection.contrast(f,b)<3)bad.push('palette '+name)}
   return {count:modes.length,axes,bad,all,palettes:popPalettes.length}
  });
- console.log({count:proof.count,axes:proof.axes,bad:proof.bad,palettes:proof.palettes});assert.equal(proof.count,1320);assert.deepEqual(proof.bad,[]);assert.deepEqual(proof.axes,[['effect',10,10],['typography',8,8],['layout',8,8],['background',8,8]]);assert.equal(new Set(proof.all.map(x=>x.image)).size,10);
+ console.log({count:proof.count,axes:proof.axes,bad:proof.bad,palettes:proof.palettes});assert.equal(proof.count,1316);assert.deepEqual(proof.bad,[]);assert.deepEqual(proof.axes,[['effect',6,6],['typography',4,4],['layout',6,6],['background',3,3]]);assert.equal(new Set(proof.all.map(x=>x.image)).size,6);
  const m=await browser.newPage({viewport:{width:1280,height:1050}});await m.setContent('<body style="margin:12px;background:#eee;font:14px sans-serif"><main style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">'+proof.all.map(x=>'<div><img style="width:100%;aspect-ratio:1.65;object-fit:contain" src="'+x.image+'"><div>'+x.name+'</div></div>').join('')+'</main></body>');await m.screenshot({path:'/tmp/pop-art-recipes.png',fullPage:true});await m.close();
- const state=proof.all[0].state;await p.goto(base+'?tech='+state.tech+'#'+new URLSearchParams({...state,artMode:'pop-art',play:0}));await p.waitForFunction(()=>labUIReady&&labArtCurrent==='pop-art');const image=await p.evaluate(()=>{render();return canvas.toDataURL()});await p.reload();await p.waitForFunction(()=>labUIReady);assert.equal(await p.evaluate(()=>{render();return canvas.toDataURL()}),image);
- await p.locator('[data-lab-panel=effect]').first().click();assert.equal(await p.locator('#labEffectChoices button').count(),10);await p.locator('#labAllTech summary').click();await p.locator('#search').fill('Pop Art');assert.equal(await p.locator('#list .tech').count(),10);
- const cat=base.replace('lab.html','catalog.html');for(const [axis,count] of [['effect',10],['typography',8],['layout',8],['background',8],['palette',12]]){
+ assert.equal(proof.palettes,8);
+ const state=proof.all[0].state;await p.goto('about:blank');await p.goto(base+'?tech='+state.tech+'#'+new URLSearchParams({...state,artMode:'pop-art',play:0}));await p.waitForFunction(()=>labUIReady&&labArtCurrent==='pop-art');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);const snapshot=()=>p.evaluate(()=>{render();return {url:makeShareUrl(),w:W,h:H,canvasW:canvas.width,canvasH:canvas.height,image:canvas.toDataURL()}});const first=await snapshot();await p.reload();await p.waitForFunction(()=>labUIReady);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);const second=await snapshot();const digest=s=>require('node:crypto').createHash('sha256').update(s.image).digest('hex');const brief=s=>({...s,image:digest(s)});assert.deepEqual(brief(second),brief(first));
+ await p.locator('[data-lab-panel=direction]').first().click();assert.equal(await p.locator('#labPopStyles button').count(),6);await p.locator('#labPopStyles [data-value="1315"]').click();await p.waitForFunction(()=>mode===1314&&layoutMode==='pop-graphic-crop');await p.click('#labCloseEditor');
+ const removed=await p.evaluate(()=>({oldType:typographyPresets.some(r=>r[0]==='pop-packed'),oldLayout:layoutPresets.some(r=>r[0]==='pop-stacked'),oldBackground:backgroundIds.includes('pop-speed-lines'),oldEffect:modes.some(r=>r[0]==='二重縁取りラベル')}));assert.deepEqual(removed,{oldType:false,oldLayout:false,oldBackground:false,oldEffect:false});
+ await p.locator('[data-lab-panel=effect]').first().click();assert.equal(await p.locator('#labEffectChoices button').count(),6);await p.locator('#labAllTech summary').click();await p.locator('#search').fill('Pop Art');assert.equal(await p.locator('#list .tech').count(),6);
+ const cat=base.replace('lab.html','catalog.html');for(const [axis,count] of [['effect',6],['typography',4],['layout',6],['background',3],['palette',8]]){
   await p.goto(cat+'#axis='+axis);await p.waitForFunction(a=>document.querySelector('[data-axis="'+a+'"]').getAttribute('aria-pressed')==='true',axis);await p.selectOption('#category','Pop Art');assert.equal(await p.locator('.entry').count(),count);await p.waitForSelector('.entry img.entry-thumb',{timeout:30000});const href=await p.locator('.entry').first().getAttribute('href');assert(href.includes('tech=13'));const u=new URL(href,p.url());assert(new URLSearchParams(u.hash.slice(1)).has('ink'));
  }
  await p.goto(cat+'#axis=artDirection');await p.fill('#query','ポップアート');await p.waitForFunction(()=>document.querySelectorAll('.entry').length===1);await p.waitForSelector('.entry img');const artHref=await p.locator('.entry').getAttribute('href');assert(artHref.includes('tech=1311')&&artHref.includes('artMode=pop-art'));
- assert.deepEqual(errors,[]);console.log('Pop Art: ten distinct recipes, 34 independent techniques, 12 palettes, parameter sensitivity, URL and catalog passed');
+ assert.deepEqual(errors,[]);console.log('Pop Art: six distinct recipes, 19 independent techniques, 8 palettes, parameter sensitivity, URL and catalog passed');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

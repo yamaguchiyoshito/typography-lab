@@ -59,14 +59,12 @@ function editorialPlan(id){
  }
  switch(id){
 
- case 'pop-stacked':{const lines=splitAt(all,2);lines.forEach((ids,i)=>run(ids,{x:W*.5,y:H*(lines.length===1?.5:.29+i*.42),w:W*.82,em:M*.34,align:'center',gap:.025}));break}
- case 'pop-hero':run(A,{x:W*.10,y:H*.34,w:W*.82,em:M*.42,gap:.015});run(B,{x:W*.90,y:H*.76,w:W*.68,em:M*.18,align:'right',gap:.045});break;
- case 'pop-diagonal':rotateRun(all,{x:W*.5,y:H*.54,w:W*.88,em:M*.28,align:'center',gap:.025},-.13);break;
- case 'pop-serial':for(let j=0;j<4;j++)run(all,{x:W*(.25+.5*(j%2)),y:H*(.25+.5*Math.floor(j/2)),w:W*.37,em:M*.16,align:'center',gap:.035});break;
- case 'pop-banner':run(all,{x:W*.5,y:H*.5,w:W*.9,em:M*.27,align:'center',gap:.005});break;
- case 'pop-duo':run(A,{x:W*.25,y:H*.5,w:W*.40,em:M*.35,align:'center',gap:.025});run(B,{x:W*.75,y:H*.5,w:W*.40,em:M*.35,align:'center',gap:.025});break;
- case 'pop-stagger':run(A,{x:W*.08,y:H*.30,w:W*.71,em:M*.31,gap:.02});run(B,{x:W*.92,y:H*.70,w:W*.71,em:M*.31,align:'right',gap:.02});break;
- case 'pop-cover':{const lines=splitAt(all,3);lines.forEach((ids,j)=>run(ids,{x:W*.1,y:H*(.22+j*.29),w:W*(.82-j*.12),em:M*(.35-j*.095),gap:.025}));break}
+ case 'pop-graphic-monumental':{const lines=splitAt(all,Math.min(3,Math.max(1,Math.ceil(all.length/5))));lines.forEach((ids,i)=>run(ids,{x:W*.075,y:H*(.12+.76*(i+.5)/lines.length),w:W*.85,em:M*.68/lines.length,gap:.012}));break}
+ case 'pop-graphic-serial':for(let j=0;j<4;j++){const lines=splitAt(all,Math.min(2,Math.max(1,Math.ceil(all.length/5))));lines.forEach((ids,i)=>run(ids,{x:W*(.25+.5*(j%2)),y:H*(.06+.5*Math.floor(j/2)+.38*(i+.5)/lines.length),w:W*.42,em:M*.36/lines.length,align:'center',gap:.025}))}break;
+ case 'pop-graphic-field':{const lines=splitAt(all,Math.min(3,Math.max(1,Math.ceil(all.length/5))));lines.forEach((ids,i)=>run(ids,{x:W*.085,y:H*(.22+.58*(i+.5)/lines.length),w:W*.78,em:M*.62/lines.length,gap:.025}));break}
+ case 'pop-graphic-print':{const lines=splitAt(all,2);lines.forEach((ids,i)=>run(ids,{x:W*.12,y:H*(.25+.5*(i+.5)/lines.length),w:W*.76,em:M*.52/lines.length,gap:.018}));break}
+ case 'pop-graphic-crop':glyphAt(0,W*.18,H*.26,M*.92);run(all,{x:W*.08,y:H*.79,w:W*.84,em:M*.17,gap:.02});break;
+ case 'pop-graphic-negative':{const lines=splitAt(all,2);lines.forEach((ids,i)=>run(ids,{x:W*.5,y:H*(.17+.66*(i+.5)/lines.length),w:W*.86,em:M*.64/lines.length,align:'center',gap:.008}));break}
  case 'editorial-margin':
   run(all,{x:W*.095,y:H*.84,w:W*.63,em:M*.065,gap:.1});break;
  case 'editorial-corner':
