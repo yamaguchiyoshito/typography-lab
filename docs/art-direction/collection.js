@@ -11535,6 +11535,18659 @@ const filmDirections = [
         ]
       }
     ]
+  },
+  {
+    "id": 319,
+    "edition": 7,
+    "title": "出口にぶつかるたび冒頭へ落ち直す",
+    "group": "時間・編集",
+    "principle": "やっと抜けた先に偽の出口を描く。攻略が進むはずの倉庫で、身体だけが最初の落下に戻る。",
+    "near": 313,
+    "works": [
+      {
+        "title": "YoroÏ",
+        "artist": "Orelsan ft Thomas Bangalter",
+        "year": 2026,
+        "directors": [
+          "Quentin Deronzier"
+        ],
+        "video": "https://vimeo.com/1255822274",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/12/21/orelsan-ft-thomas-bangalter-yoro%C3%AF-quentin-deronzier/97320",
+        "colors": [
+          "#121319",
+          "#2c2f37",
+          "#505158",
+          "#85898c",
+          "#c1c8c7"
+        ],
+        "frames": [
+          {
+            "file": "319-0-0.webp",
+            "caption": "白い衣装の人物を先頭に、暗い室内に一団が並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/%20Orelsan%20ft%20Thomas%20Bangalter%20%27YoroI%CC%88%27%20by%20Quentin%20Deronzier.png?itok=GqN3AXmy"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 320,
+    "edition": 7,
+    "title": "溶けた金属の隣で白い服を保つ",
+    "group": "衣装・扮装",
+    "principle": "鋳造所に白い衣装を持ち込む。火花が届きそうな距離を、汚れずにいる布の面積で感じさせる。",
+    "near": 142,
+    "works": [
+      {
+        "title": "Let’s Get Back",
+        "artist": "Don Toliver",
+        "year": 2026,
+        "directors": [
+          "Jordan Hemingway"
+        ],
+        "video": "https://www.youtube.com/watch?v=BfYd7ZEszDQ",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは溶鉱の光と機械の質感、衣装の対比を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2026/12/18/don-toliver-let%E2%80%99s-get-back-jordan-hemingway/97310",
+        "colors": [
+          "#1f1110",
+          "#382722",
+          "#634737",
+          "#7d766f",
+          "#9a9b9b"
+        ],
+        "frames": [
+          {
+            "file": "320-0-0.webp",
+            "caption": "炉の火を背に、白い覆面と手袋の人物が立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Promonews01.jpg?itok=OGNfXpWV"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 321,
+    "edition": 7,
+    "title": "客演者の肘と手首に見せ場を奪わせる",
+    "group": "舞台・振付",
+    "principle": "全員の振りをそろえる前に、客演の一人が顔の周囲を腕で切り分ける。誰が主役かが踊りの途中で入れ替わる。",
+    "near": 286,
+    "works": [
+      {
+        "title": "VOGUE",
+        "artist": "Don Toliver ft Tame Impala & FKA twigs",
+        "year": 2026,
+        "directors": [
+          "Jordan Hemingway"
+        ],
+        "video": "https://www.youtube.com/watch?v=1QVc2oudTYU",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/12/14/don-toliver-ft-tame-impala-fka-twigs-vogue-jordan-hemingway/97240",
+        "colors": [
+          "#131616",
+          "#242825",
+          "#3b423f",
+          "#545a57",
+          "#797b75"
+        ],
+        "frames": [
+          {
+            "file": "321-0-0.webp",
+            "caption": "工場の窓を背に、銀色の衣装が光を反射する。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Don%20Toliver%20ft%20Tame%20Impala%20%26%20FKA%20twigs%20%27VOGUE%27%20by%20Jordan%20Hemingway.png?itok=SVwbRAz6"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 322,
+    "edition": 7,
+    "title": "道で人と出会うたびに着信画面を割り込ませる",
+    "group": "鏡・窓・画面",
+    "principle": "路上の会話に私信の表示を重ねる。人混みで誰かと向き合う今にも、別の人からの用事が進む。",
+    "near": 115,
+    "works": [
+      {
+        "title": "Remember Me (A Minute)",
+        "artist": "DC3",
+        "year": 2026,
+        "directors": [
+          "Lou Escobar"
+        ],
+        "video": "https://www.youtube.com/watch?v=q-KDHCXYXgI",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/12/08/dc3-remember-me-minute-lou-escobar/97202",
+        "colors": [
+          "#161a22",
+          "#333238",
+          "#5b5a5b",
+          "#90857b",
+          "#bfc3bd"
+        ],
+        "frames": [
+          {
+            "file": "322-0-0.webp",
+            "caption": "レンガ造りの建物の前で、若者たちが塀に集まる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202026-12-08%20at%2010.15.47.png?itok=ABdvQrKf"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 323,
+    "edition": 7,
+    "title": "用事を済ませる姿を何度も同じ位置に戻す",
+    "group": "時間・編集",
+    "principle": "表情を崩さず街を回る男の行動を短く反復する。歩いた距離と、今日も何も片付かない感じが釣り合わなくなる。",
+    "near": 185,
+    "works": [
+      {
+        "title": "Secrets Of Patriarchy",
+        "artist": "Skepta",
+        "year": 2026,
+        "directors": [
+          "Alex Acy"
+        ],
+        "video": "https://www.youtube.com/watch?v=RhSuan_P6z4",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/11/27/skepta-secrets-patriarchy-alex-acy/97090",
+        "colors": [
+          "#0e1115",
+          "#201213",
+          "#202126",
+          "#4e5950",
+          "#81928d"
+        ],
+        "frames": [
+          {
+            "file": "323-0-0.webp",
+            "caption": "暗い横顔の下で、白い襟だけが浮かび上がる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/RhSuan_P6z4.jpg?itok=f6FjgM8O"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 324,
+    "edition": 7,
+    "title": "コピー機に押しつけた顔を紙幣で歌わせる",
+    "group": "小道具・食べ物",
+    "principle": "ガラスに頬を押し当て、複写される側の顔を先に見せる。流通する紙幣の肖像が歌い出すと、複製品の方が自由に見える。",
+    "near": 265,
+    "works": [
+      {
+        "title": "That's Gonna Be Me",
+        "artist": "Kojaque",
+        "year": 2026,
+        "directors": [
+          "Kojaque",
+          "Robert Bass"
+        ],
+        "video": "https://www.youtube.com/watch?v=57Da0_FfxsM",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/11/18/kojaque-thats-gonna-be-me-kojaque-robert-bass/97008",
+        "colors": [
+          "#101317",
+          "#233237",
+          "#5f483f",
+          "#46737a",
+          "#877669"
+        ],
+        "frames": [
+          {
+            "file": "324-0-0.webp",
+            "caption": "ガラスに頬と手のひらを押しつけた男の顔が歪む。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/TGBM_Kojaque_HERO_V5_Prep_For_GRADE.00_02_30_07.Still054.jpeg?itok=xBRKw63v"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 325,
+    "edition": 7,
+    "title": "次のセットへ走るために踊りを切り上げる",
+    "group": "舞台・振付",
+    "principle": "振付の途中でメンバーが走って別セットへ向かう。華麗な場面転換に隠れるはずの移動の慌ただしさまで一つの振付になる。",
+    "near": 132,
+    "works": [
+      {
+        "title": "Depends",
+        "artist": "XG",
+        "year": 2026,
+        "directors": [
+          "Anthony Yano Hays"
+        ],
+        "video": "https://www.youtube.com/watch?v=ftDNJhhJ22k",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/11/17/xg-depends-anthony-yano-hays/96923",
+        "colors": [
+          "#182a2b",
+          "#326790",
+          "#806b53",
+          "#88a5b2",
+          "#d5a83c"
+        ],
+        "frames": [
+          {
+            "file": "325-0-0.webp",
+            "caption": "ヒョウ柄と毛皮の人物の横に、青いビニールプールを置く。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/xg_depends_06.jpg?itok=HecB-LQQ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 326,
+    "edition": 7,
+    "title": "子どもの姿を努力の途中に呼び戻す",
+    "group": "家族・記憶",
+    "principle": "母に捧げる現在の踊りに幼い自分を何度も挟む。成長した結果を見せた後にも、出発点の視線を持ち込める。",
+    "near": 251,
+    "works": [
+      {
+        "title": "World’s Greatest",
+        "artist": "Lil Nas X",
+        "year": 2026,
+        "directors": [
+          "Phillip Youmans"
+        ],
+        "video": "https://www.youtube.com/watch?v=clkCS0Fk8Hk",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/10/12/lil-nas-x-world%E2%80%99s-greatest-phillip-youmans/96606",
+        "colors": [
+          "#1c1312",
+          "#302423",
+          "#524234",
+          "#626d68",
+          "#d7cbb2"
+        ],
+        "frames": [
+          {
+            "file": "326-0-0.webp",
+            "caption": "腕を高く上げ、斜め上を見つめる横顔に光が当たる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Lil%20Nas%20X%20%27World%E2%80%99s%20Greatest%27%20by%20Phillip%20Youmans2.png?itok=4EWk29_K"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 327,
+    "edition": 7,
+    "title": "都市を止めて故郷への挨拶の場所を空ける",
+    "group": "路上・土地",
+    "principle": "バンコクの大通りに踊れる幅を取る。普段ならそこを流れている交通の量が、地元への挨拶の大きさを伝える。",
+    "near": 169,
+    "works": [
+      {
+        "title": "SaWaDiKa",
+        "artist": "LISA",
+        "year": 2026,
+        "directors": [
+          "Bang Jae Yeob"
+        ],
+        "video": "https://www.youtube.com/watch?v=FyS5dAywkEo",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが都市規模の演出と完成度を高く評価。",
+        "proofLink": "https://www.promonews.tv/videos/2026/09/24/lisa-sawadika-bang-jae-yeob/96353",
+        "colors": [
+          "#151616",
+          "#3b2424",
+          "#464643",
+          "#63645e",
+          "#a69286"
+        ],
+        "frames": [
+          {
+            "file": "327-0-0.webp",
+            "caption": "黒い覆面の二人が、赤い手袋を顎に添えた女性を囲む。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/LISA%20%27SaWaDiKa%27%20by%20Bang%20Jae%20Yeob2.png?itok=U9ZMAS2N"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 328,
+    "edition": 7,
+    "title": "恋の決着を争奪戦の外にいる少女に委ねる",
+    "group": "役割・権力",
+    "principle": "兄弟が隣人の気を引こうと張り合う。二人の失敗を見ていた別の少女に、喜劇を終わらせる力を渡す。",
+    "near": 273,
+    "works": [
+      {
+        "title": "A Good Day",
+        "artist": "Anderson .Paak, Cordae",
+        "year": 2026,
+        "directors": [
+          "Dave Meyers"
+        ],
+        "video": "https://www.youtube.com/watch?v=8zxzlAyMg2U",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/09/18/anderson-paak-cordae-good-day-dave-meyers/96328",
+        "colors": [
+          "#212525",
+          "#463f36",
+          "#6d5f4a",
+          "#857f6e",
+          "#a2a499"
+        ],
+        "frames": [
+          {
+            "file": "328-0-0.webp",
+            "caption": "ポスターを背に、白と黒の服の二人が顔を突き合わせる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Anderson%20.Paak%2C%20Cordae%20%27A%20Good%20Day%27%20by%20Dave%20Meyers.png?itok=y1LYQw4D"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 329,
+    "edition": 7,
+    "title": "客演のラッパーをカラオケ画面に招く",
+    "group": "鏡・窓・画面",
+    "principle": "恋が冷めていく実写の物語の途中、店内で見られる映像にだけ別の歌い手を入れる。二人の世界を壊さず、第三者の声が届く。",
+    "near": 239,
+    "works": [
+      {
+        "title": "Painkiller",
+        "artist": "Joy Crookes ft Denzel Curry",
+        "year": 2026,
+        "directors": [
+          "Ethan & Tom"
+        ],
+        "video": "https://www.youtube.com/watch?v=lz1R_bQqjiA",
+        "videoLabel": "映像",
+        "basis": "受賞",
+        "proof": "UKMVA 2026・英国R&B／ソウル／ジャズ部門で受賞。Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/09/16/joy-crookes-ft-denzel-curry-painkiller-ethan-tom/96277",
+        "award": "https://awards.ukmva.com/",
+        "colors": [
+          "#141013",
+          "#2e2c37",
+          "#613b4c",
+          "#40606d",
+          "#74777b"
+        ],
+        "frames": [
+          {
+            "file": "329-0-0.webp",
+            "caption": "ピンクのマイクを持つ女性の顔をフードが縁取る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Joy%20Crookes%20ft%20Denzel%20Curry%20%27Painkiller%27%20by%20Ethan%20%26%20Tom3.png?itok=926NDOIL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 330,
+    "edition": 7,
+    "title": "盗まれた肖像を追う弾丸に本人を乗せる",
+    "group": "作り物・変身",
+    "principle": "一枚の絵を奪われた男が撃つたび、小さな本人が飛び出す。自分の顔を取り返そうとするほど街じゅうに顔が増える。",
+    "near": 278,
+    "works": [
+      {
+        "title": "Foxtrot Oscar",
+        "artist": "Dizzee Rascal",
+        "year": 2026,
+        "directors": [
+          "Romain Chassaing"
+        ],
+        "video": "https://vimeo.com/1225546054",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/09/11/dizzee-rascal-foxtrot-oscar-romain-chassaing/96268",
+        "colors": [
+          "#1b0d03",
+          "#351c09",
+          "#503114",
+          "#785d34",
+          "#e7cb99"
+        ],
+        "frames": [
+          {
+            "file": "330-0-0.webp",
+            "caption": "赤く濡れた顔が、真上のカメラに向かって叫ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/DIZZEE_STILL_012.png?itok=LaFkeV0_"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 331,
+    "edition": 7,
+    "title": "避暑地の広告と友人の撮影記録を往復する",
+    "group": "カメラ・視点",
+    "principle": "同じ夏を細やかなフィルムと近距離のビデオで撮る。モデルとして眺めていた人の休暇に、急に同行できたように見える。",
+    "near": 246,
+    "works": [
+      {
+        "title": "Trance",
+        "artist": "Quavo",
+        "year": 2026,
+        "directors": [
+          "DAPS"
+        ],
+        "video": "https://www.youtube.com/watch?v=MwJNmCm2raU",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが16ミリと家庭用カメラの距離感の使い分けを紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2026/08/26/quavo-trance-daps/96070",
+        "colors": [
+          "#241c13",
+          "#5f3b22",
+          "#7f6c4b",
+          "#98987f",
+          "#c4c5ac"
+        ],
+        "frames": [
+          {
+            "file": "331-0-0.webp",
+            "caption": "プール脇で、宝飾品をつけた両手が口元を囲む。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/quavo-trance-cover.jpg?itok=2YpUGrTv"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 332,
+    "edition": 7,
+    "title": "自転車の友人を朝のランニングの伴走者にする",
+    "group": "乗り物・移動",
+    "principle": "自分の足で走る人の横を車輪が進む。異なる乗り心地で同じ道を分け合う様子が、二人の気安さを伝える。",
+    "near": 225,
+    "works": [
+      {
+        "title": "New Order Freestyle (It's About Time)",
+        "artist": "Bakar",
+        "year": 2026,
+        "directors": [
+          "Jim Longden"
+        ],
+        "video": "https://www.youtube.com/watch?v=6-0qRAQSL64",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが早朝の空気を残したフィルム撮影と流れるような動きを紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2026/07/29/bakar-new-order-freestyle-its-about-time-jim-longden/95767",
+        "colors": [
+          "#282a26",
+          "#414341",
+          "#575a5a",
+          "#7c8087",
+          "#cdcccc"
+        ],
+        "frames": [
+          {
+            "file": "332-0-0.webp",
+            "caption": "住宅街の車道を歩く人物の脇を自転車が通る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Promonews%20Still%201.jpg?itok=sn2Y-XBU"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 333,
+    "edition": 7,
+    "title": "銀色の光で地元の夜に顔を溶かす",
+    "group": "光・色",
+    "principle": "夜の通りに黒の濃淡を残す。いつもは強い色で目立つ本人の輪郭が、地元の人と同じ光で徐々に見えてくる。",
+    "near": 231,
+    "works": [
+      {
+        "title": "Wax Paper",
+        "artist": "Tierra Whack",
+        "year": 2026,
+        "directors": [
+          "child."
+        ],
+        "video": "https://www.youtube.com/watch?v=Nup3_s5gojw",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2026・国際ヒップホップ／グライム／ラップ部門で最終候補。Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/07/22/tierra-whack-wax-paper-child/95687",
+        "award": "https://awards.ukmva.com/",
+        "colors": [
+          "#161616",
+          "#2a2a2a",
+          "#494949",
+          "#7a7a7a",
+          "#b8b8b8"
+        ],
+        "frames": [
+          {
+            "file": "333-0-0.webp",
+            "caption": "白黒の夜道で、群衆の手前の一人に光が当たる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Tierra%20Whack%20%27Wax%20Paper%27%202.png?itok=JfXOa0NM"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 334,
+    "edition": 7,
+    "title": "背景の説明を削って三人の出自を重ねる",
+    "group": "群衆・仲間",
+    "principle": "三人を飾りの少ない同じ空間に通し、ポーズと視線を比べる。個人差を残したまま共通の音楽的ルーツに目を向ける。",
+    "near": 72,
+    "works": [
+      {
+        "title": "Peas In A Pod",
+        "artist": "Wilfy D, Lancey Foux & Pa Salieu",
+        "year": 2026,
+        "directors": [
+          "Olivia Rose"
+        ],
+        "video": "https://www.youtube.com/watch?v=xCmj17EATVo",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが抑制した空間と力強い肖像の組み合わせを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2026/07/20/wilfy-d-lancey-foux-pa-salieu-peas-pod-olivia-rose/95696",
+        "colors": [
+          "#18110d",
+          "#2b2119",
+          "#433328",
+          "#5d493c",
+          "#967e6c"
+        ],
+        "frames": [
+          {
+            "file": "334-0-0.webp",
+            "caption": "背を向け合う二つの横顔が、横縞を引いて重なる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Lancey%20x%20Pa%20Salieu.png?itok=JYQk6vFj"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 335,
+    "edition": 7,
+    "title": "功労者の式典を現在進行中のダンスにする",
+    "group": "舞台・振付",
+    "principle": "業績の紹介を待たず、世代の違う出演者が一緒に楽しむところを撮る。伝説を語る席に当人が居合わせる面白さが生まれる。",
+    "near": 174,
+    "works": [
+      {
+        "title": "Boogie's In My Soul",
+        "artist": "Chaka Khan ft Snoop Dogg",
+        "year": 2026,
+        "directors": [
+          "Social Studies (alissa Torvinen"
+        ],
+        "video": "https://www.youtube.com/watch?v=nnNoiN0WESs",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは記録映像と音楽映像の均衡を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2026/07/15/chaka-khan-ft-snoop-dogg-boogies-my-soul-social-studies/95632",
+        "colors": [
+          "#1b1412",
+          "#402d22",
+          "#6b4a36",
+          "#9c7251",
+          "#c8aa8f"
+        ],
+        "frames": [
+          {
+            "file": "335-0-0.webp",
+            "caption": "夜の人垣の中で金色のスカートが光る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/DSC_5832.jpeg?itok=DqLNwIKf"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 336,
+    "edition": 7,
+    "title": "運転手のいない車の荷台で高揚を演じる",
+    "group": "乗り物・移動",
+    "principle": "誰もハンドルを握らないのに道路は流れ続ける。スピードを楽しむ本人が速度を変えられない位置にいるのが怖い。",
+    "near": 210,
+    "works": [
+      {
+        "title": "Happy Hour",
+        "artist": "Isaiah Rashad",
+        "year": 2026,
+        "directors": [
+          "Omar Jones"
+        ],
+        "video": "https://vimeo.com/1203542502",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/06/25/isaiah-rashad-happy-hour-omar-jones/95440",
+        "colors": [
+          "#111618",
+          "#2c302c",
+          "#4c5047",
+          "#7a7a69",
+          "#bcc2b6"
+        ],
+        "frames": [
+          {
+            "file": "336-0-0.webp",
+            "caption": "背景が横に流れ、黒い上着の人物が振り返る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Isaiah%20Rashad%20%27Happy%20Hour%27%20by%20Omar%20Jones.png?itok=CljjJDwH"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 337,
+    "edition": 7,
+    "title": "水売りの移動を街の肖像の順路にする",
+    "group": "路上・土地",
+    "principle": "水を売りに出る若者に沿ってラゴスの人々を訪ねる。売り手の一日の必要が、誰と出会うかを決める。",
+    "near": 182,
+    "works": [
+      {
+        "title": "Only Love",
+        "artist": "Ezra Collective ft Pa Salieu",
+        "year": 2026,
+        "directors": [
+          "Ebeneza Blanche"
+        ],
+        "video": "https://www.youtube.com/watch?v=3ziixar3gqI",
+        "videoLabel": "映像",
+        "basis": "受賞",
+        "proof": "UKMVA 2026・カラーグレーディング部門で受賞。Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/06/18/ezra-collective-ft-pa-salieu-only-love-ebeneza-blanche/95346",
+        "award": "https://awards.ukmva.com/",
+        "colors": [
+          "#1d1b25",
+          "#573e2f",
+          "#606261",
+          "#8f928d",
+          "#b2c1b6"
+        ],
+        "frames": [
+          {
+            "file": "337-0-0.webp",
+            "caption": "青い大だらいを頭上に掲げた人物を真下から捉える。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Ezra%20Collective%20ft%20Pa%20Salieu%20%27Only%20Love%27%20by%20Ebeneza%20Blanche.png?itok=I9VOW3h3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 338,
+    "edition": 7,
+    "title": "実験の進み具合をラップする身体の膨張で示す",
+    "group": "身体・顔",
+    "principle": "軍の実験対象にされた本人が歌う間に巨大化する。検査結果を別に示す手間を省き、身体の占める面積で変化を読ませる。",
+    "near": 133,
+    "works": [
+      {
+        "title": "000",
+        "artist": "Jme",
+        "year": 2026,
+        "directors": [
+          "Matthew Walker"
+        ],
+        "video": "https://vimeo.com/1200419831",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/06/15/jme-000-matthew-walker/95313",
+        "colors": [
+          "#191410",
+          "#191e1e",
+          "#202a28",
+          "#3b5254",
+          "#7b8281"
+        ],
+        "frames": [
+          {
+            "file": "338-0-0.webp",
+            "caption": "薄暗い廊下で、裸の胸に複数の赤い光点が並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/DAVE%20CHAPELLE_NEW.jpg?itok=_EVwrsbL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 339,
+    "edition": 7,
+    "title": "一つの家族の周りで土地の来歴を入れ替える",
+    "group": "家族・記憶",
+    "principle": "晴れ着の一家を砂漠に置き、大地を海や戦場へと変える。背景を替えるほど、そこに立ち続ける血縁が重く見える。",
+    "near": 88,
+    "works": [
+      {
+        "title": "All Or Nothing",
+        "artist": "Tobe Nwigwe X Labrinth",
+        "year": 2026,
+        "directors": [
+          "FILFURY",
+          "Tobe Nwigwe"
+        ],
+        "video": "https://www.youtube.com/watch?v=dNG--igfh-Q",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが衣装と変化する風景による家族の構図を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2026/06/11/tobe-nwigwe-x-labrinth-all-or-nothing-tobe-nwigwe-filfury/95275",
+        "colors": [
+          "#3a2f28",
+          "#746b53",
+          "#929691",
+          "#afac9f",
+          "#dccab2"
+        ],
+        "frames": [
+          {
+            "file": "339-0-0.webp",
+            "caption": "晴れた空の下、淡い緑のスーツの男が受話器を握る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/All%20or%20Nothing%206.png?itok=pfBQbLct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 340,
+    "edition": 7,
+    "title": "人に見せる自分に少し広い画面を渡す",
+    "group": "鏡・窓・画面",
+    "principle": "戸外を行く自分とカーテンを閉めた部屋の自分を並べる。外側の姿に多くの面積を与え、他人から見える人生の偏りまで示す。",
+    "near": 102,
+    "works": [
+      {
+        "title": "Do I Look High?",
+        "artist": "Isaiah Rashad ft Julian Sintonia",
+        "year": 2026,
+        "directors": [
+          "Omar Jones"
+        ],
+        "video": "https://www.youtube.com/watch?v=CGoAZmirHb4",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/05/26/isaiah-rashad-ft-julian-sintonia-do-i-look-high-omar-jones/95065",
+        "colors": [
+          "#130f10",
+          "#2f211a",
+          "#4f3825",
+          "#24516c",
+          "#7c6449"
+        ],
+        "frames": [
+          {
+            "file": "340-0-0.webp",
+            "caption": "目の接写と、青い室内の人影を左右に並べる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Isaiah%20Rashad%20Do%20I%20Look%20High%3F.jpg?itok=AvbBh5g7"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 341,
+    "edition": 7,
+    "title": "母を失った息子の歌を息子の通夜で聞く",
+    "group": "家族・記憶",
+    "principle": "歌に込めた喪失を、親の側に起きた出来事として演じる。家族の誰がその場にいて誰が欠けているかを反転する。",
+    "near": 226,
+    "works": [
+      {
+        "title": "Irish Goodbye",
+        "artist": "Kneecap ft Kae Tempest",
+        "year": 2026,
+        "directors": [
+          "Thomas James"
+        ],
+        "video": "https://www.youtube.com/watch?v=khXv1RvAZF0",
+        "videoLabel": "映像",
+        "basis": "受賞",
+        "proof": "UKMVA 2026・国際オルタナティブ部門と新人カラーグレーディング部門で受賞。Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/05/01/kneecap-ft-kae-tempest-irish-goodbye-thomas-james/94780",
+        "award": "https://awards.ukmva.com/",
+        "colors": [
+          "#1a110a",
+          "#33251b",
+          "#544436",
+          "#7c7364",
+          "#a7a695"
+        ],
+        "frames": [
+          {
+            "file": "341-0-0.webp",
+            "caption": "黒い服の人々が、白いレースと花を飾った台を囲む。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Kneecap43Design_30.jpg?itok=4zVb1qdt"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 342,
+    "edition": 7,
+    "title": "暗殺者の手口を替えて歌い方だけを守る",
+    "group": "役割・権力",
+    "principle": "異なるアクション映画の殺し屋を一人が演じる。仕事の種類を越えて残る穏やかな歌いぶりが、同じ人物を見分ける印になる。",
+    "near": 239,
+    "works": [
+      {
+        "title": "Price Of It All",
+        "artist": "Jorja Smith",
+        "year": 2026,
+        "directors": [
+          "KC Locke"
+        ],
+        "video": "https://www.youtube.com/watch?v=-d-QcG2qOEI",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/04/30/jorja-smith-price-it-all-kc-locke/94783",
+        "colors": [
+          "#390603",
+          "#631008",
+          "#8a2111",
+          "#b2431e",
+          "#eca879"
+        ],
+        "frames": [
+          {
+            "file": "342-0-0.webp",
+            "caption": "赤い室内で、長い髪の輪郭がオレンジ色に光る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202026-04-30%20at%2015.46.43.png?itok=u2Al4NzV"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 343,
+    "edition": 7,
+    "title": "服飾小物を舞台の大きさまで成長させる",
+    "group": "小道具・食べ物",
+    "principle": "巨大なハイヒールのそばで人間の方も器の形をまとう。何を着るかという問いが、どちらが何を飾っているかに変わる。",
+    "near": 79,
+    "works": [
+      {
+        "title": "Runway",
+        "artist": "Lady Gaga & Doechii",
+        "year": 2026,
+        "directors": [
+          "Parris Goebel"
+        ],
+        "video": "https://www.youtube.com/watch?v=XXIX2WnfbpE",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/04/29/lady-gaga-doechii-runway-parris-goebel/94768",
+        "colors": [
+          "#1e1915",
+          "#6e1405",
+          "#654a40",
+          "#92867d",
+          "#bab2a8"
+        ],
+        "frames": [
+          {
+            "file": "343-0-0.webp",
+            "caption": "赤い背景に黒と白の髪を逆立てた二人の顔が並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Lady%20GagaScreenshot%202026-04-27%20at%203.12.51%E2%80%AFPM.jpeg?itok=mjhEMjzx"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 344,
+    "edition": 7,
+    "title": "兄弟らしさを集合写真の外でつなぐ",
+    "group": "家族・記憶",
+    "principle": "共に暮らす人の何気ない間を粗い映像で集める。家族関係の説明を抜くと、別々の場面に残る癖から親しさを探せる。",
+    "near": 72,
+    "works": [
+      {
+        "title": "Stepbrothers",
+        "artist": "21 Savage ft Young Nudy",
+        "year": 2026,
+        "directors": [
+          "Gabriel Moses"
+        ],
+        "video": "https://www.youtube.com/watch?v=seppD-MuFvQ",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2026・英国ヒップホップ／グライム／ラップ部門で最終候補。Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/04/22/21-savage-stepbrothers-gabriel-moses/94710",
+        "award": "https://awards.ukmva.com/",
+        "colors": [
+          "#191014",
+          "#372e33",
+          "#686369",
+          "#9b9da8",
+          "#cfd3da"
+        ],
+        "frames": [
+          {
+            "file": "344-0-0.webp",
+            "caption": "鍵盤に囲まれた室内を粗い画質で映す。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/PROMONEWS_01.jpg?itok=pN4WltGU"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 345,
+    "edition": 7,
+    "title": "暮らしの写真に少しずつ再生の異常を混ぜる",
+    "group": "鏡・窓・画面",
+    "principle": "日常の構図は整えたまま、一度見た行動や映像の乱れを紛れ込ませる。家財が壊れる前に、見ている本人の確信が揺らぐ。",
+    "near": 81,
+    "works": [
+      {
+        "title": "Same Sh!t",
+        "artist": "Isaiah Rashad",
+        "year": 2026,
+        "directors": [
+          "Omar Jones"
+        ],
+        "video": "https://www.youtube.com/watch?v=z_8vbppalKo",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/04/21/isaiah-rashad-same-sht-omar-jones/94682",
+        "colors": [
+          "#0f1717",
+          "#292d2c",
+          "#4d514e",
+          "#80837e",
+          "#b5bbb4"
+        ],
+        "frames": [
+          {
+            "file": "345-0-0.webp",
+            "caption": "ガラス越しの人々を背に、男が片手で顔を覆う。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/%20Isaiah%20Rashad%20%27Same%20Sh%21t%27%20by%20Omar%20Jones3.jpg?itok=ruL7U1HL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 346,
+    "edition": 7,
+    "title": "故郷を二人が帰れる共通の構図で撮る",
+    "group": "路上・土地",
+    "principle": "二人が育った街の生活を丁寧にフレームに収める。よそゆきに整えた画面の中に地元の荒々しさが残り、帰ってきた側の愛着が伝わる。",
+    "near": 213,
+    "works": [
+      {
+        "title": "July",
+        "artist": "Wesley Joseph ft Jorja Smith",
+        "year": 2026,
+        "directors": [
+          "Wesley Joseph"
+        ],
+        "video": "https://www.youtube.com/watch?v=hfjOcOz9cLI",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2026・英国R&B／ソウル／ジャズ部門で最終候補。Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/04/14/wesley-joseph-ft-jorja-smith-july-wesley-joseph/94626",
+        "award": "https://awards.ukmva.com/",
+        "colors": [
+          "#251c18",
+          "#443e41",
+          "#685855",
+          "#86878a",
+          "#a2adb2"
+        ],
+        "frames": [
+          {
+            "file": "346-0-0.webp",
+            "caption": "白い布をかぶった人物の鼻先に白黒の蝶が重なる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Stink_WesleyJosephJuly_Still%205_0.png?itok=P5K2I_nG"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 347,
+    "edition": 7,
+    "title": "二つの大陸をローラーの滑走でつなぐ",
+    "group": "乗り物・移動",
+    "principle": "ロンドンとマイアミの路面をスケートで渡る。手の振りをまねる代わりに、車輪の速度で遠い街の身体が通じ合う。",
+    "near": 229,
+    "works": [
+      {
+        "title": "Dem Ones",
+        "artist": "Planet Grime",
+        "year": 2026,
+        "directors": [
+          "Rikki Bond",
+          "Andreaa Archive",
+          "Nitro"
+        ],
+        "video": "https://www.youtube.com/watch?v=KLb6taPpjiw",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが滑走と声の勢いを結ぶ色と光を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2026/04/13/planet-grime-dem-ones-andreaa-archive-rikki-bond-nitro/94599",
+        "colors": [
+          "#342e26",
+          "#53493b",
+          "#7a6d5a",
+          "#ad967e",
+          "#e3d8c2"
+        ],
+        "frames": [
+          {
+            "file": "347-0-0.webp",
+            "caption": "落書きで覆われた天井の下、男が横を向く。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Planet%20Grime_Ten%20Dixon%20Dem%20Ones.jpg?itok=08L8ClgF"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 348,
+    "edition": 7,
+    "title": "一人の覆面を街のあちこちで発見させる",
+    "group": "衣装・扮装",
+    "principle": "本人の顔を隠す三色の布を思いがけない場所に登場させる。匿名でいるための道具が、街の側から名乗るための印になる。",
+    "near": 176,
+    "works": [
+      {
+        "title": "Fenian",
+        "artist": "Kneecap",
+        "year": 2026,
+        "directors": [
+          "Thomas James"
+        ],
+        "video": "https://www.youtube.com/watch?v=PLDHQVJZuGQ",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/04/13/kneecap-fenian-thomas-james/94613",
+        "colors": [
+          "#161920",
+          "#4d3834",
+          "#144f5d",
+          "#8e8d78",
+          "#d4e9cf"
+        ],
+        "frames": [
+          {
+            "file": "348-0-0.webp",
+            "caption": "二つの窓から光が差し、棺の後ろに人影が座る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Kneecap%20%27Fenian%27%20by%20Thomas%20James.jpeg?itok=LpFMUUAb"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 349,
+    "edition": 7,
+    "title": "少年の生活圏に墓地を含める",
+    "group": "家族・記憶",
+    "principle": "家と通りと墓地で同じ二人をゆっくり見守る。哀悼の場所だけを特別扱いしないことで、日常のすぐそばにある死が見える。",
+    "near": 253,
+    "works": [
+      {
+        "title": "Niño",
+        "artist": "Milo J",
+        "year": 2026,
+        "directors": [
+          "Nacho A. Villar"
+        ],
+        "video": "https://www.youtube.com/watch?v=Lg2UXs9SDx4",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/03/20/milo-j-ni%C3%B1o-nacho-villar/94455",
+        "colors": [
+          "#0a0f12",
+          "#10151b",
+          "#1d283a",
+          "#67595c",
+          "#8f8a86"
+        ],
+        "frames": [
+          {
+            "file": "349-0-0.webp",
+            "caption": "暗闇に赤い目元と上半身が浮かび上がる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/MILO%20J%201.png?itok=kgbvRWUV"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 350,
+    "edition": 7,
+    "title": "人通りを止めず初対面の間だけを拾う",
+    "group": "路上・土地",
+    "principle": "忙しい街の流れを維持したまま二人のやりとりを追う。背景の足の速さが、相手に足を止めてもらえた時間の長さを示す。",
+    "near": 257,
+    "works": [
+      {
+        "title": "Trade Places",
+        "artist": "Jack Harlow",
+        "year": 2026,
+        "directors": [
+          "Luis Rojo"
+        ],
+        "video": "https://www.youtube.com/watch?v=o3y5f-IQeP0",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは二人の関係に絞った簡潔な演出を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2026/03/18/jack-harlow-trade-places-luis-rojo/94435",
+        "colors": [
+          "#1d1b1a",
+          "#413e3b",
+          "#5c5854",
+          "#898880",
+          "#b1b3a9"
+        ],
+        "frames": [
+          {
+            "file": "350-0-0.webp",
+            "caption": "葉の落ちた公園で二人が柵に寄りかかって話す。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/JH%20Trade%20Places.00_01_43_16.Still025.JPG?itok=0qL6RRbz"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 351,
+    "edition": 7,
+    "title": "虫を救おうとした本人を虫に近づける",
+    "group": "作り物・変身",
+    "principle": "地下室で昆虫を増やす計画を進める男を一度刺す。観察していた小さな相手の姿が、幻覚を経て自分の身体に迫る。",
+    "near": 242,
+    "works": [
+      {
+        "title": "Antihistamine",
+        "artist": "Kojaque",
+        "year": 2026,
+        "directors": [
+          "Kojaque",
+          "Robert Bass"
+        ],
+        "video": "https://www.youtube.com/watch?v=YzNZX9AJaY0",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/03/16/kojaque-antihistamine-kojaque-robert-bass/94381",
+        "colors": [
+          "#19110d",
+          "#301d14",
+          "#452e1e",
+          "#756d5d",
+          "#b2b9ab"
+        ],
+        "frames": [
+          {
+            "file": "351-0-0.webp",
+            "caption": "仰向けの顔を横から寄り、唇の上の虫を映す。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/ANTI%20STILL%205.jpeg?itok=tr8Vlp97"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 352,
+    "edition": 7,
+    "title": "同じ顔の位置を保ち歴史の現場を跳ぶ",
+    "group": "時間・編集",
+    "principle": "空襲下の街、監獄、客船をまたいでも本人の位置を守る。時代を越えるのは人物で、見る側は一度も視線を移さずに済む。",
+    "near": 103,
+    "works": [
+      {
+        "title": "The Boy Who Played The Harp",
+        "artist": "Dave",
+        "year": 2026,
+        "directors": [
+          "Edem Wornoo"
+        ],
+        "video": "https://www.youtube.com/watch?v=AwnfjcDCCmE",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2026・英国ヒップホップ／グライム／ラップ部門と美術部門で最終候補。Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/03/05/dave-boy-who-played-harp-edem-wornoo/94259",
+        "award": "https://awards.ukmva.com/",
+        "colors": [
+          "#181817",
+          "#362f2e",
+          "#4f4540",
+          "#866e58",
+          "#b79f78"
+        ],
+        "frames": [
+          {
+            "file": "352-0-0.webp",
+            "caption": "巨大な頭蓋骨の横に小さな人影が腰を下ろす。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/DAVE%20Harp%20-%20hero03.Still003.jpg?itok=E1gj9nmQ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 353,
+    "edition": 7,
+    "title": "録音の音質を機材の手触りから想像させる",
+    "group": "小道具・食べ物",
+    "principle": "古い装置を一つずつ見せて宅録の作業をたどる。完成した音の粗さに、手を使った作業の跡が聞こえるようになる。",
+    "near": 283,
+    "works": [
+      {
+        "title": "If You're Free",
+        "artist": "070 Shake",
+        "year": 2026,
+        "directors": [
+          "Bennett Watanabe"
+        ],
+        "video": "https://www.youtube.com/watch?v=NbQXtti-Nng",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは実際の作業らしさと機材を生かした撮影を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2026/02/23/070-shake-if-youre-free-bennett-watanabe/94174",
+        "colors": [
+          "#131115",
+          "#2f2522",
+          "#52514b",
+          "#83857e",
+          "#babdb7"
+        ],
+        "frames": [
+          {
+            "file": "353-0-0.webp",
+            "caption": "ピアノの前で、長い巻き毛の人物がギターを抱える。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/070%20Shake%20%27If%20You%27re%20Free%27%20by%20Bennett%20Watanabe.png?itok=iJzQe8l4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 354,
+    "edition": 7,
+    "title": "楽団の演奏場所に犯罪映画の筋を入り込ませる",
+    "group": "舞台・振付",
+    "principle": "オーケストラの前で歌う場面と車で田舎へ向かう物語を進める。楽団のいる場所にも事件が入ると、演奏中の姿勢まで役の仕草に見える。",
+    "near": 190,
+    "works": [
+      {
+        "title": "Iceman Freestyle",
+        "artist": "Central Cee",
+        "year": 2026,
+        "directors": [
+          "DON Prod"
+        ],
+        "video": "https://www.youtube.com/watch?v=OqYoYuoIiik",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/02/19/central-cee-iceman-freestyle-don-prod/94165",
+        "colors": [
+          "#15120d",
+          "#231a13",
+          "#2f2721",
+          "#4a3f33",
+          "#8a725a"
+        ],
+        "frames": [
+          {
+            "file": "354-0-0.webp",
+            "caption": "暗い店内でテーブルを挟んで人々が向かい合う。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Central%20Cee%20%27Iceman%20Freestyle%27%20by%20Don%20Prod.png?itok=hXFBVObt"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 355,
+    "edition": 7,
+    "title": "別世界へ落ちるごとに身体の描き方を変える",
+    "group": "作り物・変身",
+    "principle": "向かいの家から同時に追い出された二人を一台の車に乗せる。平面と立体をまたいでも、二人の組み合わせが人物を見分ける手掛かりになる。",
+    "near": 245,
+    "works": [
+      {
+        "title": "She Knows Too Much",
+        "artist": "Thundercat ft Mac Miller",
+        "year": 2026,
+        "directors": [
+          "Léa Esmaili"
+        ],
+        "video": "https://www.youtube.com/watch?v=3APvI_L6yJI",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2026・アニメーション部門で最終候補。Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/02/18/thundercat-ft-mac-miller-she-knows-too-much-l%C3%A9a-esmaili/94158",
+        "award": "https://awards.ukmva.com/",
+        "colors": [
+          "#2a2c30",
+          "#8b4c27",
+          "#1fa668",
+          "#699b93",
+          "#c9e0cc"
+        ],
+        "frames": [
+          {
+            "file": "355-0-0.webp",
+            "caption": "緑の空を背に、イラストの二人が車の座席に並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Blinkink_Lea-Esmaili_Thundercat-x-Mac-Miller_still130.jpg?itok=0ZitNPYz"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 356,
+    "edition": 7,
+    "title": "入場も退場も省きフロアの最高潮だけを渡す",
+    "group": "時間・編集",
+    "principle": "初めから身動きできない密度の中央に置き、一分で終える。熱気が上がり切るまでの時間も、引いていく時間も見る側が想像する。",
+    "near": 286,
+    "works": [
+      {
+        "title": "Champagne",
+        "artist": "Jeshi ft Fredwave",
+        "year": 2026,
+        "directors": [
+          "Pedro Takahashi"
+        ],
+        "video": "https://vimeo.com/1158615839",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは短さが生む余韻と二人を囲む熱気に注目。",
+        "proofLink": "https://www.promonews.tv/videos/2026/02/06/jeshi-ft-fredwave-champagne-pedro-takahashi/93971",
+        "colors": [
+          "#172118",
+          "#2a3f30",
+          "#4a6753",
+          "#918f69",
+          "#dedab3"
+        ],
+        "frames": [
+          {
+            "file": "356-0-0.webp",
+            "caption": "スピーカーの前で白いタンクトップの女性に光が当たる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/girl%20from%20jeshi%20video.jpg?itok=FkGSep-l"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 357,
+    "edition": 7,
+    "title": "白黒の濃さと色あせを競わせる",
+    "group": "光・色",
+    "principle": "深い白黒から色が抜けかけた画へ急に移る。新旧を年代順に並べず、画質そのものを拍ごとに衝突させる。",
+    "near": 267,
+    "works": [
+      {
+        "title": "Ibiza",
+        "artist": "AJ Tracey x Blade Brown",
+        "year": 2026,
+        "directors": [
+          "Kelvin Jones"
+        ],
+        "video": "https://www.youtube.com/watch?v=CBGuX7yEh2Q",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsはアナログの質感を往復する編集の精度を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2026/02/04/aj-tracey-x-blade-brown-ibiza-kelvin-jones/94002",
+        "colors": [
+          "#1a1c1a",
+          "#3f423f",
+          "#656761",
+          "#878b84",
+          "#aeb1a8"
+        ],
+        "frames": [
+          {
+            "file": "357-0-0.webp",
+            "caption": "フード姿の人物が、親指と小指を伸ばして顔に当てる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/AJ%20Tracey%20x%20Blade%20Brown%20%27Ibiza%27%20by%20Kelvin%20Jones.png?itok=i7ycpyWg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 358,
+    "edition": 7,
+    "title": "歴史上の政治家を真っ赤な地獄に呼び戻す",
+    "group": "役割・権力",
+    "principle": "赤い光を場面の共通条件にして、政治家の亡霊と演者をそこに置く。現在への批評に過去の人物がじかに応戦できる。",
+    "near": 300,
+    "works": [
+      {
+        "title": "A Liar's Tale",
+        "artist": "Kneecap",
+        "year": 2026,
+        "directors": [
+          "Thomas James"
+        ],
+        "video": "https://www.youtube.com/watch?v=e061Py8MTHg",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/01/30/kneecap-liars-tale-thomas-james/93964",
+        "colors": [
+          "#1a1a1a",
+          "#2d2d2d",
+          "#424242",
+          "#5f5f5f",
+          "#979797"
+        ],
+        "frames": [
+          {
+            "file": "358-0-0.webp",
+            "caption": "白黒の画面で、男が左右の手に頭部をぶら下げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202026-01-30%20at%2013.48.43.png?itok=VPGG_ilN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 359,
+    "edition": 7,
+    "title": "一人が狙われる路地を三枚の祭壇画にする",
+    "group": "鏡・窓・画面",
+    "principle": "逃げ道の狭い路地を白黒の三面で見せる。一つの事件が、どこから見ても抜け出せない図に変わる。",
+    "near": 102,
+    "works": [
+      {
+        "title": "What Happened To The Streets?",
+        "artist": "21 Savage",
+        "year": 2026,
+        "directors": [
+          "Pau Carreté"
+        ],
+        "video": "https://vimeo.com/1156079951",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは三面構成と時代の定まらない映像を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2026/01/30/21-savage-what-happened-streets-pau-carret%C3%A9/93925",
+        "colors": [
+          "#181818",
+          "#2c2c2c",
+          "#474747",
+          "#787878",
+          "#c4c4c4"
+        ],
+        "frames": [
+          {
+            "file": "359-0-0.webp",
+            "caption": "瓦礫の道の中央を進む人影を白黒で捉える。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/21%20savage%20thhumbnail%20.jpg?itok=wVY_ymLL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 360,
+    "edition": 7,
+    "title": "惹かれ合う一瞬を一曲分の光に引き延ばす",
+    "group": "光・色",
+    "principle": "クラブの外で二人が出会う短い時間を極端に引き伸ばす。まばゆい光が消えない間だけ、夜の騒ぎが遠くなる。",
+    "near": 261,
+    "works": [
+      {
+        "title": "Scared",
+        "artist": "Fred Again.. & Young Thug",
+        "year": 2026,
+        "directors": [
+          "rubberband."
+        ],
+        "video": "https://www.youtube.com/watch?v=1vVq73py_u8",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/01/26/fred-again-young-thug-scared-rubberband/93878",
+        "colors": [
+          "#393939",
+          "#727272",
+          "#cdcdcd",
+          "#e6e6e6",
+          "#ececec"
+        ],
+        "frames": [
+          {
+            "file": "360-0-0.webp",
+            "caption": "白い逆光の中で二人の横顔が向き合う。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202026-01-26%20at%2015.16.00.png?itok=r4JrwkDn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 361,
+    "edition": 7,
+    "title": "兄弟の顔の間に育った街の断片を刻む",
+    "group": "路上・土地",
+    "principle": "顔の近さと街の遠さを細かく往復する。場所を紹介する時間を削ると、街が二人の生い立ちに割り込む記憶として働く。",
+    "near": 246,
+    "works": [
+      {
+        "title": "F.I.C.O.",
+        "artist": "Clipse",
+        "year": 2026,
+        "directors": [
+          "Hannan Hussain"
+        ],
+        "video": "https://www.youtube.com/watch?v=veSg0RjgbX4",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/01/19/clipse-fico-hannan-hussain/93734",
+        "colors": [
+          "#1a1a1a",
+          "#373737",
+          "#5b5b5b",
+          "#858585",
+          "#bbbbbb"
+        ],
+        "frames": [
+          {
+            "file": "361-0-0.webp",
+            "caption": "ガラスに走る放射状の亀裂が白黒の顔を分断する。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/CLIPSE%20FICO%201.jpg?itok=KTVsGxjs"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 362,
+    "edition": 7,
+    "title": "ロンドンのビルの前で昔のブルックリンを演じる",
+    "group": "路上・土地",
+    "principle": "現代の高層建築を残し、人物の捉え方に初期スパイク・リー作品の調子を借りる。街を再現しなくても、別の時代の映画が透ける。",
+    "near": 190,
+    "works": [
+      {
+        "title": "Missy Elliott",
+        "artist": "Noua Unspe",
+        "year": 2026,
+        "directors": [
+          "Mihai Feflea"
+        ],
+        "video": "https://www.youtube.com/watch?v=Ub8EjeNX9-4",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが建築の使い方と映画への参照を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2026/01/12/noua-unspe-missy-elliott-mihai-feflea/93678",
+        "colors": [
+          "#32272e",
+          "#625a54",
+          "#81877e",
+          "#b1bba8",
+          "#a8d5dc"
+        ],
+        "frames": [
+          {
+            "file": "362-0-0.webp",
+            "caption": "集合住宅の前で、紫のニット帽の人物がレンズに寄る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Noua%20Unspe%20Missy.jpeg?itok=JCzDk_xW"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 363,
+    "edition": 7,
+    "title": "運河を進む男を古い美術品に紛れ込ませる",
+    "group": "路上・土地",
+    "principle": "夜のベネチアを移動する本人の姿を、現地の建築や作品に埋め込む。名所を見るたびに隠れた人物を探すことになる。",
+    "near": 118,
+    "works": [
+      {
+        "title": "Eazy",
+        "artist": "Meekz",
+        "year": 2025,
+        "directors": [
+          "Pietro Biz Biasia"
+        ],
+        "video": "https://www.youtube.com/watch?v=dIWt1LBXnjE",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2025/12/12/meekz-eazy-pietro-biz-biasia/93517",
+        "colors": [
+          "#141718",
+          "#202829",
+          "#313b3b",
+          "#46514f",
+          "#6f786f"
+        ],
+        "frames": [
+          {
+            "file": "363-0-0.webp",
+            "caption": "煙の立つ石造りの柱廊に彫像が浮かぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Meekz%20%27Eazy%27%20by%20Pietro%20Biz%20Biasia.png?itok=PuTRRI4V"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 364,
+    "edition": 7,
+    "title": "浮かぶ女に電話を盗ませて追跡劇を始める",
+    "group": "現実と空想",
+    "principle": "盗まれたのは手元の道具なのに、追う者と追われる者の足元が頼りない。古いビデオカメラの粗さが、奇妙な追跡を目撃映像に近づける。",
+    "near": 304,
+    "works": [
+      {
+        "title": "Hypnotic Pickpocket",
+        "artist": "Rejjie Snow ft Miso Extra",
+        "year": 2025,
+        "directors": [
+          "Baptiste Maureau"
+        ],
+        "video": "https://www.youtube.com/watch?v=iivmLrmC0es",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが旧式のソニー製カメラと移動撮影の組み合わせを紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2025/12/04/rejjie-snow-ft-miso-extra-hypnotic-pickpocket-baptiste-maureau/93411",
+        "colors": [
+          "#161528",
+          "#444766",
+          "#62739e",
+          "#7797ca",
+          "#b3bcdd"
+        ],
+        "frames": [
+          {
+            "file": "364-0-0.webp",
+            "caption": "青い背景で、白いコートの人物が両手を上げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Image%202025-11-20%20153430_1.1.14.jpg?itok=au2R3ejd"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 365,
+    "edition": 7,
+    "title": "食卓の会話を録音しようと曲の最後で思いつく",
+    "group": "カメラ・視点",
+    "principle": "韻を踏む二人の食事を切れ目なく眺めた末に、今のやりとりを録音しようと相談させる。聴き終えた曲の始まりが最後に来る。",
+    "near": 262,
+    "works": [
+      {
+        "title": "Chapter 16",
+        "artist": "Dave ft Kano",
+        "year": 2025,
+        "directors": [
+          "Harrison Adair"
+        ],
+        "video": "https://www.youtube.com/watch?v=-q66T2dNml0",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2026・英国ヒップホップ／グライム／ラップ部門で最終候補。Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2025/11/28/dave-ft-kano-chapter-16-harrison-adair/93328",
+        "award": "https://awards.ukmva.com/",
+        "colors": [
+          "#161212",
+          "#362a22",
+          "#5c5245",
+          "#939488",
+          "#cfe1d3"
+        ],
+        "frames": [
+          {
+            "file": "365-0-0.webp",
+            "caption": "小さな卓上灯を挟んで、二人の男が食事の席に着く。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Dave%20ft%20Kano%20%27Chapter%2016%27%20by%20Harrison%20Adair.png?itok=kV0Om3dg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 366,
+    "edition": 7,
+    "title": "空きオフィスの硬い線を信号の乱れで波打たせる",
+    "group": "鏡・窓・画面",
+    "principle": "誰もいない事務所の規則的な面を背景にして、映像を崩す。整ったはずの建物がゆがみの幅を教える。",
+    "near": 159,
+    "works": [
+      {
+        "title": "Aura 4 Aura",
+        "artist": "Blaqbonez ft Pa Salieu",
+        "year": 2025,
+        "directors": [
+          "DON Prod"
+        ],
+        "video": "https://www.youtube.com/watch?v=l9tAHsRQsms",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは映像の劣化と視点の変化を束ねた演出を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2025/11/13/blaqbonez-ft-pa-salieu-aura-4-aura-don-prod/93157",
+        "colors": [
+          "#0b1219",
+          "#1e2b31",
+          "#35484d",
+          "#727f7f",
+          "#cad5d3"
+        ],
+        "frames": [
+          {
+            "file": "366-0-0.webp",
+            "caption": "暗い粒子の中、顔と肩に強い白い光が走る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Blaqbonez%20ft%20Pa%20Salieu%20%27Aura%204%20Aura%27%20by%20DON%20Prod.png?itok=JhU0biKZ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 367,
+    "edition": 7,
+    "title": "選手の記憶をゲームと収集カードで往復する",
+    "group": "小道具・食べ物",
+    "principle": "同じ時代のサッカーを、操作する物と手元に取っておく物で見せる。試合よりもファンがどう遊んだかで年代が伝わる。",
+    "near": 311,
+    "works": [
+      {
+        "title": "06 wayne rooney",
+        "artist": "Jim Legxacy",
+        "year": 2025,
+        "directors": [
+          "Lauzza"
+        ],
+        "video": "https://www.youtube.com/watch?v=RhjZgIk9oCs",
+        "videoLabel": "映像",
+        "basis": "受賞",
+        "proof": "UKMVA 2026・英国オルタナティブ部門で受賞。Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2025/11/10/jim-legxacy-06-wayne-rooney-lauzza/93140",
+        "award": "https://awards.ukmva.com/",
+        "colors": [
+          "#525a41",
+          "#b27359",
+          "#cba679",
+          "#deccaf",
+          "#f0eff0"
+        ],
+        "frames": [
+          {
+            "file": "367-0-0.webp",
+            "caption": "サッカーボールを手前に大きく置き、奥に赤いユニフォームを映す。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202025-11-10%20at%2015.45.11.png?itok=Qv_9acB8"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 368,
+    "edition": 7,
+    "title": "疲れた主役を回転のたびに車内の合唱へ戻す",
+    "group": "カメラ・視点",
+    "principle": "終演後のリムジンで一人休もうとしたところを、回るカメラが同乗者の騒ぎに結び直す。本人の出番だけが終われない。",
+    "near": 189,
+    "works": [
+      {
+        "title": "Copycats",
+        "artist": "Danny Brown ft Underscores",
+        "year": 2025,
+        "directors": [
+          "Rollo Jackson"
+        ],
+        "video": "https://www.youtube.com/watch?v=F7h3PTMioAU",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2025/11/04/danny-brown-ft-underscores-copycats-rollo-jackson/93068",
+        "colors": [
+          "#250507",
+          "#030d21",
+          "#7e121a",
+          "#0f314a",
+          "#a08c7d"
+        ],
+        "frames": [
+          {
+            "file": "368-0-0.webp",
+            "caption": "赤い車内で、青い毛皮と白いサングラスの人物が身をかがめる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/1.SnapInsta.to_572404637_18028759664745948_5281003751100447236_n.jpg?itok=tzILhNKr"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 369,
+    "edition": 7,
+    "title": "人物の後ろだけ東京とロンドンの時間を粗くする",
+    "group": "時間・編集",
+    "principle": "低いコマ数で集めた二都市の風景を演者の背後で流す。背景の引っかかりと身体の加速が同じ旅の中で別の速さを持つ。",
+    "near": 307,
+    "works": [
+      {
+        "title": "Bleach",
+        "artist": "Bakar",
+        "year": 2025,
+        "directors": [
+          "Jim Longden"
+        ],
+        "video": "https://www.youtube.com/watch?v=ZSXeDsU-rKw",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2025/10/23/bakar-bleach-jim-longden/92963",
+        "colors": [
+          "#26292a",
+          "#3e4442",
+          "#4f5756",
+          "#646b6e",
+          "#8c8e92"
+        ],
+        "frames": [
+          {
+            "file": "369-0-0.webp",
+            "caption": "吹き抜けのエスカレーターを背に、両手を上げて空を仰ぐ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Bakar%20%27Bleach%27%20by%20Jim%20Longden2.png?itok=St5a0vQG"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 370,
+    "edition": 7,
+    "title": "宴の主催者に家の端まで歩かせセットを明かす",
+    "group": "部屋・建築",
+    "principle": "自宅のパーティーを楽しめない男を追うと、隣り合う部屋が撮影用とわかる。友人を招ける暮らしそのものが、無理して続ける演技に見えてくる。",
+    "near": 81,
+    "works": [
+      {
+        "title": "Don't Look Down",
+        "artist": "Kojey Radical",
+        "year": 2025,
+        "directors": [
+          "Relta"
+        ],
+        "video": "https://www.youtube.com/watch?v=nSOn1Ntpv1Q",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2025・特別映像プロジェクト部門で最終候補。Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2025/09/23/kojey-radical-dont-look-down-short-film-relta/92614",
+        "award": "https://awards.ukmva.com/years/2025",
+        "colors": [
+          "#1d140d",
+          "#403420",
+          "#6d5e39",
+          "#97875a",
+          "#bbb8a2"
+        ],
+        "frames": [
+          {
+            "file": "370-0-0.webp",
+            "caption": "レコードの散らばる床に寝そべり、有線の受話器を耳に当てる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Kojey%20Don%27t%20Look%20Down.jpeg?itok=JkICW8VA"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 371,
+    "edition": 7,
+    "title": "光が失われるにつれ告白の相手を鏡へ移す",
+    "group": "鏡・窓・画面",
+    "principle": "街が昼から夜へ向かうにつれ、二人が話しかける先を互いの姿と反射像に絞る。周囲が暗くなるほど自分にも言い訳できなくなる。",
+    "near": 292,
+    "works": [
+      {
+        "title": "Words I Should’ve Said",
+        "artist": "Mick Jenkins & EMIL ft ENNY",
+        "year": 2025,
+        "directors": [
+          "Flora Scott"
+        ],
+        "video": "https://www.youtube.com/watch?v=nt8YDKyow2M",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは市街地の即興撮影と構図を決めた告白場面の対比を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2025/09/19/mick-jenkins-ft-enny-words-i-should-have-said-flora-scott/92601",
+        "colors": [
+          "#111218",
+          "#262e2c",
+          "#38423b",
+          "#575d4e",
+          "#9e968c"
+        ],
+        "frames": [
+          {
+            "file": "371-0-0.webp",
+            "caption": "緑の壁の前で、ソファの端と端に二人が座る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Mick%20Jenkins%20ft%20Enny%20Words%20I%20Should%20Have%20said-%20Graded%20final.00_01_50_19.Still013.png?itok=VYjTEse-"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 372,
+    "edition": 7,
+    "title": "密林の視点だけを落ち着きなく跳ねさせる",
+    "group": "カメラ・視点",
+    "principle": "本人の脱力した歌い方を守り、周囲の枝葉を見る角度を短く入れ替える。道に迷っているのは演者よりカメラに感じられる。",
+    "near": 185,
+    "works": [
+      {
+        "title": "No Comment",
+        "artist": "Fredo",
+        "year": 2025,
+        "directors": [
+          "DON Prod"
+        ],
+        "video": "https://www.youtube.com/watch?v=WPeou6xLdaM",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは視点の変化と力の抜けた演技の釣り合いを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2025/09/08/fredo-no-comment-don-prod/92496",
+        "colors": [
+          "#111807",
+          "#1d3b13",
+          "#435826",
+          "#699250",
+          "#cad793"
+        ],
+        "frames": [
+          {
+            "file": "372-0-0.webp",
+            "caption": "木漏れ日が差す深い緑の中に一人が立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Screenshot%202025-09-08%20at%2011.13.27.png?itok=fxJLv_4U"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 373,
+    "edition": 7,
+    "title": "勤務中の同僚に昨晩のクラブの装いが見え始める",
+    "group": "現実と空想",
+    "principle": "踊った夜を思い出す段階から、目の前の会社の人まで着替わって見える段階へ進む。回想が現在の職場を徐々に占領する。",
+    "near": 147,
+    "works": [
+      {
+        "title": "Sayōnara",
+        "artist": "Kneecap & Paul Hartnoll",
+        "year": 2025,
+        "directors": [
+          "Finn Keenan"
+        ],
+        "video": "https://www.youtube.com/watch?v=fLt03BAQG0M",
+        "videoLabel": "映像",
+        "basis": "受賞",
+        "proof": "UKMVA 2026・編集部門で受賞。Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2025/09/04/kneecap-paul-hartnoll-say%C5%8Dnara-finn-keenan/92414",
+        "award": "https://awards.ukmva.com/",
+        "colors": [
+          "#15181c",
+          "#2a3339",
+          "#414b51",
+          "#5f686e",
+          "#989c9c"
+        ],
+        "frames": [
+          {
+            "file": "373-0-0.webp",
+            "caption": "薄暗いオフィスで、コピー機の前の女性が電話を取る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202025-09-04%20at%2015.24.31.png?itok=sZAeeKlB"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 374,
+    "edition": 7,
+    "title": "惹かれ始めた二人に昔のデュエットの光を当てる",
+    "group": "光・色",
+    "principle": "恋愛の結末を描く前に、二人を九〇年代の映像を思わせるフィルムの光に包む。始まってもいない関係に思い出の質感が宿る。",
+    "near": 200,
+    "works": [
+      {
+        "title": "On The Low",
+        "artist": "Tiwa Savage X Skepta",
+        "year": 2025,
+        "directors": [
+          "Mack Quicke"
+        ],
+        "video": "https://vimeo.com/1108054264",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsはフィルムで捉えた二人の親密さに注目。",
+        "proofLink": "https://www.promonews.tv/videos/2025/08/28/tiwa-savage-x-skepta-low-mack-quicke/92324",
+        "colors": [
+          "#0a0f12",
+          "#161a1c",
+          "#332d2a",
+          "#734032",
+          "#b9ab91"
+        ],
+        "frames": [
+          {
+            "file": "374-0-0.webp",
+            "caption": "帽子のつばと向かい合う二人の顔を逆光が縁取る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Still%202025-07-29%20134352_1.1.3.jpg?itok=NQ-aQvc2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 375,
+    "edition": 7,
+    "title": "髪の量とセットの大きさを一緒に膨らませる",
+    "group": "衣装・扮装",
+    "principle": "豪勢な舞台に負けない大きさの髪を用意して、人物の輪郭を遠くから読ませる。八〇年代らしさを寸法の誇張で作る。",
+    "near": 132,
+    "works": [
+      {
+        "title": "Jealous Type",
+        "artist": "Doja Cat",
+        "year": 2025,
+        "directors": [
+          "Boni Mata"
+        ],
+        "video": "https://www.youtube.com/watch?v=lv1MwS56aCo",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは大規模な美術とスタイリングの現代的な再解釈を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2025/08/28/doja-cat-jealous-type-boni-mata/92313",
+        "colors": [
+          "#1b1114",
+          "#3b2b35",
+          "#374261",
+          "#5e657e",
+          "#9399a7"
+        ],
+        "frames": [
+          {
+            "file": "375-0-0.webp",
+            "caption": "青い付け爪を頬に沿わせた顔が画面いっぱいに映る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/JTv4.jpeg?itok=fB2m37l3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 376,
+    "edition": 7,
+    "title": "内緒で渡した曲の流出先を校庭の隊列で数える",
+    "group": "群衆・仲間",
+    "principle": "誰にも回さない約束から校庭の遠景に飛ぶ。望遠で一組から次へ振るたびに、もう踊れる子どもが増え、秘密がどこまで広まったかがわかる。",
+    "near": 146,
+    "works": [
+      {
+        "title": "Lonyo!",
+        "artist": "Bakar",
+        "year": 2025,
+        "directors": [
+          "Tom Emmerson"
+        ],
+        "video": "https://www.youtube.com/watch?v=JWPBrQ1eTWY",
+        "videoLabel": "映像",
+        "basis": "受賞",
+        "proof": "UKMVA 2025・キャスティング部門で受賞。Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2025/08/13/bakar-lonyo-tom-emmerson/92191",
+        "award": "https://awards.ukmva.com/years/2025",
+        "colors": [
+          "#1a1a22",
+          "#414246",
+          "#5e6969",
+          "#7b8889",
+          "#a8babc"
+        ],
+        "frames": [
+          {
+            "file": "376-0-0.webp",
+            "caption": "白シャツの集団が車道に列を作って踊る姿を俯瞰する。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Bakar%20%27Lonyo%21%27%20by%20Tom%20Emmerson.png?itok=OBXDLLqn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 377,
+    "edition": 7,
+    "title": "静止した人体の間をかすかな身振りで通り抜ける",
+    "group": "身体・顔",
+    "principle": "彫像のような身体と豪奢な部屋を暗く沈め、ごく遅い動きだけを斜めの光に当てる。強い語気に対して画面が静まりかえる。",
+    "near": 231,
+    "works": [
+      {
+        "title": "Dumbo",
+        "artist": "Travis Scott",
+        "year": 2025,
+        "directors": [
+          "Gabriel Moses"
+        ],
+        "video": "https://www.youtube.com/watch?v=8G8Fn0YRjvM",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2025/07/17/travis-scott-dumbo-gabriel-moses/91846",
+        "colors": [
+          "#111015",
+          "#252024",
+          "#40393a",
+          "#68635e",
+          "#a69d8d"
+        ],
+        "frames": [
+          {
+            "file": "377-0-0.webp",
+            "caption": "夜景を背に、裸の胸の太いチェーンが光る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Capture%20d%E2%80%99e%CC%81cran%202025-07-14%20a%CC%80%2015.36.38_0.png?itok=-YWxxjW7"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 378,
+    "edition": 7,
+    "title": "邸宅の時間を止めて兄弟の語気を際立たせる",
+    "group": "部屋・建築",
+    "principle": "写真のように長く保った豪邸の構図に、荒い勢いのラップを置く。所有物をいくつ見せるかより二人がそこをどう支配するかが残る。",
+    "near": 129,
+    "works": [
+      {
+        "title": "So Be It",
+        "artist": "Clipse",
+        "year": 2025,
+        "directors": [
+          "Hannan Hussain"
+        ],
+        "video": "https://www.youtube.com/watch?v=URlPXepBZdo",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2025/07/16/clipse-so-be-it-hannan-hussain/91848",
+        "colors": [
+          "#1f1f1f",
+          "#424242",
+          "#676767",
+          "#8c8c8c",
+          "#bbbbbb"
+        ],
+        "frames": [
+          {
+            "file": "378-0-0.webp",
+            "caption": "白黒の邸宅と車列を背に、男が首を傾ける。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Clipse%20%27So%20Be%20It%27%20by%20Hannan%20Hussein.png?itok=8ynXVEna"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 379,
+    "edition": 7,
+    "title": "ライブ直後の記録に風刺画で言い返す",
+    "group": "役割・権力",
+    "principle": "物議を醸した公演の映像を素早く拾い、いたずらめいたアニメを割り込ませる。報道される側が、自分で作る続報の語り手に回る。",
+    "near": 166,
+    "works": [
+      {
+        "title": "The Recap",
+        "artist": "Kneecap ft Mozey",
+        "year": 2025,
+        "directors": [
+          "Finn Keenan"
+        ],
+        "video": "https://www.youtube.com/watch?v=nXFM81b-gBk",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2025/07/09/kneecap-ft-mozey-recap-finn-keenan/91773",
+        "colors": [
+          "#7d545a",
+          "#3e63d5",
+          "#ab86e3",
+          "#ddb1c3",
+          "#e5dfe5"
+        ],
+        "frames": [
+          {
+            "file": "379-0-0.webp",
+            "caption": "大きな警告表示の前で、赤い衣装の人物が足を蹴り上げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202025-07-09%20at%2015.50.02.png?itok=DSY4AoHC"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 380,
+    "edition": 7,
+    "title": "袖の慌ただしさをアリーナの熱気と同じ拍で見せる",
+    "group": "舞台・振付",
+    "principle": "本番とその裏側を短く交差させる。客席から見えない移動や準備も、ステージ上と同じ興奮の一部になる。",
+    "near": 156,
+    "works": [
+      {
+        "title": "No Introduction",
+        "artist": "Central Cee",
+        "year": 2025,
+        "directors": [
+          "DON Prod"
+        ],
+        "video": "https://www.youtube.com/watch?v=W4Gw9CIJDOU",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsはツアーの舞台裏と本番を束ねた撮影と編集を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2025/07/09/central-cee-no-introduction-don-prod/91719",
+        "colors": [
+          "#0e1516",
+          "#1e2928",
+          "#35423c",
+          "#585f52",
+          "#838570"
+        ],
+        "frames": [
+          {
+            "file": "380-0-0.webp",
+            "caption": "狭い通路で黒い帽子の男が両腕に力を入れる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Central%20Cee%20%27No%20Introduction%27%20by%20DON%20Prod.png?itok=wU8LUkxS"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 381,
+    "edition": 7,
+    "title": "散髪台の鏡に若い自分を座らせる",
+    "group": "鏡・窓・画面",
+    "principle": "髪型を変えるための椅子に座り、以前の自分と無言で向き合う。今の姿を確かめる鏡が、変わってきた年月を映す。",
+    "near": 186,
+    "works": [
+      {
+        "title": "Know Yourself",
+        "artist": "Kae Tempest",
+        "year": 2025,
+        "directors": [
+          "Boy Dykes"
+        ],
+        "video": "https://www.youtube.com/watch?v=L5Vweo6SYzs",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが百年以上続く理髪店の鏡と椅子に託した自己対話を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2025/07/07/kae-tempest-know-yourself-boy-dykes/91726",
+        "colors": [
+          "#14181a",
+          "#323435",
+          "#505b59",
+          "#708481",
+          "#a9a895"
+        ],
+        "frames": [
+          {
+            "file": "381-0-0.webp",
+            "caption": "人で混み合う店内で、一人がカメラに笑いかける。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Screenshot%202025-06-29%20at%2023.05.00.png?itok=vFYd---d"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 382,
+    "edition": 7,
+    "title": "祝宴の客として故郷を別の都市に持ち込む",
+    "group": "路上・土地",
+    "principle": "ニューヨークで開かれるプエルトリコの結婚式に本人を招待客として入れる。どこで撮ったかと、誰の土地にいると感じるかが離れる。",
+    "near": 112,
+    "works": [
+      {
+        "title": "NUEVAYoL",
+        "artist": "Bad Bunny",
+        "year": 2025,
+        "directors": [
+          "Renell Medrano"
+        ],
+        "video": "https://www.youtube.com/watch?v=KU5V5WZVcVE",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2025・国際ダンス／エレクトロニック部門とカラーグレーディング部門で最終候補。Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2025/07/04/bad-bunny-nuevayol-renell-medrano/93629",
+        "award": "https://awards.ukmva.com/years/2025",
+        "colors": [
+          "#191612",
+          "#413f39",
+          "#50534c",
+          "#636359",
+          "#6b6b61"
+        ],
+        "frames": [
+          {
+            "file": "382-0-0.webp",
+            "caption": "無地の壁の前で、淡い色のスーツの男が口に手を添える。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Bad%20Bunny%20%27NUEVAYoL%27%20by%20Renell%20Medrano.png?itok=gS4yZ94h"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 383,
+    "edition": 7,
+    "title": "諜報任務の途中に配達の餃子を食べる",
+    "group": "小道具・食べ物",
+    "principle": "白黒のスパイ映画の気取りを崩さず、現代の出前を差し込む。小さな食事だけで紳士の正体が地元の青年に戻る。",
+    "near": 298,
+    "works": [
+      {
+        "title": "West Life",
+        "artist": "AJ Tracey",
+        "year": 2025,
+        "directors": [
+          "LateMilk"
+        ],
+        "video": "https://www.youtube.com/watch?v=sElX3YbsI1o",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは西ロンドンの日常を古典映画の気品に混ぜる演出を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2025/06/23/aj-tracey-west-life-latemilk/91490",
+        "colors": [
+          "#201f22",
+          "#3b3a3d",
+          "#555558",
+          "#707072",
+          "#a8a7aa"
+        ],
+        "frames": [
+          {
+            "file": "383-0-0.webp",
+            "caption": "蝶ネクタイと白いポケットチーフが白黒の画面に際立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/AJ%20Tracey%20%27West%20Life%27%20by%20LateMilk.png?itok=z2524P8_"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 384,
+    "edition": 7,
+    "title": "走っても進まない男の熱を隣室に送る",
+    "group": "部屋・建築",
+    "principle": "ランニングマシン上の演者を起点に、音を聴く人やくつろぐ友人の部屋へカメラを移す。本人が移動しない分だけ熱の伝わった距離が読める。",
+    "near": 221,
+    "works": [
+      {
+        "title": "Rule One",
+        "artist": "Kojey Radical ft Bawo",
+        "year": 2025,
+        "directors": [
+          "Relta"
+        ],
+        "video": "https://www.youtube.com/watch?v=-o67iLiWmHA",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが部屋を横断する運動と歌唱のつながりを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2025/06/04/kojey-radical-ft-bawo-rule-one-relta/91309",
+        "colors": [
+          "#0f1115",
+          "#0c1927",
+          "#2f363b",
+          "#75736d",
+          "#dfe7df"
+        ],
+        "frames": [
+          {
+            "file": "384-0-0.webp",
+            "caption": "天井の照明を背に、男がカメラに向かって手を伸ばす。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/RULE%20ONE%20FINAL%20CONFORM.00_03_07_16.Still002ss.jpg?itok=xk_NfcVJ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 385,
+    "edition": 7,
+    "title": "夕暮れの消え方を一曲の時計にする",
+    "group": "光・色",
+    "principle": "海辺の光が淡くなっていく間、演者を一度も切らずに撮る。照明の切り替えがないから、消えかかる色に時間を感じる。",
+    "near": 263,
+    "works": [
+      {
+        "title": "Hold Me Down",
+        "artist": "Stormzy",
+        "year": 2025,
+        "directors": [
+          "Thomas Davis"
+        ],
+        "video": "https://www.youtube.com/watch?v=3AjBoCQEAqY",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは一度の撮影で捉えた柔らかな光と16ミリの粒子を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2025/05/27/stormzy-hold-me-down-thomas-davis/91151",
+        "colors": [
+          "#272221",
+          "#504042",
+          "#716474",
+          "#9d8090",
+          "#e9acbd"
+        ],
+        "frames": [
+          {
+            "file": "385-0-0.webp",
+            "caption": "夕日が差す大きな窓の前で、ギターと鍵盤が歌い手を挟む。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202025-05-22%20at%2021.20.51.png?itok=AJzwJRFP"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 386,
+    "edition": 7,
+    "title": "料理人の忙しい一日を亡き妻とのダンスまで運ぶ",
+    "group": "家族・記憶",
+    "principle": "働く手のせわしさから、かつて二人で通ったジャズクラブの夢へ渡す。もう会えない人との時間が翌日の働く力に見える。",
+    "near": 301,
+    "works": [
+      {
+        "title": "Exhale (Point Hill)",
+        "artist": "Jianbo ft India Blue",
+        "year": 2025,
+        "directors": [
+          "Alexandre Do"
+        ],
+        "video": "https://vimeo.com/1084344000",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは老いた料理人の物語に歌唱と踊りを織り込む手法を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2025/05/22/jianbo-ft-india-blue-exhale-point-hill-alexandre-do/91141",
+        "colors": [
+          "#17170c",
+          "#23422c",
+          "#545a33",
+          "#668363",
+          "#96ac8d"
+        ],
+        "frames": [
+          {
+            "file": "386-0-0.webp",
+            "caption": "緑がかった厨房で、赤いエプロンの男が調理台に向かう。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/JIANBO_EXHALE_MASTER_3K_CLEAN_PRORES422.mov.01_00_18_12.Still005.jpg?itok=N3qTHHJf"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 387,
+    "edition": 7,
+    "title": "家族の宴の順番をバンドの演奏に重ねる",
+    "group": "舞台・振付",
+    "principle": "ごちそう、ダンス、ドミノと進む集まりを合奏の合間に入れる。楽器を手にしない親族の手つきにもリズムが宿る。",
+    "near": 174,
+    "works": [
+      {
+        "title": "Sweet Love",
+        "artist": "Burna Boy",
+        "year": 2025,
+        "directors": [
+          "Troy Roscoe"
+        ],
+        "video": "https://www.youtube.com/watch?v=Z-jTmVfi33Q",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsがジャマイカの家族の集まりと楽団を並べた背景を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2025/05/12/burna-boy-sweet-love-troy-roscoe/90988",
+        "colors": [
+          "#1e120e",
+          "#3b281b",
+          "#694428",
+          "#877052",
+          "#bab697"
+        ],
+        "frames": [
+          {
+            "file": "387-0-0.webp",
+            "caption": "木目の壁とカーテンの前で、サングラスの男がマイクに寄る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Burna%20Boy%20%27Sweet%20Love%27%20by%20Troy%20Roscoe.png?itok=CGFUZTeV"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 388,
+    "edition": 7,
+    "title": "動かないエレベーターに客演者を追加する",
+    "group": "部屋・建築",
+    "principle": "階と階の間に閉じ込められたまま、声が替わるごとに同乗者を増やす。到着階を更新しないで密度と不安だけを上げる。",
+    "near": 201,
+    "works": [
+      {
+        "title": "The Times / Corner Pocket",
+        "artist": "Fly Anakin ft Quelle Chris, BbyMutha & The Alchemist",
+        "year": 2025,
+        "directors": [
+          "Phillip Youmans"
+        ],
+        "video": "https://www.youtube.com/watch?v=JghRkDoNrOo",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは狭い箱の中で錯乱を深める撮影と演技を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2025/04/30/fly-anakin-ft-quelle-chris-bbymutha-alchemist-times-corner-pocket-phillip-youmans/90890",
+        "colors": [
+          "#12100f",
+          "#2d170e",
+          "#222d2c",
+          "#4e4e48",
+          "#808882"
+        ],
+        "frames": [
+          {
+            "file": "388-0-0.webp",
+            "caption": "赤いネクタイの男が、壁沿いに並ぶ自分と手をつなぐ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/The%20Times.jpg?itok=EDils8dC"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 389,
+    "edition": 7,
+    "title": "豪邸の遊び相手に包帯だらけのウサギを招く",
+    "group": "現実と空想",
+    "principle": "テニスや食卓で余裕を見せる三人に、妙に傷だらけの動物をぶつける。華やかな屋敷のどこで何があったのか、別の筋が気になり出す。",
+    "near": 184,
+    "works": [
+      {
+        "title": "Friday Prayer",
+        "artist": "AJ Tracey ft Headie One & Aitch",
+        "year": 2025,
+        "directors": [
+          "LateMilk"
+        ],
+        "video": "https://vimeo.com/1075817635",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2025/04/29/aj-tracey-ft-headie-one-aitch-friday-prayer-latemilk/90859",
+        "colors": [
+          "#0f1014",
+          "#242221",
+          "#3f3d37",
+          "#77837b",
+          "#9aa9a2"
+        ],
+        "frames": [
+          {
+            "file": "389-0-0.webp",
+            "caption": "暗い車の前に、白と黒の上着を着た三人が並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/AJ%20Tracey%20%26%20Aitch%20and%20Headie%20-%20frame_4039.jpg?itok=IKAV1I2g"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 390,
+    "edition": 7,
+    "title": "待合室に車ごと到着し待つ時間を壊す",
+    "group": "乗り物・移動",
+    "principle": "おとなしく呼ばれるのを待つはずの部屋に車を突っ込ませる。最初の規則が破れたところから、家具や道具の使い方まで逸脱させる。",
+    "near": 79,
+    "works": [
+      {
+        "title": "Whenever",
+        "artist": "Megan Thee Stallion",
+        "year": 2025,
+        "directors": [
+          "Zac Dov Wiesel"
+        ],
+        "video": "https://www.youtube.com/watch?v=yaCGMkxZv0k",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2025/04/28/megan-thee-stallion-whenever-zac-dov-weisel/90868",
+        "colors": [
+          "#25120c",
+          "#421e12",
+          "#6e3c20",
+          "#90502d",
+          "#a6653a"
+        ],
+        "frames": [
+          {
+            "file": "390-0-0.webp",
+            "caption": "赤褐色の風景の中で、帽子の人物が車に腰かける。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/MTS%20WHENEVER%20-%20ZAC%20DOV%20WIESEL%201.png?itok=Et3U1CoY"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 391,
+    "edition": 7,
+    "title": "愛称に付いた博士号を診察室で本職にする",
+    "group": "役割・権力",
+    "principle": "ドクターの名で知られる仲間が医師の席から忠告する。その言葉をきっかけに診察の場が主人公の誇張された回想録へ広がる。",
+    "near": 226,
+    "works": [
+      {
+        "title": "Last Dance With Mary Jane",
+        "artist": "Snoop Dogg ft Tom Petty & Jelly Roll",
+        "year": 2025,
+        "directors": [
+          "Dave Meyers"
+        ],
+        "video": "https://www.youtube.com/watch?v=rseqmSGH7xk",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2025/04/25/snoop-dogg-ft-tom-petty-jelly-roll-last-dance-mary-jane-dave-meyers/90823",
+        "colors": [
+          "#292525",
+          "#443f3c",
+          "#82493b",
+          "#585c5a",
+          "#797976"
+        ],
+        "frames": [
+          {
+            "file": "391-0-0.webp",
+            "caption": "青い服の男と小さな木を、赤い服の集団が囲む。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Snoop%20Dogg%20ft%20Tom%20Petty%20%26%20Jelly%20Roll%20%27Last%20Dance%20With%20Mary%20Jane%27%20by%20Dave%20Meyers.png?itok=XSjOQ4hp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 392,
+    "edition": 7,
+    "title": "親しい部屋を冷たい青で満たしていく",
+    "group": "光・色",
+    "principle": "くつろぎ方も家具も変えず、二人を照らす青だけを深くする。問題が自分にあると気づくほど、暖かいはずの暮らしが冷える。",
+    "near": 248,
+    "works": [
+      {
+        "title": "Maybe It's Me",
+        "artist": "BABYFACEHON",
+        "year": 2025,
+        "directors": [
+          "Remi Branco"
+        ],
+        "video": "https://www.youtube.com/watch?v=ESWoHdY-i_U",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが青の深さと自己認識を結ぶ監督の意図を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2025/04/07/babyfacehon-maybe-its-me-remi-branco/90647",
+        "colors": [
+          "#01082e",
+          "#020f58",
+          "#032e7b",
+          "#064c96",
+          "#0b7cb7"
+        ],
+        "frames": [
+          {
+            "file": "392-0-0.webp",
+            "caption": "青い照明を浴びた二人が、頭の向きを逆にして横たわる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/E0997EF3-8122-4323-8FA0-B40C0D75A0BD.JPG?itok=qfKxKhAB"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 393,
+    "edition": 7,
+    "title": "小さな携帯画面の記憶を大判の祝祭に広げる",
+    "group": "鏡・窓・画面",
+    "principle": "昔の端末の図柄と大勢の踊りを同じ白黒画面に置く。手のひらの記憶と巨大な撮影スタジオの落差が、時代の変化を感じさせる。",
+    "near": 270,
+    "works": [
+      {
+        "title": "Nokia",
+        "artist": "Drake",
+        "year": 2025,
+        "directors": [
+          "Theo Skudra"
+        ],
+        "video": "https://www.youtube.com/watch?v=8ekJMC8OtGU",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsはIMAX撮影と旧式携帯の図柄、カーニバルの融合を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2025/04/04/drake-nokia-theo-skudra/90625",
+        "colors": [
+          "#181818",
+          "#373737",
+          "#5e5e5e",
+          "#8d8d8d",
+          "#c2c2c2"
+        ],
+        "frames": [
+          {
+            "file": "393-0-0.webp",
+            "caption": "白黒の画面に紙吹雪が舞い、背番号の入った服の男が立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Drake%20Nokia%201.jpg?itok=3fEPOJZV"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 394,
+    "edition": 7,
+    "title": "重い物を持ち上げる身体を軽い色で囲む",
+    "group": "光・色",
+    "principle": "屋外の淡い色の中に本格的な筋肉の集団を置く。重さを強調する暗いジムを外すと、強さを楽しむ本人たちの気楽さが見える。",
+    "near": 140,
+    "works": [
+      {
+        "title": "Trackstar",
+        "artist": "Bbyafricka",
+        "year": 2025,
+        "directors": [
+          "Mollie Mills"
+        ],
+        "video": "https://www.youtube.com/watch?v=X3kCGlC9-U4",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2025/04/02/bbyafricka-trackstar-mollie-mills/90584",
+        "colors": [
+          "#3f2c23",
+          "#6c5142",
+          "#50839e",
+          "#94806b",
+          "#c2c1a9"
+        ],
+        "frames": [
+          {
+            "file": "394-0-0.webp",
+            "caption": "青空を背に、同じ金髪と衣装の四人がこちらを見下ろす。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/bby.png?itok=faXTbmep"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 395,
+    "edition": 7,
+    "title": "資金を出す相談の中に完成予定の映像を入れる",
+    "group": "鏡・窓・画面",
+    "principle": "制作費を引き出すための芝居と、そこで提案する華やかな場面を行き来する。今見えている一枚にも、誰が金を出すかがつきまとう。",
+    "near": 259,
+    "works": [
+      {
+        "title": "Childlike Things",
+        "artist": "FKA Twigs ft North West",
+        "year": 2025,
+        "directors": [
+          "Jordan Hemingway"
+        ],
+        "video": "https://www.youtube.com/watch?v=ax54oYnkjjc",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2025・振付部門で最終候補。PromonewsがMVの資金調達を風刺する劇中劇として紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2025/03/31/fka-twigs-ft-north-west-childlike-things-jordan-hemingway/90552",
+        "award": "https://awards.ukmva.com/years/2025",
+        "colors": [
+          "#121715",
+          "#262925",
+          "#3a3e39",
+          "#4f5651",
+          "#6a7e7a"
+        ],
+        "frames": [
+          {
+            "file": "395-0-0.webp",
+            "caption": "身体が折り重なる中、中央の人物が両腕を広げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/ax54oYnkjjc.jpg?itok=7mIyzn6V"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 396,
+    "edition": 7,
+    "title": "座ったままバスの座席を教室の机と椅子に変える",
+    "group": "時間・編集",
+    "principle": "乗客の姿勢と座席の並びを保ち、バスの椅子を教室の机と椅子に入れ替える。家を出た少年が学校に着くまでを、家具の変化だけで見せる。",
+    "near": 313,
+    "works": [
+      {
+        "title": "Father",
+        "artist": "Jim Legxacy",
+        "year": 2025,
+        "directors": [
+          "Lauzza"
+        ],
+        "video": "https://www.youtube.com/watch?v=klPD-stNou0",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが原色の空間と切り絵をつなぐ場面転換を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2025/03/18/jim-legxacy-father-lauzza/90408",
+        "colors": [
+          "#1a1d26",
+          "#4d545d",
+          "#7a848e",
+          "#9eadb6",
+          "#c6cfd2"
+        ],
+        "frames": [
+          {
+            "file": "396-0-0.webp",
+            "caption": "教室の机の間で、制服姿の生徒たちがカメラに向く。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Jim%20Legxacy%20%27Father%27%20by%20Lauzza.png?itok=wJbAYNmo"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 397,
+    "edition": 7,
+    "title": "異なる時代の映画の肌を同じ艶でつなぐ",
+    "group": "光・色",
+    "principle": "古いハリウッド風の照明と現代の合成映像を急速に行き来しても、人物を包む光沢は揃える。質感が二人を同じ夢の住人にする。",
+    "near": 243,
+    "works": [
+      {
+        "title": "Handlebars",
+        "artist": "JENNIE & Dua Lipa",
+        "year": 2025,
+        "directors": [
+          "BRTHR"
+        ],
+        "video": "https://www.youtube.com/watch?v=seARsMwjbEU",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2025/03/14/jennie-dua-lipa-handlebars-brthr/90382",
+        "colors": [
+          "#020e1d",
+          "#082641",
+          "#164e6c",
+          "#398d9c",
+          "#9ab7af"
+        ],
+        "frames": [
+          {
+            "file": "397-0-0.webp",
+            "caption": "モニターが取り囲む青い円の中心に女性が横たわる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/JENNIE%20Handlebars.jpg?itok=GL_vXKiA"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 398,
+    "edition": 7,
+    "title": "背景のスプレー跡を仲間の晴れ舞台に使う",
+    "group": "路上・土地",
+    "principle": "普通の外出に、手で吹き付けた背景の前での見せ場を挟む。街で見かける塗料を使うことで、作り込んだ場面にも生活の延長が残る。",
+    "near": 123,
+    "works": [
+      {
+        "title": "MY N***A",
+        "artist": "Fly Anakin ft Quelle Chris, $ilkmoney & Big Kahuna OG",
+        "year": 2025,
+        "directors": [
+          "DEV"
+        ],
+        "video": "https://www.youtube.com/watch?v=imtglQEmUK4",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが手描きの背景美術と日常に混ざる奇妙な瞬間を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2025/03/14/fly-anakin-ft-quelle-chris-ilkmoney-big-kahuna-og-my-na-dev/90369",
+        "colors": [
+          "#29110b",
+          "#6d4a37",
+          "#a38b7a",
+          "#cbc2ba",
+          "#e1d8cb"
+        ],
+        "frames": [
+          {
+            "file": "398-0-0.webp",
+            "caption": "明るい空を背景に、人々が低い位置のカメラを囲む。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202025-03-13%20at%2013.24.01.png?itok=FOsCgKlp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 399,
+    "edition": 7,
+    "title": "駐車場の灯柱の先に踊る人を見つけさせる",
+    "group": "カメラ・視点",
+    "principle": "店に入った主役をよそに、車で待つ友人が照明塔の上に人影を見つける。遠くに留める時間が長いほど、見間違いの可能性が消えない。",
+    "near": 266,
+    "works": [
+      {
+        "title": "No Pole",
+        "artist": "Don Toliver",
+        "year": 2025,
+        "directors": [
+          "rubberband."
+        ],
+        "video": "https://www.youtube.com/watch?v=A5mURRozXtg",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2025/03/04/don-toliver-no-pole-rubberband/90280",
+        "colors": [
+          "#111d24",
+          "#45575c",
+          "#71898f",
+          "#94abb1",
+          "#bdcdd1"
+        ],
+        "frames": [
+          {
+            "file": "399-0-0.webp",
+            "caption": "蛍光灯の並ぶスーパーの出口で、黒いコートの男が立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Screenshot%202025-02-17%20at%2016.14.42.png?itok=vxe21C11"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 400,
+    "edition": 7,
+    "title": "自分の棺を巨大スピーカーと一緒に運ぶ",
+    "group": "小道具・食べ物",
+    "principle": "生きている本人を棺と同じトラックに乗せて街を進む。見送る人が集まるほど葬列が巡回公演に近づく。",
+    "near": 226,
+    "works": [
+      {
+        "title": "Forever Yung",
+        "artist": "Yung Lean",
+        "year": 2025,
+        "directors": [
+          "Aidan Zamiri"
+        ],
+        "video": "https://www.youtube.com/watch?v=qjYkr78anZs",
+        "videoLabel": "映像",
+        "basis": "受賞",
+        "proof": "UKMVA 2025・スタイリング部門で受賞。Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2025/02/27/yung-lean-forever-yung-aidan-zamiri/90215",
+        "award": "https://awards.ukmva.com/years/2025",
+        "colors": [
+          "#030c1a",
+          "#0d2442",
+          "#163763",
+          "#52716c",
+          "#8ba69e"
+        ],
+        "frames": [
+          {
+            "file": "400-0-0.webp",
+            "caption": "青い夜空の下、風を受けた男の顔と手がぶれる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202025-02-26%20at%2013.39.39.png?itok=pp19bdFY"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 401,
+    "edition": 7,
+    "title": "歴史の中の女性を短い衣装の連鎖でたどる",
+    "group": "衣装・扮装",
+    "principle": "時代ごとの身なりと立ち方を歌い手に次々に引き受けさせる。人物の入れ替わりが、そのまま時代の受け渡しに見える。",
+    "near": 132,
+    "works": [
+      {
+        "title": "Born Again",
+        "artist": "LISA ft Doja Cat & RAYE",
+        "year": 2025,
+        "directors": [
+          "Bardia Zeinali"
+        ],
+        "video": "https://www.youtube.com/watch?v=kbEC-AGr9n0",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが短い時間に多くの場面を収める衣装と編集を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2025/02/11/lisa-ft-doja-cat-raye-born-again-bardia-zeinali/90053",
+        "colors": [
+          "#201f1f",
+          "#514d47",
+          "#746f65",
+          "#8b8a7e",
+          "#a6a998"
+        ],
+        "frames": [
+          {
+            "file": "401-0-0.webp",
+            "caption": "黒い背景に岩を置き、白い衣装の三人を並べる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202025-02-10%20at%2019.37.41.png?itok=waR_mh7j"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 402,
+    "edition": 7,
+    "title": "誕生会のテーブルを通夜の席にも使う",
+    "group": "家族・記憶",
+    "principle": "同じ部屋を同じ位置から撮り、恋愛、結婚、誕生、死の間を行き来する。通夜に使った机を再び誕生会で見ると、祝う場面に別れの記憶が重なる。",
+    "near": 279,
+    "works": [
+      {
+        "title": "Mathematics",
+        "artist": "Joy Crookes ft Kano",
+        "year": 2025,
+        "directors": [
+          "Jake Erland"
+        ],
+        "video": "https://www.youtube.com/watch?v=c7rpPrjWzJA",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2025・英国R&B／ソウル／ジャズ部門で最終候補。Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2025/02/07/joy-crookes-ft-kano-mathematics-jake-erland/89995",
+        "award": "https://awards.ukmva.com/years/2025",
+        "colors": [
+          "#3a383f",
+          "#65727c",
+          "#788893",
+          "#92a4ad",
+          "#d9e2e4"
+        ],
+        "frames": [
+          {
+            "file": "402-0-0.webp",
+            "caption": "白いキッチンで、ベールをかぶった女性と白い服の男が向き合う。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Joy%20Crookes%20ft%20Kano%20%27Mathematics%27%20by%20Jake%20Erland.png?itok=lUVznOYV"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 403,
+    "edition": 7,
+    "title": "格子の服をシャッターの横線にぶつける",
+    "group": "衣装・扮装",
+    "principle": "シャッターが下りた店先で、細かな格子柄を全身にまとって歩く。背景の線は動かず、服の格子だけが身体の曲げ伸ばしで波打つ。",
+    "near": 234,
+    "works": [
+      {
+        "title": "10 More Rounds",
+        "artist": "Flohio",
+        "year": 2018,
+        "directors": [
+          "Duncan Loudon"
+        ],
+        "video": "https://www.youtube.com/watch?v=3PWuc5iguUY",
+        "videoLabel": "映像",
+        "basis": "受賞",
+        "proof": "UKMVA 2018の新人部門で最優秀アーバンビデオを受賞。",
+        "proofLink": "https://www.promonews.tv/videos/2018/11/01/flohio-10-more-rounds-duncan-loudon/56627",
+        "award": "https://www.promonews.tv/news/2018/10/25/uk-music-video-awards-2018-all-winners/55688",
+        "colors": [
+          "#363638",
+          "#4f4e51",
+          "#666668",
+          "#7e7e80",
+          "#c5c5c7"
+        ],
+        "frames": [
+          {
+            "file": "403-0-0.webp",
+            "caption": "シャッターとレンガの壁の前を、柄物の服の人物が歩く。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Flohio%20%2710%20More%20Rounds%27%20by%20Duncan%20Loudon.jpg?itok=4jKDvJvf"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 404,
+    "edition": 7,
+    "title": "回る肖像を細い鏡の帯で同居させる",
+    "group": "鏡・窓・画面",
+    "principle": "回転の途中で画面を縦に分け、顔の向きが異なる人を同時に残す。一人を次の人に替えるつなぎ目そのものが、集団肖像になる。",
+    "near": 189,
+    "works": [
+      {
+        "title": "Home For My Heart",
+        "artist": "Arrdee & Cat Burns",
+        "year": 2023,
+        "directors": [
+          "Najeeb Tarazi"
+        ],
+        "video": "https://www.youtube.com/watch?v=u8BVu1uMssU",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。鏡像を使った回転のつなぎに着目。",
+        "proofLink": "https://www.promonews.tv/videos/2023/03/13/arrdee-cat-burns-home-my-heart-najeeb-tarazi/80711",
+        "colors": [
+          "#221c18",
+          "#593f36",
+          "#776864",
+          "#9f9f9f",
+          "#d2d7da"
+        ],
+        "frames": [
+          {
+            "file": "404-0-0.webp",
+            "caption": "街を歩く四人の顔を、縦に切り分けた画面に並べる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Arrdee%20x%20Cat%20Burns%20x%20HFMH.jpeg?itok=prtYuGXB"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 405,
+    "edition": 7,
+    "title": "玩具の顔に本人の目つきと口元を残す",
+    "group": "作り物・変身",
+    "principle": "鮮やかで単純な色の立体に、目つきと口の生々しさを差し込む。遊び相手に見えた人形から、急に本人に見返される。",
+    "near": 78,
+    "works": [
+      {
+        "title": "Dora",
+        "artist": "Tierra Whack",
+        "year": 2020,
+        "directors": [
+          "Alex Da Corte"
+        ],
+        "video": "https://www.youtube.com/watch?v=QCCxLpT9ymc",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。複数の技法を束ねた独特の色彩を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2020/11/10/tierra-whack-dora-alex-da-corte/67630",
+        "colors": [
+          "#5c4039",
+          "#71a078",
+          "#d7a6a4",
+          "#aac699",
+          "#d9e5d6"
+        ],
+        "frames": [
+          {
+            "file": "405-0-0.webp",
+            "caption": "ピンクの背景で、緑の人形が赤いバラを持つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Tierra%20Whack%20%27Dora%27%20by%20Alex%20Da%20Corte.jpg?itok=6fDOYR8V"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 406,
+    "edition": 7,
+    "title": "アルバムの節目に飾りのない正面顔を返す",
+    "group": "身体・顔",
+    "principle": "異なる五曲を横断し、象徴的な場面からカメラへ直に語る顔へ戻す。心や契約の問題を誰が負っているのかを一人に結び直す。",
+    "near": 175,
+    "works": [
+      {
+        "title": "No Thank You",
+        "artist": "Little Simz",
+        "year": 2022,
+        "directors": [
+          "Gabriel Moses"
+        ],
+        "video": "https://www.youtube.com/watch?v=GqwOCq0MXPU",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2023・特別映像プロジェクト部門で最終候補。PromonewsがUKMVA 2023の候補作として掲載。",
+        "proofLink": "https://www.promonews.tv/videos/2022/12/21/little-simz-no-thank-you-gabriel-moses/79772",
+        "award": "https://awards.ukmva.com/years/2023",
+        "colors": [
+          "#17100f",
+          "#32211a",
+          "#4f3627",
+          "#6c5645",
+          "#8e8586"
+        ],
+        "frames": [
+          {
+            "file": "406-0-0.webp",
+            "caption": "暗い背景に女性の顔と白いイヤリングが浮かぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202022-12-21%20at%2011.50.48.png?itok=iUCJRdCO"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 407,
+    "edition": 7,
+    "title": "分身が家に入り込んでも撮る速度を上げない",
+    "group": "時間・編集",
+    "principle": "濃い赤の室内に自分の複製や怪奇映画の気配を散らす。カメラは平静を保つため、異常がずっと前から家にあったように思える。",
+    "near": 104,
+    "works": [
+      {
+        "title": "Scenes",
+        "artist": "Potter Payper",
+        "year": 2023,
+        "directors": [
+          "Troy Roscoe"
+        ],
+        "video": "https://www.youtube.com/watch?v=iAqr4erXW-k",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。赤の彩度と静かなカメラワークを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2023/05/23/potter-payper-scenes-troy-roscoe/81633",
+        "colors": [
+          "#370805",
+          "#101412",
+          "#6d1511",
+          "#362c2a",
+          "#655e56"
+        ],
+        "frames": [
+          {
+            "file": "407-0-0.webp",
+            "caption": "赤い光を浴びた男が、手前の人影に顔を向ける。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202023-05-22%20at%2017.41.02.png?itok=fmNB7XLE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 408,
+    "edition": 7,
+    "title": "地元の物価の話を別の国の団地で歩き通す",
+    "group": "路上・土地",
+    "principle": "英国の暮らしを語りながらベオグラードをほぼひと続きに進む。声が指す街と目に入る街が違うまま、同じ値上がりが身近になる。",
+    "near": 238,
+    "works": [
+      {
+        "title": "Deal Wiv It",
+        "artist": "Mura Masa ft. Slowthai",
+        "year": 2019,
+        "directors": [
+          "Yoni Lappin"
+        ],
+        "video": "https://www.youtube.com/watch?v=F0uvt97Xn20",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2020・英国ダンス／エレクトロニック部門で最終候補。Promonews「Pick of the Day」選出。土地のずれと身振りの勢いに着目。",
+        "proofLink": "https://www.promonews.tv/videos/2019/11/11/mura-masa-ft-slowthai-deal-wiv-it-yoni-lappin/61819",
+        "award": "https://awards.ukmva.com/years/2020",
+        "colors": [
+          "#1a1516",
+          "#35312e",
+          "#4f4c42",
+          "#6e685c",
+          "#9b8f7d"
+        ],
+        "frames": [
+          {
+            "file": "408-0-0.webp",
+            "caption": "集合住宅の前で、上半身裸の男が車の脇から身を乗り出す。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202019-11-11%20at%2012.24.37.png?itok=RB26vNXZ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 409,
+    "edition": 7,
+    "title": "暗い赤の部屋で白い花だけを顔の横に残す",
+    "group": "光・色",
+    "principle": "壁とランプを同じえんじ色に沈め、花束を目の高さまで上げる。顔を照らす柔らかな光の白さを花びらに映す。",
+    "near": 142,
+    "works": [
+      {
+        "title": "Pass The Salt",
+        "artist": "Joy Crookes ft Vince Staples",
+        "year": 2025,
+        "directors": [
+          "Jake Erland"
+        ],
+        "video": "https://www.youtube.com/watch?v=CDTAyyKsjiE",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。色面、カメラの動き、肌に当てる光の釣り合い。",
+        "proofLink": "https://www.promonews.tv/videos/2025/01/21/joy-crookes-ft-vince-staples-pass-salt-jake-erland/89735",
+        "colors": [
+          "#340409",
+          "#171210",
+          "#42312f",
+          "#7b584e",
+          "#a29487"
+        ],
+        "frames": [
+          {
+            "file": "409-0-0.webp",
+            "caption": "深い赤の室内で、白い花束を持つ女性が見上げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Screenshot%202025-01-10%20at%2014.11.16.png?itok=5ihM2g3L"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 410,
+    "edition": 7,
+    "title": "着替えにかけた時間を路上で一気に使う",
+    "group": "衣装・扮装",
+    "principle": "出かける支度を長く見せてから、街を回転する視点に切り替える。同じ勢いが年長者をいら立たせ、子どもを味方につける。",
+    "near": 293,
+    "works": [
+      {
+        "title": "King Steps",
+        "artist": "Disclosure x Pa Salieu",
+        "year": 2024,
+        "directors": [
+          "LOOSE"
+        ],
+        "video": "https://www.youtube.com/watch?v=bJpdxUFRK9w",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは霧と冬の光を捉えたフィルム撮影と回転する場面転換を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2024/12/20/disclosure-x-pa-salieu-king-steps-loose/89531",
+        "colors": [
+          "#0e1212",
+          "#24231f",
+          "#41352b",
+          "#574d45",
+          "#7f6f67"
+        ],
+        "frames": [
+          {
+            "file": "410-0-0.webp",
+            "caption": "広角で捉えた路上で、サングラスの男に仲間が集まる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/PaSalieuxDisclosureKingSteps_SocialsSelects_7.png?itok=fxpzR9gv"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 411,
+    "edition": 7,
+    "title": "恋人の実家の呼び鈴に交際の経過を記録させる",
+    "group": "鏡・窓・画面",
+    "principle": "親の家を訪ねてきたときだけ恋人の様子が分かる。日をまたいでも玄関の画角を固定し、画面の外で変わった関係を察してもらう。",
+    "near": 114,
+    "works": [
+      {
+        "title": "Hello Miss Johnson",
+        "artist": "Jack Harlow",
+        "year": 2024,
+        "directors": [
+          "Shadrinsky"
+        ],
+        "video": "https://www.youtube.com/watch?v=Q86_nlRoIGw",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。防犯映像に収めた郊外の恋愛喜劇。",
+        "proofLink": "https://www.promonews.tv/videos/2024/12/12/jack-harlow-hello-miss-johnson-shadrinsky/89298",
+        "colors": [
+          "#1d1c21",
+          "#444144",
+          "#6b656a",
+          "#989291",
+          "#c0bdc5"
+        ],
+        "frames": [
+          {
+            "file": "411-0-0.webp",
+            "caption": "玄関先のカメラに、男の上半身と庭先が映る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Jack%20Harlow%20%27Hello%20Miss%20Johnson%27%20by%20Shadrinsky.png?itok=5_PWujbO"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 412,
+    "edition": 7,
+    "title": "口元から始めて初めてのラップに仲間を迎える",
+    "group": "身体・顔",
+    "principle": "口元を切り取るほど近い距離と、三人が互いに応じる引きの絵を行き来する。初めてラップを披露する一人に自分の時間を渡す。",
+    "near": 72,
+    "works": [
+      {
+        "title": "Sticks And Stones",
+        "artist": "Victor Ray feat. Kojey Radical & Strandz",
+        "year": 2024,
+        "directors": [
+          "Harvey Pearson"
+        ],
+        "video": "https://www.youtube.com/watch?v=9jl-Q9NqL40",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは一人ずつの歌唱から三人の共演に移る滑らかさを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2024/12/11/victor-ray-strandz-and-kojey-radical-sticks-and-stones-harvey-pearson/89361",
+        "colors": [
+          "#161616",
+          "#292929",
+          "#424242",
+          "#636363",
+          "#8b8b8b"
+        ],
+        "frames": [
+          {
+            "file": "412-0-0.webp",
+            "caption": "白黒の口元に寄り、歯を覆う金属の光沢を映す。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Victor_Ray_Sticks_38%20Large.jpeg?itok=MT3rMSBS"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 413,
+    "edition": 7,
+    "title": "音楽会社を独立した歌い手の敵役として造形する",
+    "group": "役割・権力",
+    "principle": "別作品で描いた未来都市に再び入り、業界の搾取を誇張した遠近感と強い明暗で見せる。作品をまたいで同じ支配者の気配が漂う。",
+    "near": 133,
+    "works": [
+      {
+        "title": "On Top",
+        "artist": "Jme",
+        "year": 2024,
+        "directors": [
+          "Will Norman"
+        ],
+        "video": "https://vimeo.com/928340066",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは初期ドイツ表現主義をグライムに取り込む構想を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2024/12/09/jme-top-will-norman/89347",
+        "colors": [
+          "#151515",
+          "#282828",
+          "#454545",
+          "#6f6f6f",
+          "#afafaf"
+        ],
+        "frames": [
+          {
+            "file": "413-0-0.webp",
+            "caption": "白黒の歪んだ空間で、帽子の男がレンズに手を差し出す。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Jme%20On%20Top%201.jpeg?itok=PVgpx2qD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 414,
+    "edition": 7,
+    "title": "仮面舞踏会の客演者を強盗の共犯にする",
+    "group": "衣装・扮装",
+    "principle": "豪華な会場で三人が歌う間に、招待客の持ち物が狙われる。ラッパーの登場を最後の獲物を手にするための合流に重ねる。",
+    "near": 207,
+    "works": [
+      {
+        "title": "In My Bag",
+        "artist": "FLO feat. GloRilla",
+        "year": 2024,
+        "directors": [
+          "Troy Roscoe"
+        ],
+        "video": "https://www.youtube.com/watch?v=U7BQHlUK52A",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。華やかな歌唱と盗みの手順が交差する活劇。",
+        "proofLink": "https://www.promonews.tv/videos/2024/11/27/flo-ft-glorilla-my-bag-troy-roscoe/89212",
+        "colors": [
+          "#241b18",
+          "#4b3c30",
+          "#6c5b4c",
+          "#877868",
+          "#aca191"
+        ],
+        "frames": [
+          {
+            "file": "414-0-0.webp",
+            "caption": "左右対称の室内で黒い衣装の三人が横一列に踊る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Flo%20ft%20GloRilla%20%27In%20My%20Bag%27%20by%20Troy%20Roscoe2.png?itok=61iebd9_"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 415,
+    "edition": 7,
+    "title": "子どもが階段を降りると大人の踊りの輪が広がる",
+    "group": "群衆・仲間",
+    "principle": "子どもは上の寝室、大人は下の居間に振り分ける。約束を破って降りてきた子をそのまま踊りに迎え、客の世代を混ぜる。",
+    "near": 174,
+    "works": [
+      {
+        "title": "No Control!",
+        "artist": "Hak Baker",
+        "year": 2024,
+        "directors": [
+          "Priya Ahluwalia"
+        ],
+        "video": "https://www.youtube.com/watch?v=b-rkHbLFmm4",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは動き続けるカメラで捉えた世代を超える団らんを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2024/11/19/hak-baker-no-control-priya-ahluwalia/89124",
+        "colors": [
+          "#21150c",
+          "#52190c",
+          "#3c3520",
+          "#604e3b",
+          "#938d88"
+        ],
+        "frames": [
+          {
+            "file": "415-0-0.webp",
+            "caption": "緑の扉とレンガの壁の間で、赤い柄シャツの男が笑う。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/priya-ahluwalia-hak-baker-no-control-2-960x540.jpg?itok=0MPvzMJE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 416,
+    "edition": 7,
+    "title": "豪華な場所ほど気を引こうとする姿を目立たせる",
+    "group": "部屋・建築",
+    "principle": "豪勢な場面をいくつ替えても片方は相手の気を引こうとする。物の値段を誇示するたび、二人の立場の差が強まる。",
+    "near": 111,
+    "works": [
+      {
+        "title": "It Girl",
+        "artist": "Shirin David feat. Sampagne",
+        "year": 2024,
+        "directors": [
+          "Lauren Dunn"
+        ],
+        "video": "https://www.youtube.com/watch?v=qiYy4O2q76o",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsはぜいたくな色使いと富を茶化す演出を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2024/11/18/shirin-david-ft-sampagne-rich-girl-it-girl-lauren-dunn/89051",
+        "colors": [
+          "#1d1c23",
+          "#625046",
+          "#887f78",
+          "#9d9e9b",
+          "#c2c6c2"
+        ],
+        "frames": [
+          {
+            "file": "416-0-0.webp",
+            "caption": "会食の席で黄色い眼鏡の男が口元に手を寄せる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Shirin%20David%20ft%20Sampagne%20%27Rich%20Girl%2C%20It%20Girl%27%20by%20Lauren%20Dunn.png?itok=LYvTQeIh"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 417,
+    "edition": 7,
+    "title": "氷像を削る作業から本人の復活を始める",
+    "group": "作り物・変身",
+    "principle": "南極の氷の中に像を見つけたかに見せ、切り出すと生身の本人が現れる。続く氷の玉座で、閉じ込めていた素材を従える。",
+    "near": 284,
+    "works": [
+      {
+        "title": "Thick Of It",
+        "artist": "KSI ft Trippie Redd",
+        "year": 2024,
+        "directors": [
+          "KC Locke"
+        ],
+        "video": "https://www.youtube.com/watch?v=At8v_Yc044Y",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは極地から金融街まで一続きに見せる大規模な視覚効果を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2024/11/04/ksi-ft-trippie-redd-thick-it-kc-locke/88786",
+        "colors": [
+          "#17323f",
+          "#375968",
+          "#566d77",
+          "#738087",
+          "#aeaba8"
+        ],
+        "frames": [
+          {
+            "file": "417-0-0.webp",
+            "caption": "雲の中に立つ人物を低い位置から見上げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/KSI%20ft%20Trippie%20Redd%20%27Thick%20Of%20It%27%20by%20KC%20Locke.png?itok=oKXNHhMY"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 418,
+    "edition": 7,
+    "title": "帰ってきた歌い手の出迎えを地元の一人ずつに任せる",
+    "group": "群衆・仲間",
+    "principle": "コヴェントリーの各所での歌唱に、そこに暮らす人の短い挿話を挟む。町を進むほど一人の帰郷が住民の肖像集になる。",
+    "near": 213,
+    "works": [
+      {
+        "title": "Belly",
+        "artist": "Pa Salieu",
+        "year": 2024,
+        "directors": [
+          "Earthboi"
+        ],
+        "video": "https://www.youtube.com/watch?v=GHJu1oZBKLU",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは地元の人々と演奏を交互に捉えたフィルムの温かさを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2024/10/29/pa-salieu-belly-earthboi/88748",
+        "colors": [
+          "#2d3f2e",
+          "#505d4b",
+          "#637369",
+          "#7c8f85",
+          "#bcc2ad"
+        ],
+        "frames": [
+          {
+            "file": "418-0-0.webp",
+            "caption": "両側を壁に挟まれた通路の奥に、赤いフードの人物が立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202024-10-29%20at%2011.35.58.png?itok=qKyjrRrz"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 419,
+    "edition": 7,
+    "title": "地元との縁を問われた本人が団地を背負って答える",
+    "group": "路上・土地",
+    "principle": "T.I.が育った地域との関係を問われ、ボウエン・ホームズの前で応じる。王座を置く#157に対し、ここでは背後の建物自体が発言の証人になる。",
+    "near": 157,
+    "works": [
+      {
+        "title": "What Up, What's Haapnin’",
+        "artist": "T.I.",
+        "year": 2008,
+        "directors": [
+          "Kai Crawford"
+        ],
+        "video": "https://www.youtube.com/watch?v=wSvk1W8hzPk",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第50位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#291715",
+          "#573a35",
+          "#865e5a",
+          "#c6877c",
+          "#cfc9d8"
+        ],
+        "frames": [
+          {
+            "file": "419-0-0.webp",
+            "caption": "人垣の前で、白いシャツの男性がこちらを指す。",
+            "source": "https://i.ytimg.com/vi/wSvk1W8hzPk/hqdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 420,
+    "edition": 7,
+    "title": "違う顔のしかめ方を街の共通語にする",
+    "group": "身体・顔",
+    "principle": "車を降りて踊る人と、口を曲げる人を同じ白黒の濃さでつなぐ。#229の腕の波より小さな、表情の癖に土地の仲間意識が宿る。",
+    "near": 229,
+    "works": [
+      {
+        "title": "Tell Me When to Go",
+        "artist": "E-40 feat. Keak Da Sneak",
+        "year": 2006,
+        "directors": [
+          "Bernard Gourley"
+        ],
+        "video": "https://www.youtube.com/watch?v=2GZbaXdK8Js",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第47位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#353635",
+          "#7f8080",
+          "#adaead",
+          "#d2d4d3",
+          "#e5e7e6"
+        ],
+        "frames": [
+          {
+            "file": "420-0-0.webp",
+            "caption": "白黒の街角で、店の看板を背に男性が両手を広げる。",
+            "source": "https://i.ytimg.com/vi/2GZbaXdK8Js/hqdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 421,
+    "edition": 7,
+    "title": "アイスクリームの販売車にレコードを積む",
+    "group": "乗り物・移動",
+    "principle": "移動販売車が近づくと、欲しくなる物が菓子から音盤へすり替わる。#198の手元の道具から、街で音楽を手渡す商売の仕組みまでを空想する。",
+    "near": 198,
+    "works": [
+      {
+        "title": "Quality Control",
+        "artist": "Jurassic 5",
+        "year": 2000,
+        "directors": [
+          "Jeff Richter"
+        ],
+        "video": "https://www.youtube.com/watch?v=PgpDN-bARwc",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第46位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#352b33",
+          "#81635b",
+          "#3581d8",
+          "#3b91ee",
+          "#66acf4"
+        ],
+        "frames": [
+          {
+            "file": "421-0-0.webp",
+            "caption": "青空を背に、白い器を両手で差し出す。",
+            "source": "https://i.ytimg.com/vi/PgpDN-bARwc/hq1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 422,
+    "edition": 7,
+    "title": "ラップの隣に手話でもう一つの演奏を置く",
+    "group": "身体・顔",
+    "principle": "バンドや踊り手に加えて、手話通訳の身振りを見せる。#116の絵が声の勢いを追うのに対し、ここでは別の身体が言葉の意味まで運ぶ。",
+    "near": 116,
+    "works": [
+      {
+        "title": "Leather So Soft",
+        "artist": "Birdman & Lil Wayne",
+        "year": 2006,
+        "directors": [
+          "Aaron Courseault",
+          "Lil Wayne"
+        ],
+        "video": "https://www.youtube.com/watch?v=1Az2J7ONvWw",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第45位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#b52a22",
+          "#534944",
+          "#ac938d",
+          "#d3d0cb",
+          "#eff1eb"
+        ],
+        "frames": [
+          {
+            "file": "422-0-0.webp",
+            "caption": "白い空間に赤い上着の二人と銀のマイクが並ぶ。",
+            "source": "https://i.ytimg.com/vi/1Az2J7ONvWw/hq3.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 423,
+    "edition": 7,
+    "title": "口元から延びる管を歌う衣装に組み込む",
+    "group": "衣装・扮装",
+    "principle": "トークボックスの管、濃い眼鏡、鍵盤を肩から提げる姿をそろえる。#243の光る歯に対し、声を変える道具そのものが時代を物語る装身具になる。",
+    "near": 243,
+    "works": [
+      {
+        "title": "Sensual Seduction",
+        "artist": "Snoop Dogg",
+        "year": 2007,
+        "directors": [
+          "Melina Matsoukas"
+        ],
+        "video": "https://www.youtube.com/watch?v=Y1PVmANeyAg",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第44位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#281e27",
+          "#5a4c52",
+          "#996c79",
+          "#a079a8",
+          "#bd9fb4"
+        ],
+        "frames": [
+          {
+            "file": "423-0-0.webp",
+            "caption": "紫の光を背に、眼鏡をかけた男性が笑う。",
+            "source": "https://i.ytimg.com/vi/Y1PVmANeyAg/hqdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 424,
+    "edition": 7,
+    "title": "外出直前に金歯をはめて夜の顔になる",
+    "group": "衣装・扮装",
+    "principle": "ホテルを出るときにジュエリーを口へ戻す。#77では宝飾品が自分で演技をするが、ここでは装着する一瞬が私生活と人前を分ける。",
+    "near": 77,
+    "works": [
+      {
+        "title": "Stay Fly",
+        "artist": "Three 6 Mafia feat. Young Buck & 8Ball & MJG",
+        "year": 2005,
+        "directors": [
+          "Bernard Gourley"
+        ],
+        "video": "https://www.youtube.com/watch?v=vBjzAdpZzf0",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第43位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#402807",
+          "#845b1c",
+          "#9b9452",
+          "#c2cb95",
+          "#f4f9e2"
+        ],
+        "frames": [
+          {
+            "file": "424-0-0.webp",
+            "caption": "サングラスの男性が口を開き、金歯を見せる。",
+            "source": "https://i.ytimg.com/vi/vBjzAdpZzf0/hq1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 425,
+    "edition": 7,
+    "title": "一枚のベッドからヒーロー漫画を始める",
+    "group": "現実と空想",
+    "principle": "寝起きの男をコマ割りの中へ送り込み、任務を負わせる。#224の寝物語とは逆に、寝ていた本人が活劇の主役に変わる。",
+    "near": 224,
+    "works": [
+      {
+        "title": "Without Me",
+        "artist": "Eminem",
+        "year": 2002,
+        "directors": [
+          "Joseph Kahn"
+        ],
+        "video": "https://www.youtube.com/watch?v=YVkUvmDQ3HY",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第42位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#231f1f",
+          "#4a4543",
+          "#726f6c",
+          "#aba094",
+          "#dabf2d"
+        ],
+        "frames": [
+          {
+            "file": "425-0-0.webp",
+            "caption": "黄色い立体を背に、ジャージ姿の男性が身を乗り出す。",
+            "source": "https://i.ytimg.com/vi/YVkUvmDQ3HY/hq3.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 426,
+    "edition": 7,
+    "title": "二台のトラックの荷室に踊り場を運ばせる",
+    "group": "乗り物・移動",
+    "principle": "貨物を運ぶはずの箱を人で満たし、停車地までダンスを持ち運ぶ。#233の開かれた観覧席と違い、パーティーは荷台の内側にある。",
+    "near": 233,
+    "works": [
+      {
+        "title": "Ride Wit Me",
+        "artist": "Nelly feat. City Spud",
+        "year": 2001,
+        "directors": [
+          "Marc Klasfeld"
+        ],
+        "video": "https://www.youtube.com/watch?v=RtSDWq6HsJE",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第41位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#37291d",
+          "#b94724",
+          "#737a70",
+          "#a7aca2",
+          "#e9e3d8"
+        ],
+        "frames": [
+          {
+            "file": "426-0-0.webp",
+            "caption": "赤いトラックの前で白い服の男性が拳を上げる。",
+            "source": "https://i.ytimg.com/vi/RtSDWq6HsJE/hqdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 427,
+    "edition": 7,
+    "title": "手を伸ばせる範囲に疑心暗鬼を集める",
+    "group": "小道具・食べ物",
+    "principle": "酒、たばこ、銃が一人の腕の届くところにある。#81のように部屋を変化させず、手が次に何を選ぶかで不安を強める。",
+    "near": 81,
+    "works": [
+      {
+        "title": "Mac 10 Handle",
+        "artist": "Prodigy",
+        "year": 2006,
+        "directors": [
+          "DanTheMan"
+        ],
+        "video": "https://www.youtube.com/watch?v=BFke4MfYvcQ",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第40位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#28110c",
+          "#5a3924",
+          "#896142",
+          "#b69a81",
+          "#e6dbc9"
+        ],
+        "frames": [
+          {
+            "file": "427-0-0.webp",
+            "caption": "うつむいて指を組む男性の隣に、開いた箱と細かな品が並ぶ。",
+            "source": "https://i.ytimg.com/vi/BFke4MfYvcQ/hqdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 428,
+    "edition": 7,
+    "title": "ドラム奏者の身体から客演者の霊を呼び出す",
+    "group": "現実と空想",
+    "principle": "青い姿がドラマーから抜け出すと、バンドの画面に別の声が加わる。#92のように人相が入れ替わるのとは違い、声の持ち主が一体増える。",
+    "near": 92,
+    "works": [
+      {
+        "title": "Clint Eastwood",
+        "artist": "Gorillaz feat. Del the Funky Homosapien",
+        "year": 2001,
+        "directors": [
+          "Jamie Hewlett",
+          "Pete Candeland"
+        ],
+        "video": "https://www.youtube.com/watch?v=1V_xRb0x9aw",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第39位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#21262f",
+          "#706562",
+          "#52a3b5",
+          "#b7c478",
+          "#d3f5ed"
+        ],
+        "frames": [
+          {
+            "file": "428-0-0.webp",
+            "caption": "黄色い帽子の人物画に赤い手書きの名前が重なる。",
+            "source": "https://i.ytimg.com/vi/1V_xRb0x9aw/hq3.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 429,
+    "edition": 7,
+    "title": "子どもの車まで大人と同じホイールを履かせる",
+    "group": "乗り物・移動",
+    "principle": "車の寸法が縮んでも足元のクロームは譲らない。#117が大きさで世代の力関係を変えるのに対し、同じ部品で子どもを愛好家の仲間にする。",
+    "near": 117,
+    "works": [
+      {
+        "title": "Throw Some D's",
+        "artist": "Rich Boy feat. Polow Da Don",
+        "year": 2006,
+        "directors": [
+          "Bernard Gourley"
+        ],
+        "video": "https://www.youtube.com/watch?v=pudIZbCRq_c",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第38位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#112018",
+          "#515c3e",
+          "#957b49",
+          "#c4aa78",
+          "#e0e6cb"
+        ],
+        "frames": [
+          {
+            "file": "429-0-0.webp",
+            "caption": "黒いサングラスと白い歯が顔の中央に並ぶ。",
+            "source": "https://i.ytimg.com/vi/pudIZbCRq_c/hqdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 430,
+    "edition": 7,
+    "title": "新郎を失う仲間の目で結婚式を撮る",
+    "group": "カメラ・視点",
+    "principle": "友人たちの反応に時間を渡して、門出をグループからの離脱として見せる。#112と違い、式を見届ける側が取り残される。",
+    "near": 112,
+    "works": [
+      {
+        "title": "Int’l Players Anthem (I Choose You)",
+        "artist": "UGK feat. OutKast",
+        "year": 2007,
+        "directors": [
+          "Bryan Barber"
+        ],
+        "video": "https://www.youtube.com/watch?v=WG3qnNkmqvU",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第37位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#1d170e",
+          "#4c3825",
+          "#86654c",
+          "#bf9b82",
+          "#eee5d9"
+        ],
+        "frames": [
+          {
+            "file": "430-0-0.webp",
+            "caption": "礼服の人々の中で、黒い帽子の男性が横を向き笑う。",
+            "source": "https://i.ytimg.com/vi/WG3qnNkmqvU/hq1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 431,
+    "edition": 7,
+    "title": "出身地を身に着けた人を空港に集める",
+    "group": "衣装・扮装",
+    "principle": "一行が着る服に地域の市外局番がある。#299が街の中で異なる衣装を並べるのに対し、離れた街を一つの到着地に集める。",
+    "near": 299,
+    "works": [
+      {
+        "title": "Area Codes",
+        "artist": "Ludacris feat. Nate Dogg",
+        "year": 2001,
+        "directors": [
+          "Marc Klasfeld"
+        ],
+        "video": "https://www.youtube.com/watch?v=DwGKDF9Y1r4",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第35位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#453339",
+          "#605f67",
+          "#8a7a6e",
+          "#969898",
+          "#b9bfc6"
+        ],
+        "frames": [
+          {
+            "file": "431-0-0.webp",
+            "caption": "路面の橙色の線に沿って人が並び、手前の男性が両腕を開く。",
+            "source": "https://i.ytimg.com/vi/DwGKDF9Y1r4/hqdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 432,
+    "edition": 7,
+    "title": "巨大な手で街の稜線をなぞる",
+    "group": "作り物・変身",
+    "principle": "高層ビルの間を大股で進み、片手を建物の高さに合わせる。#117の大小関係に触れる動作を足すことで、街の輪郭が指先の感触になる。",
+    "near": 117,
+    "works": [
+      {
+        "title": "Never Scared",
+        "artist": "Bone Crusher feat. Killer Mike & T.I.",
+        "year": 2003,
+        "directors": [
+          "Bryan Barber"
+        ],
+        "video": "https://www.youtube.com/watch?v=ryIjCkw3Jfg",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第34位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#030e23",
+          "#502316",
+          "#975b46",
+          "#bea3a5",
+          "#ecd9df"
+        ],
+        "frames": [
+          {
+            "file": "432-0-0.webp",
+            "caption": "紺色の空を背に、白いユニフォームの男性を見上げる。",
+            "source": "https://i.ytimg.com/vi/ryIjCkw3Jfg/hqdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 433,
+    "edition": 7,
+    "title": "白く飛びそうな塩原に一人分の黒を置く",
+    "group": "光・色",
+    "principle": "光を反す地面と暗い服の差を保ちながら、上から広い土地を見せる。#266と反対に、引くほど孤立した黒い点から目を離せなくなる。",
+    "near": 266,
+    "works": [
+      {
+        "title": "Can't Tell Me Nothing",
+        "artist": "Kanye West",
+        "year": 2007,
+        "directors": [
+          "Hype Williams"
+        ],
+        "video": "https://www.youtube.com/watch?v=E58qLXBfLrs",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第32位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#051a1d",
+          "#153639",
+          "#2f5959",
+          "#52807e",
+          "#79aeac"
+        ],
+        "frames": [
+          {
+            "file": "433-0-0.webp",
+            "caption": "青緑の空と暗い地面の間に男性が一人立つ。",
+            "source": "https://i.ytimg.com/vi/E58qLXBfLrs/hq3.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 434,
+    "edition": 7,
+    "title": "埠頭に革のソファを置き応接間を外へ出す",
+    "group": "小道具・食べ物",
+    "principle": "くつろぐための家具が荷物の行き交う水際にある。#157のように高く座らせず、商談と休息が同じ場所で行われる危うさをつくる。",
+    "near": 157,
+    "works": [
+      {
+        "title": "What We Do",
+        "artist": "Freeway feat. Jay-Z & Beanie Sigel",
+        "year": 2003,
+        "directors": [
+          "Nzingha Stewart"
+        ],
+        "video": "https://www.youtube.com/watch?v=1swlUtEkXZ0",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第28位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#101718",
+          "#242a2c",
+          "#41535a",
+          "#608592",
+          "#7babb6"
+        ],
+        "frames": [
+          {
+            "file": "434-0-0.webp",
+            "caption": "青みの強い屋外で、ニット帽の二人が身を寄せる。",
+            "source": "https://i.ytimg.com/vi/1swlUtEkXZ0/hqdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 435,
+    "edition": 7,
+    "title": "目だけが光る夜を洗面所の床から始める",
+    "group": "光・色",
+    "principle": "公共のトイレの床からクラブへ移ると、暗い中で目に光が宿る。#97の明暗の反転に対し、場所が変わったところで知覚が変質する。",
+    "near": 97,
+    "works": [
+      {
+        "title": "Good Times (I Get High)",
+        "artist": "Styles P",
+        "year": 2002,
+        "directors": [
+          "Jessy Terrero"
+        ],
+        "video": "https://www.youtube.com/watch?v=IMjqkhcJzoA",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第26位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#01022e",
+          "#050563",
+          "#1b219b",
+          "#713fbd",
+          "#70b4f0"
+        ],
+        "frames": [
+          {
+            "file": "435-0-0.webp",
+            "caption": "青紫の光に染まる女性の両目が白く光る。",
+            "source": "https://i.ytimg.com/vi/IMjqkhcJzoA/hq2.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 436,
+    "edition": 7,
+    "title": "用心棒に止められても口だけは休ませない",
+    "group": "身体・顔",
+    "principle": "身体を押さえられる力と、相手に向けて言葉を放つ勢いを同時に見せる。#106では二人の役割が薄れるが、ここでは声が一方的な制止を振り切る。",
+    "near": 106,
+    "works": [
+      {
+        "title": "I Don't Give A F**k",
+        "artist": "Lil Jon & The East Side Boyz feat. Mystikal & Krayzie Bone",
+        "year": 2002,
+        "directors": [
+          "Gil Green"
+        ],
+        "video": "https://www.youtube.com/watch?v=hu2L6k_G3i8",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第25位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#08131a",
+          "#283138",
+          "#645d67",
+          "#939aa5",
+          "#cce0e3"
+        ],
+        "frames": [
+          {
+            "file": "436-0-0.webp",
+            "caption": "暗い人混みからサングラスの男性が斜めに顔を出す。",
+            "source": "https://i.ytimg.com/vi/hu2L6k_G3i8/hqdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 437,
+    "edition": 7,
+    "title": "大物を気取る男を売り物の人形にする",
+    "group": "作り物・変身",
+    "principle": "車を買うふりだけがうまい人物を、持ち帰れる人形にまで仕立てる。#78の本人らしさに対し、誇張された虚勢を一つの型として売り出す。",
+    "near": 78,
+    "works": [
+      {
+        "title": "Wanksta",
+        "artist": "50 Cent",
+        "year": 2002,
+        "directors": [
+          "Jessy Terrero"
+        ],
+        "video": "https://www.youtube.com/watch?v=ShOQQOy5pf8",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第24位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#181d20",
+          "#542f22",
+          "#6e5a4e",
+          "#949085",
+          "#e3e4dd"
+        ],
+        "frames": [
+          {
+            "file": "437-0-0.webp",
+            "caption": "白い帽子の男性が頰に指を添えてカメラをのぞく。",
+            "source": "https://i.ytimg.com/vi/ShOQQOy5pf8/hqdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 438,
+    "edition": 7,
+    "title": "声を張るたび一人の部屋を騒乱の街に開く",
+    "group": "部屋・建築",
+    "principle": "内省する顔と、路上で多くの人を前にする姿を声量に合わせて往復する。#293では隣人が音の強さを伝えるが、ここでは場所の広さが変わる。",
+    "near": 293,
+    "works": [
+      {
+        "title": "One Mic",
+        "artist": "Nas",
+        "year": 2002,
+        "directors": [
+          "Chris Robinson"
+        ],
+        "video": "https://www.youtube.com/watch?v=JCOURZ-yx4E",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第23位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#1a1201",
+          "#442203",
+          "#703d07",
+          "#a85d0f",
+          "#e08f3d"
+        ],
+        "frames": [
+          {
+            "file": "438-0-0.webp",
+            "caption": "暗がりに傾いた顔が橙色の光で浮かぶ。",
+            "source": "https://i.ytimg.com/vi/JCOURZ-yx4E/hqdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 439,
+    "edition": 7,
+    "title": "バンド全員の席を一人の別人格で埋める",
+    "group": "役割・権力",
+    "principle": "同じ顔に異なる楽器や立ち方を与え、テレビの舞台に並べる。#104の分身が仕事を奪うところを、こちらは全員そろって初めて合奏になる。",
+    "near": 104,
+    "works": [
+      {
+        "title": "Hey Ya!",
+        "artist": "OutKast",
+        "year": 2003,
+        "directors": [
+          "Bryan Barber"
+        ],
+        "video": "https://www.youtube.com/watch?v=PWgvGjAhvIw",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第21位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#272514",
+          "#567742",
+          "#809d6c",
+          "#abaf8e",
+          "#e4e9d9"
+        ],
+        "frames": [
+          {
+            "file": "439-0-0.webp",
+            "caption": "緑のシャツに橙色のネクタイを締め、白いギターを抱える。",
+            "source": "https://i.ytimg.com/vi/PWgvGjAhvIw/hq2.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 440,
+    "edition": 7,
+    "title": "学校の噂を中庭の集団ダンスで迎え撃つ",
+    "group": "舞台・振付",
+    "principle": "噂をされる本人が服の色と振りを仲間に渡し、校舎の一角を占める。#124の制服が孤立を際立たせるのとは逆に、同じ格好が味方を増やす。",
+    "near": 124,
+    "works": [
+      {
+        "title": "Gossip Folks",
+        "artist": "Missy Elliott",
+        "year": 2003,
+        "directors": [
+          "Dave Meyers"
+        ],
+        "video": "https://www.youtube.com/watch?v=kYKI8tAELXY",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第20位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#290a13",
+          "#5c0d1d",
+          "#766372",
+          "#51cde9",
+          "#d1c2cf"
+        ],
+        "frames": [
+          {
+            "file": "440-0-0.webp",
+            "caption": "ピンクの帽子をかぶった女性が人差し指を立てる。",
+            "source": "https://i.ytimg.com/vi/kYKI8tAELXY/hqdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 441,
+    "edition": 7,
+    "title": "親の心配を子どもたちへのアイスで裏切る",
+    "group": "群衆・仲間",
+    "principle": "娘の相手を不安視する家族に続いて、その男が子どもに菓子を買う姿を置く。#84で人を値踏みしていた側の先入観が、店先の小さな買い物で揺らぐ。",
+    "near": 84,
+    "works": [
+      {
+        "title": "I'm a Thug",
+        "artist": "Trick Daddy",
+        "year": 2001,
+        "directors": [
+          "Nick Quested"
+        ],
+        "video": "https://www.youtube.com/watch?v=OA8plLojVp8",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第17位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#2b1b2d",
+          "#1258e4",
+          "#c38865",
+          "#59a7f6",
+          "#c1def2"
+        ],
+        "frames": [
+          {
+            "file": "441-0-0.webp",
+            "caption": "青空の下で、黒い服の女性が白い服の男性と背中を合わせる。",
+            "source": "https://i.ytimg.com/vi/OA8plLojVp8/hqdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 442,
+    "edition": 7,
+    "title": "眠り込む人の頭をひもで支えて癖を描く",
+    "group": "身体・顔",
+    "principle": "相手が居眠りするたびに困ることを、頭を吊る道具で目に見える形にする。#147が通行人に一瞬だけ空想を重ねるところを、小道具で性格を固定する。",
+    "near": 147,
+    "works": [
+      {
+        "title": "Girls, Girls, Girls",
+        "artist": "Jay-Z",
+        "year": 2001,
+        "directors": [
+          "Marc Klasfeld"
+        ],
+        "video": "https://www.youtube.com/watch?v=UCFAkD4EkYI",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第16位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#1a1815",
+          "#523d33",
+          "#876753",
+          "#b9a08a",
+          "#e7ded1"
+        ],
+        "frames": [
+          {
+            "file": "442-0-0.webp",
+            "caption": "人々に囲まれた小さな丸卓に白いランプが灯る。",
+            "source": "https://i.ytimg.com/vi/UCFAkD4EkYI/hqdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 443,
+    "edition": 7,
+    "title": "仮面舞踏会だけを別の速さで進ませる",
+    "group": "時間・編集",
+    "principle": "招待を受けて屋敷に入ると、仮面をつけて踊る身体の運びがゆっくりになる。#316の隙間から人を探す代わりに、一つの仕草を長く観察させる。",
+    "near": 316,
+    "works": [
+      {
+        "title": "Shake Ya Ass",
+        "artist": "Mystikal feat. Pharrell",
+        "year": 2000,
+        "directors": [
+          "Director X"
+        ],
+        "video": "https://www.youtube.com/watch?v=Ic28JniSYY4",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第13位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#121414",
+          "#1d1f19",
+          "#453228",
+          "#6f6057",
+          "#b4a8a0"
+        ],
+        "frames": [
+          {
+            "file": "443-0-0.webp",
+            "caption": "白い布を頭に巻いた男性が画面の右端から見つめる。",
+            "source": "https://i.ytimg.com/vi/Ic28JniSYY4/hqdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 444,
+    "edition": 7,
+    "title": "船上の貸し切り席を街の祭りにつなぐ",
+    "group": "乗り物・移動",
+    "principle": "招待されなければ立てないヨットの甲板と、街路を占めるカーニバルを行き来する。#233の一つの会場に対し、異なる参加条件を同じ祝祭に見せる。",
+    "near": 233,
+    "works": [
+      {
+        "title": "Big Pimpin'",
+        "artist": "Jay-Z feat. UGK",
+        "year": 2000,
+        "directors": [
+          "Hype Williams"
+        ],
+        "video": "https://www.youtube.com/watch?v=Cgoqrgc_0cM",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第12位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#27150c",
+          "#5f382a",
+          "#9f5f4a",
+          "#b0a69b",
+          "#e0e4da"
+        ],
+        "frames": [
+          {
+            "file": "444-0-0.webp",
+            "caption": "木々と人垣を背に男性が葉巻をレンズへ向ける。",
+            "source": "https://i.ytimg.com/vi/Cgoqrgc_0cM/hqdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 445,
+    "edition": 7,
+    "title": "食べて消える物にまで法外な値札を付ける",
+    "group": "小道具・食べ物",
+    "principle": "注文したチーズバーガーにも価格を示し、次に現れる物の値段を待たせる。#250のように衣装を披露する規模で競わず、消費の速さで金銭感覚を狂わせる。",
+    "near": 250,
+    "works": [
+      {
+        "title": "Window Shopper",
+        "artist": "50 Cent",
+        "year": 2005,
+        "directors": [
+          "Benny Boom"
+        ],
+        "video": "https://www.youtube.com/watch?v=bFLow5StvvU",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第10位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#440f0d",
+          "#2f301e",
+          "#806d3e",
+          "#b8b171",
+          "#e3ecb8"
+        ],
+        "frames": [
+          {
+            "file": "445-0-0.webp",
+            "caption": "三人の男性の間に黄色く光る皿が差し出される。",
+            "source": "https://i.ytimg.com/vi/bFLow5StvvU/hq1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 446,
+    "edition": 7,
+    "title": "逆さの顔を街路と平行に走らせる",
+    "group": "カメラ・視点",
+    "principle": "アトランタの街並みを流しながら、逆向きの身体を地面の近くに保つ。#236の筒では消えていた床が、ここでは移動する顔のすぐ横を通る。",
+    "near": 236,
+    "works": [
+      {
+        "title": "Southern Hospitality",
+        "artist": "Ludacris feat. Pharrell",
+        "year": 2000,
+        "directors": [
+          "Jeremy Rall"
+        ],
+        "video": "https://www.youtube.com/watch?v=2QWQVm9J5DM",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第8位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#2e0e07",
+          "#5d2a18",
+          "#8c4832",
+          "#ba6851",
+          "#d1b6af"
+        ],
+        "frames": [
+          {
+            "file": "446-0-0.webp",
+            "caption": "大きく開いた目と口が暗い背景から浮かぶ。",
+            "source": "https://i.ytimg.com/vi/2QWQVm9J5DM/hqdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 447,
+    "edition": 7,
+    "title": "改造装置を出た目に機械の横線を残す",
+    "group": "作り物・変身",
+    "principle": "身体を作り直す機械の場面から、細い水平の桟が並ぶ眼鏡へ形を引き継ぐ。#133が検査の工程を見せるのに対し、改造の記憶を顔につけて外へ出る。",
+    "near": 133,
+    "works": [
+      {
+        "title": "Stronger",
+        "artist": "Kanye West",
+        "year": 2007,
+        "directors": [
+          "Hype Williams"
+        ],
+        "video": "https://www.youtube.com/watch?v=PsO6ZnUZI0g",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第7位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#350e0d",
+          "#732820",
+          "#e63a13",
+          "#cfa781",
+          "#efe6cc"
+        ],
+        "frames": [
+          {
+            "file": "447-0-0.webp",
+            "caption": "赤い炎のような光が白い襟と顔を縁取る。",
+            "source": "https://i.ytimg.com/vi/PsO6ZnUZI0g/hqdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 448,
+    "edition": 7,
+    "title": "過去の受賞盾でスタジオの壁を曲げる",
+    "group": "部屋・建築",
+    "principle": "魚眼でスタジオを撮ると、実績を示すプレートが周囲から本人を取り囲む。#265のガラスの内に収まる主役と違い、鑑賞者まで実績の内側に入る。",
+    "near": 265,
+    "works": [
+      {
+        "title": "Forgot About Dre",
+        "artist": "Dr. Dre feat. Eminem & Hittman",
+        "year": 2000,
+        "directors": [
+          "Phillip G. Atwell"
+        ],
+        "video": "https://www.youtube.com/watch?v=QFcv5Ma8u8k",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第6位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#0e141b",
+          "#2d353f",
+          "#4f5b65",
+          "#82929d",
+          "#b1cad8"
+        ],
+        "frames": [
+          {
+            "file": "448-0-0.webp",
+            "caption": "青白い顔の男性の背後に群衆と緊急車両が見える。",
+            "source": "https://i.ytimg.com/vi/QFcv5Ma8u8k/hqdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 449,
+    "edition": 7,
+    "title": "職務質問の姿勢を一節が終わるまで解かない",
+    "group": "役割・権力",
+    "principle": "パトカーに手をついたまま長いラップを続ける。#225では車とともに走ることで声を届かせるが、ここでは身体を動かせない時間を丸ごと自分の出番にする。",
+    "near": 225,
+    "works": [
+      {
+        "title": "Dipset Anthem",
+        "artist": "The Diplomats",
+        "year": 2003,
+        "directors": [
+          "Jim Jones"
+        ],
+        "video": "https://www.youtube.com/watch?v=eCvxC8rofjs",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第5位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#2a0a09",
+          "#682a1c",
+          "#b9311d",
+          "#96655a",
+          "#ddb3d9"
+        ],
+        "frames": [
+          {
+            "file": "449-0-0.webp",
+            "caption": "人混みの先頭に赤黒の帽子とピンクの上着が並ぶ。",
+            "source": "https://i.ytimg.com/vi/eCvxC8rofjs/hqdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 450,
+    "edition": 7,
+    "title": "二人の服の色を背後のタイル階段にまで広げる",
+    "group": "光・色",
+    "principle": "歌い手たちを色とりどりのタイルの階段に並べる。#299の通りで見た衣装の多様さを、ここでは服の後ろにまで続く街の表面が引き受ける。",
+    "near": 299,
+    "works": [
+      {
+        "title": "Beautiful",
+        "artist": "Snoop Dogg feat. Pharrell & Charlie Wilson",
+        "year": 2003,
+        "directors": [
+          "Chris Robinson"
+        ],
+        "video": "https://www.youtube.com/watch?v=_FE194VN6c4",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Complex「2000年代のラップMVベスト50」第2位。",
+        "proofLink": "https://www.complex.com/music/a/ernest-baker/the-50-best-rap-videos-of-the-00s",
+        "colors": [
+          "#2f2114",
+          "#9b3223",
+          "#5f5a3b",
+          "#a88254",
+          "#ceb48d"
+        ],
+        "frames": [
+          {
+            "file": "450-0-0.webp",
+            "caption": "色とりどりの階段に腰掛けた二人が両手のひらを見せる。",
+            "source": "https://i.ytimg.com/vi/_FE194VN6c4/hqdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 451,
+    "edition": 7,
+    "title": "何もない白い家に太鼓の奏者を招き入れる",
+    "group": "部屋・建築",
+    "principle": "空白の多い室内に、打楽器を担う集団の姿が増えていく。#81では不安を部屋自体が映したが、ここでは異なる音の層に床を明け渡す。",
+    "near": 81,
+    "works": [
+      {
+        "title": "Love Lockdown",
+        "artist": "Kanye West",
+        "year": 2008,
+        "directors": [
+          "Simon Henwood"
+        ],
+        "video": "https://www.youtube.com/watch?v=HZwMX6T5Jhk",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが住まいと打楽器の集団の対比を解説。映像の初出は2008年。",
+        "proofLink": "https://www.promonews.tv/videos/2009/01/09/kanye-wests-love-lockdown-simon-henwood/1832",
+        "colors": [
+          "#261a0c",
+          "#4f4330",
+          "#817564",
+          "#a0937e",
+          "#cdc3b4"
+        ],
+        "frames": [
+          {
+            "file": "451-0-0.webp",
+            "caption": "戸口を隔て、黒い姿の女性と白い服の男性が並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/kanye6.jpg?itok=Aa-Yg2rd"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 452,
+    "edition": 7,
+    "title": "荷台の真上に街を丸ごと巻き付ける",
+    "group": "カメラ・視点",
+    "principle": "クッションを敷いたトラックの真上から周囲を一度に撮る。#270のように惑星を足元に置かず、移動する荷台を中心に街の方角が絶えず変わる。",
+    "near": 270,
+    "works": [
+      {
+        "title": "Bonkers",
+        "artist": "Dizzee Rascal & Armand Van Helden",
+        "year": 2009,
+        "directors": [
+          "Popcore"
+        ],
+        "video": "https://www.youtube.com/watch?v=Ci40ae8BlcE",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが全周撮影と車両美術を評価し、監督の制作談を掲載。",
+        "proofLink": "https://www.promonews.tv/videos/2009/05/12/dizzee-rascal%E2%80%99s-bonkers-popcore/2554",
+        "colors": [
+          "#11292d",
+          "#632815",
+          "#42717d",
+          "#8b6756",
+          "#c0b2a8"
+        ],
+        "frames": [
+          {
+            "file": "452-0-0.webp",
+            "caption": "赤い服の男性の背後で街並みが小さな球になる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/dizzie-460.jpg?itok=vxYi3Fvu"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 453,
+    "edition": 7,
+    "title": "模型の車の夜道に本物の恐怖を重ねる",
+    "group": "作り物・変身",
+    "principle": "古い怪奇映画を思わせるミニチュアと、怯えるリアーナの顔をつなぐ。#117が縮尺の違いを見せるのに対し、ここでは玩具ほどの車に命の危機を感じさせる。",
+    "near": 117,
+    "works": [
+      {
+        "title": "Paranoid",
+        "artist": "Kanye West feat. Mr Hudson",
+        "year": 2009,
+        "directors": [
+          "Nabil Elderkin"
+        ],
+        "video": "https://www.youtube.com/watch?v=irBP5FnksKc",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが往年の低予算映画を踏まえた夢の造形を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2009/06/12/kanye-west%E2%80%99s-paranoid-nabil/2801",
+        "colors": [
+          "#161616",
+          "#252525",
+          "#343434",
+          "#545454",
+          "#717171"
+        ],
+        "frames": [
+          {
+            "file": "453-0-0.webp",
+            "caption": "白黒の画面で、正面を見つめる顔と上向きの横顔が重なる。",
+            "source": "https://i.ytimg.com/vi/irBP5FnksKc/hq2.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 454,
+    "edition": 7,
+    "title": "上下に分けた別々の街で一つの姿勢をつくる",
+    "group": "鏡・窓・画面",
+    "principle": "ニューヨークとロサンゼルスで撮った身体を、水平の境目で取り替える。#102の二つの出来事の接続から、一人の人間が立つための接続に変わる。",
+    "near": 102,
+    "works": [
+      {
+        "title": "Make Her Say",
+        "artist": "Kid Cudi feat. Kanye West & Common",
+        "year": 2009,
+        "directors": [
+          "Nez"
+        ],
+        "video": "https://www.youtube.com/watch?v=TKadumQvnWk",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが二都市の撮影と上下分割の巧みさを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2009/07/27/kid-cudi-feat-kanye-common%E2%80%99s-make-her-say-nez/3051",
+        "colors": [
+          "#232834",
+          "#515159",
+          "#7f8b95",
+          "#a2adb7",
+          "#b6c5d2"
+        ],
+        "frames": [
+          {
+            "file": "454-0-0.webp",
+            "caption": "風船の浮かぶ風景を上下に分け、上半身と全身を並べる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/cudi-460.jpg?itok=ofP0wwuK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 455,
+    "edition": 7,
+    "title": "二人の踊り手にカメラを追いつかせる",
+    "group": "カメラ・視点",
+    "principle": "踊り手が動き出すたびに撮影者がそれを追い、本人の歌う姿へ切り返す。#216の定められた経路と違い、踊り手がそのつど画面の進路を決める。",
+    "near": 216,
+    "works": [
+      {
+        "title": "Take That",
+        "artist": "Wiley feat. Chew Fu",
+        "year": 2009,
+        "directors": [
+          "Ben Newman"
+        ],
+        "video": "https://www.youtube.com/watch?v=wjoQEckfDeQ",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsがダンサー二人と編集を高く評価し、監督の撮影談を掲載。",
+        "proofLink": "https://www.promonews.tv/videos/2009/12/01/wiley-feat-chew-fu%E2%80%99s-take-ben-newman/3883",
+        "colors": [
+          "#261715",
+          "#634e46",
+          "#a98472",
+          "#dbb79a",
+          "#f5e0cc"
+        ],
+        "frames": [
+          {
+            "file": "455-0-0.webp",
+            "caption": "巻き髪の女性が黒い背景から両手をこちらに伸ばす。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Wileys-Take-That-by-Ben-Newman.jpg?itok=RQan0h0_"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 456,
+    "edition": 7,
+    "title": "立ち上がってもソファから離れられない",
+    "group": "小道具・食べ物",
+    "principle": "部屋を出ようと身を起こすと、また同じ家具に身体が戻る。#75が街の上下を揺らす一方、ここではソファの重力だけが主人公を追いかける。",
+    "near": 75,
+    "works": [
+      {
+        "title": "Pursuit of Happiness (Megaforce Version)",
+        "artist": "Kid Cudi feat. Ratatat & MGMT",
+        "year": 2010,
+        "directors": [
+          "MEGAFORCE"
+        ],
+        "video": "https://www.youtube.com/watch?v=3Z_Ys3BO_4M",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが空間のつなぎと無重力の錯覚を評価した別バージョン。",
+        "proofLink": "https://www.promonews.tv/videos/2010/03/24/kid-cudi%E2%80%99s-pursuit-happiness-megaforce/4691",
+        "colors": [
+          "#101a20",
+          "#26373a",
+          "#525c5b",
+          "#868e7f",
+          "#c7d4c9"
+        ],
+        "frames": [
+          {
+            "file": "456-0-0.webp",
+            "caption": "ソファに横たわる男性が長いストローを口にくわえる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/kid-cudi.jpg?itok=0w6L7eli"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 457,
+    "edition": 7,
+    "title": "飛び降りた先で飛ぶことを覚える",
+    "group": "現実と空想",
+    "principle": "屋上の縁で見せた高さを、やがて空を移動するための余白として使う。#274が落ち続ける顔に寄るところを、飛行に変わる全身を見せる。",
+    "near": 274,
+    "works": [
+      {
+        "title": "Not Afraid",
+        "artist": "Eminem",
+        "year": 2010,
+        "directors": [
+          "Rich Lee"
+        ],
+        "video": "https://www.youtube.com/watch?v=j5-yKhDd64s",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが撮影監督Chris Probstの画づくりと飛行場面を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2010/06/10/eminem%E2%80%99s-not-afraid-rich-lee/5358",
+        "colors": [
+          "#131d1b",
+          "#39443c",
+          "#626d62",
+          "#7d8579",
+          "#a29b85"
+        ],
+        "frames": [
+          {
+            "file": "457-0-0.webp",
+            "caption": "川と高層ビルを背に、男性の横顔が影になる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Eminem1.jpg?itok=5iCG3efk"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 458,
+    "edition": 7,
+    "title": "屋上のラップに白い部屋のピアノで応える",
+    "group": "時間・編集",
+    "principle": "街の稜線が見える屋上と、白一色の室内のピアノを交互に置く。#99の隣り合う部屋より空間の質を離し、声が替わると景色も替わるようにする。",
+    "near": 99,
+    "works": [
+      {
+        "title": "Written in the Stars",
+        "artist": "Tinie Tempah feat. Eric Turner",
+        "year": 2010,
+        "directors": [
+          "Alex Herron"
+        ],
+        "video": "https://www.youtube.com/watch?v=YgFyi74DVjc",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsがニューヨークの高層街と白い部屋の対置に注目。",
+        "proofLink": "https://www.promonews.tv/videos/2010/08/19/tinie-tempah%E2%80%99s-written-stars-feat-eric-turner-alex-herron/6087",
+        "colors": [
+          "#45412d",
+          "#786c4f",
+          "#a49b7c",
+          "#cec3a5",
+          "#efe6e2"
+        ],
+        "frames": [
+          {
+            "file": "458-0-0.webp",
+            "caption": "男性が手前に突き出した指の隙間からこちらを見る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Tinietempahx3.jpg?itok=Vtd1rNTH"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 459,
+    "edition": 7,
+    "title": "ロボットの晴れ舞台から安全だけを取り去る",
+    "group": "役割・権力",
+    "principle": "祝賀の行進は明るいまま、機械が人を傷つける。#82では危険が秩序の隙間に見えたが、ここでは整列していた主役そのものが危険に変わる。",
+    "near": 82,
+    "works": [
+      {
+        "title": "Kill Your Co-Workers",
+        "artist": "Flying Lotus",
+        "year": 2010,
+        "directors": [
+          "Beeple"
+        ],
+        "video": "https://www.youtube.com/watch?v=UbkwELpUhmA",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsがCG造形を評価し、使用した3D素材の公開も紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2010/10/25/flying-lotus%E2%80%99s-kill-your-co-workers-beeple/6659",
+        "colors": [
+          "#5b484c",
+          "#718977",
+          "#acaf95",
+          "#dddebd",
+          "#fafcd6"
+        ],
+        "frames": [
+          {
+            "file": "459-0-0.webp",
+            "caption": "設計図のような背景で、角張ったロボットが両腕を上げる。",
+            "source": "https://i.ytimg.com/vi/UbkwELpUhmA/hq2.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 460,
+    "edition": 7,
+    "title": "街で聞いた当事者の体験を一晩の場面に組む",
+    "group": "群衆・仲間",
+    "principle": "地元で聞き取った出来事を役者の行動として再構成する。#277では住民の声が画面に残るが、ここでは声の主に代わって街角の振る舞いが残る。",
+    "near": 277,
+    "works": [
+      {
+        "title": "Jungle",
+        "artist": "Professor Green feat. Maverick Sabre",
+        "year": 2010,
+        "directors": [
+          "Henry Scholfield"
+        ],
+        "video": "https://www.youtube.com/watch?v=GLfEU5lelUM",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが暗い作風の変化を論じ、監督が住民への取材を解説。",
+        "proofLink": "https://www.promonews.tv/videos/2010/11/15/professor-green%E2%80%99s-jungle-henry-scholfield/6886",
+        "colors": [
+          "#0c1e1f",
+          "#242c2a",
+          "#3d4039",
+          "#716a60",
+          "#a89989"
+        ],
+        "frames": [
+          {
+            "file": "460-0-0.webp",
+            "caption": "薄暗い群衆の中で一人の男性が口を大きく開く。",
+            "source": "https://i.ytimg.com/vi/GLfEU5lelUM/hq3.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 461,
+    "edition": 7,
+    "title": "クラブの人混みを大きな画素にほどく",
+    "group": "鏡・窓・画面",
+    "principle": "実写の身体に四角いブロックが現れ、踊る人と画面の粒の境が曖昧になる。#317が人の顔を帯状に組み直すのに対し、こちらは人の形がほどける変化を見せる。",
+    "near": 317,
+    "works": [
+      {
+        "title": "The Time (Dirty Bit)",
+        "artist": "The Black Eyed Peas",
+        "year": 2010,
+        "directors": [
+          "Rich Lee"
+        ],
+        "video": "https://www.youtube.com/watch?v=JwQZQygg3Lk",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが画素化とアニメーション、実演を交ぜる手法を高く評価。",
+        "proofLink": "https://www.promonews.tv/videos/2010/12/13/black-eyed-peas%E2%80%99-time-rich-lee/7170",
+        "colors": [
+          "#28241b",
+          "#615040",
+          "#8e766c",
+          "#b6a0a0",
+          "#f0e9e7"
+        ],
+        "frames": [
+          {
+            "file": "461-0-0.webp",
+            "caption": "路地に立つ男性の顔が立体的な小さな升目に分かれる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/BEPsTheTime.jpg?itok=8z9AK62L"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 462,
+    "edition": 7,
+    "title": "改造人間の性能を昔のテレビの試験映像で示す",
+    "group": "鏡・窓・画面",
+    "principle": "特殊な身体を持つ主人公の運動能力を、一つずつ実演させる。#133がスターを選ぶための検査なら、こちらは既に選ばれた男の異常な能力を測る試験になる。",
+    "near": 133,
+    "works": [
+      {
+        "title": "Wonderman",
+        "artist": "Tinie Tempah feat. Ellie Goulding",
+        "year": 2011,
+        "directors": [
+          "Robert Hales"
+        ],
+        "video": "https://www.youtube.com/watch?v=v-FWDsXUCes",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが1970年代のテレビドラマを下敷きにした演出を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2011/01/31/tinie-tempah%E2%80%99s-wonderman-feat-ellie-goulding-robert-hales/7566",
+        "colors": [
+          "#332512",
+          "#5d4326",
+          "#7d6845",
+          "#918364",
+          "#a69979"
+        ],
+        "frames": [
+          {
+            "file": "462-0-0.webp",
+            "caption": "椅子に座った男性が拳を握り、自分の腕時計を見る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/tinietempah.jpg?itok=exOLoD4Q"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 463,
+    "edition": 7,
+    "title": "明るい隣人喜劇を窓の外から脅かす",
+    "group": "鏡・窓・画面",
+    "principle": "住宅街の恋を明るい調子で始めてから、家をのぞく人に気づかせる。#163のように二つの調子を同時に重ねず、見守る視線が怖くなる瞬間に切り替える。",
+    "near": 163,
+    "works": [
+      {
+        "title": "She",
+        "artist": "Tyler, The Creator feat. Frank Ocean",
+        "year": 2011,
+        "directors": [
+          "Wolf Haley"
+        ],
+        "video": "https://www.youtube.com/watch?v=mFNaFeIm4bU",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが喜劇とストーカーの恐怖を一作でつないだ自主監督作として紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2011/06/16/tyler-creators-she-feat-frank-ocean-tyler-creator-wolf-haley/8973",
+        "colors": [
+          "#322f20",
+          "#675f4b",
+          "#998673",
+          "#b7b0ac",
+          "#cfd3df"
+        ],
+        "frames": [
+          {
+            "file": "463-0-0.webp",
+            "caption": "住宅の前に停めたパトカーに二人の男性が寄りかかる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Tyler-The-Creator-Frank-Ocean-She-1-TheMaskedGorilla.com_.jpg?itok=F-WDByF0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 464,
+    "edition": 7,
+    "title": "器具を消して運動の負荷だけを残す",
+    "group": "身体・顔",
+    "principle": "空中を握る手と力む脚を見れば、見えない器具の形が浮かぶ。#125が残したのは衝突の傷だが、ここでは動き続ける人が毎秒負荷を描き直す。",
+    "near": 125,
+    "works": [
+      {
+        "title": "Boom Blast",
+        "artist": "Wiley",
+        "year": 2012,
+        "directors": [
+          "Us"
+        ],
+        "video": "https://www.youtube.com/watch?v=SGxBOqUTFIQ",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが監督ユニットUsによる器具のない運動風景の着想を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2012/01/11/wiley-boom-blast-us/11408",
+        "colors": [
+          "#774941",
+          "#2c72bd",
+          "#3e88d0",
+          "#4f9adb",
+          "#66aee4"
+        ],
+        "frames": [
+          {
+            "file": "464-0-0.webp",
+            "caption": "青い床の上で、赤い服の人物が膝を曲げて両拳を握る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/01_carlos1.gif?itok=wUg7Xq-5"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 465,
+    "edition": 7,
+    "title": "壁に描かれた線を人の奇妙な踊りの背景にする",
+    "group": "舞台・振付",
+    "principle": "白黒で撮った部屋の落書きの中に、独特の立ち姿の人たちを置く。#123が絵と顔の動きを近づける一方、こちらは動かない線に人間の関節が重なる。",
+    "near": 123,
+    "works": [
+      {
+        "title": "I Fink U Freeky",
+        "artist": "Die Antwoord",
+        "year": 2012,
+        "directors": [
+          "Roger Ballen",
+          "Ninja"
+        ],
+        "video": "https://www.youtube.com/watch?v=8Uee_mcxvrw",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsがRoger Ballenの白黒写真と壁画、振り付けの関係を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2012/02/14/die-antwoord-i-fink-u-freaky-roger-ballen-and-ninja/11858",
+        "colors": [
+          "#181a20",
+          "#31353a",
+          "#4d5156",
+          "#6b6f74",
+          "#909399"
+        ],
+        "frames": [
+          {
+            "file": "465-0-0.webp",
+            "caption": "白黒の壁に貼り付くように、人の姿といくつもの顔が並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Die-Antwoord-Fink-Freeky.jpg?itok=S5BYohZb"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 466,
+    "edition": 7,
+    "title": "暴動の記録に街への悪意を絵で割り込ませる",
+    "group": "時間・編集",
+    "principle": "街の衝突と本人の姿をつなぎ、その上に描いたアニメーションが視線を誘導する。#277の記録を結ぶ声と違い、絵に風刺の役割を担わせる。",
+    "near": 277,
+    "works": [
+      {
+        "title": "Ill Manors",
+        "artist": "Plan B",
+        "year": 2012,
+        "directors": [
+          "Yann Demange"
+        ],
+        "video": "https://www.youtube.com/watch?v=s8GvLKTsTuI",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsがTat Radcliffeの撮影とVictoria Kitchinghamのアニメーションを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2012/03/13/plan-b-ill-manors-yann-demange/12215",
+        "colors": [
+          "#842116",
+          "#a63424",
+          "#c85440",
+          "#e5876c",
+          "#f6e1c2"
+        ],
+        "frames": [
+          {
+            "file": "466-0-0.webp",
+            "caption": "赤い煙の中で、自転車にまたがる人物が発炎筒を掲げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/PLAN_B_002.jpg?itok=fHa7H1KL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 467,
+    "edition": 7,
+    "title": "抱き合う二人と猛牛を別々の空間に置く",
+    "group": "現実と空想",
+    "principle": "二人の手は相手に届くのに、猛牛は切り返しの先にしかいない。#107のように実際の距離を測らず、抱擁がはらむ力を別の動物の輪郭で示す。",
+    "near": 107,
+    "works": [
+      {
+        "title": "Take Care",
+        "artist": "Drake feat. Rihanna",
+        "year": 2012,
+        "directors": [
+          "Yoann Lemoine"
+        ],
+        "video": "https://www.youtube.com/watch?v=-zzP29emgpg",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが白い空間を使った簡潔で優雅な仕立てを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2012/04/11/drake-ft-rihanna-take-care-yoann-lemoine/12637",
+        "colors": [
+          "#12171a",
+          "#292f32",
+          "#42484b",
+          "#555d5f",
+          "#6c7373"
+        ],
+        "frames": [
+          {
+            "file": "467-0-0.webp",
+            "caption": "モノクロの画面で、男女が目を閉じて額を寄せ合う。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/drake.jpg?itok=N9AUByCM"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 468,
+    "edition": 7,
+    "title": "壁の前の人を休ませて背後の絵だけを急がせる",
+    "group": "時間・編集",
+    "principle": "もたれた演者の背後で壁画の制作が時間を縮めて進む。#116が身振りに線を合わせるのと逆に、人と絵の作業速度を引き離す。",
+    "near": 116,
+    "works": [
+      {
+        "title": "Zero Dark Thirty",
+        "artist": "Aesop Rock",
+        "year": 2012,
+        "directors": [
+          "Isaac Ravishankara"
+        ],
+        "video": "https://www.youtube.com/watch?v=Dbd4h1kaFlY",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが壁画の制作をコマ撮りで凝縮した効果を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2012/05/04/aesop-rock-zero-dark-thirty-isaac-ravishankara/12942",
+        "colors": [
+          "#1d1a12",
+          "#4c412f",
+          "#807258",
+          "#b9ad96",
+          "#e7e1d8"
+        ],
+        "frames": [
+          {
+            "file": "468-0-0.webp",
+            "caption": "壁際に座る男性が、割れた窓から差す光を見上げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Aesop-Rock-Zero-Dark-Thirty-by-Isaac-Ravishankara.jpg?itok=b8_Yi_hG"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 469,
+    "edition": 7,
+    "title": "妹の交際をめぐる口論を車の曲芸に発展させる",
+    "group": "乗り物・移動",
+    "principle": "兄妹を演じる二人のいさかいを、大がかりな車の動きにまで膨らませる。#195の静止した主役の対比から、家族間の苛立ちを増幅する運転へ移す。",
+    "near": 195,
+    "works": [
+      {
+        "title": "Baby’s on Fire",
+        "artist": "Die Antwoord",
+        "year": 2012,
+        "directors": [
+          "Ninja",
+          "Terence Neale"
+        ],
+        "video": "https://www.youtube.com/watch?v=HcXNPI-IPPM",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが二人の人物造形と車のスタントを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2012/06/07/die-antwoord-babys-fire-ninja-and-terence-neale/13416",
+        "colors": [
+          "#4b3f39",
+          "#6d5f58",
+          "#4a6e85",
+          "#8b7c7b",
+          "#99979e"
+        ],
+        "frames": [
+          {
+            "file": "469-0-0.webp",
+            "caption": "虹とハートの壁画の前にピンクのシャツの女性が立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Die-Antwoord-Babys-On-Fire.jpg?itok=WfITGO1O"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 470,
+    "edition": 7,
+    "title": "逃走車の中にだけ知られていない危機を置く",
+    "group": "乗り物・移動",
+    "principle": "追っ手を食い止める人と車にいる人を分け、逃げ切れるかの予想を同乗者の容体で変える。#203の車体に代わり、座った人が危険を隠す。",
+    "near": 203,
+    "works": [
+      {
+        "title": "Watchtower",
+        "artist": "Devlin feat. Ed Sheeran",
+        "year": 2012,
+        "directors": [
+          "Corin Hardy"
+        ],
+        "video": "https://www.youtube.com/watch?v=tfAIgkd8Yjo",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが切迫したドラマを評価し、監督に着想を取材。",
+        "proofLink": "https://www.promonews.tv/videos/2012/07/10/devlin-ft-ed-sheeran-watchtower-corin-hardy/13947",
+        "colors": [
+          "#242622",
+          "#324752",
+          "#6f6966",
+          "#919998",
+          "#c2c7c0"
+        ],
+        "frames": [
+          {
+            "file": "470-0-0.webp",
+            "caption": "車内の窓際で、赤毛の男性が前を見つめる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Devlin-ft.-Ed-Sheeran-Watchtower-by-Corin-Hardy2.jpg?itok=BYzdWG6o"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 471,
+    "edition": 7,
+    "title": "歌う俳優に同じ役を演じた映画を差し戻す",
+    "group": "鏡・窓・画面",
+    "principle": "新たに撮った演技と長編映画の場面を往復して、一人の人物の生い立ちをたどる。#186の面談室の窓に対し、二つの作品の中で同じ役を担う身体が過去への入口になる。",
+    "near": 186,
+    "works": [
+      {
+        "title": "Deepest Shame",
+        "artist": "Plan B",
+        "year": 2012,
+        "directors": [
+          "Paul Caslin"
+        ],
+        "video": "https://www.youtube.com/watch?v=ke7LGK3UhxA",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが物語の繊細な扱いと劇映画の場面の組み込みを紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2012/08/09/plan-b-deepest-shame-paul-caslin/14390",
+        "colors": [
+          "#0d1616",
+          "#232e36",
+          "#33546e",
+          "#3e83be",
+          "#8babd9"
+        ],
+        "frames": [
+          {
+            "file": "471-0-0.webp",
+            "caption": "青暗い部屋で、男性が壁に片手をついて頭を垂れる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Plan-B-Deepest-Shame-by-Paul-Caslin.jpg?itok=CoIGYuGm"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 472,
+    "edition": 7,
+    "title": "誕生会を歩き続けないと全貌がわからない家にする",
+    "group": "部屋・建築",
+    "principle": "一度に説明せず、長い移動撮影で人間のケーキや同じ顔の集団に順番に出会わせる。#181の主役の独白に代わり、招待客を巡る順番で会の異様さが増す。",
+    "near": 181,
+    "works": [
+      {
+        "title": "Birthday Song",
+        "artist": "2 Chainz feat. Kanye West",
+        "year": 2012,
+        "directors": [
+          "Andreas Nilsson"
+        ],
+        "video": "https://www.youtube.com/watch?v=Y34jC4I1m70",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが速いカット割りを避けた長い移動撮影に注目。",
+        "proofLink": "https://www.promonews.tv/videos/2012/09/11/2-chainz-ft-kanye-west-birthday-song-andreas-nilsson/14794",
+        "colors": [
+          "#1c1d1d",
+          "#563f20",
+          "#89693f",
+          "#b7996c",
+          "#d7bd95"
+        ],
+        "frames": [
+          {
+            "file": "472-0-0.webp",
+            "caption": "風船がのぞく戸口の前で、金の鎖を下げた男性が指をさす。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/2-Chainz-ft-Kanye-West-Birthday-Song-by-Andreas-Nilsson.jpg?itok=VyxhbQpM"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 473,
+    "edition": 7,
+    "title": "街を食べる機械を同じ部品の連鎖で育てる",
+    "group": "作り物・変身",
+    "principle": "小さなロボットの世界で、別の機械が周囲をのみ込んで巨大になる。#272では人々が造形に参加するが、ここでは一方的な吸収が形を大きくする。",
+    "near": 272,
+    "works": [
+      {
+        "title": "Putty Boy Strut",
+        "artist": "Flying Lotus",
+        "year": 2012,
+        "directors": [
+          "Cyriak"
+        ],
+        "video": "https://www.youtube.com/watch?v=SuQGfk9Gmgo",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsがCyriakとSarah Brownの機械世界の造形と結末を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2012/09/20/flying-lotus-putty-boy-strut-cyriak/14946",
+        "colors": [
+          "#553e16",
+          "#987028",
+          "#7e958a",
+          "#bbc3b5",
+          "#efe6d5"
+        ],
+        "frames": [
+          {
+            "file": "473-0-0.webp",
+            "caption": "黄色い線が絡む地面を、関節のある機械が進む。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/FlyLo-Putty_Boy_Strut_still1.jpg?itok=6r_Nrlre"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 474,
+    "edition": 7,
+    "title": "団地を包む火を語り手の服にまで移す",
+    "group": "衣装・扮装",
+    "principle": "物や建物に燃え移る火が、語っていた本人にも及ぶ。#248の顔の脇で未来を予告する炎に対し、今ここで危険に巻き込まれる身体を見せる。",
+    "near": 248,
+    "works": [
+      {
+        "title": "Playing With Fire",
+        "artist": "Plan B feat. Labrinth",
+        "year": 2012,
+        "directors": [
+          "Paul Fraser"
+        ],
+        "video": "https://www.youtube.com/watch?v=e6Xe3CMzMIw",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsがロンドンの公営住宅で撮った映画的な演出を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2012/11/26/plan-b-ft-labrinth-playing-fire-paul-fraser/15887",
+        "colors": [
+          "#151013",
+          "#3b3833",
+          "#5f5d5d",
+          "#8d969c",
+          "#bec9c9"
+        ],
+        "frames": [
+          {
+            "file": "474-0-0.webp",
+            "caption": "コンクリートの高架下で、黒い服の男性がこちらを向く。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Plan-B-ft-Labrinth-Playing-With-Fire-by-Paul-Fraser.jpg?itok=d1SG_Bql"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 475,
+    "edition": 7,
+    "title": "部屋の持ち物を集めて失った腕を組み立てる",
+    "group": "小道具・食べ物",
+    "principle": "持ち主の生活を示す品々を宙に集め、手や関節の働きを一つずつ与える。#140で膨らむ腕と違い、触れるはずだった物が腕の代わりになる。",
+    "near": 140,
+    "works": [
+      {
+        "title": "Tiny Tortures",
+        "artist": "Flying Lotus",
+        "year": 2012,
+        "directors": [
+          "David Lewandowski"
+        ],
+        "video": "https://www.youtube.com/watch?v=TRNGpATRCrI",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsがDavid Lewandowskiの視覚効果を高く評価し、制作資料を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2012/11/30/flying-lotus-tiny-tortures-david-lewandowski/15976",
+        "colors": [
+          "#040f11",
+          "#0b1416",
+          "#151d1f",
+          "#222c2f",
+          "#3e494e"
+        ],
+        "frames": [
+          {
+            "file": "475-0-0.webp",
+            "caption": "薄暗い中、男性が金属の部品がのぞく腕を見下ろす。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/flylo-thumb6.jpg?itok=Cxx8k7cK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 476,
+    "edition": 7,
+    "title": "海底の飾りの中に平たい顔を何枚も泳がせる",
+    "group": "身体・顔",
+    "principle": "顔を実写のまま切り抜き、海の絵の手前に何枚も並べる。#245が身振りを描き直すのに対し、肌の質感だけが水中で浮く。",
+    "near": 245,
+    "works": [
+      {
+        "title": "Atlantis",
+        "artist": "Azealia Banks",
+        "year": 2012,
+        "directors": [
+          "Fafi"
+        ],
+        "video": "https://www.youtube.com/watch?v=yj-xBpQ0CI0",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsがMachine Molleの二次元の合成と発想の豊かさを称賛。",
+        "proofLink": "https://www.promonews.tv/videos/2012/12/12/azealia-banks-atlantis-fafi/16082",
+        "colors": [
+          "#423630",
+          "#c63d7f",
+          "#8e756d",
+          "#79b2c7",
+          "#d0b7c5"
+        ],
+        "frames": [
+          {
+            "file": "476-0-0.webp",
+            "caption": "渦巻く色の中心に円があり、左右に同じ女性の顔が並ぶ。",
+            "source": "https://i.ytimg.com/vi/yj-xBpQ0CI0/hq3.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 477,
+    "edition": 7,
+    "title": "低音を布教する二人組を玄関先に立たせる",
+    "group": "役割・権力",
+    "principle": "白いスーツの説教師と助手が街を回り、低音のありがたさを説く。#293では音を聞いた近隣住民がやって来るが、こちらは音の主から住民を訪ねる。",
+    "near": 293,
+    "works": [
+      {
+        "title": "Bassline Junkie",
+        "artist": "Dizzee Rascal",
+        "year": 2012,
+        "directors": [
+          "MEGAFORCE"
+        ],
+        "video": "https://www.youtube.com/watch?v=D1gl46hh3sQ",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが説教師という配役と相棒の演技を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2013/01/07/dizzee-rascal-bassline-junkie-megaforce/16273",
+        "colors": [
+          "#241b1b",
+          "#443838",
+          "#6b6263",
+          "#a0a7ab",
+          "#cdd5d4"
+        ],
+        "frames": [
+          {
+            "file": "477-0-0.webp",
+            "caption": "車の後部座席で、二人が写真と箱を広げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/135392_1.jpg?itok=_sEaDVeC"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 478,
+    "edition": 7,
+    "title": "船を水に下ろさず道路で船上パーティーを開く",
+    "group": "乗り物・移動",
+    "principle": "マイアミの路上をボートが進み、乗客は甲板の上でくつろぐ。#233で車を見物席にした発想を進め、海のない場所で海上の遊びを成立させる。",
+    "near": 233,
+    "works": [
+      {
+        "title": "I’m Different",
+        "artist": "2 Chainz",
+        "year": 2012,
+        "directors": [
+          "Elisha Smith-Leverock"
+        ],
+        "video": "https://www.youtube.com/watch?v=e2QKlmMT8II",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが定番の反転を評価し、公開から約2週間で650万再生と報道。",
+        "proofLink": "https://www.promonews.tv/videos/2013/01/31/2-chainz-im-different-directors-cut-elisha-smith-leverock/16655",
+        "colors": [
+          "#2c3422",
+          "#7c795b",
+          "#b2ac95",
+          "#d3d2c8",
+          "#e7e7e9"
+        ],
+        "frames": [
+          {
+            "file": "478-0-0.webp",
+            "caption": "白い船の座席に、柄物の服を着た男性が寝そべる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/2-Chainz-Im-Different-Directors-Cut-by-Elisha-Smith-Leverock.jpg?itok=xRdblYxC"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 479,
+    "edition": 7,
+    "title": "砂漠を歩き出した靴から車の鍵へ焦点を移す",
+    "group": "カメラ・視点",
+    "principle": "長い道を徒歩で進む姿を先に置き、ダンスを車の鍵を奪う機会に変える。#291では歩数が決闘までの時間を測るが、ここでは足から車への乗り換えが上昇の目印になる。",
+    "near": 291,
+    "works": [
+      {
+        "title": "Work",
+        "artist": "Iggy Azalea",
+        "year": 2013,
+        "directors": [
+          "Jonas & François"
+        ],
+        "video": "https://www.youtube.com/watch?v=_zR6ROjoOX0",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが田舎から都市への旅をダンスでつなぐ構成を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2013/03/15/iggy-azalea-work-jonas-and-fran%C3%A7ois/17336",
+        "colors": [
+          "#16072e",
+          "#3a274a",
+          "#634c68",
+          "#9a8990",
+          "#cdced0"
+        ],
+        "frames": [
+          {
+            "file": "479-0-0.webp",
+            "caption": "紫の光が差すトラックの正面で、白い衣装の女性が踊る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_list/public/Iggy-Azalea-Work-by-Jonas-and-Fran%C3%A7ois.jpg?itok=iknRJNJ3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 480,
+    "edition": 7,
+    "title": "夫婦の片方だけに人形の無反応を残す",
+    "group": "作り物・変身",
+    "principle": "玩具の家で人形顔の夫が表情をゆがめて妻を追いかける。#78では本人らしさを残すが、ここでは同じ材質の二人に表情の差をつけて孤独を作る。",
+    "near": 78,
+    "works": [
+      {
+        "title": "IFHY / Jamba",
+        "artist": "Tyler, The Creator",
+        "year": 2013,
+        "directors": [
+          "Wolf Haley"
+        ],
+        "video": "https://www.youtube.com/watch?v=3lDqMx4rmFU",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが人形の特殊メイクによる自己嫌悪の表現と黒い笑いを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2013/04/11/tyler-creator-%E2%80%98ifhyjamba%E2%80%99-wolf-haley/17784",
+        "colors": [
+          "#832243",
+          "#4c8298",
+          "#959671",
+          "#a9b397",
+          "#b6cdb2"
+        ],
+        "frames": [
+          {
+            "file": "480-0-0.webp",
+            "caption": "ソファに座る男性の顔に、木目のような筋が走る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Tyler-The-Creator-IFHYJamba-by-Wolf-Haley.jpg?itok=vpDDaZg8"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 481,
+    "edition": 7,
+    "title": "両目を口に変えて一つの顔に三度叫ばせる",
+    "group": "身体・顔",
+    "principle": "目の位置に小さな口を一つずつ合成する。#97では明暗で目と口を強調するが、ここでは相手を見返すはずの場所まで声を上げる。",
+    "near": 97,
+    "works": [
+      {
+        "title": "Yung Rapunxel",
+        "artist": "Azealia Banks",
+        "year": 2013,
+        "directors": [
+          "Jam Sutton"
+        ],
+        "video": "https://www.youtube.com/watch?v=iFe-sfJeh2E",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsがJam Suttonの口の合成と怪物のような肖像を絶賛。",
+        "proofLink": "https://www.promonews.tv/videos/2013/04/19/azealia-banks-%E2%80%98yung-rapunxel%E2%80%99-jam-sutton/18029",
+        "colors": [
+          "#1b1a1c",
+          "#3a2e47",
+          "#4a395d",
+          "#616062",
+          "#8b8a8c"
+        ],
+        "frames": [
+          {
+            "file": "481-0-0.webp",
+            "caption": "紫の背景にモノクロの顔が浮かび、両目が口に変わる。",
+            "source": "https://i.ytimg.com/vi/iFe-sfJeh2E/hq1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 482,
+    "edition": 7,
+    "title": "象上の一人と祝宴の群舞を色の勢いでつなぐ",
+    "group": "光・色",
+    "principle": "ムンバイの路上で象に乗る姿と、着飾った踊り手たちに囲まれる姿を刻んでつなぐ。#299の並列から、主役の高さも人数も急変する踊りに移す。",
+    "near": 299,
+    "works": [
+      {
+        "title": "Bounce",
+        "artist": "Iggy Azalea",
+        "year": 2013,
+        "directors": [
+          "BRTHR"
+        ],
+        "video": "https://www.youtube.com/watch?v=cI1A405jBqg",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsがムンバイで撮影した映像の色彩と編集を高く評価。",
+        "proofLink": "https://www.promonews.tv/videos/2013/05/08/iggy-azalea-%E2%80%98bounce%E2%80%99-brthr/18552",
+        "colors": [
+          "#a6242a",
+          "#b04b42",
+          "#b97f67",
+          "#d2b39f",
+          "#eddcd8"
+        ],
+        "frames": [
+          {
+            "file": "482-0-0.webp",
+            "caption": "赤い布をまとった女性が、踊り手の前で両腕を広げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Iggy-Azalea-Bounce-by-BRTHR.jpg?itok=SLqtpVTV"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 483,
+    "edition": 7,
+    "title": "古代の王女に街角でアヌビスを探させる",
+    "group": "現実と空想",
+    "principle": "古いセル画を思わせる絵で、孤独なエジプトの王女の相手を現代の街に置く。#170の服装に代わり、神話を動かす出会い自体が地元で起こる。",
+    "near": 170,
+    "works": [
+      {
+        "title": "Come Here",
+        "artist": "Talib Kweli feat. Miguel",
+        "year": 2013,
+        "directors": [
+          "Galen Pehrson"
+        ],
+        "video": "https://www.youtube.com/watch?v=BF2QAuhVnXU",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsがGalen Pehrson独自のレトロなアニメーションを紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2013/06/10/talib-kweli-ft-miguel-%E2%80%98come-here%E2%80%99-galen-pehrson/19440",
+        "colors": [
+          "#251e18",
+          "#454c4c",
+          "#696b70",
+          "#0ca8b5",
+          "#67d66c"
+        ],
+        "frames": [
+          {
+            "file": "483-0-0.webp",
+            "caption": "緑の光の間で、水色の服を着た人物画が頰杖をつく。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Talib-Kweli-ft.-Miguel-Come-Here-by-Galen-Pehrson.jpg?itok=T2Ixk91J"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 484,
+    "edition": 7,
+    "title": "一本の旗を六カ国に渡して故郷の塔へ届ける",
+    "group": "小道具・食べ物",
+    "principle": "海から空へ場所が飛んでも大きな旗を追わせ、シアトルの塔で旅を終える。#229の腕の波と違い、同じ旗が旅の長さと帰着点を示す。",
+    "near": 229,
+    "works": [
+      {
+        "title": "Can’t Hold Us",
+        "artist": "Macklemore & Ryan Lewis feat. Ray Dalton",
+        "year": 2013,
+        "directors": [
+          "Jon Jon Augustavo",
+          "Jason Koenig",
+          "Ryan Lewis"
+        ],
+        "video": "https://www.youtube.com/watch?v=2zNSgSzhBfM",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが6カ国での制作を取材し、スケールの拡大と反響を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2013/06/14/macklemore-ryan-lewis-cant-hold-us-ft-ray-dalton-jon-jon-augustavo-jason-koenig/19594",
+        "colors": [
+          "#201d29",
+          "#675b56",
+          "#9e9999",
+          "#cbd9ee",
+          "#ede2d3"
+        ],
+        "frames": [
+          {
+            "file": "484-0-0.webp",
+            "caption": "住宅街で、白黒の旗の下に人々が集まる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/macklemore-main.jpg?itok=5EUkh2rC"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 485,
+    "edition": 7,
+    "title": "一人のラッパー役に似ても似つかない人を応募させる",
+    "group": "役割・権力",
+    "principle": "同じ役のオーディションを次々に見せ、応募者の身ぶりを比べさせる。#92では顔を借りる本人が軸だが、ここでは似せようとする各人の癖が残る。",
+    "near": 92,
+    "works": [
+      {
+        "title": "No Bueno",
+        "artist": "Angel Haze",
+        "year": 2013,
+        "directors": [
+          "Frank Borin"
+        ],
+        "video": "https://www.youtube.com/watch?v=leM5gEV0tOM",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが対照的な配役と応募者の演技を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2013/06/17/angel-haze-no-bueno-frank-borin/19647",
+        "colors": [
+          "#271e1e",
+          "#5d4947",
+          "#857773",
+          "#a3a09f",
+          "#ca9c8f"
+        ],
+        "frames": [
+          {
+            "file": "485-0-0.webp",
+            "caption": "三人が灰色の背景に並び、中央の人物が両手で顎を囲む。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Angel%20Haze%20%27No%20Bueno%27%20by%20Frank%20Borin.jpg?itok=VJYYS4M5"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 486,
+    "edition": 7,
+    "title": "分割した共演者の画面を立方体の一列ごとに回す",
+    "group": "鏡・窓・画面",
+    "principle": "別々の演奏をルービックキューブの面に貼り、一列をひねって隣の演者を替える。#102の境界線と違い、誰と誰が並ぶかを手で組み直せる。",
+    "near": 102,
+    "works": [
+      {
+        "title": "Get Away",
+        "artist": "De La Soul feat. The Spirit of Wu Tang",
+        "year": 2013,
+        "directors": [
+          "Lenny Bass",
+          "Kris Merc"
+        ],
+        "video": "https://www.youtube.com/watch?v=ZorwKAwqPnE",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが立方体を使った画面分割の効果とグラフィックを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2013/07/16/de-la-soul-ft-spirit-wu-get-away-lenny-bass-kris-merc/20312",
+        "colors": [
+          "#2d271e",
+          "#5c5242",
+          "#9b8e68",
+          "#c2bfb2",
+          "#e5e3df"
+        ],
+        "frames": [
+          {
+            "file": "486-0-0.webp",
+            "caption": "分割したモノクロの画面を黄色い火花が横切る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/De%20La%20Soul%20ft%20The%20Spirit%20Of%20The%20Wu%20%27Get%20Away%27%20by%20Lenny%20Bass%20%26%20Kris%20Merc.jpg?itok=xMelHRk9"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 487,
+    "edition": 7,
+    "title": "住宅街を一本の探照灯で海底のように調べる",
+    "group": "光・色",
+    "principle": "ゆっくり滑る視線の先で、家や人の一部だけが光の円に入る。#267のように夜全体を見比べず、円を抜けたものがすぐ闇に戻る不安を残す。",
+    "near": 267,
+    "works": [
+      {
+        "title": "Hive",
+        "artist": "Earl Sweatshirt feat. Vince Staples & Casey Veggies",
+        "year": 2013,
+        "directors": [
+          "Hiro Murai"
+        ],
+        "video": "https://www.youtube.com/watch?v=0FcDXL5Aw0o",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsがHiro Muraiの撮影速度と照明を深海の探索に例えて詳評。",
+        "proofLink": "https://www.promonews.tv/videos/2013/07/24/earl-sweatshirt-hive-hiro-murai/20476",
+        "colors": [
+          "#14120b",
+          "#252312",
+          "#343219",
+          "#403e22",
+          "#4a4a32"
+        ],
+        "frames": [
+          {
+            "file": "487-0-0.webp",
+            "caption": "椅子に座る男性を挟んで、黒い覆面の二人が立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Earl%20Sweatshirt%20-%20Hive%20-%20by%20Hiro%20Murai%2002.jpg?itok=vfJgJBhh"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 488,
+    "edition": 7,
+    "title": "黒い身体が壊れる速度を観客の指に預ける",
+    "group": "身体・顔",
+    "principle": "暗闇の中で立体の身体が変形し、公開当時の操作版では再生速度を変えられた。#142の反射で輪郭を読む行為から、その崩れ方を操る行為へ進む。",
+    "near": 142,
+    "works": [
+      {
+        "title": "Black Skinhead",
+        "artist": "Kanye West",
+        "year": 2013,
+        "directors": [
+          "Nick Knight"
+        ],
+        "video": "https://www.youtube.com/watch?v=q604eed4ad0",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsがNick KnightのCG造形と当時の速度変更機能を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2013/07/26/kanye-west-blkkk-skkkn-head-nick-knight/20571",
+        "colors": [
+          "#1d1d1d",
+          "#393939",
+          "#5a5a5a",
+          "#888888",
+          "#cfcfcf"
+        ],
+        "frames": [
+          {
+            "file": "488-0-0.webp",
+            "caption": "白い光が斜めに走る中、黒い人影が両腕を広げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Kanye%20BLKKK5122.jpg?itok=DI6y3t16"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 489,
+    "edition": 7,
+    "title": "宮廷の礼儀作法を短い反復から抜け出せなくする",
+    "group": "時間・編集",
+    "principle": "かつらをかぶった廷臣や王の仰々しい動きを短く巻き戻して繰り返す。#167が表情の一部を残すのに対し、格式ある所作全体を小刻みな冗談に変える。",
+    "near": 167,
+    "works": [
+      {
+        "title": "I Don't Need A Reason",
+        "artist": "Dizzee Rascal",
+        "year": 2013,
+        "directors": [
+          "Émile Sornin"
+        ],
+        "video": "https://www.youtube.com/watch?v=AlzgDVLtU6g",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが時代衣装の作り込みとGIF風のループの併用を称賛。",
+        "proofLink": "https://www.promonews.tv/videos/2013/09/06/dizzee-rascal-i-dont-need-reason-%C3%A9mile-sornin/21502",
+        "colors": [
+          "#443229",
+          "#69564d",
+          "#8d7e7b",
+          "#aea3a3",
+          "#d3c9cc"
+        ],
+        "frames": [
+          {
+            "file": "489-0-0.webp",
+            "caption": "白いかつらと宮廷衣装の集団に赤い服の男性が混じる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_list/public/Dizzee%20Rascal%20%27I%20Don%27t%20Need%20A%20Reason%27%20by%20%C3%89mile%20Sornin.jpg?itok=KRMz0_2b"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 490,
+    "edition": 7,
+    "title": "ラジカセを壁まで拡大して手前の顔と競わせる",
+    "group": "小道具・食べ物",
+    "principle": "巨大なスピーカーの丸い面を背にして、魚眼レンズに向けて顔を寄せる。#234の星柄に代わり、音を出す装置そのものが顔の大きさを測る。",
+    "near": 234,
+    "works": [
+      {
+        "title": "Berzerk",
+        "artist": "Eminem",
+        "year": 2013,
+        "directors": [
+          "Syndrome"
+        ],
+        "video": "https://www.youtube.com/watch?v=ab9176Srb5Y",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが巨大ラジカセと魚眼撮影を軸にした演出を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2013/09/16/eminem-berzerk-syndrome/21735",
+        "colors": [
+          "#272224",
+          "#60575d",
+          "#9a8f8b",
+          "#c0bab7",
+          "#e3e0dd"
+        ],
+        "frames": [
+          {
+            "file": "490-0-0.webp",
+            "caption": "巨大なラジカセの前で、腕組みした二人が背中を合わせる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Eminem%20%27Berzerk%27%20by%20Syndrome3.jpg?itok=1Yb6Fq5n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 491,
+    "edition": 7,
+    "title": "ショーガールの見せ場を車の炎で締める",
+    "group": "舞台・振付",
+    "principle": "ラスベガスの舞台衣装と振り付けの延長に、車に火を放つ動作を置く。#151で壊すことが遊びになるのに対し、燃え上がる車が舞台の最後の照明になる。",
+    "near": 151,
+    "works": [
+      {
+        "title": "Change Your Life",
+        "artist": "Iggy Azalea feat. T.I.",
+        "year": 2013,
+        "directors": [
+          "Jonas & François"
+        ],
+        "video": "https://www.youtube.com/watch?v=rre0sFHlfBc",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが映画『ショーガール』を引いた映像美を高く評価。",
+        "proofLink": "https://www.promonews.tv/videos/2013/09/17/iggy-azalea-ft-ti-change-your-life-jonas-francois/21767",
+        "colors": [
+          "#3a291b",
+          "#624a33",
+          "#7d654c",
+          "#927e68",
+          "#ab9e8f"
+        ],
+        "frames": [
+          {
+            "file": "491-0-0.webp",
+            "caption": "女性のポスターを横切って何本もの亀裂が走る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Iggy%20Azalea%20ft%20TI%20%27Change%20Your%20Life%27%20by%20Jonas%20%26%20Francois.jpg?itok=lOBQjZfR"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 492,
+    "edition": 7,
+    "title": "顔をゴムのように引き伸ばしてから線を書き殴る",
+    "group": "身体・顔",
+    "principle": "実写の顔を縦横に変形させ、輪郭に手描きの線を重ねる。#116で筆跡が追う身振りに加え、描かれる側の顔も線と一緒に乱れる。",
+    "near": 116,
+    "works": [
+      {
+        "title": "ODB",
+        "artist": "Danny Brown",
+        "year": 2013,
+        "directors": [
+          "RUFFMERCY"
+        ],
+        "video": "https://www.youtube.com/watch?v=h0boHcBFSR0",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsがサンプルの密度と画面の歪みが呼応する点を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2013/10/03/danny-brown-odb-ruffmercy/22077",
+        "colors": [
+          "#031310",
+          "#0a231f",
+          "#0c5435",
+          "#158c4e",
+          "#29c162"
+        ],
+        "frames": [
+          {
+            "file": "492-0-0.webp",
+            "caption": "緑に染まった顔が大きく口を開き、歯が黄色く光る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Danny%20Brown%20%27ODB%27%20by%20Ruffmercy2.jpg?itok=pezaxwFl"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 493,
+    "edition": 7,
+    "title": "曲の出番を冒頭三分の一だけ犯罪劇に譲る",
+    "group": "時間・編集",
+    "principle": "仲間の祝杯と誘拐を先に見せ、救出に向かう段階まで曲を待たせる。#120が冒頭の期待で終わるのに対し、前置きの長さが後半の歌に具体的な相手を与える。",
+    "near": 120,
+    "works": [
+      {
+        "title": "Hold On, We're Going Home",
+        "artist": "Drake feat. Majid Jordan",
+        "year": 2013,
+        "directors": [
+          "Bill Pope"
+        ],
+        "video": "https://www.youtube.com/watch?v=GxgqpCdOKak",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsがBill Popeの長い導入と誇張を徹底した演技を詳評。",
+        "proofLink": "https://www.promonews.tv/videos/2013/10/10/drake-hold-were-going-home-bill-pope/22205",
+        "colors": [
+          "#14181e",
+          "#292f3c",
+          "#454f63",
+          "#617591",
+          "#9ea9bf"
+        ],
+        "frames": [
+          {
+            "file": "493-0-0.webp",
+            "caption": "白い上着の男性が電話を耳に当て、隣の男性が横を見る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Drake%20-%20Hold%20On%2C%20Were%20Going%20Home%2001.jpg?itok=eenD_jy6"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 494,
+    "edition": 7,
+    "title": "夏を過ごした街で息子の声をスーツ姿の父に託す",
+    "group": "家族・記憶",
+    "principle": "メンフィスの街で実父が息子のラップに口を合わせて歩く。#240で家族が見守った歌を、ここでは一世代前の身体に演じてもらう。",
+    "near": 240,
+    "works": [
+      {
+        "title": "Worst Behavior",
+        "artist": "Drake",
+        "year": 2013,
+        "directors": [
+          "Director X",
+          "Drake"
+        ],
+        "video": "https://www.youtube.com/watch?v=CccnAvfLPvE",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが父Dennis Grahamの衣装と口の演技を短編の見せ場として紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2013/11/25/drake-worst-behaviour-director-x/23003",
+        "colors": [
+          "#313b36",
+          "#515851",
+          "#867a73",
+          "#af9990",
+          "#e5d4bf"
+        ],
+        "frames": [
+          {
+            "file": "494-0-0.webp",
+            "caption": "ピンクのスーツに帽子と眼鏡を合わせた男性がこちらを指す。",
+            "source": "https://i.ytimg.com/vi/CccnAvfLPvE/hq1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 495,
+    "edition": 7,
+    "title": "早口の語り手をテレビの中で故障する司会者にする",
+    "group": "鏡・窓・画面",
+    "principle": "機器につながれた身体と古いテレビの中の人工的な顔を高速で往復する。#239で出演回数を増やした画面が、ここでは人の処理速度の限界を示す。",
+    "near": 239,
+    "works": [
+      {
+        "title": "Rap God",
+        "artist": "Eminem",
+        "year": 2013,
+        "directors": [
+          "Rich Lee"
+        ],
+        "video": "https://www.youtube.com/watch?v=XbGs_qK2PQA",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsがMax Headroomを引いた造形とラップに追随する高速編集を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2013/12/03/eminem-rap-god-rich-lee/23145",
+        "colors": [
+          "#08131a",
+          "#172831",
+          "#383b42",
+          "#53636b",
+          "#878e8f"
+        ],
+        "frames": [
+          {
+            "file": "495-0-0.webp",
+            "caption": "積み上げたテレビの中央に、スーツ姿の男性が映る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Eminem%20%27Rap%20God%27%20by%20Rich%20Lee.jpg?itok=bF-sdeob"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 496,
+    "edition": 7,
+    "title": "脇役の通学服にまで一九九〇年代の映画を着せる",
+    "group": "衣装・扮装",
+    "principle": "黄色い格子柄の主役から校内ですれ違う生徒まで、映画『クルーレス』の服装の規則を通す。#124の均一な制服に対し、全員の違う装いが同じ時代を指す。",
+    "near": 124,
+    "works": [
+      {
+        "title": "Fancy",
+        "artist": "Iggy Azalea feat. Charli XCX",
+        "year": 2014,
+        "directors": [
+          "Director X"
+        ],
+        "video": "https://www.youtube.com/watch?v=O-zpOMYRi0w",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが衣装担当Alejandra Hernandezの仕事を絶賛し、制作陣に取材。",
+        "proofLink": "https://www.promonews.tv/videos/2014/03/05/iggy-azalea-ft-charli-xcx-fancy-director-x/24570",
+        "colors": [
+          "#191922",
+          "#46413e",
+          "#69665e",
+          "#8e8b8a",
+          "#afafb9"
+        ],
+        "frames": [
+          {
+            "file": "496-0-0.webp",
+            "caption": "教室の最前列で、金髪の女性がピンクのペンを持つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Iggy%20Azalea%20ft%20Charli%20%27Fancy%27%20by%20Director%20X.jpg?itok=2IGc9dNA"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 497,
+    "edition": 7,
+    "title": "食堂を一巡するたびに顔の一致率を上げる",
+    "group": "身体・顔",
+    "principle": "食堂に入り直すたびに、自分と同じ顔の客や従業員が増える。#104の本物と分身の争いから離れ、いつまで他人が残っているかを観客に数えさせる。",
+    "near": 104,
+    "works": [
+      {
+        "title": "Sweatpants",
+        "artist": "Childish Gambino feat. Problem",
+        "year": 2014,
+        "directors": [
+          "Hiro Murai"
+        ],
+        "video": "https://vimeo.com/92592443",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsがHiro Muraiによる日常の反復と知覚の変化を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2014/04/15/childish-gambino-ft-problem-sweatpants-hiro-murai/25552",
+        "colors": [
+          "#0f1518",
+          "#252a1d",
+          "#484727",
+          "#656549",
+          "#a9ada8"
+        ],
+        "frames": [
+          {
+            "file": "497-0-0.webp",
+            "caption": "暗い屋外で手元の携帯電話を見下ろす男性に光が当たる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Childish%20Gambino%20ft%20Problem%20%27Sweatpants%27%20by%20Hiro%20Murai.jpg?itok=BavareLs"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 498,
+    "edition": 7,
+    "title": "母の目の高さで成人した息子との距離を歩く",
+    "group": "カメラ・視点",
+    "principle": "母の視点を借り、デトロイトで息子の姿を求める道のりを体験させる。#113の手の近さに対し、こちらは息子に近づけない時間の長さが効く。",
+    "near": 113,
+    "works": [
+      {
+        "title": "Headlights",
+        "artist": "Eminem feat. Nate Ruess",
+        "year": 2014,
+        "directors": [
+          "Spike Lee"
+        ],
+        "video": "https://www.youtube.com/watch?v=7bDLIV96LD4",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsがSpike Leeによる母の主観撮影と土地に結びついた感情表現を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2014/05/12/eminem-ft-nate-ruess-headlights-spike-lee/26181",
+        "colors": [
+          "#030f1b",
+          "#232220",
+          "#3a3b3c",
+          "#655e57",
+          "#bfaf9f"
+        ],
+        "frames": [
+          {
+            "file": "498-0-0.webp",
+            "caption": "黒い車の横で、金髪の人物と黒い服の人物が抱き合う。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/eminem-headlights-video-lead-600x324.jpg?itok=f_lVLNtQ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 499,
+    "edition": 7,
+    "title": "団地で手製の銃と平和を掲げる飛行機械を共存させる",
+    "group": "作り物・変身",
+    "principle": "若者が作り出した武器と平和の印を載せたドローンを、画質の異なる映像でつなぐ。#141のように銃をそろえず、作り手が同時に正反対のものを生む街にする。",
+    "near": 141,
+    "works": [
+      {
+        "title": "Double Bubble Trouble",
+        "artist": "M.I.A.",
+        "year": 2014,
+        "directors": [
+          "M.I.A."
+        ],
+        "video": "https://www.youtube.com/watch?v=v9AKH16--VE",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが4K、16ミリ、携帯撮影の混用による近未来像を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2014/05/20/mia-double-bubble-trouble-mia/26399",
+        "colors": [
+          "#093117",
+          "#8e4d20",
+          "#8e9752",
+          "#f0c043",
+          "#d2de9a"
+        ],
+        "frames": [
+          {
+            "file": "499-0-0.webp",
+            "caption": "黒い背景に、金色の髪と緑に光る衣装が浮かび上がる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/M.I.A.%20%27Double%20Bubble%20Trouble%27%20by%20M.I.A..jpg?itok=NQPcgrGB"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 500,
+    "edition": 7,
+    "title": "紙幣の人形を献金皿まで自分の足で歩かせる",
+    "group": "作り物・変身",
+    "principle": "オルガンがひとりでに鳴り、折った紙幣が人の形で動き出す。#180で燃やされる金に、ここでは自ら差し出されに行く足を与える。",
+    "near": 180,
+    "works": [
+      {
+        "title": "Understand",
+        "artist": "The Roots",
+        "year": 2014,
+        "directors": [
+          "Joe Baughman",
+          "Andrew DeSelm"
+        ],
+        "video": "https://www.youtube.com/watch?v=3WrDF5LQpNk",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが宗教的な小道具をつないだコマ撮りを高く評価。",
+        "proofLink": "https://www.promonews.tv/videos/2014/05/21/roots-understand-joe-baughman/26361",
+        "colors": [
+          "#1e191b",
+          "#4b4442",
+          "#7a716f",
+          "#a59995",
+          "#d6ccca"
+        ],
+        "frames": [
+          {
+            "file": "500-0-0.webp",
+            "caption": "開いた本の上に並ぶ金属の皿に、小さな人形が立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screen-Shot-2014-05-16-at-2.55.57-PM%20copy.jpg?itok=YiROCdjE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 501,
+    "edition": 7,
+    "title": "子どもが押された場面に大人の反撃をつなぐ",
+    "group": "時間・編集",
+    "principle": "育った街での少年の経験と成人した本人の語りを行き来し、後年の振る舞いに原因を置く。#251の身体の痕跡から、別の相手に伝わる行動の連鎖へ移す。",
+    "near": 251,
+    "works": [
+      {
+        "title": "Hoover Street",
+        "artist": "ScHoolboy Q",
+        "year": 2014,
+        "directors": [
+          "Yellow Nguyen",
+          "Moosa"
+        ],
+        "video": "https://www.youtube.com/watch?v=ITM7AtxkaDU",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsがYellow NguyenとMoosaによる時間をまたぐ演出を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2014/05/29/schoolboy-q-hoover-street-yellow-nguyen-moosa/26583",
+        "colors": [
+          "#150c09",
+          "#241711",
+          "#34271e",
+          "#4c4232",
+          "#a1916f"
+        ],
+        "frames": [
+          {
+            "file": "501-0-0.webp",
+            "caption": "薄暗い部屋で、少年と男性の横顔が向き合う。",
+            "source": "https://i.ytimg.com/vi/ITM7AtxkaDU/hq1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 502,
+    "edition": 7,
+    "title": "食堂の給仕に客への仕返しを殺陣で空想させる",
+    "group": "現実と空想",
+    "principle": "横柄な客に給仕する場面から、二人の女性が武器を取る復讐劇へ飛ぶ。#111で働く側に立ったスターに、接客中だけはできなかった反撃を許す。",
+    "near": 111,
+    "works": [
+      {
+        "title": "Black Widow",
+        "artist": "Iggy Azalea feat. Rita Ora",
+        "year": 2014,
+        "directors": [
+          "Director X"
+        ],
+        "video": "https://www.youtube.com/watch?v=u3u22OYqFGo",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが『キル・ビル』などを踏まえた大掛かりな美術と配役を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2014/08/18/iggy-azalea-ft-rita-ora-black-widow-director-x/28560",
+        "colors": [
+          "#312527",
+          "#757d80",
+          "#9e9c9c",
+          "#b0b3b3",
+          "#c3c6c6"
+        ],
+        "frames": [
+          {
+            "file": "502-0-0.webp",
+            "caption": "花の咲く木々の間で、長い髪の女性が正面を向く。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Iggy%20Azalea%20ft%20Rita%20Ora%20%27Black%20Widow%27%20by%20Director%20X.jpeg?itok=aOIT31PB"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 503,
+    "edition": 7,
+    "title": "被れる人のいない大きさで王冠を廃屋に置く",
+    "group": "小道具・食べ物",
+    "principle": "巨大な蛇と王冠を人気のない倉庫や教会に据え、誰の持ち物かを想像させる。#107の身体と猛獣の距離に代えて、主のいない空間の大きさで力を測る。",
+    "near": 107,
+    "works": [
+      {
+        "title": "Cake",
+        "artist": "Shabazz Palaces",
+        "year": 2014,
+        "directors": [
+          "Hiro Murai"
+        ],
+        "video": "https://www.youtube.com/watch?v=DDRPf8KHawY",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが廃教会や倉庫を使った強烈な視覚表現と評価。",
+        "proofLink": "https://www.promonews.tv/videos/2014/08/27/shabazz-palaces-cake-hiro-murai/28675",
+        "colors": [
+          "#0f1013",
+          "#151d1f",
+          "#203637",
+          "#385d5c",
+          "#70acbd"
+        ],
+        "frames": [
+          {
+            "file": "503-0-0.webp",
+            "caption": "夜の通りで、街灯の下に小さな人影が一つ伸びる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Shabazz%20Palaces%20%27Cake%27%20by%20Hiro%20Murai%20_0.jpg?itok=aaXNoBjJ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 504,
+    "edition": 7,
+    "title": "路上の小さな異変を積み上げて最後に昇天させる",
+    "group": "路上・土地",
+    "principle": "ブルックリンの通りで現実からのずれを徐々に大きくし、最後にラッパーを空へ送る。#76で宙に浮いた姿を見せるところを、離陸を納得させる過程に広げる。",
+    "near": 76,
+    "works": [
+      {
+        "title": "Christ Conscious",
+        "artist": "Joey Bada$$",
+        "year": 2014,
+        "directors": [
+          "M-I-E"
+        ],
+        "video": "https://www.youtube.com/watch?v=yRfQGXFRr30",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsがM-I-Eのアニメーションが徐々に存在感を増す構成を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2014/10/14/joey-bada-christ-conscious-m-i-e/29542",
+        "colors": [
+          "#322b23",
+          "#595c60",
+          "#788199",
+          "#9ca2c4",
+          "#c7c9e8"
+        ],
+        "frames": [
+          {
+            "file": "504-0-0.webp",
+            "caption": "街を見下ろす壁の上で、男性が曇り空へ両腕を広げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Screen%20Shot%202014-10-01%20at%2010.46.07.jpg?itok=GLGHZ2Wc"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 505,
+    "edition": 7,
+    "title": "緊張した集会を先頭の踊りで街まで連れ出す",
+    "group": "群衆・仲間",
+    "principle": "屋内の緊張をまたぐ一人の踊りが、後を追う人を得て通りに出る。#119の行進を迎える視点に対し、ここでは行進ができる前の空気から見せる。",
+    "near": 119,
+    "works": [
+      {
+        "title": "i",
+        "artist": "Kendrick Lamar",
+        "year": 2014,
+        "directors": [
+          "Alexandre Moors",
+          "The Little Homies"
+        ],
+        "video": "https://www.youtube.com/watch?v=8aShfolR6w8",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsがロサンゼルスで撮影された群衆を鼓舞する演出を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2014/11/13/kendrick-lamar-i-alexandre-moors-little-homies/30154",
+        "colors": [
+          "#0c150d",
+          "#273025",
+          "#4b5e51",
+          "#718671",
+          "#dbdba5"
+        ],
+        "frames": [
+          {
+            "file": "505-0-0.webp",
+            "caption": "夜道を走る車の窓から、白いシャツの男性が身を乗り出す。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Kendrick%20Lemar%20%27i%27%20by%20Alexandre%20Moors%20%26%20The%20Little%20Homies.jpg?itok=hq0WFv1e"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 506,
+    "edition": 7,
+    "title": "触れない攻撃の威力を寺院の壊れ方で見せる",
+    "group": "部屋・建築",
+    "principle": "弟子たちを鍛える師匠が念力を使い、対決の余波で建物が壊れる。#125では傷が拳に残るが、ここでは離れた建築が見えない力の受け皿になる。",
+    "near": 125,
+    "works": [
+      {
+        "title": "Pagans",
+        "artist": "Dizzee Rascal",
+        "year": 2014,
+        "directors": [
+          "Émile Sornin"
+        ],
+        "video": "https://www.youtube.com/watch?v=1n2cyZt5IDE",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが忍者映画の見立てとDivisionの制作を称賛。",
+        "proofLink": "https://www.promonews.tv/videos/2014/11/19/dizzee-rascal-pagans-%C3%A9mile-sornin/30266",
+        "colors": [
+          "#5c4c26",
+          "#826c37",
+          "#aa7841",
+          "#bea05b",
+          "#d8bc8c"
+        ],
+        "frames": [
+          {
+            "file": "506-0-0.webp",
+            "caption": "武術に取り組む人物を黄色と赤の文字が囲む。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/DR_PAGANS_POSTER_01_TO_PRINT_OK.jpg?itok=P6Sqtx3l"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 507,
+    "edition": 7,
+    "title": "白黒の衣装の切り替えを踊りの急停止で区切る",
+    "group": "舞台・振付",
+    "principle": "衣装を替えても色を白黒に抑え、身体が止まるたびに新しい輪郭を読ませる。#132の一斉変化よりも、衣装ごとに姿勢が決まる一瞬を長く感じさせる。",
+    "near": 132,
+    "works": [
+      {
+        "title": "Chasing Time",
+        "artist": "Azealia Banks",
+        "year": 2014,
+        "directors": [
+          "Marc Klasfeld"
+        ],
+        "video": "https://www.youtube.com/watch?v=jtTjzDTpx8o",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが白黒の仕上げと歯切れのよい振り付けの相乗効果を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2014/11/28/azealia-banks-chasing-time-marc-klasfeld/30484",
+        "colors": [
+          "#202020",
+          "#414141",
+          "#6c6c6c",
+          "#a4a4a4",
+          "#e3e2e3"
+        ],
+        "frames": [
+          {
+            "file": "507-0-0.webp",
+            "caption": "真っ白な背景に、うつぶせで両膝を曲げた黒い人影が浮かぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Azealia%20Banks%20%27Chasing%20Time%27%20by%20Marc%20Klasfeld.jpg?itok=8TjNKdwH"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 508,
+    "edition": 7,
+    "title": "捜査映像で見つかる異常を人体の曲がり方にする",
+    "group": "身体・顔",
+    "principle": "監視対象に寄ると踊り手の関節が予想外の角度に折れる。#114では出演者がカメラを意識するが、ここでは捜査員が何を異常と見なすかを試す。",
+    "near": 114,
+    "works": [
+      {
+        "title": "Lunch Money",
+        "artist": "Pusha T",
+        "year": 2014,
+        "directors": [
+          "Emil Nava"
+        ],
+        "video": "https://www.youtube.com/watch?v=axYiOWGfs48",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが監視映像の粗さと身体をねじるダンサーの技術を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2015/01/05/pusha-t-lunch-money-emil-nava/30937",
+        "colors": [
+          "#0d1524",
+          "#213141",
+          "#3a4754",
+          "#525b64",
+          "#6c7078"
+        ],
+        "frames": [
+          {
+            "file": "508-0-0.webp",
+            "caption": "曇り空を映す面に、ひざを広げた人物の像が上下に重なる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/-2-8LddelBhU4rlBoZdFaon5tgsu__yrGHU92yD_9Ng%2CbzAwbtkwh--6aALwY2MaoEXfS7ywiblG6_t7bJpBu0U.jpg?itok=UfxjiWum"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 509,
+    "edition": 7,
+    "title": "緑の背景で演じた身ぶりに一拍遅れて冒険を足す",
+    "group": "現実と空想",
+    "principle": "楽屋からスタジオへ歩く一続きの映像で、身ぶりから何を演じているか考えさせた後に合成を見せる。#177と逆の順で、舞台裏が先に来る。",
+    "near": 177,
+    "works": [
+      {
+        "title": "Actin' Crazy",
+        "artist": "Action Bronson",
+        "year": 2015,
+        "directors": [
+          "Syndrome"
+        ],
+        "video": "https://www.youtube.com/watch?v=debIyWS6Byc",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsがワンテイクの演技に視覚効果を加えた笑いを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2015/03/06/action-bronson-actin-crazy-syndrome/32301",
+        "colors": [
+          "#331b1f",
+          "#60383a",
+          "#855858",
+          "#ad7f7d",
+          "#dbb6b5"
+        ],
+        "frames": [
+          {
+            "file": "509-0-0.webp",
+            "caption": "満月の下で両腕を掲げた男性の頭上に獣の影が立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screen%20Shot%202015-03-05%20at%206.02.34%20PM.png?itok=fJkIxYDW"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 510,
+    "edition": 7,
+    "title": "明暗を反転した夜から部屋の境を消す",
+    "group": "光・色",
+    "principle": "身体と背景をまとめて反転し、どこまでが室内か分からない暗がりを作る。#97の顔の一部を際立たせる反転と違い、観客が立つ場所まで曖昧にする。",
+    "near": 97,
+    "works": [
+      {
+        "title": "Grief",
+        "artist": "Earl Sweatshirt",
+        "year": 2015,
+        "directors": [
+          "Hiro Murai"
+        ],
+        "video": "https://www.youtube.com/watch?v=tZ5Mu2gs-M8",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが闇の中で方向感覚を失わせる空間と音の対応を詳評。",
+        "proofLink": "https://www.promonews.tv/videos/2015/03/19/earl-sweatshirt-grief-hiro-murai/32636",
+        "colors": [
+          "#212425",
+          "#404648",
+          "#60686a",
+          "#797f82",
+          "#8e9295"
+        ],
+        "frames": [
+          {
+            "file": "510-0-0.webp",
+            "caption": "白黒の明暗が反転し、目と鼻の周囲が黒く沈む。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Earl%20Sweatshirt%20%27Grief%27%20by%20Hiro%20Murai.jpg?itok=bpy7wEOp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 511,
+    "edition": 7,
+    "title": "逃げ場のない一場面で身のこなしだけを解放する",
+    "group": "舞台・振付",
+    "principle": "一人の男を同じ場所で追い、身体を固く保つ姿が踊りにほどけていく様子を見せる。#188で外皮を脱ぐ変化を、ここでは演者の筋肉の使い方に任せる。",
+    "near": 188,
+    "works": [
+      {
+        "title": "Shame",
+        "artist": "Young Fathers",
+        "year": 2015,
+        "directors": [
+          "Jeremy Cole"
+        ],
+        "video": "https://www.youtube.com/watch?v=2PdYvkaYsaU",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが一場面で変化を演じるJoshua Hubbardを高く評価。",
+        "proofLink": "https://www.promonews.tv/videos/2015/04/13/young-fathers-shame-jeremy-cole/33229",
+        "colors": [
+          "#122213",
+          "#2f463a",
+          "#5b786b",
+          "#a1bbb7",
+          "#ccdad9"
+        ],
+        "frames": [
+          {
+            "file": "511-0-0.webp",
+            "caption": "緑の斜面に挟まれた道路の中央で男性がこちらを向く。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Young%20Fathers%20%27Shame%27%20by%20Jeremy%20Cole.jpg?itok=CSVtyJGw"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 512,
+    "edition": 7,
+    "title": "架空の映画約三十本分の主役を一人で引き受ける",
+    "group": "役割・権力",
+    "principle": "映画ポスターを次々に動かし、スヌープに作品ごとに別の役を渡す。#298で一本の映画に入った仕掛けを、一人の俳優の架空の出演歴にまで広げる。",
+    "near": 298,
+    "works": [
+      {
+        "title": "So Many Pros",
+        "artist": "Snoop Dogg",
+        "year": 2015,
+        "directors": [
+          "François Rousselet"
+        ],
+        "video": "https://www.youtube.com/watch?v=JPIm6vrSl9s",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが約30点のポスターを制作した精度と細部のユーモアを称賛。",
+        "proofLink": "https://www.promonews.tv/videos/2015/04/16/snoop-dogg-so-many-pros-francois-rousselet/33389",
+        "colors": [
+          "#301615",
+          "#835445",
+          "#dc9157",
+          "#dbb89b",
+          "#f1e9df"
+        ],
+        "frames": [
+          {
+            "file": "512-0-0.webp",
+            "caption": "映画ポスター風の画面に、炎と車と何人もの男が並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screen%20Shot%202015-04-16%20at%2010.42.54%20AM.jpeg?itok=UxhrcYZK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 513,
+    "edition": 7,
+    "title": "恋人同士の初めての戸惑いを二匹の犬に演じさせる",
+    "group": "現実と空想",
+    "principle": "人間の恋の体験談を、二匹の犬が匂いを確かめ近づく様子に託す。#290で旅の案内役だった動物が、ここでは相手の気持ちを探り合う両方の役を担う。",
+    "near": 290,
+    "works": [
+      {
+        "title": "Wet Dreamz",
+        "artist": "J. Cole",
+        "year": 2015,
+        "directors": [
+          "Ryan Staake"
+        ],
+        "video": "https://www.youtube.com/watch?v=eCGV26aj-mM",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsがRyan Staakeによる意表を突く配役とユーモアを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2015/04/23/j-cole-wet-dreamz-ryan-staake/33573",
+        "colors": [
+          "#212524",
+          "#40474a",
+          "#59666d",
+          "#8e9294",
+          "#abbbc1"
+        ],
+        "frames": [
+          {
+            "file": "513-0-0.webp",
+            "caption": "二匹の犬が、それぞれの飼い主の足元に並んで座る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screen%20Shot%202015-04-21%20at%209.18.20%20PM.jpg?itok=xfIgiOZ2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 514,
+    "edition": 7,
+    "title": "白黒の影絵に赤だけを許して暴力の位置を示す",
+    "group": "光・色",
+    "principle": "取り締まりと抗議の場面を黒と白に狭め、赤い箇所へ視線を誘導する。#148で物をつなぐために使った明暗を、危険がどこに及ぶか読む手がかりにする。",
+    "near": 148,
+    "works": [
+      {
+        "title": "Early",
+        "artist": "Run The Jewels",
+        "year": 2015,
+        "directors": [
+          "Bug & Sluzzy"
+        ],
+        "video": "https://www.youtube.com/watch?v=pJJyKlRxyvA",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが三色の画面と差別を受ける個人の視点の結びつきを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2015/05/21/run-jewels-early-bug-sluzzy/34326",
+        "colors": [
+          "#251012",
+          "#900516",
+          "#444444",
+          "#919191",
+          "#dbdbdb"
+        ],
+        "frames": [
+          {
+            "file": "514-0-0.webp",
+            "caption": "白い両手を上げた人物の手首を赤い鎖がつなぐ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screen%20Shot%202015-05-21%20at%2010.48.10%20AM.jpg?itok=R6Mf2-PC"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 515,
+    "edition": 7,
+    "title": "荒野で荷を引く重さを暗い室内の息苦しさに移す",
+    "group": "部屋・建築",
+    "principle": "袋に包まれた遺体を引きずる広い原野と、身体に闇が迫る室内を交互に見せる。#159の一室の光に対し、二つの場所が同じ重圧を生む。",
+    "near": 159,
+    "works": [
+      {
+        "title": "Dead Body",
+        "artist": "Little Simz",
+        "year": 2015,
+        "directors": [
+          "Jeremy Cole"
+        ],
+        "video": "https://www.youtube.com/watch?v=44Zvdaa5eWc",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが広い荒野と閉塞した演奏空間を結ぶ白黒の演出を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2015/08/20/little-simz-dead-body-jeremy-cole/36239",
+        "colors": [
+          "#373737",
+          "#5b5b5b",
+          "#7f7f7f",
+          "#999999",
+          "#b6b6b6"
+        ],
+        "frames": [
+          {
+            "file": "515-0-0.webp",
+            "caption": "白黒の荒野の地平線に、小さな人影が見える。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/db_Still008.png?itok=I2EzA48F"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 516,
+    "edition": 7,
+    "title": "口論相手が逃げ込む部屋へ先回りして言い返す",
+    "group": "カメラ・視点",
+    "principle": "屋敷の中で女性が向きを変えるたび、ラッパーが新しい位置から顔を出す。#227で着信を追手に変えたところを、ここでは間取りが返答の速さを決める。",
+    "near": 227,
+    "works": [
+      {
+        "title": "For Free? (Interlude)",
+        "artist": "Kendrick Lamar",
+        "year": 2015,
+        "directors": [
+          "Joe Weil",
+          "The Little Homies"
+        ],
+        "video": "https://www.youtube.com/watch?v=_ZTYgq4EoRo",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが家庭のいさかいを喜劇に変えたテンポと機知を絶賛。",
+        "proofLink": "https://www.promonews.tv/videos/2015/08/25/kendrick-lamar-free-interlude-joe-weil-little-homies/36330",
+        "colors": [
+          "#2a2321",
+          "#554e34",
+          "#776856",
+          "#9c8a81",
+          "#bab1ac"
+        ],
+        "frames": [
+          {
+            "file": "516-0-0.webp",
+            "caption": "縦縞のズボンと帽子の男性が楽団を背に石段に立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/kendrick-lamar-for-free-interlude.jpg?itok=yNvB3kAz"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 517,
+    "edition": 7,
+    "title": "記憶を失った身体に落下試験で素性を語らせる",
+    "group": "身体・顔",
+    "principle": "病院で目を覚ました男が高く跳び、落下しても耐える身体の性能を発見する。#274では顔を整える余裕が見せ場だが、ここでは着地後の無傷が手掛かりになる。",
+    "near": 274,
+    "works": [
+      {
+        "title": "Phenomenal",
+        "artist": "Eminem",
+        "year": 2015,
+        "directors": [
+          "Rich Lee"
+        ],
+        "video": "https://www.youtube.com/watch?v=oeCihv9A3ac",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが格闘、空中落下、屋根を貫く場面の視覚効果を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2015/10/13/eminem-phenomenal-rich-lee/37343",
+        "colors": [
+          "#091114",
+          "#101a20",
+          "#1c282f",
+          "#32414a",
+          "#5b6f85"
+        ],
+        "frames": [
+          {
+            "file": "517-0-0.webp",
+            "caption": "暗い手術室で二つの丸い照明が横たわる男性を照らす。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screen%20Shot%202015-10-12%20at%206.30.25%20PM.jpg?itok=76C1Y_C5"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 518,
+    "edition": 7,
+    "title": "牢屋での言い訳から前夜の宴会を再現する",
+    "group": "家族・記憶",
+    "principle": "囚人が誰のせいで捕まったかを語り、場面を華やかな前夜に戻す。#228で次の事件を予告した順を逆にし、楽しげな場面ごとに逮捕の理由を探させる。",
+    "near": 228,
+    "works": [
+      {
+        "title": "These Walls",
+        "artist": "Kendrick Lamar feat. Bilal, Anna Wise & Thundercat",
+        "year": 2015,
+        "directors": [
+          "Colin Tilley"
+        ],
+        "video": "https://www.youtube.com/watch?v=drV0QatqbRU",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsが約8分の喜劇の照明、撮影、美術をそろって高く評価。",
+        "proofLink": "https://www.promonews.tv/videos/2015/10/29/kendrick-lamar-feat-bilal-anna-wise-thundercat-these-walls-colin-tilley-little/37815",
+        "colors": [
+          "#101319",
+          "#242c34",
+          "#384147",
+          "#576366",
+          "#869294"
+        ],
+        "frames": [
+          {
+            "file": "518-0-0.webp",
+            "caption": "男性が顔を横に向け、壁に貼った写真に手を伸ばす。",
+            "source": "https://i.ytimg.com/vi/drV0QatqbRU/hq3.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 519,
+    "edition": 7,
+    "title": "二人の発汗に合わせて客室を歪ませる",
+    "group": "部屋・建築",
+    "principle": "同じホテルの部屋にいる二人の汗と、室内の歪みが増していく。家具の変化より先に皮膚の異変が目に入る。",
+    "near": 81,
+    "works": [
+      {
+        "title": "Drenching",
+        "artist": "Dead Players",
+        "year": 2016,
+        "directors": [
+          "Broken Antenna"
+        ],
+        "video": "https://www.youtube.com/watch?v=hTKN6UmaObM",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2016の新人アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2016/01/15/dead-players-drenching-broken-antenna/38995",
+        "award": "https://www.promonews.tv/news/2016/09/21/uk-music-video-awards-2016-here-are-nominations/43673",
+        "colors": [
+          "#251612",
+          "#50271a",
+          "#a43939",
+          "#725133",
+          "#a18867"
+        ],
+        "frames": [
+          {
+            "file": "519-0-0.webp",
+            "caption": "緑のランプが両脇に灯るベッドで男性がうつむく。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/DPD_CUT02%20AUDIOBOUNCE_V2.00_00_18_17.Still004.jpg?itok=zh8Wb0O9"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 520,
+    "edition": 7,
+    "title": "倒れた人の代わりに街を回す",
+    "group": "カメラ・視点",
+    "principle": "身体が地面に着いても街の回転が止まらず、横たわったまま足場を失う。",
+    "near": 76,
+    "works": [
+      {
+        "title": "Lift Me Up",
+        "artist": "Vince Staples",
+        "year": 2016,
+        "directors": [
+          "David M. Helman"
+        ],
+        "video": "https://www.youtube.com/watch?v=bn15IvVrprw",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2016のカラーグレーディング部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2016/02/01/vince-staples-lift-me-david-m-helman/39346",
+        "award": "https://www.promonews.tv/news/2016/09/21/uk-music-video-awards-2016-here-are-nominations/43673",
+        "colors": [
+          "#211d1f",
+          "#3c403c",
+          "#7b8580",
+          "#96a09c",
+          "#b8b8a7"
+        ],
+        "frames": [
+          {
+            "file": "520-0-0.webp",
+            "caption": "夕暮れの住宅街で、電線の上に人影が浮かぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screen%20Shot%202016-02-01%20at%201.33.24%20PM.jpg?itok=kCKBr68g"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 521,
+    "edition": 7,
+    "title": "子どもの周囲だけ広角で引き伸ばす",
+    "group": "カメラ・視点",
+    "principle": "犯罪の世界に入る子を歪んだ遠景に置き、大人の環境に身体の大きさが追いつかないことを示す。",
+    "near": 90,
+    "works": [
+      {
+        "title": "Who Wants It",
+        "artist": "KCPK ft. STS",
+        "year": 2016,
+        "directors": [
+          "Nicolas Davenel"
+        ],
+        "video": "https://www.youtube.com/watch?v=1UFK0CA813s",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2016の国際アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2016/03/02/kcpk-ft-sts-who-wants-it-nicolas-davenel/39911",
+        "award": "https://www.promonews.tv/news/2016/09/21/uk-music-video-awards-2016-here-are-nominations/43673",
+        "colors": [
+          "#06151b",
+          "#2e5156",
+          "#577372",
+          "#95a39b",
+          "#e8ebe5"
+        ],
+        "frames": [
+          {
+            "file": "521-0-0.webp",
+            "caption": "青い天井の屋内プールで、窓を背に二人の影が重なる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Capture%20d%E2%80%99e%CC%81cran%202016-01-21%20a%CC%80%2014.03.12.png?itok=W6LNxb-h"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 522,
+    "edition": 7,
+    "title": "日用品を買いに来た人から全員を逃がす",
+    "group": "群衆・仲間",
+    "principle": "朝食の買い物をするだけの男の前で、落ちた食料や無人の乳母車が人々の逃げた方向を示す。",
+    "near": 185,
+    "works": [
+      {
+        "title": "Crying",
+        "artist": "Roots Manuva",
+        "year": 2016,
+        "directors": [
+          "Helmi"
+        ],
+        "video": "https://www.youtube.com/watch?v=I_eiXcqHN0E",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2016の英国アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2016/03/14/roots-manuva-crying-helmi/40093",
+        "award": "https://www.promonews.tv/news/2016/09/21/uk-music-video-awards-2016-here-are-nominations/43673",
+        "colors": [
+          "#252930",
+          "#464d4f",
+          "#6a7c75",
+          "#839697",
+          "#aec0bd"
+        ],
+        "frames": [
+          {
+            "file": "522-0-0.webp",
+            "caption": "色とりどりの輪の間から、目を見開いた男性の顔がのぞく。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screen%20Shot%202016-03-14%20at%2010.30.03%20AM.png?itok=c-3DXqMq"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 523,
+    "edition": 7,
+    "title": "敵対する陣営の間に密かな恋を通す",
+    "group": "役割・権力",
+    "principle": "公の場で敵味方を分け、二人きりの場面でその区別を消す。対立と親密さの両方を同じ身体が引き受ける。",
+    "near": 262,
+    "works": [
+      {
+        "title": "High School Never Ends",
+        "artist": "Mykki Blanco ft Woodkid",
+        "year": 2016,
+        "directors": [
+          "Matt Lambert"
+        ],
+        "video": "https://www.youtube.com/watch?v=cNGR4ciDmTA",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2016の国際アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2016/05/19/mykki-blanco-ft-woodkid-high-school-never-ends-matt-lambert/41412",
+        "award": "https://www.promonews.tv/news/2016/09/21/uk-music-video-awards-2016-here-are-nominations/43673",
+        "colors": [
+          "#241719",
+          "#45302d",
+          "#645748",
+          "#7c7560",
+          "#938d75"
+        ],
+        "frames": [
+          {
+            "file": "523-0-0.webp",
+            "caption": "口を開けた人物が赤く濡れた両手を顔の横に掲げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/HighSchoolNeverEnds_web.00_04_29_21.Still011_1.jpg?itok=ThUwhfqP"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 524,
+    "edition": 7,
+    "title": "語りに出てくる物を実写の上で描き出す",
+    "group": "小道具・食べ物",
+    "principle": "筆の線を身体から離し、言葉の流れに沿って次々と別の絵にする。細かな話題の変化にも置いていかれない。",
+    "near": 116,
+    "works": [
+      {
+        "title": "Stars + Shards",
+        "artist": "Loyle Carner",
+        "year": 2016,
+        "directors": [
+          "Gworge",
+          "Anna Ginsburg"
+        ],
+        "video": "https://www.youtube.com/watch?v=csWw2giloDQ",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは手描きの絵と実写を合わせた描写を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2016/05/31/loyle-carner-stars-shards-anna-ginsburg-gworge/41646",
+        "colors": [
+          "#342924",
+          "#944420",
+          "#475f5a",
+          "#8a95ed",
+          "#b4ae89"
+        ],
+        "frames": [
+          {
+            "file": "524-0-0.webp",
+            "caption": "黒い画面に虹色の横顔が左右対称に並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Loyle%20Carner.jpg?itok=sf6kzRNS"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 525,
+    "edition": 7,
+    "title": "花嫁が通り過ぎるまで新郎を取り違えさせる",
+    "group": "時間・編集",
+    "principle": "着替えと準備を追えば主役は新郎に見える。花嫁がその横を通り抜けた瞬間、招待客としての孤立が始まる。",
+    "near": 112,
+    "works": [
+      {
+        "title": "Molly",
+        "artist": "Lil Dicky ft. Brendon Urie",
+        "year": 2016,
+        "directors": [
+          "James Lees"
+        ],
+        "video": "https://www.youtube.com/watch?v=UZkVqLjGM_I",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは花嫁の動線と撮影角度を使った誤誘導を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2016/06/15/lil-dicky-ft-brendon-urie-molly-james-lees/41888",
+        "colors": [
+          "#301f2a",
+          "#193e72",
+          "#834a57",
+          "#377fab",
+          "#52c9d8"
+        ],
+        "frames": [
+          {
+            "file": "525-0-0.webp",
+            "caption": "紙吹雪の舞う人混みで、スーツの男性が青い光を浴びる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/lildicky.jpg?itok=Sdeo8c-7"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 526,
+    "edition": 7,
+    "title": "踊りの激しさをテープの乱れに移す",
+    "group": "鏡・窓・画面",
+    "principle": "輪の中で踊る身体に古い記録映像を重ねる。踊りが録画機材の限界を超えたように色まで崩れる。",
+    "near": 167,
+    "works": [
+      {
+        "title": "When It Rain",
+        "artist": "Danny Brown",
+        "year": 2016,
+        "directors": [
+          "Mimi Cave"
+        ],
+        "video": "https://www.youtube.com/watch?v=LVyGxlgeAjc",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは荒い編集と異様な色合わせの勢いを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2016/06/17/danny-brown-when-it-rain-mimi-cave/41971",
+        "colors": [
+          "#40121d",
+          "#af162f",
+          "#b65d93",
+          "#eab8d3",
+          "#faddf3"
+        ],
+        "frames": [
+          {
+            "file": "526-0-0.webp",
+            "caption": "人物の黒い輪郭が赤や白の縞になって何度もずれる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screen%20Shot%202016-06-16%20at%2011.04.44%20PM.png?itok=PBOlYuXa"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 527,
+    "edition": 7,
+    "title": "取り調べを黙って見守る人を画面に残す",
+    "group": "役割・権力",
+    "principle": "鎖で動けない人のそばに、暴力をふるう人と止めない人を並べる。傍観が一つの行為に見えてくる。",
+    "near": 164,
+    "works": [
+      {
+        "title": "Fils de Pute",
+        "artist": "Ichon",
+        "year": 2016,
+        "directors": [
+          "Helmi"
+        ],
+        "video": "https://vimeo.com/170596318",
+        "videoLabel": "元の映像リンク",
+        "backup": "https://vimeo.com/521316982",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2016の新人アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2016/06/23/ichon-fils-de-pute-helmi/42060",
+        "award": "https://www.promonews.tv/news/2016/09/21/uk-music-video-awards-2016-here-are-nominations/43673",
+        "colors": [
+          "#151a12",
+          "#2e3526",
+          "#54533a",
+          "#7f795f",
+          "#c2b593"
+        ],
+        "frames": [
+          {
+            "file": "527-0-0.webp",
+            "caption": "男性が笑みを浮かべ、手前から伸びた手が肩に触れる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/ichon.jpg?itok=pOizr43c"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 528,
+    "edition": 7,
+    "title": "飼い主だけ人形にして猫に任せる",
+    "group": "作り物・変身",
+    "principle": "人形の飼い主のそばで本物の猫が自由に過ごす。動かし方の差が、世話をする側とされる側を逆転させる。",
+    "near": 78,
+    "works": [
+      {
+        "title": "Kirby",
+        "artist": "Aesop Rock",
+        "year": 2016,
+        "directors": [
+          "Toben Seymour"
+        ],
+        "video": "https://www.youtube.com/watch?v=7T_KKiQiolk",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは人形と実際の猫に絞った簡潔な構成を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2016/07/11/aesop-rock-kirby-toben-seymour/42384",
+        "colors": [
+          "#666250",
+          "#a79b85",
+          "#bfb9a8",
+          "#d2cfc7",
+          "#e8edf3"
+        ],
+        "frames": [
+          {
+            "file": "528-0-0.webp",
+            "caption": "壁に掛けた三角形の鏡に、カメラを構える人形が映る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/aesop.jpg?itok=eWELC4I1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 529,
+    "edition": 7,
+    "title": "車体の側面を一昼夜の証人にする",
+    "group": "乗り物・移動",
+    "principle": "車の横に視点を固定し、乗員の犯罪を車の時間で追う。顔ぶれが替わっても同じ位置から暴力が繰り返される。",
+    "near": 203,
+    "works": [
+      {
+        "title": "JoHn Muir",
+        "artist": "ScHoolBoy Q",
+        "year": 2016,
+        "directors": [
+          "APLUS"
+        ],
+        "video": "https://www.youtube.com/watch?v=gcV3jIqKznc",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは車載カメラが生む傍観者の無力感を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2016/07/27/schoolboy-q-john-muir-aplus/42681",
+        "colors": [
+          "#161b13",
+          "#363629",
+          "#5c553f",
+          "#ab996a",
+          "#e6e3d1"
+        ],
+        "frames": [
+          {
+            "file": "529-0-0.webp",
+            "caption": "車の白い側面の向こうに、夜の店先に集まる人影が見える。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/schoolboyq.jpg?itok=rPjT09Qy"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 530,
+    "edition": 7,
+    "title": "家中の人を音楽ゲームで合奏させる",
+    "group": "鏡・窓・画面",
+    "principle": "生活感の違う部屋を歩き抜けるたび、友人も家族も同じ曲を弾いている。別々の部屋が一つのバンドになる。",
+    "near": 81,
+    "works": [
+      {
+        "title": "No CD",
+        "artist": "Loyle Carner ft. Rebel Kleff",
+        "year": 2016,
+        "directors": [
+          "Ali Kurr"
+        ],
+        "video": "https://www.youtube.com/watch?v=H39Q02EkNNA",
+        "videoLabel": "元の映像リンク",
+        "backup": "https://alikurr.com/portfolio/loyle-carner-no-cd",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは生活の細部を作り込んだLiz El-Kadhiの美術を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2016/08/18/loyle-carner-ft-rebel-kleff-no-cd-ali-kurr/43168",
+        "colors": [
+          "#1d1810",
+          "#423222",
+          "#68543c",
+          "#928266",
+          "#c2baa6"
+        ],
+        "frames": [
+          {
+            "file": "530-0-0.webp",
+            "caption": "傾斜した屋根裏の一室で、一人が立ってマイクを握る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Loyle%20Carner%20-%20No%20CD.jpg?itok=3nyvqXNW"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 531,
+    "edition": 7,
+    "title": "撮影所を出てから心の中へ移動する",
+    "group": "現実と空想",
+    "principle": "いかにもMVらしいセットから抜け出し、タクシーとホテルを経て内面に潜る。舞台を離れるほど現実味が薄れる。",
+    "near": 209,
+    "works": [
+      {
+        "title": "Prima Donna",
+        "artist": "Vince Staples",
+        "year": 2016,
+        "directors": [
+          "Nabil"
+        ],
+        "video": "https://www.youtube.com/watch?v=gxw1Zef3EO0",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは日常の移動を奇妙な心理の旅に変える構成を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2016/09/06/vince-staples-prima-donna-nabil/43457",
+        "colors": [
+          "#281d15",
+          "#8d6631",
+          "#a37d42",
+          "#b59055",
+          "#ece2c6"
+        ],
+        "frames": [
+          {
+            "file": "531-0-0.webp",
+            "caption": "白いシャツの男性がわらの上に横たわり、頭の下が赤く染まる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/VS_3.png?itok=GzXVKopM"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 532,
+    "edition": 7,
+    "title": "ホッケー場で整氷車をクルーズに使う",
+    "group": "乗り物・移動",
+    "principle": "用具係が乗る車を主役の乗り物に替え、本人の氷像まで据える。リンクが寒冷地の遊覧船乗り場のように見える。",
+    "near": 233,
+    "works": [
+      {
+        "title": "Minnesota",
+        "artist": "Lil Yachty feat. Quavo & Skippa Da Flippa",
+        "year": 2016,
+        "directors": [
+          "Brendan Vaughan",
+          "RJ Sanchez"
+        ],
+        "video": "https://www.youtube.com/watch?v=FvpWJKRPadk",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは整氷車と彫刻まで使った遊び心を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2016/12/08/lil-yachty-ft-quavo-skippa-da-flippa-minnesota-brendan-vaughan-rj-sanchez/45062",
+        "colors": [
+          "#23303e",
+          "#172b95",
+          "#6d3033",
+          "#496b81",
+          "#92b9cd"
+        ],
+        "frames": [
+          {
+            "file": "532-0-0.webp",
+            "caption": "青いユニフォームの集団の前で、頭から氷のような突起が伸びる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/lil-yachty-minnesota-music-video-00.jpg?itok=3TCaEnqe"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 533,
+    "edition": 7,
+    "title": "演壇と鎖の間に成功者を置く",
+    "group": "役割・権力",
+    "principle": "政治家が立つ場所に本人を置き、鎖で吊られた同じ男と切り返す。公の威勢に身体の不自由さがまとわりつく。",
+    "near": 287,
+    "works": [
+      {
+        "title": "Pneumonia",
+        "artist": "Danny Brown",
+        "year": 2016,
+        "directors": [
+          "Simon Cahn"
+        ],
+        "video": "https://www.youtube.com/watch?v=Xs-Dc3_eiV8",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは記録映像とデジタル映像を衝突させる強さを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2016/10/14/danny-brown-pneumonia-simon-cahn/44115",
+        "colors": [
+          "#091119",
+          "#151d23",
+          "#282c2f",
+          "#4e433e",
+          "#687676"
+        ],
+        "frames": [
+          {
+            "file": "533-0-0.webp",
+            "caption": "地面に横たわる男性の顔が手前に逆さに映る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/image001_0.jpg?itok=rJ-R-Hil"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 534,
+    "edition": 7,
+    "title": "歯科の悪夢に本物の手術を差し込む",
+    "group": "現実と空想",
+    "principle": "癖のある患者たちを待合室で笑って見せた後、実際の治療映像に切り替える。作り物の恐怖が急に皮膚に届く。",
+    "near": 251,
+    "works": [
+      {
+        "title": "Pink Beetle",
+        "artist": "Rejjie Snow",
+        "year": 2016,
+        "directors": [
+          "Max Weiland"
+        ],
+        "video": "https://www.youtube.com/watch?v=BPFU2yxwtRQ",
+        "videoLabel": "元の映像リンク",
+        "backup": "https://vimeo.com/189789892",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは風変わりな配役と実際の手術映像の落差を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2016/11/01/rejjie-snow-pink-beetle-max-weiland/44413",
+        "colors": [
+          "#181922",
+          "#202b3b",
+          "#4f3533",
+          "#325560",
+          "#8a6d5c"
+        ],
+        "frames": [
+          {
+            "file": "534-0-0.webp",
+            "caption": "手袋をした手が、逆さに映る患者の口元に近づく。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/PinkBeetle-7.jpeg?itok=GDKeaRf7"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 535,
+    "edition": 7,
+    "title": "ロンドンの夜道を絵に替えて危険を呼び込む",
+    "group": "路上・土地",
+    "principle": "同じ足取りのまま実写と絵を行き来し、暴力や爆発の予感にだけ姿を与える。",
+    "near": 245,
+    "works": [
+      {
+        "title": "JD",
+        "artist": "A$AP Rocky",
+        "year": 2016,
+        "directors": [
+          "Dexter Navy",
+          "A$AP Rocky"
+        ],
+        "video": "https://www.youtube.com/watch?v=oshbQnXLeP8",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは歩く実像とロトスコープの滑らかな接続を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2016/02/02/aap-rocky-jd-dexter-navy/39359",
+        "colors": [
+          "#1d1919",
+          "#612112",
+          "#70534f",
+          "#ee7826",
+          "#f7e973"
+        ],
+        "frames": [
+          {
+            "file": "535-0-0.webp",
+            "caption": "黒いフードの人物の後ろに橙色の炎が上がる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/unknown.jpg?itok=l_OiJrG6"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 536,
+    "edition": 7,
+    "title": "花粉を運ぶ昆虫に恋人の役を託す",
+    "group": "現実と空想",
+    "principle": "花と虫を近くから記録し、接触の順番を恋の駆け引きに見立てる。人の顔がなくても関係が読める。",
+    "near": 242,
+    "works": [
+      {
+        "title": "Love Again",
+        "artist": "Run The Jewels ft. Gangsta Boo",
+        "year": 2016,
+        "directors": [
+          "Ninian Doff"
+        ],
+        "video": "https://www.youtube.com/watch?v=Ks0GQ44xR4I",
+        "videoLabel": "元の映像リンク",
+        "backup": "https://niniandoff.com/portfolio/run-the-jewels-ft-gangsta-boo-love-again",
+        "basis": "受賞",
+        "proof": "UKMVA 2016の国際アーバンビデオ部門と編集部門で受賞。",
+        "proofLink": "https://www.promonews.tv/videos/2016/04/18/run-jewels-ft-gangsta-boo-love-again-ninian-doff/40841",
+        "award": "https://www.promonews.tv/news/2016/10/21/uk-music-video-awards-2016-all-winners/44192",
+        "colors": [
+          "#1a1c11",
+          "#383622",
+          "#7e5821",
+          "#ae8c43",
+          "#cabc90"
+        ],
+        "frames": [
+          {
+            "file": "536-0-0.webp",
+            "caption": "昆虫の顔に寄ると、口元が渦巻き状に丸まっている。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Run_The_Jewel_Love_Again_Master_2016_04_05_Alt_Audio.mov_.01_00_27_10.Still003.jpg?itok=nbAYvWoi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 537,
+    "edition": 7,
+    "title": "製氷の工程を白黒反転で儀式にする",
+    "group": "光・色",
+    "principle": "氷に寄り、明暗を裏返すと道具の用途より表面の模様が立つ。何を作る工場か知らぬまま作業の反復に見入る。",
+    "near": 97,
+    "works": [
+      {
+        "title": "Sort It Out Sharon",
+        "artist": "Dusky ft. Wiley",
+        "year": 2016,
+        "directors": [
+          "Ben Reed"
+        ],
+        "video": "https://www.youtube.com/watch?v=VkoKjposLO0",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2016の英国アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2016/08/12/dusky-ft-wiley-sort-it-out-sharon-ben-reed/43028",
+        "award": "https://www.promonews.tv/news/2016/09/21/uk-music-video-awards-2016-here-are-nominations/43673",
+        "colors": [
+          "#1c201f",
+          "#464948",
+          "#6d6f6f",
+          "#949696",
+          "#bbbdbe"
+        ],
+        "frames": [
+          {
+            "file": "537-0-0.webp",
+            "caption": "白黒の画面で、作業着の男性が長い氷の塊をつかむ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/wiley.jpg?itok=B405XNxx"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 538,
+    "edition": 7,
+    "title": "蝶の飛ぶ空を取引の現場にする",
+    "group": "現実と空想",
+    "principle": "街で売り買いされる物を蝶に替えると、空中の美しい群れがそのまま取引の規模を告げる。",
+    "near": 235,
+    "works": [
+      {
+        "title": "Money Man / Put That On My Set",
+        "artist": "A$AP Mob feat. A$AP Rocky, A$AP Nast & Skepta",
+        "year": 2016,
+        "directors": [
+          "Dexter Navy"
+        ],
+        "video": "https://www.youtube.com/watch?v=wQ274umjhFY",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2017の国際アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2016/10/25/aap-rocky-ft-aap-nast-skepta-money-man-put-my-set-dexter-navy/44275",
+        "award": "https://www.promonews.tv/news/2017/09/21/uk-music-video-awards-2017-here-are-nominations/49742",
+        "colors": [
+          "#1d1f1d",
+          "#3e4140",
+          "#696b6c",
+          "#87898a",
+          "#a9abac"
+        ],
+        "frames": [
+          {
+            "file": "538-0-0.webp",
+            "caption": "白黒の接写で、女性が男性の首に指を添えて唇を寄せる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/ASAP%20Rocky%20%27Money%20Man%27%20by%20Dexter%20Navy.jpg?itok=AR3trDxG"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 539,
+    "edition": 7,
+    "title": "街の立ち退きをお化け屋敷の順路にする",
+    "group": "部屋・建築",
+    "principle": "人形の二人を乗せた列車が街の変化を通り過ぎる。遊園地の仕掛けのように次の脅威が現れる。",
+    "near": 78,
+    "works": [
+      {
+        "title": "Don't Get Captured",
+        "artist": "Run The Jewels",
+        "year": 2017,
+        "directors": [
+          "Chris Hopewell"
+        ],
+        "video": "https://www.youtube.com/watch?v=6k7kk1lUnis",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは粘土人形の怪奇劇に乗せた社会風刺を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/07/11/run-jewels-dont-get-captured-chris-hopewell/48615",
+        "colors": [
+          "#12170f",
+          "#26221b",
+          "#542f24",
+          "#806342",
+          "#b99f60"
+        ],
+        "frames": [
+          {
+            "file": "539-0-0.webp",
+            "caption": "緑のどくろに囲まれた二体の人形が大きな巻き物を前にする。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/rtj_dont.jpg?itok=t1KRbg_Y"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 540,
+    "edition": 7,
+    "title": "僧衣の列から顔だけを消して駆け抜ける",
+    "group": "衣装・扮装",
+    "principle": "衣装のそろった人々の表情をぼかし、その間を高速で移動する。立ち止まっている主役の存在がいっそう重くなる。",
+    "near": 315,
+    "works": [
+      {
+        "title": "Crown & Key",
+        "artist": "Gaika",
+        "year": 2018,
+        "directors": [
+          "Paco Raterta"
+        ],
+        "video": "https://www.youtube.com/watch?v=d8XwcfJ6m6E",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2018の新人アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2018/06/11/gaika-crown-key-paco-raterta-now-signed-pulse-films/53485",
+        "award": "https://www.promonews.tv/news/2018/09/27/uk-music-video-awards-2018-all-nominations/55245",
+        "colors": [
+          "#121c12",
+          "#253024",
+          "#3c453b",
+          "#686d5f",
+          "#a6b196"
+        ],
+        "frames": [
+          {
+            "file": "540-0-0.webp",
+            "caption": "草木に覆われた集合住宅の間に白い人影が立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/GAIKA%204444-33.jpeg?itok=kjhpWQu1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 541,
+    "edition": 7,
+    "title": "少年に地中の王の顔を発掘させる",
+    "group": "作り物・変身",
+    "principle": "原野に埋もれた巨大な石の頭を子どもが見つける。掘り出された顔が、今の自分と土地の歴史を結びつける。",
+    "near": 272,
+    "works": [
+      {
+        "title": "Monster",
+        "artist": "ATO",
+        "year": 2018,
+        "directors": [
+          "Zhang + Knight"
+        ],
+        "video": "https://vimeo.com/280166097",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2018の新人アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2018/07/17/ato-monster-zhang-knight/54128",
+        "award": "https://www.promonews.tv/news/2018/09/27/uk-music-video-awards-2018-all-nominations/55245",
+        "colors": [
+          "#130c11",
+          "#1e1515",
+          "#262021",
+          "#362f2f",
+          "#4e5355"
+        ],
+        "frames": [
+          {
+            "file": "541-0-0.webp",
+            "caption": "大きな石の顔の横で、青い服の小さな人物が横たわる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/MONSTER%20%7C%20still%20PromoNews.jpg?itok=_Rk4kqDe"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 542,
+    "edition": 7,
+    "title": "工場跡の草むらをデジタルの崩れに巻き込む",
+    "group": "鏡・窓・画面",
+    "principle": "ラッパーが草地を横切ると、荒れた地面と映像の乱れが同じ粒のように見える。草と身体の境を揺らす。",
+    "near": 167,
+    "works": [
+      {
+        "title": "Wild Yout",
+        "artist": "Flohio",
+        "year": 2018,
+        "directors": [
+          "Duncan Loudon"
+        ],
+        "video": "https://www.youtube.com/watch?v=9PUITm7krmc",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2019の新人アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2018/11/06/flohio-wild-yout-duncan-loudon/55811",
+        "award": "https://www.promonews.tv/news/2019/09/25/uk-music-video-awards-2019-all-nominations/60964",
+        "colors": [
+          "#2b2f2e",
+          "#455765",
+          "#596c83",
+          "#6d7c8f",
+          "#82909d"
+        ],
+        "frames": [
+          {
+            "file": "542-0-0.webp",
+            "caption": "青空を背に立つ人の輪郭が細かな破片にほどける。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Flohio%20%27Wild%20Yout%27%20by%20Duncan%20Loudon.jpg?itok=V0M3RPvX"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 543,
+    "edition": 7,
+    "title": "実験台に寝かせた二人を夢の街で暴れさせる",
+    "group": "現実と空想",
+    "principle": "科学者に身体を預けた二人が、意識の中では派手に着飾って街を歩く。身動きの取れない姿を自由の入口にする。",
+    "near": 133,
+    "works": [
+      {
+        "title": "Fukk Sleep",
+        "artist": "A$AP Rocky, FKA twigs",
+        "year": 2018,
+        "directors": [
+          "Diana Kunst"
+        ],
+        "video": "https://www.youtube.com/watch?v=pM5XogpX1JA",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。近未来の夜景と二人の衣装を高く評価。",
+        "proofLink": "https://www.promonews.tv/videos/2018/11/08/aap-rocky-fka-twigs-fukk-sleep-diane-kunst/55948",
+        "colors": [
+          "#2b1124",
+          "#2b2c5e",
+          "#5c3a56",
+          "#4e4c83",
+          "#897fa5"
+        ],
+        "frames": [
+          {
+            "file": "543-0-0.webp",
+            "caption": "ピンクと青のネオンを背に、男女が並んで前を見る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/ASAP%20and%20FKA.jpg?itok=106I3SaG"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 544,
+    "edition": 7,
+    "title": "国の端から端まで遊び場を拾う",
+    "group": "路上・土地",
+    "principle": "海岸、ゲーム場、酒場、サッカー場と、遊び方の変わる場所をたどって一国の広さを見せる。",
+    "near": 89,
+    "works": [
+      {
+        "title": "This Is England",
+        "artist": "Kano",
+        "year": 2016,
+        "directors": [
+          "Ben Falk",
+          "Kano"
+        ],
+        "video": "https://www.youtube.com/watch?v=uPmNxobIoWI",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2016の英国アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2016/04/06/kano-england-ben-falk-and-kano/40450",
+        "award": "https://www.promonews.tv/news/2016/09/21/uk-music-video-awards-2016-here-are-nominations/43673",
+        "colors": [
+          "#26333b",
+          "#727b72",
+          "#92b9b4",
+          "#abceca",
+          "#bcdcd9"
+        ],
+        "frames": [
+          {
+            "file": "544-0-0.webp",
+            "caption": "海を見下ろす高台で、男性が道しるべに手を伸ばす。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screen%20Shot%202016-03-31%20at%201.08.19%20PM.png?itok=eEHy5gsA"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 545,
+    "edition": 7,
+    "title": "一匹の巨大な猫を小さな猫にほどく",
+    "group": "作り物・変身",
+    "principle": "小さな生き物が寄り集まって怪獣となり、戦いの決着とともに元の大きさに戻る。",
+    "near": 192,
+    "works": [
+      {
+        "title": "Meowpurrdy",
+        "artist": "Run The Jewels feat. Lil Bub, Maceo, Delonte",
+        "year": 2016,
+        "directors": [
+          "Cyriak"
+        ],
+        "video": "https://www.youtube.com/watch?v=Otd15iyp51E",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは猫の声だけで作った音の世界を映像に移す発想を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2016/01/27/run-jewels-feat-lil-bub-maceo-delonte-meowpurrdy-cyriak/39293",
+        "colors": [
+          "#1d0a07",
+          "#3e190f",
+          "#5f2d1c",
+          "#884f37",
+          "#b9866a"
+        ],
+        "frames": [
+          {
+            "file": "545-0-0.webp",
+            "caption": "いくつもの黄色い目をもつ猫が大きく口を開く。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/run%20the%20jewels%20meowpurrdy-cyriak-music-video.JPG?itok=IrPVxXVl"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 546,
+    "edition": 7,
+    "title": "止まったクラブに恋人の疑念を差し込む",
+    "group": "時間・編集",
+    "principle": "客が固まった一瞬を離れて何度も過去へ戻る。動かない人の姿が、見るたびに別の疑いを帯びる。",
+    "near": 103,
+    "works": [
+      {
+        "title": "Sundress",
+        "artist": "A$AP Rocky ft Tame Impala",
+        "year": 2018,
+        "directors": [
+          "Frank Lebon"
+        ],
+        "video": "https://www.youtube.com/watch?v=Ec3LoKpGJxY",
+        "videoLabel": "映像",
+        "basis": "受賞",
+        "proof": "UKMVA 2019の国際アーバンビデオ部門で受賞。",
+        "proofLink": "https://www.promonews.tv/videos/2018/11/28/aap-rocky-ft-tame-impala-sundress-frank-lebon/56281",
+        "award": "https://www.promonews.tv/news/2019/10/23/uk-music-video-awards-2019-all-winners/61521",
+        "colors": [
+          "#480508",
+          "#261113",
+          "#750808",
+          "#714a46",
+          "#7f9f94"
+        ],
+        "frames": [
+          {
+            "file": "546-0-0.webp",
+            "caption": "赤い光の中に立つ人物の手前に、黒い手書きの文字が重なる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/asap-rocky-sundress.jpg?itok=cnx9zitk"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 547,
+    "edition": 7,
+    "title": "地元案内の途中で空から隕石を降らせる",
+    "group": "路上・土地",
+    "principle": "仲間の案内で街に親しんだところへ隕石が降る。空からの脅威を迎え撃つ人が、通りの案内人と同じ顔をしている。",
+    "near": 300,
+    "works": [
+      {
+        "title": "Beamlight",
+        "artist": "Jay Prince",
+        "year": 2019,
+        "directors": [
+          "Filmawi"
+        ],
+        "video": "https://www.youtube.com/watch?v=aYAsK4nsQis",
+        "videoLabel": "映像",
+        "basis": "受賞",
+        "proof": "UKMVA 2019の新人アーバンビデオ部門で受賞。",
+        "proofLink": "https://www.promonews.tv/videos/2019/01/15/jay-prince-beamlight-filmawi/56809",
+        "award": "https://www.promonews.tv/news/2019/10/23/uk-music-video-awards-2019-all-winners/61521",
+        "colors": [
+          "#232323",
+          "#464646",
+          "#6f6f6f",
+          "#8e8e8e",
+          "#bababa"
+        ],
+        "frames": [
+          {
+            "file": "547-0-0.webp",
+            "caption": "白黒の団地の上空を、光の筋が尾を引いて通り過ぎる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Jay_Prince_Beamlight_Filmawi.jpg?itok=mtDvjCYt"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 548,
+    "edition": 7,
+    "title": "子どもたちの夏に時々だけスターを混ぜる",
+    "group": "群衆・仲間",
+    "principle": "遊びに夢中の子どもたちの中で、歌い手は出たり消えたりする。大人が思い出の片隅に戻ったように見える。",
+    "near": 146,
+    "works": [
+      {
+        "title": "Kids Turned Out Fine",
+        "artist": "A$AP Rocky",
+        "year": 2019,
+        "directors": [
+          "Dexter Navy"
+        ],
+        "video": "https://www.youtube.com/watch?v=FUQI-o02JYU",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2019の国際アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2019/02/22/aap-rocky-kids-turned-out-fine-dexter-navy/57441",
+        "award": "https://www.promonews.tv/news/2019/09/25/uk-music-video-awards-2019-all-nominations/60964",
+        "colors": [
+          "#222d37",
+          "#566145",
+          "#4b7792",
+          "#7b8174",
+          "#b0b091"
+        ],
+        "frames": [
+          {
+            "file": "548-0-0.webp",
+            "caption": "黄色いフードの人物が、車体に８と書かれた車の上に座る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/ASAP%20Rocky%202.png?itok=Q07R6veM"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 549,
+    "edition": 7,
+    "title": "犯罪者の栄枯を回転の軸に巻き取る",
+    "group": "カメラ・視点",
+    "principle": "超広角で空間を押し広げたうえで画面を回し続ける。成り上がっても転落しても、回転から抜け出せない。",
+    "near": 307,
+    "works": [
+      {
+        "title": "4am",
+        "artist": "Ocean Wisdom",
+        "year": 2019,
+        "directors": [
+          "Shan Phearon"
+        ],
+        "video": "https://www.youtube.com/watch?v=J3Ce2kM348w",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2019の新人アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2019/07/24/ocean-wisdom-4am-shan-phearon/59931",
+        "award": "https://www.promonews.tv/news/2019/09/25/uk-music-video-awards-2019-all-nominations/60964",
+        "colors": [
+          "#300606",
+          "#600b0e",
+          "#871519",
+          "#654323",
+          "#ad2d2e"
+        ],
+        "frames": [
+          {
+            "file": "549-0-0.webp",
+            "caption": "赤い布が作る輪の中心に小さな人物が見える。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Screen%20Shot%202019-07-19%20at%2014.43.16.jpg?itok=TDwZG94z"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 550,
+    "edition": 7,
+    "title": "裏稼業の親分をシマウマ農場の主にする",
+    "group": "役割・権力",
+    "principle": "平和そうな牧場で従業員をどやす口調に以前の暮らしが残る。引退の成功を背景と態度で食い違わせる。",
+    "near": 160,
+    "works": [
+      {
+        "title": "Crime Pays",
+        "artist": "Freddie Gibbs & Madlib",
+        "year": 2019,
+        "directors": [
+          "Nick Walker"
+        ],
+        "video": "https://www.youtube.com/watch?v=u8R7fmLYgi4",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2019の国際アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2019/07/30/freddie-gibbs-madlib-ft-anderson-paak-crime-pays-giannis-nick-walker/60011",
+        "award": "https://www.promonews.tv/news/2019/09/25/uk-music-video-awards-2019-all-nominations/60964",
+        "colors": [
+          "#313030",
+          "#58564f",
+          "#777168",
+          "#948b85",
+          "#a79f97"
+        ],
+        "frames": [
+          {
+            "file": "550-0-0.webp",
+            "caption": "納屋の干し草の上で一人が立ち、もう一人が横に座る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screen%20Shot%202019-07-29%20at%2013.57.03.png?itok=o0xCIMuS"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 551,
+    "edition": 7,
+    "title": "十年の空白をかつらと請求書で明かす",
+    "group": "衣装・扮装",
+    "principle": "昏睡から覚めた男の頭と医療費を一緒に見せる。物語が止まっている間の生活まで小道具が引き受ける。",
+    "near": 228,
+    "works": [
+      {
+        "title": "Half Manne Half Cocaine",
+        "artist": "Freddie Gibbs & Madlib",
+        "year": 2019,
+        "directors": [
+          "Nick Walker"
+        ],
+        "video": "https://www.youtube.com/watch?v=b0luPf4tPRk",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは長く続く犯罪劇の中での即興的な笑いを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2019/10/01/freddie-gibbs-madlib-half-manne-half-cocaine-nick-walker/61075",
+        "colors": [
+          "#28332e",
+          "#52726f",
+          "#85847c",
+          "#a19b8d",
+          "#c6c6bf"
+        ],
+        "frames": [
+          {
+            "file": "551-0-0.webp",
+            "caption": "青緑の病室で、ベッドの男性が白衣の人物に手を向ける。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202019-09-30%20at%2019.30.54.png?itok=4rt1Tv3i"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 552,
+    "edition": 7,
+    "title": "若者だけで街を貸し切ったように見せる",
+    "group": "群衆・仲間",
+    "principle": "自転車と団地と小さないたずらを拾い、若者を取り巻く余白を大きく取る。仲間以外がいない夏の領地になる。",
+    "near": 72,
+    "works": [
+      {
+        "title": "Love$ick",
+        "artist": "Mura Masa ft A$AP Rocky",
+        "year": 2016,
+        "directors": [
+          "Yoni Lappin"
+        ],
+        "video": "https://www.youtube.com/watch?v=ZJM4AQSbZDk",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2017の英国アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2016/11/08/mura-masa-ft-aap-rocky-loveick-yoni-lappin/44533",
+        "award": "https://www.promonews.tv/news/2017/09/21/uk-music-video-awards-2017-here-are-nominations/49742",
+        "colors": [
+          "#171617",
+          "#1e2021",
+          "#303632",
+          "#1d425c",
+          "#71654a"
+        ],
+        "frames": [
+          {
+            "file": "552-0-0.webp",
+            "caption": "車庫が並ぶ薄暗い道で、黒い車の尾灯が赤く光る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/asap_graded_stills_0004027.jpg?itok=hVScgfam"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 553,
+    "edition": 7,
+    "title": "取引される植物に視点を渡す",
+    "group": "カメラ・視点",
+    "principle": "収穫から買い手の手元までを商品から見る。売る人も奪う人も同じ距離で目の前を入れ替わる。",
+    "near": 113,
+    "works": [
+      {
+        "title": "Dope Dealer",
+        "artist": "Schoolboy Q ft. E-40",
+        "year": 2016,
+        "directors": [
+          "Ryan Staake"
+        ],
+        "video": "https://www.youtube.com/watch?v=5OdDmC1-p4E",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは取引の主役を物に渡す視点を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2016/11/10/schoolboy-q-ft-e-40-dope-dealer-ryan-staake/44568",
+        "colors": [
+          "#121815",
+          "#2e2822",
+          "#433c32",
+          "#68503f",
+          "#95826d"
+        ],
+        "frames": [
+          {
+            "file": "553-0-0.webp",
+            "caption": "録音卓の横で、男性が片手をレンズへ突き出す。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/schoolboy-q-6.jpg?itok=YwzKKiuJ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 554,
+    "edition": 7,
+    "title": "街の記録に演じた日常を縫い込む",
+    "group": "路上・土地",
+    "principle": "東ロンドンの実景と演出した場面を二種類のフィルムで刻み、どこまでが普段の暮らしかを曖昧にする。",
+    "near": 277,
+    "works": [
+      {
+        "title": "Unruly",
+        "artist": "Newham Generals ft. Wiley",
+        "year": 2016,
+        "directors": [
+          "Oliver Jennings"
+        ],
+        "video": "https://www.youtube.com/watch?v=OYEaxFLxn-E",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2017の新人アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2016/11/29/newham-generals-ft-wiley-unruly-oliver-jennings/44932",
+        "award": "https://www.promonews.tv/news/2017/09/21/uk-music-video-awards-2017-here-are-nominations/49742",
+        "colors": [
+          "#1c1a1a",
+          "#3a3229",
+          "#604b37",
+          "#7b6851",
+          "#bdb9b1"
+        ],
+        "frames": [
+          {
+            "file": "554-0-0.webp",
+            "caption": "れんが塀の前で、フードの人物が手で顔を隠す。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Screen%20Shot%202016-11-28%20at%2014.36.23%202.jpg?itok=gt7Hi4Uh"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 555,
+    "edition": 7,
+    "title": "路上の一発撮りに大舞台の振付を持ち込む",
+    "group": "舞台・振付",
+    "principle": "白黒の画に即興的なグライムの身振りと計画された集団の動きを同居させ、両者のズレを見せ場にする。",
+    "near": 268,
+    "works": [
+      {
+        "title": "Resourceful",
+        "artist": "Monster Florence",
+        "year": 2016,
+        "directors": [
+          "Luke Davies"
+        ],
+        "video": "https://www.youtube.com/watch?v=-1y3_E_ZtNY",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2017の新人アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2016/12/09/monster-florence-resourceful-luke-davies/45172",
+        "award": "https://www.promonews.tv/news/2017/09/21/uk-music-video-awards-2017-here-are-nominations/49742",
+        "colors": [
+          "#1c1c1c",
+          "#2f2f2f",
+          "#474747",
+          "#676767",
+          "#9f9f9f"
+        ],
+        "frames": [
+          {
+            "file": "555-0-0.webp",
+            "caption": "白黒の通路に人々が並び、先頭の男性が正面を向く。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screen%20Shot%202016-12-08%20at%2017.04.00.jpg?itok=qyOjJc01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 556,
+    "edition": 7,
+    "title": "姿の見えない宇宙人からビールを救う",
+    "group": "現実と空想",
+    "principle": "空っぽの駐車場で男だけが必死に逃げる。手放せない飲み物が、何に襲われているのかという恐怖に笑いを混ぜる。",
+    "near": 125,
+    "works": [
+      {
+        "title": "Bergschrund",
+        "artist": "DJ Shadow ft. Nils Frahm",
+        "year": 2016,
+        "directors": [
+          "Matt Devine"
+        ],
+        "video": "https://www.youtube.com/watch?v=b4aCHMOP_w8",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは見えない脅威を想像させる発想を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2016/12/16/dj-shadow-ft-nils-frahm-bergschrund-matt-devine/45292",
+        "colors": [
+          "#141b21",
+          "#24353f",
+          "#3f5b6d",
+          "#6a95ae",
+          "#bce3ed"
+        ],
+        "frames": [
+          {
+            "file": "556-0-0.webp",
+            "caption": "暗闇に落ちた丸い光の上で男性の両足が浮く。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/MD_DJSHADOW_BERGSCHRUND_STILL_LATESTjpg.jpeg?itok=wR4gCdLo"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 557,
+    "edition": 7,
+    "title": "崩れた家の鏡を自分から逃げる迷路にする",
+    "group": "鏡・窓・画面",
+    "principle": "ゆっくり漂う視線が鏡の間を巡る。自己を知ろうとするほど、自分のいる場所もわからなくなる。",
+    "near": 104,
+    "works": [
+      {
+        "title": "Stillness In Wonderland",
+        "artist": "Little Simz",
+        "year": 2016,
+        "directors": [
+          "Jeremy Cole"
+        ],
+        "video": "https://www.youtube.com/watch?v=-atY2UEk8A0",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは荒廃した空間と揺れるカメラの組み合わせを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2016/12/20/little-simz-stillness-wonderland-jeremy-cole/45326",
+        "colors": [
+          "#031309",
+          "#031a0a",
+          "#17220d",
+          "#023210",
+          "#018729"
+        ],
+        "frames": [
+          {
+            "file": "557-0-0.webp",
+            "caption": "暗がりの右端に、緑の光を浴びた顔が浮かぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Screen%20Shot%202016-12-16%20at%2017.01.24.png?itok=Qp0ym628"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 558,
+    "edition": 7,
+    "title": "街のあらゆる角を服の撮影場所にする",
+    "group": "衣装・扮装",
+    "principle": "ロンドンの一角ごとに着替え、周りの仲間まで画面に収める。自分の街を巡る行為が一続きの服の披露になる。",
+    "near": 132,
+    "works": [
+      {
+        "title": "Big For Your Boots",
+        "artist": "Stormzy",
+        "year": 2017,
+        "directors": [
+          "DAPS"
+        ],
+        "video": "https://www.youtube.com/watch?v=dFOErVWlsxg",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsはストリートウェアと構図を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/02/10/stormzy-big-your-boots-daps/46079",
+        "colors": [
+          "#0f263a",
+          "#505b68",
+          "#747b87",
+          "#9aa1ae",
+          "#c3c8d5"
+        ],
+        "frames": [
+          {
+            "file": "558-0-0.webp",
+            "caption": "屋外でフード付きの服を着た男性二人が並んで立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/thumb_Screen%20Shot%202017-02-08%20at%2014.34.59_1024.jpg?itok=PKnQTPAD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 559,
+    "edition": 7,
+    "title": "ロンドン北部を仲間の移動と同じ速さで継ぐ",
+    "group": "乗り物・移動",
+    "principle": "何人かで地元を流す断片を粗い質感のまま畳みかける。街の名所より、一緒に移動する身体の調子が残る。",
+    "near": 246,
+    "works": [
+      {
+        "title": "Energy",
+        "artist": "Avelino (feat. Stormzy & Skepta)",
+        "year": 2017,
+        "directors": [
+          "Oliver Jennings"
+        ],
+        "video": "https://www.youtube.com/watch?v=89w_BaoRAmc",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2017の新人アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2017/02/18/avelino-feat-stormzy-skepta-energy-oliver-jennings/48152",
+        "award": "https://www.promonews.tv/news/2017/09/21/uk-music-video-awards-2017-here-are-nominations/49742",
+        "colors": [
+          "#151413",
+          "#860409",
+          "#39261e",
+          "#665c3d",
+          "#949268"
+        ],
+        "frames": [
+          {
+            "file": "559-0-0.webp",
+            "caption": "左端に赤い光が差し、背を向けた人物が影になる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/grade_master_empara_mi.00_05_32_12.Still017.jpg?itok=czCmph2h"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 560,
+    "edition": 7,
+    "title": "古い犯罪映画の役を箱ごと乗り替える",
+    "group": "衣装・扮装",
+    "principle": "狭い書き割りの中を一つずつ通り、粗い映画の質感でつなぐ。窮屈な舞台ほど役柄の変わり目がはっきりする。",
+    "near": 79,
+    "works": [
+      {
+        "title": "No Security",
+        "artist": "Skepta",
+        "year": 2017,
+        "directors": [
+          "Matt Walker",
+          "Skepta"
+        ],
+        "video": "https://www.youtube.com/watch?v=f6suaDGWmOo",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは簡素なセットと古い映画の質感を重ねる美術を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/02/24/skepta-no-security-matt-walker-skepta/46427",
+        "colors": [
+          "#1f160d",
+          "#674d38",
+          "#9d8364",
+          "#b6a382",
+          "#ccb998"
+        ],
+        "frames": [
+          {
+            "file": "560-0-0.webp",
+            "caption": "白いマネキンの列の前に、黒い帽子の男性が立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screen%20Shot%202017-02-24%20at%2013.19.57.jpg?itok=S77oY01z"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 561,
+    "edition": 7,
+    "title": "国旗を身に巻いて銃口の並びと向き合わせる",
+    "group": "役割・権力",
+    "principle": "一人が旗をまとい、公の制服を着た側が横列で銃を構える。国を代表する二種類の印が敵対して見える。",
+    "near": 176,
+    "works": [
+      {
+        "title": "Land Of The Free",
+        "artist": "Joey Bada$$",
+        "year": 2017,
+        "directors": [
+          "Nathan R. Smith",
+          "Joey Bada$$"
+        ],
+        "video": "https://www.youtube.com/watch?v=TeQW-9Cg8qs",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは大きな風景に置いた対照的な場面の強さを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/03/08/joey-bada-land-free-nathan-r-smith-joey-bada/46609",
+        "colors": [
+          "#1c2226",
+          "#6d6f73",
+          "#8ca4af",
+          "#bda696",
+          "#b3c9ce"
+        ],
+        "frames": [
+          {
+            "file": "561-0-0.webp",
+            "caption": "荒野の車の前で男性が星条旗を掲げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Joey%20Badass.jpg?itok=11NNTlBQ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 562,
+    "edition": 7,
+    "title": "強盗を目撃した子どもの自分と向き合う",
+    "group": "家族・記憶",
+    "principle": "記憶を映す窓を外し、当時の自分に席を与える。話すより長く待つことで、いまも残る幼い頃の痛みを見せる。",
+    "near": 186,
+    "works": [
+      {
+        "title": "Use Me",
+        "artist": "Future",
+        "year": 2017,
+        "directors": [
+          "Nick Walker"
+        ],
+        "video": "https://www.youtube.com/watch?v=PWjRMuyXl2o",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは子ども時代の傷に寄り添う控えめな速度を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/03/09/future-use-me-nick-walker/46673",
+        "colors": [
+          "#241e1b",
+          "#3a3c3b",
+          "#575d5b",
+          "#7e7f76",
+          "#97968a"
+        ],
+        "frames": [
+          {
+            "file": "562-0-0.webp",
+            "caption": "店のテーブルを挟み、少年と編み髪の男性が向き合う。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screen%20Shot%202017-03-08%20at%2011.53.15.png?itok=N0C5ciTc"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 563,
+    "edition": 7,
+    "title": "アルプスの恋路に別の録画を漏らす",
+    "group": "鏡・窓・画面",
+    "principle": "美しい山の映像に粗い画と音が次第に入り込み、見ていた旅を誰かの空想として疑わせる。",
+    "near": 248,
+    "works": [
+      {
+        "title": "Si L'on Ride",
+        "artist": "Ichon",
+        "year": 2017,
+        "directors": [
+          "Pierre Saba-Aris"
+        ],
+        "video": "https://www.youtube.com/watch?v=E90eZc1ndCw",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは画質の変化で物語を裏返す構成を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/03/15/ichon-si-lon-ride-pierre-saba-aris/46742",
+        "colors": [
+          "#111820",
+          "#27314d",
+          "#5b5f8b",
+          "#9b6f87",
+          "#d89786"
+        ],
+        "frames": [
+          {
+            "file": "563-0-0.webp",
+            "caption": "夕日の沈む山並みを背に、車のそばで二人が抱き合う。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_list/public/webform/Se%CC%81quence%2008%20-%20copie.jpg?itok=cTdU9aEH"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 564,
+    "edition": 7,
+    "title": "大統領まで道化にして素顔の一人を残す",
+    "group": "役割・権力",
+    "principle": "住民から権力者まで同じ種類の化粧をする。装わない顔のほうが、この世界で一番異様に見える。",
+    "near": 124,
+    "works": [
+      {
+        "title": "Lavender (Nightfall Remix)",
+        "artist": "Snoop Dogg & BADBADNOTGOOD",
+        "year": 2017,
+        "directors": [
+          "Jesse Wellens",
+          "James DeFina"
+        ],
+        "video": "https://www.youtube.com/watch?v=E4i3bAtEuJE",
+        "videoLabel": "元の映像リンク",
+        "backup": "https://www.youtube.com/watch?v=LbGpcS2HnvE",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは道化の扮装で政治風刺を組み立てる視覚的工夫を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/03/16/snoop-dogg-badbadnotgood-lavender-nightfall-remix-jesse-wellens-and-james-defina/46817",
+        "colors": [
+          "#2d2e45",
+          "#2637a8",
+          "#8d313d",
+          "#786977",
+          "#a196a0"
+        ],
+        "frames": [
+          {
+            "file": "564-0-0.webp",
+            "caption": "青い幕の前で道化の顔をした男性が指をさし、下に速報が流れる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screen%20Shot%202017-03-16%20at%2012.38.26.jpg?itok=9sRtAv7r"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 565,
+    "edition": 7,
+    "title": "事故を境に前半の人物を逆行する世界へ戻す",
+    "group": "時間・編集",
+    "principle": "車内の長回しで出会った現実を、建物が崩れ周囲が逆向きに動く世界でもう一度たどる。",
+    "near": 101,
+    "works": [
+      {
+        "title": "Birds In The Trap",
+        "artist": "Travis Scott",
+        "year": 2017,
+        "directors": [
+          "Fleur Fortune"
+        ],
+        "video": "https://www.youtube.com/watch?v=Tcz3aN5gWcU",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは前後半の場面を響き合わせる構成を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/03/21/travis-scott-birds-trap-fleur-fortune/46903",
+        "colors": [
+          "#212724",
+          "#464a3d",
+          "#596e6d",
+          "#86abbc",
+          "#9fc4d7"
+        ],
+        "frames": [
+          {
+            "file": "565-0-0.webp",
+            "caption": "顔を傷つけた男性が白い背景に横たわり、目を閉じる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screen%20Shot%202017-03-21%20at%2011.11.43.jpg?itok=hXV3-TtZ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 566,
+    "edition": 7,
+    "title": "若いラッパーの暮らしに一本分の時間を渡す",
+    "group": "時間・編集",
+    "principle": "別の街で音楽を作る若者に長く付き添う。次のスターを紹介する距離より近く、暮らしの癖までを見せる。",
+    "near": 182,
+    "works": [
+      {
+        "title": "Chasing Flies",
+        "artist": "Tinie Tempah ft. Nea",
+        "year": 2017,
+        "directors": [
+          "Emil Nava"
+        ],
+        "video": "https://www.youtube.com/watch?v=Prj0XMsfafI",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2017の英国アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2017/04/05/tinie-tempah-ft-nea-chasing-flies-emil-nava/47181",
+        "award": "https://www.promonews.tv/news/2017/09/21/uk-music-video-awards-2017-here-are-nominations/49742",
+        "colors": [
+          "#0d1209",
+          "#1b170a",
+          "#311e0c",
+          "#213826",
+          "#26402d"
+        ],
+        "frames": [
+          {
+            "file": "566-0-0.webp",
+            "caption": "緑の薄明かりの中で、女性が男性の肩に顔を寄せる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/image1_3.JPG?itok=Jjxc_F2z"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 567,
+    "edition": 7,
+    "title": "盗難車の両脇にバイクと馬を並走させる",
+    "group": "乗り物・移動",
+    "principle": "馬と二輪車が同じ隊列を組み、盗んだ車を囲んで走る。ダブリンの街に異なる時代の追走劇が重なる。",
+    "near": 258,
+    "works": [
+      {
+        "title": "Flexin'",
+        "artist": "Rejjie Snow (ft. Ebenezer)",
+        "year": 2017,
+        "directors": [
+          "Jamie Delaney"
+        ],
+        "video": "https://www.youtube.com/watch?v=cVQ7uuVfMUE",
+        "videoLabel": "元の映像リンク",
+        "backup": "https://jamiedelaney.com/work/rejjie-snow-flexin/",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは故郷の普段見えない側を引き出す不穏な疾走感を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/04/24/rejjie-snow-ft-ebenezer-flexin-jamie-delaney/47487",
+        "colors": [
+          "#1f2322",
+          "#334448",
+          "#587076",
+          "#9cb5c0",
+          "#bcd2dc"
+        ],
+        "frames": [
+          {
+            "file": "567-0-0.webp",
+            "caption": "黒い車の屋根に一人が座り、両脇に馬とバイクが並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/premiere-rejjie-snow-flexin-1492692103.jpg?itok=Dy7RNpe5"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 568,
+    "edition": 7,
+    "title": "暴動の中を高級車の窓越しに通る",
+    "group": "鏡・窓・画面",
+    "principle": "外で社会が崩れても車内では甘い時間が続く。主人公が一歩降りたとき、身を守っていた境目が消える。",
+    "near": 105,
+    "works": [
+      {
+        "title": "Mask Off",
+        "artist": "Future",
+        "year": 2017,
+        "directors": [
+          "Colin Tilley"
+        ],
+        "video": "https://www.youtube.com/watch?v=xvZqHgFz51I",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは緊張を保つ世界の作り込みを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/05/12/future-mask-colin-tilley/47726",
+        "colors": [
+          "#672f24",
+          "#9d3721",
+          "#c76632",
+          "#df9344",
+          "#f3d687"
+        ],
+        "frames": [
+          {
+            "file": "568-0-0.webp",
+            "caption": "橙色の光に包まれた男性がサングラス越しに振り向く。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screen%20Shot%202017-05-11%20at%2017.10.18.jpg?itok=P6yxXuQN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 569,
+    "edition": 7,
+    "title": "逃げるたびに持ち物を減らす",
+    "group": "小道具・食べ物",
+    "principle": "灰色の無人地帯を走る人が、身にくくった家財を一つずつ捨てていく。移動距離を失った物で数えられる。",
+    "near": 302,
+    "works": [
+      {
+        "title": "Immigrant Boogie",
+        "artist": "Ghostpoet",
+        "year": 2017,
+        "directors": [
+          "Zhang + Knight"
+        ],
+        "video": "https://www.youtube.com/watch?v=hjZTIootFOU",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは逃走だけに絞った映画的な緊張感を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/05/18/ghostpoet-immigrant-boogie-zhang-knight/47833",
+        "colors": [
+          "#474643",
+          "#57554e",
+          "#64665f",
+          "#687774",
+          "#778781"
+        ],
+        "frames": [
+          {
+            "file": "569-0-0.webp",
+            "caption": "灰色の空の下、大荷物を抱えた人物が砂地を進む。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Ghostpoet.png?itok=jFmoE-si"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 570,
+    "edition": 7,
+    "title": "口論中の寝室に頭の中の出演者を呼ぶ",
+    "group": "現実と空想",
+    "principle": "二人が考えを言い合うたび、恐竜も神も脳まで同じ部屋に現れる。言葉の届く範囲だけが広がっていく。",
+    "near": 215,
+    "works": [
+      {
+        "title": "Pillow Talking",
+        "artist": "Lil Dicky feat. Brain",
+        "year": 2017,
+        "directors": [
+          "Tony Yacenda"
+        ],
+        "video": "https://www.youtube.com/watch?v=NWWeQlXfSa0",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは一室の対話を十数分の大作に育てる演出を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/05/24/lil-dicky-pillow-talking-ft-brain-tony-yacenda/47864",
+        "colors": [
+          "#130d1a",
+          "#2f272e",
+          "#4e4349",
+          "#7a6e6f",
+          "#9d9599"
+        ],
+        "frames": [
+          {
+            "file": "570-0-0.webp",
+            "caption": "男女が話すベッドの上に、小さな顔のついた生き物がいる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/lildicky-pillow-video.jpg?itok=IPZ3_Ru-"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 571,
+    "edition": 7,
+    "title": "駐車場の遊びを巡り最後に上から見渡す",
+    "group": "カメラ・視点",
+    "principle": "日暮れの舗装路を自転車、バスケ、車の回転とたどり、最後に視点を上げる。別々に見てきた遊びが一枚の景色になる。",
+    "near": 238,
+    "works": [
+      {
+        "title": "All Around The World",
+        "artist": "Mura Masa ft. Desiigner",
+        "year": 2017,
+        "directors": [
+          "Yoni Lappin"
+        ],
+        "video": "https://www.youtube.com/watch?v=Z9doCz9P6Pw",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは夏の夕暮れを途切れずに巡る撮影を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/06/07/mura-masa-ft-desiigner-all-around-world-yoni-lappin/48116",
+        "colors": [
+          "#443f46",
+          "#576472",
+          "#828b95",
+          "#b3bac3",
+          "#d2d8de"
+        ],
+        "frames": [
+          {
+            "file": "571-0-0.webp",
+            "caption": "ヤシの木が並ぶ広場で、自転車の子どもがこちらに向かう。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screen%20Shot%202017-06-06%20at%2014.06.10.jpg?itok=Xzk7T9Rn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 572,
+    "edition": 7,
+    "title": "ポーズを取るたび別の雑誌の表紙にする",
+    "group": "鏡・窓・画面",
+    "principle": "何もない白い撮影所で身構えた姿が、おなじみの雑誌に次々と採用される。実績を本物らしい架空の刊行物で先取りする。",
+    "near": 118,
+    "works": [
+      {
+        "title": "Walk The Walk",
+        "artist": "Bossman Birdie",
+        "year": 2017,
+        "directors": [
+          "Luke Davies"
+        ],
+        "video": "https://www.youtube.com/watch?v=8R3dC38P3n0",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2017の新人アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2017/06/08/bossman-birdie-walk-walk-luke-davies/48104",
+        "award": "https://www.promonews.tv/news/2017/09/21/uk-music-video-awards-2017-here-are-nominations/49742",
+        "colors": [
+          "#2e1e1e",
+          "#234d5e",
+          "#654037",
+          "#946a5c",
+          "#c8ad97"
+        ],
+        "frames": [
+          {
+            "file": "572-0-0.webp",
+            "caption": "口元を画面いっぱいに捉え、上の歯に金属が光る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/2.2.jpg?itok=5uMxFlKZ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 573,
+    "edition": 7,
+    "title": "夜空の星を結んで歌い手の縁を残す",
+    "group": "家族・記憶",
+    "principle": "黒い背景に散った光の点を動かし、身体の外周だけを読ませる。細い光でもラップの勢いが伝わる。",
+    "near": 231,
+    "works": [
+      {
+        "title": "Space",
+        "artist": "Dizzee Rascal",
+        "year": 2017,
+        "directors": [
+          "Ben Drury"
+        ],
+        "video": "https://www.youtube.com/watch?v=DWa2BNMYY68",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは身振りと言葉を邪魔しない控えめな視覚効果を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/06/20/dizzee-rascal-space-ben-drury/48321",
+        "colors": [
+          "#211f27",
+          "#4b4951",
+          "#7a777f",
+          "#afadb4",
+          "#e5e3e8"
+        ],
+        "frames": [
+          {
+            "file": "573-0-0.webp",
+            "caption": "黒い背景の中で、人の輪郭が白い光の粒で浮かぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Dizzee-Rascal-Space_0.jpg?itok=lNB2Zej8"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 574,
+    "edition": 7,
+    "title": "捨てられた車の原っぱに王座を運ぶ",
+    "group": "小道具・食べ物",
+    "principle": "朽ちる車のそばに椅子を置き、誰も欲しがらなかった物すべての王として座らせる。",
+    "near": 157,
+    "works": [
+      {
+        "title": "Unborn",
+        "artist": "Rejjie Snow",
+        "year": 2017,
+        "directors": [
+          "Joe Bird"
+        ],
+        "video": "https://www.youtube.com/watch?v=PD_MFad5iko",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは放棄された物の美しさを拾うフィルム撮影を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/06/21/rejjie-snow-unborn-joe-bird/48326",
+        "colors": [
+          "#1f1719",
+          "#482323",
+          "#3f414c",
+          "#74676f",
+          "#9cbabc"
+        ],
+        "frames": [
+          {
+            "file": "574-0-0.webp",
+            "caption": "赤と青に照らされた車内で、一人が腕を上げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/IMG_3838.JPG?itok=HaqGTuo8"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 575,
+    "edition": 7,
+    "title": "舞台裏の取材中に本編の企画を替える",
+    "group": "役割・権力",
+    "principle": "撮影の経緯を説明する映像がいつの間にか本編になる。転換の瞬間が裏話なのか台本なのかを見失わせる。",
+    "near": 161,
+    "works": [
+      {
+        "title": "Let Me Breathe",
+        "artist": "Action Bronson",
+        "year": 2017,
+        "directors": [
+          "James Larese"
+        ],
+        "video": "https://www.youtube.com/watch?v=vbqCyrUQrlo",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは舞台裏と本編が入り交じる奇抜な構成を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/07/05/action-bronson-let-me-breathe-james-larese/48559",
+        "colors": [
+          "#201f21",
+          "#44444a",
+          "#5b6367",
+          "#849598",
+          "#e8ebe7"
+        ],
+        "frames": [
+          {
+            "file": "575-0-0.webp",
+            "caption": "金髪の男性が煙草をくわえ、後ろに帽子の人物が立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screen%20Shot%202017-07-05%20at%2012.33.07.jpg?itok=_5eBOOVv"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 576,
+    "edition": 7,
+    "title": "代用品で満ちた街に同じ薄煙を流す",
+    "group": "光・色",
+    "principle": "楽しみがことごとく人工物に替わった未来を、どの人物の暮らしにも染み込む煙で一つにつなぐ。",
+    "near": 263,
+    "works": [
+      {
+        "title": "Freakshow",
+        "artist": "Ghostpoet",
+        "year": 2017,
+        "directors": [
+          "Zhang + Knight"
+        ],
+        "video": "https://www.youtube.com/watch?v=gzF00zaK56I",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは不穏な近未来を支える構図を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/07/11/ghostpoet-freak-show-zhang-knight/48644",
+        "colors": [
+          "#272b2d",
+          "#454441",
+          "#64635d",
+          "#85837a",
+          "#9d9789"
+        ],
+        "frames": [
+          {
+            "file": "576-0-0.webp",
+            "caption": "薄い煙の向こうで、五人の影が遠くの街を見下ろす。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screen%20Shot%202017-07-11%20at%2014.13.58.jpg?itok=dGfnW01c"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 577,
+    "edition": 7,
+    "title": "料理の正体を伏せて調理場を下から覗く",
+    "group": "カメラ・視点",
+    "principle": "台所に極端に低い視点と接写を集める。外から人は来たがるのに、中にいる者には出口さえなさそうに見える。",
+    "near": 289,
+    "works": [
+      {
+        "title": "Lost",
+        "artist": "Danny Brown",
+        "year": 2017,
+        "directors": [
+          "Matilda Finn"
+        ],
+        "video": "https://www.youtube.com/watch?v=Kk8NVDzAF1s",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは白黒の撮影と極端な視点による閉塞感を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/07/20/danny-brown-lost-matilda-finn/48781",
+        "colors": [
+          "#1f1f1f",
+          "#474747",
+          "#767676",
+          "#aeaeae",
+          "#e2e2e2"
+        ],
+        "frames": [
+          {
+            "file": "577-0-0.webp",
+            "caption": "丸く縁取られた白黒の視界に大きく開いた口が迫る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Danny%20Brown%20-%20Lost.jpg?itok=CqWwOwqO"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 578,
+    "edition": 7,
+    "title": "個人の告白に社会の記録をぶつける",
+    "group": "家族・記憶",
+    "principle": "夫婦の間の反省を、黒人の暮らしをめぐる大量の断片に重ねる。一人の声が届く範囲を家の外へ押し広げる。",
+    "near": 246,
+    "works": [
+      {
+        "title": "4:44",
+        "artist": "Jay-Z",
+        "year": 2017,
+        "directors": [
+          "TNEG"
+        ],
+        "video": "https://www.youtube.com/watch?v=MOcdhQ9KfJA",
+        "videoLabel": "元の映像リンク",
+        "backup": "https://music.apple.com/us/music-video/4-44/1444871668",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは私的な問題と政治的な経験を編み合わせる構成を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/07/20/jay-z-444-tneg/48811",
+        "colors": [
+          "#1c1d1e",
+          "#373836",
+          "#4d4f4e",
+          "#686f6f",
+          "#8fa2ae"
+        ],
+        "frames": [
+          {
+            "file": "578-0-0.webp",
+            "caption": "屋外で一人が両腕を広げ、もう一人が額に手を添える。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Jay%20Z%20444%20by%20TNEG.jpg?itok=IaIB6y4v"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 579,
+    "edition": 7,
+    "title": "親の録音場所を息子に案内させる",
+    "group": "家族・記憶",
+    "principle": "土地に詳しい客演者が、自分の父も使った録音スタジオへ主役を導く。音楽史を家族の訪問先としてたどれる。",
+    "near": 89,
+    "works": [
+      {
+        "title": "Bam",
+        "artist": "Jay-Z ft Damian Marley",
+        "year": 2017,
+        "directors": [
+          "Rohan Blair-Mangat"
+        ],
+        "video": "https://www.youtube.com/watch?v=nXXxUNJ23uk",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2017のカラーグレーディング部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2017/07/24/jay-z-ft-damian-marley-bam-rohan-blair-mangat/48853",
+        "award": "https://www.promonews.tv/news/2017/09/21/uk-music-video-awards-2017-here-are-nominations/49742",
+        "colors": [
+          "#19100c",
+          "#271b13",
+          "#352c22",
+          "#4c4334",
+          "#736836"
+        ],
+        "frames": [
+          {
+            "file": "579-0-0.webp",
+            "caption": "ジャマイカ国旗のある録音室で、帽子の男性が振り向く。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/005.jpeg?itok=eAda5mjp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 580,
+    "edition": 7,
+    "title": "泳ぎと走りのあとでレコードを氷に封じる",
+    "group": "小道具・食べ物",
+    "principle": "夜のプールと模型の車を光の少なさでつなぎ、最後に氷の中のターンテーブルを置く。回るはずの物だけが止まる。",
+    "near": 100,
+    "works": [
+      {
+        "title": "Corridors",
+        "artist": "DJ Shadow feat. Steven Price",
+        "year": 2017,
+        "directors": [
+          "Dan Emmerson"
+        ],
+        "video": "https://www.youtube.com/watch?v=uPQVy13gqfw",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは人工の動きと優雅な泳ぎを結ぶ照明を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/08/02/dj-shadow-corridors-dan-emmerson/49034",
+        "colors": [
+          "#1a343b",
+          "#20434c",
+          "#2b5860",
+          "#4e8087",
+          "#779da2"
+        ],
+        "frames": [
+          {
+            "file": "580-0-0.webp",
+            "caption": "青い水中で、丸く広がった髪と二つの肩が影になる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/DJ%20Shadow%20Corridors.jpg?itok=sAP92vo2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 581,
+    "edition": 7,
+    "title": "街で出会った人々に小さな公演で応える",
+    "group": "群衆・仲間",
+    "principle": "市場やジムで働く人と遊ぶ人を訪ね歩き、最後に自分が演じる時間を渡す。訪問の積み重ねがステージの前置きになる。",
+    "near": 182,
+    "works": [
+      {
+        "title": "Spirit",
+        "artist": "J Hus",
+        "year": 2017,
+        "directors": [
+          "Hugo Jenkins"
+        ],
+        "video": "https://www.youtube.com/watch?v=hBgF6JrWaO8",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsはアクラの暮らしの活気を捉えた映像を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/08/02/j-hus-spirit-hugo-jenkins/49042",
+        "colors": [
+          "#3f4243",
+          "#766a60",
+          "#9d8c7c",
+          "#d3cdc5",
+          "#f1eade"
+        ],
+        "frames": [
+          {
+            "file": "581-0-0.webp",
+            "caption": "見物人の前で、バイクが砂煙を巻き上げて車体を傾ける。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/J%20Hus%20%27Spirit%27%20by%20Hugo%20Jenkins.jpg?itok=BJmRthLC"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 582,
+    "edition": 7,
+    "title": "司会者を視聴者に回し最後に番組を壊させる",
+    "group": "鏡・窓・画面",
+    "principle": "司会をしていた人が歴史映像の受け手になり、やがて自分の番組のセットを壊す側に立つ。画面に対する権限が三度変わる。",
+    "near": 239,
+    "works": [
+      {
+        "title": "Hypocrisy",
+        "artist": "Skepta",
+        "year": 2017,
+        "directors": [
+          "Matt Walker",
+          "Skepta"
+        ],
+        "video": "https://www.youtube.com/watch?v=tF3y-HUxZTI",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは司会者から観客へと転じる役の意外性を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/08/10/skepta-hypocrisy-matt-walker/49132",
+        "colors": [
+          "#11242c",
+          "#603c3f",
+          "#d37bc2",
+          "#bd8d69",
+          "#37cbb8"
+        ],
+        "frames": [
+          {
+            "file": "582-0-0.webp",
+            "caption": "カラフルな絵を背に、花束を持つ男性と黒い服の女性が並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Skepta%20Hypocrisy.jpg?itok=IFGdEqwj"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 583,
+    "edition": 7,
+    "title": "走る先を編集の継ぎ目へぶつける",
+    "group": "時間・編集",
+    "principle": "逃げる人を次の映像に突っ込ませて進ませる。追っ手よりも次の切り替わりが迫ってくる。",
+    "near": 307,
+    "works": [
+      {
+        "title": "Run",
+        "artist": "Oscar #Worldpeace",
+        "year": 2017,
+        "directors": [
+          "Taz Tron Delix"
+        ],
+        "video": "https://www.youtube.com/watch?v=4uTOawhqXZM",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは粗い画質を生かした意外な場面転換を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/08/15/oscar-worldpeace-run-taz-tron-delix/49240",
+        "colors": [
+          "#231612",
+          "#351f14",
+          "#4f2e1a",
+          "#6f3e25",
+          "#a78951"
+        ],
+        "frames": [
+          {
+            "file": "583-0-0.webp",
+            "caption": "胴体を横にした男性が画面の上端に沿って浮かんでいる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Oscar%20Worldpeace%20%27Run%27%20by%20Taz%20Tron%20Delix.jpg?itok=kXzbRTQL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 584,
+    "edition": 7,
+    "title": "ガラスの都を外縁の歩行者から見せる",
+    "group": "路上・土地",
+    "principle": "富が集まる高層群を遠くに残し、家賃で押し出された人々の側を歩く。街の中心までの距離が経済格差に見える。",
+    "near": 199,
+    "works": [
+      {
+        "title": "Highs And Lows",
+        "artist": "Slick Don",
+        "year": 2017,
+        "directors": [
+          "Broken Antenna"
+        ],
+        "video": "https://www.youtube.com/watch?v=g6J9CT5Byqc",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2017の新人アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2017/09/03/slick-don-highs-and-lows-broken-antenna/51187",
+        "award": "https://www.promonews.tv/news/2017/09/21/uk-music-video-awards-2017-here-are-nominations/49742",
+        "colors": [
+          "#1e1e1e",
+          "#3b3b3b",
+          "#595959",
+          "#7c7c7c",
+          "#9e9e9e"
+        ],
+        "frames": [
+          {
+            "file": "584-0-0.webp",
+            "caption": "白黒のビル群を背に、フードの男性が壁の横に立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/SLICK%20DON%20HAL%20v07_SBTV-7.jpg?itok=9Kq8Rq2s"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 585,
+    "edition": 7,
+    "title": "部屋を大きく一巡する間に惨事を画面外に置く",
+    "group": "カメラ・視点",
+    "principle": "専用の機材で豪華な室内を隅々まで巡る。視界が広がるほど、肝心な暴力の瞬間を見逃していることが際立つ。",
+    "near": 189,
+    "works": [
+      {
+        "title": "Homie",
+        "artist": "Young Thug & Carnage: Young Martha ft Meek Mill",
+        "year": 2017,
+        "directors": [
+          "Oscar Hudson"
+        ],
+        "video": "https://www.youtube.com/watch?v=LyrQog0JXOA",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2017の美術部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2017/09/11/young-thug-carnage-young-martha-ft-meek-mill-homie-oscar-hudson/49601",
+        "award": "https://www.promonews.tv/news/2017/09/21/uk-music-video-awards-2017-here-are-nominations/49742",
+        "colors": [
+          "#131314",
+          "#715a3c",
+          "#8c7b5a",
+          "#a4926f",
+          "#c3b391"
+        ],
+        "frames": [
+          {
+            "file": "585-0-0.webp",
+            "caption": "天井の照明の横に、男性の全身が斜めに映る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screen%20Shot%202017-09-11%20at%2015.02.15.jpg?itok=29zFzdOv"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 586,
+    "edition": 7,
+    "title": "母と息子の関係を何組もの家族で反復する",
+    "group": "家族・記憶",
+    "principle": "特定の母を思う歌を、別々の母子の距離や表情に預ける。似ていない二人組の間に同じ親密さが見える。",
+    "near": 240,
+    "works": [
+      {
+        "title": "Sun Of Jean",
+        "artist": "Loyle Carner",
+        "year": 2017,
+        "directors": [
+          "Joao Retorta"
+        ],
+        "video": "https://www.youtube.com/watch?v=dugqylGhjrk",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは無条件の愛を扱う繊細な描写を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/09/14/loyle-carner-sun-jean-joao-retorta/49664",
+        "colors": [
+          "#134043",
+          "#30554f",
+          "#51695d",
+          "#7f7962",
+          "#a19275"
+        ],
+        "frames": [
+          {
+            "file": "586-0-0.webp",
+            "caption": "光を浴びた少年の横顔に黄色い縁取りの英字が重なる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/LOYLE_CARNER-SON_OF_JEAN-MASTER.00_00_09_12.Still004.jpg?itok=6oM90LqK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 587,
+    "edition": 7,
+    "title": "少年の転落に別の場所から何曲も割り込ませる",
+    "group": "時間・編集",
+    "principle": "ロンドンの少年が悪事に引き寄せられる物語を、本人の歌う場面で区切る。一枚のアルバムが一人の選択を多方面から照らす。",
+    "near": 224,
+    "works": [
+      {
+        "title": "Gang Signs & Prayer (The Film)",
+        "artist": "Stormzy",
+        "year": 2017,
+        "directors": [
+          "Rollo Jackson"
+        ],
+        "video": "https://www.youtube.com/watch?v=TE4yRty0bx8",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2018の英国アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2017/09/29/stormzy-gang-signs-prayer-film-rollo-jackson/49845",
+        "award": "https://www.promonews.tv/news/2018/09/27/uk-music-video-awards-2018-all-nominations/55245",
+        "colors": [
+          "#242321",
+          "#484942",
+          "#7b6c59",
+          "#a0988c",
+          "#d5cac4"
+        ],
+        "frames": [
+          {
+            "file": "587-0-0.webp",
+            "caption": "商品棚の間を、自転車に乗った二人が縦に並んで進む。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/stormzy%20film.jpeg?itok=-Bi_fVEY"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 588,
+    "edition": 7,
+    "title": "常連客の老いを次の夜遊びまでの時間で描く",
+    "group": "時間・編集",
+    "principle": "人を惹きつける夜の顔より先に、また夜が来るのを待つ老人の疲れを見せる。賑わいが来ても一人の時間が透けている。",
+    "near": 208,
+    "works": [
+      {
+        "title": "Woe Is Meee",
+        "artist": "Ghostpoet",
+        "year": 2017,
+        "directors": [
+          "Savannah Setten"
+        ],
+        "video": "https://www.youtube.com/watch?v=9N1ZtVi6QCQ",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは老いた遊び人を描く寂しさとユーモアを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/11/08/ghostpoet-woe-meee-savannah-setten/50368",
+        "colors": [
+          "#0d1e06",
+          "#382c0f",
+          "#0f4042",
+          "#6f782c",
+          "#e6e8cd"
+        ],
+        "frames": [
+          {
+            "file": "588-0-0.webp",
+            "caption": "女性がブラウン管の隣で緑の光を浴びて上を向く。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/IMG_3536.jpeg?itok=0douechM"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 589,
+    "edition": 7,
+    "title": "宴の参加者どうしの遠近を狂わせる",
+    "group": "カメラ・視点",
+    "principle": "精密なセットと立ち位置で奥行きの読み方を惑わす。人と人との距離まで信用できないパーティーになる。",
+    "near": 79,
+    "works": [
+      {
+        "title": "Perplexing Pegasus",
+        "artist": "Rae Sremmurd",
+        "year": 2017,
+        "directors": [
+          "Tomás Whitmore"
+        ],
+        "video": "https://www.youtube.com/watch?v=lMSHTnkVJVs",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは作り込んだ美術と遠近法の錯覚を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/11/23/rae-sremmurd-perplexing-pegasus-tom%C3%A1s-whitmore/50659",
+        "colors": [
+          "#2f252a",
+          "#692f3e",
+          "#92486a",
+          "#b36d9e",
+          "#cda1c1"
+        ],
+        "frames": [
+          {
+            "file": "589-0-0.webp",
+            "caption": "ピンクの部屋で、一人が仲間の横で台の上に身をかがめる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/rae_1.jpg?itok=7d2_mjBS"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 590,
+    "edition": 7,
+    "title": "雨の中に仲間を残し一人だけ馬に乗せる",
+    "group": "群衆・仲間",
+    "principle": "雨に打たれる集団と騎乗する一人を置く。外界から退く感覚が、仲間との高さや移動の違いに表れる。",
+    "near": 109,
+    "works": [
+      {
+        "title": "Lord",
+        "artist": "Young Fathers",
+        "year": 2017,
+        "directors": [
+          "Rianne White"
+        ],
+        "video": "https://www.youtube.com/watch?v=Uz-uEW_Rur4",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは雨と海辺の騎馬像がつくる暗い印象を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/11/24/young-fathers-lord-rianne-white/50700",
+        "colors": [
+          "#18151d",
+          "#2f2d38",
+          "#3c3e4e",
+          "#404252",
+          "#5b545b"
+        ],
+        "frames": [
+          {
+            "file": "590-0-0.webp",
+            "caption": "片腕を上げた男性が黒い馬に乗り、水しぶきを上げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Young%20Fathers%20%27Lord%27%20by%20Rianne%20White.jpg?itok=ncIva0k8"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 591,
+    "edition": 7,
+    "title": "大合唱のできる群衆に沈黙を渡す",
+    "group": "群衆・仲間",
+    "principle": "若者たちの声を先に満たし、全員で音を止める。追悼の静けさを、その場にいる人数で感じさせる。",
+    "near": 229,
+    "works": [
+      {
+        "title": "Blinded By Your Grace Pt. 2",
+        "artist": "Stormzy feat. MNEK",
+        "year": 2017,
+        "directors": [
+          "Nez"
+        ],
+        "video": "https://www.youtube.com/watch?v=HPuj6UISMhs",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2018の英国ポップビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2017/12/18/stormzy-blinded-your-grace-pt-2-nez/51078",
+        "award": "https://www.promonews.tv/news/2018/09/27/uk-music-video-awards-2018-all-nominations/55245",
+        "colors": [
+          "#1a1a1a",
+          "#3f3f3f",
+          "#696b6a",
+          "#989a99",
+          "#e4e9e5"
+        ],
+        "frames": [
+          {
+            "file": "591-0-0.webp",
+            "caption": "白黒の集合住宅の前で、男性が人差し指を高く上げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/_STORMZY_GRACE_FINAL_h264.mp4_.00_01_00_14.Still005.jpg?itok=j0qQVK2K"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 592,
+    "edition": 7,
+    "title": "母の秘めた恋を息子の目の高さから見守る",
+    "group": "家族・記憶",
+    "principle": "隣人との親しさを公にできない母を息子が見つめ、最後は母自身の言葉に譲る。子の記憶の外にあった人生が開く。",
+    "near": 174,
+    "works": [
+      {
+        "title": "Smile",
+        "artist": "Jay-Z ft. Gloria Carter",
+        "year": 2017,
+        "directors": [
+          "Miles Jay"
+        ],
+        "video": "https://www.youtube.com/watch?v=SSumXG5_rs8",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは母の経験に寄り添う丁寧な撮影を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/12/20/jay-z-ft-gloria-carter-smile-miles-jay/51025",
+        "colors": [
+          "#110a09",
+          "#160d0b",
+          "#27100b",
+          "#41120e",
+          "#573122"
+        ],
+        "frames": [
+          {
+            "file": "592-0-0.webp",
+            "caption": "赤い服の女性が薄暗い中で男性に後ろから寄り添う。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/IMG_2101.JPG?itok=f_lMUDoq"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 593,
+    "edition": 7,
+    "title": "買い物に行く子を警察の上空照明で追う",
+    "group": "光・色",
+    "principle": "ささやかな用事から帰った子を追う光が、屋上に集まった人々まで照らす。日常の側が勝手に事件の現場にされる。",
+    "near": 114,
+    "works": [
+      {
+        "title": "Marcy Me",
+        "artist": "Jay-Z",
+        "year": 2018,
+        "directors": [
+          "The Safdie Brothers"
+        ],
+        "video": "https://www.youtube.com/watch?v=i5fxxMRzi1Q",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは上空からの監視で幼さの終わりを描く構成を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2018/01/03/jay-z-marcy-me-safdie-brothers/51192",
+        "colors": [
+          "#222139",
+          "#354561",
+          "#7e4466",
+          "#5f859a",
+          "#7cbfc6"
+        ],
+        "frames": [
+          {
+            "file": "593-0-0.webp",
+            "caption": "腕を上げた少年の顔に、手の形をした影が落ちる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/24-Jay-Z-Marcy-Me.w600.h315.2x.jpg?itok=ddhIYw3_"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 594,
+    "edition": 7,
+    "title": "標的への愛情を宮殿での任務に持ち込む",
+    "group": "役割・権力",
+    "principle": "殺し屋と標的という関係と、恋人どうしの関係が同じ二人に宿る。歴史のある宮殿の広さが公私の葛藤を際立たせる。",
+    "near": 262,
+    "works": [
+      {
+        "title": "Let Me Down",
+        "artist": "Jorja Smith ft. Stormzy",
+        "year": 2018,
+        "directors": [
+          "Hector Dockrill"
+        ],
+        "video": "https://www.youtube.com/watch?v=gaEPYljtIAw",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは宮殿の空間がもたらすスパイ映画のような緊張感を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2018/01/22/jorja-smith-ft-stormzy-let-me-down-hector-dockrill/51432",
+        "colors": [
+          "#2b2a1d",
+          "#5f4a30",
+          "#7b765e",
+          "#9e733c",
+          "#8f9180"
+        ],
+        "frames": [
+          {
+            "file": "594-0-0.webp",
+            "caption": "金髪の女性が黒い眼鏡をかけ、戸口から上を見上げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/%20Jorja%20Smith%20ft.%20Stormzy%20%27Let%20Me%20Down%27%20by%20Hector%20Dockrill.jpg?itok=DHi2NRu2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 595,
+    "edition": 7,
+    "title": "飲食店のカード卓を格闘劇へ開く",
+    "group": "部屋・建築",
+    "principle": "目立つスーツで卓を囲んだ一行が敵と対峙し、武術を披露する。座ったままの駆け引きが全身の見せ場に変わる。",
+    "near": 110,
+    "works": [
+      {
+        "title": "Stir Fry",
+        "artist": "Migos",
+        "year": 2018,
+        "directors": [
+          "Sing J Lee",
+          "Quavo"
+        ],
+        "video": "https://www.youtube.com/watch?v=HI-mXMr8glQ",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは昔のカンフー映画を今の装いで演じる面白さを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2018/02/05/migos-stir-fry-sing-j-lee-quavo/51617",
+        "colors": [
+          "#211911",
+          "#8d360c",
+          "#4f4d3f",
+          "#a27f42",
+          "#bcbb8e"
+        ],
+        "frames": [
+          {
+            "file": "595-0-0.webp",
+            "caption": "赤と金の丸い門の前で、黒い服の三人が銃を構える。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Migos%20%27Stir%20Fry%27%20by%20Sing%20J%20Lee.jpg?itok=PFQ57WKo"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 596,
+    "edition": 7,
+    "title": "氷上の踊りに氷の下から演奏を届ける",
+    "group": "舞台・振付",
+    "principle": "湖の表で人が踊り、演奏者は氷の裏にいる。一枚の床が両者を隔てながら、上下を同じ舞台にする。",
+    "near": 100,
+    "works": [
+      {
+        "title": "Water Baby",
+        "artist": "Tom Misch ft. Loyle Carner",
+        "year": 2018,
+        "directors": [
+          "Georgia Hudson"
+        ],
+        "video": "https://www.youtube.com/watch?v=Tj-4gZ9fuGE",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2018の英国アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2018/02/16/tom-misch-ft-loyle-carner-water-baby-georgia-hudson/51749",
+        "award": "https://www.promonews.tv/news/2018/09/27/uk-music-video-awards-2018-all-nominations/55245",
+        "colors": [
+          "#0a132b",
+          "#253e5b",
+          "#52809e",
+          "#6a97b3",
+          "#79a8c1"
+        ],
+        "frames": [
+          {
+            "file": "596-0-0.webp",
+            "caption": "白い氷に囲まれた濃紺の水面に小さな人影が見える。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Screen%20Shot%202018-02-14%20at%2012.26.20%20%281%29.png?itok=Q3hf3wzD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 597,
+    "edition": 7,
+    "title": "冒頭で死体を見せてから仲間との夜に戻す",
+    "group": "時間・編集",
+    "principle": "駐車場に倒れた身体を題名の前後に置く。車や道端で仲間と過ごす姿のどこに結末の兆しがあるかを探させる。",
+    "near": 228,
+    "works": [
+      {
+        "title": "Headstone",
+        "artist": "Flatbush Zombies",
+        "year": 2018,
+        "directors": [
+          "Luke Monaghan"
+        ],
+        "video": "https://www.youtube.com/watch?v=MZ924VGx5n0",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsはニューヨークの古典的な路上風景に映画の緊張を加える演出を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2018/03/07/flatbush-zombies-headstone-luke-monaghan-0/52084",
+        "colors": [
+          "#1c1d1c",
+          "#3d3e3d",
+          "#606160",
+          "#868786",
+          "#b8b9b8"
+        ],
+        "frames": [
+          {
+            "file": "597-0-0.webp",
+            "caption": "夜の群衆の手前で、目元を覆った男性が拳を上げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Screen%20Shot%202018-03-07%20at%2013.22.13.jpg?itok=V4PsQ14X"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 598,
+    "edition": 7,
+    "title": "料理の手順は守って台所に吹雪を入れる",
+    "group": "現実と空想",
+    "principle": "朝食から始まる普通の一日に、雪の中の鍋と団地の間の浮遊を順に置く。現実離れの度合いだけが一段ずつ上がる。",
+    "near": 76,
+    "works": [
+      {
+        "title": "I See You Shining",
+        "artist": "Nines",
+        "year": 2018,
+        "directors": [
+          "Oliver Jennings"
+        ],
+        "video": "https://www.youtube.com/watch?v=15HzsXTTjo0",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは生活感と空想を大胆に交ぜる手際を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2018/04/17/nines-i-see-you-shining-oliver-jennings/52717",
+        "colors": [
+          "#282329",
+          "#534549",
+          "#74686b",
+          "#a1a1a5",
+          "#d7dbdb"
+        ],
+        "frames": [
+          {
+            "file": "598-0-0.webp",
+            "caption": "二棟のれんがの建物の間に、あぐらをかいた男性が浮かぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/OJEN_NINES_I%20SEE%20YOU%20SHINING.mp4_.00_02_03_04.Still012_0.jpg?itok=j0Nu2Uae"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 599,
+    "edition": 7,
+    "title": "顔の小さな印だけで異星人を追わせる",
+    "group": "身体・顔",
+    "principle": "地球人とほとんど違いがない恋人を警察が追う。わずかな模様に対して追跡が大がかりなほど、排除の理不尽さが残る。",
+    "near": 170,
+    "works": [
+      {
+        "title": "Egyptian Luvr",
+        "artist": "Rejjie Snow feat. Aminé & Dana Williams",
+        "year": 2018,
+        "directors": [
+          "Martin C. Pariseau"
+        ],
+        "video": "https://www.youtube.com/watch?v=08rseZAPJwY",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは奇抜な設定の中でも人物に照準を絞った描写を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2018/04/20/rejjie-snow-ft-anim%C3%A9-dana-williams-egyptian-luvr-martin-c-pariseau/52752",
+        "colors": [
+          "#332319",
+          "#6d563d",
+          "#938069",
+          "#b7b0a7",
+          "#e4dacb"
+        ],
+        "frames": [
+          {
+            "file": "599-0-0.webp",
+            "caption": "砂色の荒野で、黒いフード付きの服の男性が振り返る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/rejjie%20snow-egyptian%20luvr-1.jpg?itok=S_iBByzj"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 600,
+    "edition": 7,
+    "title": "執務室の権力者を駄々っ子にする",
+    "group": "役割・権力",
+    "principle": "大人の権力を示す部屋に本物の子どもを置く。癇癪を起こしても政治の場面として成立することが風刺になる。",
+    "near": 144,
+    "works": [
+      {
+        "title": "Toy",
+        "artist": "Young Fathers",
+        "year": 2018,
+        "directors": [
+          "Salomon Ligthelm"
+        ],
+        "video": "https://www.youtube.com/watch?v=4lH1jC9Eb3w",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは子役の配役と古典的な撮影の取り合わせを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2018/05/02/young-fathers-toy-salomon-ligthelm/52931",
+        "colors": [
+          "#221410",
+          "#33332e",
+          "#5b5540",
+          "#777e6d",
+          "#a7a182"
+        ],
+        "frames": [
+          {
+            "file": "600-0-0.webp",
+            "caption": "国旗に挟まれた部屋で、制服姿の少年が金色の球を指で支える。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Young%20Fathers%20%27Toy%27%20by%20Salomon%20Lightelm_0.jpg?itok=ygFjxzT6"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 601,
+    "edition": 7,
+    "title": "車内の口論を誰もいない道へ持ち出す",
+    "group": "乗り物・移動",
+    "principle": "二人の応酬が夜の密室から開けた路上へ移る。逃げ場が広がっても言葉が相手を追い詰める。",
+    "near": 262,
+    "works": [
+      {
+        "title": "His & Hers (Perspectives)",
+        "artist": "Wretch 32",
+        "year": 2018,
+        "directors": [
+          "Charlotte Regan"
+        ],
+        "video": "https://www.youtube.com/watch?v=Vi2Etln8EYI",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは俳優二人の応酬と余韻を残す結末を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2018/05/15/wretch-32-his-and-hers-perspectives-charlotte-regan/53079",
+        "colors": [
+          "#130c0e",
+          "#151f28",
+          "#23363e",
+          "#485858",
+          "#9db0a2"
+        ],
+        "frames": [
+          {
+            "file": "601-0-0.webp",
+            "caption": "青暗い壁際で、至近距離から男女が向き合う。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Wretch%2032%20%27His%20And%20Hers%20%28Perspectives%29%27%20by%20Charlotte%20Regan%20.jpg?itok=9sil3vaC"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 602,
+    "edition": 7,
+    "title": "強盗の失敗を換気口の札束から始める",
+    "group": "小道具・食べ物",
+    "principle": "事件そのものを飛ばし、宿の通気口に金を隠した後の二人に付き添う。別々に行動しても見られている不安だけが共通する。",
+    "near": 244,
+    "works": [
+      {
+        "title": "OSOM",
+        "artist": "Jay Rock ft J Cole",
+        "year": 2018,
+        "directors": [
+          "Dave Free",
+          "Jack Begert"
+        ],
+        "video": "https://www.youtube.com/watch?v=mFI4LFbOeDc",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは犯罪に踏み込んだ普通の二人の描き分けを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2018/06/22/jay-rock-ft-j-cole-osom-dave-free-jack-begert/53764",
+        "colors": [
+          "#0c1112",
+          "#15181a",
+          "#232221",
+          "#443833",
+          "#65524a"
+        ],
+        "frames": [
+          {
+            "file": "602-0-0.webp",
+            "caption": "暗闇に浮かぶ車のフロントガラス越しに人の顔が見える。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/jayrock_osom.jpg?itok=0KGE_0AB"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 603,
+    "edition": 7,
+    "title": "街の服の流儀を客演者の周りに集める",
+    "group": "衣装・扮装",
+    "principle": "東ロンドンで実際に暮らす若者の日常着に歌唱を織り込む。客演者がその街と共有する趣味が服の着方からわかる。",
+    "near": 299,
+    "works": [
+      {
+        "title": "Move Me",
+        "artist": "Mura Masa ft Octavian",
+        "year": 2018,
+        "directors": [
+          "Yoni Lappin"
+        ],
+        "video": "https://www.youtube.com/watch?v=Tbz6xQkewo4",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは若者の装いから街の文化を描く視点を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2018/06/26/mura-masa-ft-octavian-move-me-yoni-lappin/53804",
+        "colors": [
+          "#1c2214",
+          "#444936",
+          "#6c7266",
+          "#9ca296",
+          "#e1e3e1"
+        ],
+        "frames": [
+          {
+            "file": "603-0-0.webp",
+            "caption": "住宅街の道路に人々と色とりどりのバイクが並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Mura%20Masa%20%27Move%20Me%27%20by%20Yoni%20Lappin.jpg?itok=qvjNoeTy"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 604,
+    "edition": 7,
+    "title": "遠い丘の振付を体温で見つける",
+    "group": "光・色",
+    "principle": "広い原野の向こうにある人の熱を拾い、遠くの動きに寄る。風景に見えたものの中から集団の演技が浮上する。",
+    "near": 267,
+    "works": [
+      {
+        "title": "Holy Ghost",
+        "artist": "Young Fathers",
+        "year": 2018,
+        "directors": [
+          "Oscar Hudson"
+        ],
+        "video": "https://www.youtube.com/watch?v=RXm2slMYGBA",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは熱画像カメラ一台を用いた大規模な振付の撮影を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2018/06/26/young-fathers-holy-ghost-oscar-hudson/53817",
+        "colors": [
+          "#373738",
+          "#7c7c7d",
+          "#a5a4a5",
+          "#c6c6c7",
+          "#e6e6e6"
+        ],
+        "frames": [
+          {
+            "file": "604-0-0.webp",
+            "caption": "白黒が反転した画面に、フードをかぶった集団が広がる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Young%20Fathers%20%27Holy%20Ghost%27%20by%20Oscar%20Hudson.jpg?itok=OngV_y2Z"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 605,
+    "edition": 7,
+    "title": "砂の赤を肌にまで移して日差しを強める",
+    "group": "光・色",
+    "principle": "風景にも肌にも同じ赤みを加え、人物の接写になっても焼けつくような砂漠の暑さを保つ。",
+    "near": 263,
+    "works": [
+      {
+        "title": "Ganja Burn",
+        "artist": "Nicki Minaj",
+        "year": 2018,
+        "directors": [
+          "Marcus Piggott",
+          "Mert Alas"
+        ],
+        "video": "https://www.youtube.com/watch?v=eMymSXUN9nQ",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsはSimona Cristeaの調色による熱気の表現を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2018/08/15/nicki-minaj-ganja-burn-mert-alas-marcus-piggott/54553",
+        "colors": [
+          "#2f0301",
+          "#600e01",
+          "#852202",
+          "#9d3404",
+          "#b34a0a"
+        ],
+        "frames": [
+          {
+            "file": "605-0-0.webp",
+            "caption": "橙色の光の中で、金属の衣装を着た女性が布を広げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/nicki-minaj-ganja-burns-video.jpg?itok=P807V7yW"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 606,
+    "edition": 7,
+    "title": "競馬場向きの大帽子で敵を片づける",
+    "group": "衣装・扮装",
+    "principle": "優雅な社交の席に似合う帽子を、相手を容赦なく退ける場面でもかぶり続ける。礼装が不敵さを強める。",
+    "near": 87,
+    "works": [
+      {
+        "title": "Lil Bitch",
+        "artist": "Stefflon Don",
+        "year": 2018,
+        "directors": [
+          "Silent Tapes"
+        ],
+        "video": "https://www.youtube.com/watch?v=Bg27vlcocOE",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは暴力的な場面に華やかな帽子を合わせる意外性を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2018/08/15/stefflon-don-lil-bitch-silent-tapes/54562",
+        "colors": [
+          "#161513",
+          "#2d1d1c",
+          "#591a22",
+          "#494a49",
+          "#853c4a"
+        ],
+        "frames": [
+          {
+            "file": "606-0-0.webp",
+            "caption": "赤い十字架の前に人影が並び、手前で大きな帽子が傾く。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Lil%20Bitch%20cover.jpg?itok=_2y0pTAL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 607,
+    "edition": 7,
+    "title": "一度印刷した身体を切り抜いて動かし直す",
+    "group": "作り物・変身",
+    "principle": "2,386枚の静止画を印刷し、手で切って取り込む。動作のつながりを保ったまま、毎回輪郭だけが紙の精度で揺れる。",
+    "near": 116,
+    "works": [
+      {
+        "title": "Dat Boi",
+        "artist": "Slick Don",
+        "year": 2018,
+        "directors": [
+          "Broken Antenna"
+        ],
+        "video": "https://www.youtube.com/watch?v=9hb6C-Xsl_c",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは手作業の切り貼りと動きの一致を併用した編集を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2018/08/16/slick-don-dat-boi-broken-antenna/54585",
+        "colors": [
+          "#141219",
+          "#2f2a34",
+          "#404559",
+          "#836b50",
+          "#b8c4ba"
+        ],
+        "frames": [
+          {
+            "file": "607-0-0.webp",
+            "caption": "大きな顔の上に、白い縁のついた大小の人物が重なる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Slick%20Don%20%27Dat%20Boi%27%20by%20Broken%20Antenna.jpg?itok=jtrLYkT2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 608,
+    "edition": 7,
+    "title": "恋愛映画の名場面で次の相手を探させる",
+    "group": "役割・権力",
+    "principle": "目の前に理想的な恋の場面を用意しても、二人の視線は携帯から離れない。観客だけが成立しかけた恋に気づく。",
+    "near": 288,
+    "works": [
+      {
+        "title": "Send",
+        "artist": "Oscar #Worldpeace & Ragz Originale",
+        "year": 2018,
+        "directors": [
+          "Broken Antenna"
+        ],
+        "video": "https://www.youtube.com/watch?v=HTXn4DRXYho",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは恋愛映画の引用でデジタルな出会いを風刺する笑いを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2018/08/31/oscar-worldpeace-ragz-originale-send-broken-antenna/54768",
+        "colors": [
+          "#33221b",
+          "#684d3f",
+          "#947a6a",
+          "#b5a796",
+          "#eae5dd"
+        ],
+        "frames": [
+          {
+            "file": "608-0-0.webp",
+            "caption": "理髪店で、ケープを掛けた男性二人が携帯電話を見る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/RAGZ_ORIGINALE_SEND_20_SEP.00_01_17_07.Still002.png?itok=b1i6ua2L"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 609,
+    "edition": 7,
+    "title": "スターの人気を聖書の奇跡で測る",
+    "group": "役割・権力",
+    "principle": "聖書を想起させる場面を一人の有名人に集中させる。ファンの憧れがどこで信仰に変わるかを見せる。",
+    "near": 271,
+    "works": [
+      {
+        "title": "Stop Trying To Be God",
+        "artist": "Travis Scott",
+        "year": 2018,
+        "directors": [
+          "Dave Meyers"
+        ],
+        "video": "https://www.youtube.com/watch?v=YqvCptqhHfs",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは宗教的図像と大がかりな視覚効果によるスター崇拝の描写を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2018/09/03/travis-scott-stop-trying-be-god-dave-meyers/54825",
+        "colors": [
+          "#523730",
+          "#5b7a76",
+          "#b28477",
+          "#d5d5aa",
+          "#ecefcc"
+        ],
+        "frames": [
+          {
+            "file": "609-0-0.webp",
+            "caption": "雲を背にサングラスの男性が袖を広げ、両腕を掲げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screen%20Shot%202018-09-03%20at%2011.26.53.png?itok=kXhZ6GIx"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 610,
+    "edition": 7,
+    "title": "主役を離れるたび夜の街の人に出会う",
+    "group": "路上・土地",
+    "principle": "ラゴスの夜遊びに参加する人の顔へ何度も寄り道し、歌っている本人の外側から街の熱気を集める。",
+    "near": 277,
+    "works": [
+      {
+        "title": "Energy (Stay Far Away)",
+        "artist": "Skepta & Wizkid",
+        "year": 2018,
+        "directors": [
+          "Meji Alabi"
+        ],
+        "video": "https://www.youtube.com/watch?v=DPIOEheFoHs",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは本筋から外れた短い場面が伝える土地の活気を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2018/09/14/skepta-wizkid-energy-stay-far-away-meji-alabi/55017",
+        "colors": [
+          "#251b1e",
+          "#493736",
+          "#696159",
+          "#989993",
+          "#ddcbb6"
+        ],
+        "frames": [
+          {
+            "file": "610-0-0.webp",
+            "caption": "ヤシの木の下でサングラスの二人がカメラに両手を向ける。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Skepta%20x%20Wizkid%20-%20Energyy-700x433-700x431.jpg?itok=9B5wHmR2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 611,
+    "edition": 7,
+    "title": "花嫁の涙と追悼の灯を古い家の前に並べる",
+    "group": "家族・記憶",
+    "principle": "祝いと喪失を表す像を同じ南部の家が受け止める。人のいなくなった後の建物が手紙の宛先のように残る。",
+    "near": 112,
+    "works": [
+      {
+        "title": "East Atlanta Love Letter",
+        "artist": "6LACK ft. Future",
+        "year": 2018,
+        "directors": [
+          "Olivia Rose"
+        ],
+        "video": "https://www.youtube.com/watch?v=VsLpPqyksec",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは古い家と追悼の情景に込めた喪失感を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2018/10/01/6lack-ft-future-east-atlanta-love-letter-olivia-rose/55202",
+        "colors": [
+          "#1e0307",
+          "#3c070b",
+          "#5e1617",
+          "#857756",
+          "#e7e0cf"
+        ],
+        "frames": [
+          {
+            "file": "611-0-0.webp",
+            "caption": "赤い光に照らされた二つの顔が、目を閉じて頰を寄せる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/6LACK%20ft.%20Feature%20%27East%20Atlanta%20Love%20Letter%27%20by%20Olivia%20Rose.png?itok=ZoYYhJLC"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 612,
+    "edition": 7,
+    "title": "声の受け渡しを感染の連鎖にする",
+    "group": "身体・顔",
+    "principle": "一人から別の人へラップが移るたび、その人の内側に別の人格が入り込む。声の順番が被害の広がりを示す。",
+    "near": 92,
+    "works": [
+      {
+        "title": "Venom",
+        "artist": "Eminem",
+        "year": 2018,
+        "directors": [
+          "Rich Lee"
+        ],
+        "video": "https://www.youtube.com/watch?v=8CdcCD5V-d8",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは声の移動と映画の怪物による変身をつなげる仕掛けを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2018/10/06/eminem-venom-rich-lee/55770",
+        "colors": [
+          "#101311",
+          "#171b1a",
+          "#222827",
+          "#363d3d",
+          "#63737e"
+        ],
+        "frames": [
+          {
+            "file": "612-0-0.webp",
+            "caption": "暗い通路に、迷彩柄のフードをかぶった男性が立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/eminem_venom.jpg?itok=enuu4eSb"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 613,
+    "edition": 7,
+    "title": "温室の花から郊外の富を見せ始める",
+    "group": "部屋・建築",
+    "principle": "貴重な花に囲まれた人物を先に見せ、続いて動物まで所有の風景に置く。育てて維持できる物の多さで豪勢さがわかる。",
+    "near": 107,
+    "works": [
+      {
+        "title": "Funky Friday",
+        "artist": "Dave ft. Fredo",
+        "year": 2018,
+        "directors": [
+          "Dave",
+          "Nathan James Tettey"
+        ],
+        "video": "https://www.youtube.com/watch?v=Pxns_n9q0f4",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは温室の花から展開する英国特有の豪華さを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2018/10/09/dave-ft-fredo-funky-friday-nathan-james-tettey-dave/55391",
+        "colors": [
+          "#221a17",
+          "#3c2821",
+          "#58463b",
+          "#75675b",
+          "#9a9087"
+        ],
+        "frames": [
+          {
+            "file": "613-0-0.webp",
+            "caption": "二人の男性が肩を組み、片方の肩に小さな猿が二匹乗る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/dave%20ft%20fredo%20funky%20friday.jpg?itok=6In_EuLV"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 614,
+    "edition": 7,
+    "title": "眠る客の窓に巨大な客演者を迎える",
+    "group": "鏡・窓・画面",
+    "principle": "通勤電車が豪華な列車に変わると、窓いっぱいに客演者の顔が現れる。視点を固定したまま寝ぼけた感覚を車両全体に広げる。",
+    "near": 79,
+    "works": [
+      {
+        "title": "Ottolenghi",
+        "artist": "Loyle Carner feat. Jordan Rakei",
+        "year": 2018,
+        "directors": [
+          "Oscar Hudson"
+        ],
+        "video": "https://www.youtube.com/watch?v=I55oZGIewkg",
+        "videoLabel": "映像",
+        "basis": "受賞",
+        "proof": "UKMVA 2019の美術部門で受賞。",
+        "proofLink": "https://www.promonews.tv/videos/2018/10/12/loyle-carner-ft-jordan-rakai-ottolenghi-oscar-hudson/55475",
+        "award": "https://www.promonews.tv/news/2019/10/23/uk-music-video-awards-2019-all-winners/61521",
+        "colors": [
+          "#111517",
+          "#192127",
+          "#303635",
+          "#57574f",
+          "#918f7d"
+        ],
+        "frames": [
+          {
+            "file": "614-0-0.webp",
+            "caption": "夜の列車で雑誌を開く男性の横に、窓いっぱいの顔が現れる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/vlcsnap-2018-10-08-17h10m03s72.jpg?itok=9MaTwzUJ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 615,
+    "edition": 7,
+    "title": "ブラウン管を一人分の録音ブースにする",
+    "group": "鏡・窓・画面",
+    "principle": "昔の録音セッションの輪に、テレビを通してラッパーを迎える。離れた人が同じ時代の機材を使う仲間に見える。",
+    "near": 212,
+    "works": [
+      {
+        "title": "It Runs Through Me",
+        "artist": "Tom Misch ft De La Soul",
+        "year": 2018,
+        "directors": [
+          "Joshua Osborne"
+        ],
+        "video": "https://www.youtube.com/watch?v=M1N_wbhAfQ4",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。古い録音室の空気を再現。",
+        "proofLink": "https://www.promonews.tv/videos/2018/10/15/tom-misch-ft-de-la-soul-it-runs-through-me-joshua-osborne/55478",
+        "colors": [
+          "#1d140e",
+          "#34251a",
+          "#46463c",
+          "#764e31",
+          "#9c835d"
+        ],
+        "frames": [
+          {
+            "file": "615-0-0.webp",
+            "caption": "部屋の中央で、茶色の上着を着た男性が赤いギターを弾く。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Tom%20Misch%20ft%20De%20La%20Soul%20%27It%20Runs%20Through%20Me%27%20by%20Joshua%20Osborne.jpg?itok=c5qReVnM"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 616,
+    "edition": 7,
+    "title": "ロンドンの路地に西部劇の無法地帯を作る",
+    "group": "路上・土地",
+    "principle": "事件の続く現代の街に、正義の味方らしい捜査員を送り込む。無法者と捜査員の境目まで西部劇の調子で揺らす。",
+    "near": 120,
+    "works": [
+      {
+        "title": "Money Right",
+        "artist": "Dizzee Rascal x Skepta",
+        "year": 2018,
+        "directors": [
+          "Romain Chassaing"
+        ],
+        "video": "https://www.youtube.com/watch?v=jU367oc0OlM",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2019の美術部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2018/10/19/dizzee-rascal-x-skepta-money-right-romain-chassaing/55603",
+        "award": "https://www.promonews.tv/news/2019/09/25/uk-music-video-awards-2019-all-nominations/60964",
+        "colors": [
+          "#151615",
+          "#29231f",
+          "#3d3631",
+          "#534c46",
+          "#736e69"
+        ],
+        "frames": [
+          {
+            "file": "616-0-0.webp",
+            "caption": "制服姿の人々の間で、スーツの男性が新聞を広げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Dizzee%20Rascal%20x%20Skepta%20%27Money%20Right%27%20by%20Romain%20Chassaing2.jpg?itok=UIk9fqLn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 617,
+    "edition": 7,
+    "title": "今の街を無声映画の銀色に沈める",
+    "group": "光・色",
+    "principle": "現代のグライムが生まれた場所を銀色の階調で統一する。見慣れた周辺の街が百年前の別の都市の夢に変わる。",
+    "near": 246,
+    "works": [
+      {
+        "title": "Pure Water",
+        "artist": "Skepta",
+        "year": 2018,
+        "directors": [
+          "Olivia Rose"
+        ],
+        "video": "https://www.youtube.com/watch?v=jFsozNIStWA",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsはRina Yangの銀色を帯びた撮影を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2018/11/07/skepta-pure-water-olivia-rose/55894",
+        "colors": [
+          "#161616",
+          "#272727",
+          "#383838",
+          "#494949",
+          "#575757"
+        ],
+        "frames": [
+          {
+            "file": "617-0-0.webp",
+            "caption": "暗い画面の中央で、男性の耳と顎の縁だけに白い光が当たる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Skepta%20%27Pure%20Water%27%20by%20Olivia%20Rose.jpg?itok=oq49BhpJ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 618,
+    "edition": 7,
+    "title": "歩道の幽霊に暗転を挟んで近づく",
+    "group": "時間・編集",
+    "principle": "明るい横移動で出会う人物が幽霊のように現れる。途中で暗闇に落ちると、遠景の人物に個人的な距離まで近づける。",
+    "near": 204,
+    "works": [
+      {
+        "title": "For What It's Worth",
+        "artist": "Jay Rock",
+        "year": 2018,
+        "directors": [
+          "Matilda Finn"
+        ],
+        "video": "https://www.youtube.com/watch?v=B1RyHr7siuY",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。歩道の群像から近い肖像へ移る緊張感。",
+        "proofLink": "https://www.promonews.tv/videos/2018/11/20/jay-rock-what-its-worth-matilda-finn/56160",
+        "colors": [
+          "#1d1c1f",
+          "#2f2f31",
+          "#4d4d4f",
+          "#7c7b7f",
+          "#abaaae"
+        ],
+        "frames": [
+          {
+            "file": "618-0-0.webp",
+            "caption": "白黒の住宅街で、三人の男性が木の下に立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screen%20Shot%202018-11-19%20at%2018.07.40_0.png?itok=PG6Zas1D"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 619,
+    "edition": 7,
+    "title": "七曲の終着点を一つの悲劇に定める",
+    "group": "時間・編集",
+    "principle": "報道、歌唱、過去の資料と異なる証言を積み、最後に一つの事件を芝居で見せる。繰り返す脅威に一人分の重みが戻る。",
+    "near": 277,
+    "works": [
+      {
+        "title": "Nasir - The Film",
+        "artist": "Nas",
+        "year": 2018,
+        "directors": [
+          "Rohan Blair-Mangat"
+        ],
+        "video": "https://www.youtube.com/watch?v=tiv6sZBXJ_w",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。七曲を横断して怒りを表す構成。",
+        "proofLink": "https://www.promonews.tv/videos/2018/11/26/nas-nasir-film-rohan-blair-mangat/56199",
+        "colors": [
+          "#141418",
+          "#313239",
+          "#464a53",
+          "#5c6874",
+          "#e4e6d4"
+        ],
+        "frames": [
+          {
+            "file": "619-0-0.webp",
+            "caption": "聖堂の窓から光が差し、黒いスーツの男が正面を向く。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Nas_0000869.jpg?itok=15fvM9W4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 620,
+    "edition": 7,
+    "title": "未来の治療室で完成した笑みを拷問の証拠にする",
+    "group": "身体・顔",
+    "principle": "つややかな設備で安心させてから、中世の拷問を思わせる処置を施す。歯を見せて笑うほど、診療の恐ろしさが伝わる。",
+    "near": 251,
+    "works": [
+      {
+        "title": "Mumbo Jumbo",
+        "artist": "Tierra Whack",
+        "year": 2017,
+        "directors": [
+          "Marco Prestini"
+        ],
+        "video": "https://www.youtube.com/watch?v=OFNCSbOPxqA",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "Promonews「Pick of the Day」選出。第61回グラミー賞の最優秀MV賞候補。",
+        "proofLink": "https://www.promonews.tv/videos/2018/12/14/tierra-whack-mumbo-jumbo-marco-prestini/56546",
+        "award": "https://www.grammy.com/songs/mumbo-jumbo/",
+        "colors": [
+          "#302719",
+          "#80534c",
+          "#a59798",
+          "#dbbfba",
+          "#efe1d9"
+        ],
+        "frames": [
+          {
+            "file": "620-0-0.webp",
+            "caption": "顔を傾けた女性の口いっぱいに白い歯が並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/tierra-whack-mumbo-jumbo.jpg?itok=nFn8xGNR"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 621,
+    "edition": 7,
+    "title": "死んだ相手を家に戻して口論を続ける",
+    "group": "現実と空想",
+    "principle": "墓から帰った恋人に反撃させ、終わったはずの言い争いを続ける。二人の激しい応酬が家そのものを壊しかねない。",
+    "near": 253,
+    "works": [
+      {
+        "title": "Good Guy",
+        "artist": "Eminem ft Jessie Reyez",
+        "year": 2018,
+        "directors": [
+          "Peter Huang"
+        ],
+        "video": "https://www.youtube.com/watch?v=X-TkrWpO75k",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは掛け合いを荒々しい身体の応酬に移す演出を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2018/12/31/eminem-ft-jessie-reyez-good-guy-peter-huang/56626",
+        "colors": [
+          "#121716",
+          "#292d2b",
+          "#46463f",
+          "#656861",
+          "#b2b5ac"
+        ],
+        "frames": [
+          {
+            "file": "621-0-0.webp",
+            "caption": "台所でフードをかぶった男が目を閉じる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/eminem-good-guy-music-video.jpg?itok=VLxSfyqq"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 622,
+    "edition": 7,
+    "title": "母のデートを見張る息子に店の全職を与える",
+    "group": "役割・権力",
+    "principle": "給仕、監視、運転と息子の仕事だけが替わる。どこへ行っても母から目を離せない過保護さが笑いになる。",
+    "near": 111,
+    "works": [
+      {
+        "title": "You Don’t Know",
+        "artist": "Loyle Carner ft Rebel Kleff & Kiko Bun",
+        "year": 2019,
+        "directors": [
+          "Louis Bhose"
+        ],
+        "video": "https://www.youtube.com/watch?v=kicO1xHwKzo",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。本人と実母の役柄を生かした喜劇。",
+        "proofLink": "https://www.promonews.tv/videos/2019/01/18/loyle-carner-ft-rebel-kleff-kiko-bun-you-don%E2%80%99t-know-louis-bhose/56873",
+        "colors": [
+          "#141414",
+          "#37291c",
+          "#624e34",
+          "#a18145",
+          "#c4b57a"
+        ],
+        "frames": [
+          {
+            "file": "622-0-0.webp",
+            "caption": "琥珀色の明かりを背に二人の給仕が客席を見る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Loyle%20Carner_You%20Dont%20Know_110119_HD.00_02_27_00.Still024.jpg?itok=g_dSzG6p"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 623,
+    "edition": 7,
+    "title": "歌い手とコーラスを一緒に増やす",
+    "group": "群衆・仲間",
+    "principle": "静かな一続きの演奏に見せかけ、主役と伴唱者の双方を増やしていく。誰も席を追われないまま合唱団が育つ。",
+    "near": 104,
+    "works": [
+      {
+        "title": "Selfish",
+        "artist": "Little Simz feat. Cleo Sol",
+        "year": 2019,
+        "directors": [
+          "Jeremy Cole"
+        ],
+        "video": "https://www.youtube.com/watch?v=iSSKDIcpdSE",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは気づかないうちに人数を増やすカメラ制御を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2019/01/23/little-simz-selfish-jeremy-cole/56937",
+        "colors": [
+          "#24180f",
+          "#492813",
+          "#71401d",
+          "#996d34",
+          "#baa059"
+        ],
+        "frames": [
+          {
+            "file": "623-0-0.webp",
+            "caption": "ヘッドホンを着けて目を閉じた顔に卓上灯の光が差す。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Little%20Simz%20%27Selfish%27%20by%20Jeremy%20Cole.jpg?itok=tjQ9ew8M"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 624,
+    "edition": 7,
+    "title": "回る赤い部屋から事故の記憶を呼び戻す",
+    "group": "家族・記憶",
+    "principle": "ろうそくの灯る部屋を基点に、犯罪や事故の記憶を視点の回転につなぐ。いつ起きたかより、今も離れられないことが残る。",
+    "near": 189,
+    "works": [
+      {
+        "title": "Red Room",
+        "artist": "Offset",
+        "year": 2019,
+        "directors": [
+          "Aisultan Seitov"
+        ],
+        "video": "https://www.youtube.com/watch?v=CWh-TmG_h7g",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsはゆっくりした回転を破る自動車事故の再現を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2019/02/21/offset-red-room-aisultan-seitov/57369",
+        "colors": [
+          "#170809",
+          "#2b070a",
+          "#4d010a",
+          "#6c0006",
+          "#8f0103"
+        ],
+        "frames": [
+          {
+            "file": "624-0-0.webp",
+            "caption": "顔も肩も太い鎖も赤一色の光に染まる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/offset-red-room.jpg?itok=MRQfS-UN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 625,
+    "edition": 7,
+    "title": "家族と著名人の肖像で「黒人であること」を問う",
+    "group": "家族・記憶",
+    "principle": "自分の家族からスポーツや科学の著名人まで、英国に暮らす人々を並べる。黒人としての誇りを共有しながらも生活が一様でないことが伝わる。",
+    "near": 315,
+    "works": [
+      {
+        "title": "Black",
+        "artist": "Dave",
+        "year": 2019,
+        "directors": [
+          "Nathan James Tettey",
+          "Edem Wornoo",
+          "Dave"
+        ],
+        "video": "https://www.youtube.com/watch?v=pDUPSNdmFew",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2019の英国アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2019/02/25/dave-black-nathan-james-tettey-edem-wornoo-dave/57458",
+        "award": "https://www.promonews.tv/news/2019/09/25/uk-music-video-awards-2019-all-nominations/60964",
+        "colors": [
+          "#190b06",
+          "#31190c",
+          "#502e17",
+          "#7d5a39",
+          "#f4edd0"
+        ],
+        "frames": [
+          {
+            "file": "625-0-0.webp",
+            "caption": "背後に火が揺れ、こめかみにバリカンが当たる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/dave-black-psychodrama_0.jpg?itok=bZ7gqHFF"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 626,
+    "edition": 7,
+    "title": "故郷に着くと巨人を等身大に戻す",
+    "group": "作り物・変身",
+    "principle": "都心では軍に追われるほど大きな身体が地元で普通の大きさに戻る。街との関係が人物の寸法を決める。",
+    "near": 117,
+    "works": [
+      {
+        "title": "187",
+        "artist": "Giggs",
+        "year": 2019,
+        "directors": [
+          "Myles Whittingham"
+        ],
+        "video": "https://www.youtube.com/watch?v=buYd3uzRt_o",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは大がかりな怪獣映画風の導入を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2019/02/25/giggs-187-myles-whittingham/57444",
+        "colors": [
+          "#021017",
+          "#1d2a32",
+          "#40434f",
+          "#696782",
+          "#a29ab5"
+        ],
+        "frames": [
+          {
+            "file": "626-0-0.webp",
+            "caption": "夜の広場で赤い服の巨人がビルを見下ろす。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Giggs_%20187.png?itok=wGegK4u_"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 627,
+    "edition": 7,
+    "title": "ゲームの開始画面から子役の大物を送り出す",
+    "group": "鏡・窓・画面",
+    "principle": "粗いゲーム画面を合図に歌い手を切り替えながら、不在の大物の声に少年の身体をあてがう。他のスターと堂々と渡り合える。",
+    "near": 90,
+    "works": [
+      {
+        "title": "Boasty",
+        "artist": "Wiley, Stefflon Don, Sean Paul ft. Idris Elba",
+        "year": 2019,
+        "directors": [
+          "Henry Scholfield"
+        ],
+        "video": "https://www.youtube.com/watch?v=huaE85-V8u4",
+        "videoLabel": "元の映像リンク",
+        "backup": "https://music.apple.com/us/music-video/boasty/1709522101",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2019の英国アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2019/03/07/wiley-stefflon-don-sean-paul-ft-idris-elba-boasty-henry-scholfield/57677",
+        "award": "https://www.promonews.tv/news/2019/09/25/uk-music-video-awards-2019-all-nominations/60964",
+        "colors": [
+          "#37231f",
+          "#b50412",
+          "#73635c",
+          "#989091",
+          "#b5b4bc"
+        ],
+        "frames": [
+          {
+            "file": "627-0-0.webp",
+            "caption": "赤いフードの男の腕に手紙をくわえた鳥が止まる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Screen%20Shot%202019-03-05%20at%2015.27.13.jpg?itok=hF77GQuu"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 628,
+    "edition": 7,
+    "title": "救出劇が進むほど恋人をゲームの人物に見せる",
+    "group": "鏡・窓・画面",
+    "principle": "路上に一つずつゲームの要素を加え、目的を果たす頃には助けた相手が現実の人かどうかも揺らぎ始める。",
+    "near": 313,
+    "works": [
+      {
+        "title": "Hear Me Calling",
+        "artist": "Juice WRLD",
+        "year": 2019,
+        "directors": [
+          "Bradley&Pablo"
+        ],
+        "video": "https://www.youtube.com/watch?v=euSAgaub3m8",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは実写とゲーム画面を重ねた救出劇を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2019/03/14/juice-wrld-hear-me-calling-bradley-pablo/57762",
+        "colors": [
+          "#30140b",
+          "#582f1b",
+          "#925937",
+          "#d98242",
+          "#f8b069"
+        ],
+        "frames": [
+          {
+            "file": "628-0-0.webp",
+            "caption": "炎を背にした車が傾いた路面に飛び出す。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/JUICEWRLD_STILLS_90062%20copy.jpg?itok=v3EG2zdu"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 629,
+    "edition": 7,
+    "title": "真昼の町で二人の自転車を流す",
+    "group": "乗り物・移動",
+    "principle": "二人がそれぞれの自転車で走るだけの時間を取る。同じ場所で急ぐ必要がないことが友人の距離になる。",
+    "near": 309,
+    "works": [
+      {
+        "title": "Angel",
+        "artist": "Loyle Carner ft Tom Misch",
+        "year": 2019,
+        "directors": [
+          "Felix"
+        ],
+        "video": "https://www.youtube.com/watch?v=1GmuDka6pbk",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsはポルトガルの風景と気取らない二人の自転車旅を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2019/04/26/loyle-carner-ft-tom-misch-%E2%80%98angel%E2%80%99-felix-now-signed-kode-media/58439",
+        "colors": [
+          "#202816",
+          "#564d3b",
+          "#847667",
+          "#b9ada2",
+          "#dcc3b0"
+        ],
+        "frames": [
+          {
+            "file": "629-0-0.webp",
+            "caption": "車の屋根と戸口に一人ずつ座り、自転車が二台並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/clip_image001.png?itok=2NsJRupi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 630,
+    "edition": 7,
+    "title": "走る車のボンネットを寝椅子にする",
+    "group": "乗り物・移動",
+    "principle": "大がかりなロンドンの風景を連ねる途中で、移動する車の上に力を抜いて横たわる。街の速さから一人だけ自由に見える。",
+    "near": 195,
+    "works": [
+      {
+        "title": "Vossi Bop",
+        "artist": "Stormzy",
+        "year": 2019,
+        "directors": [
+          "Henry Scholfield"
+        ],
+        "video": "https://www.youtube.com/watch?v=9ClYy0MxsU0",
+        "videoLabel": "映像",
+        "basis": "受賞",
+        "proof": "UKMVA 2019の年間最優秀ビデオと英国アーバンビデオ部門で受賞。",
+        "proofLink": "https://www.promonews.tv/videos/2019/04/29/stormzy-vossi-bop-henry-scholfield/58451",
+        "award": "https://www.promonews.tv/news/2019/10/23/uk-music-video-awards-2019-all-winners/61521",
+        "colors": [
+          "#1c1b21",
+          "#484d53",
+          "#7d7874",
+          "#95acc8",
+          "#b1bdcd"
+        ],
+        "frames": [
+          {
+            "file": "630-0-0.webp",
+            "caption": "人けのない橋の車道で男が両手を広げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Stormzy%20%27Vossi%20Bop%27%20by%20Henry%20Scholfield2.jpg?itok=pCM-33Yg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 631,
+    "edition": 7,
+    "title": "珍しい紙幣に釣り合う人々を並べる",
+    "group": "小道具・食べ物",
+    "principle": "二ドル札の希少さを風変わりな手術や癖のある人物に移し、一枚の紙幣が異様な人物図鑑を開く。",
+    "near": 265,
+    "works": [
+      {
+        "title": "2 Dollar Bill",
+        "artist": "2 Chainz ft Lil Wayne, E40",
+        "year": 2019,
+        "directors": [
+          "Andreas Nilsson"
+        ],
+        "video": "https://www.youtube.com/watch?v=bM75pbEryrA",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは個性的な出演者を並べた視覚的な笑いを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2019/04/30/2-chainz-ft-lil-wayne-e40-2-dolla-bill-andreas-nilsson/58474",
+        "colors": [
+          "#0d1824",
+          "#2b1a15",
+          "#3f3736",
+          "#6e5850",
+          "#9b8277"
+        ],
+        "frames": [
+          {
+            "file": "631-0-0.webp",
+            "caption": "チップの山の向こうで頭に布をかぶった男が笑う。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/2%20Chainz%20ft%20Lil%20Wayne%2C%20E40%20%272%20Dolla%20Bill%27%20by%20Andreas%20Nilsson.jpeg?itok=FFsBqqlN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 632,
+    "edition": 7,
+    "title": "伝説の剣を抜いた英雄をパブの入口で試す",
+    "group": "現実と空想",
+    "principle": "岩から剣を抜ける唯一の人に、今度は剣を持ったまま店に入れるかという日常の試練を与える。",
+    "near": 220,
+    "works": [
+      {
+        "title": "Nothing Great About Britain",
+        "artist": "Slowthai",
+        "year": 2019,
+        "directors": [
+          "The Rest"
+        ],
+        "video": "https://www.youtube.com/watch?v=WZsNnuaUSNs",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは英雄譚と地元の酒場の落差を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2019/05/05/slowthai-nothing-great-about-britain-rest/59016",
+        "colors": [
+          "#1d211f",
+          "#1a4947",
+          "#653528",
+          "#79706b",
+          "#70a1a9"
+        ],
+        "frames": [
+          {
+            "file": "632-0-0.webp",
+            "caption": "赤い車の脇で男が赤と青と白の布を広げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/slowthai-nothing-great-about-britain-MV-2019-billboard-1548.jpg?itok=gqzCvGR6"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 633,
+    "edition": 7,
+    "title": "教会での洗礼を強制的な服従に見せる",
+    "group": "役割・権力",
+    "principle": "水に沈める行為を祝福と拷問の中間に置く。続いて視線まで拘束し、権威が感覚を奪っていく順を描く。",
+    "near": 232,
+    "works": [
+      {
+        "title": "Inglorious",
+        "artist": "Slowthai ft Skepta",
+        "year": 2019,
+        "directors": [
+          "Crowns & Owls"
+        ],
+        "video": "https://www.youtube.com/watch?v=kHTX4i31rBw",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2019の英国アーバンビデオ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2019/05/21/slowthai-ft-skepta-inglorious-crowns-owls/58798",
+        "award": "https://www.promonews.tv/news/2019/09/25/uk-music-video-awards-2019-all-nominations/60964",
+        "colors": [
+          "#2b1812",
+          "#674431",
+          "#93694d",
+          "#bc926d",
+          "#e3c09e"
+        ],
+        "frames": [
+          {
+            "file": "633-0-0.webp",
+            "caption": "水しぶきの中で男が目を閉じて歯を食いしばる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Slowthai%20ft%20Skepta%20%27Inglorious%27%20by%20Crowns%20%26%20Owls2.jpg?itok=ln0zI6SN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 634,
+    "edition": 7,
+    "title": "乳母車を停めたベンチで街の時間を待つ",
+    "group": "路上・土地",
+    "principle": "地下鉄のベンチとカメラを固定し、子を連れた本人の前を旅客だけが入れ替わる。待つ人の時間に都市が収まる。",
+    "near": 282,
+    "works": [
+      {
+        "title": "Bullet From A Gun",
+        "artist": "Skepta",
+        "year": 2019,
+        "directors": [
+          "Duncan Loudon",
+          "Skepta"
+        ],
+        "video": "https://www.youtube.com/watch?v=pwJXDrBik4I",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは固定した視点にロンドンの日々を集める巧みさを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2019/06/06/skepta-bullet-gun-duncan-loudon-skepta/59069",
+        "colors": [
+          "#181c18",
+          "#323833",
+          "#4d5550",
+          "#6a746d",
+          "#8c9890"
+        ],
+        "frames": [
+          {
+            "file": "634-0-0.webp",
+            "caption": "地下鉄のホームで男が乳母車の横に座る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/DL_SKEPTA_Still-1.jpeg?itok=x8oIe2_J"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 635,
+    "edition": 7,
+    "title": "逃走中の砂漠に桃色の電話ボックスを立てる",
+    "group": "小道具・食べ物",
+    "principle": "荒野に毛皮をまとった派手な電話ボックスを置く。追われている最中に、自分のためだけの華やかな休憩所が生まれる。",
+    "near": 227,
+    "works": [
+      {
+        "title": "Phone Down",
+        "artist": "Stefflon Don ft Lil Baby",
+        "year": 2019,
+        "directors": [
+          "Carly Cussen"
+        ],
+        "video": "https://www.youtube.com/watch?v=CMWlkmU_LqY",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは砂漠に持ち込んだ鮮烈な桃色の美術を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2019/06/24/stefflon-don-ft-lil-baby-phone-down-carly-cussen/59439",
+        "colors": [
+          "#0d101c",
+          "#352e2f",
+          "#5c4741",
+          "#896960",
+          "#aaa6af"
+        ],
+        "frames": [
+          {
+            "file": "635-0-0.webp",
+            "caption": "赤い眼鏡の女性と黒い上着の男性がカウンターに並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Stefflon%20Don%20%27Phone%20Down%27%20by%20Carly%20Cussen.jpg?itok=guW_jHev"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 636,
+    "edition": 7,
+    "title": "墓から戻った男に普段通りの一杯を開けさせる",
+    "group": "現実と空想",
+    "principle": "西部劇の決闘の後に死者が立ち上がり、ごく普通にビールを開ける。帰還の異様さと失恋のありふれた痛みが並ぶ。",
+    "near": 226,
+    "works": [
+      {
+        "title": "Goodbyes",
+        "artist": "Post Malone ft Young Thug",
+        "year": 2019,
+        "directors": [
+          "Colin Tilley"
+        ],
+        "video": "https://www.youtube.com/watch?v=ba7mB8oueCY",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは西部劇に死者の帰郷を組み込んだ独自の展開を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2019/07/08/post-malone-ft-young-thug-goodbyes-colin-tilley/62618",
+        "colors": [
+          "#0f1a17",
+          "#1e1e19",
+          "#1d2b26",
+          "#3b4137",
+          "#7e7866"
+        ],
+        "frames": [
+          {
+            "file": "636-0-0.webp",
+            "caption": "薄暗い部屋で汚れた顔の男が瓶を口に当てる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202020-01-08%20at%2014.01.16.png?itok=fHqPEpbf"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 637,
+    "edition": 7,
+    "title": "家族の穏やかな時間を目撃者の携帯映像で切る",
+    "group": "鏡・窓・画面",
+    "principle": "家庭の温かさに慣れたところへ、友人や居合わせた人が撮った形をとる二分間を入れる。事件からの距離が急に縮まる。",
+    "near": 277,
+    "works": [
+      {
+        "title": "Trouble",
+        "artist": "Kano",
+        "year": 2019,
+        "directors": [
+          "Aneil Karia"
+        ],
+        "video": "https://www.youtube.com/watch?v=2OzmH-C8vG0",
+        "videoLabel": "映像",
+        "basis": "受賞",
+        "proof": "UKMVA 2019の特別映像企画部門で受賞。",
+        "proofLink": "https://www.promonews.tv/videos/2019/07/24/kano-trouble-aneil-karia/59936",
+        "award": "https://www.promonews.tv/news/2019/10/23/uk-music-video-awards-2019-all-winners/61521",
+        "colors": [
+          "#081215",
+          "#1c2424",
+          "#3a3a3b",
+          "#696b72",
+          "#c9b9b1"
+        ],
+        "frames": [
+          {
+            "file": "637-0-0.webp",
+            "caption": "黒い服の集団が白い花を手に正面を向く。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Kano2.jpg?itok=kdyJYPxx"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 638,
+    "edition": 7,
+    "title": "踊る車に乗客を跳ね飛ばさせる",
+    "group": "乗り物・移動",
+    "principle": "深夜の駐車場で車体に人の腰の動きをさせる。勢いが乗員に伝わり、人と車のどちらが踊り手かが逆転する。",
+    "near": 219,
+    "works": [
+      {
+        "title": "Tempo",
+        "artist": "Lizzo ft. Missy Elliott",
+        "year": 2019,
+        "directors": [
+          "Andy Hines"
+        ],
+        "video": "https://www.youtube.com/watch?v=Srq1FqFPwj0",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは車と乗客を使った重力を無視する振付を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2019/07/30/lizzo-ft-missy-elliott-tempo-andy-hines/59983",
+        "colors": [
+          "#1c0c1a",
+          "#201f39",
+          "#3b3c4c",
+          "#784e55",
+          "#94a1a5"
+        ],
+        "frames": [
+          {
+            "file": "638-0-0.webp",
+            "caption": "車に囲まれ、赤い帽子と青い毛皮の女性が両手を上げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screen%20Shot%202019-07-28%20at%2012.56.39.png?itok=6x2O9StP"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 639,
+    "edition": 7,
+    "title": "観客の携帯だけを撮影照明にする",
+    "group": "光・色",
+    "principle": "群衆のスマホの灯りだけでフィルムを露光する。誰がどこから照らし続けるかが、主役の顔の見え方を決める。",
+    "near": 74,
+    "works": [
+      {
+        "title": "Take It Easy",
+        "artist": "Octavian feat. Smokepurpp",
+        "year": 2019,
+        "directors": [
+          "David M. Helman"
+        ],
+        "video": "https://www.youtube.com/watch?v=lCiqtsKvVhU",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは手持ちの光と35ミリフィルムの組み合わせを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2019/08/06/octavian-take-it-easy-david-m-helman/60134",
+        "colors": [
+          "#0c1727",
+          "#0a3b39",
+          "#3f5d42",
+          "#077355",
+          "#32b87e"
+        ],
+        "frames": [
+          {
+            "file": "639-0-0.webp",
+            "caption": "暗闇の中で緑の光が二人の顔を下から照らす。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202019-08-02%20at%2023.10.26.png?itok=CIuqcMk9"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 640,
+    "edition": 7,
+    "title": "甥たちの見学ノートにスターの一日を収める",
+    "group": "家族・記憶",
+    "principle": "本物の甥を付き添わせて場所を目まぐるしく移る。子どもたちが書き留める側に回ると、派手な技も叔父の手本に見える。",
+    "near": 90,
+    "works": [
+      {
+        "title": "Sounds Of The Skeng",
+        "artist": "Stormzy",
+        "year": 2019,
+        "directors": [
+          "Henry Scholfield"
+        ],
+        "video": "https://www.youtube.com/watch?v=0IHSlLIP24E",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。移動をつなぐ速度とデジタルズームの工夫。",
+        "proofLink": "https://www.promonews.tv/videos/2019/09/10/stormzy-sounds-skeng-henry-scholfield/60674",
+        "colors": [
+          "#331f1b",
+          "#7b3942",
+          "#c25454",
+          "#d28166",
+          "#d5b6a4"
+        ],
+        "frames": [
+          {
+            "file": "640-0-0.webp",
+            "caption": "赤い霞を背に岩の上であぐらをかき、両脇に子どもが立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202019-09-10%20at%2012.55.24.png?itok=E_T7PezA"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 641,
+    "edition": 7,
+    "title": "砂漠の赤い灯りと青空を両目に分けて残す",
+    "group": "光・色",
+    "principle": "赤い光から広い青空へ出て、左右で色の違う目に寄る。さっきまで背景だった二色が、同じ顔の中で出会う。",
+    "near": 97,
+    "works": [
+      {
+        "title": "Holy Terrain",
+        "artist": "FKA Twigs ft Future",
+        "year": 2019,
+        "directors": [
+          "FKA Twigs",
+          "Nick Walker"
+        ],
+        "video": "https://www.youtube.com/watch?v=WEJRyBWpuvA",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2020・英国R&B／ソウル部門で最終候補。Promonewsは異なる瞳の色を引き立てる接写を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2019/09/17/fka-twigs-ft-future-holy-terrain-fka-twigs-nick-walker/60796",
+        "award": "https://awards.ukmva.com/years/2020",
+        "colors": [
+          "#101e2a",
+          "#1b3242",
+          "#2d5e73",
+          "#5f6b6e",
+          "#909291"
+        ],
+        "frames": [
+          {
+            "file": "641-0-0.webp",
+            "caption": "青い荒野で編み髪の女性がレンズをのぞき込む。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screen%20Shot%202019-09-16%20at%2012.01.47.png?itok=cCB5K25R"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 642,
+    "edition": 7,
+    "title": "スタジオの照明を振付の合図で切り替える",
+    "group": "舞台・振付",
+    "principle": "入室から歌唱までを途切れさせず、仲間の動きと光の変化で勢いを上げる。編集点の役目を現場の人に渡す。",
+    "near": 238,
+    "works": [
+      {
+        "title": "Wiley Flow",
+        "artist": "Stormzy",
+        "year": 2019,
+        "directors": [
+          "KC Locke"
+        ],
+        "video": "https://www.youtube.com/watch?v=ltNm4MdykBE",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは照明の合図と振付を合わせた一続きの演奏を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2019/10/10/stormzy-wiley-flow-kc-locke/61281",
+        "colors": [
+          "#0a0411",
+          "#1a0d17",
+          "#331b27",
+          "#5b3e4b",
+          "#b78d6f"
+        ],
+        "frames": [
+          {
+            "file": "642-0-0.webp",
+            "caption": "三人のうち中央の男の襟だけが橙色に光る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/stormzy-wiley-flow%202.jpg?itok=Gp0jMWw3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 643,
+    "edition": 7,
+    "title": "物件の内見に誇張を訂正するラッパーを呼ぶ",
+    "group": "役割・権力",
+    "principle": "不動産業者が傷んだ家を売り込む横から、本人が欠点を指摘する。同じ部屋を巡る二通りの説明で住まいの価値が崩れる。",
+    "near": 129,
+    "works": [
+      {
+        "title": "Fresh N Clean (Silence The Critics)",
+        "artist": "D Double E",
+        "year": 2019,
+        "directors": [
+          "Humans"
+        ],
+        "video": "https://www.youtube.com/watch?v=XCsCJCEjXQY",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは不動産番組の決まり文句をくつがえす喜劇を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2019/12/17/d-double-e-fresh-n-clean-silence-critics-humans/62458",
+        "colors": [
+          "#1d1a16",
+          "#47382b",
+          "#745e42",
+          "#968360",
+          "#c2bba8"
+        ],
+        "frames": [
+          {
+            "file": "643-0-0.webp",
+            "caption": "カーテン越しの光を浴び、三人の男が狭い一室に立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/D%20Double%20E%20%27Fresh%20N%20Clean%20%28Silence%20The%20Critics%29%27%20by%20Humans.jpg?itok=UnDKdpvL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 644,
+    "edition": 7,
+    "title": "街を高みから見張り、大人の真似をする子を拾う",
+    "group": "カメラ・視点",
+    "principle": "高い位置からパンするたび、別の少年のやんちゃが目に入る。監視に応える一人を追う視線が、街中から大人の振る舞いを探す視線に変わる。",
+    "near": 114,
+    "works": [
+      {
+        "title": "Generation",
+        "artist": "Jeshi",
+        "year": 2021,
+        "directors": [
+          "Brock Neal Roberts"
+        ],
+        "video": "https://www.youtube.com/watch?v=RSAQpRaU3Jk",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2022のヒップホップ／グライム／ラップ部門（英国）で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2021/12/06/jeshi-generation-brock-neal-roberts/74151",
+        "award": "https://awards.ukmva.com/years/2022",
+        "colors": [
+          "#161c1f",
+          "#2e363a",
+          "#3c454b",
+          "#4b555b",
+          "#889297"
+        ],
+        "frames": [
+          {
+            "file": "644-0-0.webp",
+            "caption": "壁沿いに並んだ子どもたちを斜め上から見下ろす。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202021-12-05%20at%2022.32.02_0.png?itok=AkSRxdXH"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 645,
+    "edition": 7,
+    "title": "生前の身振りに死後の言葉を語らせる",
+    "group": "家族・記憶",
+    "principle": "若くして亡くなった本人の記録から代役の演技へ移り、顔と頭や手の動きを重ねる。記憶を描き足す代わりに、もし今語れたらという時間を作る。",
+    "near": 94,
+    "works": [
+      {
+        "title": "Life Cut Short",
+        "artist": "Depzman",
+        "year": 2022,
+        "directors": [
+          "BRIGHTNIGHT"
+        ],
+        "video": "https://www.youtube.com/watch?v=2Bc9x4IjhWY",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2023のヒップホップ／グライム／ラップ部門（新人）で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2022/10/31/depzman-life-cut-short-brightnight/78956",
+        "award": "https://awards.ukmva.com/years/2023",
+        "colors": [
+          "#0f121a",
+          "#372e28",
+          "#5b4e43",
+          "#7c6d5e",
+          "#a1947e"
+        ],
+        "frames": [
+          {
+            "file": "645-0-0.webp",
+            "caption": "剝がれた壁の前で、黒い服の男が腰掛けて片手を上げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Depzman%20%27Life%20Cut%20Short%27%20by%20BRIGHTNIGHT.jpg?itok=m7rtx9O-"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 646,
+    "edition": 7,
+    "title": "二つの画面で同時に尾行の気配を探させる",
+    "group": "鏡・窓・画面",
+    "principle": "白黒の二画面に不意の動きと長く残る影を散らす。線をまたいで動作をつなぐよりも、左右どちらかの死角が絶えず気になる。",
+    "near": 102,
+    "works": [
+      {
+        "title": "Call Me Back",
+        "artist": "KAM-BU ft Knucks",
+        "year": 2021,
+        "directors": [
+          "Jay Green"
+        ],
+        "video": "https://www.youtube.com/watch?v=FFdp0-5fBfk",
+        "videoLabel": "元の映像リンク",
+        "backup": "https://www.compulsory.film/project/kam-bu-ft-knucks-call-me-back",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2021のヒップホップ／グライム／ラップ部門（新人）で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2021/08/27/kam-bu-ft-knucks-call-me-back-jay-green/72542",
+        "award": "https://awards.ukmva.com/years/2021",
+        "colors": [
+          "#181818",
+          "#2d2d2d",
+          "#464646",
+          "#818181",
+          "#cccccc"
+        ],
+        "frames": [
+          {
+            "file": "646-0-0.webp",
+            "caption": "白黒の短冊に切り分けた耳や目や口が重なる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Kam-Bu%20ft%20Knucks%20%27Call%20Me%20Back%27%20by%20Jay%20Green2.jpg?itok=XxbeVMjw"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 647,
+    "edition": 7,
+    "title": "人物と場所を一緒に立体計測し、実写との境を消す",
+    "group": "作り物・変身",
+    "principle": "本人と現場のスキャンを白黒の実写に混ぜ、同じ濃度でつなぐ。身体の奥を見せる技術が、背景まで取り込むと視点の移動にも使える。",
+    "near": 178,
+    "works": [
+      {
+        "title": "Let's Go",
+        "artist": "Big Heath",
+        "year": 2023,
+        "directors": [
+          "Henry Oliver"
+        ],
+        "video": "https://www.youtube.com/watch?v=p2xF5hQpy4U",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2023のヒップホップ／グライム／ラップ部門（新人）で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2023/06/26/big-heath-lets-go-henry-oliver/82118",
+        "award": "https://awards.ukmva.com/years/2023",
+        "colors": [
+          "#262626",
+          "#676767",
+          "#838383",
+          "#ababab",
+          "#c7c7c7"
+        ],
+        "frames": [
+          {
+            "file": "647-0-0.webp",
+            "caption": "帽子の男を見上げると背後の建物が頭上で尖る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Big%20Heath%20%27Lets%20Go%27%20by%20Henry%20Oliver.png?itok=GHnOMqSo"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 648,
+    "edition": 7,
+    "title": "仲間同士で撮影者の視線を投げ渡す",
+    "group": "カメラ・視点",
+    "principle": "振り子式の装置につないだカメラを、出演者から次の出演者へ放る。軌道をなぞり直す代わりに、受け取った人が行き先を変えられる。",
+    "near": 216,
+    "works": [
+      {
+        "title": "Being Me",
+        "artist": "Louis Culture",
+        "year": 2020,
+        "directors": [
+          "Milo Blake"
+        ],
+        "video": "https://www.youtube.com/watch?v=F7UJFvnP3YE",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2020のヒップホップ／グライム／ラップ部門（新人）で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2020/05/05/louis-culture-being-me-milo-blake/64673",
+        "award": "https://awards.ukmva.com/years/2020",
+        "colors": [
+          "#170d09",
+          "#2f1c13",
+          "#4f3322",
+          "#71513e",
+          "#a78375"
+        ],
+        "frames": [
+          {
+            "file": "648-0-0.webp",
+            "caption": "電話をかける人々の間で男の顔に光が当たる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/BEING%20ME_ONLINE_200426.00_00_45_00.Still014.jpg?itok=l1DiUJ4F"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 649,
+    "edition": 7,
+    "title": "回り続ける部屋に白い光の筋を引く",
+    "group": "光・色",
+    "principle": "古いレンズの効果で明るい部分を流し、奥行きのある部屋を回転しながら撮る。人を交代する合図だった旋回が、一人の周囲に残像を描く。",
+    "near": 189,
+    "works": [
+      {
+        "title": "Different",
+        "artist": "KAM-BU ft. Lord Apex",
+        "year": 2020,
+        "directors": [
+          "Milo Blake"
+        ],
+        "video": "https://www.youtube.com/watch?v=wiObHVu2Uu0",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2020のヒップホップ／グライム／ラップ部門（新人）で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2020/05/13/kam-bu-ft-lord-apex-different-milo-blake/64788",
+        "award": "https://awards.ukmva.com/years/2020",
+        "colors": [
+          "#404040",
+          "#767676",
+          "#a7a7a7",
+          "#c8c8c8",
+          "#e7e7e7"
+        ],
+        "frames": [
+          {
+            "file": "649-0-0.webp",
+            "caption": "白黒の街が一人の男を取り囲む小さな球になる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/2020-05-05.jpg?itok=GQiBrQmm"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 650,
+    "edition": 7,
+    "title": "面通しと結婚式を同じ夢の中で続ける",
+    "group": "現実と空想",
+    "principle": "警察の面通し、ロブスターの食事、結婚式、羊の群れへと、異質な状況を二分余りに畳む。場面のつなぎ目だけが滑らかに続くので、途中で話が飛んでも夢のように先へ進める。",
+    "near": 238,
+    "works": [
+      {
+        "title": "Learning Curve",
+        "artist": "Aitch",
+        "year": 2021,
+        "directors": [
+          "KC Locke"
+        ],
+        "video": "https://www.youtube.com/watch?v=MpuIKVn5rsU",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2021のヒップホップ／グライム／ラップ部門（英国）で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2021/07/01/aitch-learning-curve-kc-locke/71691",
+        "award": "https://awards.ukmva.com/years/2021",
+        "colors": [
+          "#191f21",
+          "#434b4a",
+          "#6c7571",
+          "#909a93",
+          "#b2b8af"
+        ],
+        "frames": [
+          {
+            "file": "650-0-0.webp",
+            "caption": "横線の引かれた壁を背に名前の札を持つ五人が並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202021-06-30%20at%2022.46.49.png?itok=VqlRrtUu"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 651,
+    "edition": 7,
+    "title": "金網の内側を急なズームで伸び縮みさせる",
+    "group": "カメラ・視点",
+    "principle": "囲われた場所に二人を置いたまま、旋回と急な寄り、閃光で距離感を揺さぶる。リングの境界が固定されているからこそ、視点の振れ幅が際立つ。",
+    "near": 127,
+    "works": [
+      {
+        "title": "3,2,1",
+        "artist": "BXKS ft Oscar Worldpeace",
+        "year": 2021,
+        "directors": [
+          "Jay Green"
+        ],
+        "video": "https://www.youtube.com/watch?v=5PJsSFJvcS0",
+        "videoLabel": "元の映像リンク",
+        "backup": "https://www.compulsory.film/project/bxks-oscar-worldpeace-321",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2022のヒップホップ／グライム／ラップ部門（新人）で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2021/12/16/bxks-ft-oscar-worldpeace-321-jay-green/74327",
+        "award": "https://awards.ukmva.com/years/2022",
+        "colors": [
+          "#161616",
+          "#272727",
+          "#3e3e3e",
+          "#5c5c5c",
+          "#828282"
+        ],
+        "frames": [
+          {
+            "file": "651-0-0.webp",
+            "caption": "金網の前で手前の一人が両手で顔を覆う。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/BXKS%20ft%20Oscarworldpeace%20%273%2C2%2C1%27%20by%20Jay%20Green.jpg?itok=cuw0JPC7"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 652,
+    "edition": 7,
+    "title": "客の頭を預金機に、歌い手の口を紙幣の出口にする",
+    "group": "小道具・食べ物",
+    "principle": "頭部がATMの男に続き、巨大な口から札が放たれる。口が逃げ出す代わりに、声を出す口が金を吐く。",
+    "near": 278,
+    "works": [
+      {
+        "title": "ATM",
+        "artist": "Bree Runway ft Missy Elliott",
+        "year": 2021,
+        "directors": [
+          "Lucrecia Taormina"
+        ],
+        "video": "https://vimeo.com/490968077",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2021のヒップホップ／グライム／ラップ部門（英国）で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2021/02/03/bree-runway-ft-missy-elliott-atm-lucrecia-taormina/69286",
+        "award": "https://awards.ukmva.com/years/2021",
+        "colors": [
+          "#1f140f",
+          "#5d2c1e",
+          "#89553c",
+          "#b38565",
+          "#d7b69a"
+        ],
+        "frames": [
+          {
+            "file": "652-0-0.webp",
+            "caption": "桃色の髪の女性が開けた口から紙幣が飛び出す。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202021-02-02%20at%2023.00.30.jpg?itok=d-1h9mD6"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 653,
+    "edition": 7,
+    "title": "パトカーに視点を縛り付け、乗る側だけを奪い返す",
+    "group": "乗り物・移動",
+    "principle": "内外に固定したカメラで警官の夜回りを見せ、同じ車をラッパーたちに渡す。車外から対抗する人を追うより、車の持ち主が替わる瞬間に力関係が出る。",
+    "near": 225,
+    "works": [
+      {
+        "title": "22",
+        "artist": "S-Crew",
+        "year": 2022,
+        "directors": [
+          "Bleu Desert"
+        ],
+        "video": "https://www.youtube.com/watch?v=qhg8a5LUk-Y",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2022のヒップホップ／グライム／ラップ部門（国際）で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2022/06/10/s-crew-22-bleu-desert/76772",
+        "award": "https://awards.ukmva.com/years/2022",
+        "colors": [
+          "#131717",
+          "#242a28",
+          "#273c3f",
+          "#3d4d4b",
+          "#667871"
+        ],
+        "frames": [
+          {
+            "file": "653-0-0.webp",
+            "caption": "車内からひび割れたガラス越しに夜の路上を見る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Capture%20d%E2%80%99e%CC%81cran%202022-06-08%20a%CC%80%2008.54.47.png?itok=WT3tA_JI"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 654,
+    "edition": 7,
+    "title": "政治家の嘘が積もるたびに鼻を伸ばす",
+    "group": "役割・権力",
+    "principle": "店のテレビに登場する首相の人形は、約束を破るほど鼻が長くなる。風刺の対象を顔立ちだけで示さず、嘘の履歴を長さとして残す。",
+    "near": 179,
+    "works": [
+      {
+        "title": "Eton Mess",
+        "artist": "KAM-BU",
+        "year": 2022,
+        "directors": [
+          "Jay Green"
+        ],
+        "video": "https://www.youtube.com/watch?v=YGZTip6WLiU",
+        "videoLabel": "元の映像リンク",
+        "backup": "https://www.compulsory.film/project/jay-green1",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2023のヒップホップ／グライム／ラップ部門（新人）で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2022/11/17/kam-bu-eton-mess-jay-green/79335",
+        "award": "https://awards.ukmva.com/years/2023",
+        "colors": [
+          "#0b0d1c",
+          "#1f0a0c",
+          "#3d2123",
+          "#634041",
+          "#786d71"
+        ],
+        "frames": [
+          {
+            "file": "654-0-0.webp",
+            "caption": "周りの人が行き交う中で一人が正面を見据える。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Kam-BU%20%27Eton%20Mess%27%20by%20Jay%20Green_0.jpeg?itok=vbai-Va2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 655,
+    "edition": 7,
+    "title": "街を荒らす兵士全員から顔を取り上げる",
+    "group": "衣装・扮装",
+    "principle": "崩れた車や工場を走る兵士は、誰も顔で見分けられない。群衆を整列させずに暴れさせるほど、顔が読める一人に権力が集まる。",
+    "near": 73,
+    "works": [
+      {
+        "title": "It's Crazy",
+        "artist": "J Hus",
+        "year": 2023,
+        "directors": [
+          "Taz Tron Delix"
+        ],
+        "video": "https://www.youtube.com/watch?v=xnKbJwGjXAQ",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2023のヒップホップ／グライム／ラップ部門（英国）で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2023/05/31/j-hus-its-crazy-tax-tron-delix/81783",
+        "award": "https://awards.ukmva.com/years/2023",
+        "colors": [
+          "#060e16",
+          "#17212d",
+          "#113a61",
+          "#474241",
+          "#607d8e"
+        ],
+        "frames": [
+          {
+            "file": "655-0-0.webp",
+            "caption": "黒いフードの群れから中央の青い上着が浮かぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202023-05-30%20at%2022.03.20.png?itok=PNoWeSYV"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 656,
+    "edition": 7,
+    "title": "暗い道を進む車に空から紫外線を当てる",
+    "group": "光・色",
+    "principle": "ドローンからブラックライトを当てて、乗員も車体も闇の中で浮かせる。車窓に偶然差す街灯と違い、発光を追い続けられる。",
+    "near": 275,
+    "works": [
+      {
+        "title": "Gangsteritus",
+        "artist": "Potter Payper",
+        "year": 2022,
+        "directors": [
+          "Shan Phearon"
+        ],
+        "video": "https://vimeo.com/594478942",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsはApple Music「The Agenda」での専用照明機の開発に注目。",
+        "proofLink": "https://www.promonews.tv/videos/2022/01/13/potter-payper-gangsteritus-agenda-directors-cut-shan-phearon/74527",
+        "colors": [
+          "#031219",
+          "#031446",
+          "#051581",
+          "#04c255",
+          "#0bc4f8"
+        ],
+        "frames": [
+          {
+            "file": "656-0-0.webp",
+            "caption": "青く光る車の両側に緑色の人影が並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Potter%20Payper%20%27Gangsteritus%20%28for%20Apple%20Agenda%29%27%20by%20Shan%20Phearon.jpeg?itok=HH-kwmdX"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 657,
+    "edition": 7,
+    "title": "白黒の二人舞台に短い抽象画を差し込む",
+    "group": "時間・編集",
+    "principle": "身ぶりが読める最小限のスタジオを用意し、一瞬だけ別の像を挟む。白地を広げて間を取る方法とは逆に、短い中断で輪郭を刻む。",
+    "near": 139,
+    "works": [
+      {
+        "title": "Victorious",
+        "artist": "Yung Lean X Bladee",
+        "year": 2023,
+        "directors": [
+          "Aidan Zamiri"
+        ],
+        "video": "https://www.youtube.com/watch?v=G9PSgWrhfSU",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは抑制の利いた美術と素早い挿入カットの併用を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2023/08/30/yung-lean-x-bladee-victorious-aidan-zamiri/82993",
+        "colors": [
+          "#212121",
+          "#696969",
+          "#919191",
+          "#b2b1b2",
+          "#cecece"
+        ],
+        "frames": [
+          {
+            "file": "657-0-0.webp",
+            "caption": "白地の前で髪を垂らした男が胸元で両腕を交差させる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202023-08-29%20at%2018.59.19.png?itok=QTtl40hg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 658,
+    "edition": 7,
+    "title": "誕生日の客をその晩の公式肖像に招く",
+    "group": "群衆・仲間",
+    "principle": "実際の祝宴で見せる素顔と、照明を整えてポーズを決めた顔を往復する。集合写真が崩れる一瞬から、同じ人が何度も正装に戻る対比へ。",
+    "near": 153,
+    "works": [
+      {
+        "title": "Angel In The Marble",
+        "artist": "Stormzy",
+        "year": 2023,
+        "directors": [
+          "Troy Roscoe"
+        ],
+        "video": "https://www.youtube.com/watch?v=Oi-Ycdcx6go",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは華やかな肖像と密着記録を並べた撮影を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2023/08/15/stormzy-angel-marble-troy-roscoe/82814",
+        "colors": [
+          "#201b23",
+          "#63442f",
+          "#91693e",
+          "#b0905e",
+          "#cfd0c9"
+        ],
+        "frames": [
+          {
+            "file": "658-0-0.webp",
+            "caption": "ひだを寄せた金色の幕の前に正装した四人が並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Screenshot%202023-08-11%20at%2017.12.13.jpg?itok=9LdYvDIU"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 659,
+    "edition": 7,
+    "title": "毎朝の挨拶相手を少しずつ白人の分身に替える",
+    "group": "役割・権力",
+    "principle": "住人の暮らしが続く郊外で、隣人が一人ずつ白人のそっくりな別人に替わる。主役の席は奪わず、街そのものが彼の居場所を消していく。",
+    "near": 104,
+    "works": [
+      {
+        "title": "Truffles",
+        "artist": "Mick Jenkins",
+        "year": 2021,
+        "directors": [
+          "Andre Muir"
+        ],
+        "video": "https://www.youtube.com/watch?v=bXKpKCImK-w",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは郊外写真の伝統を借りて日常の不穏さを引き出す構成に注目。",
+        "proofLink": "https://www.promonews.tv/videos/2021/07/08/mick-jenkins-truffles-andr%C3%A9-muir/71761",
+        "colors": [
+          "#1a190f",
+          "#323320",
+          "#4f4f3b",
+          "#73735f",
+          "#b3b8aa"
+        ],
+        "frames": [
+          {
+            "file": "659-0-0.webp",
+            "caption": "木陰で水をまく男の背中越しに道路を走る人が見える。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/MickJenkins_Truffles_6_0.jpg?itok=i3rCZLDG"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 660,
+    "edition": 7,
+    "title": "車の正面にシャンデリアを取り付けて迎えに行く",
+    "group": "乗り物・移動",
+    "principle": "安っぽい郊外の風景に、夜会の天井にあるはずの照明を走らせる。塗装の光を装いに移すより先に、車を会場の一部にする。",
+    "near": 243,
+    "works": [
+      {
+        "title": "Bliss",
+        "artist": "Yung Lean ft FKA twigs",
+        "year": 2022,
+        "directors": [
+          "Aidan Zamiri"
+        ],
+        "video": "https://www.youtube.com/watch?v=2N1liztehz8",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2022/04/12/yung-lean-ft-fka-twigs-bliss-aidan-zamiri/75876",
+        "colors": [
+          "#081730",
+          "#033367",
+          "#0458a7",
+          "#047de7",
+          "#02b7fb"
+        ],
+        "frames": [
+          {
+            "file": "660-0-0.webp",
+            "caption": "肩を寄せた二人の顔を強い青色の光が包む。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Yung%20Lean%20%26%20FKA%20twigs%20%27Bliss%27%20by%20Aidan%20Zamiri.jpeg?itok=WZUCbeEI"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 661,
+    "edition": 7,
+    "title": "夜の店先で通りすがりの暮らしを上演する",
+    "group": "路上・土地",
+    "principle": "ネオンの前で一人が歌い続け、別々の生活がその背景を通る。同じ部屋から歴史を呼び出す仕掛けを、路上で同時進行する日課に置き換える。",
+    "near": 279,
+    "works": [
+      {
+        "title": "Corner Boy",
+        "artist": "Potter Payper",
+        "year": 2023,
+        "directors": [
+          "Troy Roscoe"
+        ],
+        "video": "https://www.youtube.com/watch?v=WbfIGjkIPbw",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは最小限の設定で三分間の集中を保つ手腕を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2023/03/30/potter-payper-corner-boy-troy-roscoe/80964",
+        "colors": [
+          "#172129",
+          "#66332e",
+          "#2a5261",
+          "#898580",
+          "#d9cdbb"
+        ],
+        "frames": [
+          {
+            "file": "661-0-0.webp",
+            "caption": "青と赤の看板が並ぶ夜の店先で男が身を乗り出す。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202023-03-29%20at%2018.27.12.png?itok=MEP9JpLj"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 662,
+    "edition": 7,
+    "title": "戦車で泥の上にドリフトの弧を描く",
+    "group": "乗り物・移動",
+    "principle": "暗視で一団を紹介してから、重い戦車が泥を飛ばす。静止した人の横を車が流れる構図から、装甲の重量と横滑り自体の対比へ。",
+    "near": 195,
+    "works": [
+      {
+        "title": "Can't Stop Wont Stop",
+        "artist": "Meekz",
+        "year": 2020,
+        "directors": [
+          "KC Locke"
+        ],
+        "video": "https://www.youtube.com/watch?v=dcG8c_KxeJ4",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは監督自らが撮影した荒々しい質感と精度の両立を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2020/05/26/meekz-cant-stop-wont-stop-kc-locke/64956",
+        "colors": [
+          "#1f1c1f",
+          "#343032",
+          "#494546",
+          "#625c5b",
+          "#8a8583"
+        ],
+        "frames": [
+          {
+            "file": "662-0-0.webp",
+            "caption": "迷彩服の男が目だけを出し、胸に金の鎖を下げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202020-05-26%20at%2013.16.30.png?itok=5lBiiyuL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 663,
+    "edition": 7,
+    "title": "最悪の接客でハンバーガー店を恐怖の舞台にする",
+    "group": "部屋・建築",
+    "principle": "店員の受け答えから厨房の衛生、肉の調達へと順に不安を深める。スターが客に尽くす役柄を逆用し、注文した客の運命を心配させる。",
+    "near": 111,
+    "works": [
+      {
+        "title": "VEX",
+        "artist": "slowthai",
+        "year": 2021,
+        "directors": [
+          "The Rest"
+        ],
+        "video": "https://www.youtube.com/watch?v=hS_CHo4WAcA",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは飲食店の裏側に踏み込むブラックコメディを紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2021/02/18/slowthai-vex-rest/69507",
+        "colors": [
+          "#272110",
+          "#414428",
+          "#35745d",
+          "#6e6f43",
+          "#55ab9c"
+        ],
+        "frames": [
+          {
+            "file": "663-0-0.webp",
+            "caption": "箱を積んだ部屋で赤い帽子の男がモップに寄りかかる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Slowthai%20%27VEX%27%20by%20The%20Rest2.jpg?itok=2T8-jKrI"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 664,
+    "edition": 7,
+    "title": "人物を切り抜いた縁から次の場所へ渡る",
+    "group": "時間・編集",
+    "principle": "背景が替わる瞬間に人の形を切り抜いてつなぐ。不在を示す穴を、別の場所へ運ぶための切り口に変える。",
+    "near": 204,
+    "works": [
+      {
+        "title": "Bando Diaries",
+        "artist": "Dutchavelli",
+        "year": 2020,
+        "directors": [
+          "Kevin Hudson"
+        ],
+        "video": "https://www.youtube.com/watch?v=8lnI-PENwSA",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは場面をつなぐ切り抜きの視覚効果を高く評価。",
+        "proofLink": "https://www.promonews.tv/videos/2020/09/09/dutchavelli-bando-diaries-kevin-hudson/66562",
+        "colors": [
+          "#1f1d19",
+          "#322e2b",
+          "#594940",
+          "#8f817a",
+          "#cdc3bd"
+        ],
+        "frames": [
+          {
+            "file": "664-0-0.webp",
+            "caption": "テーブルの向こうに白い服の男と札束と瓶が並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Dutchavelli%20%27Bando%20Diaries%27%20by%20Kevin%20Hudson.jpg?itok=YHAqKKMx"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 665,
+    "edition": 7,
+    "title": "武術の一手をそのまま次の踊りに引き渡す",
+    "group": "舞台・振付",
+    "principle": "踊りと格闘の動きを同じ演者の身体に集める。二人が勝負を決するまで見せる代わりに、どこからが攻撃かを曖昧にする。",
+    "near": 106,
+    "works": [
+      {
+        "title": "Measure Of A Man",
+        "artist": "FKA Twigs ft Central Cee",
+        "year": 2021,
+        "directors": [
+          "Diana Kunst"
+        ],
+        "video": "https://www.youtube.com/watch?v=diJ-ARiKKEw",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは武術と振付、視覚効果を横断する演技を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2021/11/30/fka-twigs-ft-central-cee-measure-man-diana-kunst/74077",
+        "colors": [
+          "#37252a",
+          "#9c2f2f",
+          "#a36a69",
+          "#b49d99",
+          "#cfcbc4"
+        ],
+        "frames": [
+          {
+            "file": "665-0-0.webp",
+            "caption": "大きな横顔に長い棒を構えた人物の全身が重なる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/2_16.jpg?itok=p-vuww6K"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 666,
+    "edition": 7,
+    "title": "ラップの合間に壁を突き抜ける手を差し込む",
+    "group": "身体・顔",
+    "principle": "硬い光と深い影が交代する中で、壁の向こうから手が突き出す。観客の側から伸びる腕が、演者の背後に潜む脅威に変わる。",
+    "near": 113,
+    "works": [
+      {
+        "title": "Raw",
+        "artist": "Aitch",
+        "year": 2020,
+        "directors": [
+          "KC Locke"
+        ],
+        "video": "https://www.youtube.com/watch?v=feRBZPtw5bE",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは強い陰影を短くつなぎ、ホラーの画を混ぜる効果に注目。",
+        "proofLink": "https://www.promonews.tv/videos/2020/05/28/aitch-raw-kc-locke/64998",
+        "colors": [
+          "#191919",
+          "#2e2e2e",
+          "#434343",
+          "#5a5a5a",
+          "#a7a7a7"
+        ],
+        "frames": [
+          {
+            "file": "666-0-0.webp",
+            "caption": "白黒の画面で男が顔の左右を指さし、壁に影が伸びる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202020-05-27%20at%2013.16.48.png?itok=J89oG7qH"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 667,
+    "edition": 7,
+    "title": "川岸で書き始めた歌を劇場の弦楽隊に渡す",
+    "group": "舞台・振付",
+    "principle": "テムズ川のほとりで一人言葉を探す姿から、舞台での合奏へ飛ぶ。大げさな独唱に変える代わりに、演奏の規模で制作の道程を測る。",
+    "near": 136,
+    "works": [
+      {
+        "title": "Great To Be",
+        "artist": "Big Zuu",
+        "year": 2020,
+        "directors": [
+          "Will Ainsworth"
+        ],
+        "video": "https://www.youtube.com/watch?v=l7oR5BTvODs",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは私生活と劇場での歌唱を行き来する人物描写を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2020/11/19/big-zuu-great-be-will-ainsworth/68054",
+        "colors": [
+          "#190d09",
+          "#311a0c",
+          "#583110",
+          "#8d571c",
+          "#c09c5f"
+        ],
+        "frames": [
+          {
+            "file": "667-0-0.webp",
+            "caption": "劇場の舞台から見た背中の向こうに金色の文字が並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/THUMBNAIL%201080.jpg?itok=Y5T9ikPb"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 668,
+    "edition": 7,
+    "title": "車の代わりに歌い手を洗車機へ通す",
+    "group": "小道具・食べ物",
+    "principle": "実際の洗車の工程を一続きに撮り、身体が泡や水を受ける。機械に身体を乗せて飛ばすより、機械の平常運転を守ることが笑いを生む。",
+    "near": 308,
+    "works": [
+      {
+        "title": "Chanel Pit",
+        "artist": "Tierra Whack",
+        "year": 2023,
+        "directors": [
+          "Alex Lill"
+        ],
+        "video": "https://www.youtube.com/watch?v=So36uUNJ8nM",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2023/12/05/tierra-whack-chanel-pit-alex-lill/84426",
+        "colors": [
+          "#403b37",
+          "#676467",
+          "#88858d",
+          "#a3a2ac",
+          "#c2c6cd"
+        ],
+        "frames": [
+          {
+            "file": "668-0-0.webp",
+            "caption": "透明な円筒の中で赤い髪の女性が両腕を広げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Tierra%20Whack%20%27Chanel%20Pit%27%20by%20Alex%20Gill.png?itok=6Bg9XgjB"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 669,
+    "edition": 7,
+    "title": "本人が出廷した裁判所の前でラップを撮る",
+    "group": "路上・土地",
+    "principle": "裁判を受けた本人が、その裁判所を背にラップする。法廷の役を兼ねる芝居と違って、建物が実体験の証人になる。",
+    "near": 271,
+    "works": [
+      {
+        "title": "Mista/Lennon Freestyle",
+        "artist": "Pa Salieu",
+        "year": 2022,
+        "directors": [
+          "Mickey Voak"
+        ],
+        "video": "https://www.youtube.com/watch?v=znO2iRtWnpo",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは本人が裁判に臨んだ場所を選んだ意味を解説。",
+        "proofLink": "https://www.promonews.tv/videos/2022/08/24/pa-salieu-mistalennon-freestyle-mickey-voak/78059",
+        "colors": [
+          "#212121",
+          "#454545",
+          "#6e6e6e",
+          "#a6a6a6",
+          "#e8e8e8"
+        ],
+        "frames": [
+          {
+            "file": "669-0-0.webp",
+            "caption": "車窓を向いた男がこめかみに指を当てる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/220803_Pa_Salieu_Freestyle_STADIUM_Edit04_37380_HD_PRORES4444_MASTER.mov.00_02_55_19.Still011.jpg?itok=CoIKFDtN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 670,
+    "edition": 7,
+    "title": "工場を奥へ進むほど映像のつなぎ目を乱す",
+    "group": "時間・編集",
+    "principle": "白黒の工場を外から内へたどり、場面が移るたび映像にノイズを走らせる。通りを一続きに見せるよりも、敷居をまたぐ違和感が残る。",
+    "near": 238,
+    "works": [
+      {
+        "title": "Are You On?",
+        "artist": "KAM-BU",
+        "year": 2021,
+        "directors": [
+          "The Reids（Will Reid",
+          "Ed Reid）"
+        ],
+        "video": "https://www.youtube.com/watch?v=n2zzNZumGpo",
+        "videoLabel": "元の映像リンク",
+        "backup": "https://vimeo.com/499569585",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは撮影の工夫と荒い白黒の質感を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2021/01/20/kam-bu-are-you-will-ed-reid/69057",
+        "colors": [
+          "#131518",
+          "#25282c",
+          "#3c3f44",
+          "#5d6066",
+          "#b2b3b6"
+        ],
+        "frames": [
+          {
+            "file": "670-0-0.webp",
+            "caption": "黒い地面に開いた穴の中で顔だけが白く浮かぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Kam%20Bu%20Are%20You%20On.jpg?itok=QvSVRZ4b"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 671,
+    "edition": 7,
+    "title": "刃物が立つ路地の中に演者の顔を置く",
+    "group": "小道具・食べ物",
+    "principle": "ナイロビのキベラで銃や鉈を手にした人々の間に本人を置く。一対一の間合いで強さを示すより、周囲から突き出す物に視線を分ける。",
+    "near": 107,
+    "works": [
+      {
+        "title": "Lagga",
+        "artist": "M1llionz",
+        "year": 2020,
+        "directors": [
+          "Teeeezy C"
+        ],
+        "video": "https://vimeo.com/601316116",
+        "videoLabel": "映像",
+        "basis": "受賞",
+        "proof": "PromonewsによればMOBO Awardsの年間最優秀ビデオ賞を受賞。",
+        "proofLink": "https://www.promonews.tv/videos/2020/09/15/m1llionz-lagga-teeeezy-c/76364",
+        "colors": [
+          "#121817",
+          "#232d2d",
+          "#394748",
+          "#556768",
+          "#8b9997"
+        ],
+        "frames": [
+          {
+            "file": "671-0-0.webp",
+            "caption": "車と人が行き交う通りで男がレンズに手を伸ばす。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/M1llionz%20%27Lagga%27%20by%20Teeeezy%20C2.jpg?itok=E_fxtkMI"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 672,
+    "edition": 7,
+    "title": "場面と場面のすき間だけに客演者を忍ばせる",
+    "group": "時間・編集",
+    "principle": "機械制御で視点を素早く走らせ、場面が移る最中に客演者が顔を出す。主役を順番に替えず、移動中まで探す楽しみを作る。",
+    "near": 189,
+    "works": [
+      {
+        "title": "Issmad",
+        "artist": "JME",
+        "year": 2020,
+        "directors": [
+          "Matt Walker"
+        ],
+        "video": "https://www.youtube.com/watch?v=LL7OHQAffTI",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは素早さと滑らかさを兼ねた撮影設計を高く評価。",
+        "proofLink": "https://www.promonews.tv/videos/2020/04/24/jme-issmad-matt-walker/64487",
+        "colors": [
+          "#090f14",
+          "#101b21",
+          "#1c2e33",
+          "#304749",
+          "#859493"
+        ],
+        "frames": [
+          {
+            "file": "672-0-0.webp",
+            "caption": "黒い服で並ぶ二人のうち手前の男が白い端末を掲げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202020-04-23%20at%2014.45.02.png?itok=stzjaZwv"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 673,
+    "edition": 7,
+    "title": "新譜が出た夜のスマホ映像をスタジオに切り込む",
+    "group": "鏡・窓・画面",
+    "principle": "発売記念の会場を客の手元から撮り、作り込んだスタジオの演奏にぶつける。色調の違いを越えて、同じ作品を作る側と迎える側を行き来する。",
+    "near": 277,
+    "works": [
+      {
+        "title": "This Is What I Mean",
+        "artist": "Stormzy",
+        "year": 2022,
+        "directors": [
+          "Dir. Lx"
+        ],
+        "video": "https://www.youtube.com/watch?v=MDH2WKxcY5g",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは粗い熱気と磨かれた美術の組み合わせを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2022/11/28/stormzy-what-i-mean-dir-lx/82761",
+        "colors": [
+          "#101f26",
+          "#1e353f",
+          "#2d5867",
+          "#518494",
+          "#a0c4cc"
+        ],
+        "frames": [
+          {
+            "file": "673-0-0.webp",
+            "caption": "青白く光る一本の照明を背に男が振り向く。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/PW0425_STORMZY_EDIT_03.1_lessliveperf-ONLINE.00_01_27_22.Still033.jpeg?itok=1TGuTgPq"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 674,
+    "edition": 7,
+    "title": "暗いトイレに殴り合いの静止像を潜ませる",
+    "group": "部屋・建築",
+    "principle": "パブの洗面所で、鏡が割れ、影の中に止まった喧嘩が浮かぶ。止まった過去を一周して調べずに、狭い場所から突然こちらへ呼び戻す。",
+    "near": 103,
+    "works": [
+      {
+        "title": "Look Like Trouble",
+        "artist": "Jeshi",
+        "year": 2020,
+        "directors": [
+          "Brock Neal Roberts"
+        ],
+        "video": "https://www.youtube.com/watch?v=U6cfUmbNUco",
+        "videoLabel": "元の映像リンク",
+        "backup": "https://vimeo.com/474718248",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2021のヒップホップ／グライム／ラップ部門（新人）で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2020/11/16/jeshi-looks-trouble-brock-neal-roberts/67880",
+        "award": "https://awards.ukmva.com/years/2021",
+        "colors": [
+          "#151515",
+          "#232323",
+          "#373737",
+          "#575757",
+          "#838383"
+        ],
+        "frames": [
+          {
+            "file": "674-0-0.webp",
+            "caption": "暗がりで口を開けた顔が白黒の画面を埋める。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Jeshi.jpeg?itok=GjwvdaEw"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 675,
+    "edition": 7,
+    "title": "二人をそれぞれが所有する猿の分身で共演させる",
+    "group": "作り物・変身",
+    "principle": "実写の二人が、それぞれのデジタル肖像である別の猿に替わる。似せて作る人形と異なり、持ち物を知ることで人物を識別できる。",
+    "near": 78,
+    "works": [
+      {
+        "title": "From The D 2 The LBC",
+        "artist": "Eminem & Snoop Dogg",
+        "year": 2022,
+        "directors": [
+          "James Larese"
+        ],
+        "video": "https://www.youtube.com/watch?v=RjrA-slMoZ4",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsはApeFestで初披露された実写と作画の往復を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2022/07/11/eminem-snoop-dogg-d-2-lbc-james-larese/77262",
+        "colors": [
+          "#3f1b37",
+          "#7c4da9",
+          "#a34f62",
+          "#e578c3",
+          "#ef9a6e"
+        ],
+        "frames": [
+          {
+            "file": "675-0-0.webp",
+            "caption": "桃色の空を背に二頭の猿がオープンカーに乗る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/seq6_inTheCar.png?itok=O7N-pQ7G"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 676,
+    "edition": 7,
+    "title": "分割した窓を衣装の別々の見せ場にする",
+    "group": "衣装・扮装",
+    "principle": "路上からスタジオに移ったラッパーを複数の窓に置く。二人の物語を結ぶ境界線が、一人の身のこなしを見せる誌面のように働く。",
+    "near": 102,
+    "works": [
+      {
+        "title": "Marbles",
+        "artist": "Flohio",
+        "year": 2021,
+        "directors": [
+          "Angelo Dominic Sesto"
+        ],
+        "video": "https://www.youtube.com/watch?v=AAW6EJ2gPyQ",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsはファッションと分割画面を刻む編集の推進力を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2021/12/08/flohio-marbles-angelo-dominic-sesto/74214",
+        "colors": [
+          "#383838",
+          "#868686",
+          "#b0b0b0",
+          "#c9c9c9",
+          "#e0e0e0"
+        ],
+        "frames": [
+          {
+            "file": "676-0-0.webp",
+            "caption": "白黒の画面を二つに分け、顔と丸い反射を並べる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Flohio%20%27Marbles%27%20by%20Angelo%20Dominic%20Sesto2.jpg?itok=RB1jY7EB"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 677,
+    "edition": 7,
+    "title": "衣装をまたぐ速い振り向きにフィルムの粒を残す",
+    "group": "衣装・扮装",
+    "principle": "16ミリの粒子を保ったまま、カメラを急に振って次の振付に入る。衣装とセットを連動させる以上に、古びた肌触りと移動の速さがぶつかる。",
+    "near": 132,
+    "works": [
+      {
+        "title": "Pressure",
+        "artist": "Bree Runway",
+        "year": 2022,
+        "directors": [
+          "Nadira Amrani"
+        ],
+        "video": "https://www.youtube.com/watch?v=ldVUsIAIIvU",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは16ミリの懐かしさと急速なパンの両立を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2022/02/09/bree-runway-pressure-nadira-amrani/74871",
+        "colors": [
+          "#251618",
+          "#710d0c",
+          "#3a3e3f",
+          "#952929",
+          "#637266"
+        ],
+        "frames": [
+          {
+            "file": "677-0-0.webp",
+            "caption": "赤いじゅうたんに横たわる女性の後ろで一団がポーズを取る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/BreeRunway_Pressure_21.jpg?itok=BZ1g-yXx"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 678,
+    "edition": 7,
+    "title": "壁に取り付けた寝台で恋の浮遊感を撮る",
+    "group": "部屋・建築",
+    "principle": "寝台を壁に固定し、身体と寝具の関係を実際にずらして撮る。道路を垂直にして歩くのとは違い、横たわること自体が重力への抵抗になる。",
+    "near": 197,
+    "works": [
+      {
+        "title": "Fallin'",
+        "artist": "Joey Bada$$",
+        "year": 2023,
+        "directors": [
+          "Symone Ridgell"
+        ],
+        "video": "https://www.youtube.com/watch?v=yGvrSfsAeqM",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは監督への取材で、実物の寝台を使った撮影を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2023/04/18/joey-bada-fallin-symone-ridgell/81166",
+        "colors": [
+          "#181108",
+          "#2e1e11",
+          "#4b3019",
+          "#71512f",
+          "#a38c64"
+        ],
+        "frames": [
+          {
+            "file": "678-0-0.webp",
+            "caption": "足元に花びらを散らし、白い服の男がグラスを傾ける。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Joey%20Badass%202%20copy.jpg?itok=IW5DdzLI"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 679,
+    "edition": 7,
+    "title": "奪った札束に洗濯物の役をさせる",
+    "group": "小道具・食べ物",
+    "principle": "銀行強盗の後にコインランドリーへ移り、五十ポンド札の中で転がる。札を燃やして価値を消す代わりに、資金洗浄を日常の仕事に見立てる。",
+    "near": 180,
+    "works": [
+      {
+        "title": "Pound Signs",
+        "artist": "Headie One",
+        "year": 2021,
+        "directors": [
+          "DAPS"
+        ],
+        "video": "https://www.youtube.com/watch?v=_TkgVhAnou0",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは強盗からカード勝負までを滑らかにつなぐカメラを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2021/07/02/headie-one-pound-signs-daps/71735",
+        "colors": [
+          "#1c1d1e",
+          "#33383a",
+          "#4a5354",
+          "#5d6e6a",
+          "#798d82"
+        ],
+        "frames": [
+          {
+            "file": "679-0-0.webp",
+            "caption": "紙幣を敷き詰めた床に、手を合わせた男が逆さに映る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202021-07-02%20at%2015.43.20.jpg?itok=Q7drJnby"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 680,
+    "edition": 7,
+    "title": "顔の接写を冷たい模様の反復に編み込む",
+    "group": "身体・顔",
+    "principle": "表面の模様と顔を交互に繰り返し、肌まで同じ冷たさに染める。光沢で素材を見分けるより、同じ手触りに感じるほど近く切り取る。",
+    "near": 142,
+    "works": [
+      {
+        "title": "Poison (Club Shy Mix)",
+        "artist": "Shygirl",
+        "year": 2022,
+        "directors": [
+          "Samuel Ibram",
+          "Jake Erland"
+        ],
+        "video": "https://www.youtube.com/watch?v=N6til36Keao",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは模様の反復を使った催眠的な編集を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2022/12/13/shygirl-poison-club-shy-mix-samuel-ibram-jake-erland/79715",
+        "colors": [
+          "#282425",
+          "#746c67",
+          "#a4a09f",
+          "#cbcbcc",
+          "#e2e7ee"
+        ],
+        "frames": [
+          {
+            "file": "680-0-0.webp",
+            "caption": "白くぼやけた顔の中に目と唇だけが濃く残る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Screenshot%202022-12-12%20at%2010.56.png?itok=E5N1h99E"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 681,
+    "edition": 7,
+    "title": "宙づりの主役と床の客演者を上下に歌い分ける",
+    "group": "舞台・振付",
+    "principle": "浮いた舞台で主役を追い、床にいる二人目へ視点を落とす。浮遊は一人を飾る効果から、声が交替する高低差へ変わる。",
+    "near": 76,
+    "works": [
+      {
+        "title": "Come For Shay",
+        "artist": "Shaybo ft Snap Capone",
+        "year": 2020,
+        "directors": [
+          "KC Locke"
+        ],
+        "video": "https://www.youtube.com/watch?v=39uVMratY0M",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは床と舞台の遠近感を交互に見せる発想を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2020/08/27/shaybo-ft-snap-capone-come-shay-kc-locke/66304",
+        "colors": [
+          "#0d1827",
+          "#1e3555",
+          "#45638e",
+          "#8199c2",
+          "#cfd8ea"
+        ],
+        "frames": [
+          {
+            "file": "681-0-0.webp",
+            "caption": "白い光線が交差する高い足場の上に一人が立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202020-08-26%20at%2013.23.15.png?itok=2JfWzoVx"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 682,
+    "edition": 7,
+    "title": "早口を追う途中で本人を写真にして積み重ねる",
+    "group": "時間・編集",
+    "principle": "倉庫で歌う二人の途中の姿勢を静止画にし、重ねて挟み込む。街の写真を差し込む間とは違い、止めた姿が増えるほど加速して感じる。",
+    "near": 246,
+    "works": [
+      {
+        "title": "Catch Up",
+        "artist": "Potter Payper ft M Huncho",
+        "year": 2021,
+        "directors": [
+          "Darnell Depradine"
+        ],
+        "video": "https://www.youtube.com/watch?v=m_g0vC4wpvE",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは静止画と重ね合わせで速度を保つ編集を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2021/08/04/potter-payper-ft-m-huncho-catch-darnell-depradine/72222",
+        "colors": [
+          "#121717",
+          "#222b2b",
+          "#323e40",
+          "#5a5f62",
+          "#9f989a"
+        ],
+        "frames": [
+          {
+            "file": "682-0-0.webp",
+            "caption": "バットを持つ男の姿が暗い壁面に幾重にも映る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202021-08-03%20at%2022.35.51.png?itok=-yRKD_1R"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 683,
+    "edition": 7,
+    "title": "同じ顔を取調室から美術展へ移して評価を揺さぶる",
+    "group": "役割・権力",
+    "principle": "警察の聴取、美術展、荒い白黒の路上へと場を替える。一つの部屋で値踏みされる代わりに、観察する立場を次々に体験させる。",
+    "near": 84,
+    "works": [
+      {
+        "title": "You Watch Me",
+        "artist": "JME",
+        "year": 2020,
+        "directors": [
+          "Matt Walker"
+        ],
+        "video": "https://www.youtube.com/watch?v=ixMDK81eVgg",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは設定が変わるたび勢いを増す展開を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2020/04/28/jme-you-watch-me-matt-walker/64548",
+        "colors": [
+          "#151317",
+          "#222227",
+          "#2e3136",
+          "#555a5f",
+          "#9ea2a2"
+        ],
+        "frames": [
+          {
+            "file": "683-0-0.webp",
+            "caption": "黒い服の男を複数の監視カメラが囲む。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202020-04-28%20at%2012.12.47.png?itok=wVeUopxz"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 684,
+    "edition": 7,
+    "title": "森の奥の家を脚の扉と歯の廊下で組み立てる",
+    "group": "部屋・建築",
+    "principle": "二人の男が迷い込んだ家では、脚が入口を開け、壁に歯が渦を巻く。食べられる物に表情を与える代わりに、建物全体が獲物を飲み込む。",
+    "near": 289,
+    "works": [
+      {
+        "title": "Sweetest Pie",
+        "artist": "Megan Thee Stallion & Dua Lipa",
+        "year": 2022,
+        "directors": [
+          "Dave Meyers"
+        ],
+        "video": "https://www.youtube.com/watch?v=K7JrX7PHGBE",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsはMegan本人の発案をもとにした異形の童話世界を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2022/03/18/megan-thee-stallion-dua-lipa-sweetest-pie-dave-meyers/75440",
+        "colors": [
+          "#161b19",
+          "#22271f",
+          "#353326",
+          "#62432b",
+          "#876548"
+        ],
+        "frames": [
+          {
+            "file": "684-0-0.webp",
+            "caption": "暗い緑を背景に黒い衣装の二人が顔を寄せる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Megan%20Thee%20Stallion%20%26%20Dua%20Lipa%20%27Sweetest%20Pie%27%20by%20Dave%20Meyers.jpg?itok=yk6VnE4n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 685,
+    "edition": 7,
+    "title": "別の国で撮った二人に同じプールサイドを歩かせる",
+    "group": "時間・編集",
+    "principle": "別々の国でカメラの運動を合わせ、一つの夏のパーティーに合流させる。隣人を分けていた壁ごと消し、撮影距離を悟らせない。",
+    "near": 99,
+    "works": [
+      {
+        "title": "Summertime Shootout",
+        "artist": "AJ Tracey ft T-Pain",
+        "year": 2021,
+        "directors": [
+          "KC Locke"
+        ],
+        "video": "https://www.youtube.com/watch?v=qRkXk7cQjLs",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsはモーションコントロールを活用した遠隔共演を高く評価。",
+        "proofLink": "https://www.promonews.tv/videos/2021/08/24/aj-tracey-ft-t-pain-summertime-shoutout-kc-locke/72501",
+        "colors": [
+          "#241e16",
+          "#413427",
+          "#5e5448",
+          "#87796a",
+          "#ccc6be"
+        ],
+        "frames": [
+          {
+            "file": "685-0-0.webp",
+            "caption": "プール脇で柄物の上着を開いた男が白いカップを持つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/AJ%20Tracey%20ft%20T%20Pain%20%27Summertime%20Shoutout%27%20by%20KC%20Locke3.jpg?itok=yuEPtHDE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 686,
+    "edition": 7,
+    "title": "安宿の光も備品もライム色に染めて逃げ場を塞ぐ",
+    "group": "光・色",
+    "principle": "色を照明だけに任せず、小物にまで同じ緑を配る。時間とともに変わる部屋とは逆に、どこを見ても変わらない色が孤独を深める。",
+    "near": 81,
+    "works": [
+      {
+        "title": "Outta My Head",
+        "artist": "Yung Lean",
+        "year": 2020,
+        "directors": [
+          "Anton Tammi"
+        ],
+        "video": "https://www.youtube.com/watch?v=2Kjy5r6wS6w",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは照明と小道具が作る異世界の色に注目。",
+        "proofLink": "https://www.promonews.tv/videos/2020/07/01/yung-lean-outta-my-head-anton-tammi/65491",
+        "colors": [
+          "#101b03",
+          "#222b02",
+          "#1f4302",
+          "#453f03",
+          "#91780e"
+        ],
+        "frames": [
+          {
+            "file": "686-0-0.webp",
+            "caption": "緑の光が差す部屋で男がベッドの脇に座り込む。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/001.png?itok=F9Vj0AW2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 687,
+    "edition": 7,
+    "title": "祝宴に集う客に壁の肖像画まで加える",
+    "group": "群衆・仲間",
+    "principle": "晩餐やバレエに、動き出して演じる古典絵画を並べる。食卓の内外で身分を分ける代わりに、招かれる人の範囲を額縁まで広げる。",
+    "near": 110,
+    "works": [
+      {
+        "title": "Enemies",
+        "artist": "Jords, Kadiata & Masego",
+        "year": 2021,
+        "directors": [
+          "Edem Wornoo"
+        ],
+        "video": "https://www.youtube.com/watch?v=htp0LZBArM8",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは象徴的な場面を連ねた自己肯定の表現を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2021/05/20/jords-kadiata-masego-enemies-edem-wornoo/70994",
+        "colors": [
+          "#111214",
+          "#352822",
+          "#503e33",
+          "#795f4b",
+          "#a2937c"
+        ],
+        "frames": [
+          {
+            "file": "687-0-0.webp",
+            "caption": "金縁の肖像画の横に黒い帽子の男が身をかがめる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Jords%2C%20Kadiata%20%26%20Masego%20%27Enemies%27%20by%20Edem%20Wornoo.jpg?itok=BqmnF4di"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 688,
+    "edition": 7,
+    "title": "消された声と顔のモザイクを対応させる",
+    "group": "鏡・窓・画面",
+    "principle": "音の一部が伏せられることと顔が画素に崩れることを組み合わせる。口だけが闇に残る画とは逆に、声と表情を同時に奪う力を見せる。",
+    "near": 231,
+    "works": [
+      {
+        "title": "Deh Deh",
+        "artist": "Unknown T",
+        "year": 2020,
+        "directors": [
+          "Dir. Lx"
+        ],
+        "video": "https://www.youtube.com/watch?v=pNYMxS9NiiI",
+        "videoLabel": "元の映像リンク",
+        "backup": "https://www.dailymotion.com/video/x7uwdas",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは音と映像の両方に検閲を取り入れた点を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2020/07/13/unknown-t-deh-deh-dirlx/65627",
+        "colors": [
+          "#17222d",
+          "#333c43",
+          "#575f65",
+          "#7c8991",
+          "#acb0af"
+        ],
+        "frames": [
+          {
+            "file": "688-0-0.webp",
+            "caption": "青い上着の背中越しに集合住宅のバルコニーを見上げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/screen-shot-2020-07-09-at-18_optimized.15.12.png?itok=7O_pSQBu"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 689,
+    "edition": 7,
+    "title": "子どもの身体に大人の頭を実寸で載せる",
+    "group": "身体・顔",
+    "principle": "サメのグッズに夢中の子どもに、ラッパーの顔だけ大人の寸法で与える。首を境に二つの年齢が同居する。",
+    "near": 117,
+    "works": [
+      {
+        "title": "Big Shark",
+        "artist": "Russ Millions",
+        "year": 2021,
+        "directors": [
+          "Dir. Lx"
+        ],
+        "video": "https://www.youtube.com/watch?v=36YrBdP0KVg",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは遊びの多い映像へのネット上の反響を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2021/07/05/russ-millions-big-shark-dir-lx/71736",
+        "colors": [
+          "#12171d",
+          "#424d48",
+          "#6c7b71",
+          "#999a8b",
+          "#c5c1bc"
+        ],
+        "frames": [
+          {
+            "file": "689-0-0.webp",
+            "caption": "風船で飾った窓の前で大きな頭の男がケーキを見下ろす。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/BABYSHARK%204_0.jpg?itok=PqLmnyvy"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 690,
+    "edition": 7,
+    "title": "危険な工場のあちこちで本人の分身を遊ばせる",
+    "group": "作り物・変身",
+    "principle": "同じ顔を工場の足場にばらまく。分身同士が主役を奪い合わなくても、高い場所にいる一人だけを心配してしまう。",
+    "near": 104,
+    "works": [
+      {
+        "title": "Dogtooth",
+        "artist": "Tyler, the Creator",
+        "year": 2023,
+        "directors": [
+          "Tyler Okonma"
+        ],
+        "video": "https://www.youtube.com/watch?v=2TVXi_9Bvlg",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは陽光の下でふざける姿と工場の緊張感の落差を高く評価。",
+        "proofLink": "https://www.promonews.tv/videos/2023/03/31/tyler-creator-dogtooth-tyler-okonma/80965",
+        "colors": [
+          "#4f4b3b",
+          "#937953",
+          "#b1b29e",
+          "#d3d6c7",
+          "#f0e7c4"
+        ],
+        "frames": [
+          {
+            "file": "690-0-0.webp",
+            "caption": "白いシャツの男が帽子のつばの下からこちらを見る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/tyler-dogtooth-e1679936661262.png?itok=ZJB1Dms5"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 691,
+    "edition": 7,
+    "title": "大会を応援する投稿を公式映像の中へ編み込む",
+    "group": "鏡・窓・画面",
+    "principle": "サッカーの応援をめぐる投稿動画を歌い手の演技とつないでいく。踊りの発信源を探すより、参加者の映像が正式な舞台に届く過程に注目する。",
+    "near": 146,
+    "works": [
+      {
+        "title": "2gether Now",
+        "artist": "Lady Leshurr ft Toddla T",
+        "year": 2021,
+        "directors": [
+          "Harry Cauty"
+        ],
+        "video": "https://www.youtube.com/watch?v=40TxhdlVxcg",
+        "videoLabel": "元の映像リンク",
+        "backup": "https://www.youtube.com/watch?v=WS6ZSq1b5n0",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは一般投稿と演者の境を消す構成を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2021/06/23/lady-leshurr-ft-toddla-t-2gether-now-harry-cauty/71563",
+        "colors": [
+          "#17222e",
+          "#54a5bc",
+          "#94a849",
+          "#7dcee5",
+          "#bfe74d"
+        ],
+        "frames": [
+          {
+            "file": "691-0-0.webp",
+            "caption": "水色の画面に蛍光色の塊が浮かび、顔だけがのぞく。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202021-06-22%20at%2023.38.11.png?itok=CPZxOP7F"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 692,
+    "edition": 7,
+    "title": "美術館の展示品を一斉に踊らせて色を開放する",
+    "group": "舞台・振付",
+    "principle": "浮遊する展示物がいっせいに激しく踊り出し、配色も切り替わる。鑑賞される本人に値段を付けるより、展示の静けさを振付の前振りに使う。",
+    "near": 265,
+    "works": [
+      {
+        "title": "Cool Off",
+        "artist": "Missy Elliott",
+        "year": 2020,
+        "directors": [
+          "Daniel Russell"
+        ],
+        "video": "https://www.youtube.com/watch?v=fgSOPq_XWcI",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは配色の転換を伴う振付と衣装を高く評価。",
+        "proofLink": "https://www.promonews.tv/videos/2020/05/19/missy-elliott-cool-daniel-russell/64875",
+        "colors": [
+          "#453b35",
+          "#888d8d",
+          "#aab0b2",
+          "#bec6c8",
+          "#d5dde0"
+        ],
+        "frames": [
+          {
+            "file": "692-0-0.webp",
+            "caption": "白い展示室で台座に乗った人々が別々の姿勢を取る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202020-05-18%20at%2013.35.21_0.png?itok=aJiLEMEj"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 693,
+    "edition": 7,
+    "title": "執務室のパソコンを楽器に置き換える",
+    "group": "部屋・建築",
+    "principle": "空いたオフィスで社員に扮した演奏者が、自席の機器を楽器に替えて参加する。接客する役に入るより、職場の配置を合奏の分担に変える。",
+    "near": 111,
+    "works": [
+      {
+        "title": "Bad Day At The Office (Live)",
+        "artist": "Jeshi",
+        "year": 2022,
+        "directors": [
+          "Ethan & Tom"
+        ],
+        "video": "https://www.youtube.com/watch?v=QduyyVYhn0U",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2023のライブ映像部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2022/11/16/jeshi-bad-day-office-live-ethan-tom/79247",
+        "award": "https://awards.ukmva.com/years/2023",
+        "colors": [
+          "#1c211a",
+          "#2f3c32",
+          "#445a4f",
+          "#5e766b",
+          "#8ea8a0"
+        ],
+        "frames": [
+          {
+            "file": "693-0-0.webp",
+            "caption": "蛍光灯が連なるオフィスの手前で男が受話器を耳に当てる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202022-11-13%20at%2012.29.13.png?itok=EidD2wCm"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 694,
+    "edition": 7,
+    "title": "墓穴を弔問客の階下の居間に広げる",
+    "group": "部屋・建築",
+    "principle": "地上で弔う人のわずか下に、本人がくつろげるパステル色の部屋を広げる。葬儀の二役を、上下に隣り合う別々の生活として撮る。",
+    "near": 226,
+    "works": [
+      {
+        "title": "Left 4 Dead",
+        "artist": "Trippie Redd",
+        "year": 2023,
+        "directors": [
+          "Glenn Michael"
+        ],
+        "video": "https://www.youtube.com/watch?v=zfQ1yYupOJA",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは墓の下を淡い色で舞台化した遊び心を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2023/08/10/trippie-redd-left-4-dead-glenn-michael/82763",
+        "colors": [
+          "#1e1b0f",
+          "#382f20",
+          "#584736",
+          "#999a8a",
+          "#d1dad3"
+        ],
+        "frames": [
+          {
+            "file": "694-0-0.webp",
+            "caption": "深い穴の底から地上の二人が腕を振り上げる姿を仰ぐ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Screenshot%202023-08-08%20at%2014.14.40.png?itok=lk8ysz9n"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 695,
+    "edition": 7,
+    "title": "家族を支える仕事を超人的な能力で描く",
+    "group": "家族・記憶",
+    "principle": "黒人の少年に語りかけながら、身近な大人たちを漫画のヒーローのように飛ばす。働く姿をそのまま主役に据えるより、その価値を能力の大きさに置き換える。",
+    "near": 182,
+    "works": [
+      {
+        "title": "Superheroes",
+        "artist": "Stormzy",
+        "year": 2020,
+        "directors": [
+          "Taz Tron Delix"
+        ],
+        "video": "https://www.youtube.com/watch?v=q-EW4-B11hw",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsはブエノスアイレスの2Vienteによる大胆な作画を高く評価。",
+        "proofLink": "https://www.promonews.tv/videos/2020/09/09/stormzy-superheroes-taz-tron-delix/66559",
+        "colors": [
+          "#322127",
+          "#745056",
+          "#957a87",
+          "#b8a9ab",
+          "#ebdac5"
+        ],
+        "frames": [
+          {
+            "file": "695-0-0.webp",
+            "caption": "街を埋める群衆の真ん中で男が目を閉じて手を合わせる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Stormzy%20Superheroes%20by%20TTD.jpg?itok=a9pzO6rK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 696,
+    "edition": 7,
+    "title": "ふだんの用事に記者の人垣をまとわせる",
+    "group": "群衆・仲間",
+    "principle": "取材陣と仲介者に取り囲まれても、二人は日課を続けたい。すれ違って消える通行人とは違い、取材陣の目的地は動く本人だ。",
+    "near": 185,
+    "works": [
+      {
+        "title": "Lucious",
+        "artist": "Knucks ft Kwengface",
+        "year": 2022,
+        "directors": [
+          "Dir. Lx"
+        ],
+        "video": "https://www.youtube.com/watch?v=zMILg6KbEcA",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは過熱した取材を描く抽象的な物語と映画の引用に注目。",
+        "proofLink": "https://www.promonews.tv/videos/2022/09/15/knucks-ft-kwengface-lucious-dir-lx/78340",
+        "colors": [
+          "#131d1a",
+          "#554b37",
+          "#968669",
+          "#b6af92",
+          "#ebf4eb"
+        ],
+        "frames": [
+          {
+            "file": "696-0-0.webp",
+            "caption": "黒い防具の一団とその前に立つ二人を高い位置から捉える。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Screenshot%202022-09-12%20at%2015.47.12.jpg?itok=4iCib_MZ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 697,
+    "edition": 7,
+    "title": "故郷の店を通り抜けて自作のジャケットに到着する",
+    "group": "鏡・窓・画面",
+    "principle": "ガンビアの店からコヴェントリーの仲間につながる動線を一続きに撮る。先人の絵を再現する代わりに、自分の表紙へ至る二つの土地を結ぶ。",
+    "near": 118,
+    "works": [
+      {
+        "title": "Frontline (Live for The Tonight Show)",
+        "artist": "Pa Salieu",
+        "year": 2021,
+        "directors": [
+          "TAWBOX"
+        ],
+        "video": "https://www.youtube.com/watch?v=eLdQI7KAYl8",
+        "videoLabel": "元の映像リンク",
+        "backup": "https://pitchfork.com/news/watch-pa-salieu-perform-frontline-on-fallon",
+        "basis": "受賞",
+        "proof": "UKMVA 2021・ライブ映像部門で受賞。Promonewsは米国テレビ初出演のために組まれた一続きの舞台を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2021/02/19/pa-salieu-frontline-live-tonight-show-tawbox/69562",
+        "award": "https://awards.ukmva.com/years/2021",
+        "colors": [
+          "#1d0909",
+          "#451413",
+          "#71271f",
+          "#984c3e",
+          "#d4906b"
+        ],
+        "frames": [
+          {
+            "file": "697-0-0.webp",
+            "caption": "赤く照らされた街の模型の横で男が寝そべって手を広げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Pa3.jpg?itok=6ICoSFEA"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 698,
+    "edition": 7,
+    "title": "観客の投稿を四つの色で募集し背景を埋める",
+    "group": "光・色",
+    "principle": "製品の四色をお題に集めた映像を、色ごとのセットに混ぜる。撮影現場だけで着替えをそろえずに、遠くから参加する人まで美術の担当にする。",
+    "near": 132,
+    "works": [
+      {
+        "title": "Daisy",
+        "artist": "Ashnikko",
+        "year": 2020,
+        "directors": [
+          "Charlotte Rutherford"
+        ],
+        "video": "https://www.youtube.com/watch?v=6i01tOMgBDU",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsはTikTokでの投稿企画の反響と美術の連動に注目。",
+        "proofLink": "https://www.promonews.tv/videos/2020/08/12/ashnikko-daisy-charlotte-rutherford/66087",
+        "colors": [
+          "#2e1d0d",
+          "#5e4622",
+          "#9f8140",
+          "#c3969f",
+          "#e7d285"
+        ],
+        "frames": [
+          {
+            "file": "698-0-0.webp",
+            "caption": "大輪の花の中心で人が膝を曲げ、周囲に黄色い光が走る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Screen%20Shot%202020-08-06%20at%2011.47.48%20PM.jpg?itok=-g4mnK8U"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 699,
+    "edition": 7,
+    "title": "壊れていく画面を落ち着いたカメラで見届ける",
+    "group": "鏡・窓・画面",
+    "principle": "映像の乱れや短い切り替えを重ねる一方で、撮影の動きは抑える。レンズで不安を増すより、視点の安定によって起きている異常を際立たせる。",
+    "near": 150,
+    "works": [
+      {
+        "title": "Cool With Me",
+        "artist": "Dutchavelli ft M1llionz",
+        "year": 2020,
+        "directors": [
+          "Nathan James Tettey"
+        ],
+        "video": "https://www.youtube.com/watch?v=E3ibYcsJEOo",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsはSam Meyerの抑制した撮影が視覚効果を引き立てた点を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2020/10/15/dutchavelli-ft-m1llionz-cool-me-nathan-james-tettey/67243",
+        "colors": [
+          "#1b2327",
+          "#2f494c",
+          "#406b61",
+          "#679589",
+          "#a2c9c0"
+        ],
+        "frames": [
+          {
+            "file": "699-0-0.webp",
+            "caption": "緑がかった部屋で大きなバッグの奥に二人の顔が並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202020-10-15%20at%2000.39.20.png?itok=A6bgIpxU"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 700,
+    "edition": 7,
+    "title": "ドラマの顔役がいつも座る喫茶店に乗り込む",
+    "group": "路上・土地",
+    "principle": "役の記憶を帯びた俳優をなじみの店に据え、目の前でドリルを擁護させる。聞き手が相手の安全を左右する人物なので、ラップが進むほど緊張が増す。",
+    "near": 232,
+    "works": [
+      {
+        "title": "Who Said Drill’s Dead?",
+        "artist": "Unknown T",
+        "year": 2022,
+        "directors": [
+          "Dir. Lx"
+        ],
+        "video": "https://www.youtube.com/watch?v=fzVy6XJkAD8",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsはドラマ『Top Boy』の役柄を思わせる共演を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2022/06/15/unknown-t-who-said-drill%E2%80%99s-dead-dir-lx/76850",
+        "colors": [
+          "#131b1a",
+          "#394027",
+          "#595f31",
+          "#627d60",
+          "#85b3a4"
+        ],
+        "frames": [
+          {
+            "file": "700-0-0.webp",
+            "caption": "木目の壁に囲まれた男がカップを片手に椅子にもたれる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Unknown%20T%20%27Who%20Said%20Drill%E2%80%99s%20Dead%3F%27%20by%20Dir.%20Lx.jpg?itok=Y7hdq2yJ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 701,
+    "edition": 7,
+    "title": "空き巣の一部始終を持ち主の肖像に見張らせる",
+    "group": "鏡・窓・画面",
+    "principle": "屋敷に忍び込んだ四人を、動く肖像画と彫刻が見届ける。客が作品を見る関係を逆転し、盗もうとする物に監視される状況を作る。",
+    "near": 187,
+    "works": [
+      {
+        "title": "Out Of Sight",
+        "artist": "Run The Jewels ft 2 Chainz",
+        "year": 2020,
+        "directors": [
+          "Ninian Doff"
+        ],
+        "video": "https://www.youtube.com/watch?v=c8CJKJ1QYMk",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2020/09/02/run-jewels-ft-2-chainz-out-sight-ninian-doff/66386",
+        "colors": [
+          "#120f15",
+          "#0f1f2c",
+          "#33161b",
+          "#4e272a",
+          "#794d51"
+        ],
+        "frames": [
+          {
+            "file": "701-0-0.webp",
+            "caption": "両手に金色の塊を持ち上げた男が目を見開く。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Run%20The%20Jewels%20ft%202%20Chainz%20%27Out%20Of%20Sight%27%20by%20Ninian%20Doff.jpg?itok=RlS7y6uG"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 702,
+    "edition": 7,
+    "title": "相談室へたどり着く手前に記憶を散らす",
+    "group": "家族・記憶",
+    "principle": "面談を決意するまでに、昼と夜の断片として過去を差し挟む。会話の最中をのぞく代わりに、話し始めることの難しさに時間を割く。",
+    "near": 186,
+    "works": [
+      {
+        "title": "Dream",
+        "artist": "Louis Culture",
+        "year": 2021,
+        "directors": [
+          "Jay Russell"
+        ],
+        "video": "https://www.youtube.com/watch?v=tvlhIpzipxE",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsはマーゲイトでの16ミリ撮影と回想の組み立てに注目。",
+        "proofLink": "https://www.promonews.tv/videos/2021/12/22/louis-culture-dream-jay-russell/74400",
+        "colors": [
+          "#181309",
+          "#3b2208",
+          "#612e07",
+          "#8d721d",
+          "#9d9b72"
+        ],
+        "frames": [
+          {
+            "file": "702-0-0.webp",
+            "caption": "黄色く光る縦長の看板を見上げる男を背中から捉える。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/E0EF6635-9760-4F06-A2E8-D6F2C29DDEC2.jpeg?itok=-ijNcCRL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 703,
+    "edition": 7,
+    "title": "他人の大公演を飛び入りの撮影現場にする",
+    "group": "舞台・振付",
+    "principle": "実際のスタジアム公演へ小さな撮影隊で入り込む。客が見ていない瞬間を使うより、すでにある熱気の中から二人の出番をすくい上げる。",
+    "near": 156,
+    "works": [
+      {
+        "title": "Masculine",
+        "artist": "J Hus ft Burna Boy",
+        "year": 2023,
+        "directors": [
+          "Nathan Miller"
+        ],
+        "video": "https://www.youtube.com/watch?v=zIb0TnEUZU4",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsはNathan Millerの記録映画での経験を生かした即興撮影を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2023/08/17/j-hus-ft-burna-boy-masculine-nathan-miller/82871",
+        "colors": [
+          "#222222",
+          "#474747",
+          "#787878",
+          "#a1a1a1",
+          "#d3d3d3"
+        ],
+        "frames": [
+          {
+            "file": "703-0-0.webp",
+            "caption": "白黒のステージで片手を高く上げてマイクを握る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/J%20Hus%20ft%20Burna%20Boy%20%27Masculine%27%20by%20Nathan%20Miller2.png?itok=GeDmX3id"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 704,
+    "edition": 7,
+    "title": "一枚の路上写真の奥行きを左右に往復させる",
+    "group": "カメラ・視点",
+    "principle": "視差のある写真を短く反復して、街頭の人物を揺らす。写真の内側で時間を再開するよりも、止まった一瞬の見る角度だけを動かす。",
+    "near": 303,
+    "works": [
+      {
+        "title": "Just Coz",
+        "artist": "Aitch X Giggs",
+        "year": 2022,
+        "directors": [
+          "Kelvin Jones (ByKartix)"
+        ],
+        "video": "https://www.youtube.com/watch?v=g8SVsEgrygY",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは立体写真の反復と実写を合わせたテンポを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2022/05/17/aitch-x-giggs-just-coz-kelvin-jones-bykartix/76435",
+        "colors": [
+          "#101217",
+          "#1a232d",
+          "#314454",
+          "#5e7a88",
+          "#b8d7de"
+        ],
+        "frames": [
+          {
+            "file": "704-0-0.webp",
+            "caption": "三角形の屋根を縁取る蛍光灯の下から男たちを見上げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202022-05-16%20at%2013.08.21.png?itok=qzebU0SI"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 705,
+    "edition": 7,
+    "title": "高級車の自慢を組み立て工場から始める",
+    "group": "乗り物・移動",
+    "principle": "工場の作業場からサーキットへと舞台を替える。塗装の傷に気を揉ませるより、車をつくり走らせる施設全体を二人の持ち物のように見せる。",
+    "near": 203,
+    "works": [
+      {
+        "title": "Clash",
+        "artist": "Dave ft Stormzy",
+        "year": 2021,
+        "directors": [
+          "Edem Wornoo"
+        ],
+        "video": "https://www.youtube.com/watch?v=oFqVvjq6BGM",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは実在の工場とシルバーストンを使った大規模な撮影を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2021/07/14/dave-ft-stormzy-clash-edem-wornoo/71869",
+        "colors": [
+          "#10091b",
+          "#281a28",
+          "#3a2d3e",
+          "#54485c",
+          "#846c7d"
+        ],
+        "frames": [
+          {
+            "file": "705-0-0.webp",
+            "caption": "透けた車体を上から見ると座席の二人が骨まで見える。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202021-07-13%20at%2016.39.29.jpg?itok=mBhpDgo4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 706,
+    "edition": 7,
+    "title": "ガラス箱に画材と自分の反射だけを残す",
+    "group": "鏡・窓・画面",
+    "principle": "絵の具と紙を渡して閉じ込め、本人に自分を見つめ返させる。観客が中身の値打ちを決めるはずのガラスが、本人のための鏡に変わる。",
+    "near": 265,
+    "works": [
+      {
+        "title": "Selfish",
+        "artist": "slowthai",
+        "year": 2023,
+        "directors": [
+          "The Rest",
+          "Uncanny"
+        ],
+        "video": "https://www.youtube.com/watch?v=E2WmJ3EjrS8",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは不安を溜めて解放に向かわせる密室の使い方を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2023/02/08/slowthai-selfish-rest-uncanny/80284",
+        "colors": [
+          "#111814",
+          "#243128",
+          "#404e42",
+          "#6d776b",
+          "#a5aba1"
+        ],
+        "frames": [
+          {
+            "file": "706-0-0.webp",
+            "caption": "真っ暗な空間で光を浴びたガラスの箱に人が立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202023-02-07%20at%2011.08.19.png?itok=0TZt74a0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 707,
+    "edition": 7,
+    "title": "通気口を抜ける姿勢で映画を思い出させる",
+    "group": "身体・顔",
+    "principle": "ランニングシャツと狭い通気口に這う姿を組み合わせる。番組全体の配役を替える方式から、身体に強いる姿勢だけで映画を引用する方式へ。",
+    "near": 168,
+    "works": [
+      {
+        "title": "Die Hard",
+        "artist": "Knucks ft Stormzy",
+        "year": 2022,
+        "directors": [
+          "Dir. Lx"
+        ],
+        "video": "https://www.youtube.com/watch?v=Gbg5qDG-bPk",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは複数のアクション映画を引く演出の洗練を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2022/05/17/knucks-ft-stormzy-die-hard-dir-lx/76465",
+        "colors": [
+          "#15160a",
+          "#382912",
+          "#644620",
+          "#8e6635",
+          "#ba9158"
+        ],
+        "frames": [
+          {
+            "file": "707-0-0.webp",
+            "caption": "傾いた画面の中で二人がランプを挟んで腰掛ける。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Screenshot%202022-05-05%20at%2017.44.15%20reduced%20file%20size.png?itok=MVBOrD7z"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 708,
+    "edition": 7,
+    "title": "過去の全衣装で本人だけのチームを組む",
+    "group": "衣装・扮装",
+    "principle": "過去作ごとの衣装と小道具を持った本人たちを、同じ移動撮影の中に集める。分身の競争から、これまでの変身を一覧できる顔合わせへ。",
+    "near": 104,
+    "works": [
+      {
+        "title": "Like Me",
+        "artist": "Meekz",
+        "year": 2020,
+        "directors": [
+          "KC Locke"
+        ],
+        "video": "https://www.youtube.com/watch?v=hm-MOdLU21M",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2020のヒップホップ／グライム／ラップ部門（新人）で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2020/06/30/meekz-me-kc-locke/65439",
+        "award": "https://awards.ukmva.com/years/2020",
+        "colors": [
+          "#101216",
+          "#3e3a3c",
+          "#775f54",
+          "#9e8577",
+          "#cdbdb5"
+        ],
+        "frames": [
+          {
+            "file": "708-0-0.webp",
+            "caption": "柄物、桃色、青の上着を着た三人がテーブルに並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Meekz%20%27Like%20Me%27%20by%20KC%20Locke_0.jpg?itok=R5mBlzci"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 709,
+    "edition": 7,
+    "title": "逃げ出す直前の男性たちを別々の悪習で結ぶ",
+    "group": "群衆・仲間",
+    "principle": "男性らしさへの圧力を受ける複数の場面に、それぞれの逃げ道を用意する。休み方に個性を探す代わりに、なぜ休みが要るかを並べて問う。",
+    "near": 264,
+    "works": [
+      {
+        "title": "Smoke Break-Dance",
+        "artist": "Mick Jenkins",
+        "year": 2023,
+        "directors": [
+          "Andre Muir"
+        ],
+        "video": "https://www.youtube.com/watch?v=vgKL0eJXm88",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2023/07/12/mick-jenkins-smoke-break-dance-andre-muir/82393",
+        "colors": [
+          "#21241e",
+          "#373832",
+          "#5a544c",
+          "#867e75",
+          "#ccc1aa"
+        ],
+        "frames": [
+          {
+            "file": "709-0-0.webp",
+            "caption": "車やタイヤが燃える中で男が机に足を投げ出す。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Screenshot%202023-07-11%20at%2009.39.04.jpg?itok=LVujyiJT"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 710,
+    "edition": 7,
+    "title": "梱包台を見下ろす高さに社長の居場所を作る",
+    "group": "役割・権力",
+    "principle": "何十人もがCDや商品を包む工場の上に、宝飾品をまとった本人を立たせる。紋章の代わりに、働く人たちとの高低差が権限を示す。",
+    "near": 287,
+    "works": [
+      {
+        "title": "Topshottas Freestyle",
+        "artist": "Potter Payper",
+        "year": 2021,
+        "directors": [
+          "Darnell Depradine"
+        ],
+        "video": "https://www.youtube.com/watch?v=_W7Dv4BkrpE",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは商品を出荷する仕事場から始まる人物紹介を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2021/05/26/potter-payper-topshottas-freestyle-darnell-depradine/71084",
+        "colors": [
+          "#0f121a",
+          "#242831",
+          "#444c56",
+          "#68757c",
+          "#93a0a2"
+        ],
+        "frames": [
+          {
+            "file": "710-0-0.webp",
+            "caption": "後ろの作業台に人が集まり、手前の男が上着をつかむ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Potter%20Payper%20%27Topshottas%20Freestyle%27%20by%20Darnell%20Depradine.jpg?itok=NWV3qF8q"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 711,
+    "edition": 7,
+    "title": "成功の恩人を実際に借りたソファで訪ね直す",
+    "group": "家族・記憶",
+    "principle": "かつて自分を助けた友人のソファそのものを撮影に使う。思い出を本人の顔に重ねず、その時代を支えた家具の実在感に任せる。",
+    "near": 174,
+    "works": [
+      {
+        "title": "Martin's Sofa",
+        "artist": "Headie One",
+        "year": 2023,
+        "directors": [
+          "Nathan James Tettey"
+        ],
+        "video": "https://www.youtube.com/watch?v=_cKPgHCciEA",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは本人と友人のために実物を起用した経緯とファンの反響を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2023/01/26/headie-one-martins-sofa-nathan-james-tettey/80110",
+        "colors": [
+          "#150303",
+          "#220606",
+          "#330b0a",
+          "#551511",
+          "#862821"
+        ],
+        "frames": [
+          {
+            "file": "711-0-0.webp",
+            "caption": "赤い光が花柄のソファとそこに座る一人を照らす。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202023-01-25%20at%2022.17.26.png?itok=Zxtk5P2v"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 712,
+    "edition": 7,
+    "title": "対立する二人の頭上で同じスピーカーを震わせる",
+    "group": "小道具・食べ物",
+    "principle": "コンクリート壁の両側に別々の音楽を背負う二人を置く。壁の上にある一つの振動板を動かすことで、対決の最中にも共通の出自が見える。",
+    "near": 99,
+    "works": [
+      {
+        "title": "Drill Vs Grime",
+        "artist": "Jords ft Lil Sykes",
+        "year": 2023,
+        "directors": [
+          "Sau Ali"
+        ],
+        "video": "https://www.youtube.com/watch?v=UFQP2-fL59Y",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsはスタジオに通りを組み直して白黒16ミリで撮った演出を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2023/03/14/jords-ft-lil-sykes-drill-vs-grime-sau-ali/80713",
+        "colors": [
+          "#2b2b2b",
+          "#494849",
+          "#717171",
+          "#999999",
+          "#bebebe"
+        ],
+        "frames": [
+          {
+            "file": "712-0-0.webp",
+            "caption": "頭上の大きな円盤を支える柱が二人の影を分ける。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/DRILL%20VS%20GRIME%20%28MASTER%29.00_00_52_21.Still009%20copy.jpeg?itok=kJJtexmG"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 713,
+    "edition": 7,
+    "title": "契約書の小さな一文を会社からの逃走劇に変える",
+    "group": "役割・権力",
+    "principle": "魂を永久に売る条項が見つかったところから、建物を脱出する活劇が始まる。契約で仕事を手にする代わりに、仕事を断るため身体を張る。",
+    "near": 111,
+    "works": [
+      {
+        "title": "Pricks",
+        "artist": "Jme",
+        "year": 2020,
+        "directors": [
+          "Matt Walker"
+        ],
+        "video": "https://www.youtube.com/watch?v=1TOnPPSYtQ4",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは音楽産業への批判と乱闘をつなぐ喜劇を高く評価。",
+        "proofLink": "https://www.promonews.tv/videos/2020/06/08/jme-pricks-matt-walker/65177",
+        "colors": [
+          "#1d1e1f",
+          "#595e5c",
+          "#858888",
+          "#a3a2a4",
+          "#bebcbe"
+        ],
+        "frames": [
+          {
+            "file": "713-0-0.webp",
+            "caption": "ブラインドを背に男が書類を前にして視線を上げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Jme%20%27Pricks%27%20by%20Matt%20Walker.jpg?itok=VPoy2fmh"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 714,
+    "edition": 7,
+    "title": "光る蝶を魚の鱗のようにまとわせる",
+    "group": "衣装・扮装",
+    "principle": "水の生き物に空を飛ぶ虫の光を重ねる。肌の上で生き物が化粧を作る仕掛けを、水と空が同居できる別世界の証拠にする。",
+    "near": 242,
+    "works": [
+      {
+        "title": "Poison",
+        "artist": "Lancey Foux",
+        "year": 2020,
+        "directors": [
+          "Olivia Rose"
+        ],
+        "video": "https://www.youtube.com/watch?v=U_lgAc-bEuY",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは発光する蝶と魚に象徴される異世界の美術に注目。",
+        "proofLink": "https://www.promonews.tv/videos/2020/12/18/lancey-foux-poison-olivia-rose/68652",
+        "colors": [
+          "#1a0622",
+          "#241137",
+          "#312754",
+          "#434977",
+          "#7993b9"
+        ],
+        "frames": [
+          {
+            "file": "714-0-0.webp",
+            "caption": "青紫の光の中で数人が顔を寄せてレンズをのぞき込む。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Capture%20d%E2%80%99%C3%A9cran%202020-12-09%20%C3%A0%2015.46.57.png?itok=K4eve-7q"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 715,
+    "edition": 7,
+    "title": "仲間に首まで埋められたもう一人の自分を残す",
+    "group": "作り物・変身",
+    "principle": "採石場の広さを見せた後、白い瞳の分身を首まで岩の中に閉じ込める。顔が自由に伸びる代わりに、身体を動かせない別人格を地中に封じる。",
+    "near": 241,
+    "works": [
+      {
+        "title": "Blame",
+        "artist": "Wu-Lu",
+        "year": 2022,
+        "directors": [
+          "Denisha Anderson"
+        ],
+        "video": "https://www.youtube.com/watch?v=G-i5i4mJKcI",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2022・新人ロック部門で最終候補。Promonewsは内側と外側の声の断絶を演じる採石場の演出を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2022/05/17/wu-lu-blame-denisha-anderson/76443",
+        "award": "https://awards.ukmva.com/years/2022",
+        "colors": [
+          "#503d31",
+          "#8f7b65",
+          "#ac9981",
+          "#bfae96",
+          "#cdbfa7"
+        ],
+        "frames": [
+          {
+            "file": "715-0-0.webp",
+            "caption": "明るい砂の中から男の頭だけが突き出している。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Wu-Lu%20%27Blame%27%20by%20Denisha%20Anderson.jpg?itok=dbJC9StH"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 716,
+    "edition": 7,
+    "title": "挨拶回りの途中で車にカメラを留守番させる",
+    "group": "カメラ・視点",
+    "principle": "車体に取り付けた視点で、友達に会い、ときには外に降りて演じる姿を追う。顔を車外へ中継する代わりに、離れたり戻ったりする距離が暮らしを語る。",
+    "near": 318,
+    "works": [
+      {
+        "title": "Navigate",
+        "artist": "Big Zuu",
+        "year": 2021,
+        "directors": [
+          "Walid Labri"
+        ],
+        "video": "https://www.youtube.com/watch?v=xO_eE8XHr7A",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは車載カメラで旅を見せ切る着想の明快さを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2021/09/29/big-zuu-navigate-walid-labri/73094",
+        "colors": [
+          "#191b1f",
+          "#323639",
+          "#504e49",
+          "#676d6e",
+          "#acb2be"
+        ],
+        "frames": [
+          {
+            "file": "716-0-0.webp",
+            "caption": "車の側面から歩道に立つ男が身をかがめる姿を捉える。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202021-09-29%20at%2013.11.12.jpg?itok=JwbCpmYI"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 717,
+    "edition": 7,
+    "title": "投影のざらつきを抜けて工場の色光に歩き出す",
+    "group": "光・色",
+    "principle": "背面投影と粗い画を重ねた導入から、一続きのライブに入る。投影面をくぐる錯覚より、像の粗さが実際の歩幅へ変わる落差を使う。",
+    "near": 135,
+    "works": [
+      {
+        "title": "T.T.M (The Agenda Live)",
+        "artist": "Pa Salieu",
+        "year": 2021,
+        "directors": [
+          "KC Locke"
+        ],
+        "video": "https://www.youtube.com/watch?v=9bSD-NWeTjQ",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsはApple Musicの企画初回で投影を生かした導入の躍動感に注目。",
+        "proofLink": "https://www.promonews.tv/videos/2021/02/08/pa-salieu-ttm-agenda-live-kc-locke/69352",
+        "colors": [
+          "#300902",
+          "#51220a",
+          "#723d14",
+          "#8f551d",
+          "#ab6e26"
+        ],
+        "frames": [
+          {
+            "file": "717-0-0.webp",
+            "caption": "橙色の光を浴びた男が顔を傾けてあごに手を当てる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202021-02-07%20at%2017.16.38.jpg?itok=frJjIbp1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 718,
+    "edition": 7,
+    "title": "遠隔共演を雪原の白と布の模様に振り分ける",
+    "group": "光・色",
+    "principle": "スコットランドの雪とナイジェリアで撮った模様豊かな場面を交互に見る。遠隔の二人を隣同士に見せるより、離れた土地の密度が声を識別させる。",
+    "near": 99,
+    "works": [
+      {
+        "title": "Siberia",
+        "artist": "Headie One ft Burna Boy",
+        "year": 2021,
+        "directors": [
+          "KC Locke"
+        ],
+        "video": "https://www.youtube.com/watch?v=Qp3c6yqn93I",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは対照的な二つの撮影地を滑らかにつないだ点を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2021/03/08/headie-one-ft-burna-boy-siberia-kc-locke/69814",
+        "colors": [
+          "#303039",
+          "#636f82",
+          "#8596ac",
+          "#a8b9d0",
+          "#becee3"
+        ],
+        "frames": [
+          {
+            "file": "718-0-0.webp",
+            "caption": "雪山を背に白い上下を着た男が一人立っている。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202021-03-07%20at%2022.56.59.jpg?itok=KVfH1TgR"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 719,
+    "edition": 7,
+    "title": "二人の友情をかつての二大スターに重ねる",
+    "group": "群衆・仲間",
+    "principle": "BiggieとTupacの時代を思わせる場面で、今の二人を並んで演じさせる。先人と同じポーズを決めるより、二人の間にどんな関係が見えるかを試す。",
+    "near": 118,
+    "works": [
+      {
+        "title": "Notorious",
+        "artist": "Bugzy Malone ft Chip",
+        "year": 2021,
+        "directors": [
+          "Capone"
+        ],
+        "video": "https://www.youtube.com/watch?v=L4N4ZpC0XBA",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは90年代を下敷きにした場面から二人の相性を引き出す手腕を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2021/01/14/bugzy-malone-ft-chip-notorious-capone/68984",
+        "colors": [
+          "#171b17",
+          "#21393b",
+          "#2e5b63",
+          "#738c89",
+          "#b5d4c3"
+        ],
+        "frames": [
+          {
+            "file": "719-0-0.webp",
+            "caption": "光る文字を背に、黒い上着の男が両腕を広げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Bugzy%20Malone%20ft%20Chip%20%27Notorious%27%20by%20Capone.jpg?itok=6KNrRwL0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 720,
+    "edition": 7,
+    "title": "家財道具も祖母も白い手に持ち去らせる",
+    "group": "小道具・食べ物",
+    "principle": "主のいない手が伸びて、本人の周囲から暮らしの品も家族も奪う。客が手を伸ばす親密さから、住人を押し出す街の力を示す恐怖へ。",
+    "near": 113,
+    "works": [
+      {
+        "title": "Jenn's Terrific Vacation",
+        "artist": "Danny Brown",
+        "year": 2023,
+        "directors": [
+          "Noel Paul"
+        ],
+        "video": "https://www.youtube.com/watch?v=Yd0Bwa15BQc",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは街の高級化を悪夢に置き換えた映像を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2023/11/16/danny-brown-jenns-terrific-vacation-noel-paul/84197",
+        "colors": [
+          "#282828",
+          "#565656",
+          "#7a7a7a",
+          "#9e9e9f",
+          "#c8c8c8"
+        ],
+        "frames": [
+          {
+            "file": "720-0-0.webp",
+            "caption": "大きな眼鏡の男が指輪をした手で口を覆う。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Danny%20Brown%20%27Jann%27s%20Vacation%27.png?itok=Iu8RTvDb"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 721,
+    "edition": 7,
+    "title": "屋外の散髪と公共放送の司会を同じ路上に並べる",
+    "group": "路上・土地",
+    "principle": "駅のホームを見上げる視点から路上の散髪を経て、放送局の司会者を装う。中継の枠で語り合うより、役と撮る高さの変化が地元の冗談になる。",
+    "near": 115,
+    "works": [
+      {
+        "title": "Variation",
+        "artist": "Big Zuu + D Double E",
+        "year": 2021,
+        "directors": [
+          "Kelvin Jones"
+        ],
+        "video": "https://www.youtube.com/watch?v=NyYjuE-nKY0",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsはロンドンの日常と司会者役をつなぐユーモアを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2021/03/31/big-zuu-d-double-e-variation-kelvin-jones/70204",
+        "colors": [
+          "#181b1b",
+          "#3c3f38",
+          "#6e705f",
+          "#a2a38f",
+          "#f6f5ec"
+        ],
+        "frames": [
+          {
+            "file": "721-0-0.webp",
+            "caption": "集合住宅の前で三人が自転車のハンドルを握る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202021-03-30%20at%2015.06.23.jpg?itok=qyiTahe1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 722,
+    "edition": 7,
+    "title": "夕焼けの乱れと光の格子で共演者を同じ夜に置く",
+    "group": "光・色",
+    "principle": "大西洋を隔てて撮影した演技を、古いレースゲームを思わせる光で束ねる。二種類の夜景に切り分けず、架空の夜を共用する。",
+    "near": 267,
+    "works": [
+      {
+        "title": "Rari",
+        "artist": "Octavian ft. Future",
+        "year": 2020,
+        "directors": [
+          "Crowns & Owls"
+        ],
+        "video": "https://www.youtube.com/watch?v=Bp2ewwk6u8M",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは遠隔撮影を違和感なくつなぐ美術と編集を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2020/07/31/octavian-ft-future-rari-crowns-owls/65925",
+        "colors": [
+          "#1d0b0a",
+          "#471e1c",
+          "#914037",
+          "#576e8e",
+          "#bcbdbd"
+        ],
+        "frames": [
+          {
+            "file": "722-0-0.webp",
+            "caption": "暗い空間で片腕を上げる人の周囲に赤い花びらが舞う。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Untitled-1_0.jpeg?itok=1NC-dQHJ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 723,
+    "edition": 7,
+    "title": "警備室で宇宙人を待つ人にラッパーを発見させる",
+    "group": "鏡・窓・画面",
+    "principle": "複数のモニターを凝視する清掃員が、倉庫でバイクにまたがる演者を見つける。監視される人の自己演出から、見ている側の期待が生む目撃談へ移る。",
+    "near": 114,
+    "works": [
+      {
+        "title": "Steelo Flow",
+        "artist": "Lancey Foux",
+        "year": 2021,
+        "directors": [
+          "Olivia Rose"
+        ],
+        "video": "https://www.youtube.com/watch?v=Nv5V2chBHhs",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは地球外生命をめぐる古いSFの図像を取り込んだ演出を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2021/01/29/lancey-foux-steelo-flow-olivia-rose/69236",
+        "colors": [
+          "#0d061a",
+          "#1b0f2f",
+          "#35294f",
+          "#756870",
+          "#cecccb"
+        ],
+        "frames": [
+          {
+            "file": "723-0-0.webp",
+            "caption": "帽子のつばの下から、黒い車体に顔を寄せる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Lancey%20Foux%20%27Steelo%20Flow%27%20by%20Olivia%20Rose.jpg?itok=teTDHgKS"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 724,
+    "edition": 7,
+    "title": "無言の男たちを光る仮面で待機させる",
+    "group": "衣装・扮装",
+    "principle": "金属バットを持った本人が倉庫に入ると、顔だけが発光する集団が待つ。防具の中に攻撃性を見せるより、表情の消えた相手を前にして怒る顔が際立つ。",
+    "near": 294,
+    "works": [
+      {
+        "title": "Anger",
+        "artist": "Shaybo",
+        "year": 2020,
+        "directors": [
+          "KC Locke"
+        ],
+        "video": "https://www.youtube.com/watch?v=rIpy5pr9uAs",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは一気に畳みかける演技から表現の幅を引き出したと評価。",
+        "proofLink": "https://www.promonews.tv/videos/2020/03/06/shaybo-anger-kc-locke/63671",
+        "colors": [
+          "#170d0b",
+          "#30140d",
+          "#5e2013",
+          "#903b22",
+          "#e9ce99"
+        ],
+        "frames": [
+          {
+            "file": "724-0-0.webp",
+            "caption": "赤いカーテンの前で女性の持つ筒から炎が噴き出す。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202020-03-06%20at%2014.17.16.png?itok=r8SQlPCm"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 725,
+    "edition": 7,
+    "title": "初めて聴く客の寝室へ本人が飛び込む",
+    "group": "現実と空想",
+    "principle": "三十五人のファンの部屋で新曲を聴いたときの反応を撮り、そこへ本人が現れる。出迎えた相手の返事を待つより、曲への反応が人への驚きに変わる瞬間を狙う。",
+    "near": 154,
+    "works": [
+      {
+        "title": "Feel Good",
+        "artist": "slowthai",
+        "year": 2023,
+        "directors": [
+          "Uncanny",
+          "The Rest"
+        ],
+        "video": "https://www.youtube.com/watch?v=5qv_6XQefJ4",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは単純な着想を徹底して実行した企画を高く評価。",
+        "proofLink": "https://www.promonews.tv/videos/2023/02/15/slowthai-feel-good-uncanny-rest/80364",
+        "colors": [
+          "#2a231e",
+          "#806550",
+          "#a6907b",
+          "#bdafa0",
+          "#ccc6be"
+        ],
+        "frames": [
+          {
+            "file": "725-0-0.webp",
+            "caption": "薄型テレビのある部屋で二人が肩を組む。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202023-02-14%20at%2013.26.55.png?itok=OdpZYgrT"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 726,
+    "edition": 7,
+    "title": "身体を管でつなぎ、何が流れるのかを隠す",
+    "group": "身体・顔",
+    "principle": "演者同士を管で結び、周囲には濁った液面をせり上げる。液体そのものに装いを与えるより、中を何が行き来するのかを想像させる。",
+    "near": 138,
+    "works": [
+      {
+        "title": "You Make Me Sick!",
+        "artist": "Ashnikko",
+        "year": 2023,
+        "directors": [
+          "Saam Farahmand"
+        ],
+        "video": "https://www.youtube.com/watch?v=yP6b4BeL6Zk",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2023/02/13/ashnikko-you-make-me-sick-saam-farahmand/80355",
+        "colors": [
+          "#1a1c2e",
+          "#45455a",
+          "#6e728a",
+          "#a8a8b0",
+          "#d7dbe2"
+        ],
+        "frames": [
+          {
+            "file": "726-0-0.webp",
+            "caption": "青いボブヘアと白い衣装が黒い背景に浮かぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/ashnikko-you-make-me-sick.jpeg?itok=rLkkPZkk"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 727,
+    "edition": 7,
+    "title": "再生が止まったふりをして画面ごと溶かす",
+    "group": "鏡・窓・画面",
+    "principle": "畳みかける切り替えに、バッファ待ちのような中断と溶ける質感を混ぜる。ゲームの次の場面を待つのとは違い、自分の端末を一瞬疑わせる。",
+    "near": 207,
+    "works": [
+      {
+        "title": "Fuego",
+        "artist": "Aitch",
+        "year": 2022,
+        "directors": [
+          "Kelvin Jones (ByKartix)"
+        ],
+        "video": "https://www.youtube.com/watch?v=QF7AGzyynng",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは控えめなCGによる再生停止の錯覚と質感の転換を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2022/12/14/aitch-fuego-kelvin-jones/79720",
+        "colors": [
+          "#230e05",
+          "#473c3c",
+          "#a35c29",
+          "#d5a148",
+          "#f4dd7d"
+        ],
+        "frames": [
+          {
+            "file": "727-0-0.webp",
+            "caption": "炎上する車を背に、黒い人影が立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/fuegostills3%20%281%29.jpg?itok=p6faNjOo"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 728,
+    "edition": 7,
+    "title": "車列を上空で追い、車輪のそばまで視線を落とす",
+    "group": "カメラ・視点",
+    "principle": "人里離れた土地を行く車列を、ドローンと地上の移動撮影で交互に捉える。乗員を観客席に上げずに、車列の規模と一台ずつの速さを見せ分ける。",
+    "near": 233,
+    "works": [
+      {
+        "title": "Say Less",
+        "artist": "Meekz",
+        "year": 2022,
+        "directors": [
+          "KC Locke"
+        ],
+        "video": "https://www.youtube.com/watch?v=My5PcN58j6M",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsはランドローバーの走行を空と地上から捉えた迫力を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2022/11/30/meekz-say-less-kc-locke/79519",
+        "colors": [
+          "#10191a",
+          "#6c0d16",
+          "#2c3938",
+          "#5e635b",
+          "#9e9d91"
+        ],
+        "frames": [
+          {
+            "file": "728-0-0.webp",
+            "caption": "車窓から赤い覆面の男が身を出し、後ろに車列が続く。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/attachment.png?itok=iWRpfZQi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 729,
+    "edition": 7,
+    "title": "切り離した巨大な身体の一部を足場にする",
+    "group": "身体・顔",
+    "principle": "ピンクの空の下で立つ姿を、立体化した身体の断片の上に移す。街を縮めて人を巨人にするのとは逆に、身体のほうを地形まで大きくする。",
+    "near": 117,
+    "works": [
+      {
+        "title": "Betty",
+        "artist": "Pa Salieu",
+        "year": 2020,
+        "directors": [
+          "Rollo Jackson"
+        ],
+        "video": "https://www.youtube.com/watch?v=RhmT77slD78",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは身体を用いた視覚効果と赤外線撮影を組み合わせた演出を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2020/06/12/pa-salieu-betty-rollo-jackson/65241",
+        "colors": [
+          "#1d080d",
+          "#350d0e",
+          "#592814",
+          "#815520",
+          "#c4bbb3"
+        ],
+        "frames": [
+          {
+            "file": "729-0-0.webp",
+            "caption": "赤いフードの男を天井の細長い照明が縁取る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Pa%20Salieu%20%27Betty%27%20by%20Rollo%20Jackson.jpg?itok=rISSWITh"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 730,
+    "edition": 7,
+    "title": "昔のレイヴの熱気を地元の昼遊びに連れ出す",
+    "group": "家族・記憶",
+    "principle": "仲間と過ごす地元の一日を、かつてマンチェスターを沸かせた音楽の記憶で彩る。時代の異なる服を並べるのでなく、同じ街で遊ぶ習慣を引き継ぐ。",
+    "near": 299,
+    "works": [
+      {
+        "title": "1989",
+        "artist": "Aitch",
+        "year": 2022,
+        "directors": [
+          "Kelvin Jones"
+        ],
+        "video": "https://www.youtube.com/watch?v=3GWw2p_X6Lg",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2022/05/20/aitch-1989-kelvin-jones/88082",
+        "colors": [
+          "#181919",
+          "#3a2414",
+          "#684727",
+          "#997754",
+          "#ceb491"
+        ],
+        "frames": [
+          {
+            "file": "730-0-0.webp",
+            "caption": "暖色の光の下で肩を寄せ合う人々を見上げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Aitch%20%271989%27%20by%20Kelvin%20Jones.png?itok=v7KYApqF"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 731,
+    "edition": 7,
+    "title": "ゴルフ練習場の遠近感をラジコンと射撃に貸す",
+    "group": "路上・土地",
+    "principle": "ゴルフ、玩具の車、銃を一つの練習場に集め、古いデジタル表示の調子で包む。操縦席を作る代わりに、遠くの的を狙う場所自体をゲームにする。",
+    "near": 210,
+    "works": [
+      {
+        "title": "Vivid",
+        "artist": "Rich Brian ft $not",
+        "year": 2023,
+        "directors": [
+          "Grant Spanier"
+        ],
+        "video": "https://www.youtube.com/watch?v=tPneqSUq8G8",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは世紀の変わり目のデジタル感を取り入れた独自の美術を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2023/01/09/rich-brian-ft-not-vivid-grant-spanier/79823",
+        "colors": [
+          "#0f2412",
+          "#183a18",
+          "#234b15",
+          "#396119",
+          "#427570"
+        ],
+        "frames": [
+          {
+            "file": "731-0-0.webp",
+            "caption": "緑の芝に作った小さな輪の中に一人が立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Rich%20Brian%20ft%20%24NOT%20Vivid%20%283%29.jpeg?itok=UiYnlgOt"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 732,
+    "edition": 7,
+    "title": "歪んだ踊りを焦げた橙と白黒に振り分ける",
+    "group": "光・色",
+    "principle": "傾いた肖像と身体を崩す振付を、焼けた橙と無彩色で交互に見せる。夜を記録する装置の違いから、身体の熱を出し入れする切り替えへ。",
+    "near": 267,
+    "works": [
+      {
+        "title": "Unveiled",
+        "artist": "Flohio",
+        "year": 2020,
+        "directors": [
+          "Daniel Sannwald"
+        ],
+        "video": "https://www.youtube.com/watch?v=uM4_BzGPWwg",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは振付と配色に懐かしさと未来感を同居させた点を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2020/09/23/flohio-unveiled-daniel-sannwald/66803",
+        "colors": [
+          "#660b01",
+          "#a42901",
+          "#c54801",
+          "#e57201",
+          "#f99801"
+        ],
+        "frames": [
+          {
+            "file": "732-0-0.webp",
+            "caption": "橙色の床に横たわる人々を真上から捉える。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Flohio-Unveiled_-_topshot_8_1290_968.jpg?itok=3eib-rYi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 733,
+    "edition": 7,
+    "title": "一軒の家の弔いを三曲かけて街の記憶に開く",
+    "group": "家族・記憶",
+    "principle": "息子を失った家族の集いをカラーで、葬列を白黒で、最後に黒人のロンドン市民の歩みを記録映像でつなぐ。個別の顔から一つの共同体へと記憶の持ち主が広がる。",
+    "near": 174,
+    "works": [
+      {
+        "title": "Dirt In The Diamond (a short film)",
+        "artist": "Jords",
+        "year": 2023,
+        "directors": [
+          "Renee Maria Osubu"
+        ],
+        "video": "https://www.youtube.com/watch?v=hTYRldD7Nrc",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "Promonews「Pick of the Day」選出。UKMVA 2023の候補作としても掲載。",
+        "proofLink": "https://www.promonews.tv/videos/2023/06/06/jords-dirt-diamond-short-film-renee-maria-osubu/81867",
+        "colors": [
+          "#0c161c",
+          "#252c27",
+          "#2f4854",
+          "#756530",
+          "#6e9ba4"
+        ],
+        "frames": [
+          {
+            "file": "733-0-0.webp",
+            "caption": "黄色い壁に挟まれた玄関の段に二人が座る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Jords%20%27Dirt%20In%20The%20Diamond%20%28a%20short%20film%29%27%20by%20Renee%20Maria%20Osubu2.png?itok=3FC-tRWW"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 734,
+    "edition": 7,
+    "title": "闘争の写真を切り刻んで雑誌の一頁ごと動かす",
+    "group": "時間・編集",
+    "principle": "複写した紙のようなざらつきで異なる図像を衝突させる。挟み込む静止画に街を語らせる方法から、切り口の鋭さ自体が抗議になる組み方へ。",
+    "near": 246,
+    "works": [
+      {
+        "title": "Ju$t",
+        "artist": "Run The Jewels ft. Pharrell Williams & Zack De La Rocha",
+        "year": 2020,
+        "directors": [
+          "Winston Hacking"
+        ],
+        "video": "https://www.youtube.com/watch?v=32hUIGnMpOY",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2020/08/03/run-jewels-ft-pharrell-williams-zack-de-la-rocha-jut-winston-hacking/65938",
+        "colors": [
+          "#262526",
+          "#585f59",
+          "#859385",
+          "#bfe07d",
+          "#dce4e2"
+        ],
+        "frames": [
+          {
+            "file": "734-0-0.webp",
+            "caption": "道化の口を貼った警官の顔を黒い帯が横切る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202020-08-03%20at%2012.44.44.png?itok=QX6BUpo-"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 735,
+    "edition": 7,
+    "title": "暴れる人に壊せる部屋と壊せない部屋を与える",
+    "group": "部屋・建築",
+    "principle": "壁を柔らかく覆った部屋と、物を壊すための部屋で同じ二人に発散させる。人がぎゅうぎゅうに詰まる圧力に代わって、壁の性質で怒りを受け止める。",
+    "near": 268,
+    "works": [
+      {
+        "title": "Glidin'",
+        "artist": "Pa Salieu & slowthai",
+        "year": 2021,
+        "directors": [
+          "KC Locke"
+        ],
+        "video": "https://www.youtube.com/watch?v=o6Jg1jw9X7g",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは過去のヒップホップ映像を踏まえた大掛かりなセットを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2021/06/14/pa-salieu-slowthai-glidin-kc-locke/71412",
+        "colors": [
+          "#040239",
+          "#0c0d74",
+          "#1520af",
+          "#3c7ec5",
+          "#6de2ef"
+        ],
+        "frames": [
+          {
+            "file": "735-0-0.webp",
+            "caption": "青と白の渦巻く線を背に二人が並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202021-06-13%20at%2023.16.58.png?itok=0WKC4DAQ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 736,
+    "edition": 7,
+    "title": "洗車場と真っ白な売り場で客の熱を上げる",
+    "group": "舞台・振付",
+    "principle": "水を扱う現場と、車を飾る白いショールームを行き来し、見惚れた男性の興奮を爆発まで引っ張る。注文を受ける代わりに、客への熱の伝わり方が見せ場になる。",
+    "near": 111,
+    "works": [
+      {
+        "title": "Hot Hot",
+        "artist": "Bree Runway",
+        "year": 2021,
+        "directors": [
+          "Jocelyn Anquetil"
+        ],
+        "video": "https://www.youtube.com/watch?v=fi0ZrKqMByQ",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsはアニメーションと美術、振付の完成度を高く評価。",
+        "proofLink": "https://www.promonews.tv/videos/2021/04/02/bree-runway-hot-hot-jocelyn-anquetil/70241",
+        "colors": [
+          "#2f2e1e",
+          "#584f37",
+          "#88754f",
+          "#ae9b6e",
+          "#ddc293"
+        ],
+        "frames": [
+          {
+            "file": "736-0-0.webp",
+            "caption": "店の冷蔵棚の前で、眼鏡の女性が笑って両手を広げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Bree%20Runway%20%27Hot%20Hot%27%20by%20Jocelyn%20Anquetil.jpg?itok=Qcm6K67E"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 737,
+    "edition": 7,
+    "title": "応援団を森に移し、競技の応援を儀式に変える",
+    "group": "群衆・仲間",
+    "principle": "実力のあるチアチームをスウェーデン南部の森に集める。仲間をつなぐ揃った腕の動きが、競技場を離れるだけで不気味な規律に見えてくる。",
+    "near": 229,
+    "works": [
+      {
+        "title": "Cheerleader",
+        "artist": "Ashnikko",
+        "year": 2023,
+        "directors": [
+          "Joanna Nordahl"
+        ],
+        "video": "https://www.youtube.com/watch?v=_BkjDZshvK8",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsはチアと民間伝承を思わせるホラーの組み合わせを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2023/08/18/ashnikko-cheerleader-joanna-nordahl/82880",
+        "colors": [
+          "#555658",
+          "#7e8281",
+          "#9ba09e",
+          "#c0c5c1",
+          "#e8eee9"
+        ],
+        "frames": [
+          {
+            "file": "737-0-0.webp",
+            "caption": "霧にかすむ木々の前で白い衣装の一団が腕を振り上げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Ashnikko%20Cheerleader%20Joanna%20Nordahl.png?itok=WUpWkBzn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 738,
+    "edition": 7,
+    "title": "いつもの角の店を丸ごとスタジオへ移す",
+    "group": "路上・土地",
+    "principle": "地元で見慣れた店を組み直し、その周囲をめまぐるしく見せる。実際の街角を即席の舞台にするよりも、毎日見ていた物の人工的な見え方を引き出す。",
+    "near": 157,
+    "works": [
+      {
+        "title": "West Ten",
+        "artist": "AJ Tracey & Mabel",
+        "year": 2020,
+        "directors": [
+          "Oliver Jennings"
+        ],
+        "video": "https://www.youtube.com/watch?v=Oc3IXko6Ups",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは地元の店を再建した監督の狙いと映像の勢いを紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2020/07/07/aj-tracey-mabel-west-ten-oliver-jennings/65569",
+        "colors": [
+          "#1e1825",
+          "#3a3451",
+          "#55567c",
+          "#8d89a4",
+          "#d2c4d4"
+        ],
+        "frames": [
+          {
+            "file": "738-0-0.webp",
+            "caption": "星空のような背景の前で二人が指を立てる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/AJ%20Tracey%20%26%20Mabel%20West%20Ten%20by%20Oliver%20Jennings2.jpg?itok=_HuPR1YB"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 739,
+    "edition": 7,
+    "title": "さざ波から豪邸を見上げ、最後は表情へ戻る",
+    "group": "カメラ・視点",
+    "principle": "湖面から上に振って家を見せた後、外を見つめる本人に近づく。人を街の点に戻す動きとは逆に、風景を見た張本人の気持ちに行き着く。",
+    "near": 266,
+    "works": [
+      {
+        "title": "Firebabe",
+        "artist": "Stormzy",
+        "year": 2022,
+        "directors": [
+          "Edem Wornoo"
+        ],
+        "video": "https://www.youtube.com/watch?v=F0CnKnCjJZ4",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは抑制した接写が伝える親密さを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2022/11/16/stormzy-firebabe-edem-wornoo/79305",
+        "colors": [
+          "#2d190f",
+          "#553b28",
+          "#987e61",
+          "#ac9172",
+          "#c5a987"
+        ],
+        "frames": [
+          {
+            "file": "739-0-0.webp",
+            "caption": "横から見たまつげの奥で瞳に光が映る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Through_The_Lens_Pt-03_JT_LOCKED_V01-1_V1_FINAL%20ONLINE%20Restablise_RESUPPLY.00_02_34_15.Still012.jpg?itok=5YW8AHbN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 740,
+    "edition": 7,
+    "title": "育った街の高層住宅を自分の像の台座にする",
+    "group": "路上・土地",
+    "principle": "北ロンドンの集合住宅を見下ろす巨大な本人像を掲げる。みんなの手で作る像と異なり、かつて見上げた街との寸法差で成功を測る。",
+    "near": 272,
+    "works": [
+      {
+        "title": "Ain’t It Different (Director’s Cut)",
+        "artist": "Headie One ft Stormzy & AJ Tracey",
+        "year": 2020,
+        "directors": [
+          "Taz Tron Delix"
+        ],
+        "video": "https://compulsory.film/project/headieone-aint-it-different",
+        "videoLabel": "監督版",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは邸宅の照明と街を見下ろす巨大像の象徴性に注目。",
+        "proofLink": "https://www.promonews.tv/videos/2020/11/10/headie-one-ft-stormzy-aj-tracey-aint-it-different-directors-cut-taz-tron-delix/67714",
+        "colors": [
+          "#041318",
+          "#0c2635",
+          "#173e59",
+          "#29648f",
+          "#4399c0"
+        ],
+        "frames": [
+          {
+            "file": "740-0-0.webp",
+            "caption": "青く照らされた木々の前で中央の男が両手を合わせる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Headie%20One%20ft%20Stormzy%20%26%20AJ%20Tracey%20%27Ain%27t%20It%20Different%27%20%28Director%27s%20Cut%29%20by%20Taz%20Tron%20Delix.jpg?itok=r94vdBYf"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 741,
+    "edition": 7,
+    "title": "教会に集う異なる世代の女性に同じ訴えを届ける",
+    "group": "群衆・仲間",
+    "principle": "家庭内暴力を受けた人への言葉を説教の形で伝え、聴衆の表情に近づく。一人との直接の応答から、隣に同じ訴えを聞く人がいる空間へ移す。",
+    "near": 154,
+    "works": [
+      {
+        "title": "My Sister",
+        "artist": "Shaybo ft Jorja Smith",
+        "year": 2021,
+        "directors": [
+          "Tash Tung"
+        ],
+        "video": "https://www.youtube.com/watch?v=NUWmf8RdEXY",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは堂内の大勢から親密な感情を拾う手腕を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2021/09/09/shaybo-ft-jorja-smith-my-sister-tash-tung/72726",
+        "colors": [
+          "#17191c",
+          "#1a3749",
+          "#3b322d",
+          "#685f55",
+          "#b3a79d"
+        ],
+        "frames": [
+          {
+            "file": "741-0-0.webp",
+            "caption": "少女の耳元にもう一人が口を近づける。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/unnamed_0.jpeg?itok=Y2Zsnq8D"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 742,
+    "edition": 7,
+    "title": "苦しみの表情に原色の冴えを残し切る",
+    "group": "光・色",
+    "principle": "痛みが噴き出す顔を、濃い色のまま見つめる。笑いを終えるために彩度を落とすのとは逆に、色を持ちこたえさせることで悪戯っぽさまで残す。",
+    "near": 255,
+    "works": [
+      {
+        "title": "Yum",
+        "artist": "Slowthai",
+        "year": 2023,
+        "directors": [
+          "Crowns & Owls"
+        ],
+        "video": "https://www.youtube.com/watch?v=mYHPnqa7B3Y",
+        "videoLabel": "元の映像リンク",
+        "backup": "https://vimeo.com/805124764",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsはJack Extonの撮影とTim Smithの鮮やかな色調整を高く評価。",
+        "proofLink": "https://www.promonews.tv/videos/2023/03/17/slowthai-yum-crowns-owls/80813",
+        "colors": [
+          "#1e1311",
+          "#453125",
+          "#344a52",
+          "#78816d",
+          "#9cb8a5"
+        ],
+        "frames": [
+          {
+            "file": "742-0-0.webp",
+            "caption": "白い服の人の胸に顔を押し当てて泣く。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/slowthai%20%27Yum%27%20by%20Crowns%20%26%20Owls.png?itok=isKUc5XZ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 743,
+    "edition": 7,
+    "title": "荒れた世界に十字架の形を何度も見つけさせる",
+    "group": "小道具・食べ物",
+    "principle": "不自然な角度と明暗差の大きい暗がりに、信仰を示す形を置く。嵐の行き先を一つの建物に定めず、混乱の中に救いの手掛かりを散らす。",
+    "near": 300,
+    "works": [
+      {
+        "title": "Hurricane",
+        "artist": "Kanye West ft The Weeknd",
+        "year": 2022,
+        "directors": [
+          "Arnaud Bresson"
+        ],
+        "video": "https://www.youtube.com/watch?v=VRJiK-kdDb4",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは宗教的図像と照明で内面の葛藤を描いた点を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2022/08/03/kanye-west-ft-weeknd-hurricane-arnaud-bresson/87692",
+        "colors": [
+          "#31373a",
+          "#8c9892",
+          "#99a599",
+          "#a7aea0",
+          "#d9d8ca"
+        ],
+        "frames": [
+          {
+            "file": "743-0-0.webp",
+            "caption": "細い光の両側に大きさの違う二人の姿が浮く。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Capture%20d%E2%80%99e%CC%81cran%202024-07-30%20a%CC%80%2018.16.26.jpg?itok=FGcpqEiK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 744,
+    "edition": 7,
+    "title": "勤務中の用事を片付けていく順にラップを通す",
+    "group": "役割・権力",
+    "principle": "オフィスを一続きに歩き、人に会ってはその日の仕事をこなす。職業の意外性から一歩進んで、やることのリストを撮影の順路にする。",
+    "near": 111,
+    "works": [
+      {
+        "title": "Lit Like This (The Tonight Show)",
+        "artist": "Skepta",
+        "year": 2021,
+        "directors": [
+          "Otis Dominique"
+        ],
+        "video": "https://www.youtube.com/watch?v=P6y4b3neyPQ",
+        "videoLabel": "元の映像リンク",
+        "backup": "https://www.nme.com/news/music/watch-skepta-distract-office-workers-in-lit-like-this-performance-for-the-tonight-show-3082849",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは業務をこなしながら続く一回撮りの演技を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2021/11/03/skepta-lit-tonight-show-otis-dominique/73619",
+        "colors": [
+          "#292120",
+          "#6f3a29",
+          "#7f7975",
+          "#a6a9a1",
+          "#cfd2ca"
+        ],
+        "frames": [
+          {
+            "file": "744-0-0.webp",
+            "caption": "赤い上着の男が黒い手袋をはめた手で電話を取る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Screenshot%202021-10-27%20at%2012.43.14.jpg?itok=w0AQf1Al"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 745,
+    "edition": 7,
+    "title": "ショーウィンドウの人形に道路の流れを止めさせる",
+    "group": "作り物・変身",
+    "principle": "タクシーの運転手がマネキンに見惚れて車列が止まり、人形はそこで踊り始める。赤信号の切れ目を使わず、一人の視線が渋滞の原因になる。",
+    "near": 169,
+    "works": [
+      {
+        "title": "Streets",
+        "artist": "Doja Cat",
+        "year": 2021,
+        "directors": [
+          "Christian Breslauer"
+        ],
+        "video": "https://www.youtube.com/watch?v=jJdlgKzVsnI",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2021・国際R&B／ソウル部門で最終候補。Promonewsは夜の街から次々に幻想へ連れ込む演出を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2021/03/16/doja-cat-streets-christian-breslauer/69981",
+        "award": "https://awards.ukmva.com/years/2021",
+        "colors": [
+          "#13191c",
+          "#3a4240",
+          "#566c67",
+          "#779088",
+          "#9aafa4"
+        ],
+        "frames": [
+          {
+            "file": "745-0-0.webp",
+            "caption": "白い糸が幾重にも張られた空間に二人が立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202021-03-15%20at%2023.54.19.jpg?itok=mJgE_NbR"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 746,
+    "edition": 7,
+    "title": "仕切られた家庭の内側を左から右へ横断する",
+    "group": "部屋・建築",
+    "principle": "室内のセットを横に並べて順に通り過ぎる。一人の転落で階層を下る代わりに、同じ高さで別々の暮らしと人生の局面を並べる。",
+    "near": 201,
+    "works": [
+      {
+        "title": "Multifaceted",
+        "artist": "Potter Payper",
+        "year": 2023,
+        "directors": [
+          "Stanley Brock"
+        ],
+        "video": "https://vimeo.com/810480934",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは細部まで作った複数の部屋と横移動の精度を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2023/04/06/potter-payper-multifaceted-stanley-brock/81086",
+        "colors": [
+          "#0f0f15",
+          "#321e12",
+          "#51431f",
+          "#71683a",
+          "#adb2a5"
+        ],
+        "frames": [
+          {
+            "file": "746-0-0.webp",
+            "caption": "窓の左右を暗いカーテンで囲み、その下にソファを置く。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/potter%20payper%20multifaceted.jpeg?itok=xDMCOi9C"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 747,
+    "edition": 7,
+    "title": "地元の修理工場に強盗映画の仕事割りを持ち込む",
+    "group": "役割・権力",
+    "principle": "自動車整備士に扮した歌い手とラッパーが金儲けを企てる。客に奉仕する立場の変化を、仲間と組んで客を出し抜く計画にまで進める。",
+    "near": 111,
+    "works": [
+      {
+        "title": "Bussdown",
+        "artist": "Jorja Smith ft Shaybo",
+        "year": 2021,
+        "directors": [
+          "Fenn O’Meally"
+        ],
+        "video": "https://www.youtube.com/watch?v=1XjOSNdalsc",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2021・英国R&B／ソウル部門で最終候補。Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2021/05/20/jorja-smith-ft-shaybo-bussdown-fenn-omeally/71014",
+        "award": "https://awards.ukmva.com/years/2021",
+        "colors": [
+          "#041423",
+          "#231716",
+          "#5c3a33",
+          "#846657",
+          "#879d93"
+        ],
+        "frames": [
+          {
+            "file": "747-0-0.webp",
+            "caption": "れんがの壁の切れ目から女性が顔を見せる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/JorjaSmith%26Shaybo_Bussdown_11.jpg?itok=Eo6s7PaC"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 748,
+    "edition": 7,
+    "title": "オマージュの舞台に讃える相手本人を招く",
+    "group": "家族・記憶",
+    "principle": "架空のバスケの試合とネオンの演奏をつなぎ、題材のロッドマン本人を登場させる。過去の肖像に入り込むのとは逆に、肖像の本人がこちらへ出向く。",
+    "near": 118,
+    "works": [
+      {
+        "title": "Dennis Rodman",
+        "artist": "A$AP Ferg ft Tyga",
+        "year": 2020,
+        "directors": [
+          "Frank Borin",
+          "Ivanna Borin"
+        ],
+        "video": "https://www.youtube.com/watch?v=yiABohCHXUQ",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは特殊メイクと撮影を合わせた風変わりなバスケの見せ方を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2020/10/01/aap-ferg-ft-tyga-dennis-rodman-frank-borin-ivanna-borin/66971",
+        "colors": [
+          "#151512",
+          "#21201a",
+          "#3e2d20",
+          "#5e5038",
+          "#9f8b76"
+        ],
+        "frames": [
+          {
+            "file": "748-0-0.webp",
+            "caption": "ロッカーの並ぶ部屋で男が左右の指にボールを載せる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/ASAP-Ferg-feat.-Tyga-Dennis-Rodman-Video_featured_image-800x445.jpg?itok=4YdPpn8L"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 749,
+    "edition": 7,
+    "title": "恋人とカーテンをくぐるたび初対面に戻す",
+    "group": "時間・編集",
+    "principle": "豪華なホテルの私室を出ると、大広間に到着したばかりの瞬間がまた始まる。元の部屋へ戻るのを越えて、二人の関係で経過した時間まで巻き戻す。",
+    "near": 209,
+    "works": [
+      {
+        "title": "Need You",
+        "artist": "Stormzy ft Ayra Starr & Tendai",
+        "year": 2023,
+        "directors": [
+          "Meji Alabi"
+        ],
+        "video": "https://www.youtube.com/watch?v=BP8J0XbnHCI",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは恋の反復に豪華なホテルを使う着想を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2023/05/18/stormzy-ft-ayra-starr-tendai-need-you-meji-alabi/81541",
+        "colors": [
+          "#171309",
+          "#3c2510",
+          "#5e452b",
+          "#80674b",
+          "#b39372"
+        ],
+        "frames": [
+          {
+            "file": "749-0-0.webp",
+            "caption": "幾何学模様の床の中央で二人が向き合う。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Stormzy%20ft%20Ayra%20Starr%20%26%20Tendai%20%27Need%20You%27%20by%20Meji%20Alabi.png?itok=97pnlMNd"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 750,
+    "edition": 7,
+    "title": "閉鎖されたホテルの奥へ自分と同じ姿を追う",
+    "group": "部屋・建築",
+    "principle": "宿泊者のいない場所で、実在するかもわからない分身を追わせる。居場所を奪う競争相手とは違い、相手を見つけられない恐怖で探索を続ける。",
+    "near": 104,
+    "works": [
+      {
+        "title": "Moor",
+        "artist": "Zebra Katz",
+        "year": 2020,
+        "directors": [
+          "Žanete Skarule",
+          "Ojay Morgan"
+        ],
+        "video": "https://www.youtube.com/watch?v=OyPKi8OK1Vw",
+        "videoLabel": "映像",
+        "basis": "受賞",
+        "proof": "UKMVA 2020・新人オルタナティブ部門で受賞。Promonewsはリトアニアの廃ホテルの危うさを引き出す照明と撮影を高く評価。",
+        "proofLink": "https://www.promonews.tv/videos/2020/03/24/zebra-katz-moor-%C5%BEanete-skarule/70958",
+        "award": "https://awards.ukmva.com/years/2020",
+        "colors": [
+          "#10131f",
+          "#391821",
+          "#752727",
+          "#b6594a",
+          "#ebb398"
+        ],
+        "frames": [
+          {
+            "file": "750-0-0.webp",
+            "caption": "格子越しの赤い円を背に人影が片脚を高く上げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202021-05-18%20at%2000.31.37.png?itok=iqnj6C0W"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 751,
+    "edition": 7,
+    "title": "車が潰れても会議を子どもに占領されても平静を保つ",
+    "group": "身体・顔",
+    "principle": "巨大な球に車を潰されても、会議室を子どもに埋められても同じ顔で受け流す。動かない姿勢を守るより、変わらない反応が災難の採点基準になる。",
+    "near": 195,
+    "works": [
+      {
+        "title": "How Did I Get So Calm",
+        "artist": "Dizzee Rascal",
+        "year": 2023,
+        "directors": [
+          "Oliver Jennings"
+        ],
+        "video": "https://www.youtube.com/watch?v=aSWLJUIQMvA",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2023/11/21/dizzee-rascal-how-did-i-get-so-calm-oliver-jennings/84284",
+        "colors": [
+          "#1e2226",
+          "#505654",
+          "#838776",
+          "#adaa87",
+          "#d7d19d"
+        ],
+        "frames": [
+          {
+            "file": "751-0-0.webp",
+            "caption": "街を見下ろす高所でスーツの男性が伏せて手を伸ばす。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Dizzee%20Still%201%20copy.jpg?itok=WWx04DoG"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 752,
+    "edition": 7,
+    "title": "白い踊り場と近衛兵の列で共演者に別々の権威を渡す",
+    "group": "役割・権力",
+    "principle": "一人を白い部屋で踊り手が囲み、もう一人には郷土の衣装と護衛を与える。同じ服で仲間を示す代わりに、囲み方の違いで同格の二人を描く。",
+    "near": 176,
+    "works": [
+      {
+        "title": "Militerian",
+        "artist": "J Hus ft Naira Marley",
+        "year": 2023,
+        "directors": [
+          "TG Omori"
+        ],
+        "video": "https://www.youtube.com/watch?v=INRNayAP1-4",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは原色で組んだ大規模な二つの舞台を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2023/08/08/j-hus-ft-naira-marley-militerian-tg-omori/82745",
+        "colors": [
+          "#293030",
+          "#425454",
+          "#7a7970",
+          "#9c9789",
+          "#b4b1a7"
+        ],
+        "frames": [
+          {
+            "file": "752-0-0.webp",
+            "caption": "水色の衣装の男の背後に黒ずくめの人々が並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202023-08-07%20at%2013.36.47.png?itok=5AEaZ7Mn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 753,
+    "edition": 7,
+    "title": "山を歩く一人の周囲で日暮れを生存の期限にする",
+    "group": "路上・土地",
+    "principle": "ドローンで地形を示し、一人が暗くなるまでに野営の準備を進める。荒野の先で敵を待たせず、空の明るさ自体が残り時間を伝える。",
+    "near": 291,
+    "works": [
+      {
+        "title": "Khabib",
+        "artist": "Central Cee",
+        "year": 2022,
+        "directors": [
+          "Kunography"
+        ],
+        "video": "https://www.youtube.com/watch?v=x-wf8Yb5ZCM",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは山中の空撮が演奏映像の枠を広げたと評価。",
+        "proofLink": "https://www.promonews.tv/videos/2022/02/28/central-cee-khabib-kunography/75178",
+        "colors": [
+          "#262a2f",
+          "#6b99a9",
+          "#87acb8",
+          "#a6bcc5",
+          "#d2d4d6"
+        ],
+        "frames": [
+          {
+            "file": "753-0-0.webp",
+            "caption": "青空の下、岩場で一人が両腕を上げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202022-02-27%20at%2000.51.51.png?itok=g6ThNYTL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 754,
+    "edition": 7,
+    "title": "夏の遠出に鮮やかなフィルムと傷んだデジタルを挟む",
+    "group": "時間・編集",
+    "principle": "日差しと夜の火を35ミリで残し、荒れたデジタルの記録を織り込む。色があるかどうかから、どの機械で覚えた夏なのかへ意識を移す。",
+    "near": 277,
+    "works": [
+      {
+        "title": "SPF",
+        "artist": "Flohio",
+        "year": 2022,
+        "directors": [
+          "Aiden Harmitt Williams"
+        ],
+        "video": "https://www.youtube.com/watch?v=OG4ObFRYxrM",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは自然保護区の風景を二種類の記録で見せる工夫に注目。",
+        "proofLink": "https://www.promonews.tv/videos/2022/08/12/flohio-spf-aiden-harmitt-williams/77841",
+        "colors": [
+          "#161512",
+          "#412917",
+          "#694324",
+          "#a1672a",
+          "#c49e59"
+        ],
+        "frames": [
+          {
+            "file": "754-0-0.webp",
+            "caption": "車窓から金色の光を浴びる男の手元と顔が見える。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Screenshot%202022-07-25%20at%2019.58.png?itok=_uEy97Vl"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 755,
+    "edition": 7,
+    "title": "見えないガラスを手のひらのつぶれ方で示す",
+    "group": "身体・顔",
+    "principle": "黒い空間で、掌や身体を押し付けたときだけ透明な支持面がわかる。反射で黒い面同士を見分ける技法から、圧力で面そのものを発見させる技法へ。",
+    "near": 142,
+    "works": [
+      {
+        "title": "Plan B",
+        "artist": "Megan Thee Stallion",
+        "year": 2022,
+        "directors": [
+          "John Miserendino",
+          "Casey Cadwallader"
+        ],
+        "video": "https://www.youtube.com/watch?v=qQuQ8zDxGh0",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsはロボット撮影の急停止とガラスの使い方を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2022/06/02/megan-thee-stallion-plan-b-casey-cadwallader-john-miserendino/88715",
+        "colors": [
+          "#17110d",
+          "#2f211a",
+          "#573527",
+          "#87553b",
+          "#ab7354"
+        ],
+        "frames": [
+          {
+            "file": "755-0-0.webp",
+            "caption": "黒い空間の奥で女性が両手を腰に当てる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/maxresdefault_42.jpg?itok=AXswWkQZ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 756,
+    "edition": 7,
+    "title": "落ち着かない演者に一曲かけてゆっくり近づく",
+    "group": "カメラ・視点",
+    "principle": "一回の撮影でじりじり間を詰め、後半にだけ光を短く点滅させる。本人が街に溶けるまで引くのとは逆に、逃げ道を減らしながら焦りを増す。",
+    "near": 266,
+    "works": [
+      {
+        "title": "adhd",
+        "artist": "slowthai",
+        "year": 2021,
+        "directors": [
+          "The Rest"
+        ],
+        "video": "https://www.youtube.com/watch?v=MAYNdjIqcFA",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは曲名からの予想を裏切る抑えた長回しに注目。",
+        "proofLink": "https://www.promonews.tv/videos/2021/03/17/slowthai-adhd-rest/69956",
+        "colors": [
+          "#0b1415",
+          "#111f24",
+          "#1e2f34",
+          "#3b5256",
+          "#91acac"
+        ],
+        "frames": [
+          {
+            "file": "756-0-0.webp",
+            "caption": "都市の夜景を背に二つの光源が足元を照らす。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202021-03-14%20at%2023.55.37.jpg?itok=eRPW4n44"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 757,
+    "edition": 7,
+    "title": "潜水艦の丸窓が途切れる隙に服を替える",
+    "group": "衣装・扮装",
+    "principle": "水槽の玩具に一気に寄り、窓の列の向こうを歩く横顔に移る。セットごとの一斉転換を、壁で身体が隠れるたびに起きる小さな着替えに変える。",
+    "near": 132,
+    "works": [
+      {
+        "title": "Aquatic Shawty",
+        "artist": "Ayrtn",
+        "year": 2022,
+        "directors": [
+          "Lauzza"
+        ],
+        "video": "https://www.youtube.com/watch?v=9FuTMSwNcc8",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは丸窓を切り替えに使い、一度に撮ったように見せる仕掛けを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2022/09/22/ayrtn-aquatic-shawty-lauzza/78404",
+        "colors": [
+          "#1f2325",
+          "#234956",
+          "#456b70",
+          "#3b8296",
+          "#b6b7a3"
+        ],
+        "frames": [
+          {
+            "file": "757-0-0.webp",
+            "caption": "金属の丸い窓の中に帽子をかぶった男の横顔が収まる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202022-09-20%20at%2012.00.03.png?itok=nkqk2ofF"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 758,
+    "edition": 7,
+    "title": "別々の部屋で自撮りした二人を作画で共演させる",
+    "group": "鏡・窓・画面",
+    "principle": "英米にいる二人がそれぞれ撮った映像に、アニメーションと視覚効果を加える。隣人を仕切る壁よりも、二つの部屋の違いを消す手作業に注目する。",
+    "near": 99,
+    "works": [
+      {
+        "title": "Damn Daniel",
+        "artist": "Bree Runway ft Yung Baby Tate",
+        "year": 2020,
+        "directors": [
+          "Gemma Yin"
+        ],
+        "video": "https://www.youtube.com/watch?v=QGBM2vWEfNo",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsのVideo of the Day。自撮りの制約を感じさせない仕上がりを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2020/05/01/bree-runway-ft-yung-baby-tate-damn-daniel-gemma-yin/64629",
+        "colors": [
+          "#483437",
+          "#7843cb",
+          "#7f504e",
+          "#ae836f",
+          "#a3a0bc"
+        ],
+        "frames": [
+          {
+            "file": "758-0-0.webp",
+            "caption": "大きなサングラスの左右のレンズに人影が映る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Bree%20Runway%20ft%20Yung%20Baby%20Tate%20%27Damn%20Daniel%27%20by%20Gemma%20Yin.jpg?itok=dGMc12PM"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 759,
+    "edition": 7,
+    "title": "車道だけを二人の後ろへ運び続ける",
+    "group": "乗り物・移動",
+    "principle": "簡素なスタジオに大きな画面を置き、そこに道路や通路を流す。走る車に顔を載せるのと逆に、立ち止まった人の背後へ旅を届ける。",
+    "near": 318,
+    "works": [
+      {
+        "title": "Jimmy Cooks",
+        "artist": "Drake & 21 Savage",
+        "year": 2022,
+        "directors": [
+          "Mahfuz Sultan"
+        ],
+        "video": "https://www.youtube.com/watch?v=4nyld2SqleU",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは最小限のセットに絶え間ない移動感を作る背景の効果を解説。",
+        "proofLink": "https://www.promonews.tv/videos/2022/10/22/drake-21-savage-jimmy-cooks-mahfuz-sultan/88658",
+        "colors": [
+          "#222221",
+          "#5f605d",
+          "#7b7c79",
+          "#898985",
+          "#959590"
+        ],
+        "frames": [
+          {
+            "file": "759-0-0.webp",
+            "caption": "広い灰色の舞台に二人が前後にずれて立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Capture%20d%E2%80%99e%CC%81cran%202024-10-15%20a%CC%80%2017.18.42.png?itok=zK2QKdBH"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 760,
+    "edition": 7,
+    "title": "崖の上からドアの小穴まで声の出口を絞る",
+    "group": "カメラ・視点",
+    "principle": "崖から叫び、電話で語り、のぞき穴越しに呼びかける。視線が通う小窓に声を送り込むほど、聞き入れられない無力さが強まる。",
+    "near": 292,
+    "works": [
+      {
+        "title": "Mask On",
+        "artist": "Jeshi",
+        "year": 2020,
+        "directors": [
+          "Walid Labri"
+        ],
+        "video": "https://www.youtube.com/watch?v=-7LtIlQRwBg",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは監督が語った、聞いてほしい気持ちを場面ごとに強める仕組みを紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2020/10/03/jeshi-mask-walid-labri/67833",
+        "colors": [
+          "#131314",
+          "#252525",
+          "#393a39",
+          "#5d5d5c",
+          "#8f8f8d"
+        ],
+        "frames": [
+          {
+            "file": "760-0-0.webp",
+            "caption": "黒い粒の集まりから笑う顔だけがのぞく。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/jeshi%20mask%20on.jpg?itok=gXDLsT5p"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 761,
+    "edition": 7,
+    "title": "救急隊に囲まれた身体とリングの劣勢を往復する",
+    "group": "時間・編集",
+    "principle": "事故現場での救命処置と、格上の相手とのボクシングを違う色と動きで撮る。対戦相手を比喩にするだけでなく、一打ごとにもう一つの戦いへ戻る。",
+    "near": 127,
+    "works": [
+      {
+        "title": "Don't Cry",
+        "artist": "Bugzy Malone ft Dermot Kennedy",
+        "year": 2020,
+        "directors": [
+          "Myles Whittingham"
+        ],
+        "video": "https://www.youtube.com/watch?v=RwrUW102p_Y",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsはMatthew Taylorが二つの闘いを撮り分けた色と動きを高く評価。",
+        "proofLink": "https://www.promonews.tv/videos/2020/11/25/bugzy-malone-ft-dermot-kennedy-dont-cry-myles-whittingham/68181",
+        "colors": [
+          "#0b1c28",
+          "#244957",
+          "#4b7a83",
+          "#76abae",
+          "#94ced4"
+        ],
+        "frames": [
+          {
+            "file": "761-0-0.webp",
+            "caption": "ベッドに横たわる人に青い手袋の手が近づく。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Bugzy%20Malone%20ft%20Dermot%20Kennedy%20%27Don%27t%20Cry%27%20by%20Myles%20Whittingham.jpg?itok=wjyiTZnu"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 762,
+    "edition": 7,
+    "title": "パソコン一台の画面に二人の暮らしを住み分ける",
+    "group": "鏡・窓・画面",
+    "principle": "パソコン上の操作が続く範囲で、隔離中の日課と二人の演技をつなげる。テレビを替えるたび同じ人が出る仕掛けを、暮らし全体が同じ装置に収まる状況へ変える。",
+    "near": 239,
+    "works": [
+      {
+        "title": "Once Again",
+        "artist": "Big Heath, Kelvyn Colt, Diztortion",
+        "year": 2020,
+        "directors": [
+          "Henry Oliver"
+        ],
+        "video": "https://www.youtube.com/watch?v=ustmznWBwTc",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは気楽な演技と複雑な画面合成の両立を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2020/06/11/big-heath-kelvyn-colt-diztortion-once-again-henry-oliver/65211",
+        "colors": [
+          "#2b2929",
+          "#63534b",
+          "#937b6d",
+          "#baa195",
+          "#d6cdc3"
+        ],
+        "frames": [
+          {
+            "file": "762-0-0.webp",
+            "caption": "斜めに区切った画面に眼鏡とヘッドホン姿の顔が並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Big%20Heath%2C%20Kelvyn%20Colt%2C%20Diztortion%20%27Once%20Again%27%20by%20Henry%20Oliver3.jpg?itok=rYBuX158"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 763,
+    "edition": 7,
+    "title": "別々の仕事をこなす女性を同じ金色の光で包む",
+    "group": "光・色",
+    "principle": "それぞれの力を発揮する女性たちを、一様に金色の光が当たる世界に配置する。休み方の違いで個性を描く代わりに、働く姿の格を光でそろえる。",
+    "near": 264,
+    "works": [
+      {
+        "title": "Woman",
+        "artist": "Little Simz ft Cleo Sol",
+        "year": 2021,
+        "directors": [
+          "Little Simz"
+        ],
+        "video": "https://www.youtube.com/watch?v=zHGf6tmnLYE",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2021の衣装、ヘア・メイク両部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2021/05/12/little-simz-ft-cleo-sol-woman-little-simz/70817",
+        "award": "https://awards.ukmva.com/years/2021",
+        "colors": [
+          "#11161c",
+          "#2a2d2d",
+          "#4e473e",
+          "#716556",
+          "#978b76"
+        ],
+        "frames": [
+          {
+            "file": "763-0-0.webp",
+            "caption": "長い食卓の左右から中央に向かって手が伸びる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202021-05-10%20at%2022.46.46.jpg?itok=aCl78j43"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 764,
+    "edition": 7,
+    "title": "対決の宣伝で浜辺に集め、似ている二人を一周して見る",
+    "group": "カメラ・視点",
+    "principle": "煽られたライバル関係を浜辺の対峙に仕立て、周囲を回って容姿の近さを見せる。勝負の決着を待たせるほど、争わせたのは誰かが気になる。",
+    "near": 106,
+    "works": [
+      {
+        "title": "War",
+        "artist": "ArrDee & Aitch",
+        "year": 2022,
+        "directors": [
+          "Gabriella Kingsley"
+        ],
+        "video": "https://www.youtube.com/watch?v=SnaHMFvhNwQ",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsはファンや報道の対立説を遊びに変えた点を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2022/02/10/arrdee-aitch-war-gabriella-kingsley/74903",
+        "colors": [
+          "#10161e",
+          "#242f39",
+          "#444e55",
+          "#7e8189",
+          "#a2b0bc"
+        ],
+        "frames": [
+          {
+            "file": "764-0-0.webp",
+            "caption": "白い斜面を背に黒いダウン姿の一団が整列する。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202022-02-09%20at%2014.04.14.png?itok=rOifNBuR"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 765,
+    "edition": 7,
+    "title": "直線レースの前に女性ドライバーの一日を通す",
+    "group": "乗り物・移動",
+    "principle": "横浜の港を舞台に、男性の強敵を迎えるまでの支度や日課に時間を使う。決闘へ続く距離を歩数で計るより、競う前の生活から彼女を知る。",
+    "near": 291,
+    "works": [
+      {
+        "title": "Bichiyal",
+        "artist": "Bad Bunny ft. Yaviah",
+        "year": 2020,
+        "directors": [
+          "Cliqua",
+          "Stillz"
+        ],
+        "video": "https://www.youtube.com/watch?v=Udxl17LVHYA",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは横浜での加速競技を鮮明な色で描いた映像を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2020/04/02/bad-bunny-ft-yaviah-bichiyal-cliqua-stillz/64120",
+        "colors": [
+          "#1a3141",
+          "#4b383e",
+          "#355a66",
+          "#5d838a",
+          "#d6d4ba"
+        ],
+        "frames": [
+          {
+            "file": "765-0-0.webp",
+            "caption": "広い倉庫で身をかがめた人物の後ろを青い車が通る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202020-04-01%20at%2012.33.04.png?itok=n0lrVHOZ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 766,
+    "edition": 7,
+    "title": "四方に引いて同じ草地から別々の街を出現させる",
+    "group": "カメラ・視点",
+    "principle": "歌い手の周囲の四方向を切り替え、どこでも画角を広げ続ける。主役が点になる先で、草むらの向こうの高層ビルが方向ごとに違う背景を作る。",
+    "near": 266,
+    "works": [
+      {
+        "title": "Heavy",
+        "artist": "Flohio",
+        "year": 2020,
+        "directors": [
+          "Ethan & Tom"
+        ],
+        "video": "https://www.youtube.com/watch?v=LWvoOEXLZHw",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは四方向への引きが背景を変え続ける効果を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2020/02/19/flohio-heavy-ethan-tom/63379",
+        "colors": [
+          "#2d2724",
+          "#5b4a31",
+          "#345585",
+          "#88734e",
+          "#6b9abf"
+        ],
+        "frames": [
+          {
+            "file": "766-0-0.webp",
+            "caption": "青いシャツの男の周りに小さな文字が浮かぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/WhatsApp%20Image%202020-02-10%20at%2014.50.09.jpeg?itok=h2gf8-zy"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 767,
+    "edition": 7,
+    "title": "抱かれた赤ん坊をカットせず抱く父親まで育てる",
+    "group": "家族・記憶",
+    "principle": "幼児、少年、若者のいる場所を一続きの移動で抜け、最後に自分の子を抱く。儀式の再演で二時点を結ぶより、同じ抱き方へ世代が一周する。",
+    "near": 249,
+    "works": [
+      {
+        "title": "Yesterday",
+        "artist": "Loyle Carner",
+        "year": 2020,
+        "directors": [
+          "The Coyle-Larner Brothers"
+        ],
+        "video": "https://www.youtube.com/watch?v=QyTEZ6z81DY",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2021・美術部門で最終候補。Promonewsは人生の段階を一回のステディカム撮影に収めた精度を絶賛。",
+        "proofLink": "https://www.promonews.tv/videos/2020/11/16/loyle-carner-yesterday-coyle-larner-brothers/67889",
+        "award": "https://awards.ukmva.com/years/2021",
+        "colors": [
+          "#111416",
+          "#1f2826",
+          "#44372b",
+          "#705f48",
+          "#a39070"
+        ],
+        "frames": [
+          {
+            "file": "767-0-0.webp",
+            "caption": "壁にポスターを貼った部屋でマイクに向かう人が立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Loyle%20Carner%20%27Yesterday%27%20by%20The%20Coyle-Larner%20Brothers.jpg?itok=_8tLsAFQ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 768,
+    "edition": 7,
+    "title": "仲を邪魔する携帯電話を最後は乗りこなす",
+    "group": "小道具・食べ物",
+    "principle": "恋人との時間に何度も小さな端末が割り込み、ガレージで巨大なロデオマシンの姿に変わる。鳴る電話から逃げる代わりに、自分がその上に乗る。",
+    "near": 227,
+    "works": [
+      {
+        "title": "Little Nokia",
+        "artist": "Bree Runway",
+        "year": 2020,
+        "directors": [
+          "Ali Kurr"
+        ],
+        "video": "https://www.youtube.com/watch?v=HRnPk2gSl2k",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは90年代の懐かしさに不気味な映画の引用を混ぜた演出を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2020/10/05/bree-runway-little-nokia-ali-kurr/67005",
+        "colors": [
+          "#120a08",
+          "#210805",
+          "#2f2827",
+          "#5c534e",
+          "#808b90"
+        ],
+        "frames": [
+          {
+            "file": "768-0-0.webp",
+            "caption": "赤い幕を背に、光る房が女性の顔に垂れる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Bree%20Runway%20%27Little%20Nokia%27%20by%20Ali%20Kurr.jpg?itok=DsQJZdWm"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 769,
+    "edition": 7,
+    "title": "古い携帯の小窓に歌い手の顔をぴったり合わせる",
+    "group": "鏡・窓・画面",
+    "principle": "BlackBerryをレンズに突き出し、小さな画面に本人の顔を収める。下に残る物理キーとサッカーシャツが過去の英国の音楽文化を呼び戻す。",
+    "near": 317,
+    "works": [
+      {
+        "title": "Aggressive",
+        "artist": "Jim Legxacy",
+        "year": 2024,
+        "directors": [
+          "Fidel"
+        ],
+        "video": "https://www.youtube.com/watch?v=dlIX0zb0k-E",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは日常と演奏をつなぐ鋭い編集を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2024/10/17/jim-legxacy-aggressive-fidel/88564",
+        "colors": [
+          "#161a1e",
+          "#16377c",
+          "#4f4e49",
+          "#7f847c",
+          "#b2b5a9"
+        ],
+        "frames": [
+          {
+            "file": "769-0-0.webp",
+            "caption": "手前に差し出した携帯電話の小さな画面に顔が映る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Screenshot%202024-10-11%20at%2013.28.20%20copy.jpg?itok=w8IT_EQ4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 770,
+    "edition": 7,
+    "title": "深夜バスに一人だけ乗り間違えた客を置く",
+    "group": "乗り物・移動",
+    "principle": "運転手までが踊りの主役になる狭い車内に、次の便を待てばよかったと感じさせる乗客を残す。その人の戸惑いで騒ぎの大きさが分かる。",
+    "near": 268,
+    "works": [
+      {
+        "title": "Hollon",
+        "artist": "GloRilla",
+        "year": 2024,
+        "directors": [
+          "Troy Roscoe"
+        ],
+        "video": "https://www.youtube.com/watch?v=Uf8Uxgi1uwY",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsはバス一台で生まれる芝居と踊りの勢いを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2024/10/15/glorilla-hollon-troy-roscoe/88554",
+        "colors": [
+          "#0d151d",
+          "#35393f",
+          "#306393",
+          "#7e6f6b",
+          "#589abd"
+        ],
+        "frames": [
+          {
+            "file": "770-0-0.webp",
+            "caption": "横を向いた女性の大きなフープピアスに青い光が当たる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202024-10-15%20at%2008.45.04.png?itok=I2QSWOpk"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 771,
+    "edition": 7,
+    "title": "車が去っても倉庫に金属の青を残す",
+    "group": "光・色",
+    "principle": "車が曲芸をする倉庫の見せ場も、間に挟んだ短い芝居も、青く金属的な色でまとめる。照明と色調整で車体の質感を場所全体に広げる。",
+    "near": 243,
+    "works": [
+      {
+        "title": "Parking Lot",
+        "artist": "Mustard ft Travis Scott",
+        "year": 2024,
+        "directors": [
+          "Jeremi Durand"
+        ],
+        "video": "https://www.youtube.com/watch?v=qyOcPYeFByA",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。金属色と青をきかせた色調整と倉庫の美術。",
+        "proofLink": "https://www.promonews.tv/videos/2024/10/14/mustard-ft-travis-scott-parking-lot-jeremi-durand/88526",
+        "colors": [
+          "#111213",
+          "#232220",
+          "#3e3c32",
+          "#656350",
+          "#999784"
+        ],
+        "frames": [
+          {
+            "file": "771-0-0.webp",
+            "caption": "暗い倉庫でサングラスの男の首飾りが光る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Mustard%20ft%20Travis%20Scott%20%27Parking%20Lot%27%20by%20Jeremi%20Durand.png?itok=iJvxXRj2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 772,
+    "edition": 7,
+    "title": "歌い手の背後に街角を次々と映し替える",
+    "group": "鏡・窓・画面",
+    "principle": "歌い手の後ろに次々と別の光景を映し、路上と舞台を素早く行き来する。周囲が切り替わる速さで、成功した本人の落ち着かなさを見せる。",
+    "near": 135,
+    "works": [
+      {
+        "title": "Thank God 4 Me",
+        "artist": "ScHoolboy Q",
+        "year": 2024,
+        "directors": [
+          "Omar Jones"
+        ],
+        "video": "https://www.youtube.com/watch?v=kn3GZHjHPjM",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは投影を使った速い場面転換を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2024/10/03/schoolboy-q-thank-god-4-me-omar-jones/88400",
+        "colors": [
+          "#040817",
+          "#1a2032",
+          "#3a4456",
+          "#707883",
+          "#aab2b6"
+        ],
+        "frames": [
+          {
+            "file": "772-0-0.webp",
+            "caption": "店のネオンを背に白いシャツの男が首を傾ける。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202024-10-02%20at%2011.27.59.png?itok=D_bncO_y"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 773,
+    "edition": 7,
+    "title": "猛暑の部屋に一人ずつ異なる涼み方を持ち込む",
+    "group": "部屋・建築",
+    "principle": "扇風機をいくつも置いた室内で、怪しげな仕事の最中でも誰もが暑さに耐えている。何をしているかより、汗をどうしのぐかに目が行く。",
+    "near": 81,
+    "works": [
+      {
+        "title": "Take Your Time",
+        "artist": "Sasha Keable feat. 6LACK",
+        "year": 2024,
+        "directors": [
+          "Abdi Ibrahim"
+        ],
+        "video": "https://www.youtube.com/watch?v=ps_gB4EAD_M",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。同じ暑さに反応する人々の肖像。",
+        "proofLink": "https://www.promonews.tv/videos/2024/10/03/sasha-keable-ft-6lack-take-your-time-abdi-ibrahim/88425",
+        "colors": [
+          "#191a14",
+          "#2e2e24",
+          "#464839",
+          "#6e6b53",
+          "#b0a981"
+        ],
+        "frames": [
+          {
+            "file": "773-0-0.webp",
+            "caption": "扇風機が何台も置かれた居間に人が集まる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Sasha%20Keable%20Take%20Your%20Time.jpg?itok=5hgVCH26"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 774,
+    "edition": 7,
+    "title": "路上の取引を語るたび一人の顔に戻る",
+    "group": "身体・顔",
+    "principle": "若者が生活のために何をするかを短い芝居で示し、すぐに明暗の強い顔の接写へ戻す。取引の手順より、選ばざるを得ない人の表情が残る。",
+    "near": 231,
+    "works": [
+      {
+        "title": "Blender",
+        "artist": "Hak Baker ft Joe James",
+        "year": 2024,
+        "directors": [
+          "Rob Akin"
+        ],
+        "video": "https://www.youtube.com/watch?v=ulgJRnjLXNc",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。撮影も兼ねる監督が白黒で切り取った人物の切実さ。",
+        "proofLink": "https://www.promonews.tv/videos/2024/09/25/hak-baker-ft-joe-james-blender-rob-akin/88273",
+        "colors": [
+          "#17191a",
+          "#383a3d",
+          "#65686b",
+          "#8a8b8f",
+          "#acaeb0"
+        ],
+        "frames": [
+          {
+            "file": "774-0-0.webp",
+            "caption": "白黒の顔を大きく寄せて目元に深い影を落とす。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Still%202024-09-15%20121238_5.1.10.jpeg?itok=3p4gJ1RU"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 775,
+    "edition": 7,
+    "title": "人生の節目ごとに別の扉を開けて影を残す",
+    "group": "家族・記憶",
+    "principle": "扉の奥の影だけでかつて訪れた店を想像させる。場所をいくつ通り過ぎても本人の影は最後まで付き添う。",
+    "near": 103,
+    "works": [
+      {
+        "title": "HIGHJACK",
+        "artist": "A$AP Rocky feat. Jessica Pratt",
+        "year": 2024,
+        "directors": [
+          "Thibaut Grevet"
+        ],
+        "video": "https://www.youtube.com/watch?v=CdqEe3k1ohc",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは扉と影で過去を描く独創性を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2024/09/23/aap-rocky-highjack-thibaut-grevet/88221",
+        "colors": [
+          "#1e1e1e",
+          "#464646",
+          "#777777",
+          "#aaaaaa",
+          "#d5d5d5"
+        ],
+        "frames": [
+          {
+            "file": "775-0-0.webp",
+            "caption": "白黒の室内で男の手前に家形の枠と顔が重なる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/ASAP%20ROCKY%20HIGHJACK.jpg?itok=h_w5UC8y"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 776,
+    "edition": 7,
+    "title": "自由落下の口づけから宙づりの抱擁へ渡す",
+    "group": "現実と空想",
+    "principle": "落下中の二人からガラスの昇降機で宙に浮く客演者へ渡す。重力の向きが変わるたびに、相手を抱く腕や脚が命綱にも見える。",
+    "near": 76,
+    "works": [
+      {
+        "title": "I'm His, He's Mine",
+        "artist": "Katy Perry ft Doechii",
+        "year": 2024,
+        "directors": [
+          "TORSO"
+        ],
+        "video": "https://www.youtube.com/watch?v=sH89mSsCTu8",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。自由落下と抱擁を重ねるスタント。",
+        "proofLink": "https://www.promonews.tv/videos/2024/09/18/katy-perry-ft-doechii-im-his-hes-mine-torso/88202",
+        "colors": [
+          "#312f30",
+          "#56646f",
+          "#788d9a",
+          "#acaeac",
+          "#d4d7d6"
+        ],
+        "frames": [
+          {
+            "file": "776-0-0.webp",
+            "caption": "雲の浮かぶ青空で二人が身体を傾けて口づけする。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Capture%20d%E2%80%99e%CC%81cran%202024-09-12%20a%CC%80%2011.48.51.jpg?itok=ABV-vmDU"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 777,
+    "edition": 7,
+    "title": "ピンボールの銀球に共演者のところまで案内させる",
+    "group": "小道具・食べ物",
+    "principle": "高速で転がる球を追って実写のゲームセンターからアニメの世界に入る。球の軌道が本人と客演者の初めて出会う場所を決める。",
+    "near": 311,
+    "works": [
+      {
+        "title": "Neva Play",
+        "artist": "Megan Thee Stallion feat. RM",
+        "year": 2024,
+        "directors": [
+          "Warren Fu",
+          "Carl Jones（アニメーション）"
+        ],
+        "video": "https://www.youtube.com/watch?v=TpYTyAaTRts",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。実写とアニメをつなぐ鮮やかな動き。",
+        "proofLink": "https://www.promonews.tv/videos/2024/09/10/megan-thee-stallion-ft-rm-neva-play-warren-fu/88071",
+        "colors": [
+          "#181013",
+          "#4e1e17",
+          "#242c42",
+          "#8f4832",
+          "#a88269"
+        ],
+        "frames": [
+          {
+            "file": "777-0-0.webp",
+            "caption": "赤い服の女性が色とりどりの光を背に身を乗り出す。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/megan-thee-stallion-rm-neva-play-1-tgj.jpg?itok=0vIN4LyT"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 778,
+    "edition": 7,
+    "title": "暴走の結末までボンネットから一度も目を離さない",
+    "group": "カメラ・視点",
+    "principle": "車内で二人がはしゃぐ様子をボンネットに固定したカメラで見続ける。事故の予感がしても前方の道へ視点を逃がせない。",
+    "near": 318,
+    "works": [
+      {
+        "title": "K9",
+        "artist": "Humane The Moon x Jeshi",
+        "year": 2024,
+        "directors": [
+          "Rawtape"
+        ],
+        "video": "https://www.youtube.com/watch?v=cPspYMrBzRY",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2024・新人ロック／オルタナティブ部門で最終候補。Promonewsは視点を変えずに高める車中の緊迫感を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2024/09/02/humane-moon-x-jeshi-k9-rawtape/87984",
+        "award": "https://awards.ukmva.com/years/2024",
+        "colors": [
+          "#1b262b",
+          "#3a4a4e",
+          "#556d6f",
+          "#7d9598",
+          "#a5b4b6"
+        ],
+        "frames": [
+          {
+            "file": "778-0-0.webp",
+            "caption": "フロントガラス越しに車内の二人が正面を向く。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/cPspYMrBzRY.jpg?itok=Rx2nl4Qr"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 779,
+    "edition": 7,
+    "title": "寝室から浮いた人と訪ねていく人に分かれる",
+    "group": "現実と空想",
+    "principle": "一人がベッドの上からトロントの空へ昇る間に、地上に残ったもう一人が相手の家に押しかける。空想と行動が同時に進む。",
+    "near": 104,
+    "works": [
+      {
+        "title": "RIDIN",
+        "artist": "Jessie Reyez ft Lil Wayne",
+        "year": 2024,
+        "directors": [
+          "Relta"
+        ],
+        "video": "https://www.youtube.com/watch?v=IGE_zbXsrGI",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは二つの身体で軽やかに進める共演を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2024/08/29/jessie-reyez-ft-lil-wayne-ridin-relta/87906",
+        "colors": [
+          "#180b1c",
+          "#43262e",
+          "#7b5655",
+          "#b78e65",
+          "#9dbcc7"
+        ],
+        "frames": [
+          {
+            "file": "779-0-0.webp",
+            "caption": "紫の部屋で黄色い寝具に寝そべる人を斜め上から見る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/1_80.jpg?itok=bjhqXzxN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 780,
+    "edition": 7,
+    "title": "父を起こす娘の映像を今の父に見せる",
+    "group": "家族・記憶",
+    "principle": "娘が父を起こそうとする家庭用ビデオを先に見せ、次にそれを見る父の影まで引く。かつて応えられなかった声を聴き直す時間が謝罪になる。",
+    "near": 303,
+    "works": [
+      {
+        "title": "Somebody Save Me",
+        "artist": "Eminem ft Jelly Roll",
+        "year": 2024,
+        "directors": [
+          "Emil Nava"
+        ],
+        "video": "https://www.youtube.com/watch?v=Vwa0HenQMi4",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。家族の記録に向き合う姿を捉えた繊細さ。",
+        "proofLink": "https://www.promonews.tv/videos/2024/08/29/eminem-ft-jelly-roll-somebody-save-me-emil-nava/87920",
+        "colors": [
+          "#131a1b",
+          "#303e3c",
+          "#486461",
+          "#7b968a",
+          "#b8cec3"
+        ],
+        "frames": [
+          {
+            "file": "780-0-0.webp",
+            "caption": "明るい部屋の前に椅子に座る人の影がある。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Eminem%20ft%20Jelly%20Roll%20%27Somebody%20Save%20Me%27%20by%20Emil%20Nava.png?itok=saenW1I3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 781,
+    "edition": 7,
+    "title": "着替えの跡を鏡の床に積み重ねる",
+    "group": "鏡・窓・画面",
+    "principle": "無数の鏡で今の衣装を繰り返し、足元には脱いだ服の山を残す。目まぐるしい編集が一枚の絵の中でも続いて見える。",
+    "near": 132,
+    "works": [
+      {
+        "title": "New Woman",
+        "artist": "LISA ft Rosalía",
+        "year": 2024,
+        "directors": [
+          "Dave Meyers"
+        ],
+        "video": "https://www.youtube.com/watch?v=UxXY_hR_wzo",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。衣装と構図を次々に変えるアマンダ・ジェームズの編集。",
+        "proofLink": "https://www.promonews.tv/videos/2024/08/28/lisa-ft-rosal%C3%ADa-new-woman-dave-meyers/87875",
+        "colors": [
+          "#273235",
+          "#424647",
+          "#6a5c57",
+          "#89796f",
+          "#aba499"
+        ],
+        "frames": [
+          {
+            "file": "781-0-0.webp",
+            "caption": "床に多色の服が散らばり、立つ人の姿が鏡に連なる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/LISA%20ft%20Rosali%CC%81a%20%27New%20Woman%27%20by%20Dave%20Meyers5.png?itok=4BNYOcCp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 782,
+    "edition": 7,
+    "title": "空の工場を飛ぶ視点と身体に付く視点で満たす",
+    "group": "衣装・扮装",
+    "principle": "がらんとした産業施設で、ドローンの滑走、手持ちの揺れ、固定した小型カメラの動きを交ぜる。演者二人の熱量が広さを上回る。",
+    "near": 308,
+    "works": [
+      {
+        "title": "Fly",
+        "artist": "Quavo, Lenny Kravitz",
+        "year": 2024,
+        "directors": [
+          "Jake Nava"
+        ],
+        "video": "https://www.youtube.com/watch?v=Clke5hhBJuY",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。多様なカメラを組み上げたジャレット・フィジャルの編集。",
+        "proofLink": "https://www.promonews.tv/videos/2024/08/20/quavo-lenny-kravitz-fly-jake-nava/87773",
+        "colors": [
+          "#1f1f1f",
+          "#3a3a3a",
+          "#5f5f5f",
+          "#838383",
+          "#b6b6b6"
+        ],
+        "frames": [
+          {
+            "file": "782-0-0.webp",
+            "caption": "白い逆光の中で歌い手が管楽器の奏者に迫る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Quavo%2C%20Lenny%20Kravitz%20%27Fly%27%20by%20Jake%20Nava.png?itok=F8Hv93Mp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 783,
+    "edition": 7,
+    "title": "演奏者が怯え始めた後も山小屋のライブを続ける",
+    "group": "舞台・振付",
+    "principle": "親密な演奏の中で、先に周囲の表情だけを怖がらせる。何に怯えていたのかが分かる頃には、山小屋がホラー映画の現場になっている。",
+    "near": 82,
+    "works": [
+      {
+        "title": "Lithonia",
+        "artist": "Childish Gambino",
+        "year": 2024,
+        "directors": [
+          "Jack Begert"
+        ],
+        "video": "https://www.youtube.com/watch?v=yD9Xo0V-hPw",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2024・国際ロック部門で最終候補。Promonewsは演奏から恐怖へ転じる仕掛けを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2024/08/02/childish-gambino-lithonia-jack-begert/87541",
+        "award": "https://awards.ukmva.com/years/2024",
+        "colors": [
+          "#160c0a",
+          "#231711",
+          "#413436",
+          "#705f5b",
+          "#a39793"
+        ],
+        "frames": [
+          {
+            "file": "783-0-0.webp",
+            "caption": "山形の天井の下で立つ歌い手を座った客が囲む。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202024-07-30%20at%2010.54.38.png?itok=QVqxL2UL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 784,
+    "edition": 7,
+    "title": "テレビ局を真上から眺めて心の迷路に変える",
+    "group": "カメラ・視点",
+    "principle": "収録現場と家庭的な廊下を迷路のように組み、天井の上から見下ろす。道筋が見える観客と、出口が分からない本人の認識をずらす。",
+    "near": 313,
+    "works": [
+      {
+        "title": "LOST!",
+        "artist": "RM",
+        "year": 2024,
+        "directors": [
+          "Aube Perrie"
+        ],
+        "video": "https://www.youtube.com/watch?v=kq6UVL3H6SI",
+        "videoLabel": "映像",
+        "basis": "受賞",
+        "proof": "UKMVA 2024の美術部門と国際オルタナティブ部門で受賞。",
+        "proofLink": "https://www.promonews.tv/videos/2024/05/30/rm-lost-aube-perrie/86652",
+        "award": "https://awards.ukmva.com/years/2024",
+        "colors": [
+          "#271c13",
+          "#503822",
+          "#785f44",
+          "#9a8164",
+          "#aa9e93"
+        ],
+        "frames": [
+          {
+            "file": "784-0-0.webp",
+            "caption": "机の穴から出た頭の隣に小さなマイクが立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/THUMBNAIL%20.png?itok=DBROVawK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 785,
+    "edition": 7,
+    "title": "培養した自分を一体だけ脱走させる",
+    "group": "作り物・変身",
+    "principle": "実験室で小さな分身を量産し、管理する本人と容器の中の自分に上下関係を作る。一体の脱走で、飼育していた側の支配が崩れる。",
+    "near": 104,
+    "works": [
+      {
+        "title": "Alter Ego",
+        "artist": "Doechii, JT",
+        "year": 2024,
+        "directors": [
+          "Tom Emmerson & Celeste AM"
+        ],
+        "video": "https://www.youtube.com/watch?v=VUafNhtPmQY",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2024/06/06/doechii-jt-alter-ego-tom-emmerson-celeste-am/86737",
+        "colors": [
+          "#1b1e1f",
+          "#3c3f3b",
+          "#726253",
+          "#b2a695",
+          "#ece0cb"
+        ],
+        "frames": [
+          {
+            "file": "785-0-0.webp",
+            "caption": "巨大な顔と二本の機械の腕の前に小さな人々が並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/DOECHII%20ALTER%20EGO%2000003.jpg?itok=pUX_BTba"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 786,
+    "edition": 7,
+    "title": "二人が出会うまで追う宇宙を観客に選ばせる",
+    "group": "鏡・窓・画面",
+    "principle": "別の銀河で進行する二本のアニメを、任意の瞬間に切り替えられる。二人が出会うまでの何を見逃すかも観客の手に委ねる。",
+    "near": 102,
+    "works": [
+      {
+        "title": "Alien Girl",
+        "artist": "J Hus",
+        "year": 2024,
+        "directors": [
+          "Picnic Studio"
+        ],
+        "video": "https://p4sd-interactive-video-demo.vercel.app/",
+        "videoLabel": "体験版",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2024/05/20/j-hus-alien-girl-picnic-studio/86459",
+        "colors": [
+          "#2d2528",
+          "#3e404f",
+          "#745b76",
+          "#689c4d",
+          "#e291d5"
+        ],
+        "frames": [
+          {
+            "file": "786-0-0.webp",
+            "caption": "緑の突起を付けた人物の隣に桃色の輪郭が重なる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/JHus%20-%20Alien%20Girl%20-%20Brutal%20-%20Final%20v03%20PRQ4%20-%20240129%20Vimeo%20UHD%20%280-01-18-14%29.jpeg?itok=-SScAHkA"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 787,
+    "edition": 7,
+    "title": "故郷の上を漂う自分をパレードから引きずり下ろす",
+    "group": "現実と空想",
+    "principle": "写真と見分けにくい街を再現し、本人に似せた巨大な風船を練り歩かせる。辺りの建物と比べて分かる大きさが、地面に落ちたときの痛みを増す。",
+    "near": 76,
+    "works": [
+      {
+        "title": "Two Night",
+        "artist": "Tierra Whack",
+        "year": 2024,
+        "directors": [
+          "Alex Da Corte"
+        ],
+        "video": "https://www.youtube.com/watch?v=nywGwSHb0nk",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2024/03/21/tierra-whack-two-night-alex-da-corte/85797",
+        "colors": [
+          "#1f1815",
+          "#37322e",
+          "#504c48",
+          "#706f6d",
+          "#8999b2"
+        ],
+        "frames": [
+          {
+            "file": "787-0-0.webp",
+            "caption": "高い建物に囲まれた空に人の形の風船が浮かぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Tierra%20Whack%20%27Two%20Night%27%20by%20Alex%20Da%20Corte.png?itok=JQ52FUHP"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 788,
+    "edition": 7,
+    "title": "本番前の大音響を出演者一人に聴かせる",
+    "group": "舞台・振付",
+    "principle": "開演を待つ会場でラッパー自身を最初の聴き手にする。頭上を覆う照明の規模と、まだ一人分しかない反応を同時に見る。",
+    "near": 154,
+    "works": [
+      {
+        "title": "Stayinit",
+        "artist": "Fred Again.. & Lil Yachty & Overmono",
+        "year": 2024,
+        "directors": [
+          "Uncanny",
+          "LOOSE"
+        ],
+        "video": "https://www.youtube.com/watch?v=sQRfp2Xp6U0",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2024の英国ダンス／エレクトロニック部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2024/03/06/fred-again-lil-yachty-overmono-stayinit-loose-uncanny/85547",
+        "award": "https://awards.ukmva.com/years/2024",
+        "colors": [
+          "#201e17",
+          "#2d353c",
+          "#5a5b3c",
+          "#818172",
+          "#b1b207"
+        ],
+        "frames": [
+          {
+            "file": "788-0-0.webp",
+            "caption": "鮮やかな黄色の毛皮の帽子が目元までかぶさる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/hqdefault_7.jpg?itok=dFy9njQY"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 789,
+    "edition": 7,
+    "title": "赤外線の白黒と華やかな色で成功への渇望を往復する",
+    "group": "光・色",
+    "principle": "賭けや富に出口を探す世界で、装いの色が分かるカットに赤外線の白黒を挟む。成功の誘惑に、目では見えない不穏な肌触りを与える。",
+    "near": 267,
+    "works": [
+      {
+        "title": "Les Hommes Aux Yeux Noirs",
+        "artist": "SCH",
+        "year": 2024,
+        "directors": [
+          "Théo Asciak"
+        ],
+        "video": "https://www.youtube.com/watch?v=iKQtHBs-9lo",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは赤外線撮影とファッションの表現が生む暗い気品を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2024/07/22/sch-les-hommes-aux-yeux-noirs-th%C3%A9o-asciak/87421",
+        "colors": [
+          "#231f19",
+          "#4b4c3f",
+          "#9c722c",
+          "#878f7b",
+          "#b6b68b"
+        ],
+        "frames": [
+          {
+            "file": "789-0-0.webp",
+            "caption": "薄暗い広間に立つ人を縦長の金色の面が縁取る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/SCH%20%27Les%20Hommes%20Aux%20Yeux%20Noirs%27%20by%20The%CC%81o%20Asciak2.png?itok=j3zJ2mIp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 790,
+    "edition": 7,
+    "title": "口笛を指揮者つきの管弦楽団で吹かせる",
+    "group": "舞台・振付",
+    "principle": "一人でも出せる口笛に豪華な楽団の人数を割き、本人に指揮を任せる。音を出す手軽さと演奏会の規模の落差で贅沢を描く。",
+    "near": 136,
+    "works": [
+      {
+        "title": "Whistle",
+        "artist": "K-Trap",
+        "year": 2024,
+        "directors": [
+          "Troy Roscoe"
+        ],
+        "video": "https://www.youtube.com/watch?v=OWi6St6IPdQ",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは口笛の楽団や上空での会食などの着想を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2024/06/07/k-trap-whistle-troy-roscoe/86761",
+        "colors": [
+          "#322e38",
+          "#665963",
+          "#828082",
+          "#9c9e9b",
+          "#b9baae"
+        ],
+        "frames": [
+          {
+            "file": "790-0-0.webp",
+            "caption": "白いクロスをかけた食卓で二人が向き合う。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/K-Trap%20%27Whistle%27%20by%20Troy%20Roscoe4.png?itok=TYrF5olj"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 791,
+    "edition": 7,
+    "title": "団地とリングで同じ縄張り争いを続ける",
+    "group": "役割・権力",
+    "principle": "団地の陰に集まる三人の競り合いを、激しいボクシングの場面と交互に重ねる。路上の緊張を、勝敗を決める競技の手数に換算する。",
+    "near": 127,
+    "works": [
+      {
+        "title": "Play For Keeps",
+        "artist": "RV ft Abra Cadabra, Headie One",
+        "year": 2024,
+        "directors": [
+          "Ashwin Noel",
+          "Sofia Isabella"
+        ],
+        "video": "https://www.youtube.com/watch?v=ptUhL4O-iVw",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsはTerrence Wilkinsの撮影とHenry Howardの色調整を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2024/04/26/rv-ft-abra-cadabra-headie-one-play-keeps-ashwin-noel-sofia-isabella/89919",
+        "colors": [
+          "#15100f",
+          "#32150f",
+          "#4d1d11",
+          "#734d1c",
+          "#a7863a"
+        ],
+        "frames": [
+          {
+            "file": "791-0-0.webp",
+            "caption": "前景の黄色い文字の奥から男性が振り返る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/PFK_3.9.1.jpg?itok=5Djw-y01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 792,
+    "edition": 7,
+    "title": "復帰試験の会場を撮影後も動かせるようにする",
+    "group": "作り物・変身",
+    "principle": "培養槽から出たラッパーの試験場を、現場の画像から立体化する。動きを追跡される本人に加えて、実在した空間まで操作の対象にする。",
+    "near": 133,
+    "works": [
+      {
+        "title": "Precision",
+        "artist": "Big Sean",
+        "year": 2024,
+        "directors": [
+          "Onda"
+        ],
+        "video": "https://www.youtube.com/watch?v=DBfpm5FrsHI",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは実写のセットをNeRFで再構成した工程を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2024/03/27/big-sean-precision-onda/85877",
+        "colors": [
+          "#0f1719",
+          "#293535",
+          "#66655a",
+          "#a5a79c",
+          "#d7dcdc"
+        ],
+        "frames": [
+          {
+            "file": "792-0-0.webp",
+            "caption": "噴き上がる白い火花を背に頭に布を巻いた男が立つ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Big%20Sean%20%27Precision%27%20by%20Onda.png?itok=8FWW1Jdh"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 793,
+    "edition": 7,
+    "title": "車を覆った黄金を欲望の罰に変える",
+    "group": "乗り物・移動",
+    "principle": "金で覆った四輪駆動車の前に本人を立たせ、富を求める人まで金に変える。成功を示す表面の輝きが、そのまま身動きを封じる呪いになる。",
+    "near": 243,
+    "works": [
+      {
+        "title": "Midas Touch",
+        "artist": "Potter Payper ft ADMT",
+        "year": 2024,
+        "directors": [
+          "KC Locke"
+        ],
+        "video": "https://www.youtube.com/watch?v=bLd_dw-dQVg",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2024/03/26/potter-payper-ft-admt-midas-touch-kc-locke/85834",
+        "colors": [
+          "#181311",
+          "#5b120b",
+          "#263130",
+          "#6c5f54",
+          "#c1a88f"
+        ],
+        "frames": [
+          {
+            "file": "793-0-0.webp",
+            "caption": "植物に挟まれた通路で赤いフードの男が指を上げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Potter%20Payper%20ft%20Admt%20%27Midas%20Touch%27%20by%20KC%20Locke.png?itok=UTYXxFG1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 794,
+    "edition": 7,
+    "title": "冬のホテルの独白に外で遊ぶ一団の夜を重ねる",
+    "group": "部屋・建築",
+    "principle": "一室で静かに語る男性と、街で過ごす女性たちを16ミリで交互に撮る。誰が言葉の宛先なのかを、外出中の小さな仕草から探させる。",
+    "near": 137,
+    "works": [
+      {
+        "title": "I Will",
+        "artist": "Central Cee",
+        "year": 2024,
+        "directors": [
+          "Dir. Lx"
+        ],
+        "video": "https://www.youtube.com/watch?v=3E-_Sy32PG8",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは二つの場面を行き来して歌詞の感情を際立たせる演出を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2024/03/12/central-cee-i-will-dir-lx/85654",
+        "colors": [
+          "#1b1619",
+          "#3e3331",
+          "#6f4b41",
+          "#a18972",
+          "#d8c1a4"
+        ],
+        "frames": [
+          {
+            "file": "794-0-0.webp",
+            "caption": "黒い帽子の男性が伏し目になり肩の入れ墨が見える。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Screenshot%202024-02-22%20at%2020.29.01%20copy.png?itok=ogHqV40R"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 795,
+    "edition": 7,
+    "title": "風の目線でロンドンの表面を渡り歩く",
+    "group": "カメラ・視点",
+    "principle": "身体を持たない風を想定して街の質感に次々と近づき、白黒の二人のもとへ飛ぶ。視点を運ぶ速さが街と人に同じ風圧を与える。",
+    "near": 307,
+    "works": [
+      {
+        "title": "In The Wind",
+        "artist": "KAM-BU ft Jeshi",
+        "year": 2024,
+        "directors": [
+          "YEEIID"
+        ],
+        "video": "https://www.youtube.com/watch?v=kGiTohYU-CM",
+        "videoLabel": "元の映像リンク",
+        "backup": "https://vimeo.com/932482217",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2024/03/05/kam-bu-ft-jeshi-wind-yeeiid/85522",
+        "colors": [
+          "#1e1f1f",
+          "#414343",
+          "#6b6e6d",
+          "#989d9b",
+          "#bac0be"
+        ],
+        "frames": [
+          {
+            "file": "795-0-0.webp",
+            "caption": "白黒の街で背景が流れ、手前の二人に輪郭が残る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/IMG_4951.jpeg?itok=_8Sx3V7V"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 796,
+    "edition": 7,
+    "title": "行進を逆回転させて道化の孤独を浮かせる",
+    "group": "時間・編集",
+    "principle": "鮮やかな楽隊の動きを遅く巻き戻し、渦巻き眼鏡の道化の顔を何枚もの手持ちの仮面で隠す。祝祭の活気が強いほど本人の表情が遠ざかる。",
+    "near": 101,
+    "works": [
+      {
+        "title": "27 CLUB",
+        "artist": "Tierra Whack",
+        "year": 2024,
+        "directors": [
+          "Alex Da Corte"
+        ],
+        "video": "https://www.youtube.com/watch?v=g3DfekebzW8",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2024/02/27/tierra-whack-27-club-alex-da-corte/85383",
+        "colors": [
+          "#191a17",
+          "#37352e",
+          "#68645d",
+          "#979e82",
+          "#c9d1b5"
+        ],
+        "frames": [
+          {
+            "file": "796-0-0.webp",
+            "caption": "銀色の衣装を着た人物の周りに筒形の帽子が並ぶ。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Tierra%20Whack%20%2727%20CLUB%27%20by%20Alex%20Da%20Corte3.png?itok=MgH_TyUb"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 797,
+    "edition": 7,
+    "title": "人形に移した実写の顔からコマを間引く",
+    "group": "作り物・変身",
+    "principle": "粘土の身体に二人の実写の顔を貼り、口の動きもコマ撮りに合わせて間引く。顔と人形の動く間隔をそろえ、可愛らしい表情の底に街の不穏さを残す。",
+    "near": 78,
+    "works": [
+      {
+        "title": "Y.B.P.",
+        "artist": "Danny Brown ft Bruiser Wolf",
+        "year": 2024,
+        "directors": [
+          "Edem Wornoo & William Child"
+        ],
+        "video": "https://www.youtube.com/watch?v=6CUr6lMnwCc",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2024のアニメーション部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2024/01/22/danny-brown-ft-bruiser-wolf-ybp-edem-wornoo-william-child/84748",
+        "award": "https://awards.ukmva.com/years/2024",
+        "colors": [
+          "#1a1717",
+          "#4b3627",
+          "#756a52",
+          "#a48948",
+          "#acb29f"
+        ],
+        "frames": [
+          {
+            "file": "797-0-0.webp",
+            "caption": "金髪の人物が暗い室内で正面を見つめる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Screenshot%202024-01-17%20at%2017.44.40.png?itok=_o60ai9m"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 798,
+    "edition": 7,
+    "title": "観光客が知る故郷を先に見せてから切り崩す",
+    "group": "路上・土地",
+    "principle": "帰郷した本人の前に、誰もが知るロンドンの名所を並べる。写真や図形が入り乱れる編集に移ってから、絵はがきの外にある暮らしを明かす。",
+    "near": 246,
+    "works": [
+      {
+        "title": "redrum",
+        "artist": "21 Savage",
+        "year": 2024,
+        "directors": [
+          "Danny Seth"
+        ],
+        "video": "https://www.youtube.com/watch?v=U4mADkt6o-M",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2024の新人編集部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2024/01/16/21-savage-redrum-danny-seth/84690",
+        "award": "https://awards.ukmva.com/years/2024",
+        "colors": [
+          "#121e26",
+          "#33444d",
+          "#5d7077",
+          "#8f999a",
+          "#cbd1d1"
+        ],
+        "frames": [
+          {
+            "file": "798-0-0.webp",
+            "caption": "住宅前に一団が並び、犬が手前を横切る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/21%20Savage%20%27redrum%27%20by%20Danny%20Seth.png?itok=nPONEhsI"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 799,
+    "edition": 7,
+    "title": "デビュー盤の片隅に年を取った自分を座らせる",
+    "group": "家族・記憶",
+    "principle": "一作目のジャケットの構図に、老いた主人公を戻す。背景が当時のままだからこそ、経過した年月を一人の身体で読める。",
+    "near": 118,
+    "works": [
+      {
+        "title": "Switch and Explode",
+        "artist": "Dizzee Rascal",
+        "year": 2024,
+        "directors": [
+          "Oliver Jennings"
+        ],
+        "video": "https://www.youtube.com/watch?v=Xvp--0m_zvA",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは初期作の引用とロボットを巡るユーモアに注目。",
+        "proofLink": "https://www.promonews.tv/videos/2024/02/26/dizzee-rascal-switch-and-explode-oliver-jennings/85415",
+        "colors": [
+          "#393030",
+          "#c4b847",
+          "#aab4b7",
+          "#e3d760",
+          "#d8e1e3"
+        ],
+        "frames": [
+          {
+            "file": "799-0-0.webp",
+            "caption": "黄色い壁が直角に交わる隅に一人が腰掛ける。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Dizzee%20Rascal%20Switch%20%26%20Explode.jpg?itok=bt-o4xAu"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 800,
+    "edition": 7,
+    "title": "水上バイクの揺れをラップの足場にする",
+    "group": "乗り物・移動",
+    "principle": "テムズ川を疾走する水上バイクで歌い、機体に取り付けたカメラも使う。水面の不安定さから、岸に係留した赤い大船でのパーティーに移る。",
+    "near": 109,
+    "works": [
+      {
+        "title": "Estelle",
+        "artist": "Rushy X Antslive",
+        "year": 2024,
+        "directors": [
+          "Billy King"
+        ],
+        "video": "https://www.youtube.com/watch?v=JeyIeBV0giI",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "PromonewsはRui Jiang Ongのカメラの取り付け方や照明を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2024/02/23/rushy-x-antslive-estelle-billy-king/85390",
+        "colors": [
+          "#261b1d",
+          "#614844",
+          "#7d7971",
+          "#a4a79f",
+          "#d1d7d1"
+        ],
+        "frames": [
+          {
+            "file": "800-0-0.webp",
+            "caption": "白い帽子の男が振り向き、その後ろに大勢が集まる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Rushy%20X%20Antslive%20%27Estelle%27%20by%20Billy%20King2.png?itok=idxOd4Ee"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 801,
+    "edition": 7,
+    "title": "今の自分を当時の自分と対面させる",
+    "group": "家族・記憶",
+    "principle": "衣装だけでなく髪もメイクも年代ごとに作り込み、過去の姿と向き合う対話にする。時間の隔たりを二人の装いの差として一度に見せる。",
+    "near": 211,
+    "works": [
+      {
+        "title": "Yeah Glo!",
+        "artist": "GloRilla",
+        "year": 2024,
+        "directors": [
+          "Troy Roscoe"
+        ],
+        "video": "https://www.youtube.com/watch?v=voT9hOs6FZc",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは衣装を六回以上替えた撮影と2000年代初頭の光沢感を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2024/02/19/glorilla-yeah-glo-troy-roscoe/85300",
+        "colors": [
+          "#050715",
+          "#450f0c",
+          "#182531",
+          "#514b46",
+          "#96846e"
+        ],
+        "frames": [
+          {
+            "file": "801-0-0.webp",
+            "caption": "濃紺の毛皮に包まれた人物が首飾りを掲げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Screenshot%202024-02-19%20at%2014.34.19.png?itok=Ldm7UEiA"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 802,
+    "edition": 7,
+    "title": "初期ドイツ映画の影で三人の迷路を建てる",
+    "group": "光・色",
+    "principle": "白黒の強い陰影と抽象的な建造物で、グライムを演じる三人を囲う。行く先にある壁と同じくらい、光の切れ目にも通りにくさを持たせる。",
+    "near": 314,
+    "works": [
+      {
+        "title": "Alarm Bells",
+        "artist": "Manga Saint Hilare ft P Money And JME",
+        "year": 2024,
+        "directors": [
+          "Will Norman"
+        ],
+        "video": "https://www.youtube.com/watch?v=snKTnKKfIS8",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは『メトロポリス』『M』を手掛かりにした構図と照明を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2024/01/29/manga-saint-hilare-ft-p-money-and-jme-alarm-bells-will-norman/84874",
+        "colors": [
+          "#2a2a2a",
+          "#a8a8a8",
+          "#c5c5c5",
+          "#dbdbdb",
+          "#efefef"
+        ],
+        "frames": [
+          {
+            "file": "802-0-0.webp",
+            "caption": "白い背景の中心に立つ人へ四方から手の影が伸びる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Alarm%20Bells%20-%20Still%201.jpeg?itok=yAc_DJFt"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 803,
+    "edition": 7,
+    "title": "昔話をする三人に当時のカメラの癖を戻す",
+    "group": "家族・記憶",
+    "principle": "初期グライムの映像を知る三人を、2000年代前半の粗い粒子や当時のカメラの動きで撮る。回想する人の現在の顔に、記憶の年代を重ねる。",
+    "near": 277,
+    "works": [
+      {
+        "title": "What You Know About That",
+        "artist": "Dizzee Rascal ft JME & D Double E",
+        "year": 2024,
+        "directors": [
+          "Oliver Jennings"
+        ],
+        "video": "https://www.youtube.com/watch?v=OWARoFa9Pzw",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは初期グライムの撮り方を複数の映像形式で再解釈した点を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2024/01/25/dizzee-rascal-ft-jme-d-double-e-what-you-know-about-oliver-jennings/84826",
+        "colors": [
+          "#081321",
+          "#1f4354",
+          "#644f28",
+          "#ab8b40",
+          "#8daba7"
+        ],
+        "frames": [
+          {
+            "file": "803-0-0.webp",
+            "caption": "古い携帯電話の画面に黄色い服の男が映る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Dizzee%20Rascal%20What%20You%20Know%20About%20That.jpg?itok=fTVJsAL4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 804,
+    "edition": 7,
+    "title": "衝突のただ中に揺れ方の違う映像を混ぜる",
+    "group": "時間・編集",
+    "principle": "市民と当局が衝突する場で、手持ち、アクションカメラ、高速度撮影を混ぜる。ひとつの混乱に、逃げる身体の揺れと細部を見届ける時間が同居する。",
+    "near": 71,
+    "works": [
+      {
+        "title": "Northside Needs Me",
+        "artist": "Blackhaine",
+        "year": 2026,
+        "directors": [
+          "Mau Morgo"
+        ],
+        "video": "https://www.youtube.com/watch?v=ZfJOq_B_XBM",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2026/11/11/blackhaine-northside-needs-me-mau-morgo/96936",
+        "colors": [
+          "#0f1213",
+          "#1b1f25",
+          "#36445a",
+          "#66778e",
+          "#dadade"
+        ],
+        "frames": [
+          {
+            "file": "804-0-0.webp",
+            "caption": "夜の建物の前で顔だけが白く浮き上がる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Blackhaine%20%27Northside%20Needs%20Me%27%20by%20Mau%20Morgo.png?itok=MyE_bAIq"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 805,
+    "edition": 7,
+    "title": "閃光の残像で三本の境目を消す",
+    "group": "光・色",
+    "principle": "本人に密着した記録、パフォーマンス、視覚効果をまたぐ三部作を、ストロボの光と重ねた質感で縫う。別の曲に入っても直前の空気を引き継ぐ。",
+    "near": 175,
+    "works": [
+      {
+        "title": "The Trilogy",
+        "artist": "Kidwild",
+        "year": 2026,
+        "directors": [
+          "DON Prod"
+        ],
+        "video": "https://vimeo.com/1172485163/3ff012bce8?share=copy&fl=sv&fe=ci",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは三作の表現をつないだ編集の一貫性を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2026/03/19/kidwild-trilogy-don-prod/94437",
+        "colors": [
+          "#15202e",
+          "#3a4951",
+          "#687776",
+          "#8f988e",
+          "#bcbea8"
+        ],
+        "frames": [
+          {
+            "file": "805-0-0.webp",
+            "caption": "灰色の雲の中で人影が両脚を上に向ける。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Screenshot%202026-03-11%20at%2011.02.55.jpg?itok=5Of-45II"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 806,
+    "edition": 7,
+    "title": "本人の素顔を伏せたまま前夜祭の街に名乗らせる",
+    "group": "群衆・仲間",
+    "principle": "ハロウィーン前夜のいたずらや花火が街を占める一晩に、匿名を貫くラッパーを置く。街全体の騒ぎが顔の代わりに人物像を語る。",
+    "near": 294,
+    "works": [
+      {
+        "title": "Century",
+        "artist": "EsDeeKid",
+        "year": 2025,
+        "directors": [
+          "DON Prod",
+          "Archie Erskine"
+        ],
+        "video": "https://www.youtube.com/watch?v=StwmlDe6vE4",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2025/11/20/esdeekid-century-don-prod-archie-erskine/93179",
+        "colors": [
+          "#101112",
+          "#2a281b",
+          "#474636",
+          "#7b7c66",
+          "#babca6"
+        ],
+        "frames": [
+          {
+            "file": "806-0-0.webp",
+            "caption": "石造りの建物の前で人物の輪郭が縦に歪む。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Esdeekid%20%27Century%27%20by%20DON%20Prod%2C%20Archie%20Erskine2.png?itok=nOTw_b5t"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 807,
+    "edition": 7,
+    "title": "掃除先のカードで依頼主と客の立場を入れ替える",
+    "group": "役割・権力",
+    "principle": "差別的な依頼主のカードを手にした清掃員二人組が、制服を着替え、ごちそうや遊びに繰り出す。一枚のカードで誰が誰に奉仕するかを反転する。",
+    "near": 111,
+    "works": [
+      {
+        "title": "Selfridges",
+        "artist": "Enny",
+        "year": 2025,
+        "directors": [
+          "Ivor Lawson-Adamah",
+          "Enny"
+        ],
+        "video": "https://www.youtube.com/watch?v=-jBJWNvIjjQ",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは清掃員役の二人が買い物から海辺に至る逆転劇を紹介。",
+        "proofLink": "https://www.promonews.tv/videos/2025/11/18/enny-selfridges-enny-ivor-lawson-adamah/93209",
+        "colors": [
+          "#261c12",
+          "#4a3628",
+          "#725644",
+          "#98826f",
+          "#c9baa7"
+        ],
+        "frames": [
+          {
+            "file": "807-0-0.webp",
+            "caption": "食卓で二人の女性がそれぞれ片手を上げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Enny%20%27Selfridges%27%20by%20Enny%2C%20Ivor%20Lawson-Adamah.png?itok=a6H4KV0z"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 808,
+    "edition": 7,
+    "title": "ブラウン管と背景幕のどちらが本物か迷わせる",
+    "group": "鏡・窓・画面",
+    "principle": "二人を白黒中心に撮り、古いテレビの画面と背後の幕を組み合わせる。撮影現場にあるものと映像でしか存在しないものの境目を、立ち位置の違いで揺らす。",
+    "near": 239,
+    "works": [
+      {
+        "title": "Wonderkid",
+        "artist": "Jordy ft JME",
+        "year": 2024,
+        "directors": [
+          "Charlie Sarsfield"
+        ],
+        "video": "https://www.youtube.com/watch?v=ZwnjVahmLyo",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは少ない舞台装置を生かした構成とCourtney Bennettの撮影を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2024/03/06/jordy-ft-jme-wonderkid-charlie-sarsfield/85548",
+        "colors": [
+          "#181818",
+          "#2d2d2d",
+          "#4e4e4e",
+          "#757575",
+          "#afafaf"
+        ],
+        "frames": [
+          {
+            "file": "808-0-0.webp",
+            "caption": "白黒の画面で帽子をかぶった二人がこちらを見上げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/WK_1.6.1.jpg?itok=BYb-MNGP"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 809,
+    "edition": 7,
+    "title": "取扱説明書の手順でロボットの反乱まで案内する",
+    "group": "作り物・変身",
+    "principle": "機械の姿をした本人を起動するところから、使い方を一段階ずつ案内する。順序立った説明の先で、持ち主が制御できない人間的な感情が育つ。",
+    "near": 133,
+    "works": [
+      {
+        "title": "Body On Me",
+        "artist": "SAINt JHN",
+        "year": 2024,
+        "directors": [
+          "Alex Gargot"
+        ],
+        "video": "https://www.youtube.com/watch?v=c-QlUwphGI8",
+        "videoLabel": "映像",
+        "basis": "賞の候補",
+        "proof": "UKMVA 2025の国際R&B／ソウル／ジャズ部門で最終候補。",
+        "proofLink": "https://www.promonews.tv/videos/2024/11/20/saint-jhn-body-me-alex-gargot/89138",
+        "award": "https://awards.ukmva.com/years/2025",
+        "colors": [
+          "#17120f",
+          "#2b221c",
+          "#3a332c",
+          "#4d433c",
+          "#676462"
+        ],
+        "frames": [
+          {
+            "file": "809-0-0.webp",
+            "caption": "頬と額に細い線が走る顔を正面から捉える。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/SAINt%20JHN%20-%20BOM4.jpg?itok=nvoU4XUd"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 810,
+    "edition": 7,
+    "title": "亡命の寒さを表す青い空間に楽団を迎える",
+    "group": "光・色",
+    "principle": "故郷の暖色を失った広い青の空間で、後半からオーケストラと雨の中で演奏する。何も持たずに来た場所が、共に音を出せる場所へ変わる。",
+    "near": 159,
+    "works": [
+      {
+        "title": "Exile",
+        "artist": "Saint Levant",
+        "year": 2025,
+        "directors": [
+          "Lyna Zerrouki"
+        ],
+        "video": "https://www.youtube.com/watch?v=c4OyfNSygyw",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2025/01/15/saint-levant-exile-lyna-zerrouki-0/89664",
+        "colors": [
+          "#1b191a",
+          "#474143",
+          "#726767",
+          "#958d8e",
+          "#b0b2b5"
+        ],
+        "frames": [
+          {
+            "file": "810-0-0.webp",
+            "caption": "巨大な両目を映した壁の前を小さな人影が横切る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Saint%20Levant%20%27EXILE%27%20by%20Lyna%20Zerrouki_0.png?itok=Lm3LZa0H"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 811,
+    "edition": 7,
+    "title": "小物を集める癖だけを別人格に引き継ぐ",
+    "group": "小道具・食べ物",
+    "principle": "前歯が目立つ姿、カラスを思わせる姿、都会的な姿を、実写とコマ撮りとCGで描き分ける。顔も材質も変わるたびに、同じ収集癖が本人の手掛かりになる。",
+    "near": 77,
+    "works": [
+      {
+        "title": "Trinkets",
+        "artist": "Ashnikko",
+        "year": 2025,
+        "directors": [
+          "Léa Esmaili"
+        ],
+        "video": "https://www.youtube.com/watch?v=NXxpVWgXc_M",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2025/08/19/ashnikko-trinkets-l%C3%A9a-esmaili/92232",
+        "colors": [
+          "#876b69",
+          "#b68e7b",
+          "#93a9a3",
+          "#afb2a5",
+          "#beb9c1"
+        ],
+        "frames": [
+          {
+            "file": "811-0-0.webp",
+            "caption": "重なった人々の背後から何本もの腕が扇のように広がる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Blinkink_Lea%20Esmaili_Ashnikko_Trinkets_Still_6.png?itok=DPCX3b0N"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 812,
+    "edition": 7,
+    "title": "燃える地球をバスケットボールに見立てる",
+    "group": "小道具・食べ物",
+    "principle": "未来都市で車を競わせる人物が、地球を手で扱える火の玉としてプレーする。強さの尺度を、街での速度から惑星を扱う手つきへ飛躍させる。",
+    "near": 270,
+    "works": [
+      {
+        "title": "Catch Me If You Can",
+        "artist": "KSI",
+        "year": 2025,
+        "directors": [
+          "Troy Roscoe"
+        ],
+        "video": "https://www.youtube.com/watch?v=buI1rW3mwjE",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2025/06/04/ksi-catch-me-if-you-can-troy-roscoe/91286",
+        "colors": [
+          "#2a1a15",
+          "#463f36",
+          "#5d675c",
+          "#959279",
+          "#dcd9b5"
+        ],
+        "frames": [
+          {
+            "file": "812-0-0.webp",
+            "caption": "ビル街を背に、車輪の光る赤い車の上に男が座る。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/webform/Screenshot%202025-05-30%20at%2017.22.16.jpg?itok=bPLKbOGg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 813,
+    "edition": 7,
+    "title": "切り抜いた白黒に緋色を小刻みに差す",
+    "group": "時間・編集",
+    "principle": "スタジオの白黒の映像に、切り抜きの効果と緋色の短い差し色を置く。語りの途中で何度も視線を止めるために一色を使う。",
+    "near": 80,
+    "works": [
+      {
+        "title": "Cold",
+        "artist": "Nemzzz",
+        "year": 2025,
+        "directors": [
+          "DON Prod"
+        ],
+        "video": "https://www.youtube.com/watch?v=tZY-jG_HThM",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは緋色の配分と切り抜きによる演出を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2025/02/20/nemzzz-cold-don-prod/90142",
+        "colors": [
+          "#191919",
+          "#252424",
+          "#3c3434",
+          "#695a5b",
+          "#a3a3a3"
+        ],
+        "frames": [
+          {
+            "file": "813-0-0.webp",
+            "caption": "赤い帽子だけが色づき、顔と革の椅子は白黒に沈む。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Nemzzz%20%27Cold%27%20by%20DONPROD.png?itok=DpDqaN0I"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 814,
+    "edition": 7,
+    "title": "遠征先の東京をロンドンの街の上に走らせる",
+    "group": "路上・土地",
+    "principle": "東京での公演を手掛かりに、ロンドンの実写へアニメのネオンやバイクの疾走を重ねる。訪れた街の記憶で、ホームの街の未来を描く。",
+    "near": 275,
+    "works": [
+      {
+        "title": "Wagashi",
+        "artist": "BXKS",
+        "year": 2024,
+        "directors": [
+          "Lauzza"
+        ],
+        "video": "https://www.youtube.com/watch?v=g8uZJa41VzM",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは実写とアニメを一続きに見せる演出を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2024/12/02/bxks-wagashi-lauzza/89242",
+        "colors": [
+          "#091c17",
+          "#1b3d35",
+          "#3b6657",
+          "#6daf74",
+          "#c1edb6"
+        ],
+        "frames": [
+          {
+            "file": "814-0-0.webp",
+            "caption": "ヘルメット姿の背後から緑の光線が放射状に伸びる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/BXKS%20%27Wagashi%27%20by%20Lauzza2.png?itok=6xywduc7"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 815,
+    "edition": 7,
+    "title": "一組の追っ手から逃げる間に六か国を渡る",
+    "group": "乗り物・移動",
+    "principle": "ワシントンからソウルまで、三大陸にまたがる移動を二人の追跡者との駆け引きで縫う。国が変わるたびに、観光する間もなく次の危機が迫る。",
+    "near": 225,
+    "works": [
+      {
+        "title": "Run It",
+        "artist": "clipping.",
+        "year": 2024,
+        "directors": [
+          "Lawrence Klein"
+        ],
+        "video": "https://www.youtube.com/watch?v=20OY9Clvhw4",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは編集出身の監督が組み立てた追跡劇の緊張感を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2024/11/26/clipping-run-it-lawrence-klein/88267",
+        "colors": [
+          "#252525",
+          "#504435",
+          "#72644e",
+          "#8d856c",
+          "#c1bfa0"
+        ],
+        "frames": [
+          {
+            "file": "815-0-0.webp",
+            "caption": "落書きのある路地で三人が手元に目を落とす。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/clipping.%20%27Run%20It%27%20by%20Lawrence%20Klein.png?itok=9014vk49"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 816,
+    "edition": 7,
+    "title": "二人をゲームの最優秀選手に配役する",
+    "group": "鏡・窓・画面",
+    "principle": "グリーンバックで撮った二人を2000年代のバスケットボールゲームに送り込む。競技の最高評価をすでに得たスターとして、当時のゲーム画面ごと人物を飾る。",
+    "near": 311,
+    "works": [
+      {
+        "title": "MVP",
+        "artist": "Fimiguerrero ft YT",
+        "year": 2024,
+        "directors": [
+          "Lauzza"
+        ],
+        "video": "https://www.youtube.com/watch?v=OBR1Bpvrzvo",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2024/10/18/fimiguerrero-ft-yt-mvp-lauzza/88559",
+        "colors": [
+          "#151516",
+          "#2d2b2d",
+          "#45464e",
+          "#786e6a",
+          "#afa9a6"
+        ],
+        "frames": [
+          {
+            "file": "816-0-0.webp",
+            "caption": "胸に背番号のある選手がコートで両腕を広げる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Fimiguerrero%20ft%20YT%20%27MVP%27%20by%20Lauzza3.png?itok=1w9Hi5Ta"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 817,
+    "edition": 7,
+    "title": "新聞に自分の新譜を忍ばせて近所を一周する",
+    "group": "小道具・食べ物",
+    "principle": "配達員に扮した本人が、地元紙と一緒に自分のCDを配る。初期の交流サイトに倣った派手な映像で、家々を訪ねる手製の宣伝活動を包む。",
+    "near": 171,
+    "works": [
+      {
+        "title": "Why's This Dealer?",
+        "artist": "Niko B",
+        "year": 2024,
+        "directors": [
+          "Lauzza"
+        ],
+        "video": "https://www.youtube.com/watch?v=SerTJpflwMM",
+        "videoLabel": "映像",
+        "basis": "メディア選出",
+        "proof": "Promonews「Pick of the Day」選出。",
+        "proofLink": "https://www.promonews.tv/videos/2024/10/11/niko-b-whys-dealer-lauzza/88508",
+        "colors": [
+          "#2d2d29",
+          "#8e383c",
+          "#75796e",
+          "#928886",
+          "#adaea5"
+        ],
+        "frames": [
+          {
+            "file": "817-0-0.webp",
+            "caption": "赤いシャツの男性の背後で色の線が車まで延びる。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Niko%20B%20%27Why%27s%20This%20Dealer%3F%27%20by%20LAUZZA2.png?itok=jyD72t2d"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 818,
+    "edition": 7,
+    "title": "車の旋回をいったん休め、警察の登場を待つ",
+    "group": "乗り物・移動",
+    "principle": "夜の走行会でタイヤを滑らせる勢いを緩め、集まった人のくつろぎや照明の色を見せる。そこへ二人の警官が乗りつけ、見せ場を喜劇へ傾ける。",
+    "near": 195,
+    "works": [
+      {
+        "title": "Tea Over Henny",
+        "artist": "Sainté",
+        "year": 2024,
+        "directors": [
+          "ABOVEGROUND"
+        ],
+        "video": "https://www.youtube.com/watch?v=PtIYXLHuUVk",
+        "videoLabel": "映像",
+        "basis": "専門誌の個別評",
+        "proof": "Promonewsは車の曲技とゆったりした時間の配分を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2024/02/02/saint%C3%A9-tea-over-henny-aboveground/84967",
+        "colors": [
+          "#0e1311",
+          "#391a10",
+          "#1b331d",
+          "#594023",
+          "#70633e"
+        ],
+        "frames": [
+          {
+            "file": "818-0-0.webp",
+            "caption": "暗い緑の背景からフード姿の顔に赤い光が差す。",
+            "source": "https://admin.promonews.tv/sites/default/files/styles/bmvd_content_page/public/Sainte%20%27Tea%20Over%20Henny%27%20by%20AboveGround.png?itok=9Z3zHKh7"
+          }
+        ]
+      }
+    ]
   }
 ];
 

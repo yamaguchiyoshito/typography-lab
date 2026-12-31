@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>HIP HOP TIMELINE 1973–2026 ｜ Art Direction Library</title>
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="1973年のブロンクスから2026年まで、ヒップホップの歴史を地域で枝分かれする年表でたどる。797作品のMVと42の節目を、監督、地域、年代で探せます。"
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="timeline.css?v=7" />
+    <script defer src="collection.js?v=7"></script>
+    <script defer src="timeline-data.js?v=7"></script>
+    <script defer src="timeline.js?v=7"></script>
+  </head>
+  <body>
+    <header>
+      <div class="top">
+        <a class="brand" href="./index.html" aria-label="Art Direction Libraryに戻る"
+          ><svg width="31" height="23" viewBox="0 0 31 23" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M0 4H30M5 4C15 4 11 12 19 12H30M5 4C15 4 11 20 19 20H30" />
+            <path d="M27 1V7M27 9V15M27 17V23" stroke-width="5" /></svg
+          ><b>← ART DIRECTION LIBRARY</b></a
+        ><button id="explain">収録範囲・出典 <span>ⓘ</span></button>
+      </div>
+      <div class="mast">
+        <h1>HIP HOP <span>TIMELINE</span></h1>
+        <div class="period">1973 <i></i> 2026</div>
+        <nav aria-label="表示方法">
+          <button data-mode="tree" aria-pressed="true">地域ツリー</button
+          ><button data-mode="history">年表</button><button data-mode="wall">作品一覧</button
+          ><button data-mode="stars">★ <span id="num">0</span></button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <noscript>タイムラインを見るにはJavaScriptを有効にしてください。</noscript>
+      <section id="filters">
+        <label class="search"
+          ><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+            <circle cx="10" cy="10" r="7" />
+            <path d="M15 15L22 22" /></svg
+          ><input id="q" type="search" aria-label="検索" placeholder="作品・アーティスト・監督・都市・番号"
+        /></label>
+        <select id="collection" aria-label="収録範囲">
+          <option value="">全797作品</option>
+          <option value="new">追加 500作品</option>
+          <option value="old">既存 297作品</option>
+        </select>
+        <select id="region" aria-label="地域">
+          <option value="">全地域</option>
+        </select>
+        <select id="decade" aria-label="年代">
+          <option value="">全年代</option>
+        </select>
+        <button id="more" aria-expanded="false">詳細条件 ＋</button><button id="clear">リセット</button>
+        <div id="extra" hidden>
+          <select id="subject" aria-label="追加分の切り口">
+            <option value="">追加分の切り口</option>
+          </select>
+          <select id="proof" aria-label="追加分の評価">
+            <option value="">追加分の評価</option>
+          </select>
+          <select id="span5" aria-label="追加分の番号">
+            <option value="">追加分の番号</option>
+          </select>
+          <span>この3条件は追加500作品が対象です。</span>
+        </div>
+      </section>
+      <section id="map">
+        <div class="maphead">
+          <div class="key">
+            <span class="symbol">◆</span> 歴史 <b id="hc"></b><span class="symbol">●</span> MV <b id="mc"></b
+            ><small>丸の数字は同じ年・地域の作品数</small>
+          </div>
+          <div class="zoom">
+            <button data-z="0">全景</button><button data-z="1">拡大</button><button data-z="2">1作ずつ</button
+            ><select id="jump" aria-label="年代に移動">
+              <option value="">移動</option>
+            </select>
+          </div>
+        </div>
+        <div class="quick">
+          <span class="arr">年代へ移動 →</span><button data-to="1973">1973</button
+          ><button data-to="1984">1984</button><button data-to="1990">1990</button
+          ><button data-to="2000">2000</button><button data-to="2010">2010</button
+          ><button data-to="2020">2020</button><button data-to="2026">2026</button>
+        </div>
+        <div id="viewport" tabindex="0" aria-label="左から右に進む地域別の年表。左右にスクロールできます。">
+          <div id="stage"></div>
+        </div>
+        <div class="mapfoot">
+          <span id="hint">地域名で絞り込み、◆で歴史、画像と丸でMVを開きます。</span
+          ><button id="roll">年代を送る →</button>
+        </div>
+      </section>
+      <section id="out">
+        <div class="outhead">
+          <h2 id="heading"></h2>
+          <div class="outtools">
+            <select id="sort" aria-label="並べ替え">
+              <option value="chrono">古い順</option>
+              <option value="latest">新しい順</option>
+              <option value="num">方向番号順</option>
+              <option value="makers">監督名順</option></select
+            ><button id="export">CSV ↓</button><button id="data">JSON ↓</button>
+          </div>
+        </div>
+        <p id="empty" hidden></p>
+        <div id="grid"></div>
+      </section>
+    </main>
+    <footer>
+      <span>ART DIRECTION LIBRARY　/　1973 — 2026</span
+      ><span>2026.12.31　/　画像は各作品・各掲載元に帰属</span
+      ><a href="./index.html">← Art Direction Library に戻る</a>
+    </footer>
+    <button id="up" hidden aria-label="ページの先頭へ">↑</button>
+    <div id="tip" role="tooltip" hidden></div>
+    <dialog id="panel">
+      <div class="dbar">
+        <b id="dt"></b><span id="pages"></span><button id="prev" aria-label="前へ">←</button
+        ><button id="next" aria-label="次へ">→</button><button id="close" aria-label="閉じる">✕</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <template id="about"
+      ><div class="article text">
+        <h2>地域と映像を同じ時間軸で読む</h2>
+        <p>
+          左端は1973年のブロンクスです。一本の線から各地域へ枝を伸ばし、歴史の節目を◆、収録作品を丸と画像で配置しました。年は等間隔です。「1作ずつ」で全作品が個別の画像に展開します。
+        </p>
+        <h3>枝の起点と地域</h3>
+        <p>
+          各地域の最初の印が、その地域について本図で取り上げた最初の年です。線は地域を整理するためのものです。各地での誕生年や直接の伝播経路は表していません。ジャマイカのサウンドシステムなど、1973年以前にも複数の源流があります。
+        </p>
+        <p>
+          原則として主役が活動を築いたシーンに1作品1地域で置きました。出生地、ロケ地、監督の国籍とは異なる場合があります。NY・NJはニューヨーク州とニュージャージー州。米北東部ほかにはフィラデルフィアやワシントンD.C.周辺も含めます。ロンドンは英国から、日本はアジアから分けています。複数拠点には都市をまたぐグループや全米規模の出来事を置いています。都市の併記は主な関連地で、地域の選択は編集上の判断です。
+        </p>
+        <h3>収録した映像</h3>
+        <p>
+          第1〜6集の71〜318は248方向・297作品。319〜818は第7集で追加した500方向・500作品です。番号は演出の識別子で、制作順ではありません。複数の作品がある方向は枝番号で区別しています。MVは収録資料の公開年を優先し、一部は記事掲載年を使用。画像は作品を識別するための掲載スチルや動画サムネイルで、解説にある瞬間とは異なる場合があります。
+        </p>
+        <p>
+          ヒップホップのMV監督、ラッパーの共作や関連する短編・ライブ映像も含みます。英国の専門誌と映像賞を多く参照しており、地域ごとの点数は本調査の収録数です。世界の制作数や影響力の順位は読み取れません。
+        </p>
+        <h3>追加分の読み方</h3>
+        <p>
+          演出名は作品の中で起こることに付けた名前です。一般化したジャンル名や技術名を避けて、場所・人物・時間の組み合わせを抽出しました。第1〜6集と似たモチーフは比較先のカードと見比べてください。
+        </p>
+        <p>
+          採用の根拠は掲載した資料に従い、受賞・賞の候補・メディア選出・専門誌の個別評の順に1区分を表示。UKMVAはUK
+          Music Video
+          Awards。Promonewsの編集部推薦と個別の評、Complexの選出は別に扱います。受賞対象が撮影、美術等の特定部門に限られる場合は詳細に記しています。
+        </p>
+        <h3>使い方と出典</h3>
+        <p>
+          年代・地域・出演者・監督で検索できます。作品の詳細からライブラリの同じ作品を直接開けます。監督名を選ぶと、同じ監督の作品を地域をまたいで追えます。★はこのブラウザ内の選択です。CSVとJSONは表示中の作品情報・出典URLを保存します。画像は書き出しません。
+        </p>
+        <p>
+          図版は調査・比較のために縮小して収録しました。作品ごとに画像出典・映像または別資料・評価の出典を、年表の各項目には歴史資料を添えました。外部の再生には通信が必要で、公開停止や地域制限のある場合があります。作品には暴力描写や強い言葉、点滅を含むものがあります。自動再生は行いません。
+        </p>
+      </div></template
+    >
+  </body>
+</html>

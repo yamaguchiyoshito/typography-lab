@@ -23,6 +23,12 @@ header {border-bottom:1px solid #34362f}
 .brand {gap:13px;text-decoration:none;font:bold 21px/1.1 Arial,sans-serif;letter-spacing:-.04em}
 header nav {gap:26px;font-size:13px;color:#dddeda}
 header nav a {text-decoration:none}
+.timeline {display:flex;align-items:center;gap:0;color:var(--accent);font-weight:700;white-space:nowrap}
+.timeline svg {margin-right:8px}
+.timeline span {margin-right:.35em}
+.timeline:hover {text-decoration:underline}
+.chronology {font-weight:600}
+.availability {font-size:13px;color:var(--muted);margin-bottom:14px}
 header nav a:hover,header nav button:hover {color:var(--accent)}
 .home {border-left:1px solid #54564f;padding-left:26px}
 .home span {margin-left:4px}
@@ -31,6 +37,7 @@ header nav a:hover,header nav button:hover {color:var(--accent)}
 #cover {position:absolute;inset:0 max(calc(-1 * var(--edge)),-72px) 0 33%;z-index:-1}
 #cover img,#cover::after {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%}
 #cover img[data-id="86"] {object-position:50% 9%}
+#cover img[data-id="325"] {object-position:50% 34%}
 #cover::after {content:'';background:linear-gradient(90deg,var(--film),transparent 42%),linear-gradient(0deg,#080a09c7,transparent 35%)}
 .intro {padding:36px 0;color:white}
 .micro,.stats,.category,.artist,#photo-credit,.steps span,.date {font-size:13px;font-weight:600;line-height:1.5}
@@ -177,6 +184,7 @@ dialog form button {width:44px;height:44px;font:32px/1 Arial,sans-serif}
 .viewer-bar {gap:12px}
 #viewer form button:hover {color:var(--accent)}
 #comparison {width:min(1400px,96vw);background:var(--film);color:var(--paper);padding:18px 24px}
+#comparison-note {white-space:pre-line}
 #comparison-title {font-size:19px;line-height:1.4}
 #comparison-images {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px;margin:16px 0}
 #comparison figure {margin:0}
@@ -288,8 +296,18 @@ dialog form button {width:44px;height:44px;font:32px/1 Arial,sans-serif}
   .intro h1 {font-size:10vw}
   #cover img[data-id="108"] {left:32%;width:68%;object-position:34% bottom}
   #cover img[data-id="86"] {left:32%;width:68%;object-position:42% top}
+  #cover img[data-id="325"] {left:34%;width:66%}
   #cover img[data-id="234"] {left:32%;width:68%;object-position:32% center}
-  #cover:has(img:is([data-id="86"],[data-id="108"],[data-id="234"]))::after {background:linear-gradient(90deg,var(--film) 32%,transparent 66%),linear-gradient(0deg,#0f100ee8,transparent 40%)}
+  #cover:has(img:is([data-id="86"],[data-id="108"],[data-id="234"],[data-id="325"]))::after {background:linear-gradient(90deg,var(--film) 32%,transparent 66%),linear-gradient(0deg,#0f100ee8,transparent 40%)}
+}
+@media(max-width:620px) {
+  .timeline span {display:none}
+  header nav {gap:16px}
+}
+@media(max-width:460px) {
+  .bar {flex-wrap:wrap;gap:0;padding:13px 0 10px}
+  .brand {width:100%}
+  header nav {margin-top:8px;width:100%;justify-content:space-between}
 }
 @media(max-width:580px) {
   .feature {display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;min-height:clamp(330px,89vw,422px)}
@@ -300,8 +318,8 @@ dialog form button {width:44px;height:44px;font:32px/1 Arial,sans-serif}
   .stats {margin:0;order:-1}
   #cover {top:0}
   #cover img {object-position:50% 57%}
-  #cover img:is([data-id="86"],[data-id="234"]) {top:auto;height:72%;object-position:50% top}
-  #cover:has(img:is([data-id="86"],[data-id="234"]))::after {background:linear-gradient(180deg,var(--film) 28%,transparent 38%,transparent 65%,#0f100efa)}
+  #cover img:is([data-id="86"],[data-id="234"],[data-id="325"]) {top:auto;height:72%;object-position:50% top}
+  #cover:has(img:is([data-id="86"],[data-id="234"],[data-id="325"]))::after {background:linear-gradient(180deg,var(--film) 28%,transparent 38%,transparent 65%,#0f100efa)}
   #cover::after {background:linear-gradient(180deg,#0f100eef 0%,#0f100e80 33%,transparent 54%,transparent 66%,#0f100ef0 100%)}
   #grid {grid-template-columns:1fr;gap:29px}
   .card h2 {font-size:20px;margin:3px 0}
@@ -314,7 +332,8 @@ dialog form button {width:44px;height:44px;font:32px/1 Arial,sans-serif}
   #groups {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 6px;min-width:100%}
   #groups button {padding:7px 6px;min-height:38px}
   #theme {width:100%;min-width:0;font-size:14px;grid-column:1/-1}
-  #groups button:last-of-type:not([hidden]) + #theme {grid-column:2/-1}
+  #groups:not(:has([data-edition="1"][hidden])) [data-edition="7"] {grid-column:span 2}
+  #groups:has([data-edition="1"][hidden]) #theme {grid-column:2/-1}
   .arrows {gap:7px}
   .arrows button {width:40px;height:40px}
   .slide {gap:8px}

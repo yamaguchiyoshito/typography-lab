@@ -16,9 +16,21 @@ const pairs = filmPairs.map(({ids,name,comment},i) => ({
   number:i+1, name, comment, directions:ids.map(id => byId.get(id))
 }));
 const pairById = new Map(pairs.flatMap(pair => pair.directions.map(d => [d.id,pair])));
+// Each new study points back to an earlier work. Keep that work’s own
+// comparison (or its original set of two or three films) intact.
+for (const d of filmDirections.filter(d => d.edition === 7)) {
+  const other = byId.get(d.near);
+  const pair = {
+    number:pairs.length + 1, name:d.title, directions:[d,other],
+    comment:d.id + '　' + d.principle + '\n' + other.id + '　' + other.works[0].look
+  };
+  pairs.push(pair);
+  pairById.set(d.id,pair);
+}
 const pairedDirectors = new Set(pairs.flatMap(p => p.directions.flatMap(d => d.works[0].directors)));
 // Keep the original shared links for the second edition.
 const editions = [
+  {id:7, range:'319-818'},
   {id:6, range:'219-318'},
   {id:5, range:'119-218'},
   {id:4, range:'107-118'},
@@ -47,12 +59,13 @@ const index = new Map();
 for (const d of filmDirections) {
   for (const w of d.works) {
     index.set(w, normalize([d.id, d.group, d.title, d.short, d.principle, d.ask, w.title,
-      w.artist, ...w.directors, w.crew, w.year, w.focus, w.look, w.note, w.proof,
+      w.artist, ...w.directors, w.basis, w.crew, w.year, w.focus, w.look, w.note, w.proof,
       ...w.frames.map(f => f.caption)].join(' ')));
   }
 }
 
 const features = [
+  [325,0],[324,0],[526,0],[799,0],[689,0],[454,0],[405,0],[596,0],[396,0],[402,0],
   [234,0],[294,0],[282,0],[311,0],[317,0],[303,0],[297,0],[281,0],[308,0],[318,0],
   [172,0],[132,0],[197,0],[198,0],[214,0],[176,0],[142,0],[165,0],
   [108,1],[114,1],[118,1],[110,0],[95,1],[99,0],[98,0],[103,1],
@@ -181,6 +194,8 @@ function setFilters(values) {
 function workPanel(d,w,i) {
   const sources = new Map();
   if (w.source && ![w.video,w.crewLink,w.noteLink,w.proofLink].includes(w.source)) sources.set(w.source,'制作資料');
+  if (w.backup) sources.set(w.backup,'別資料');
+  if (w.award) sources.set(w.award,'受賞・候補の記録');
   if (w.review) sources.set(w.review,'批評・解説');
   if (w.credit) sources.set(w.credit,'監督表記');
   const credits = w.directors.map(name =>
@@ -191,6 +206,7 @@ function workPanel(d,w,i) {
     </button>`).join('');
   const swatches = w.colors.map(c => `<span style="background:${c}" title="${c}"></span>`).join('');
   const videoLabel = w.videoLabel || (w.video.includes('vimeo.com/') ? '監督版MV' : '公式MV');
+  const timelineId = i ? d.id + '.' + (i+1) : d.id;
   return `<article class="work" id="work-${i+1}">
     <div>
       <div class="shots n${w.frames.length}">${pictures}</div>
@@ -201,11 +217,13 @@ function workPanel(d,w,i) {
       <h2><a href="#${d.id}/${i+1}">${esc(w.title)}</a></h2>
       <div class="credits">監督　${credits}</div>
       ${w.crew ? `<div class="credits crew">${link(w.crewLink,w.crew)}</div>` : ''}
-      <p class="observation">${esc(w.look)}</p>
+      <p class="observation">${esc(w.look || w.frames[0].caption)}</p>
       ${w.note ? `<p class="note">${link(w.noteLink,'制作の背景')}　${esc(w.note)}</p>` : ''}
-      <p class="proof">${esc(w.proof)} ${w.proofLink !== w.video ? link(w.proofLink,'出典') : ''}</p>
+      <p class="proof">${w.basis ? `<b>${esc(w.basis)}</b>　` : ''}${esc(w.proof)} ${w.proofLink !== w.video ? link(w.proofLink,'出典') : ''}</p>
+      ${w.backup ? '<p class="availability">元の映像の公開状態を確認できないため、別資料も掲載しています。</p>' : ''}
       <div class="links">${link(w.video,videoLabel,'mv')}
         ${[...sources].map(([url,label]) => link(url,label)).join('')}
+        <a class="chronology" href="./timeline.html#${timelineId}">年表で見る →</a>
         <span>図版　${w.frames.map((f,k) => link(f.source,k+1)).join('　')}</span>
       </div>
     </div>
@@ -214,7 +232,7 @@ function workPanel(d,w,i) {
 
 function relatedPanel(d) {
   const other = byId.get(d.near);
-  if (!other) return '';
+  if (!other || d.edition === 7) return '';
   return `<section class="related">
     <a href="#${other.id}"><img src="images/${other.works[0].frames[0].file}" alt="" loading="lazy">
       <span><small>関連する方向　 /　${other.id}</small>${esc(other.title)} →</span></a>
@@ -228,10 +246,13 @@ function readingPanel(d,pair) {
     <div><h2>見比べるところ</h2><p>${esc(d.compare)}</p></div>
   </section>`;
   const other = pair.directions.find(item => item !== d);
+  const reference = d.edition === 7;
+  const heading = reference ? other.works[0].artist + ' — ' + other.works[0].title : pair.name;
+  const note = reference ? other.works[0].look : pair.comment;
   return `<section class="reading paired">
     <a href="#${other.id}"><img src="images/${other.works[0].frames[0].file}" alt="" loading="lazy">
       <span><small>比較する方向　 /　${other.id}</small>${esc(other.title)} →</span></a>
-    <div><h2>${esc(pair.name)}</h2><p>${esc(pair.comment)}</p>
+    <div><h2>${esc(heading)}</h2><p>${esc(note)}</p>
       <button class="compare-link" aria-haspopup="dialog" aria-controls="comparison">2作品を並べて見る ↗</button></div>
   </section>`;
 }
@@ -277,7 +298,7 @@ function renderDetail(d, work) {
     <div class="works size-${d.works.length}">${d.works.map((w,i) => workPanel(d,w,i)).join('')}</div>
     ${readingPanel(d,pair)}
     ${relatedPanel(d)}
-    <p class="question">${esc(d.ask)}</p>
+    ${d.ask ? `<p class="question">${esc(d.ask)}</p>` : ''}
     <nav class="end"><a href="#${prev.id}">← ${prev.id}　${esc(prev.title)}</a>
     <a href="#${next.id}">${next.id}　${esc(next.title)} →</a></nav>
   </div>`;
