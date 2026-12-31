@@ -1339,7 +1339,7 @@ body:has(dialog[open]) {
   #filters #more { text-align: center; }
   #japanBar { font-size: 12px; }
   #japanBar > div { width: 100%; gap: 5px; }
-  #japanBar button { flex: 1; min-height: 32px; padding: 4px 0; }
+  #japanBar button { flex: 1; white-space: nowrap; min-height: 32px; padding: 4px 0; }
   #japanBar strong { font-size: 14px; }
 }
 @media (max-width: 600px) {

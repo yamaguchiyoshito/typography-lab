@@ -5,6 +5,9 @@
 const regs = { ...timelineRegions, ...japanAreas };
 const areaKeys = Object.keys(japanAreas);
 const inJapan = r => r === 'JP' || areaKeys.includes(r);
+const japanEditions = { jp: 'japan-100', jp2: 'japan-101-200' };
+const isJapanEdition = key => Object.hasOwn(japanEditions, key);
+const japanRoutePattern = /^#(japan(?:-101-200|-100)?)(?:-(JP[A-Z]))?$/;
 const branch = w => w.area || w.r;
 // Retain the original history links even when earlier events are inserted.
 const historyKeys = [...timelineMilestones, ...japanMilestones];
@@ -54,7 +57,7 @@ for (const film of japanFilms) {
     ...film,
     id: film.uid,
     r: 'JP',
-    set: 'jp',
+    set: Number(film.uid.slice(2)) <= 100 ? 'jp' : 'jp2',
     group: japanAreas[film.area][0],
     basis: '作品背景',
     image: 'images/jp/' + film.uid + '.webp'
@@ -138,7 +141,7 @@ const img = (w, more = '') =>
 const fav = (w) =>
   `<button class="fav" data-fav="${w.uid}" aria-label="選択に加える" aria-pressed="${stars.has(w.uid)}">${stars.has(w.uid) ? '★' : '☆'}</button>`;
 const filmname = (w) => w.artist + ' — ' + w.work;
-const note = (w) => (w.set === 'jp' ? '日本編' : w.set === 'old' ? '第1〜6集' : '第7集');
+const note = (w) => (isJapanEdition(w.set) ? '日本編' : w.set === 'old' ? '第1〜6集' : '第7集');
 const scene = w => inJapan(pick('#region')) && w.area ? reg(w.area) : reg(w.r);
 const tile = (w) =>
   `<article class="tile" style="--c:${col(w.r)}"><button data-open="${w.uid}"><div class="still">${img(w, 'loading="lazy" decoding="async"')}<span class="tag">${w.uid}</span></div><div class="caption">${w.year}　/　${esc(w.place)}　·　${note(w)}</div><h3>${esc(w.title)}</h3><p>${esc(filmname(w))}</p>${w.dir ? `<p class="by">監督　${esc(w.dir)}</p>` : ''}</button>${fav(w)}</article>`;
@@ -197,6 +200,7 @@ function draw() {
   early.dataset.to = early.textContent = japan ? '1983' : '1984';
   $('#japanAll').setAttribute('aria-pressed', r === 'JP' && !c);
   $('#japanOnly').setAttribute('aria-pressed', r === 'JP' && c === 'jp');
+  $('#japanNew').setAttribute('aria-pressed', r === 'JP' && c === 'jp2');
   const test = (w) =>
     director
       ? w.dir.split(' / ').some((d) => norm(d) === norm(director))
@@ -347,13 +351,14 @@ function renderMap() {
         ...items.filter(w => lane(w) === r).map(w => w.year)
       ),
       originX = x(first),
-      endX = x(start);
+      endX = x(start),
+      bendX = Math.min(originX + unit * 6, endX);
     labels += `<button data-r="${r}" class="rbtn" style="--c:${c};top:${y - 31}px" title="${reg(r)}　${count}作品">${regs[r][1]}<b>${count}</b></button>`;
     lanes += `<div class="lane" data-line="${r}" style="--c:${c};top:${off}px;height:${h}px"></div>`;
     let begin =
       one || index === 0
         ? 'M' + (one ? endX : originX) + ' ' + y
-        : `M${originX} ${startY} C${originX + unit * 6} ${startY} ${originX + unit * 0.75} ${y} ${Math.min(endX, x(first + 10))} ${y} H${endX}`;
+        : `M${originX} ${startY} C${bendX} ${startY} ${originX + unit * 0.75} ${y} ${Math.min(endX, x(first + 10))} ${y} H${endX}`;
     paths += `<path data-track="${r}" d="${begin} H${x(2026) + (film ? 62 : 17)}" stroke="${c}" opacity="${count || has.length ? 0.64 : 0.14}" stroke-width="1.45"/>`;
     const busy = [],
       years = Array.from({ length: yearsWide + 1 }, (_, i) => i + first);
@@ -415,7 +420,7 @@ function renderMap() {
         continue;
       }
       let pos = right ? xx + 11 : xx - actual - 11;
-      if (japan && ww < 600 && e.year === 1983) continue;
+      if (japan && ww < 600 && e.year === 1983 && pick('#collection') === 'jp') continue;
       if (!one && pos < originX + unit * 5.3 && index > 0) continue;
       busy.push([pos - 5, pos + actual + 4]);
       things += `<button class="hlabel ${e.year === 1973 ? 'root' : ''}" ${a} style="--c:${c};${st(pos, y - 1)}">${full ? '<b>' + e.year + '</b>' : ''}${esc(label)}</button>`;
@@ -451,7 +456,7 @@ function showDialog(heading, txt, nav = false) {
 }
 function routeHash(s) {
   if (!s && inJapan(pick('#region'))) {
-    s = pick('#collection') === 'jp' ? 'japan-100' : 'japan';
+    s = japanEditions[pick('#collection')] || 'japan';
     if (areaKeys.includes(pick('#region'))) s += '-' + pick('#region');
   } else if (!s && pick('#collection') === 'new') s = '319-818';
   try {
@@ -513,7 +518,7 @@ function openMovie(w, sequence) {
     (w.live ? `<a class="library-link" href="${w.live}">ライブラリで見る →</a>` : '') +
     link(w.backup, '別資料') +
     link(w.video, w.backup ? '元の映像リンク' : '作品を見る') +
-    link(w.url, w.set === 'jp' ? '作品資料' : w.set === 'old' ? '評価出典' : w.url?.includes('complex.com') ? '選出記事' : '作品記事') +
+    link(w.url, isJapanEdition(w.set) ? '作品資料' : w.set === 'old' ? '評価出典' : w.url?.includes('complex.com') ? '選出記事' : '作品記事') +
     link(w.more, w.set === 'new' ? '受賞・候補の資料' : '関連資料') +
     link(w.imageSource, '画像出典');
   const related = items.filter((v) => v.id === w.id && v !== w);
@@ -589,23 +594,23 @@ function locateFilm(w) {
   moveTo(w.year);
   node.scrollIntoView({block: 'nearest', inline: 'nearest'});
 }
-function showJapan(onlyNew, area) {
+function showJapan(edition = '', area) {
   clearFilters();
   $('#region').value = areaKeys.includes(area) ? area : 'JP';
-  if (onlyNew) $('#collection').value = 'jp';
+  $('#collection').value = edition;
   zoom = 0;
   selectMode('tree');
   routeHash('');
   view.scrollTop = 0;
-  if (area) moveTo(visible[0]?.year || 1993);
-  else view.scrollLeft = Math.max(0, layout.x(1990) - layout.left - 21);
+  if (area && visible.length) moveTo(Math.min(...visible.map(w => w.year)));
+  else view.scrollLeft = edition === 'jp' ? Math.max(0, layout.x(1990) - layout.left - 21) : 0;
 }
 function applyRoute() {
   const hash = location.hash.slice(1);
   // Accept both the shared timeline key (#71.2) and library key (#71/2).
   const uid = hash.toUpperCase().replace(/\/1$/, '').replace('/', '.');
   if (get(uid)) {
-    if (get(uid).set === 'jp' && (!inJapan(pick('#region')) || !visible.includes(get(uid)))) {
+    if (isJapanEdition(get(uid).set) && (!inJapan(pick('#region')) || !visible.includes(get(uid)))) {
       clearFilters();
       $('#region').value = 'JP';
       selectMode('tree');
@@ -619,9 +624,10 @@ function applyRoute() {
     return;
   }
   if (dlg.open) dlg.close();
-  const japanRoute = /^japan(-100)?(?:-(JP[A-Z]))?$/.exec(hash);
+  const japanRoute = japanRoutePattern.exec(location.hash);
   if (japanRoute) {
-    showJapan(!!japanRoute[1], japanRoute[2]);
+    const edition = Object.keys(japanEditions).find(key => japanEditions[key] === japanRoute[1]);
+    showJapan(edition, japanRoute[2]);
     return;
   }
   if (hash === '319-818') {
@@ -781,11 +787,14 @@ document.addEventListener('click', (e) => {
       extra($('#extra').hidden);
       break;
     case 'jpGo':
+    case 'japanNew':
+      showJapan('jp2');
+      break;
     case 'japanOnly':
-      showJapan(true);
+      showJapan('jp');
       break;
     case 'japanAll':
-      showJapan(false);
+      showJapan();
       break;
     case 'world':
       clearFilters();
@@ -845,8 +854,8 @@ for (const t of $$('#filters select,#sort'))
     if (t.id === 'collection' && t.value !== 'new')
       for (const k of ['#subject', '#proof', '#span5']) $(k).value = '';
     if (['subject', 'proof', 'span5'].includes(t.id) && t.value) $('#collection').value = 'new';
-    if (t.id === 'collection' && t.value === 'jp') $('#region').value = 'JP';
-    if (t.id === 'region' && !inJapan(t.value) && pick('#collection') === 'jp') $('#collection').value = '';
+    if (t.id === 'collection' && isJapanEdition(t.value)) $('#region').value = 'JP';
+    if (t.id === 'region' && !inJapan(t.value) && isJapanEdition(pick('#collection'))) $('#collection').value = '';
     if (inJapan(pick('#region')) && pick('#decade') === '1970') $('#decade').value = '';
     if (t.id === 'collection' || t.id === 'region') routeHash('');
     draw();
@@ -906,7 +915,7 @@ window.addEventListener('resize', () => {
   }, 180);
 });
 window.addEventListener('hashchange', applyRoute);
-if (location.hash === '#319-818' || /^#japan(-100)?(?:-JP[A-Z])?$/.test(location.hash)) applyRoute();
+if (location.hash === '#319-818' || japanRoutePattern.test(location.hash)) applyRoute();
 else {
   draw();
   applyRoute();

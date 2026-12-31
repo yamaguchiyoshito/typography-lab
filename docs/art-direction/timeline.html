@@ -8,14 +8,14 @@
     <meta name="referrer" content="no-referrer" />
     <meta
       name="description"
-      content="1973年のブロンクスから2026年まで、ヒップホップの歴史を地域で枝分かれする年表でたどる。897作品と46の節目を、監督、地域、年代で探せます。"
+      content="1973年のブロンクスから2026年まで、ヒップホップの歴史を地域で枝分かれする年表でたどる。997作品と46の節目を、監督、地域、年代で探せます。"
     />
     <link rel="icon" href="mark.svg" />
-    <link rel="stylesheet" href="timeline.css?v=8" />
+    <link rel="stylesheet" href="timeline.css?v=9" />
     <script defer src="collection.js?v=7"></script>
     <script defer src="timeline-data.js?v=7"></script>
-    <script defer src="timeline-japan.js?v=8"></script>
-    <script defer src="timeline.js?v=8"></script>
+    <script defer src="timeline-japan.js?v=9"></script>
+    <script defer src="timeline.js?v=9"></script>
   </head>
   <body>
     <header>
@@ -47,8 +47,9 @@
           ><input id="q" type="search" aria-label="検索" placeholder="作品・アーティスト・監督・都市・番号"
         /></label>
         <select id="collection" aria-label="収録範囲">
-          <option value="">全897作品</option>
-          <option value="jp">日本編 100</option>
+          <option value="">全997作品</option>
+          <option value="jp2">日本・新着</option>
+          <option value="jp">日本・初回</option>
           <option value="new">第7集 500</option>
           <option value="old">第1〜6集 297</option>
         </select>
@@ -76,9 +77,10 @@
       <div id="japanBar" hidden>
         <strong>日本のヒップホップ</strong>
         <div role="group" aria-label="日本編の表示範囲">
-          <button id="japanAll">国内全115本</button>
-          <button id="japanOnly">新着100本</button>
-          <button id="world">世界に戻る ↗</button>
+          <button id="japanAll">全215本</button>
+          <button id="japanNew">新着100本</button>
+          <button id="japanOnly">初回100本</button>
+          <button id="world">世界へ ↗</button>
         </div>
       </div>
       <section id="map">
@@ -153,7 +155,7 @@
         </p>
         <h3>収録した映像</h3>
         <p>
-          日本編のJP001〜JP100はタイムラインに追加した100本です。作品の発表当時の資料を優先し、古いMVで公開年を特定できない場合は楽曲の初出年に置きました。再掲載された年とは異なる場合があります。確認できた監督だけを表示します。
+          日本編はライブラリと共通の15本、初回の100本（JP001〜JP100）、新着100本（JP101〜JP200）の計215本です。作品の発表当時の資料を優先し、古いMVで公開年を特定できない場合は楽曲の初出年に置きました。再掲載された年とは異なる場合があります。確認できた監督だけを表示します。
         </p>
         <p>
           国内の枝は主な活動地や出身地をもとに整理しています。「全国・広域」には複数の地域にまたがる共作や全国的な出来事をまとめました。「関東ほか」は東京都を除く関東です。地域名を選ぶと、その地域に絞り込めます。
