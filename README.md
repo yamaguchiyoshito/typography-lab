@@ -7,7 +7,7 @@
 - 技法索引: https://yamaguchiyoshito.github.io/typography-lab/catalog.html — 別タブで全技法を全幅の実描画サムネイル・件数付きカテゴリ選択・横断タグ・キーワード・並び順で検索し、番号指定で実験室へ移動。
 - URL共有: 実験室の「URL コピー」（全画面時は下部リンクアイコン）で現在の技法・文字・2パラメータ・配色・書体・サイズ・太さ・速度・乱数シード・変換先・再生状態・時刻を共有。操作直後はアドレスバーも更新（ページ再読み込みなし）。
 - 組合せギャラリー: https://yamaguchiyoshito.github.io/typography-lab/explore.html — 文字列と配色を直接変更して実描画を見比べる（初期文字列：認識のかたち、1〜8列の列数選択）。全61配色を文字色・背景色の見本から選択。カテゴリ、無限スクロール、シャッフルで全1380技法を探索。選択内容をURLフラグメントで実験室へ引き継ぐ。
-- 書体: 37種類の端末フォントプリセット（書体の実体が未導入の場合は代替表示）と、同梱の欧文書体 [UnifrakturMaguntia](docs/assets/fonts/UnifrakturMaguntia-OFL.txt) で計38種類。TTF/OTF/WOFF/WOFF2の任意ファイルを端末内で一時追加可能。
+- 書体は標準35項目。端末の32プリセットと同梱の [UnifrakturMaguntia](docs/assets/fonts/UnifrakturMaguntia-OFL.txt)、[Dela Gothic One](docs/assets/fonts/DelaGothicOne-OFL.txt)、[Alfa Slab One](docs/assets/fonts/AlfaSlabOne-OFL.txt)。端末にない書体は代替表示。TTF/OTF/WOFF/WOFF2ファイルを端末内で一時追加できる。
 - 配色: 61種類の文字色・背景色プリセット、任意色、ランダム配色、反転。技法固有の色彩は保持。
 - 全画面: キャンバス右上のアイコンで切替。全画面時は下部に前・次・フォント送り・ランダム・再生/一時停止・再実行・終了のアイコンを表示し、約1.6秒後に消え、マウス移動・タップ・キー操作で再表示（Escで終了）。全画面中は左右矢印キーで技法送り、Fキーでフォント順送り（末尾から先頭に循環。操作アイコンが消えている場合はそのまま維持。選択したフォント名だけ約1.4秒表示してフェードアウト）。
 - PNG: プレビューを現在の状態で保存
@@ -117,7 +117,7 @@ https://yamaguchiyoshito.github.io/typography-lab/composition.html
 - 720×450描画、12fpsの固定時間刻み、2/4/6/8秒のループ。全体・各段で6種の時間写像、段別速度・オフセット、ベースパラメータ時間変調。履歴は段ごとのping-pongテクスチャに保存し、シーク時は先頭から再計算する。全体の時間写像は演算の局所時刻を変え、履歴の蓄積順序は常に固定刻みの順方向。ループ先頭で履歴をリセットする。
 - 8サンプルレシピ、JSON入出力、URLフラグメント共有、ブラウザ内お気に入り（最大40件）。レシピ内の技法IDは内部0始まり。文字やレシピを外部送信しない。
 - PNGは選択された中間結果または最終結果。GIFは最終合成結果を12fps、選択ループ長、360/480/720px長辺で出力し、キャンセル時も元のフレームに戻す。GIFの継ぎ目は履歴リセットで変化する場合がある。
-- WebGL2必須。マイク・ポインター入力はベースの既定状態、変換先文字は既定値、端末フォントプリセットのみ（追加フォントファイルは単一技法実験室で利用）。実際の描画速度はGPU性能と段数に依存。
+- WebGL2必須。マイク・ポインター入力はベースの既定状態、変換先文字は既定値、標準35項目のみ（追加フォントファイルは単一技法実験室で利用）。実際の描画速度はGPU性能と段数に依存。
 
 検証: `npm run test:composition`。
 
@@ -293,7 +293,7 @@ https://yamaguchiyoshito.github.io/typography-lab/composition-gallery.html
 
 LabとTheaterの **Art Direction** は、作品の美的方向性を選ぶ上位の生成軸。単なる技法の寄せ集めではなく、候補を制約付きで組み合わせる。自由（従来どおり）、指定（同じ方向性で変奏）、ランダム（作品ごとに方向性を変更）から選択できる。Labでは変奏ボタン・全画面ランダム送り、Theaterでは変奏ボタン・通常の作品送りに対応。指定時の初回適用は全対象軸を生成し、その後は選択されたランダム対象だけを変える。方向性自体をランダムにする場合は全対象軸を生成する。人物・媒体は元の設定または個別のランダム設定に従う。
 
-[22方向・136点の参考画像を開く](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images)。従来の10方向には各10点、追加12方向には各3点を掲載。作品名・作家名・収蔵先・着眼点を入力すると、該当する作品を表示する。「全方向」から方向性を選ぶと、絞り込んだ状態のURLを共有できる。資料は造形上の比較のために選定しており、各作家を特定の様式に分類する意図はない。リンクと着眼点は `docs/js/art-references.js` で管理する。比較用の縮小図版は `docs/assets/references/{方向性ID}-{連番}.webp` に長辺360px以内で保存する。各図版から出典を開ける。各作品の権利は原作者・権利者に帰属する。
+[22方向・220点の参考画像を開く](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images)。22方向に各10点を掲載。作品名・作家名・収蔵先・着眼点を入力すると、該当する作品を表示する。「全方向」から方向性を選ぶと、絞り込んだ状態のURLを共有できる。資料は造形上の比較のために選定しており、各作家を特定の様式に分類する意図はない。リンクと着眼点は `docs/js/art-references.js` で管理する。比較用の縮小図版は `docs/assets/references/{方向性ID}-{連番}.webp` に長辺360px以内で保存する。各図版から出典を開ける。各作品の権利は原作者・権利者に帰属する。
 
 [デザイン規則](design/ART_DIRECTION.md) に沿い、22方向に固有の70構図を使用する。各カードの「構図を比較する」から同じ主題の作例を一覧できる。実験室の方向性パネルでは入力した主題をそのまま比較する。
 
@@ -322,9 +322,17 @@ LabとTheaterの **Art Direction** は、作品の美的方向性を選ぶ上位
 | Futurism | 1375–1377 | 遠ざかる音、放射する活字、音の軌道 |
 | Psychedelic | 1378–1380 | うねりの継ぎ目、双つの渦、くびれたアーチ |
 
-[追加12方向を比較する](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&direction=editions) · [参考作品36点を画像で見る](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images&direction=editions) · [設計と出典](design/ART_DIRECTION_CANDIDATES.md)
+[追加12方向を比較する](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&direction=editions) · [参考作品120点を画像で見る](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images&direction=editions) · [設計と出典](design/ART_DIRECTION_CANDIDATES.md)
 
 江戸文字は手元の書体で看板や札の字詰めと太さを再構成する。勘亭流の専用フォントは同梱していない。
+
+#### 書体の選択と互換性
+
+- [方向別の書体候補](design/ART_DIRECTION.md)を和文・欧文別に定義する。通常は主題に漢字か仮名があれば和文を優先。Blackletter は欧文を含む混植でも専用書体を使う。最初の選択では先頭の候補を使い、変奏時は書体変更が有効な場合だけ候補内で切り替える。
+- 和文の Pop Art・Brutalism・Constructivism は Dela Gothic One、欧文の Letterpress は Alfa Slab One を優先する。自由モードの無指定ランダムではこの2書体を使わない。手動選択・Fキー・Theater の明示的なローカル書体指定は引き続き使える。
+- メイリオ、Verdana、Copperplate、Brush Script、Comic Sans は標準メニューから除外した。旧URLの指定と保存レシピを復元するときは、その指定を一時的に読み込む。
+- 書体一覧は `docs/js/local-font-family.js`、割り当ては `docs/js/art-direction.js` で管理する。変更時は `npm run art:sync` と `node tests/font-directions.cjs` で検証する。
+- [Dela Gothic One](https://github.com/google/fonts/tree/main/ofl/delagothicone) は全グリフを保持したWOFF2、[Alfa Slab One](https://github.com/google/fonts/tree/main/ofl/alfaslabone) は配布版TTFを収録。ライセンスは各書体と同じディレクトリにある。
 
 旧版を含む方向性の一覧
 

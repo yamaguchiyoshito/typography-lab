@@ -1,6 +1,6 @@
 # Art Direction 追加12方向の設計と参考作品
 
-[追加12方向を比較する](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&direction=editions) · [参考作品36点を画像で見る](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images&direction=editions)
+[追加12方向を比較する](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&direction=editions) · [参考作品120点を画像で見る](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images&direction=editions)
 
 技法番号1345〜1380に各方向3構図を登録した。以下には発想の起点となる構図と操作の案を残す。全22方向の実装規則は[デザイン規則](ART_DIRECTION.md)を参照。
 
@@ -47,7 +47,7 @@
 
 ## 構図と参考作品
 
-各案に入力例を一組と、動かして違いを見るスライダーを二つ示す。リンクは作品画像を確認できる掲載元。作品単独のページに加え、展覧会や作家の紹介、印刷工房の作品ページも含む。注記は画面上で見比べる箇所を示す。
+各方向の10点のうち、最初の3点を以下に掲載した。各案に入力例を一組と、動かして違いを見るスライダーを二つ示す。リンクは作品画像を確認できる掲載元。作品単独のページに加え、展覧会や作家の紹介、印刷工房の作品ページも含む。注記は画面上で見比べる箇所を示す。
 
 ### 01　Wayfinding（交通サイン）
 

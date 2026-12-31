@@ -26,7 +26,7 @@ function applyShuffleSnapshot(state){
  setFormat(state.format);setArrangement(state.typography,state.layout);setBackground(state.background);setSilhouette(state.silhouette);
  if(state.ink!==ink()||state.bg!==bg())applyPalette(state.ink,state.bg);
  // Local fonts are permitted only while the corresponding file is still loaded.
- if([...$('font').options].some(o=>o.value===state.font))$('font').value=state.font;
+ if(ensureLegacyFont($('font'),state.font)||[...$('font').options].some(o=>o.value===state.font))$('font').value=state.font;
  if(state.weight!==undefined)$('weight').value=state.weight;if(state.size!==undefined)$('size').value=state.size;
  if(labArtMode!=='free'){labArtCurrent=state.artDirection??labArtCurrent;labArtSync();updateVals()}
  values[state.mode]=state.params.slice();seed=state.seed;
@@ -57,7 +57,7 @@ function stepFullTechnique(direction){
  const text=word();
  if(labArtMode==='free'&&shuffleTargets.has('layout'))next.layout=shuffleOther(recommendedLayoutIds.filter(id=>layoutApplicable(id,text)),current.layout);
  if(labArtMode==='free'&&shuffleTargets.has('typography'))next.typography=shuffleOther(recommendedTypographyIds.filter(id=>typographyApplicable(id,text,next.layout)),current.typography);
- if(labArtMode==='free'&&shuffleTargets.has('font'))next.font=shuffleOther([...new Set([...$('font').options].filter(o=>!o.disabled&&o.id!=='customFontOption').map(o=>o.value))],current.font);
+ if(labArtMode==='free'&&shuffleTargets.has('font'))next.font=shuffleOther([...new Set([...$('font').options].filter(o=>!o.disabled&&o.id!=='customFontOption'&&!directionOnlyFonts.has(o.value)).map(o=>o.value))],current.font);
  if(labArtMode==='free'&&shuffleTargets.has('palette'))[next.ink,next.bg]=shuffleOther([...new Set(paletteRows.map(([,fg,bg])=>fg+'|'+bg))],current.ink+'|'+current.bg).split('|');
  if(labArtMode==='free'&&shuffleTargets.has('background'))next.background={...current.background,id:shuffleOther(backgroundIds,current.background.id)};
  if(shuffleTargets.has('format'))next.format={...current.format,id:shuffleOther(formatIds,current.format.id)};

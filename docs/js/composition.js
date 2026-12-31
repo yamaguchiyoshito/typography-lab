@@ -23,6 +23,7 @@ for(const i of [0,1,8,16,18,24,26,32,40]){
 }
 optsTime(el('globalTime'));options(el('presets'),presets.map((p,i)=>[i,p.name]));
 function syncFields(){
+ ensureLegacyFont(el('font'),recipe.font);
  for(const [id,k] of [['recipeName','name'],['word','text'],['font','font'],['weight','weight'],['size','size'],['ink','ink'],['bg','bg'],['duration','duration'],['globalTime','time']])el(id).value=recipe[k];
  el('recipeTitle').textContent=recipe.name||'無題のレシピ';syncPalette();el('scrub').max=recipe.duration*FPS-1;el('previewLabel').textContent='加工後 · 合成結果';
 }

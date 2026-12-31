@@ -64,7 +64,7 @@ function randomize(s,axis,soft=false,curated=false){switch(axis){
  case 'params':s.a=soft?clamp(s.a+Math.round((Math.random()-.5)*18),0,100):Math.round(Math.random()*84+10);s.b=soft?clamp(s.b+Math.round((Math.random()-.5)*18),0,100):Math.round(Math.random()*84+10);if(!soft)s.seed=Math.floor(Math.random()*1000000);break;
 }}
 function musicTransform(s){return lyricsTransform(audioBgTransform(musicTimeTransform(musicArtworkTransform(s))))}
-function directionGenerate(s,chosen,rapid=true){return artMode==='free'?s:ArtDirection.generate(s,registry,artMode,{axes:chosen,fonts:theaterFontPool(),rapid:rapid&&settings.duration<=.75})}
+function directionGenerate(s,chosen,rapid=true){return artMode==='free'?s:ArtDirection.generate(s,registry,artMode,{axes:chosen,fonts:theaterFontPool(true),rapid:rapid&&settings.duration<=.75})}
 function generateRaw(from){const s={...from,text:$('word').value,subtitle:$('subtitle').value},selected=[...settings.axes],i=++sequence;
  if(settings.mode==='media'){if(settings.axes.has('format')){const ids=registry.formats.map(r=>r[0]);s.format=ids[(ids.indexOf(s.format)+1)%ids.length]}return artMode==='random'?directionGenerate(s,[]):s}
  if(settings.mode==='theme'&&i%4===0){for(const axis of selected){if(axis==='palette'){s.ink=anchor.ink;s.bg=anchor.bg}else if(axis==='params'){s.a=anchor.a;s.b=anchor.b;s.seed=anchor.seed}else if(axis==='background'){for(const k of ['background','bgStrength','bgScale','bgMotion'])s[k]=anchor[k]}else if(axis==='silhouette'||axis==='silLayout'){s.silhouette=anchor.silhouette;s.silLayout=anchor.silLayout}else s[axis]=anchor[axis]}return artMode==='random'?directionGenerate(s,[]):s}
@@ -92,7 +92,7 @@ function theaterUrl(state=current?.state??base){
  url.hash=p.toString();return lyricsPublicUrl(url.href);
 }
 function syncTheaterUrl(){if(!current)return;const url=theaterUrl();if(location.href!==url)try{window.history.replaceState(null,'',url)}catch{}}
-function syncState(){if(!current)return;const albumName=$('albumRandomName');if(albumName)albumName.textContent=albumBackgroundRows.find(r=>r[0]===current.state.background)?.[1]||'選択待ち';artControl?.sync(artMode,current.state.artDirection);$('edit').href=labUrl(current.state);$('favorite').setAttribute('aria-pressed',String(favorites.some(f=>identity(f)===identity(current.state))));$('prev').disabled=cursor<=0;$('next').disabled=false;if($('activeFont'))$('activeFont').textContent=localFontName(current.state.font)??registry?.fonts.find(r=>r[0]===current.state.font)?.[1]??current.state.font}
+function syncState(){if(!current)return;const albumName=$('albumRandomName');if(albumName)albumName.textContent=albumBackgroundRows.find(r=>r[0]===current.state.background)?.[1]||'選択待ち';artControl?.sync(artMode,current.state.artDirection);$('edit').href=labUrl(current.state);$('favorite').setAttribute('aria-pressed',String(favorites.some(f=>identity(f)===identity(current.state))));$('prev').disabled=cursor<=0;$('next').disabled=false;if($('activeFont'))$('activeFont').textContent=localFontName(current.state.font)??registry?.fonts.find(r=>r[0]===current.state.font)?.[1]??legacyFontLabels.get(current.state.font)??current.state.font}
 function identity(s){const copy={...s};delete copy.time;return JSON.stringify(copy)}
 function stepDuration(){const v=settings.timing==='random'?settings.duration*(.5+Math.random()):settings.duration;return Math.max(.2,v)*1000}
 function resetClock(){started=performance.now();hold=stepDuration();deadline=started+hold;lastMotion=started}
@@ -229,4 +229,4 @@ async function applyArtDirection(value){
  finally{artDirectionUpdating=false;artControl?.sync(artMode,current?.state.artDirection);syncTheaterUrl();prefetch()}
 }
 artControl=ArtDirection.mount($('theaterArtDirection'),artMode,applyArtDirection,applyArtDirection);
-window.addEventListener('hashchange',()=>location.reload());refreshUI();$('notice').classList.add('visible');setTimeout(()=>{if(!ready)notify('描画エンジンを準備できませんでした。ページを再読み込みしてください。',10000)},15000);renderer.src='./lab.html?thumbnail=1&theater=1&v=theaterEditions1';requestAnimationFrame(frame);
+window.addEventListener('hashchange',()=>location.reload());refreshUI();$('notice').classList.add('visible');setTimeout(()=>{if(!ready)notify('描画エンジンを準備できませんでした。ページを再読み込みしてください。',10000)},15000);renderer.src='./lab.html?thumbnail=1&theater=1&v=theaterFonts2';requestAnimationFrame(frame);

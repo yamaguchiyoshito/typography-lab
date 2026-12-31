@@ -2,10 +2,10 @@
 (()=>{
  const access=$('getLocalFonts'),status=$('fontAccessStatus'),list=$('localFontList'),picker=$('localFontPicker'),search=$('localFontSearch');
  const selections=new Set();let families=[],pool='standard',busy=false;
- const standard=()=>registry?.fonts.map(r=>r[0])??[];
- theaterFontPool=()=>{
+ theaterFontPool=(directed=false)=>{
+   const standard=(registry?.fonts??[]).map(r=>r[0]).filter(value=>directed||!directionOnlyFonts.has(value));
    const local=[...selections].map(localFontToken).filter(Boolean);
-   return pool==='standard'||!local.length?standard():pool==='local'?local:[...new Set([...standard(),...local])];
+   return pool==='standard'||!local.length?standard:pool==='local'?local:[...new Set([...standard,...local])];
  };
  function updatePool(){
    for(const button of document.querySelectorAll('[data-font-pool]'))button.setAttribute('aria-pressed',String(button.dataset.fontPool===pool));

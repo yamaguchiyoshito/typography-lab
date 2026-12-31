@@ -22,11 +22,17 @@ async function fromCatalog(page){
   if(params.get('artMode')==='blackletter')assert.match(params.get('font'),/UnifrakturMaguntia/);
  }
  await page.click('#showReferences');
- assert.equal(await page.locator('.ref-image').count(),36);
+ assert.equal(await page.locator('.ref-image').count(),120);
  await page.reload();
  await page.waitForSelector('.ref-direction');
- assert.equal(await page.locator('#resultCount').innerText(),'12方向・36点');
+ assert.equal(await page.locator('#resultCount').innerText(),'12方向・120点');
  assert.equal(await page.locator('#refDirection').inputValue(),'editions');
+ assert.deepEqual(await page.locator('.ref-direction').evaluateAll(els=>els.map(el=>el.querySelectorAll('.ref-image').length)),Array(12).fill(10));
+ await page.fill('#query','Pik Bou');
+ await page.waitForFunction(()=>document.querySelectorAll('.ref-image').length===1);
+ assert((await page.locator('.ref-image').getAttribute('src')).endsWith('concrete-poetry-7.webp'));
+ await page.fill('#query','');
+ await page.waitForFunction(()=>document.querySelectorAll('.ref-image').length===120);
  await page.click('[data-view=grid]');
  assert.equal(await page.locator('.art-card').count(),12);
  await page.fill('#query','ここではきものをぬぐ');

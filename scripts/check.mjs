@@ -11,7 +11,7 @@ const techniques=files.filter(f=>f.startsWith('js/techniques/'));
 assert.deepEqual([...techniques].sort(),readdirSync(resolve(docs,'js/techniques')).filter(f=>f.endsWith('.js')).map(f=>'js/techniques/'+f).sort());
 const catalog=readFileSync(resolve(docs,"catalog.html"),"utf8");
 const catalogFiles=[...catalog.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
-assert.deepEqual(catalogFiles,["js/registry.js",...techniques,"js/palettes.js","js/format-presets.js","js/layout-presets.js","js/background-expansion.js","js/music-backgrounds.js","js/background-presets.js","js/silhouette-assets.js","js/silhouette-presets.js","js/art-direction.js","js/art-references.js","js/catalog.js"],"Run npm run catalog:sync after adding techniques");
+assert.deepEqual(catalogFiles,["js/registry.js",...techniques,"js/palettes.js","js/format-presets.js","js/layout-presets.js","js/background-expansion.js","js/music-backgrounds.js","js/background-presets.js","js/silhouette-assets.js","js/silhouette-presets.js","js/local-font-family.js","js/art-direction.js","js/art-references.js","js/catalog.js"],"Run npm run catalog:sync after adding techniques");
 const explorer=readFileSync(resolve(docs,"explore.html"),"utf8");
 const explorerFiles=[...explorer.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
 assert.deepEqual(explorerFiles,["js/registry.js",...techniques,"js/palettes.js","js/format-presets.js","js/layout-presets.js","js/background-expansion.js","js/music-backgrounds.js","js/background-presets.js","js/silhouette-assets.js","js/silhouette-presets.js","js/explore.js"],"Run npm run catalog:sync after adding techniques");
@@ -30,12 +30,12 @@ console.log('Registry valid:',count,'techniques in',techniques.length,'files');
 
 const composition=readFileSync(resolve(docs,'composition.html'),'utf8');
 const compositionFiles=[...composition.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
-assert.deepEqual(compositionFiles,["js/registry.js",...techniques,"js/palettes.js","js/gif.js","js/art-direction.js","js/art-construct.js","js/art-optical.js","js/art-print-nature.js","js/art-letterforms.js","js/art-poster.js","js/art-poetry.js","js/art-painter.js","js/renderer.js","js/composition-engine.js","js/composition-recipes.js","js/composition-source.js","js/composition.js"]);
+assert.deepEqual(compositionFiles,["js/registry.js",...techniques,"js/palettes.js","js/gif.js","js/local-font-family.js","js/art-direction.js","js/art-construct.js","js/art-optical.js","js/art-print-nature.js","js/art-letterforms.js","js/art-poster.js","js/art-poetry.js","js/art-painter.js","js/renderer.js","js/composition-engine.js","js/composition-recipes.js","js/composition-source.js","js/composition.js"]);
 assert(files.includes('js/renderer.js'));assert(files.includes('js/layout-engine.js'));assert(files.includes('js/editorial-layouts.js'));assert(files.includes('js/editorial-typography.js'));assert(files.includes('js/advanced-typography.js'));assert(files.includes('js/layout-presets.js'));assert(files.indexOf('js/fullscreen-shuffle.js')>=0&&files.indexOf('js/fullscreen-shuffle.js')<files.indexOf('js/app.js'));
 // Classic scripts share a single global lexical scope in the browser.
 const gallery=readFileSync(resolve(docs,"composition-gallery.html"),"utf8");
 const galleryFiles=[...gallery.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
-assert.deepEqual(galleryFiles,["js/registry.js",...techniques,"js/palettes.js","js/art-direction.js","js/art-construct.js","js/art-optical.js","js/art-print-nature.js","js/art-letterforms.js","js/art-poster.js","js/art-poetry.js","js/art-painter.js","js/renderer.js","js/composition-engine.js","js/composition-recipes.js","js/composition-source.js","js/composition-gallery.js"]);
+assert.deepEqual(galleryFiles,["js/registry.js",...techniques,"js/palettes.js","js/local-font-family.js","js/art-direction.js","js/art-construct.js","js/art-optical.js","js/art-print-nature.js","js/art-letterforms.js","js/art-poster.js","js/art-poetry.js","js/art-painter.js","js/renderer.js","js/composition-engine.js","js/composition-recipes.js","js/composition-source.js","js/composition-gallery.js"]);
 for(const group of [files,catalogFiles,compositionFiles,galleryFiles])new vm.Script(group.map(f=>readFileSync(resolve(docs,f),'utf8')).join('\n;\n'));
 
 // Every public page shares the brand and borderless navigation. Home exposes only the core three destinations.

@@ -51,6 +51,7 @@ let gifExporting=false,gifCancelled=false;
 function initializeGifExport(){$('saveGif').onclick=()=>{if(gifExporting){gifCancelled=true;return}exportLoopGif()}}
 function gifHash(canvas,ctx){ctx.drawImage(canvas,0,0,ctx.canvas.width,ctx.canvas.height);const d=ctx.getImageData(0,0,ctx.canvas.width,ctx.canvas.height).data;let h=2166136261;for(let i=0;i<d.length;i+=4){h=Math.imul(h^d[i],16777619);h=Math.imul(h^d[i+1],16777619);h=Math.imul(h^d[i+2],16777619)}return h>>>0}
 async function exportLoopGif(){
+ if(usesBundledFont())await artFontReady;
  if(gifExporting)return;gifExporting=true;gifCancelled=false;
  const id=mode,original={t,playing,seed,params:values[id].slice(),size:$('size').value},button=$('saveGif'),status=$('status'),oldStatus=status.textContent,progress=$('gifProgress');
  const seconds=Number($('gifSeconds').value),fps=Number($('gifFps').value),maxSide=Number($('gifSize').value);

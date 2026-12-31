@@ -1,5 +1,6 @@
 let compositionSourceKey="";
 function renderCompositionSource(recipe,s,clock,width,height){
+ if($('font').value!==recipe.font)ensureLegacyFont($('font'),recipe.font);
  for(const id of ["word","font","weight","size","ink","bg"]){const k=id==="word"?"text":id;const node=$(id);if(node.value!==String(recipe[k]))node.value=String(recipe[k])}
  const key=JSON.stringify([recipe.text,recipe.font,recipe.weight,recipe.size,width,height]);
  if(key!==compositionSourceKey){compositionSourceKey=key;dirty=true}

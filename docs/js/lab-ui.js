@@ -22,7 +22,7 @@ function labPreviewImage(el,src){const img=new Image();img.alt='';img.src=src;el
 function labPreviewPump(){
  if(!labPreviewQueue.length||labPreviewJob)return;
  if(!labPreviewFrame){
-  const frame=document.createElement('iframe');frame.title='技法プレビュー生成';frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.style.cssText='position:fixed;left:-10000px;top:0;width:640px;height:400px;visibility:hidden;pointer-events:none';const src=new URL(location.href);src.search='?thumbnail=1&v=editions1';src.hash='';frame.src=src.href;labPreviewFrame=frame;document.body.append(frame);return
+  const frame=document.createElement('iframe');frame.title='技法プレビュー生成';frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.style.cssText='position:fixed;left:-10000px;top:0;width:640px;height:400px;visibility:hidden;pointer-events:none';const src=new URL(location.href);src.search='?thumbnail=1&v=fonts2';src.hash='';frame.src=src.href;labPreviewFrame=frame;document.body.append(frame);return
  }
  if(!labPreviewReady)return;
  let job;while(labPreviewQueue.length){job=labPreviewQueue.shift();if(job.el.isConnected)break;job=null}if(!job)return;
@@ -67,8 +67,9 @@ function labRenderChoices(){
    labPreview(el,{id:s.tech,font:s.font,weight:s.weight,size:s.size,ink:s.ink,bg:s.bg,typography:s.typography,layout:s.layout,background:{id:s.background,strength:s.bgStrength,scale:s.bgScale,motion:s.bgMotion},params:[s.a,s.b],seed:s.seed});
   }
  }else if(labPanel==='word'){
-  const root=labGrid('labFontChoices'),options=[...$('font').options],patterns=profile?.font==='serif'||profile?.font==='mincho'?/明朝|Mincho|serif|Times|Georgia/i:profile?.font==='mono'?/Mono|等幅|Courier/i:/ゴシック|Gothic|sans|Helvetica|Futura|Avenir/i;
-  const ids=labUnique([$('font').value,...options.filter(o=>patterns.test(o.textContent)&&!o.disabled).map(o=>o.value),...options.filter(o=>!o.disabled).map(o=>o.value)]).slice(0,12);
+  const root=labGrid('labFontChoices'),options=[...$('font').options].filter(o=>!o.disabled);
+  const available=options.map(o=>o.value),recommended=ArtDirection.fontChoices(profile,word(),available);
+  const ids=labUnique([$('font').value,...recommended,...available]).filter(id=>available.includes(id)).slice(0,12);
   for(const id of ids){const o=options.find(o=>o.value===id);if(o)labChoice(root,o.textContent,id,id===$('font').value,{text:sample,font:id},()=>labSelect('font',id),'font')}
  }else if(labPanel==='effect'){
   const root=labGrid('labEffectChoices'),ids=colors||['pop-art','swiss'].includes(profile?.id)?labUnique([...profile.effects,mode+1]):labUnique([...(profile?.effects||[]),mode+1,1285,13,33,47,62,74,1290,1310]).filter(id=>modes[id-1]).slice(0,Math.max(9,profile?.effects.length||0));

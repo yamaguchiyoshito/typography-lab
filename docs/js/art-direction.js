@@ -307,7 +307,60 @@ const ArtDirection=(()=>{
  // Curated order balances restrained, expressive, print and digital choices.
  const activeProfiles=Object.keys(curation).map(id=>profiles.find(p=>p.id===id));
  const byId=new Map(profiles.map(p=>[p.id,p]));
- const fonts={blackletter:/UnifrakturMaguntia/i,sans:/ゴシック|Helvetica|Arial|Avenir|Futura|sans-serif/i,geo:/Futura|Avenir|Gill Sans|ゴシック|sans-serif/i,bold:/Impact|Arial Black|極太|ゴシック|sans-serif/i,serif:/明朝|Baskerville|Garamond|Georgia|Times|serif/i,editorial:/明朝|Garamond|Baskerville|Helvetica|serif|sans-serif/i,mincho:/明朝|教科書|serif/i,mono:/等幅|Mono|Courier|Menlo/i,round:/丸|Rounded|Avenir|sans-serif/i};
+ // Keys are primary CSS family names. A fallback (e.g. sans-serif at the
+ // end of a display face's stack) must never qualify that face for a style.
+ const pair=(ja,latin)=>({ja,latin});
+ const families={
+   swiss:pair(['sans-serif','Hiragino Sans','Noto Sans JP'],['Helvetica Neue','Arial']),
+   bauhaus:pair(['Yu Gothic','Noto Sans JP'],['Futura','Avenir Next']),
+   'pop-art':pair(['Dela Gothic One','Hiragino Sans'],['Arial Black','Helvetica Neue']),
+   'op-art':pair(['Noto Sans JP','Hiragino Sans'],['Futura','Arial Black']),
+   'japanese-minimalism':pair(['Yu Mincho','Hiragino Mincho ProN','Noto Serif JP'],['Garamond','Baskerville']),
+   'riso-print':pair(['Hiragino Sans','Noto Sans JP'],['Arial Black','Gill Sans']),
+   brutalism:pair(['Dela Gothic One','Noto Sans JP'],['Impact','Arial Black']),
+   cinematic:pair(['Hiragino Mincho ProN','Yu Mincho'],['Baskerville','Times New Roman','Palatino']),
+   organic:pair(['Hiragino Maru Gothic ProN','ui-rounded'],['ui-rounded','Avenir Next']),
+   glitch:pair(['MS Gothic','monospace'],['Menlo','OCR A Extended','monospace']),
+   wayfinding:pair(['Hiragino Sans','Yu Gothic','Noto Sans JP'],['Helvetica Neue','Gill Sans','Arial']),
+   'concrete-poetry':pair(['monospace','MS Gothic'],['Courier New','Menlo']),
+   'art-deco':pair(['Yu Gothic','Hiragino Sans'],['Futura','Gill Sans']),
+   'edo-lettering':pair(['Hiragino Mincho ProN','Noto Serif JP'],['Georgia','Palatino']),
+   blackletter:pair(['Hiragino Mincho ProN','Yu Mincho'],['UnifrakturMaguntia']),
+   dada:pair(['Noto Sans JP','Hiragino Sans'],['Arial Black','Impact']),
+   'de-stijl':pair(['Hiragino Sans','Yu Gothic'],['Futura','Arial Black']),
+   'new-wave':pair(['Noto Sans JP','Yu Gothic'],['Helvetica Neue','Avenir Next']),
+   letterpress:pair(['Noto Serif JP','Hiragino Mincho ProN'],['Alfa Slab One','Georgia']),
+   constructivism:pair(['Dela Gothic One','Hiragino Sans'],['Impact','Futura']),
+   futurism:pair(['Noto Sans JP','Hiragino Sans'],['Impact','Gill Sans']),
+   psychedelic:pair(['ui-rounded','Hiragino Maru Gothic ProN'],['ui-rounded','Futura'])
+ };
+ // Archived directions retain their broad families, without inheriting any
+ // bundled display faces. Keep their saved CSS stacks intact on URL restore.
+ const archivedFamilies={editorial:'cinematic',serif:'cinematic',sans:'swiss',
+   geo:'bauhaus',bold:'dada',mono:'concrete-poetry',round:'organic'};
+ for(const p of profiles){
+   p.fonts=families[p.id]||families[archivedFamilies[p.font]];
+   if(p.rule){
+     const {ja,latin}=p.fonts;
+     p.rule.fontGuide='和文 '+ja.join(' / ')+'。欧文 '+latin.join(' / ')+'。';
+   }
+ }
+ function fontChoices(profile,text,allowed){
+   if(!profile?.fonts)return [];
+   const ja=/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(text||'');
+   const mixedBlackletter=profile.id==='blackletter'&&/\p{Script=Latin}/u.test(text||'');
+   const names=ja&&!mixedBlackletter?profile.fonts.ja:profile.fonts.latin;
+   const stackByName=new Map(),local=[];
+   for(const value of allowed){
+     if(value.startsWith('local:')){local.push(value);continue}
+     const primary=value.split(',')[0].trim().replace(/^["']|["']$/g,'');
+     stackByName.set(primary,value);
+   }
+   const matches=names.map(name=>stackByName.get(name)).filter(Boolean);
+   // Theater can explicitly request local-only or mixed pools. Its tokens
+   // remain opaque so choosing a local face never needs any extra permission.
+   return [...matches,...local];
+ }
  const allAxes=['tech','font','typography','layout','palette','background','params'];
  const validMode=v=>v==='random'||byId.has(v)?v:'free';
  const lum=hex=>{const a=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return a[0]*.2126+a[1]*.7152+a[2]*.0722};
@@ -339,16 +392,11 @@ const ArtDirection=(()=>{
    if(axes.has('tech')){const pool=p.effects.filter(i=>i>0&&i<=reg.effects.length);s.tech=recipe?recipe[0]:axes.size===1?draw(pool,s.tech):pool[Math.floor(rand()*pool.length)]??s.tech;}
    if(axes.has('font')){
      const allowed=options.fonts||reg.fonts.map(r=>r[0]);
-     const normal=allowed.filter(f=>!f.includes('UnifrakturMaguntia'));
-     const pool=p.font==='blackletter'||!normal.length?allowed:normal;
-     const matches=pool.filter(f=>{const label=reg.fonts.find(r=>r[0]===f)?.[1]||f;if(p.font==='blackletter')return fonts.blackletter.test(f);return fonts[p.font].test(label.replace(/sans-serif/ig,p.font==='serif'||p.font==='mincho'?'sans':'sans-serif'))||((p.font==='serif'||p.font==='mincho')&&/(^|,\s*)serif$/.test(f))});
-     // Match the first family, not the sans-serif fallback of display faces.
-     // Preserve explicitly selected local families, including mixed Theater pools.
-     let strong=[];
-     if(p.id==='swiss')strong=pool.filter(f=>/^(?:local:|sans-serif$|system-ui\b|["']?(?:Helvetica|Arial(?! Black)|Hiragino Sans|Noto Sans|Yu Gothic)\b)/i.test(f));
-     else if(p.id==='pop-art')strong=matches.filter(f=>/Noto Sans|Hiragino Sans|Helvetica|Arial|ゴシック|sans-serif/i.test(f+' '+(reg.fonts.find(r=>r[0]===f)?.[1]||''))&&!/Impact|Arial Black|丸|Rounded/i.test(f));
-     else if(p.font==='bold')strong=matches.filter(f=>/Impact|Arial Black|極太|Hiragino Sans|Noto Sans JP/i.test(f+' '+(reg.fonts.find(r=>r[0]===f)?.[1]||'')));
-     s.font=draw(strong.length?strong:matches.length?matches:pool,s.font);
+     const choices=fontChoices(p,s.text,allowed);
+     // Match the catalog on first selection. Variations rotate the remaining
+     // compatible faces and never replace a locked font or a local-only pool.
+     const first=!randomProfile&&s.artDirection!==state.artDirection&&!allowed.some(f=>f.startsWith('local:'));
+     s.font=first&&choices.length?choices[0]:draw(choices.length?choices:allowed,s.font);
      const supported=[400,700,900],weights=supported.filter(w=>w>=p.range[0]&&w<=p.range[1]);
      s.weight=p.rule?draw(p.rule.weights,s.weight):String(weights.length?weights[Math.floor(rand()*weights.length)]:supported.reduce((a,b)=>Math.abs(b-p.range[0])<Math.abs(a-p.range[0])?b:a));
      s.size=int(p.range[2],p.range[3]);
@@ -395,5 +443,5 @@ const ArtDirection=(()=>{
    root.querySelector('[data-art-generate]').onclick=()=>onGenerate(mode);
    sync();return {sync};
  }
- return {profiles,activeProfiles,groups,byId,validMode,generate,mount,allAxes,contrast};
+ return {profiles,activeProfiles,groups,byId,validMode,generate,mount,allAxes,contrast,fontChoices};
 })();

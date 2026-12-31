@@ -2,9 +2,20 @@
 // Resolve even on unsupported systems so the fallback font can take over.
 const artFontReady=(()=>{
  if(typeof FontFace==='undefined'||!document.fonts)return Promise.resolve();
- const face=new FontFace('UnifrakturMaguntia','url("./assets/fonts/UnifrakturMaguntia.ttf")');
- document.fonts.add(face);
- return face.load().catch(()=>null);
+ const bundled=[
+  ['UnifrakturMaguntia','./assets/fonts/UnifrakturMaguntia.ttf'],
+  ['Dela Gothic One','./assets/fonts/DelaGothicOne-Regular.woff2'],
+  ['Alfa Slab One','./assets/fonts/AlfaSlabOne-Regular.ttf']
+ ];
+ // Single display cuts already have heavy stems. Don't synthesize another
+ // bold face when a direction requests a 700 or 900 weight.
+ return Promise.all(bundled.map(async ([name,file])=>{
+  try{
+   const face=new FontFace(name,'url("'+file+'")',name==='UnifrakturMaguntia'?{}:{weight:'400 900'});
+   document.fonts.add(face);
+   return await face.load();
+  }catch{return null}
+ }));
 })();
 // Measure actual ink at a stable reference size. Every poster uses the export
 // context's existing pixel ratio, including when it draws through a mask.

@@ -124,62 +124,146 @@ const artReferences={
  'wayfinding':[
   {"title":"JR新宿駅サイン計画 · 1989","credit":"GKグラフィックス・GK設計","url":"https://www.gk-design.co.jp/sekkei/jr-east-sign.html","note":"案内の種類が変わるとき、情報の色分けと表示位置に何が共通するかを追う。"},
   {"title":"New York City Subway Street-Level Signage · 1979年版","credit":"Massimo Vignelli・Bob Noorda / MoMA","url":"https://www.moma.org/collection/works/89620","note":"黒い地に白い駅名を二行で組み、その下に路線を示す色付きの丸をまとめる。"},
-  {"title":"Toronto Pearson Airport · Terminal 1","credit":"Michael Gericke / Pentagram","url":"https://www.pentagram.com/work/toronto-pearson-airport","note":"柱の高い位置に置く大きな識別文字と、低い位置に集める運航情報の差を見る。"}
+  {"title":"Toronto Pearson Airport · Terminal 1","credit":"Michael Gericke / Pentagram","url":"https://www.pentagram.com/work/toronto-pearson-airport","note":"柱の高い位置に置く大きな識別文字と、低い位置に集める運航情報の差を見る。"},
+  {"title":"横浜市高速鉄道のホームサイン · 1973","credit":"GK設計 / GK Design Group","url":"https://www.gk-design.co.jp/works/810/","note":"天井を走る濃い帯に、駅名と乗り場を黄色い長円で並べる。駅名は中央、数字はホームの両端に寄せる。"},
+  {"title":"東京メトロ 各駅サイン設計","credit":"TREI","url":"https://trei.jp/works/tokyo_metro_station/","note":"頭上の「出口 4〜8」と壁面の出口一覧で黄色を共有する。離れて読む数字と近くで読む行き先の大きさを比べる。"},
+  {"title":"南海電鉄 難波駅の乗り場案内 · 2025","credit":"GK京都・南海電鉄","url":"https://www.gk-kyoto.com/topics/2666","note":"細い水色の線で「5」から「6」までをつなぎ、間に路線名と行き先を和英二段で収める。"},
+  {"title":"渋谷サインプロジェクト · 2019","credit":"竹内デザイン / 写真・Kazuki Imoto、Hayato Wakabayashi","url":"https://takeuchidesign.co.jp/shibuya-sign/","note":"高い位置の黄緑色の「i」を、目の高さの地図見出しにも小さく繰り返す。案内板を見つけてから読む順序を追う。"},
+  {"title":"成田国際空港 第3ターミナル · 2015","credit":"伊藤直樹（PARTY・EPOCH） / EPOCH","url":"https://www.epoch-inc.jp/works/terminal_3/","note":"国内線と国際線を白黒反転した二区画に分ける。床の青いレーンが曲がる方向と壁の矢印を見比べる。"},
+  {"title":"Port Authority Wayfinding Manual · 2020","credit":"Mijksenaar・W&CO / SEGD","url":"https://segd.org/projects/port-authority-wayfinding-manual/","note":"黒い案内板の端に色付きの矢印と記号を集める。独立した搭乗口の「B44」は番号だけで横幅を使い切る。"},
+  {"title":"Heathrow Airport Bus Terminal","credit":"Wayfinder Ltd","url":"https://wayfinding.co.uk/our-projects/transport/heathrow-airport-bus-terminal/","note":"青い標識に小さな「Stand」と大きな数字を重ねる。奥へ続く列を斜めに見ても乗り場番号が先に読める。"}
  ],
  'concrete-poetry':[
   {"title":"alleinsein","credit":"Eugen Gomringer / Museum Modern Art Hünfeld","url":"https://www.museum-modern.art/en/eugen-gomringer-en/","note":"上下の行は同じ綴り。間の三行では空白で語が分かれ、異なる読み方が生まれる。"},
   {"title":"Acrobats · 1964","credit":"Ian Hamilton Finlay / Getty Research Institute","url":"https://www.getty.edu/research/exhibitions_events/exhibitions/concrete_poetry/","note":"展示作品の Acrobats では、左右へ交互に跳ぶ文字を目でつなぐと一語になる。"},
-  {"title":"Forsythia · 1966","credit":"Mary Ellen Solt / Indiana University Libraries","url":"https://blogs.libraries.indiana.edu/lilly/2023/03/23/selections-from-flora-fauna-mary-ellen-solts-forsythia-in-flowers-in-concrete/","note":"根元の一語が上へ枝分かれする。円形や渦巻きの草稿と比べ、形を決めた文字の流れを追う。"}
+  {"title":"Forsythia · 1966","credit":"Mary Ellen Solt / Indiana University Libraries","url":"https://blogs.libraries.indiana.edu/lilly/2023/03/23/selections-from-flora-fauna-mary-ellen-solts-forsythia-in-flowers-in-concrete/","note":"根元の一語が上へ枝分かれする。円形や渦巻きの草稿と比べ、形を決めた文字の流れを追う。"},
+  {"title":"川または州 · 1966","credit":"新国誠一 / 国立国際美術館","url":"https://www.nmao.go.jp/archive/exhibition/2008/post_141.html","note":"左上の「川」から右下の「州」へ、点が増えていく境界をたどる。少し離れると斜めの流れが現れる。"},
+  {"title":"beba coca-cola · 1957","credit":"Décio Pignatari / Poesia Concreta","url":"https://www.poesiaconcreta.com.br/poema/beba.html","note":"上段の白い文字を分ける空きが、下に進むにつれ違う位置に現れる。最後の一語では字と字の間に移る。"},
+  {"title":"silencio","credit":"Eugen Gomringer / edition-konkret","url":"https://www.galerie-konkret.de/newsletter-eugen-gomringer.html","note":"同じ言葉が並ぶ五行の中央にだけ一語分の空白がある。行の途中で声が止まる位置を確かめる。"},
+  {"title":"dias dias dias · 1953","credit":"Augusto de Campos / Poesia Concreta","url":"https://poesiaconcreta.com.br/poema/dias.html","note":"異なる色の言葉が左右に散る。中央を縦に下る赤い言葉だけを先に読んでから、同じ高さの行を横に追う。"},
+  {"title":"Pik Bou · 1966","credit":"Pierre Garnier / The Art Story","url":"https://www.theartstory.org/movement/concrete-poetry/","note":"短い語の反復が円の輪郭を作る。周縁と中央で語の間隔が変わり、紙の白さに濃淡が生まれる。"},
+  {"title":"o pulsar · 1975","credit":"Augusto de Campos / Poesia Concreta","url":"https://www.poesiaconcreta.com.br/poema/pulsar.html","note":"黒地に浮く白い丸と星を上から探す。記号の大きさが行をまたいで変わるたび、語の輪郭が途切れる。"},
+  {"title":"tudo está dito · 1974","credit":"Augusto de Campos / Poesia Concreta","url":"https://poesiaconcreta.com.br/poema/tudo.html","note":"上端と下端に読める大文字を手がかりに、中央で隣り合う字が白い線を共有する場所を探す。"}
  ],
  'art-deco':[
   {"title":"Étoile du Nord · 1927","credit":"A. M. Cassandre / MoMA","url":"https://www.moma.org/collection/works/5807","note":"下段の白い題字から星の下へ収束する線路をたどり、四辺を囲む細い文字と比べる。"},
   {"title":"Nord Express · 1927","credit":"A. M. Cassandre / MoMA","url":"https://www.moma.org/collection/works/105963","note":"上段の太い題字が、機関車と架線の斜線に沿って赤と紙色に切り替わる位置を見る。"},
-  {"title":"Tabarin · 1928","credit":"Paul Colin / MoMA","url":"https://www.moma.org/collection/works/4995","note":"踊り手の足元で赤い文字が一字ずつ傾く。下の小さな水平の文字列とリズムを比べる。"}
+  {"title":"Tabarin · 1928","credit":"Paul Colin / MoMA","url":"https://www.moma.org/collection/works/4995","note":"踊り手の足元で赤い文字が一字ずつ傾く。下の小さな水平の文字列とリズムを比べる。"},
+  {"title":"Normandie · 1935","credit":"A. M. Cassandre / MoMA","url":"https://www.moma.org/collection/works/6091","note":"船首の中心線を下へたどる。左右に開いた船体の幅と、直下の白い船名の幅が揃う。"},
+  {"title":"1935 Peugeot · 1935","credit":"Paul Colin / MoMA","url":"https://www.moma.org/collection/works/5400","note":"斜めに続く並木の間から車を探し、下端に重ねた白い年号と赤い曲線の社名を見比べる。"},
+  {"title":"For All Theatres Travel Underground · 1931","credit":"E. McKnight Kauffer / MoMA","url":"https://www.moma.org/collection/works/6834","note":"細い大文字が角で向きを変え、仮面と楕円の影の周囲を二本のかぎ形に囲む。"},
+  {"title":"Poster for l’R aperitif · 1933","credit":"Paul Colin / MoMA","url":"https://www.moma.org/collection/works/5415","note":"赤い R の穴に立つ給仕を目印に、一字の輪郭に沿って傾けた二列の小さな文字を読む。"},
+  {"title":"Jean-Pierre Aumont · 1930年代","credit":"Paul Colin / MoMA","url":"https://www.moma.org/collection/works/5409","note":"上端の名前を二段に分け、縦に引き伸ばした姓の左端と、肖像の髪の位置を見比べる。"},
+  {"title":"Dubo Dubon Dubonnet · 1932","credit":"A. M. Cassandre / MoMA","url":"https://www.moma.org/collection/works/5370","note":"三つの場面を左から追う。人物に色が入るたびに、下の銘柄も輪郭だけの文字から濃い青へ変わる。"},
+  {"title":"Publicity Pays on the Underground · 1932","credit":"E. McKnight Kauffer / MoMA","url":"https://www.moma.org/collection/works/7065","note":"二行の太い文字に斜めの明暗をつけ、下の細い案内とどれほど奥行きが変わるかを見る。"}
  ],
  'edo-lettering':[
   {"title":"浅草歌舞伎の看板","credit":"伏木寿亭 / 歌舞伎美人","url":"https://www.kabuki-bito.jp/special/more/lixil-shokunin/post-shokunin-20/3/","note":"演目の太い縦列と細い開演時刻の列を並べ、文字数が違っても看板の高さを揃える。"},
   {"title":"人形町・末廣のビラ · 1966・1970","credit":"橘右近 / 日本芸術文化振興会","url":"https://www2.ntj.jac.go.jp/dglib/contents/learn/edc20/syoutai/hairu/index2.html","note":"上下の段に並ぶ出演者名。文字の右肩が上がり、隣の名前との白が細く残る。"},
-  {"title":"木版千社札","credit":"橘右之吉 / UNOS","url":"https://unos.co.jp/%E6%9C%A8%E7%89%88%E5%8D%83%E7%A4%BE%E6%9C%AD/","note":"太細二本の枠の中で、同じ名を墨文字と白抜きにしたときの線の太さを比べる。"}
+  {"title":"木版千社札","credit":"橘右之吉 / UNOS","url":"https://unos.co.jp/%E6%9C%A8%E7%89%88%E5%8D%83%E7%A4%BE%E6%9C%AD/","note":"太細二本の枠の中で、同じ名を墨文字と白抜きにしたときの線の太さを比べる。"},
+  {"title":"南座「吉例顔見世興行」のまねき · 2026","credit":"井上玉清 / 歌舞伎美人","url":"https://www.kabuki-bito.jp/news/10337/","note":"「尾上辰之助」の細長い板で、画数の少ない「上」も左右へ筆を張り、前後の字と幅を揃える。"},
+  {"title":"歌舞伎座 絵本番付 · 1891","credit":"歌舞伎座「文字で観る歌舞伎」","url":"https://www.kabuki-za.co.jp/sya/vol26.html","note":"角枠の中の三列と、右隣の大きくうねる題字を比べる。墨の密度を枠の内外で変えている。"},
+  {"title":"寄席風流 住吉踊り連中","credit":"橘右之吉 / UNOS","url":"https://unos.co.jp/%E6%B1%9F%E6%88%B8%E6%96%87%E5%AD%97/","note":"中央の題名だけが二段を貫く。左右の名前は亭号を細く、下の名を太く組んで上下端を揃える。"},
+  {"title":"大相撲葛城場所 板番付 · 2012","credit":"葛城市観光案内所 / 葛城市","url":"https://www.guidoor.jp/katsuragi-city/news/sumo-column-1-yokozuna-banzuke/","note":"中央の縦列を軸に、上段から下段へ力士の名が小さくなる。墨の密度で順位を読み分ける。"},
+  {"title":"「東京吉兆」の札と角字","credit":"津多屋・加藤木大介 / つきじ江戸文字と歴史伝承の会","url":"https://tsukiji-edomoji.or.jp/works/","note":"左右の札で「吉兆」の丸みと払いを見比べる。中央では同じ四文字を直線に置き換え、正方形に収める。"},
+  {"title":"栄神會の本染め半纏「栄神」","credit":"浅草絆纒屋","url":"https://hantenya.co.jp/odameido-honzome-hanten-sampuru-1/","note":"背中の二文字をひと続きの大紋として読む。黒の周りに白い縁を残し、灰色の生地から浮かせる。"},
+  {"title":"浅草寺本堂 大提灯「志ん橋」","credit":"東京新橋組合奉納 / 写真・浅草寺","url":"https://www.atpress.ne.jp/news/210328","note":"朱の曲面に太い黒を重ね、白く縁取る。小さな「ん」が上下の漢字の間に収まる位置を見る。"}
  ],
  'blackletter':[
   {"title":"Biblia latina · 1455","credit":"Johann Gutenberg / 米国議会図書館","url":"https://www.loc.gov/exhibits/bibles/interactives/gutenberg/text.html","note":"密に並ぶ本文の縦画と、赤を加えた箇所の視線の止まり方を比べる。"},
   {"title":"Gothique Composée · 1835","credit":"Jean Midolle / Letterform Archive","url":"https://letterformarchive.org/news/jean-midolle/","note":"建築装飾で組んだ大文字の白黒版と彩色版を比較し、字の骨格がどこに残るかを探す。"},
-  {"title":"Kinzig · 2020","credit":"Jeremy Tribby / Type West","url":"https://typewest.letterformarchive.org/2020/typeface/kinzig/","note":"極端に幅の狭い欧字を並べ、太い縦画と斜めに切った筆端を一続きの模様として読む。"}
+  {"title":"Kinzig · 2020","credit":"Jeremy Tribby / Type West","url":"https://typewest.letterformarchive.org/2020/typeface/kinzig/","note":"極端に幅の狭い欧字を並べ、太い縦画と斜めに切った筆端を一続きの模様として読む。"},
+  {"title":"Blackletter Sorts: German Full Face","credit":"Hamilton Wood Type & Printing Museum","url":"https://woodtype.org/products/black-letter","note":"左に揃えた大文字列を上から追う。黒いふくらみが小さくなると、字の内側に残る白の輪郭が際立つ。"},
+  {"title":"Blackletter Sorts: German Condensed","credit":"Hamilton Wood Type & Printing Museum","url":"https://woodtype.org/products/blackletter-sorts-german-condensed","note":"縦長の字を続けた列と単独で置いた字で、細いすき間がどのように見えるか比べる。"},
+  {"title":"Sachsenwald","credit":"Berthold Wolpe・Toshi Omagari / Typographica","url":"https://typographica.org/typeface-reviews/sachsenwald/","note":"幾何学的な大文字の行と、小文字の縦画が細かく連なる行を比べる。字面の濃さが段ごとに変わる。"},
+  {"title":"Darka","credit":"Gabriel Martínez Meave / Typographica","url":"https://typographica.org/typeface-reviews/darka/","note":"頭文字から伸びる細い曲線が行の間を縫う。太い縦画と髪の毛ほどの飾り線を見分ける。"},
+  {"title":"Moyenage","credit":"František Štorm / Typographica","url":"https://typographica.org/typeface-reviews/moyenage/","note":"上の幅広い大文字と下の細長い行で、折れ曲がる筆の角度と字の幅を見比べる。"},
+  {"title":"Blaktur","credit":"Ken Barber / Typographica","url":"https://typographica.org/typeface-reviews/blaktur/","note":"太い斜線が隣の字と接する直前に残る白い三角形を探す。小さな行ではそれがどんな点に見えるか。"},
+  {"title":"Cloisterfuch","credit":"Matthijs Herzberg / Typographica","url":"https://typographica.org/typeface-reviews/cloisterfuch/","note":"同じ黒い活字が下の段ほど大きくなる。文字の右上から飛び出す小さな角に注目。"}
  ],
  'dada':[
   {"title":"Kleine Dada Soirée · 1922","credit":"Theo van Doesburg, Kurt Schwitters / MoMA","url":"https://www.moma.org/collection/works/5533","note":"斜めに走る赤い大文字を、向きの違う黒い活字が何度も横切る。"},
   {"title":"Salon Dada 展ポスター · 1921","credit":"Tristan Tzara / MoMA","url":"https://www.moma.org/collection/works/280315","note":"上半分の小さな囲みと、下半分で一字ごとに傾きが変わる展覧会名を見比べる。"},
-  {"title":"DADA soulève tout · 1921","credit":"Tristan Tzara / MoMA","url":"https://www.moma.org/collection/works/184054","note":"整列した本文の左で、短い肯定と否定が交互に跳ねる。"}
+  {"title":"DADA soulève tout · 1921","credit":"Tristan Tzara / MoMA","url":"https://www.moma.org/collection/works/184054","note":"整列した本文の左で、短い肯定と否定が交互に跳ねる。"},
+  {"title":"Mouvement Dada · 1919","credit":"Francis Picabia / MoMA","url":"https://www.moma.org/collection/works/35993","note":"黒い枠の中の「DADA」から、円周や細い線に沿って散らばる人名へ。縦の黒帯が視線を引き戻す。"},
+  {"title":"Mouvement Dada 便箋 · 1921","credit":"Tristan Tzara / MoMA","url":"https://www.moma.org/collection/works/196997","note":"背の高い大文字の間に小さな字が沈む。右にずらした「DADA」と左の細長い一覧の間に大きな空白が残る。"},
+  {"title":"Wat is Dada? · 1923","credit":"Theo van Doesburg / MoMA","url":"https://www.moma.org/collection/works/220953","note":"巨大な「WAT」と「DADA」の間に小さな「is」が挟まる。下端で疑問符だけが一列に繰り返される。"},
+  {"title":"Die Kathedrale · 1920","credit":"Kurt Schwitters / MoMA","url":"https://www.moma.org/collection/works/15167","note":"細い手書きの題字を白い紙片が横切る。紙片の中だけで太い小文字の「dada」が斜めに立ち上がる。"},
+  {"title":"新雑誌『Merz』のポスター · 1923年頃","credit":"Kurt Schwitters / MoMA","url":"https://www.moma.org/collection/works/217720","note":"大きな誌名と人名を水平に置き、下で小さな本文の行頭だけを右へずらす。斜めの余白が生まれる位置を見る。"},
+  {"title":"Reklame für mich · 1920","credit":"Johannes Baader（台紙のポスターは Raoul Hausmann） / MoMA","url":"https://www.moma.org/collection/works/178101","note":"新聞の横長の見出しと、向きを変えた肖像写真を追う。貼り重ねた紙の縁で、活字の太さと行の向きが切り替わる。"},
+  {"title":"Merz-Matinéen · 1923","credit":"El Lissitzky / MoMA","url":"https://www.moma.org/collection/works/7535","note":"「MERZ」の上に一字だけ飛び出す「P」を見つける。下では縦横の活字が交差し、人物名の二行が右の黒い楕円を横切る。"}
  ],
  'de-stijl':[
   {"title":"De Stijl · 1917","credit":"Vilmos Huszár / MoMA","url":"https://www.moma.org/collection/works/7893","note":"上の誌名と下の図形に同じ太さの水平・垂直の短い線を探す。"},
   {"title":"De Stijl NB 73/74 · 1926","credit":"Theo van Doesburg / MoMA","url":"https://www.moma.org/collection/works/7899","note":"赤い大文字と黒い誌名が交差する。左下の号数と右の縦組みが囲う空白に注目。"},
-  {"title":"De Stijl NB 封筒 · 1926","credit":"Theo van Doesburg / MoMA","url":"https://www.moma.org/collection/works/203228","note":"縦向きの誌名を左に寄せ、右側に宛名のための広い余白を残す。"}
+  {"title":"De Stijl NB 封筒 · 1926","credit":"Theo van Doesburg / MoMA","url":"https://www.moma.org/collection/works/203228","note":"縦向きの誌名を左に寄せ、右側に宛名のための広い余白を残す。"},
+  {"title":"Hagemeijer & Co. 便箋 · 1919","credit":"Theo van Doesburg / MoMA","url":"https://www.moma.org/collection/works/203220","note":"上段の黒い社名と青い「AMSTERDAM」を比べる。字の内側の白い長方形と、小さな活字の列が縦に揃う。"},
+  {"title":"Tentoonstelling v.d. Leck · 1919","credit":"Bart van der Leck / MoMA","url":"https://www.moma.org/collection/works/405585","note":"上下の細い題字を作る短い線が、中央の図にも現れる。青い帯、赤い線、赤い面で揃えた横幅を確かめる。"},
+  {"title":"Delftsche Slaolie ポスター下絵 · 1919","credit":"Bart van der Leck / MoMA","url":"https://www.moma.org/collection/works/217868","note":"赤い商品名の下と青い地名の上で、二本の横線が人物を挟む。瓶と顔にも短い直線を探す。"},
+  {"title":"De Stijl NB · 1920年代","credit":"Theo van Doesburg / MoMA","url":"https://www.moma.org/collection/works/198751","note":"左上の誌名を作る矩形の間を白い筋が横切る。下端で一段の本文が二段へ分かれる位置を見る。"},
+  {"title":"De Stijl NB メモ用紙 · 1926","credit":"Theo van Doesburg / MoMA","url":"https://www.moma.org/collection/works/203227","note":"左の赤い「NB」と右端の赤い縦組みが本文を挟む。下辺の細い赤い活字が両者をつなぐ。"},
+  {"title":"De Stijl NB はがき（デル・マル宛て） · 1927","credit":"Theo van Doesburg / MoMA","url":"https://www.moma.org/collection/works/198748","note":"左半分では手書きが誌名を横切り、右半分では宛名が罫線に沿う。黒い縦線を境に筆跡の密度が変わる。"},
+  {"title":"アムステルダム市立美術館 現代美術・デザイン・建築展ポスター · 1929","credit":"Vilmos Huszár / MoMA","url":"https://www.moma.org/collection/works/178174","note":"斜めに渡した展覧会名の中で、直角に折れる字画を追う。左下の都市名と日付は水平のまま残る。"}
  ],
  'new-wave':[
   {"title":"The Modern Poster · 1988","credit":"April Greiman / MoMA","url":"https://www.moma.org/collection/works/4981","note":"右下に三行で組んだ題名と、赤い網点の上で一字ずつ螺旋を描く同じ言葉を見比べる。"},
   {"title":"Das Schweizer Plakat · 1984","credit":"Wolfgang Weingart / MoMA","url":"https://www.moma.org/collection/works/7085","note":"粗い網点の風景に重ねた下端の黒い題字と、隙間に差し込まれた小さな日付を追う。"},
-  {"title":"Snow White + the Seven Pixels · 1986","credit":"April Greiman / MoMA","url":"https://www.moma.org/collection/works/7177","note":"画素の角が残る題字と黄色い縞が交差する上部から、左下で向きの変わる細い文字へ視線を移す。"}
+  {"title":"Snow White + the Seven Pixels · 1986","credit":"April Greiman / MoMA","url":"https://www.moma.org/collection/works/7177","note":"画素の角が残る題字と黄色い縞が交差する上部から、左下で向きの変わる細い文字へ視線を移す。"},
+  {"title":"Workspace · 1987","credit":"April Greiman / MoMA","url":"https://www.moma.org/collection/works/451610","note":"上から垂れる黒い帯の縦の題名と、青い椅子に沿って右下へ傾く文字を読み比べる。"},
+  {"title":"Typographic Process, Nr 2. From Simple to Complex · 1973","credit":"Wolfgang Weingart / MoMA","url":"https://www.moma.org/collection/works/86504","note":"上段の細い水平の行から下段へ目を移すと、活字が斜めに回転し、太い記号と隣り合う。"},
+  {"title":"Emigre 10, Cranbrook · 1988","credit":"Emigre Inc., Rudy VanderLans, Zuzana Licko / MoMA","url":"https://www.moma.org/collection/works/112308","note":"縦長の白い誌名の下に、異なる幅の活字と筆記体が並ぶ。中央の X をまたぐ二行の隙間に注目する。"},
+  {"title":"Piet Zwart · 1974","credit":"Gert Dumbar / MoMA","url":"https://www.moma.org/collection/works/4972","note":"天井に斜めに置いた細い人名から、床の紙面を囲む黒い四角へ、奥行きに沿って視線を移す。"},
+  {"title":"Emigre 12, Press Time! · 1989","credit":"Emigre Inc., Rudy VanderLans, Zuzana Licko / MoMA","url":"https://www.moma.org/collection/works/112310","note":"左端の横倒しの誌名と下端の角ばった文字を読み分け、赤い写真が重なる位置で線の濃さを比べる。"},
+  {"title":"AIGA Communication Graphics · 1994","credit":"April Greiman / MoMA","url":"https://www.moma.org/collection/works/451608","note":"人体を形作る密な点と波線から、右の細い文字が交差する水平線へ目を移す。"},
+  {"title":"Emigre 3, The Magazine That Ignores Boundaries · 1985","credit":"Emigre Inc., Rudy VanderLans, Zuzana Licko / MoMA","url":"https://www.moma.org/collection/works/112301","note":"縦長の桃色の誌名が写真の上端をまたぐ。下の大きな白い 3 と、細かい人名の行の高さを比べる。"}
  ],
  'letterpress':[
   {"title":"Type Specimen: Aldine","credit":"Hamilton Wood Type & Printing Museum","url":"https://woodtype.org/products/hamilton-specimen-aldine","note":"太いセリフの付いた大文字を五字ずつ組む。段ごとの黒い量と、揃わずに残る行末を見る。"},
   {"title":"Diamond Wooden Type Works 見本帳 · 1975年頃","credit":"Diamond Wooden Type Works / Letterform Archive","url":"https://letterformarchive.org/news/diamond-wooden-type-works/","note":"Pakeezah No. 3 の複数サイズを見比べ、同じ書体で一行の密度が変わる様子を読む。"},
-  {"title":"Power of the Press","credit":"Hatch Show Print","url":"https://shop.hatchshowprint.com/products/hatch-show-print-power-of-the-press-poster-14960","note":"長い単語を大きく、短い語を小さく置き、段を追うごとに題字を右へ送る。"}
+  {"title":"Power of the Press","credit":"Hatch Show Print","url":"https://shop.hatchshowprint.com/products/hatch-show-print-power-of-the-press-poster-14960","note":"長い単語を大きく、短い語を小さく置き、段を追うごとに題字を右へ送る。"},
+  {"title":"Artz in Orange","credit":"Erik Spiekermann（書体） / Hamilton Wood Type & Printing Museum","url":"https://woodtype.org/products/artz-specimen","note":"左の縦長の書体名と右に並ぶ大文字を見比べる。橙の紙が字の内側からのぞく。"},
+  {"title":"Hamilton Wood Type · 2024","credit":"Taekyeom Lee（デザイン）・Alexander Landerman（印刷） / Hamilton Wood Type & Printing Museum","url":"https://woodtype.org/products/hamilton-wood-type-by-sandoll-press","note":"単語の途中で段を切る。水色とピンクが重なった部分をたどると、太い字の形がつながる。"},
+  {"title":"Exclamation Print","credit":"Hatch Show Print","url":"https://shop.hatchshowprint.com/products/exclamation-re-strike","note":"黒い感嘆符を挟む二つの赤い形に注目。横棒とアポストロフィを別の位置に置くと記号の重心が変わる。"},
+  {"title":"(Type)Faces of Hamilton","credit":"Hamilton Wood Type & Printing Museum","url":"https://woodtype.org/products/typefaces-of-hamilton-poster","note":"同じ大きさの枠に異なる書体を並べる。細い字の左右に残る白と、太い字の中に残る白を比べる。"},
+  {"title":"Marquis the Magician","credit":"Hatch Show Print","url":"https://shop.hatchshowprint.com/products/hatch-show-print-marquis-the-magician-re-strike-265029","note":"斜めの名前と下端に水平に組んだ肩書きの間に、黒い三角の余白が残る。"},
+  {"title":"Type Specimen: Coronet","credit":"Hamilton Wood Type & Printing Museum","url":"https://woodtype.org/products/coronet-type-specimine-poster","note":"一行目の斜めの上がり方が、後に続く三行にも繰り返される。細い線の字が集まる場所を見る。"},
+  {"title":"A Place For Everything","credit":"Hamilton Wood Type & Printing Museum","url":"https://woodtype.org/products/a-place-for-everything","note":"大きな頭文字と小さな活字が同じ段に収まる。異なる太さの罫がどこで段を区切るかを見る。"}
  ],
  'constructivism':[
   {"title":"Let’s Fulfill the Plan of Great Works · 1930","credit":"Gustav Klutsis / MoMA","url":"https://www.moma.org/collection/works/6487","note":"右下の小さな手から左上の大きな手を追い、腕の両側で白い見出しが同じ角度に傾く様子を見る。"},
   {"title":"Rechevik. Stikhi (Orator. Verse) · 1929","credit":"Aleksandr Rodchenko / MoMA","url":"https://www.moma.org/collection/works/16455","note":"交差する黒い斜線が右の菱形に集まり、赤い題字が右へ行くほど小さくなる。"},
-  {"title":"USSR Russische Ausstellung · 1929","credit":"El Lissitzky / MoMA","url":"https://www.moma.org/collection/works/6758","note":"額と建物に重ねた赤い文字を追い、左端の赤い縦帯で読みの方向が変わる位置を見る。"}
+  {"title":"USSR Russische Ausstellung · 1929","credit":"El Lissitzky / MoMA","url":"https://www.moma.org/collection/works/6758","note":"額と建物に重ねた赤い文字を追い、左端の赤い縦帯で読みの方向が変わる位置を見る。"},
+  {"title":"Dlia golosa (For the Voice) · 1923","credit":"El Lissitzky / MoMA","url":"https://www.moma.org/collection/works/14473","note":"大きな M の二本の縦画の間を、赤い帯に載った題名が下へ抜ける。横に続く著者名と交わる位置を見る。"},
+  {"title":"Man with a Movie Camera · 1929","credit":"Vladimir Stenberg, Georgii Stenberg / MoMA","url":"https://www.moma.org/collection/works/217943","note":"画面の端から中心へ、だんだん小さくなる文字を追う。渦を挟んで、空へ伸びる両腕と脚がつながる。"},
+  {"title":"The Development of Transportation, The Five-Year Plan · 1929","credit":"Gustav Klutsis / MoMA","url":"https://www.moma.org/collection/works/5254","note":"黄色い空を右下へ走る赤い文字の先に、機関車の正面の赤い星が置かれている。"},
+  {"title":"Pro eto. Ei i mne (About This. To Her and to Me) · 1923","credit":"Aleksandr Rodchenko / MoMA","url":"https://www.moma.org/collection/works/16012","note":"頭の輪郭と重なるところで上段の青い文字が白く抜ける。下段では著者名を白い帯に収める。"},
+  {"title":"Erste russische Kunstausstellung · 1922","credit":"El Lissitzky / MoMA","url":"https://www.moma.org/collection/works/15004","note":"黒い縦画を軸に、上部で円弧を描く文字から中央の水平な KUNST、下端の年号へと向きが変わる。"},
+  {"title":"Anti-Imperialist Exhibition · 1931","credit":"Gustav Klutsis / MoMA","url":"https://www.moma.org/collection/works/4819","note":"左側の黄地を斜めに上る三行が、中央の二本の管にぶつかる。右上の水平な小見出しと角度を比べる。"},
+  {"title":"Symphony of a Great City · 1928","credit":"Vladimir Stenberg, Georgii Stenberg / MoMA","url":"https://www.moma.org/collection/works/7307","note":"傾いたビルの右辺に沿って細い文字が上り、下端の赤い題字は窓の列と同じ向きに傾く。"}
  ],
  'futurism':[
   {"title":"Zang Tumb Tumb · 1914","credit":"Filippo Tommaso Marinetti / MoMA","url":"https://www.moma.org/collection/works/31450","note":"大きな題字の下で同じ音が右下へ小さくなり、距離と音量が結びつく。"},
   {"title":"Les mots en liberté futuristes · 1919","credit":"Filippo Tommaso Marinetti / MoMA","url":"https://www.moma.org/collection/works/105575","note":"傾いた黒い三行に、縦方向の赤い活字が差し込む。視線が曲がる位置を追う。"},
-  {"title":"Vive la France · 1914–15","credit":"Filippo Tommaso Marinetti / MoMA","url":"https://www.moma.org/collection/works/36625","note":"曲線に沿って連なる小さな文字と、急に現れる大きな文字の速度差を読む。"}
+  {"title":"Vive la France · 1914–15","credit":"Filippo Tommaso Marinetti / MoMA","url":"https://www.moma.org/collection/works/36625","note":"曲線に沿って連なる小さな文字と、急に現れる大きな文字の速度差を読む。"},
+  {"title":"In the Evening, Lying on Her Bed, She Reread the Letter from Her Artilleryman at the Front · 1919","credit":"Filippo Tommaso Marinetti / MoMA","url":"https://www.moma.org/collection/works/7680","note":"中央で弧を描く大文字と、下へ集まる細かな語を比べる。続けて打った同じ字が音を長く引き延ばす。"},
+  {"title":"Depero Futurista · 1927","credit":"Fortunato Depero / MoMA","url":"https://www.moma.org/collection/works/13429","note":"左のボルトから右上へ、表紙を斜めに駆け上がる二行を追う。三角形の境界で一つの文字の明暗が切り替わる。"},
+  {"title":"Parole in libertà futuriste, tattili-termiche olfattive · 1932","credit":"Tullio d’Albisola / MoMA","url":"https://www.moma.org/collection/works/17881","note":"左から延びる橙の帯に黒い題字が重なる。三つの赤い三角が、視線を右へ段階的に送る。"},
+  {"title":"Secolo XX, no. 10 · 1929","credit":"Fortunato Depero / MoMA","url":"https://www.moma.org/collection/works/218683","note":"斜めの誌名を黄と灰の境目で二色に分け、下の巨大な黒い二文字に小さな橙の二文字を重ねている。"},
+  {"title":"1928 · 1928年頃","credit":"Fortunato Depero / MoMA","url":"https://www.moma.org/collection/works/218680","note":"緑の二つの形と赤い数字が、右へ一段ずつ下がる。上下の白い細線が数字の輪郭を強調する。"},
+  {"title":"Fortunato Depero 便箋 · 1928","credit":"Fortunato Depero / MoMA","url":"https://www.moma.org/collection/works/198552","note":"便箋の上端に集まった黒い見出しから、右辺を縦に走る赤い活字へ目を送る。中央の手書きとの密度差を見る。"},
+  {"title":"Bitter Campari · 1926","credit":"Fortunato Depero / MoMA","url":"https://www.moma.org/collection/works/5620","note":"せり上がる帯に沿って商品名が傾き、人物の腕とテーブルの縁がその方向を受け継ぐ。"}
  ],
  'psychedelic':[
   {"title":"Eric Burdon and the Animals, Mother Earth, Hour Glass · 1967","credit":"Bonnie MacLean / MoMA","url":"https://www.moma.org/collection/works/8790","note":"頭飾りの波打つ赤い帯を境に、上下の文字が隙間を埋めるように伸び縮みする。"},
   {"title":"Quicksilver Messenger Service, Mount Rushmore, Big Brother and the Holding Company, Blue Cheer · 1967","credit":"Victor Moscoso / MoMA","url":"https://www.moma.org/collection/works/5418","note":"上下の文字列から伸びる細い線が、青と緑の境で二つの渦へ巻き込まれる。"},
-  {"title":"The Sound · 1966","credit":"Wes Wilson / MoMA","url":"https://www.moma.org/collection/works/8896","note":"人物の腕に沿った上部の弧と、腰のくびれに合わせて左右に広がる文字の幅を比べる。"}
+  {"title":"The Sound · 1966","credit":"Wes Wilson / MoMA","url":"https://www.moma.org/collection/works/8896","note":"人物の腕に沿った上部の弧と、腰のくびれに合わせて左右に広がる文字の幅を比べる。"},
+  {"title":"Jefferson Airplane, Grateful Dead · 1966","credit":"Wes Wilson / MoMA","url":"https://www.moma.org/collection/works/8858","note":"二組のバンド写真に挟まれた赤い文字が、器のように中央でくびれる。両側には日付が丸く収まる。"},
+  {"title":"Young Bloods, The Youngbloods, The Other Half, Mad River · 1967","credit":"Victor Moscoso / MoMA","url":"https://www.moma.org/collection/works/7227","note":"向き合う二つの横顔に沿って文字が同心円を描く。青から緑に色が移る境を追う。"},
+  {"title":"Bo Diddley, Quicksilver Messenger Service · 1967","credit":"Stanley Mouse, Alton Kelley / MoMA","url":"https://www.moma.org/collection/works/200379","note":"二段にした太い赤の名前から、横顔の額に沿う細い文字へ、行の高さがどう変わるかを見る。"},
+  {"title":"Grateful Dead, Junior Wells, Chicago Blues Band, and The Doors · 1966","credit":"Wes Wilson / MoMA","url":"https://www.moma.org/collection/works/5583","note":"顔の額をなぞって文字の下端が持ち上がる。左の低い位置で、行がどのように折り重なるかを見る。"},
+  {"title":"The Young Bloods, The Seigal Schwall Band · 1967","credit":"Victor Moscoso / MoMA","url":"https://www.moma.org/collection/works/200002","note":"写真を囲む上部のアーチに沿う文字と、下部の狭い長方形に繰り返す文字の向きを比べる。"},
+  {"title":"New Year Bash, 1966–67 · 1966","credit":"Wes Wilson / MoMA","url":"https://www.moma.org/collection/works/8898","note":"両側の顔の間で、赤い文字列がひょうたん形に膨らむ。上下に置いた直線的な見出しと数字が枠を作る。"},
+  {"title":"Clean-In, Spring Mobilization, Haight-Ashbury Neighborhood · 1967","credit":"Victor Moscoso / MoMA","url":"https://www.moma.org/collection/works/187017","note":"中央の緑の長方形を囲む花と、対角の二隅を斜めに埋める桃色の文字を見分ける。"}
  ]
 };
 
