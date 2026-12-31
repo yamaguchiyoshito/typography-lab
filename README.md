@@ -1,12 +1,12 @@
 # Typography Lab
 
-1452種類の文字表現を選択し、入力文字、配色、2つのパラメータをリアルタイムに調整する実験室。
+1488種類の文字表現を選択し、入力文字、配色、2つのパラメータをリアルタイムに調整する実験室。
 
 - トップページ: https://yamaguchiyoshito.github.io/typography-lab/
 - 実験室: https://yamaguchiyoshito.github.io/typography-lab/lab.html — パラメータ調整・全画面・PNG/GIF保存。旧 `index.html?tech=...` リンクは引き継ぎます。
 - 技法索引: https://yamaguchiyoshito.github.io/typography-lab/catalog.html — 別タブで全技法を全幅の実描画サムネイル・件数付きカテゴリ選択・横断タグ・キーワード・並び順で検索し、番号指定で実験室へ移動。
 - URL共有: 実験室の「URL コピー」（全画面時は下部リンクアイコン）で現在の技法・文字・2パラメータ・配色・書体・サイズ・太さ・速度・乱数シード・変換先・再生状態・時刻を共有。操作直後はアドレスバーも更新（ページ再読み込みなし）。
-- 組合せギャラリー: https://yamaguchiyoshito.github.io/typography-lab/explore.html — 文字列と配色を直接変更して実描画を見比べる（初期文字列：I told you 響くbeats K to da M、1〜8列の列数選択）。全61配色を文字色・背景色の見本から選択。カテゴリ、無限スクロール、シャッフルで全1452技法を探索。選択内容をURLフラグメントで実験室へ引き継ぐ。
+- 組合せギャラリー: https://yamaguchiyoshito.github.io/typography-lab/explore.html — 文字列と配色を直接変更して実描画を見比べる（初期文字列：I told you 響くbeats K to da M、1〜8列の列数選択）。全61配色を文字色・背景色の見本から選択。カテゴリ、無限スクロール、シャッフルで全1488技法を探索。選択内容をURLフラグメントで実験室へ引き継ぐ。
 - 書体は標準35項目。端末の32プリセットと同梱の [UnifrakturMaguntia](docs/assets/fonts/UnifrakturMaguntia-OFL.txt)、[Dela Gothic One](docs/assets/fonts/DelaGothicOne-OFL.txt)、[Alfa Slab One](docs/assets/fonts/AlfaSlabOne-OFL.txt)。端末にない書体は代替表示。TTF/OTF/WOFF/WOFF2ファイルを端末内で一時追加できる。
 - 配色: 61種類の文字色・背景色プリセット、任意色、ランダム配色、反転。技法固有の色彩は保持。
 - 全画面: キャンバス右上のアイコンで切替。全画面時は下部に前・次・フォント送り・ランダム・再生/一時停止・再実行・終了のアイコンを表示し、約1.6秒後に消え、マウス移動・タップ・キー操作で再表示（Escで終了）。全画面中は左右矢印キーで技法送り、Fキーでフォント順送り（末尾から先頭に循環。操作アイコンが消えている場合はそのまま維持。選択したフォント名だけ約1.4秒表示してフェードアウト）。
@@ -44,7 +44,7 @@ docs/                    GitHub Pages (main /docs)
     composition.js        合成UI・時間・レシピ・出力
     palettes.js          共通配色プリセット
     gif.js               GIFエンコーダとループ出力
-    techniques/          カテゴリ別の描画・メタデータ（57ファイル）
+    techniques/          カテゴリ別の描画・メタデータ（63ファイル）
 scripts/
   check.mjs              レジストリ・索引のスクリプト構成チェック
   sync-catalog.mjs       索引スクリプト参照を実験室から同期
@@ -68,14 +68,14 @@ npm run check
 
 1. 対応する `docs/js/techniques/NN-category.js` を編集します。
 2. `registerTechniques` の配列末尾へ ID・名前・カテゴリ・説明・パラメータ名2つ・詳細の計7要素を登録します。
-3. 同ファイルの描画関数の switch に同じIDの case を追加します。IDは0始まり、画面番号はID + 1。次のIDは1452。既存IDを変更・再利用しません。
+3. 同ファイルの描画関数の switch に同じIDの case を追加します。IDは0始まり、画面番号はID + 1。次のIDは1488。既存IDを変更・再利用しません。
 4. 新カテゴリの場合はファイルを作成し、`docs/lab.html` の `registry.js` と `app.js` の間に script を追加してください。
 5. `npm run catalog:sync` 、`npm run check` とブラウザ試験を実行します。
 
 ```js
-[1452,"文字の新表現","形態","説明","強度","密度","描画の仕組み"]
+[1488,"文字の新表現","形態","説明","強度","密度","描画の仕組み"]
 // 同じファイルの switch 内
-case 1452: {
+case 1488: {
   for (const p of pts) {
     ctx.globalAlpha = .2 + b * .8;
     dot(p.x + Math.sin(t + p.y * .03) * a * 20, p.y, step * .6);
@@ -287,15 +287,15 @@ https://yamaguchiyoshito.github.io/typography-lab/composition-gallery.html
 - 現在の曲に歌詞を紐付け、別の曲ではその歌詞を使わない。同じタブで元の曲へ戻ると復元。歌詞データはタブのメモリ内にのみ保持し、外部送信・永続保存しない。共有URLは設定と通常の曲名/副題のみ。受信側は同じ歌詞を読み込む必要がある。Labリンクは通常の曲名による作品設定を開く。歌詞付きの完成画像はTheaterのPNG/GIFを使用。
 - `npm run test:theater-lyrics` で模擬Music再生位置、LRC、曲切替、全モード、URL、PNG、手動入力を検証。実機の再生位置取得・音響同期は未検証。
 
-### Art Direction（46方向）
+### Art Direction（58方向）
 
-技法索引の [Art Direction](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection) タブでは、6カテゴリ・46方向の実描画を比較できる。英語名・日本語名・説明・横断タグで検索し、カードを開くと同じパラメータの作品をLabで再現する。各カードの「生成ルール」から設計意図・構図・文字組み・配色・背景・禁止事項を読める。従来の30方向のうち5方向を再設計し、19方向を新設。選択・ランダム・索引から除外した15方向も共有URL用にIDを保持する。新しい方向性はルールと結合レシピを定義してから公開する。[デザイン規則](design/ART_DIRECTION.md) は `npm run art:sync` で共通レジストリから再生成する。
+技法索引の [Art Direction](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection) タブでは、6カテゴリ・58方向の実描画を比較できる。英語名・日本語名・説明・横断タグで検索し、カードを開くと同じパラメータの作品をLabで再現する。各カードの「生成ルール」から設計意図・構図・文字組み・配色・背景・禁止事項を読める。選択・ランダム・索引から除外した15方向も共有URL用にIDを保持する。新しい方向性はルールと結合レシピを定義してから公開する。[デザイン規則](design/ART_DIRECTION.md) は `npm run art:sync` で共通レジストリから再生成する。
 
 LabとTheaterの **Art Direction** は、作品の美的方向性を選ぶ上位の生成軸。単なる技法の寄せ集めではなく、候補を制約付きで組み合わせる。自由（従来どおり）、指定（同じ方向性で変奏）、ランダム（作品ごとに方向性を変更）から選択できる。Labでは変奏ボタン・全画面ランダム送り、Theaterでは変奏ボタン・通常の作品送りに対応。指定時の初回適用は全対象軸を生成し、その後は選択されたランダム対象だけを変える。方向性自体をランダムにする場合は全対象軸を生成する。人物・媒体は元の設定または個別のランダム設定に従う。
 
-[46方向・376点の参考画像を開く](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images)。既存34方向は各10点、新着12方向は各3点を掲載。作品名・作家名・収蔵先・着眼点を入力すると、該当する作品を表示する。「全方向」から方向性を選ぶと、絞り込んだ状態のURLを共有できる。資料は造形上の比較のために選定しており、各作家を特定の様式に分類する意図はない。リンクと着眼点は `docs/js/art-references.js` で管理する。比較用の縮小図版は `docs/assets/references/{方向性ID}-{連番}.webp` に長辺360px以内で保存する。各図版から出典を開ける。各作品の権利は原作者・権利者に帰属する。
+[58方向・400点の参考作品を開く](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images)。最初の34方向は各10点、第4弾は各3点、第5弾は各2点を掲載。作品名・作家名・収蔵先・着眼点を入力すると、該当する作品を表示する。「全方向」から方向性を選ぶと、絞り込んだ状態のURLを共有できる。資料は造形上の比較のために選定しており、各作家を特定の様式に分類する意図はない。リンクと着眼点は `docs/js/art-references.js` と `docs/js/art-field-references.js` で管理する。比較用の縮小図版は `docs/assets/references/{方向性ID}-{連番}.webp` に保存する。第5弾の図版は長辺400〜760px、従来分は360px以内。各図版から出典を開ける。各作品の権利は原作者・権利者に帰属する。
 
-[デザイン規則](design/ART_DIRECTION.md) に沿い、46方向に固有の142構図を使用する。各カードの「構図を比較する」から同じ主題の作例を一覧できる。実験室の方向性パネルでは入力した主題をそのまま比較する。
+[デザイン規則](design/ART_DIRECTION.md) に沿い、58方向に固有の178構図を使用する。各カードの「構図を比較する」から同じ主題の作例を一覧できる。実験室の方向性パネルでは入力した主題をそのまま比較する。
 
 | 方向 | 技法番号 | 構図の決め方 |
 | --- | --- | --- |
@@ -345,8 +345,26 @@ LabとTheaterの **Art Direction** は、作品の美的方向性を選ぶ上位
 | メールアート | 1444–1446 | 一枚の往信、消印の列、返信の転写 |
 | ネオン管の筆跡 | 1447–1449 | 二色の筆跡、折り返し、一字ずつの反転 |
 | 判じ絵 | 1450–1452 | 一列の謎、上下二段、欄外の答え |
+| 二つの速度で読む | 1453–1455 | 右端の速報、足元の時報、余白の伝言 |
+| 吊られた文字 | 1456–1458 | ビーズの暖簾、結晶の弧、二重の吊り幕 |
+| 裏側まで組む | 1459–1461 | 縦の折り目、横開き、蛇腹の頁 |
+| 声の調子を読む字幕 | 1462–1464 | 二人の応答、声の輪、一行の持続 |
+| 身振りで組む | 1465–1467 | 最初の一字、指揮の弧、二列の反響 |
+| 一人ひとりの字形 | 1468–1470 | 交互の署名、呼び交わす二行、連名の見本帳 |
+| 街から一字ずつ採集 | 1471–1473 | 軒先の一列、袖看板、街の活字箱 |
+| 機械の記法で組む | 1474–1476 | 縮む角括弧、桁の分解、残量の格子 |
+| 道具の通り道で描く | 1477–1479 | 平行な切削、横糸の折り返し、試し彫り |
+| 改行を保ったまま濃淡を動かす | 1480–1482 | 斜めに渡る影、同心の波、折り返す強調 |
+| 字になる途中を見せる | 1483–1485 | 粒から線へ、左右の出会い、語の連鎖 |
+| 読む位置を選ぶ文字 | 1486–1488 | 縦のひだ、針の先端、両側の見本 |
 
-[新着12方向の作例](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&direction=readings) · [参考作品36点](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images&direction=readings)
+[新着12方向「ジャンルになる前。」](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&direction=emerging) · [比較作品24点](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images&direction=emerging) · [東京TDC賞2027の11作品](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images&direction=tokyo)
+
+12組の比較作品に、東京TDC賞一覧を別掲。重複する3作品を除いて32作品、図版は70枚。画像を拡大すると左右キーで別カットを選べる。各画像の出典は個別に記録している。
+
+「身振りで組む」は実験室の画面をドラッグして傾きを伝える。「読む位置を選ぶ文字」は副題を入れ、画面上の左右の位置で主題と副題を切り替える。三つ目の構図で二つの言葉を並べて確認できる。「声の調子を読む字幕」は主題と副題を台詞に見立てた時間表現で、実音声の解析は行わない。時計や濃淡の変化は実験室の再生時刻を使う。
+
+[第4弾の12方向の作例](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&direction=readings) · [参考作品36点](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images&direction=readings)
 
 「視点でつながる文字」は視点の左右を50にすると正面で揃う。「暦の文字組み」は副題に `2028-02` のような年月を入れると指定月で組む。「判じ絵」は「認識のかたち」など読みが登録された言葉を絵に置き換え、未登録の文字は原文を残す。「電光の列」と「ネオン管の筆跡」は時間に応じて動く。
 

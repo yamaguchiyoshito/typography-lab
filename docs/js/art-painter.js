@@ -106,7 +106,19 @@ function drawArtStudy({direction,index},a,b){
   light:paintLight,
   mail:paintMail,
   neon:paintNeon,
-  rebus:paintRebus
+  rebus:paintRebus,
+  tempo:paintTempo,
+  suspended:paintSuspended,
+  verso:paintVerso,
+  captions:paintCaptions,
+  gesture:paintGesture,
+  signatures:paintSignatures,
+  vernacular:paintVernacular,
+  syntax:paintSyntax,
+  toolpath:paintToolpath,
+  duplex:paintDuplex,
+  coalesce:paintCoalesce,
+  lenticular:paintLenticular
  };
  ctx.save();
  try{

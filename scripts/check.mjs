@@ -11,7 +11,7 @@ const techniques=files.filter(f=>f.startsWith('js/techniques/'));
 assert.deepEqual([...techniques].sort(),readdirSync(resolve(docs,'js/techniques')).filter(f=>f.endsWith('.js')).map(f=>'js/techniques/'+f).sort());
 const catalog=readFileSync(resolve(docs,"catalog.html"),"utf8");
 const catalogFiles=[...catalog.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
-assert.deepEqual(catalogFiles,["js/registry.js",...techniques,"js/palettes.js","js/format-presets.js","js/layout-presets.js","js/background-expansion.js","js/music-backgrounds.js","js/background-presets.js","js/silhouette-assets.js","js/silhouette-presets.js","js/local-font-family.js","js/art-direction.js","js/art-references.js","js/catalog.js"],"Run npm run catalog:sync after adding techniques");
+assert.deepEqual(catalogFiles,["js/registry.js",...techniques,"js/palettes.js","js/format-presets.js","js/layout-presets.js","js/background-expansion.js","js/music-backgrounds.js","js/background-presets.js","js/silhouette-assets.js","js/silhouette-presets.js","js/local-font-family.js","js/art-direction.js","js/art-field-references.js","js/art-references.js","js/catalog.js"],"Run npm run catalog:sync after adding techniques");
 const explorer=readFileSync(resolve(docs,"explore.html"),"utf8");
 const explorerFiles=[...explorer.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
 assert.deepEqual(explorerFiles,["js/registry.js",...techniques,"js/palettes.js","js/format-presets.js","js/layout-presets.js","js/background-expansion.js","js/music-backgrounds.js","js/background-presets.js","js/silhouette-assets.js","js/silhouette-presets.js","js/explore.js"],"Run npm run catalog:sync after adding techniques");
@@ -21,21 +21,25 @@ assert.deepEqual(homeFiles,["js/registry.js",...techniques,"js/home.js"],"Run np
 const scope=vm.createContext({});
 for(const f of files){const source=readFileSync(resolve(docs,f),'utf8');const script=new vm.Script(source,{filename:f});if(f==='js/registry.js'||f.startsWith('js/techniques/'))script.runInContext(scope)}
 const count=vm.runInContext('validateRegistry(); modes.length',scope);
-assert(count===1452);
+assert(count===1488);
 const expectedNew=[20,16,16,16,16,12,8];
 assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(Object.values(modes.slice(1096,1200).reduce((a,m)=>(a[m[1]]=(a[m[1]]||0)+1,a),{})))",scope)),expectedNew);
 assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(Object.values(modes.slice(1200,1260).reduce((a,m)=>(a[m[1]]=(a[m[1]]||0)+1,a),{})))",scope)),[10,10,10,10,10,10]);
 assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(Object.values(modes.slice(1260,1284).reduce((a,m)=>(a[m[1]]=(a[m[1]]||0)+1,a),{})))",scope)),[8,8,8]);
 console.log('Registry valid:',count,'techniques in',techniques.length,'files');
 
+const fieldPainters=['js/art-field-time.js','js/art-field-material.js','js/art-field-print.js'];
+const painterIndex=files.indexOf('js/art-painter.js');
+assert(painterIndex>=fieldPainters.length);
+assert.deepEqual(files.slice(painterIndex-fieldPainters.length,painterIndex),fieldPainters);
 const composition=readFileSync(resolve(docs,'composition.html'),'utf8');
 const compositionFiles=[...composition.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
-assert.deepEqual(compositionFiles,["js/registry.js",...techniques,"js/palettes.js","js/gif.js","js/local-font-family.js","js/art-direction.js","js/art-construct.js","js/art-optical.js","js/art-print-nature.js","js/art-letterforms.js","js/art-poster.js","js/art-poetry.js","js/art-manuscripts.js","js/art-sleeves.js","js/art-atlas.js","js/art-readings.js","js/art-impressions.js","js/art-series.js","js/art-signals.js","js/art-painter.js","js/renderer.js","js/composition-engine.js","js/composition-recipes.js","js/composition-source.js","js/composition.js"]);
+assert.deepEqual(compositionFiles,["js/registry.js",...techniques,"js/palettes.js","js/gif.js","js/local-font-family.js","js/art-direction.js","js/art-construct.js","js/art-optical.js","js/art-print-nature.js","js/art-letterforms.js","js/art-poster.js","js/art-poetry.js","js/art-manuscripts.js","js/art-sleeves.js","js/art-atlas.js","js/art-readings.js","js/art-impressions.js","js/art-series.js","js/art-signals.js",...fieldPainters,"js/art-painter.js","js/renderer.js","js/composition-engine.js","js/composition-recipes.js","js/composition-source.js","js/composition.js"]);
 assert(files.includes('js/renderer.js'));assert(files.includes('js/layout-engine.js'));assert(files.includes('js/editorial-layouts.js'));assert(files.includes('js/editorial-typography.js'));assert(files.includes('js/advanced-typography.js'));assert(files.includes('js/layout-presets.js'));assert(files.indexOf('js/fullscreen-shuffle.js')>=0&&files.indexOf('js/fullscreen-shuffle.js')<files.indexOf('js/app.js'));
 // Classic scripts share a single global lexical scope in the browser.
 const gallery=readFileSync(resolve(docs,"composition-gallery.html"),"utf8");
 const galleryFiles=[...gallery.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
-assert.deepEqual(galleryFiles,["js/registry.js",...techniques,"js/palettes.js","js/local-font-family.js","js/art-direction.js","js/art-construct.js","js/art-optical.js","js/art-print-nature.js","js/art-letterforms.js","js/art-poster.js","js/art-poetry.js","js/art-manuscripts.js","js/art-sleeves.js","js/art-atlas.js","js/art-readings.js","js/art-impressions.js","js/art-series.js","js/art-signals.js","js/art-painter.js","js/renderer.js","js/composition-engine.js","js/composition-recipes.js","js/composition-source.js","js/composition-gallery.js"]);
+assert.deepEqual(galleryFiles,["js/registry.js",...techniques,"js/palettes.js","js/local-font-family.js","js/art-direction.js","js/art-construct.js","js/art-optical.js","js/art-print-nature.js","js/art-letterforms.js","js/art-poster.js","js/art-poetry.js","js/art-manuscripts.js","js/art-sleeves.js","js/art-atlas.js","js/art-readings.js","js/art-impressions.js","js/art-series.js","js/art-signals.js",...fieldPainters,"js/art-painter.js","js/renderer.js","js/composition-engine.js","js/composition-recipes.js","js/composition-source.js","js/composition-gallery.js"]);
 for(const group of [files,catalogFiles,compositionFiles,galleryFiles])new vm.Script(group.map(f=>readFileSync(resolve(docs,f),'utf8')).join('\n;\n'));
 
 // Every public page shares the brand and borderless navigation. Home exposes only the core three destinations.
@@ -74,22 +78,63 @@ console.log('Homepage thumbnail assets valid: nine inline WebP previews');
 
 
 // Check the illustrated sources for each active direction.
-const refSet=vm.runInNewContext(readFileSync(resolve(docs,'js/art-references.js'),'utf8')+'\nartReferences');
+const refData=['art-field-references.js','art-references.js'].map(f=>readFileSync(resolve(docs,'js',f),'utf8')).join('\n;\n');
+const [refSet,selection]=vm.runInNewContext(refData+'\n;[artReferences,tokyoSelection]');
 const active=vm.runInNewContext(readFileSync(resolve(docs,'js/art-direction.js'),'utf8')+'\nArtDirection.activeProfiles',{window:{}});
+assert.equal(active.length,58);
 assert.equal(active.filter(p=>p.collection==='readings').length,12);
-const images=[],sources=new Set();
+assert.equal(active.filter(p=>p.collection==='emerging').length,12);
+assert.deepEqual(Object.keys(refSet).sort(),Array.from(active,p=>p.id).sort());
+const images=new Set(),sources=new Set(),fieldImages=new Map(),fieldWorks=new Set();
+function checkImage(file){
+ assert.match(file,/^[a-z0-9-]+\.webp$/);
+ const bytes=readFileSync(resolve(docs,'assets/references',file));
+ assert.equal(bytes.toString('ascii',0,4),'RIFF',file);
+ assert.equal(bytes.toString('ascii',8,12),'WEBP',file);
+ images.add(file);
+}
+function checkFieldWork(ref){
+ assert(ref.title&&ref.note&&ref.credit&&ref.images.length>0);
+ const urls=[ref.url,...ref.sources];
+ assert(urls.every(url=>new URL(url).protocol==='https:'),ref.title);
+ assert.equal(ref.imageSources.length,ref.images.length,ref.title);
+ assert.equal(ref.imageSources[0],ref.url,ref.title);
+ assert.equal(new Set(ref.images).size,ref.images.length,ref.title);
+ for(const [i,file] of ref.images.entries()){
+  const source=ref.imageSources[i];
+  assert(urls.includes(source),file);
+  checkImage(file);
+  // A repeated photograph in the Tokyo selection must keep its work and source.
+  if(fieldImages.has(file))assert.deepEqual(fieldImages.get(file),[ref.title,source],file);
+  fieldImages.set(file,[ref.title,source]);
+ }
+ fieldWorks.add(ref.title);
+}
 for(const {id:key,collection} of active){
  const refs=refSet[key];
- assert.equal(refs?.length,collection==='readings'?3:10,'Unexpected reference count for '+key);
+ assert.equal(refs?.length,collection==='emerging'?2:collection==='readings'?3:10,'Unexpected reference count for '+key);
  for(const [i,ref] of refs.entries()){
   assert(ref.title&&ref.note&&ref.credit&&new URL(ref.url).protocol==='https:',key);
   const file=key+'-'+i+'.webp';
-  const bytes=readFileSync(resolve(docs,'assets/references',file));
-  assert.equal(bytes.toString('ascii',0,4),'RIFF');
-  assert.equal(bytes.toString('ascii',8,12),'WEBP');
-  images.push(file);sources.add(ref.url);
+  if(collection==='emerging'){
+   assert.equal(ref.images[0],file);
+   checkFieldWork(ref);
+  }else checkImage(file);
+  assert(!sources.has(ref.url),'Duplicate direction source: '+ref.url);
+  sources.add(ref.url);
  }
 }
-assert.deepEqual(images.sort(),readdirSync(resolve(docs,'assets/references')).filter(name=>name.endsWith('.webp')).sort());
-assert.equal(sources.size,images.length);
-console.log('Art Direction references:',images.length,'sources with local previews');
+assert.equal(sources.size,400);
+assert.equal(fieldWorks.size,24);
+assert.equal(fieldImages.size,62);
+assert.equal(selection.length,11);
+assert.equal(new Set(selection.map(ref=>ref.title)).size,11);
+for(const ref of selection){
+ assert.equal(ref.images.length,1);
+ checkFieldWork(ref);
+}
+assert.equal(fieldWorks.size,32);
+assert.equal(fieldImages.size,70);
+assert.equal(images.size,446);
+assert.deepEqual([...images].sort(),readdirSync(resolve(docs,'assets/references')).filter(name=>name.endsWith('.webp')).sort());
+console.log('Art Direction references:',sources.size,'direction sources,',selection.length,'Tokyo selections,',images.size,'local images');

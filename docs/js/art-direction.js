@@ -45,6 +45,18 @@ const artStudyColors={
  light:[["#ff551f","#100f0e","#83ece9","#e83f19"],["#85edca","#0c181c","#ed6849","#1a8e9d"],["#eeeec5","#121028","#a697ff","#6c92eb"]],
  mail:[["#18385a","#ede5d2","#ba2b16","#486859"],["#2a281e","#f9eace","#943111","#3d6080"],["#193623","#e8e7de","#a5272f","#975620"]],
  neon:[["#e4dcff","#120f1b","#9b52ff","#ff3748"],["#ffe2bc","#1a0f12","#ff642a","#4fd9ff"],["#d5fff4","#08151e","#1fb897","#ff5496"]],
+ tempo:[["#191d21","#faf7ec","#e74427","#212a67"],["#122131","#e4eff3","#1968cb","#081d38"],["#fbf6e8","#141520","#ffb348","#fbefd8"]],
+ suspended:[["#20212b","#f6f2ea","#db4229","#147e81"],["#ecffed","#0c221f","#e8ba51","#61cdc0"],["#251b48","#eee8fc","#6253d2","#b21f52"]],
+ verso:[["#192032","#f9f6ec","#235aa0","#c44a2c"],["#372a24","#efe5d7","#9e3429","#175b48"],["#15362f","#e5f2e8","#405983","#903942"]],
+ captions:[["#fff8e9","#10151f","#ffd065","#82dbe8"],["#271634","#fff2ef","#9b2355","#2653be"],["#fffcec","#0d251e","#e0f471","#f69f88"]],
+ gesture:[["#221333","#ff9178","#942052","#fff0c3"],["#ffead8","#3a175a","#ffa985","#ed6397"],["#142124","#e2ff73","#0a6871","#91ce9c"]],
+ signatures:[["#231b32","#fff5dd","#ce3333","#334cbd"],["#122c20","#e9f4ee","#126452","#b6401b"],["#ffebde","#251932","#ff9fc3","#9db9ff"]],
+ vernacular:[["#143731","#f3ead4","#c13826","#256a9b"],["#25292e","#eee9df","#9a393a","#24765e"],["#1c2853","#fcf2e0","#ab5822","#325aab"]],
+ syntax:[["#c2ff8a","#101e1d","#e6ffd4","#45b89a"],["#12203d","#eaf1fa","#263bbb","#15727d"],["#fef5e3","#271619","#ffae49","#f86f78"]],
+ toolpath:[["#ffedc6","#18262b","#ef6d42","#8cc6b4"],["#16293f","#f6efdc","#b3472d","#306d63"],["#f1f2ff","#171b43","#ff97a1","#8bb6ff"]],
+ duplex:[["#17191c","#f8f5ed","#ca3228","#2256ac"],["#efede3","#201e30","#e7a452","#a5b5f6"],["#222f53","#f5ebdf","#ab342b","#3455a6"]],
+ coalesce:[["#1e242d","#f2ede0","#dc452d","#2542bd"],["#e4f7fb","#111e2a","#64d6c6","#f9aa58"],["#261b3f","#fee7dc","#aa2c37","#5130ac"]],
+ lenticular:[["#e0f7ff","#111531","#ff9754","#7599fb"],["#131d39","#e9eceb","#c0402f","#26599e"],["#fdf0d5","#2d1b31","#f5829d","#a885fd"]],
  rebus:[["#272622","#f6f0e1","#b63724","#293b51"],["#141b24","#e5eded","#963830","#1b4e70"],["#efdaac","#2c2330","#f07843","#a6cfdb"]]
 };
 // Art directions are curated generators, not new technique IDs. Stable IDs and
@@ -559,7 +571,129 @@ const ArtDirection=(()=>{
    avoid:"未登録語の当て推量、勝手な語順の変更、無関係な記号。"
   }
  ];
- for(const [collection,entries] of Object.entries({editions,folios,readings}))for(const {id,name,group,example,...rule} of entries){
+ const emerging=[
+  {
+   id:"tempo",name:"二つの速度で読む",group:groups[4],example:["いつもの場所で","朝の便り"],
+   ...study(1453,"mincho",["700"],[[15,85],[18,82]]),preview:[42,53],
+   intent:"変わらない主題の隣で、短い知らせだけを更新する。",
+   composition:"《Yale School of Art Website》の常設欄と掲示を分ける発想を、側欄、下端、余白に移す。",
+   type:"主題を明朝で固定し、時刻と文字の断片を別の書体で組む。",
+   color:"強い色は更新欄に限る。",
+   surface:"主題に細い罫を添え、掲示が移っても余白を守る。",
+   avoid:"更新に合わせて主題まで動かすこと。"
+  },
+  {
+   id:"suspended",name:"吊られた文字",group:groups[4],example:["風のかたち",""],
+   ...study(1456,"sans",["700"],[[15,85],[18,82]]),preview:[37,70],
+   intent:"吊った粒が揺れから戻る瞬間に、言葉を読ませる。",
+   composition:"《Beads》の糸と《Swing Display》の結晶を手掛かりに、上辺に支点を並べる。",
+   type:"厚みのある字画を、間隔を保った粒に置き換える。",
+   color:"墨と朱、緑と金、紫と紅の組。",
+   surface:"糸の長さに応じて振れ方を変える。",
+   avoid:"支点まで流すこと、粒が重なって隙間を塞ぐこと。"
+  },
+  {
+   id:"verso",name:"裏側まで組む",group:groups[3],example:["紙のむこう","水の記憶"],
+   ...study(1459,"mincho",["400"],[[15,85],[18,82]]),preview:[32,55],
+   intent:"表の余白に、向こう側に刷った言葉を透かす。",
+   composition:"《Ourouboros Wings》の袋とじと《Picalso》の薄紙から、縦、横、蛇腹の折り方を試す。",
+   type:"表の主題は正立、裏の副題は折り目を軸に反転。",
+   color:"紙色の上に墨と薄い藍を重ねる。",
+   surface:"厚みを増すと裏刷りだけが薄くなる。",
+   avoid:"表裏を一緒にぼかすこと。"
+  },
+  {
+   id:"captions",name:"声の調子を読む字幕",group:groups[4],example:["そこにいる？","ここにいるよ。"],
+   ...study(1462,"sans",["700"],[[15,85],[18,82]]),preview:[48,66],
+   intent:"声の持ち主を色で、発話が続く時間を線で示す。",
+   composition:"《Caption with Intention》と《Drafts》から、対話、円弧、一行の三つの位置関係を試す。",
+   type:"主題と副題を二人の台詞と見立て、行ごとに発話を示す。",
+   color:"二つの声には別々の色を割り当てる。",
+   surface:"入力文を一定の周期で交互に読む字幕の試作。",
+   avoid:"実音声を分析したかのような波形や単語ごとの時刻表示。"
+  },
+  {
+   id:"gesture",name:"身振りで組む",group:groups[4],example:["合図を送る",""],
+   ...study(1465,"sans",["700"],[[15,85],[18,82]]),preview:[74,62],
+   intent:"最初の一字の身振りを、距離に応じた遅れで伝える。",
+   composition:"《Orkest Phion》の指揮をヒントに、直線、弧、二列に合図を送る。",
+   type:"先頭の色と角度を変え、後ろの字が順番に応える。",
+   color:"合図を送る字だけ差し色を使う。",
+   surface:"画面の左右にドラッグすると指の動きを追う。",
+   avoid:"全ての字が一斉に傾くこと、動作に手話の意味を付けること。"
+  },
+  {
+   id:"signatures",name:"一人ひとりの字形",group:groups[5],example:["ひとつの声","凪 × 澪"],
+   ...study(1468,"sans",["700"],[[15,85],[18,82]]),preview:[62,33],
+   intent:"書き手ごとに違う線の癖を、一語の中に残す。",
+   composition:"《Tattour》と《Common Sounds》に着想を得て、交互の字、二行、見本帳で個性を比べる。",
+   type:"副題を識別に使い、同じ書き手の傾きや印を揃える。",
+   color:"書き手が変わると差し色も替える。",
+   surface:"同じ字面を違う筆致に見立てて組む。",
+   avoid:"実在の人物の筆跡と取り違える表記。"
+  },
+  {
+   id:"vernacular",name:"街から一字ずつ採集",group:groups[3],example:["まちの記憶","通りの看板"],
+   ...study(1471,"sans",["700"],[[15,85],[18,82]]),preview:[65,52],
+   intent:"一つの通りに集まった看板の違いを一字ずつ読む。",
+   composition:"《The ABCC of CACB》と《Kingston Riverside》から、軒先、袖看板、活字箱へ文字を移す。",
+   type:"主題の各字を看板に見立てる。実際に採集した地名や日付は副題に入力できる。",
+   color:"木や琺瑯を思わせる紙色に二色の塗り。",
+   surface:"板の高低差を残しながら、読む順を揃える。",
+   avoid:"採集していない地名や日付を補うこと。"
+  },
+  {
+   id:"syntax",name:"機械の記法で組む",group:groups[0],example:["残り時間","COUNTDOWN"],
+   ...study(1474,"mono",["700"],[[15,85],[18,82]]),preview:[49,64],
+   intent:"括弧の間隔で残り時間を見積もれるようにする。",
+   composition:"《SHAPESHIFT Festival》の格子と《OpenAI DevDay 2025》の時計から、記号で残量を示す。",
+   type:"等幅数字を固定し、その外側で括弧を動かす。",
+   color:"明るい色が残量を、暗い色が経過分を示す。",
+   surface:"実験室の再生時刻から秒数を計算して繰り返す。",
+   avoid:"動く括弧で数字を押し潰すこと。"
+  },
+  {
+   id:"toolpath",name:"道具の通り道で描く",group:groups[3],example:["線を彫る",""],
+   ...study(1477,"sans",["700"],[[15,85],[18,82]]),preview:[71,54],
+   intent:"刃先や糸がどこを通ったか、線からたどれるようにする。",
+   composition:"《Milling》の平行な切削と《Radical Textiles》の折り返しを、一本の道筋から描き分ける。",
+   type:"太い字画に細い経路を通す。",
+   color:"暗い面と明るい線の組み合わせを基本とする。",
+   surface:"刃先の丸みと隣り合う線の隙間を残す。",
+   avoid:"加工用データと誤認させる寸法の付記。"
+  },
+  {
+   id:"duplex",name:"改行を保ったまま濃淡を動かす",group:groups[4],example:["言葉の間を光が渡る。",""],
+   ...study(1480,"sans",["400"],[[15,85],[18,82]]),preview:[88,42],
+   intent:"句読点と改行の位置を動かさずに、段落に明暗を走らせる。",
+   composition:"《Pezzi》と《Marjoree》の送り幅を保つ発想から、斜め、同心、折り返しの波を作る。",
+   type:"字を置く位置を先に決め、見かけの太さを変える。",
+   color:"紙と墨の差を広く取る。",
+   surface:"波の幅を変えても文字の基線を保つ。",
+   avoid:"太さが変わるたびに組み直すこと。"
+  },
+  {
+   id:"coalesce",name:"字になる途中を見せる",group:groups[5],example:["生まれる文字",""],
+   ...study(1483,"sans",["700"],[[15,85],[18,82]]),preview:[64,50],
+   intent:"集まり始めた粒を、いつ文字として読めるか試す。",
+   composition:"《cosmo-typesetting automaton》の粒と《Symbol Proliferation》の反復を手掛かりに、結合を段階的に見せる。",
+   type:"太めの字形を着地点にする。",
+   color:"結合点と散った粒を二色で分ける。",
+   surface:"一字の内部と語全体で、集まり方を変える。",
+   avoid:"一瞬で完成させて、読み取れる境目を失うこと。"
+  },
+  {
+   id:"lenticular",name:"読む位置を選ぶ文字",group:groups[5],example:["こちらから","むこうへ"],
+   ...study(1486,"sans",["700"],[[15,85],[18,82]]),preview:[14,49],
+   intent:"同じ面から、見る位置に応じて二つの言葉を届ける。",
+   composition:"《傾》と《Sasu 28》から、縦のひだ、針、両側の見本を作る。",
+   type:"左に主題、右に副題を割り当てる。副題が空なら同じ語を使う。",
+   color:"二つの言葉に異なる色を割り当てる。",
+   surface:"左右へドラッグするか、画面を選択して左右キーで動かす。中央が点列になる。",
+   avoid:"一方の語しか読めない構図に固定すること。"
+  }
+ ];
+ for(const [collection,entries] of Object.entries({editions,folios,readings,emerging}))for(const {id,name,group,example,...rule} of entries){
   let profile=profiles.find(p=>p.id===id);
   if(!profile){profile={id};profiles.push(profile)}
   Object.assign(profile,{name,group,example,collection,params:rule.params[0]});
@@ -624,6 +758,18 @@ const ArtDirection=(()=>{
    light:pair(["Noto Sans JP","Hiragino Sans"],["Helvetica Neue","Arial"]),
    mail:pair(["Yu Mincho","MS Gothic"],["Courier New","Menlo"]),
    neon:pair(["Hiragino Sans","Yu Gothic"],["Helvetica Neue","Arial"]),
+   tempo:pair(["Noto Serif JP","Yu Mincho"],["Baskerville","Georgia"]),
+   suspended:pair(["Noto Sans JP","Hiragino Sans"],["Helvetica Neue","Arial"]),
+   verso:pair(["Noto Serif JP","Yu Mincho"],["Baskerville","Georgia"]),
+   captions:pair(["Noto Sans JP","Hiragino Sans"],["Helvetica Neue","Arial"]),
+   gesture:pair(["Noto Sans JP","Hiragino Sans"],["Helvetica Neue","Arial"]),
+   signatures:pair(["Noto Sans JP","Hiragino Sans"],["Helvetica Neue","Arial"]),
+   vernacular:pair(["Noto Sans JP","Hiragino Sans"],["Helvetica Neue","Arial"]),
+   syntax:pair(["MS Gothic","Noto Sans JP"],["Menlo","Courier New"]),
+   toolpath:pair(["Noto Sans JP","Hiragino Sans"],["Helvetica Neue","Arial"]),
+   duplex:pair(["Noto Sans JP","Hiragino Sans"],["Helvetica Neue","Arial"]),
+   coalesce:pair(["Noto Sans JP","Hiragino Sans"],["Helvetica Neue","Arial"]),
+   lenticular:pair(["Noto Sans JP","Hiragino Sans"],["Helvetica Neue","Arial"]),
    rebus:pair(["Yu Mincho","Hiragino Mincho ProN"],["Baskerville","Garamond"])
  };
  // Archived directions retain their broad families, without inheriting any

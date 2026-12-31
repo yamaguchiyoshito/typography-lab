@@ -111,10 +111,10 @@ async function theater(p,href){
 async function references(p){
  await p.goto(cat+'#axis=artDirection&refs=all');
  await p.waitForSelector('.art-refs');
- assert.equal(await p.locator('.art-refs[open]').count(),46);
+ assert.equal(await p.locator('.art-refs[open]').count(),58);
  const links=await p.locator('.art-refs li > a').evaluateAll(els=>els.map(a=>a.href));
- assert.equal(links.length,376);
- assert.equal(new Set(links).size,376);
+ assert.equal(links.length,400);
+ assert.equal(new Set(links).size,400);
  assert(links.every(href=>new URL(href).protocol==='https:'));
  await p.setViewportSize(mobile);
  await fits(p);
@@ -125,21 +125,23 @@ async function references(p){
  await fits(p);
  await p.click('#clear');
  await p.click('#showReferences');
- assert.equal(await p.locator('.ref-direction').count(),46);
- assert.equal(await p.locator('.ref-image').count(),376);
+ assert.equal(await p.locator('.ref-direction').count(),58);
+ assert.equal(await p.locator('.ref-image').count(),400);
  assert.equal(new URLSearchParams(new URL(p.url()).hash.slice(1)).get('refs'),'images');
  await p.reload();
  await p.waitForSelector('.ref-direction');
  const images=await p.locator('.ref-image').evaluateAll(async items=>{
   await Promise.all(items.map(img=>{img.loading='eager';return img.decode()}));
-  return items.map(img=>[img.src,img.naturalWidth,img.naturalHeight,img.closest('a').href,getComputedStyle(img).objectFit]);
+  return items.map(img=>[img.src,img.naturalWidth,img.naturalHeight,img.closest('li').querySelector(':scope > a').href,getComputedStyle(img).objectFit]);
  });
- assert.equal(new Set(images.map(i=>i[0])).size,376);
- assert(images.every(([src,w,h,href,fit])=>src.includes('/assets/references/')&&w>0&&h>0&&Math.max(w,h)<=360&&links.includes(href)&&fit==='contain'));
+ assert.equal(new Set(images.map(i=>i[0])).size,400);
+ assert(images.every(([src,w,h,href,fit])=>src.includes('/assets/references/')&&w>0&&h>0&&links.includes(href)&&fit==='contain'));
+ assert(images.slice(0,376).every(([,w,h])=>Math.max(w,h)<=360));
+ assert(images.slice(376).every(([,w,h])=>Math.max(w,h)<=760));
  await fits(p);
- assert.equal(await p.locator('#resultCount').innerText(),'46方向・376点');
+ assert.equal(await p.locator('#resultCount').innerText(),'58方向・400点');
  const sizes=await p.locator('.ref-direction').evaluateAll(els=>els.map(e=>e.querySelectorAll('.ref-image').length));
- assert.deepEqual(sizes,[...Array(34).fill(10),...Array(12).fill(3)]);
+ assert.deepEqual(sizes,[...Array(34).fill(10),...Array(12).fill(3),...Array(12).fill(2)]);
  await p.fill('#query','Riley');
  await p.waitForFunction(()=>document.querySelectorAll('.ref-image').length===3);
  await p.fill('#query','Riley Cataract');
@@ -157,11 +159,11 @@ async function references(p){
  await fits(p);
  await p.click('#clear');
  await p.selectOption('#category','構成・秩序');
- assert.equal(await p.locator('.ref-image').count(),109);
+ assert.equal(await p.locator('.ref-image').count(),111);
  await p.setViewportSize(desktop);
  await fits(p);
  await p.click('[data-view=grid]');
- assert.deepEqual(await p.locator('.art-card .entry strong').allTextContents(),['Swiss Modernism','Bauhaus','Wayfinding','Art Deco','De Stijl','Constructivism','近代図案文字','Vienna Secession','Isotype','Specimen Plates','番付','連作の背表紙','暦の文字組み']);
+ assert.deepEqual(await p.locator('.art-card .entry strong').allTextContents(),['Swiss Modernism','Bauhaus','Wayfinding','Art Deco','De Stijl','Constructivism','近代図案文字','Vienna Secession','Isotype','Specimen Plates','番付','連作の背表紙','暦の文字組み','機械の記法で組む']);
  await p.click('[data-axis=effect]');
  assert(await p.locator('#showReferences').isHidden());
 }

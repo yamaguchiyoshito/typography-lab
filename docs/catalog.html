@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Typography Lab — 技法索引</title><link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="stylesheet" href="./css/catalog.css?v=editions1"><link rel="stylesheet" href="./css/site-header.css?v=2"></head>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Typography Lab — 技法索引</title><link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="stylesheet" href="./css/catalog.css?v=field1"><link rel="stylesheet" href="./css/site-header.css?v=2"></head>
 <body>
 <header class="site-header"><a class="site-brand" href="./index.html">Typography Lab.</a></header>
 <main>
@@ -9,9 +9,24 @@
 <div class="filters"><label class="search-field">キーワード<input type="search" id="query" placeholder="技法名・説明・番号・パラメータ・タグ" autocomplete="off"></label><label>カテゴリ<select id="category"><option value="">すべて</option></select></label><label>並び順<select id="sort"><option value="category">カテゴリ順</option><option value="number">番号順</option><option value="newest">追加順（新しい順）</option><option value="name">名称順</option></select></label></div>
 <div class="tags-wrap"><div class="tag-label">横断タグ <span>複数選択で絞り込み</span></div><div id="tags" class="tags" aria-label="タグで絞り込み"></div></div>
 <div class="result-head"><select id="refDirection" aria-label="Art Directionの絞り込み" hidden><option value="">全方向</option></select><p id="resultCount" role="status"></p><button type="button" id="clear">絞り込みを解除</button><div class="view-switch" role="group" aria-label="一覧の表示形式"><button type="button" data-view="grid" aria-pressed="true">カード</button><button type="button" data-view="list" aria-pressed="false">リスト</button><button type="button" id="showReferences" data-view="references" aria-pressed="false" hidden>参考画像</button></div></div>
+<nav class="field-links" aria-label="新着の資料" hidden>
+<a href="#axis=artDirection&amp;direction=emerging">新着12方向</a>
+<a href="#axis=artDirection&amp;refs=images&amp;direction=emerging">比較作品24点</a>
+<a href="#axis=artDirection&amp;refs=images&amp;direction=tokyo">東京TDC賞2027 全11作</a>
+</nav>
 <div id="results" class="results"></div><p id="noResults" hidden>一致する技法がありません。検索語やタグを変更してください。</p>
 </section>
-</main><button id="backTop" class="back-top" type="button" aria-label="ページの先頭へ">↑</button>
+</main>
+<dialog id="studyViewer" aria-labelledby="studyTitle">
+ <div class="viewer-inner">
+  <header><h2 id="studyTitle"></h2><button type="button" autofocus>閉じる</button></header>
+  <img alt="">
+  <p></p>
+  <footer><a target="_blank" rel="noopener noreferrer"></a>
+  <div><button type="button" aria-label="前の画像">←</button><output aria-live="polite"></output><button type="button" aria-label="次の画像">→</button></div></footer>
+ </div>
+</dialog>
+<button id="backTop" class="back-top" type="button" aria-label="ページの先頭へ">↑</button>
 <!-- BEGIN TECHNIQUE SCRIPTS (generated) -->
 <script defer src="./js/registry.js"></script>
 <script defer src="./js/techniques/01-form.js"></script>
@@ -76,8 +91,9 @@
 <script defer src="./js/techniques/60-art-editions.js?v=editions1"></script>
 <script defer src="./js/techniques/61-art-folios.js?v=folios1"></script>
 <script defer src="./js/techniques/62-art-readings.js?v=readings1"></script>
+<script defer src="./js/techniques/63-art-field.js?v=field1"></script>
 <!-- END TECHNIQUE SCRIPTS -->
-<script defer src="./js/palettes.js?v=swiss1"></script><script defer src="./js/format-presets.js?v=2"></script><script defer src="./js/layout-presets.js?v=swiss1"></script><script defer src="./js/background-expansion.js?v=1"></script><script defer src="./js/music-backgrounds.js?v=album5"></script><script defer src="./js/background-presets.js?v=pop2"></script><script defer src="./js/silhouette-assets.js?v=real3"></script><script defer src="./js/silhouette-presets.js?v=figures7"></script><script defer src="./js/local-font-family.js?v=fonts2"></script><script defer src="./js/art-direction.js?v=readings1"></script><script defer src="./js/art-references.js?v=readings1"></script>
-<script defer src="./js/catalog.js?v=readings1"></script>
+<script defer src="./js/palettes.js?v=swiss1"></script><script defer src="./js/format-presets.js?v=2"></script><script defer src="./js/layout-presets.js?v=swiss1"></script><script defer src="./js/background-expansion.js?v=1"></script><script defer src="./js/music-backgrounds.js?v=album5"></script><script defer src="./js/background-presets.js?v=pop2"></script><script defer src="./js/silhouette-assets.js?v=real3"></script><script defer src="./js/silhouette-presets.js?v=figures7"></script><script defer src="./js/local-font-family.js?v=fonts2"></script><script defer src="./js/art-direction.js?v=field1"></script><script defer src="./js/art-field-references.js?v=field1"></script><script defer src="./js/art-references.js?v=field1"></script>
+<script defer src="./js/catalog.js?v=field1"></script>
 </body></html>
 

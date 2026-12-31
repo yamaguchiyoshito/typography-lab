@@ -47,6 +47,18 @@ const artAliases={
  light:"LED Text 電光掲示板 LED 点灯 残像 マトリクス メッセージ 電飾 スクロール",
  mail:"Mail Art 郵便 消印 往復書簡 ポストカード メールアート はがき 切手",
  neon:"Neon Script ネオン ネオン管 看板 ガラス管 光跡 手書き 発光",
+ tempo:"TIME 時間 二つの速度 タイマー 速報 掲示 固定欄 更新",
+ suspended:"GRAVITY 重力 ビーズ 振り子 糸 暖簾 シャンデリア 吊り文字",
+ verso:"PAPER 紙 透過 薄紙 裏刷り 折り目 透け 袋とじ",
+ captions:"VOICE 声 字幕 話者 会話 発話 抑揚 応答",
+ gesture:"GESTURE 身体 動作 ドラッグ 指揮 合図 連動 遅延",
+ signatures:"IDENTITY 個人 署名 書き手 異口同聲 筆跡 個性",
+ vernacular:"PLACE 地域 看板 町 街路 採集 アーカイブ ヴァナキュラー",
+ syntax:"SYNTAX 機械 時計 記法 残り時間 カウントダウン 角括弧 格子 時刻",
+ toolpath:"TOOLPATH 工具 切削 刺繍 彫刻 織り機 糸 経路",
+ duplex:"DENSITY デュプレックス 控え 濃淡 文字密度 明暗 送り幅 太さ 段落",
+ coalesce:"EMERGENCE 粒子 創発 結合 自動組版 形成 記号 生成",
+ lenticular:"VIEWPOINT 視点 傾 視角 指向性 レンチキュラー 立体 ひだ ドラッグ",
  rebus:"Rebus 判じ絵 はんじえ 判じ物 絵解き なぞなぞ 音 ことば 絵文字",
  chirashi:"散し書き 散らし書き 仮名 和歌 古筆 色紙 Chirashigaki Scattered Kana",
  jazz:"ジャズジャケット レコード アルバム ジャズ スリーブ Blue Note Jazz album covers",
@@ -84,11 +96,14 @@ const artEntries=ArtDirection.activeProfiles.map((p,i)=>{
  const sample=artSample(p),source=[p.name,p.id,p.id.replace(/-/g,' '),artAliases[p.id]||'',...(p.example||[]),p.group,p.description,...['intent','composition','type','fontGuide','color','surface'].map(k=>p.rule[k]),'Art Direction',...p.effects.map(id=>modes[id-1]?.[0]),...p.layouts.map(id=>layoutPresets.find(r=>r[0]===id)?.[1]),...p.backgrounds.map(id=>backgroundRows.find(r=>r.id===id)?.name)].join(' ');
  const tags=tagRules.filter(([,re])=>re.test(source)).map(([tag])=>tag);
  const profileSearch=normalize(source+' '+tags.join(' '));
- const references=(artReferences[p.id]||[]).map((r,index)=>({index,search:normalize([r.title,r.credit,r.note].join(' '))}));
+ const references=(artReferences[p.id]||[]).map((r,index)=>({index,work:normalize(r.title+' '+r.credit),search:normalize([r.title,r.credit,r.note].join(' '))}));
  return {id:'artDirection-'+p.id,number:i+1,name:p.name,category:p.group,description:p.rule.intent,tags,rule:p.rule,axis:'artDirection',preset:p.id,sample,profileSearch,references,search:[profileSearch,...references.map(r=>r.search)].join(' ')};
 });
 function artPreview(s){return {id:s.tech,text:s.text,subtitle:s.subtitle,font:s.font,weight:s.weight,size:s.size,ink:s.ink,bg:s.bg,typography:s.typography,layout:s.layout,background:{...backgroundDefault,id:s.background,strength:s.bgStrength,scale:s.bgScale,motion:s.bgMotion},params:[s.a,s.b],seed:s.seed,time:s.time,previewWidth:640}}
-function artLink(s){const {tech,...params}=s;return './lab.html?tech='+tech+'#'+new URLSearchParams({...params,artMode:s.artDirection,play:0})}
+function artLink(s,play=0){
+ const {tech,...params}=s;
+ return './lab.html?tech='+tech+'#'+new URLSearchParams({...params,artMode:s.artDirection,play});
+}
 const paletteEntries=paletteGroups.flatMap(([group,rows])=>rows.map(([name,fg,bg])=>({name,group,fg,bg}))).map((p,i)=>({id:'palette-'+i,number:i+1,name:p.name,category:p.group,description:p.fg.toUpperCase()+' / '+p.bg.toUpperCase(),axis:'palette',preset:p.fg+'|'+p.bg,tags:['Pop Art','Swiss Modernism'].includes(p.group)?[p.group,'光・色']:['光・色'],search:normalize(p.name+' '+p.group+' '+p.fg+' '+p.bg),fg:p.fg,bg:p.bg}));
 // Use the same title, subtitle and font for all three structures. Change one
 // axis at a time when the reader is comparing spacing or colour swatches.
@@ -122,13 +137,16 @@ let entries=effectEntries,cats=[],axis='effect';
 const visibleLibrary=key=>key==='layout'&&!$('showExperimentalLayouts').checked?libraries.layout.filter(e=>isRecommendedLayout(e.preset)):key==='typography'&&!$('showExperimentalTypography').checked?libraries.typography.filter(e=>isRecommendedTypography(e.preset)):libraries[key];
 const allEntries=new Map(Object.values(libraries).flat().map(e=>[String(e.id),e]));
 for(const p of ArtDirection.activeProfiles){
- for(const e of allEntries.values())if(e.category===p.name)e.search+=' '+(artAliases[p.id]||'');
+ for(const e of allEntries.values())if(e.category===p.name)e.search+=' '+normalize(artAliases[p.id]||'');
 }
 const refFilter=$('refDirection');
-const collections=new Map([['readings','新着12方向'],['folios','第3弾の12方向'],['editions','第2弾の12方向']]);
+const collections=new Map([['emerging','新着12方向｜ジャンルになる前。'],['readings','第4弾の12方向'],['folios','第3弾の12方向'],['editions','第2弾の12方向']]);
 for(const [id,label] of collections)refFilter.append(new Option(label,id));
+refFilter.append(new Option('東京TDC賞2027 全11作','tokyo'));
 for(const e of artEntries)refFilter.append(new Option(e.name,e.preset));
-refFilter.onchange=()=>{state.category='';$('category').value='';saveCatalogView();render()};
+refFilter.onchange=()=>{
+ if(refFilter.value==='tokyo'){state.view='references';state.tags.clear()}
+ state.category='';$('category').value='';saveCatalogView();render()};
 const state={category:'',query:'',sort:'category',tags:new Set(),view:'grid'};
 function button(text,cl,action){let el=document.createElement('button');el.type='button';el.className=cl;el.textContent=text;el.addEventListener('click',action);return el}
 function selectAxis(next){const previous=axis;axis=next;refFilter.value='';
@@ -157,9 +175,23 @@ function card(e){let a=document.createElement('a');a.className='entry';a.href=e.
  styles.href='./catalog.html#'+new URLSearchParams({axis:'effect',category:e.name});
  styles.className='art-compositions';styles.textContent='構図を比較する（'+e.rule.recipes.length+'）';
  styles.setAttribute('aria-label',e.name+' の構図を比較する');
- article.append(a,styles,details);if(artReferences[e.preset]?.length)article.append(referenceDisclosure(e.preset));return article}
+ if(fieldReferences[e.preset]&&!artStudies[e.sample.tech-1-artStudyFirst].still){
+  const play=document.createElement('a');
+  play.href=artLink(e.sample,1);play.className='study-play';play.target='typography-lab-preview';
+  play.textContent='▶ 再生';play.setAttribute('aria-label',e.name+'を実験室で再生');
+  const actions=document.createElement('div');actions.className='study-actions';
+  actions.append(styles,play);article.append(a,actions,details);
+ }else article.append(a,styles,details);
+ if(artReferences[e.preset]?.length)article.append(referenceDisclosure(e.preset));
+ return article;
+}
 function render(){const words=normalize(state.query.trim()).split(/\s+/).filter(Boolean);let list=entries.filter(e=>(!state.category||e.category===state.category)&&words.every(w=>e.search.includes(w))&&[...state.tags].every(tag=>e.tags.includes(tag)));if(state.sort==='newest')list.sort((a,b)=>(b.number??b.id)-(a.number??a.id));else if(state.sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'ja'));else if(state.sort==='category')list.sort((a,b)=>cats.indexOf(a.category)-cats.indexOf(b.category)||(a.number??a.id)-(b.number??b.id));
- const gallery=state.view==='references';
+ const gallery=state.view==='references',tokyo=refFilter.value==='tokyo';
+ const nav=document.querySelector('.field-links');
+ nav.hidden=axis!=='artDirection';
+ const focus=tokyo?2:refFilter.value==='emerging'?(gallery?1:0):-1;
+ [...nav.children].forEach((link,i)=>i===focus?link.setAttribute('aria-current','page'):link.removeAttribute('aria-current'));
+ $('results').closest('.browse').classList.toggle('tokyo-selection',tokyo);
  refFilter.hidden=axis!=='artDirection';
  if(collections.has(refFilter.value))list=list.filter(e=>ArtDirection.byId.get(e.preset)?.collection===refFilter.value);
  else if(refFilter.value)list=list.filter(e=>e.preset===refFilter.value);
@@ -168,12 +200,19 @@ function render(){const words=normalize(state.query.trim()).split(/\s+/).filter(
  // same work, so a title never picks up another work's attribution.
  if(gallery){
   list=list.map(e=>{
-   const terms=words.filter(w=>!e.profileSearch.includes(w));
+   // A work may also be named in the composition notes. In that case,
+   // matching its title or creator should not pull in the other work.
+   const terms=words.filter(w=>!e.profileSearch.includes(w)||e.references.some(r=>r.work.includes(w)));
    const indices=e.references.filter(r=>terms.every(w=>r.search.includes(w))).map(r=>r.index);
    return {...e,indices};
   }).filter(e=>e.indices.length);
  }
- $('resultCount').textContent=gallery?list.length+'方向・'+list.reduce((n,e)=>n+e.indices.length,0)+'点':list.length+' / '+entries.length+(axis==='artDirection'?' 方向性':' 技法');$('noResults').hidden=list.length>0;$('results').className='results '+state.view;const groups=new Map();for(let e of list){let key=state.sort==='category'?e.category:'一覧';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(e)}let fragment=document.createDocumentFragment();for(let [name,items] of groups){let group=document.createElement('section');group.className='group';let h=document.createElement('h3');h.textContent=name+' · '+items.length+'件';let wrap=document.createElement('div');wrap.className='group-items';for(let e of items)wrap.append(gallery?referenceGallery(e,e.indices):card(e));if(axis==='artDirection'&&state.sort!=='category')group.append(wrap);else group.append(h,wrap);fragment.append(group)}observer.disconnect();queued.clear();$('results').replaceChildren(fragment);for(let el of $('results').querySelectorAll('.entry'))if(!previews.has(el.dataset.id))observer.observe(el);for(let btn of document.querySelectorAll('.tags button'))btn.setAttribute('aria-pressed',String(state.tags.has(btn.dataset.tag)));for(let btn of document.querySelectorAll('[data-view]'))btn.setAttribute('aria-pressed',String(btn.dataset.view===state.view))}
+ if(tokyo){
+  const indices=tokyoSelection.map((r,i)=>({i,search:normalize([r.title,r.credit,r.note].join(' '))}))
+   .filter(r=>words.every(w=>r.search.includes(w))).map(r=>r.i);
+  list=indices.length?[{preset:'tokyo',name:'東京TDC賞2027',category:'受賞作品',indices}]:[];
+ }
+ $('resultCount').textContent=tokyo?(list[0]?.indices.length||0)+' / 11 作品':gallery?list.length+'方向・'+list.reduce((n,e)=>n+e.indices.length,0)+'点':list.length+' / '+entries.length+(axis==='artDirection'?' 方向性':' 技法');$('noResults').hidden=list.length>0;$('results').className='results '+state.view;const groups=new Map();for(let e of list){let key=state.sort==='category'?e.category:'一覧';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(e)}let fragment=document.createDocumentFragment();for(let [name,items] of groups){let group=document.createElement('section');group.className='group';let h=document.createElement('h3');h.textContent=name+' · '+items.length+'件';let wrap=document.createElement('div');wrap.className='group-items';for(let e of items)wrap.append(gallery?referenceGallery(e,e.indices):card(e));if(axis==='artDirection'&&state.sort!=='category')group.append(wrap);else group.append(h,wrap);fragment.append(group)}observer.disconnect();queued.clear();$('results').replaceChildren(fragment);for(let el of $('results').querySelectorAll('.entry'))if(!previews.has(el.dataset.id))observer.observe(el);for(let btn of document.querySelectorAll('.tags button'))btn.setAttribute('aria-pressed',String(state.tags.has(btn.dataset.tag)));for(let btn of document.querySelectorAll('[data-view]'))btn.setAttribute('aria-pressed',String(btn.dataset.view===state.view))}
 let pending; $('query').addEventListener('input',e=>{state.query=e.target.value;clearTimeout(pending);pending=setTimeout(render,100)});
 function saveCatalogView(){
  const u=new URL(location.href),params=new URLSearchParams();
@@ -188,6 +227,7 @@ $('sort').onchange=e=>{state.sort=e.target.value;render()};
 $('clear').onclick=()=>{refFilter.value='';state.category='';state.query='';state.tags.clear();$('category').value='';$('query').value='';saveCatalogView();render()};
 for(let btn of document.querySelectorAll('[data-view]'))btn.onclick=()=>{
  state.view=btn.dataset.view;
+ if(refFilter.value==='tokyo'&&state.view!=='references')refFilter.value='emerging';
  if(axis==='artDirection')saveCatalogView();
  render();
 };
@@ -195,7 +235,8 @@ $('backTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});$('backTop')
  else if(state.view==='references')state.view='grid';
  selectAxis(Object.hasOwn(libraries,initialAxis)?initialAxis:'effect');
  const direction=p.get('direction'),category=p.get('category');
- if(axis==='artDirection'&&(collections.has(direction)||artEntries.some(e=>e.preset===direction))){refFilter.value=direction;render()}
+ if(axis==='artDirection'&&direction==='tokyo'){state.view='references';refFilter.value='tokyo';render()}
+ else if(axis==='artDirection'&&(collections.has(direction)||artEntries.some(e=>e.preset===direction))){refFilter.value=direction;render()}
  else if(cats.includes(category)){state.category=category;$('category').value=category;render()}
 }
 window.addEventListener('hashchange',restoreCatalogHash);restoreCatalogHash();

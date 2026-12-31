@@ -1,6 +1,7 @@
 // Observation prompts by Typography Lab. These are comparative sources, not
 // claims of historical classification. Low-resolution reference images only.
 const artReferences={
+ ...fieldReferences,
  'swiss':[
   {"title":"Der Film · 1960","credit":"Josef Müller-Brockmann / MoMA","note":"題字の重なりを追い、上下に離れた小さな文字の左端を比べる。","url":"https://www.moma.org/collection/works/4882"},
   {"title":"Musica Viva · 1957","credit":"Josef Müller-Brockmann / MoMA","note":"演奏会の情報をどの順で読ませるか。題と小さな文字の距離を見る。","url":"https://www.moma.org/collection/works/4885"},
@@ -473,23 +474,38 @@ const artReferences={
 
 // Keep the original image index when searching within a direction.
 function referenceList(direction,indices=artReferences[direction].keys()){
+ const refs=direction==='tokyo'?tokyoSelection:artReferences[direction];
  const list=document.createElement('ul');
  for(const i of indices){
-  const ref=artReferences[direction][i];
+  const ref=refs[i];
   const row=document.createElement('li'),link=document.createElement('a'),by=document.createElement('small'),note=document.createElement('p');
   const image=new Image(),label=document.createElement('span');
   image.className='ref-image';image.loading='lazy';image.decoding='async';
   image.alt=ref.title+'（'+ref.credit+'）';
-  image.src='./assets/references/'+direction+'-'+i+'.webp';
+  image.src='./assets/references/'+(ref.images?.[0]||direction+'-'+i+'.webp');
   link.href=ref.url;link.target='_blank';link.rel='noopener noreferrer';
-  label.textContent=ref.title+' ↗';link.append(image,label);
+  label.textContent=ref.title+' ↗';
+  if(ref.images)row.append(referenceViews(ref,image));
+  else link.append(image);
+  link.append(label);
   by.textContent=ref.credit;
   if(ref.license){
    const terms=document.createElement('a');
    terms.href=ref.license;terms.target='_blank';terms.rel='noopener noreferrer';terms.textContent='利用条件 ↗';
    by.append(' ',terms);
   }
-  note.textContent=ref.note;row.append(link,by,note);list.append(row);
+  note.textContent=ref.note;row.append(link,by,note);
+  if(ref.sources?.length){
+   const more=document.createElement('div');more.className='ref-sources';
+   for(const url of ref.sources){
+    const source=document.createElement('a');
+    source.href=url;source.target='_blank';source.rel='noopener noreferrer';
+    source.textContent=new URL(url).hostname.replace(/^www\./,'')+' ↗';
+    more.append(source);
+   }
+   row.append(more);
+  }
+  list.append(row);
  }
  return list;
 }
@@ -505,7 +521,63 @@ function referenceGallery(entry,indices){
  section.className='art-refs ref-direction';
  section.dataset.direction=entry.preset;
  heading.textContent=entry.name;
+ if(entry.preset==='tokyo'){
+  section.append(heading,referenceList('tokyo',indices));return section;
+ }
+ if(fieldReferences[entry.preset])section.classList.add('ref-pair');
  lab.href=artLink(entry.sample);lab.target='typography-lab-preview';
  lab.textContent='実験室で試す ↗';lab.setAttribute('aria-label',entry.name+'を実験室で試す');
- heading.append(lab);section.append(heading,referenceList(entry.preset,indices));return section;
+ heading.append(lab);section.append(heading);
+ if(fieldReferences[entry.preset]){
+  const prompt=document.createElement('p');prompt.className='ref-prompt';prompt.textContent=entry.description;
+  section.append(prompt);
+ }
+ section.append(referenceList(entry.preset,indices));return section;
+}
+
+// A single viewer serves all studies. Keep the URL of the photograph separate
+// from the project link: a second view may come from another institution.
+function openReference(ref,i=0){
+ const viewer=document.getElementById('studyViewer'),body=viewer.querySelector('img');
+ const title=viewer.querySelector('h2'),credit=viewer.querySelector('p'),source=viewer.querySelector('a');
+ const [close,prev,next]=viewer.querySelectorAll('button');
+ function show(index){
+  i=(index+ref.images.length)%ref.images.length;
+  const position=(i+1)+' / '+ref.images.length;
+  body.src='./assets/references/'+ref.images[i];body.alt=ref.title+'（'+position+'）';
+  viewer.querySelector('output').textContent=position;
+  source.href=ref.imageSources[i];source.textContent='画像の出典 · '+new URL(source.href).hostname.replace(/^www\./,'')+' ↗';
+ }
+ title.textContent=ref.title;credit.textContent=ref.credit;
+ prev.hidden=next.hidden=ref.images.length===1;
+ close.onclick=()=>viewer.close();
+ prev.onclick=()=>show(i-1);next.onclick=()=>show(i+1);
+ viewer.onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault();show(i+(e.key==='ArrowLeft'?-1:1));
+  }
+ };
+ viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
+ viewer.onclose=()=>body.removeAttribute('src');
+ show(i);viewer.showModal();
+}
+function referenceViews(ref,hero){
+ const strip=document.createElement('div');
+ strip.className='ref-views';
+ for(const [i,file] of ref.images.entries()){
+  const btn=document.createElement('button');
+  btn.type='button';btn.setAttribute('aria-label',ref.title+'の画像 '+(i+1)+' を拡大');
+  btn.onclick=()=>openReference(ref,i);
+  if(i===0){
+   btn.className='ref-cover';
+   const count=document.createElement('span');
+   count.textContent=ref.images.length>1?'拡大 · '+ref.images.length+'枚':'拡大';
+   btn.append(hero,count);
+  }else{
+   const thumb=new Image();thumb.loading='lazy';thumb.decoding='async';thumb.alt='';
+   thumb.src='./assets/references/'+file;btn.append(thumb);
+  }
+  strip.append(btn);
+ }
+ return strip;
 }
