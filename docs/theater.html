@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Typography Theater</title><link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./css/theater.css?v=lyrics1"><link rel="stylesheet" href="./css/art-direction.css?v=1"></head>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Typography Theater</title><link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./css/theater.css?v=album4"><link rel="stylesheet" href="./css/art-direction.css?v=1"></head>
 <body><main id="theater" class="theater" aria-label="Typography Theater">
 <canvas id="screen" aria-label="再生中の文字表現"></canvas>
 <header class="theater-head"><a href="./index.html">Typography Lab<span>.</span></a><span>THEATER</span><a id="edit" href="./lab.html" target="_blank" rel="noopener" aria-label="実験室で開く" title="実験室で開く"></a></header>
@@ -14,90 +14,22 @@
  <button id="png" title="PNG保存" aria-label="PNG保存"></button>
  <button id="gif" title="ループGIF保存" aria-label="ループGIF保存"></button>
  <span class="separator"></span>
- <button id="settings" title="再生設定" aria-label="再生設定" aria-expanded="false"></button>
+ <button id="settings" aria-controls="panel" title="再生設定" aria-label="再生設定" aria-expanded="false"></button>
  <button id="full" title="全画面表示" aria-label="全画面表示"></button>
 </div>
+<div id="musicDock" class="music-dock" aria-label="音楽連動コントローラ">
+ <button id="musicSettings" aria-controls="musicPanel" title="音楽連動設定 (M)" aria-label="音楽連動設定" aria-expanded="false"></button>
 <div id="musicTransport" class="music-transport" aria-label="Apple Musicの操作" hidden>
- <span class="transport-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3h3m12 1a3 3 0 1 1-3-3h3"/></svg></span>
  <button id="musicPrev" type="button" aria-label="Apple Music 前の曲" title="Apple Music 前の曲"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14m13-14-10 7 10 7z"/></svg></button>
  <button id="musicPlayPause" type="button" aria-label="Apple Music 一時停止" title="Apple Music 一時停止"></button>
  <button id="musicNext" type="button" aria-label="Apple Music 次の曲" title="Apple Music 次の曲"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button>
 </div>
+</div>
 <aside id="panel" class="panel" hidden aria-label="再生設定">
  <div class="panel-head"><h1>再生設定</h1><button id="close" aria-label="設定を閉じる"></button></div>
+ <div class="panel-tabs" role="group" aria-label="再生設定の種類"><button type="button" data-general-tab="playback" aria-pressed="true">作品送り</button><button type="button" data-general-tab="design" aria-pressed="false">作品の内容</button></div>
  <div class="panel-content playback-settings">
- <section class="settings-section music-source">
-   <div class="section-heading"><h2>文字列の取得元</h2><div class="segmented" role="group" aria-label="文字列の取得元"><button type="button" id="sourceManual" aria-pressed="true">手動入力</button><button type="button" id="sourceMusic" aria-pressed="false">Apple Music</button></div></div>
-   <div id="musicInfo" class="music-info" hidden>
-     <div class="music-status-row"><span id="musicStatus" role="status" aria-live="polite">未接続</span><button type="button" id="musicRetry" class="text-button">再接続</button></div>
-     <p id="musicControlUpgrade" class="detail" hidden>曲送り・一時停止にはMac連携プログラム v3 が必要です。</p>
-     <p id="musicTrack" class="music-track" hidden></p>
-     <div id="musicMeta" class="music-meta" hidden></div>
-     <div class="segmented music-text-choice" role="group" aria-label="曲の文字列"><button type="button" data-music-text="track" aria-pressed="true">曲名</button><button type="button" data-music-text="album" aria-pressed="false">アルバム名</button></div>
-     <div class="music-preset-grid" role="group" aria-label="音楽連動演出">
-       <button type="button" class="mode-card" data-music-preset="track" aria-pressed="true"><strong>Track</strong><small>曲名だけ追従</small></button>
-       <button type="button" class="mode-card" data-music-preset="album" aria-pressed="false"><strong>Album Art</strong><small>ジャケットの配色・構図</small></button>
-       <button type="button" class="mode-card" data-music-preset="time" aria-pressed="false"><strong>Time Flow</strong><small>曲の時間に合わせて変奏</small></button>
-       <button type="button" class="mode-card" data-music-preset="fusion" aria-pressed="false"><strong>Fusion</strong><small>色彩と時間を連動</small></button>
-     </div>
-     <div class="music-options" id="albumBgOptions"><div class="section-heading"><h2>ジャケット色調の背景</h2></div>
-       <div class="segmented" role="group" aria-label="ジャケット色調の背景"><button type="button" data-album-bg="off" aria-pressed="true">なし</button><button type="button" data-album-bg="album-field" aria-pressed="false">色の場</button><button type="button" data-album-bg="album-pigment" aria-pressed="false">顔料</button><button type="button" data-album-bg="album-atmosphere" aria-pressed="false">大気</button></div>
-       <p class="detail" id="albumBgStatus">色分布・明暗・質感から抽象背景を生成</p>
-     </div><div id="musicArtOptions" class="music-options" hidden>
-       <div class="music-art-row"><img id="musicArtPreview" alt="ジャケット" hidden><div><span id="musicArtStatus">ジャケットを取得中</span><div id="musicSwatches" class="music-swatches"></div></div></div>
-       <div class="segmented music-palette-choice" role="group" aria-label="ジャケット配色"><button type="button" data-music-palette="dominant" aria-pressed="true">代表色</button><button type="button" data-music-palette="complement" aria-pressed="false">補色</button><button type="button" data-music-palette="tone" aria-pressed="false">明暗</button><button type="button" data-music-palette="duotone" aria-pressed="false">色面</button></div>
-       <label class="check"><input type="checkbox" id="musicComposition">画像の重心から構図も生成</label>
-       <label class="music-upload">ジャケット画像を指定<input type="file" id="musicArtFile" accept="image/png,image/jpeg,image/webp,image/gif"></label>
-       <p class="detail">取得できない配信曲では画像を指定できます。画像そのものは作品・共有URLに含めません。</p>
-     </div>
-     <div id="musicTimeOptions" class="music-options" hidden>
-       <div class="section-heading"><span id="musicTimeStatus">再生位置を待っています</span><span id="musicPhase"></span></div>
-       <div class="segmented" role="group" aria-label="時間の変奏"><button type="button" data-music-envelope="cinematic" aria-pressed="true">展開</button><button type="button" data-music-envelope="dynamic" aria-pressed="false">ダイナミック</button><button type="button" data-music-envelope="breath" aria-pressed="false">呼吸</button></div>
-       <p class="detail">Musicの再生位置に追従します。作品送りを停止しても、曲の進行に沿った変奏は続きます。</p>
-     </div>
-     <details id="musicSetup"><summary>Macの接続方法</summary><p>連携プログラムをMacにダウンロードし、ターミナルで起動。Musicを再生して「再接続」を押してください。</p><a class="music-download" href="./tools/music-bridge.py" download="music-bridge.py">Mac用連携プログラム v3 をダウンロード</a><code>python3 ~/Downloads/music-bridge.py</code><p>初回はMusicの操作許可とブラウザのローカルネットワーク接続許可を承認してください。</p></details>
-   </div>
- </section>
- <div id="theaterArtDirection" class="settings-section"><section class="art-direction-control" aria-label="Art Direction">
-  <div class="art-heading"><h2>Art Direction</h2><button type="button" data-art-generate title="新しい作品を生成">変奏</button></div>
-  <div class="art-modes" role="group" aria-label="アートディレクション"><button type="button" data-art-mode="free">自由</button><button type="button" data-art-mode="fixed">指定</button><button type="button" data-art-mode="random">ランダム</button></div>
-  <div class="art-value"><span class="art-swatch" aria-hidden="true">Aa</span><div><select aria-label="Art Directionの種類"></select><span class="art-description"></span></div></div>
-</section></div>
- <section class="settings-section subjects">
-   <label>主題<input id="word" maxlength="32" value="More For Me, More For You"></label>
-   <label>副題<input id="subtitle" maxlength="64" placeholder="任意"></label>
- </section>
- <section class="settings-section lyrics-settings">
-   <div class="section-heading"><h2>歌詞連動</h2><label class="check"><input type="checkbox" id="lyricsEnabled">ON</label></div>
-   <div class="lyrics-source-row"><label class="music-upload">LRC / TXTを読み込む<input id="lyricsFile" type="file" accept=".lrc,.txt,text/plain"></label><button id="lyricsClear" type="button" class="text-button">解除</button></div>
-   <details id="lyricsEditor"><summary>歌詞を入力・編集する</summary><textarea id="lyricsInput" rows="5" placeholder="[00:00.00] 新しい光&#10;[00:04.00] 静けさの先へ" aria-label="歌詞入力"></textarea><div class="lyrics-options-row"><label>行の間隔<select id="lyricsStep"><option value="2">2秒</option><option value="3" selected>3秒</option><option value="4">4秒</option><option value="5">5秒</option><option value="8">8秒</option></select></label><button id="lyricsApply" type="button" class="text-button">適用</button></div></details>
-   <p class="detail" id="lyricsStatus" role="status">LRCまたは歌詞を指定してください。</p>
-   <div class="lyrics-options-row"><label>同期補正<select id="lyricsOffset" aria-label="歌詞の同期補正"><option value="-3">−3秒</option><option value="-2">−2秒</option><option value="-1">−1秒</option><option value="-0.5">−0.5秒</option><option value="-0.25">−0.25秒</option><option value="0" selected>0秒</option><option value="0.25">＋0.25秒</option><option value="0.5">＋0.5秒</option><option value="1">＋1秒</option><option value="2">＋2秒</option><option value="3">＋3秒</option></select></label><span id="lyricsPosition" class="axis-count"></span></div>
-   <div class="lyrics-options-row"><label>主題<select id="lyricsSubject"><option value="lyric">歌詞</option><option value="word">代表語</option><option value="track">曲名</option></select></label><label>副題<select id="lyricsSubtitle"><option value="artist">アーティスト / 副題</option><option value="track">曲名 / 主題</option><option value="none">なし</option></select></label></div>
-   <div class="segmented" role="group" aria-label="歌詞切り替えタイミング"><button type="button" data-lyrics-sync="line">歌詞切替</button><button type="button" data-lyrics-sync="time">滞在時間</button><button type="button" data-lyrics-sync="both">両方</button></div>
-   <div id="lyricsModes" class="lyrics-modes" role="group" aria-label="歌詞表現"></div>
-   <p class="detail">Apple Musicの再生位置に同期します。未接続時はTheaterの再生時間でプレビューします。歌詞は外部送信せず、このタブ内だけで保持します。</p>
- </section>
- <section class="settings-section audio-background">
-   <div class="section-heading"><h2>音響背景</h2><span id="audioBgStatus" class="axis-count" role="status">未接続</span></div>
-   <div class="segmented" role="group" aria-label="音声入力"><button type="button" id="audioSystem">システム音声</button><button type="button" id="audioMic">マイク</button><button type="button" id="audioStop" disabled>解除</button></div>
-   <div class="audio-meter" aria-hidden="true"><span id="audioMeter"></span></div>
-   <p id="audioBgDetail" class="detail">音声を保存・送信せず、音の強さと周波数で背景を描画します。未接続時はサンプルです。</p>
-   <div id="audioPatterns" class="audio-patterns" role="group" aria-label="音響背景パターン"></div>
- </section>
- <section class="settings-section local-fonts">
-   <div class="section-heading"><h2>フォント</h2><span id="activeFont" class="axis-count"></span></div>
-   <div class="segmented font-pool" role="group" aria-label="ランダム送りのフォント範囲"><button type="button" data-font-pool="standard" aria-pressed="true">標準</button><button type="button" data-font-pool="local" aria-pressed="false">Macのフォント</button><button type="button" data-font-pool="both" aria-pressed="false">両方</button></div>
-   <button type="button" id="getLocalFonts" class="text-button">Macのフォント一覧を取得</button>
-   <p class="detail" id="fontAccessStatus" role="status">インストール済み書体を選んで使用できます。</p>
-   <div id="localFontPicker" class="local-font-picker" hidden>
-     <input type="search" id="localFontSearch" placeholder="書体名を検索" aria-label="Macのフォントを検索">
-     <div class="section-heading"><div class="axis-actions"><button type="button" id="fontSelectAll" class="text-button">すべて</button><button type="button" id="fontSelectNone" class="text-button">解除</button></div><span id="fontPoolCount" class="axis-count"></span></div>
-     <div id="localFontList" class="local-font-list" role="group" aria-label="ランダム対象のMacフォント"></div>
-   </div>
-   <details class="font-manual"><summary>フォント名を直接指定</summary><div class="font-manual-row"><input id="localFontManual" placeholder="例：ヒラギノ角ゴシック" aria-label="インストール済みフォント名" maxlength="128"><button type="button" id="localFontApply" class="text-button">適用</button></div></details>
-   <p class="detail">チェックした書体をランダム対象に。名前を押すと現在の作品に適用します。</p>
- </section>
+ <div data-general-section="playback">
  <section class="settings-section">
    <div class="section-heading"><h2>滞在時間</h2><div id="timingChoices" class="segmented" role="group" aria-label="滞在時間の変化"></div></div>
    <select id="timing" hidden aria-hidden="true" tabindex="-1"><option value="fixed">一定</option><option value="random">ランダム</option></select>
@@ -122,7 +54,98 @@
    <div id="axes" class="axis-groups"></div>
  </section>
  </div>
+ <div data-general-section="design" hidden>
+ <div id="theaterArtDirection" class="settings-section"><section class="art-direction-control" aria-label="Art Direction">
+  <div class="art-heading"><h2>Art Direction</h2><button type="button" data-art-generate title="新しい作品を生成">変奏</button></div>
+  <div class="art-modes" role="group" aria-label="アートディレクション"><button type="button" data-art-mode="free">自由</button><button type="button" data-art-mode="fixed">指定</button><button type="button" data-art-mode="random">ランダム</button></div>
+  <div class="art-value"><span class="art-swatch" aria-hidden="true">Aa</span><div><select aria-label="Art Directionの種類"></select><span class="art-description"></span></div></div>
+</section></div>
+ <section class="settings-section subjects">
+   <label>主題<input id="word" maxlength="32" value="More For Me, More For You"></label>
+   <label>副題<input id="subtitle" maxlength="64" placeholder="任意"></label>
+ </section>
+ <section class="settings-section local-fonts">
+   <div class="section-heading"><h2>フォント</h2><span id="activeFont" class="axis-count"></span></div>
+   <div class="segmented font-pool" role="group" aria-label="ランダム送りのフォント範囲"><button type="button" data-font-pool="standard" aria-pressed="true">標準</button><button type="button" data-font-pool="local" aria-pressed="false">Macのフォント</button><button type="button" data-font-pool="both" aria-pressed="false">両方</button></div>
+   <button type="button" id="getLocalFonts" class="text-button">Macのフォント一覧を取得</button>
+   <p class="detail" id="fontAccessStatus" role="status">インストール済み書体を選んで使用できます。</p>
+   <div id="localFontPicker" class="local-font-picker" hidden>
+     <input type="search" id="localFontSearch" placeholder="書体名を検索" aria-label="Macのフォントを検索">
+     <div class="section-heading"><div class="axis-actions"><button type="button" id="fontSelectAll" class="text-button">すべて</button><button type="button" id="fontSelectNone" class="text-button">解除</button></div><span id="fontPoolCount" class="axis-count"></span></div>
+     <div id="localFontList" class="local-font-list" role="group" aria-label="ランダム対象のMacフォント"></div>
+   </div>
+   <details class="font-manual"><summary>フォント名を直接指定</summary><div class="font-manual-row"><input id="localFontManual" placeholder="例：ヒラギノ角ゴシック" aria-label="インストール済みフォント名" maxlength="128"><button type="button" id="localFontApply" class="text-button">適用</button></div></details>
+   <p class="detail">チェックした書体をランダム対象に。名前を押すと現在の作品に適用します。</p>
+ </section>
+ </div>
+ </div>
+</aside>
+<aside id="musicPanel" class="panel" hidden aria-label="音楽連動設定">
+ <div class="panel-head"><h1>音楽連動</h1><button id="closeMusic" aria-label="音楽設定を閉じる"></button></div>
+ <div class="panel-tabs" role="group" aria-label="音楽設定の種類"><button type="button" data-music-tab="apple" aria-pressed="true">Apple Music</button><button type="button" data-music-tab="lyrics" aria-pressed="false">歌詞</button><button type="button" data-music-tab="audio" aria-pressed="false">音響背景</button></div>
+ <div class="panel-content playback-settings">
+ <section class="settings-section music-source" data-music-section="apple">
+   <div class="section-heading"><h2>接続・文字列</h2><div class="segmented" role="group" aria-label="文字列の取得元"><button type="button" id="sourceManual" aria-pressed="true">手動入力</button><button type="button" id="sourceMusic" aria-pressed="false">Apple Music</button></div></div>
+   <div id="musicInfo" class="music-info" hidden>
+     <div class="music-status-row"><span id="musicStatus" role="status" aria-live="polite">未接続</span><button type="button" id="musicRetry" class="text-button">再接続</button></div>
+     <p id="musicControlUpgrade" class="detail" hidden>曲送り・一時停止にはMac連携プログラム v3 が必要です。</p>
+     <p id="musicTrack" class="music-track" hidden></p>
+     <div id="musicMeta" class="music-meta" hidden></div>
+     <div class="segmented music-text-choice" role="group" aria-label="曲の文字列"><button type="button" data-music-text="track" aria-pressed="true">曲名</button><button type="button" data-music-text="album" aria-pressed="false">アルバム名</button></div>
+     <div class="music-preset-grid" role="group" aria-label="音楽連動演出">
+       <button type="button" class="mode-card" data-music-preset="track" aria-pressed="true"><strong>Track</strong><small>曲名だけ追従</small></button>
+       <button type="button" class="mode-card" data-music-preset="album" aria-pressed="false"><strong>Album Art</strong><small>ジャケットの配色・構図</small></button>
+       <button type="button" class="mode-card" data-music-preset="time" aria-pressed="false"><strong>Time Flow</strong><small>曲の時間に合わせて変奏</small></button>
+       <button type="button" class="mode-card" data-music-preset="fusion" aria-pressed="false"><strong>Fusion</strong><small>色彩と時間を連動</small></button>
+     </div>
+       <div class="music-art-row" id="musicArtSummary" hidden><img id="musicArtPreview" alt="ジャケット" hidden><div><span id="musicArtStatus">ジャケットを取得中</span><div id="musicSwatches" class="music-swatches"></div></div></div>
+     <div class="music-options" id="albumBgOptions"><div class="section-heading"><h2>ジャケット色調の背景</h2><button type="button" class="text-button" data-album-bg="off" aria-pressed="true">背景なし</button></div>
+       <div class="album-cards" role="group" aria-label="ジャケット色調の背景">
+         <button type="button" data-album-bg="album-field" aria-pressed="false"><canvas width="120" height="75" aria-hidden="true"></canvas><span>色調フィールド</span></button>
+         <button type="button" data-album-bg="album-pigment" aria-pressed="false"><canvas width="120" height="75" aria-hidden="true"></canvas><span>顔料</span></button>
+         <button type="button" data-album-bg="album-atmosphere" aria-pressed="false"><canvas width="120" height="75" aria-hidden="true"></canvas><span>大気</span></button>
+         <button type="button" data-album-bg="album-planes" aria-pressed="false"><canvas width="120" height="75" aria-hidden="true"></canvas><span>色面構成</span></button>
+         <button type="button" data-album-bg="album-strata" aria-pressed="false"><canvas width="120" height="75" aria-hidden="true"></canvas><span>地層</span></button>
+         <button type="button" data-album-bg="album-veil" aria-pressed="false"><canvas width="120" height="75" aria-hidden="true"></canvas><span>透過色面</span></button>
+       </div>
+       <p class="detail" id="albumBgStatus">色の面積比・位置の偏り・明暗・質感から生成</p>
+     </div><div id="musicArtOptions" class="music-options" hidden>
+
+       <div class="segmented music-palette-choice" role="group" aria-label="ジャケット配色"><button type="button" data-music-palette="dominant" aria-pressed="true">代表色</button><button type="button" data-music-palette="complement" aria-pressed="false">補色</button><button type="button" data-music-palette="tone" aria-pressed="false">明暗</button><button type="button" data-music-palette="duotone" aria-pressed="false">色面</button></div>
+       <label class="check"><input type="checkbox" id="musicComposition">画像の重心から構図も生成</label>
+       <label class="music-upload">ジャケット画像を指定<input type="file" id="musicArtFile" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+       <p class="detail">取得できない配信曲では画像を指定できます。画像そのものは作品・共有URLに含めません。</p>
+     </div>
+     <div id="musicTimeOptions" class="music-options" hidden>
+       <div class="section-heading"><span id="musicTimeStatus">再生位置を待っています</span><span id="musicPhase"></span></div>
+       <div class="segmented" role="group" aria-label="時間の変奏"><button type="button" data-music-envelope="cinematic" aria-pressed="true">展開</button><button type="button" data-music-envelope="dynamic" aria-pressed="false">ダイナミック</button><button type="button" data-music-envelope="breath" aria-pressed="false">呼吸</button></div>
+       <p class="detail">Musicの再生位置に追従します。作品送りを停止しても、曲の進行に沿った変奏は続きます。</p>
+     </div>
+
+   </div>
+   <p class="detail" id="musicDisconnected">Apple Musicに接続すると曲名・アーティスト・ジャケット・再生位置を連動できます。</p>
+     <details id="musicSetup"><summary>Macの接続方法</summary><p>連携プログラムをMacにダウンロードし、ターミナルで起動。Musicを再生して「再接続」を押してください。</p><a class="music-download" href="./tools/music-bridge.py" download="music-bridge.py">Mac用連携プログラム v3 をダウンロード</a><code>python3 ~/Downloads/music-bridge.py</code><p>初回はMusicの操作許可とブラウザのローカルネットワーク接続許可を承認してください。</p></details>
+ </section>
+ <section class="settings-section lyrics-settings" data-music-section="lyrics" hidden>
+   <div class="section-heading"><h2>歌詞連動</h2><label class="check"><input type="checkbox" id="lyricsEnabled">ON</label></div>
+   <div class="lyrics-source-row"><label class="music-upload">LRC / TXTを読み込む<input id="lyricsFile" type="file" accept=".lrc,.txt,text/plain"></label><button id="lyricsClear" type="button" class="text-button">解除</button></div>
+   <details id="lyricsEditor"><summary>歌詞を入力・編集する</summary><textarea id="lyricsInput" rows="5" placeholder="[00:00.00] 新しい光&#10;[00:04.00] 静けさの先へ" aria-label="歌詞入力"></textarea><div class="lyrics-options-row"><label>行の間隔<select id="lyricsStep"><option value="2">2秒</option><option value="3" selected>3秒</option><option value="4">4秒</option><option value="5">5秒</option><option value="8">8秒</option></select></label><button id="lyricsApply" type="button" class="text-button">適用</button></div></details>
+   <p class="detail" id="lyricsStatus" role="status">LRCまたは歌詞を指定してください。</p>
+   <div class="lyrics-options-row"><label>同期補正<select id="lyricsOffset" aria-label="歌詞の同期補正"><option value="-3">−3秒</option><option value="-2">−2秒</option><option value="-1">−1秒</option><option value="-0.5">−0.5秒</option><option value="-0.25">−0.25秒</option><option value="0" selected>0秒</option><option value="0.25">＋0.25秒</option><option value="0.5">＋0.5秒</option><option value="1">＋1秒</option><option value="2">＋2秒</option><option value="3">＋3秒</option></select></label><span id="lyricsPosition" class="axis-count"></span></div>
+   <div class="lyrics-options-row"><label>主題<select id="lyricsSubject"><option value="lyric">歌詞</option><option value="word">代表語</option><option value="track">曲名</option></select></label><label>副題<select id="lyricsSubtitle"><option value="artist">アーティスト / 副題</option><option value="track">曲名 / 主題</option><option value="none">なし</option></select></label></div>
+   <div class="segmented" role="group" aria-label="歌詞切り替えタイミング"><button type="button" data-lyrics-sync="line">歌詞切替</button><button type="button" data-lyrics-sync="time">滞在時間</button><button type="button" data-lyrics-sync="both">両方</button></div>
+   <div id="lyricsModes" class="lyrics-modes" role="group" aria-label="歌詞表現"></div>
+   <p class="detail">Apple Musicの再生位置に同期します。未接続時はTheaterの再生時間でプレビューします。歌詞は外部送信せず、このタブ内だけで保持します。</p>
+ </section>
+ <section class="settings-section audio-background" data-music-section="audio" hidden>
+   <div class="section-heading"><h2>音響背景</h2><span id="audioBgStatus" class="axis-count" role="status">未接続</span></div>
+   <div class="segmented" role="group" aria-label="音声入力"><button type="button" id="audioSystem">システム音声</button><button type="button" id="audioMic">マイク</button><button type="button" id="audioStop" disabled>解除</button></div>
+   <div class="audio-meter" aria-hidden="true"><span id="audioMeter"></span></div>
+   <p id="audioBgDetail" class="detail">音声を保存・送信せず、音の強さと周波数で背景を描画します。未接続時はサンプルです。</p>
+   <div id="audioPatterns" class="audio-patterns" role="group" aria-label="音響背景パターン"></div>
+ </section>
+ </div>
 </aside>
 <aside id="favoritesPanel" class="panel" hidden aria-label="お気に入り一覧"><div class="panel-head"><h1>お気に入り</h1><button id="closeFavorites" aria-label="お気に入りを閉じる"></button></div><div id="favoriteList" class="panel-content"></div></aside>
 </main><iframe id="renderer" title="文字表現描画エンジン" aria-hidden="true" tabindex="-1"></iframe>
-<script defer src="./js/gif.js?v=format1"></script><script defer src="./js/local-font-family.js?v=1"></script><script defer src="./js/music-backgrounds.js?v=album3"></script><script defer src="./js/lyrics-core.js?v=1"></script><script defer src="./js/art-direction.js?v=pop1"></script><script defer src="./js/theater.js?v=pop1"></script><script defer src="./js/theater-fonts.js?v=art1"></script><script defer src="./js/theater-music-visuals.js?v=album2"></script><script defer src="./js/theater-music.js?v=motion2"></script><script defer src="./js/theater-audio-background.js?v=motion2"></script><script defer src="./js/theater-lyrics.js?v=art1"></script></body></html>
+<script defer src="./js/gif.js?v=format1"></script><script defer src="./js/local-font-family.js?v=1"></script><script defer src="./js/music-backgrounds.js?v=album4"></script><script defer src="./js/lyrics-core.js?v=1"></script><script defer src="./js/art-direction.js?v=pop1"></script><script defer src="./js/theater.js?v=album4"></script><script defer src="./js/theater-fonts.js?v=art1"></script><script defer src="./js/theater-music-visuals.js?v=album4"></script><script defer src="./js/theater-music.js?v=album4"></script><script defer src="./js/theater-audio-background.js?v=motion2"></script><script defer src="./js/theater-lyrics.js?v=art1"></script></body></html>

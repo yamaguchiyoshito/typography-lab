@@ -18,19 +18,19 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await p.goto(prefix+'theater.html?tech=1285#text=Original&duration=2&axes=font,palette,layout');
  await p.waitForFunction(()=>typeof current!=='undefined'&&current!==null);
  const artData=await p.evaluate(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle='#a62b39';x.fillRect(0,0,64,64);x.fillStyle='#e9d9ac';x.fillRect(0,0,20,64);x.fillStyle='#172e28';x.fillRect(20,48,44,16);return c.toDataURL('image/png').split(',')[1]});
- await p.click('#settings');await p.click('#sourceMusic');await p.waitForFunction(()=>current.state.text==='Track One');assert.equal(artCalls,0);
+ await p.click('#musicSettings');await p.click('#sourceMusic');await p.waitForFunction(()=>current.state.text==='Track One');assert.equal(artCalls,0);
  await p.click('[data-music-preset=album]');await p.waitForFunction(()=>document.querySelector('#musicArtStatus').textContent==='ジャケット解析済み'&&current.state.bg!=='#161b19');
  assert.equal(artCalls,1);assert.equal(await p.locator('#musicArtPreview').isVisible(),true);
  const palette=await p.evaluate(()=>[current.state.ink,current.state.bg]);await p.click('[data-music-palette=tone]');await p.waitForFunction(old=>JSON.stringify([current.state.ink,current.state.bg])!==JSON.stringify(old),palette);
  const artPalette=await p.evaluate(()=>[current.state.ink,current.state.bg]);
  await p.locator('#musicComposition').check();await p.waitForFunction(()=>current.state.layout.startsWith('editorial-'));
- await p.click('#close');await p.click('#next');await p.waitForTimeout(800);assert.deepEqual(await p.evaluate(()=>[current.state.ink,current.state.bg]),artPalette);
- await p.click('#settings');await p.click('[data-music-text=album]');await p.waitForFunction(()=>current.state.text==='Album One');
+ await p.click('#closeMusic');await p.click('#next');await p.waitForTimeout(800);assert.deepEqual(await p.evaluate(()=>[current.state.ink,current.state.bg]),artPalette);
+ await p.click('#musicSettings');await p.click('[data-music-text=album]');await p.waitForFunction(()=>current.state.text==='Album One');
  await p.click('[data-music-preset=fusion]');await p.waitForFunction(()=>musicTimeDriven&&current.state.time===10);
  assert.equal(await p.locator('#next').isDisabled(),false);
  // Use font-only randomization to isolate the musical parameter envelope.
  await p.evaluate(()=>{selectAxes(['font']);settings.motion=true;refreshUI();changeSettings()});
- await p.click('#close');
+ await p.click('#closeMusic');
  const initial=await p.evaluate(()=>({a:current.state.a,b:current.state.b,size:current.state.size,tech:current.state.tech,font:current.state.font}));
  await p.click('#next');await p.waitForFunction(old=>current.state.font!==old,initial.font);
  assert.equal(await p.evaluate(()=>current.state.time),10);
@@ -55,13 +55,13 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await p.mouse.move(500,720);await p.click('#play');song={...song,position:50};await p.waitForFunction(()=>current.state.time===50);assert.equal(await p.evaluate(()=>playing),false);
  // Time Flow (without cover) retains 0.2-second next/previous and automatic
  // switching despite constantly changing bridge playback positions.
- await p.click('#settings');await p.click('[data-music-preset=time]');await p.waitForFunction(()=>current.state.time===50);
- await p.click('[data-duration="0.2"]');await p.click('#close');
+ await p.click('#musicSettings');await p.click('[data-music-preset=time]');await p.waitForFunction(()=>current.state.time===50);
+ await p.click('#settings');await p.click('[data-duration="0.2"]');await p.click('#close');
  await p.click('#play');const fastStart=await p.evaluate(()=>history.length);song={...song,position:51};
  await p.waitForFunction(n=>history.length>=n+3,fastStart,{timeout:10000});
  await p.waitForFunction(()=>current.state.time===51);
  await p.mouse.move(500,720);await p.click('#play');
- await p.click('#settings');await p.click('[data-music-preset=fusion]');
+ await p.click('#musicSettings');await p.click('[data-music-preset=fusion]');
  available=false;song={...song,id:'2',title:'Next',album:'Album Two',position:0};
  await p.waitForFunction(()=>current.state.text==='Album Two'&&document.querySelector('#musicArtStatus').textContent.includes('取得できません'));
  await p.locator('#musicArtFile').setInputFiles({name:'local.png',mimeType:'image/png',buffer:Buffer.from(artData,'base64')});

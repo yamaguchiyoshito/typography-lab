@@ -27,7 +27,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await p.goto(prefix+'theater.html?tech=1285#text=Original');
  await p.waitForFunction(()=>typeof current!=='undefined'&&current!==null);
  assert.equal(await p.locator('#musicTransport').isVisible(),false);
- await p.click('#settings');await p.click('#sourceMusic');await p.waitForFunction(()=>current.state.text==='First track');await p.click('#close');
+ await p.click('#musicSettings');await p.click('#sourceMusic');await p.waitForFunction(()=>current.state.text==='First track');await p.click('#closeMusic');
  assert.equal(await p.locator('#musicTransport').isVisible(),true);
  assert.equal(await p.locator('#musicPlayPause').getAttribute('aria-label'),'Apple Music 一時停止');
  assert.equal(await p.evaluate(()=>playing),false);
@@ -44,6 +44,6 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    const a=await p.locator('#controls').boundingBox(),b=await p.locator('#musicTransport').boundingBox();
    assert(a.x+a.width<=b.x||b.x+b.width<=a.x||a.y+a.height<=b.y||b.y+b.height<=a.y,'transport overlap at '+width);
  }
- await p.click('#settings');await p.click('#sourceManual');assert.equal(await p.locator('#musicTransport').isVisible(),false);
+ await p.click('#musicSettings');await p.click('#sourceManual');assert.equal(await p.locator('#musicTransport').isVisible(),false);
  assert.deepEqual(errors,[]);console.log('Music transport: discrete next/previous/pause/play, independent Theater state, opt-in, and responsive docks passed');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

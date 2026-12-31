@@ -49,7 +49,7 @@ function popCatalogSample(e){
  else if(e.axis==='palette'){s.tech=1312;s.layout='pop-stacked';s.typography='pop-packed';s.background='pop-ben-day';s.bgStrength=48; s.ink=e.fg;s.bg=e.bg}
  return s;
 }
-function catalogSample(e){return e.axis==='artDirection'?e.sample:popCatalogSample(e)??(e.axis==='palette'?{tech:1285,text:'認識のかたち',ink:e.fg,bg:e.bg,typography:'original',layout:'original',background:'plain',bgStrength:0,font:'sans-serif',weight:'700',size:100,a:50,b:100,time:.8,seed:321}:null)}
+function catalogSample(e){if(e.axis==='background'&&albumBackgroundIds.has(e.preset))return {tech:1285,text:'認識のかたち',ink:'#fff9e8',bg:'#35374a',typography:'original',layout:'original',background:e.preset,bgStrength:100,bgScale:100,bgMotion:0,font:'sans-serif',weight:'700',size:100,a:50,b:100,time:.8,seed:321};return e.axis==='artDirection'?e.sample:popCatalogSample(e)??(e.axis==='palette'?{tech:1285,text:'認識のかたち',ink:e.fg,bg:e.bg,typography:'original',layout:'original',background:'plain',bgStrength:0,font:'sans-serif',weight:'700',size:100,a:50,b:100,time:.8,seed:321}:null)}
 function catalogSampleLink(s){const {tech,...params}=s;delete params.artDirection;return './lab.html?tech='+tech+'#'+new URLSearchParams({...params,play:0})}
 const libraries={palette:paletteEntries,artDirection:artEntries,silhouette:silEntries,format:formatEntries,effect:effectEntries,typography:axisEntries(orderedTypographyPresets(),'typography'),layout:axisEntries(orderedLayoutPresets(),'layout'),background:backgroundEntries};
 let entries=effectEntries,cats=[],axis='effect';

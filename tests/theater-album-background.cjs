@@ -9,20 +9,34 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    const art=route.request().url().endsWith('/artwork');if(art)calls++;return route.fulfill({json:art?{...song,available:true,mime:'image/png',image:artData}:song,headers:{'access-control-allow-origin':site,'cache-control':'no-store'}});
  });
  await p.goto(prefix+'theater.html?tech=1285#text=Original&axes=params&play=0');await p.waitForFunction(()=>typeof current!=='undefined'&&current!==null);
+ // Identical histograms with different spatial structure must not produce the same tone.
+ const spatial=await p.evaluate(()=>{
+   const cvs=document.createElement('canvas');cvs.width=cvs.height=64;const g=cvs.getContext('2d');
+   const samples=[false,true].map(reverse=>{g.fillStyle='#122743';g.fillRect(0,0,64,64);g.fillStyle='#e89f45';g.fillRect(reverse?39:0,0,25,64);return TheaterMusicVisuals.analyze(g.getImageData(0,0,64,64).data,64,64)});
+   const [a,b]=samples.map(v=>albumToneDecode(v.albumTone));const c=document.createElement('canvas');c.width=240;c.height=150;const ctx=c.getContext('2d');
+   const frames=samples.map(v=>{paintAlbumBackground('album-field',{c:ctx,W:240,H:150,a:1,s:1,seed:321,fg:'#ffffff',bg:'#122743'},v.albumTone);return c.toDataURL()});
+   const legacy=albumToneEncode([{color:[18,39,67],weight:1}],.1);
+   return {sameColors:JSON.stringify(a.entries.map(({color,weight})=>({color,weight})))===JSON.stringify(b.entries.map(({color,weight})=>({color,weight}))),differentTone:samples[0].albumTone!==samples[1].albumTone,differentFrame:frames[0]!==frames[1],legacy:albumToneDecode(legacy).version,invalid:albumToneDecode('a2.0000.ff')};
+ });
+ assert.deepEqual(spatial,{sameColors:true,differentTone:true,differentFrame:true,legacy:1,invalid:null});
+ // The two settings controllers are mutually exclusive and do not start music.
+ await p.click('#settings');assert(await p.locator('#panel').isVisible());assert(!await p.locator('#musicPanel').isVisible());assert(!await p.locator('#sourceMusic').isVisible());await p.click('[data-general-tab=design]');assert(await p.locator('#word').isVisible());assert(!await p.locator('#durations').isVisible());await p.click('#musicSettings');assert(!await p.locator('#panel').isVisible());assert(await p.locator('#musicPanel').isVisible());await p.click('[data-music-tab=lyrics]');assert(await p.locator('#lyricsEnabled').isVisible());assert(!await p.locator('#sourceMusic').isVisible());await p.click('[data-music-tab=audio]');assert(await p.locator('#audioSystem').isVisible());await p.click('[data-music-tab=apple]');assert(await p.locator('#sourceMusic').isVisible());await p.click('#closeMusic');assert.equal(calls,0);
  const arts=await p.evaluate(()=>[0,1].map(variant=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');for(let y=0;y<8;y++)for(let n=0;n<8;n++){x.fillStyle='hsl('+((variant*137+n*35+y*11)%360)+' '+(48+y*6)+'% '+(15+n*8)+'%)';x.fillRect(n*8,y*8,8,8)}return c.toDataURL('image/png').split(',')[1]}));artData=arts[0];
- await p.click('#settings');await p.click('#sourceMusic');await p.waitForFunction(()=>current.state.text==='First');assert.equal(calls,0);
+ await p.click('#musicSettings');await p.click('#sourceMusic');await p.waitForFunction(()=>current.state.text==='First');assert.equal(calls,0);
  await p.click('[data-album-bg=album-field]');await p.waitForFunction(()=>current.state.background==='album-field'&&!!albumToneDecode(current.state.bgTone));assert.equal(calls,1);
- const first=await p.evaluate(()=>({tone:current.state.bgTone,profile:albumToneDecode(current.state.bgTone),url:theaterUrl(),link:labUrl(current.state),images:screen.toDataURL()}));assert.equal(first.profile.entries.length,12);assert(first.profile.entries.every(e=>e.weight>0));assert(first.url.includes('bgTone=')&&!first.url.includes(artData));
- const images=[first.images];for(const id of ['album-pigment','album-atmosphere']){await p.click('[data-album-bg='+id+']');await p.waitForFunction(id=>current.state.background===id,id);images.push(await p.evaluate(()=>screen.toDataURL()));assert.equal(await p.evaluate(()=>current.state.bgTone),first.tone)}assert.equal(new Set(images).size,3);
- await p.click('#close');await p.click('#next');await p.waitForFunction(()=>history.length>1);assert.equal(await p.evaluate(()=>current.state.bgTone),first.tone);
+ await p.screenshot({path:'/tmp/album4-theater-desktop.png'});
+ const first=await p.evaluate(()=>({tone:current.state.bgTone,profile:albumToneDecode(current.state.bgTone),url:theaterUrl(),link:labUrl(current.state),images:screen.toDataURL()}));assert.equal(first.profile.version,2);assert.equal(first.profile.entries.length,12);assert(first.profile.entries.every(e=>Number.isFinite(e.x)&&Number.isFinite(e.y)&&Number.isFinite(e.spread)));assert(first.profile.entries.every(e=>e.weight>0));assert(first.url.includes('bgTone=')&&!first.url.includes(artData));
+ const images=[first.images];for(const id of ['album-pigment','album-atmosphere','album-planes','album-strata','album-veil']){await p.click('[data-album-bg='+id+']');await p.waitForFunction(id=>current.state.background===id,id);images.push(await p.evaluate(()=>screen.toDataURL()));assert.equal(await p.evaluate(()=>current.state.bgTone),first.tone)}assert.equal(new Set(images).size,6);
+ await p.click('#closeMusic');await p.click('#next');await p.waitForFunction(()=>history.length>1);assert.equal(await p.evaluate(()=>current.state.bgTone),first.tone);
  artData=arts[1];song={...song,id:'2',title:'Second',album:'Second Album'};
  await p.waitForFunction(old=>current.state.text==='Second'&&current.state.bgTone&&current.state.bgTone!==old,first.tone,{timeout:15000});assert(calls>=2);
  const second=await p.evaluate(()=>({tone:current.state.bgTone,url:theaterUrl(),link:labUrl(current.state)}));
  // The URL carries only compact color statistics, reproduces the background,
  // and never contains raw artwork or creates a new local connection.
- assert(second.tone.length<130);assert(!second.url.includes(artData));
- await p.click('#settings');await p.click('[data-album-bg=off]');await p.waitForFunction(()=>!albumBackgroundIds.has(current.state.background));assert.equal(await p.evaluate(()=>current.state.bgTone),undefined);
+ assert(second.tone.length<200);assert(!second.url.includes(artData));
+ await p.click('#musicSettings');await p.click('[data-album-bg=off]');await p.waitForFunction(()=>!albumBackgroundIds.has(current.state.background));assert.equal(await p.evaluate(()=>current.state.bgTone),undefined);
  await p.goto(second.url);await p.waitForFunction(()=>typeof current!=='undefined'&&current?.state.bgTone===undefined?false:current?.state.bgTone===new URLSearchParams(location.hash.slice(1)).get('bgTone'));assert.equal(await p.evaluate(()=>current.state.bgTone),second.tone);assert.equal(await p.evaluate(()=>playing),false);
  await p.goto(second.link);await p.waitForFunction(()=>currentBackground?.tone===new URLSearchParams(location.hash.slice(1)).get('bgTone'));assert.equal(await p.evaluate(()=>currentBackground.tone),second.tone);
- assert.deepEqual(errors,[]);console.log('Album backgrounds: 12 weighted tones, 3 distinct images, track change, random sequence, off, private URLs and Lab restore passed');
+ await p.setViewportSize({width:390,height:844});await p.goto(second.url);await p.waitForFunction(()=>current!==null);await p.click('#musicSettings');await p.screenshot({path:'/tmp/album4-theater-mobile.png'});assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ assert.deepEqual(errors,[]);console.log('Album backgrounds: 12 weighted tones, 6 distinct images, track change, random sequence, off, private URLs and Lab restore passed');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

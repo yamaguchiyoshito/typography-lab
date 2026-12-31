@@ -13,7 +13,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await p.goto(prefix+'theater.html?tech=1285#text=Font+Test&axes=font');
  await p.waitForFunction(()=>typeof current!=='undefined'&&current!==null);
  assert.equal(await p.evaluate(()=>fontAccessCalls),0);
- await p.click('#settings');await p.click('#getLocalFonts');await p.waitForFunction(()=>document.querySelectorAll('.local-font-row').length===3);
+ await p.click('#settings');await p.click('[data-general-tab=design]');await p.click('#getLocalFonts');await p.waitForFunction(()=>document.querySelectorAll('.local-font-row').length===3);
  assert.equal(await p.evaluate(()=>fontAccessCalls),1);
  assert.equal(await p.evaluate(()=>theaterFontPool().length),3);
  await p.locator('#localFontSearch').fill('Georgia');assert.equal(await p.locator('.local-font-row').count(),1);
@@ -30,6 +30,6 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  // Shared Theater snapshot does not require inventory permission.
  await p.goto(prefix+'theater.html?tech=1285#text=Font+Test&font=local%3AGeorgia');await p.waitForFunction(()=>typeof current!=='undefined'&&current!==null);
  assert.equal(await p.evaluate(()=>fontAccessCalls),0);assert.equal(await p.frameLocator('#renderer').locator('#font').inputValue(),'"Georgia", sans-serif');
- await p.click('#settings');await p.locator('.font-manual summary').click();await p.locator('#localFontManual').fill('Arial');await p.click('#localFontApply');await p.waitForFunction(()=>current.state.font==='local:Arial');
+ await p.click('#settings');await p.click('[data-general-tab=design]');await p.locator('.font-manual summary').click();await p.locator('#localFontManual').fill('Arial');await p.click('#localFontApply');await p.waitForFunction(()=>current.state.font==='local:Arial');
  assert.deepEqual(errors,[]);console.log('Local fonts: explicit permission, family deduplication, search/pool/random/apply, renderer and URL restoration passed');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

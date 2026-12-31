@@ -60,9 +60,9 @@
 .music-status-row [data-connected="true"]{color:#c5e7ce}
 .music-status-row .text-button{font-size:11px;padding:4px 8px}
 .music-track{margin:0;overflow-wrap:anywhere;font-size:12px;color:#d9e8dd}
-.music-info details{font-size:11px;color:#aeb8af}
-.music-info details summary{cursor:pointer;color:#dce6dc}
-.music-info details p{margin:8px 0}
+#musicSetup{font-size:11px;color:#aeb8af}
+#musicSetup summary{cursor:pointer;color:#dce6dc}
+#musicSetup p{margin:8px 0}
 .music-info code{display:block;user-select:all;padding:8px;margin-top:6px;background:#101513;border-radius:6px;overflow-wrap:anywhere}
 .music-download{display:inline-block;color:#cce8d1;text-decoration:underline;text-underline-offset:3px}
 .subjects input:read-only{opacity:.72;cursor:default}
@@ -123,3 +123,34 @@
 .lyrics-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:9px}
 .lyrics-modes button{min-width:0;min-height:42px;padding:6px 3px;border:1px solid #ffffff25;border-radius:7px;background:transparent;color:inherit;font:inherit;font-size:11px;line-height:1.3;cursor:pointer}
 .lyrics-modes button[aria-pressed=true]{background:#e7e4d9;color:#171a18;border-color:#e7e4d9}
+
+/* Two independent controllers; only one settings panel is visible at a time. */
+.panel-tabs{display:flex;gap:4px;margin:0 16px 4px;padding:3px;border-radius:8px;background:#101513;flex-shrink:0}
+.panel-tabs button{flex:1;border:0;border-radius:5px;background:transparent;color:#c0cac1;padding:8px 4px;font-size:12px}
+.panel-tabs button[aria-pressed=true]{background:#d4e7d5;color:#142019;font-weight:600}
+[data-general-section][hidden],[data-music-section][hidden]{display:none!important}
+#musicSettings[data-connected=true]{color:#c9e5c9}
+#musicSettings[aria-expanded=true],#settings[aria-expanded=true]{background:#ffffff20}
+#albumBgOptions [data-album-bg=off][aria-pressed=true]{background:#d4e7d5;color:#142019}
+.album-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.album-cards button{display:grid;gap:4px;min-width:0;overflow:hidden;border:1px solid #ffffff25;border-radius:6px;background:#ffffff05;color:#e9ece6;text-align:left;padding:4px;font-size:10px}
+.album-cards canvas{width:100%;height:auto;display:block;border-radius:3px}
+.album-cards button[aria-pressed=true]{outline:2px solid #d4e7d5;outline-offset:-2px;color:#d4e7d5}
+.music-swatches{gap:0;overflow:hidden;border-radius:4px;max-width:220px}
+.music-swatches span{width:0;min-width:3px;height:13px;border:0;border-radius:0}
+@media(max-width:500px){#musicPanel{width:calc(100vw - 16px)}.controls{gap:1px;padding:4px}.controls button{width:clamp(25px,8vw,36px);height:36px}.controls .separator{margin:0 1px}.controls svg{width:18px;height:18px}}
+
+.music-dock{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:max(23px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:2px;padding:5px;background:#141816be;border:1px solid #ffffff30;border-radius:11px;color:#e7ebe3;backdrop-filter:blur(12px);transition:opacity .35s}
+.music-dock #musicSettings{border:0;background:transparent;color:inherit;display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:7px}
+.music-dock #musicSettings svg{width:20px;height:20px}
+.music-dock #musicSettings:hover,.music-dock #musicSettings[aria-expanded=true]{background:#ffffff20}
+.music-dock #musicSettings[data-connected=true]{color:#c9e5c9}
+.music-dock .music-transport{position:static;border:0;backdrop-filter:none;background:transparent;padding:0;opacity:1}
+.theater.quiet .music-dock{opacity:0;pointer-events:none}
+.theater.quiet .music-dock:has(:focus-visible){opacity:1;pointer-events:auto}
+#musicPanel{width:min(440px,calc(100vw - 32px));background:#1b201ff9}
+@media(max-width:980px){.music-dock{right:12px;bottom:max(84px,calc(env(safe-area-inset-bottom) + 65px))}}
+@media(max-width:500px){#musicPanel{width:calc(100vw - 16px)}.music-dock{right:9px;bottom:max(77px,calc(env(safe-area-inset-bottom) + 65px))}.music-dock #musicSettings{width:34px;height:34px}}
+
+#musicArtSummary[hidden],#musicDisconnected[hidden]{display:none}
+#musicDisconnected{margin:0}

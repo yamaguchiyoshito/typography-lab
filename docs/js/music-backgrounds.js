@@ -68,29 +68,33 @@ function paintMusicBackground(id,o,token){
  }
 }
 
-// Album artwork is reduced to a weighted, spatially unordered color histogram.
-// No source pixels, image URL or image geometry are retained in a shared state.
+// Compact, quantized statistics only: no source pixels or image URL.
 const albumBackgroundRows=[
- ['album-field','色調フィールド','ジャケットの最大12色の分布から連続する色の場を生成。'],
- ['album-pigment','色彩の堆積','色の面積比や明暗、質感から重層する顔料と微粒子を生成。'],
- ['album-atmosphere','色彩大気','ジャケットの彩度・明暗差から柔らかい光と霧を生成。']
+ ['album-field','色調フィールド','色の面積比と重心を保つ、連続的な色面。'],
+ ['album-pigment','色彩の堆積','色ごとの広がりと細部の密度を顔料の粒子に変換。'],
+ ['album-atmosphere','色彩大気','明暗の分布を柔らかい光と霧の奥行きに変換。'],
+ ['album-planes','色面構成','色の面積比を非対称なハードエッジ色面として再構成。'],
+ ['album-strata','色彩地層','色の重心と明暗を有機的な層の厚みと曲率に変換。'],
+ ['album-veil','透過色面','色調を半透明の面として重ね、印刷物のような色面を形成。']
 ];
 const albumBackgroundIds=new Set(albumBackgroundRows.map(r=>r[0]));
-function albumToneEncode(entries,detail=0){
+function albumToneEncode(entries,detail=0,contrast=0){
  const byte=n=>Math.round(Math.max(0,Math.min(255,n))).toString(16).padStart(2,'0');
- return 'a1.'+byte(musicClamp(detail)*255)+'.'+entries.slice(0,12).map(e=>e.color.map(byte).join('')+byte(Math.max(1,e.weight*255))).join('.');
+ const spatial=entries.every(e=>Number.isFinite(e.x)&&Number.isFinite(e.y)&&Number.isFinite(e.spread));
+ return (spatial?'a2.'+byte(musicClamp(detail)*255)+byte(musicClamp(contrast)*255):'a1.'+byte(musicClamp(detail)*255))+'.'+entries.slice(0,12).map(e=>e.color.map(byte).join('')+byte(Math.max(1,e.weight*255))+(spatial?byte(e.x*255)+byte(e.y*255)+byte(e.spread*255):'')).join('.');
 }
 function albumToneDecode(token){
- if(typeof token!=='string'||!/^a1\.[0-9a-f]{2}(?:\.[0-9a-f]{8}){1,12}$/i.test(token))return null;
- const [,d,...chunks]=token.split('.'),entries=chunks.map(c=>({color:[0,2,4].map(i=>parseInt(c.slice(i,i+2),16)),weight:parseInt(c.slice(6),16)}));
+ if(typeof token!=='string'||!(/^a1\.[0-9a-f]{2}(?:\.[0-9a-f]{8}){1,12}$/i.test(token)||/^a2\.[0-9a-f]{4}(?:\.[0-9a-f]{14}){1,12}$/i.test(token)))return null;
+ const [version,d,...chunks]=token.split('.'),spatial=version.toLowerCase()==='a2',b=(s,i)=>parseInt(s.slice(i,i+2),16);
+ const entries=chunks.map(c=>({color:[b(c,0),b(c,2),b(c,4)],weight:b(c,6),...(spatial?{x:b(c,8)/255,y:b(c,10)/255,spread:b(c,12)/255}:{})}));
  if(entries.some(e=>!e.weight))return null;
  const sum=entries.reduce((n,e)=>n+e.weight,0);entries.forEach(e=>e.weight/=sum);
- return {detail:parseInt(d,16)/255,entries};
+ return {version:spatial?2:1,detail:b(d,0)/255,contrast:spatial?b(d,2)/255:0,entries};
 }
 const albumPreviewTone=albumToneEncode([
  {color:[30,35,61],weight:.20},{color:[54,80,125],weight:.17},{color:[173,65,87],weight:.15},{color:[228,140,78],weight:.13},{color:[237,199,136],weight:.10},{color:[77,153,151],weight:.09},{color:[128,87,150],weight:.08},{color:[211,189,183],weight:.08}
- ],.38);
-function paintAlbumBackground(id,o,token){
+ ].map((e,i)=>({...e,x:[.19,.43,.78,.69,.82,.23,.48,.43][i],y:[.23,.52,.25,.72,.54,.8,.36,.86][i],spread:[.27,.38,.21,.19,.19,.3,.28,.2][i]})),.38,.26);
+function paintLegacyAlbumBackground(id,o,token){
  const {c,W,H,a,s,seed,fg,bg}=o,profile=albumToneDecode(token)||albumToneDecode(albumPreviewTone);
  const colors=profile.entries,detail=profile.detail,hash=colors.reduce((n,e)=>((n*31+e.color[0]*7+e.color[1]*13+e.color[2]*17)>>>0),321);
  let rs=(hash^(seed>>>0))>>>0;const rnd=()=>{rs=(Math.imul(rs,1664525)+1013904223)>>>0;return rs/4294967296};
@@ -126,4 +130,66 @@ function paintAlbumBackground(id,o,token){
   for(let i=0;i<350+Math.floor(detail*800);i++){const e=anchors[Math.floor(rnd()*anchors.length)];c.fillStyle=css(e.color,.07+detail*.10);c.fillRect(rnd()*W,rnd()*H,.3,.3)}
  }
  c.restore();
+}
+
+
+// Version 2 background renderer. Cache an opaque field; strength is applied only
+// once at composition time. Seed changes vary the design without discarding its
+// source color distribution. Legacy a1 links retain their original renderer.
+const albumFieldCache=new Map();
+function paintAlbumBackground(id,o,token){
+ const profile=albumToneDecode(token)||albumToneDecode(albumPreviewTone);
+ if(profile.version===1&&['album-field','album-pigment','album-atmosphere'].includes(id))return paintLegacyAlbumBackground(id,o,token);
+ const {c,W,H,a,s,seed,fg,bg}=o;
+ const key=[id,token||albumPreviewTone,fg,bg,s,seed].join('|');
+ let field=albumFieldCache.get(key);
+ if(!field){
+   field=document.createElement('canvas');const vector=['album-planes','album-strata','album-veil'].includes(id);field.width=vector?960:id==='album-pigment'?360:240;field.height=vector?600:id==='album-pigment'?225:150;
+   const g=field.getContext('2d'),w=field.width,h=field.height;
+   const rgb=v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)),paper=rgb(bg),ink=rgb(fg);
+   const mix=(u,v,t)=>u.map((n,i)=>n+(v[i]-n)*t);
+   const lum=v=>v.map(n=>{n/=255;return n<=.04045?n/12.92:((n+.055)/1.055)**2.4}).reduce((n,x,i)=>n+x*[.2126,.7152,.0722][i],0);
+   const contrast=(u,v)=>(Math.max(lum(u),lum(v))+.05)/(Math.min(lum(u),lum(v))+.05);
+   const extreme=lum(ink)>.18?[0,0,0]:[255,255,255];
+   // Preserve the original hue and chroma; compress only colors that would
+   // conflict with the foreground. Use a minimum large-text contrast of 3:1.
+   const safe=v=>{let out=v.slice();for(let n=0;n<30&&contrast(out,ink)<3;n++)out=mix(out,extreme,.09);return out.map(Math.round)};
+   let rs=(seed>>>0)^0x968ba31;const rand=()=>{rs=(Math.imul(rs,1664525)+1013904223)>>>0;return rs/4294967296};
+   const anchors=profile.entries.map(e=>({...e,color:safe(e.color),x:Math.max(.025,Math.min(.975,(e.x??rand())+(rand()-.5)*.10)),y:Math.max(.025,Math.min(.975,(e.y??rand())+(rand()-.5)*.10)),spread:e.spread??.3,phase:rand()*Math.PI*2}));
+   const css=(v,alpha=1)=>'rgba('+v.map(Math.round).join(',')+','+alpha+')';
+   const sorted=[...anchors].sort((a,b)=>a.y-b.y||a.x-b.x);
+   const safePaper=safe(paper);g.fillStyle=css(safePaper);g.fillRect(0,0,w,h);
+   if(id==='album-planes'){
+     // Weighted binary space partition; exact relative areas before clipping.
+     function partition(items,x,y,ww,hh){
+       if(items.length===1){g.fillStyle=css(items[0].color);g.fillRect(x,y,ww+.5,hh+.5);return}
+       const horizontal=ww/hh>1.08*s;const ordered=[...items].sort((a,b)=>horizontal?a.x-b.x:a.y-b.y);
+       const total=ordered.reduce((n,e)=>n+e.weight,0);let i=1,m=ordered[0].weight;
+       while(i<ordered.length-1&&m+ordered[i].weight/2<total/2)m+=ordered[i++].weight;
+       const t=m/total;if(horizontal){partition(ordered.slice(0,i),x,y,ww*t,hh);partition(ordered.slice(i),x+ww*t,y,ww*(1-t),hh)}else{partition(ordered.slice(0,i),x,y,ww,hh*t);partition(ordered.slice(i),x,y+hh*t,ww,hh*(1-t))}
+     }
+     partition(anchors,0,0,w,h);
+   }else if(id==='album-strata'){
+     let y=0;
+     for(let i=0;i<sorted.length;i++){const e=sorted[i];g.fillStyle=css(e.color);g.beginPath();g.moveTo(0,y);for(let x=0;x<=w+4;x+=4)g.lineTo(x,y+Math.sin(x/w*5*s+e.phase)*h*(.025+e.spread*.07));g.lineTo(w,h);g.lineTo(0,h);g.closePath();g.fill();y+=e.weight*h}
+   }else if(id==='album-veil'){
+     g.fillStyle=css(anchors[0].color);g.fillRect(0,0,w,h);
+     for(const e of [...anchors].sort((a,b)=>b.weight-a.weight)){const ww=w*Math.min(1.5,(.16+Math.sqrt(e.weight)*1.55)*s),hh=h*Math.min(1.6,(.24+e.spread*1.8)*s);g.fillStyle=css(e.color,.78);g.fillRect(w*e.x-ww/2,h*e.y-hh/2,ww,hh)}
+   }else{
+     const image=g.createImageData(w,h),d=image.data,atmosphere=id==='album-atmosphere',pigment=id==='album-pigment';
+     const prepared=anchors.map(e=>({...e,reach2:((.10+e.spread*.38+Math.sqrt(e.weight)*.35+(1-profile.contrast)*.04)*s*(atmosphere?1.65:1))**2,mass:Math.pow(e.weight,.65)}));
+     for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+       const u=x/w,v=y/h;let r=0,b=0,gr=0,sum=0,dominant=null,peak=0;
+       const warp=pigment?.045+profile.detail*.05:atmosphere?.012:.025;
+       for(const e of prepared){const dx=u-e.x+Math.sin(v*9+e.phase)*warp,dy=v-e.y+Math.cos(u*8+e.phase)*warp;const q=1+(dx*dx+dy*dy)/(e.reach2||.01);const k=e.mass/(atmosphere?q*q:pigment?q*q*q*q:q*q*q*Math.sqrt(q));sum+=k;r+=k*e.color[0];gr+=k*e.color[1];b+=k*e.color[2];if(k>peak){peak=k;dominant=e}}
+       let out=[r/sum,gr/sum,b/sum];
+       if(pigment){const grain=rand(),separation=.18+profile.detail*.35;out=mix(out,dominant.color,separation);if(grain<.28+profile.detail*.27){const e=prepared[Math.floor(rand()*prepared.length)];out=mix(out,e.color,.10+rand()*.20)}}
+       if(atmosphere){const veil=.08+(.5-Math.hypot(u-.5,v-.5))*.12;out=mix(out,safePaper,Math.max(0,veil))}
+       const j=(y*w+x)*4;d[j]=out[0];d[j+1]=out[1];d[j+2]=out[2];d[j+3]=255;
+     }
+     g.putImageData(image,0,0);
+   }
+   albumFieldCache.set(key,field);if(albumFieldCache.size>18)albumFieldCache.delete(albumFieldCache.keys().next().value);
+ }
+ c.save();c.globalAlpha=a;c.drawImage(field,0,0,W,H);c.restore();
 }
