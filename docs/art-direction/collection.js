@@ -3581,5 +3581,4374 @@ const filmDirections = [
         ]
       }
     ]
+  },
+  {
+    "id": 119,
+    "edition": 5,
+    "title": "観客を行進の先頭で後ろ向きに歩かせる",
+    "group": "街と群れ",
+    "principle": "行進する人の正面で、歩く速度に合わせてカメラを引く。先頭の顔を大きく保ったまま、その人が背負う人数を奥行きで見せる。",
+    "near": 74,
+    "difference": "74では輪の中で周囲を見回す。ここでは先頭から後ろへ目をやるだけで、通りを進む人の多さがわかる。",
+    "ask": "先頭の肩のどちら側に隙間を残すと、行列の長さが伝わるか。",
+    "works": [
+      {
+        "title": "Fight the Power",
+        "artist": "Public Enemy",
+        "year": 1989,
+        "directors": [
+          "Spike Lee"
+        ],
+        "video": "https://www.youtube.com/watch?v=mmo3HFa2vjg",
+        "videoLabel": "MV",
+        "look": "赤い帽子のChuck Dが、画面の左端からレンズに迫る。肩越しに見えるブルックリンの通りは、彼と同じ方向に押し寄せる人で埋まっている。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で2位。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#2c151a",
+          "#653230",
+          "#8c6159",
+          "#b19289",
+          "#e8d3c9"
+        ],
+        "frames": [
+          {
+            "file": "119-0-0.webp",
+            "caption": "赤い帽子のChuck Dが、画面の左端からレンズに迫る。肩越しに見えるブルックリンの通りは、彼と同じ方向に押し寄せる人で埋まっている。",
+            "source": "https://i.ytimg.com/vi/mmo3HFa2vjg/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 120,
+    "edition": 5,
+    "title": "本編のない刑事ドラマの冒頭だけを撮る",
+    "group": "放送と舞台裏",
+    "principle": "長く続いた番組の顔ぶれを紹介するように、一人ずつ決め顔と見せ場を渡す。観客は、見たことのない本編の人間関係まで補ってしまう。",
+    "near": 93,
+    "difference": "93は架空の芸能史を年月を追って作る。ここでは一本の番組の冒頭だけを繰り返し、本編を想像させる。",
+    "ask": "セリフを聞く前に、上司の癖をどの小道具で伝えるか。",
+    "works": [
+      {
+        "title": "Sabotage",
+        "artist": "Beastie Boys",
+        "year": 1994,
+        "directors": [
+          "Spike Jonze"
+        ],
+        "video": "https://www.youtube.com/watch?v=z5rRZdiu1UE",
+        "videoLabel": "MV",
+        "look": "シャツに緩いネクタイの三人が、路上に横一列で現れる。口ひげ、かつら、色眼鏡が違うだけで、走る前から誰が上司で誰が部下かを想像できる。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で4位。Pitchforkの1990年代ベストMV50選でも5位。",
+        "proofLink": "https://pitchfork.com/features/lists-and-guides/7849-the-top-50-music-videos-of-the-1990s/?page=5",
+        "source": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#221513",
+          "#4b3d34",
+          "#78675c",
+          "#a59184",
+          "#cabfb8"
+        ],
+        "frames": [
+          {
+            "file": "120-0-0.webp",
+            "caption": "シャツに緩いネクタイの三人が、路上に横一列で現れる。口ひげ、かつら、色眼鏡が違うだけで、走る前から誰が上司で誰が部下かを想像できる。",
+            "source": "https://i.ytimg.com/vi/z5rRZdiu1UE/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 121,
+    "edition": 5,
+    "title": "芝生の色を道に沿って塗り替える",
+    "group": "色と表面",
+    "principle": "道と草地など、同じ方向に延びる面を別々の原色で塗る。一本道の遠近感に色の境目を重ねると、走る人の勢いが背景にまで続く。",
+    "near": 80,
+    "difference": "80は色が現れる時点を選ぶ。ここでは道の形に沿って色を分け、動きを強める。",
+    "ask": "走る人の進路を長く見せるには、地面のどこで色を切り替えるか。",
+    "works": [
+      {
+        "title": "B.O.B. (Bombs Over Baghdad)",
+        "artist": "OutKast",
+        "year": 2000,
+        "directors": [
+          "Dave Meyers"
+        ],
+        "video": "https://www.youtube.com/watch?v=lVehcuJXe6I",
+        "videoLabel": "MV",
+        "look": "André 3000がこちらへ駆け、背後では子どもたちが追いかけてくる。芝生の紫と歩道の黄が、人物の脇を抜けて画面の奥まで走る。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で5位。Pitchforkの「100 Awesome Music Videos」にも選出。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "source": "https://pitchfork.com/features/lists-and-guides/6364-100-awesome-music-videos/?page=8",
+        "colors": [
+          "#302915",
+          "#7b5740",
+          "#d78e5b",
+          "#69acf0",
+          "#d8d2c6"
+        ],
+        "frames": [
+          {
+            "file": "121-0-0.webp",
+            "caption": "André 3000がこちらへ駆け、背後では子どもたちが追いかけてくる。芝生の紫と歩道の黄が、人物の脇を抜けて画面の奥まで走る。",
+            "source": "https://i.ytimg.com/vi/lVehcuJXe6I/maxres1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 122,
+    "edition": 5,
+    "title": "後ろ向きで逃げて追っ手と向き合う",
+    "group": "移動と足場",
+    "principle": "進行方向と顔の向きを逆にする。距離は開いていくのに、逃げる人が相手を見据えたままでいられ、追う側のほうが試されて見える。",
+    "near": 101,
+    "difference": "101は街の時間を巻き戻す。ここでは追跡の時間を進めたまま、車の前後を入れ替える。",
+    "ask": "逃げる人の余裕を、追っ手と視線が切れない時間で示せるか。",
+    "works": [
+      {
+        "title": "Hypnotize",
+        "artist": "The Notorious B.I.G.",
+        "year": 1997,
+        "directors": [
+          "Paul Hunter"
+        ],
+        "video": "https://www.youtube.com/watch?v=glEiPXAYE-U",
+        "videoLabel": "MV",
+        "look": "サングラスをかけた二人の背後に、駐車場の梁が水平に走る。カーチェイスでは赤い車が後ろ向きに走り、逃げる二人の正面に追っ手が残る。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で9位。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#3d1806",
+          "#6e3915",
+          "#9c5f48",
+          "#bf9894",
+          "#d9d3d1"
+        ],
+        "frames": [
+          {
+            "file": "122-0-0.webp",
+            "caption": "サングラスをかけた二人の背後に、駐車場の梁が水平に走る。カーチェイスでは赤い車が後ろ向きに走り、逃げる二人の正面に追っ手が残る。",
+            "source": "https://i.ytimg.com/vi/glEiPXAYE-U/maxres2.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 123,
+    "edition": 5,
+    "title": "落書きの人物と同じ調子で顔を動かす",
+    "group": "色と表面",
+    "principle": "実写の人を、描いた人物と同じ大きさで手前に置く。背後の絵がどれだけ誇張されているかに合わせて、顔の演技の振れ幅を決める。",
+    "near": 85,
+    "difference": "85では似顔絵に社会の先入観を描き込む。ここでは絵の誇張が、実写の演技の基準になる。",
+    "ask": "一瞬だけ静止したとき、背後の絵と同じくらい読める表情はどれか。",
+    "works": [
+      {
+        "title": "Parents Just Don’t Understand",
+        "artist": "DJ Jazzy Jeff & The Fresh Prince",
+        "year": 1988,
+        "directors": [
+          "Scott Kalvert"
+        ],
+        "video": "https://www.youtube.com/watch?v=jW3PFC86UNI",
+        "videoLabel": "MV",
+        "look": "白い服のウィル・スミスが、壁いっぱいに描かれた漫画の顔の前で眉を動かす。大きく開く口と手振りが、背後の太い輪郭に負けない。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で12位。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#6c3836",
+          "#9c616f",
+          "#b289a3",
+          "#d1aece",
+          "#f0e2f5"
+        ],
+        "frames": [
+          {
+            "file": "123-0-0.webp",
+            "caption": "白い服のウィル・スミスが、壁いっぱいに描かれた漫画の顔の前で眉を動かす。大きく開く口と手振りが、背後の太い輪郭に負けない。",
+            "source": "https://i.ytimg.com/vi/jW3PFC86UNI/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 124,
+    "edition": 5,
+    "title": "流行を教室の制服にして異端をつくる",
+    "group": "役割と権力",
+    "principle": "街で個性の印になる服を、同じ集団の全員に着せる。一人だけ違う服で混ざると、流行を守ることが校則を守るのと同じに見えてくる。",
+    "near": 84,
+    "difference": "84では部屋の中に人を評価する役がいる。ここでは同級生が同じ格好をすること自体が、同調の圧力になる。",
+    "ask": "どの装身具が何人に行き渡った瞬間、流行が規則に見え始めるか。",
+    "works": [
+      {
+        "title": "Me Myself and I",
+        "artist": "De La Soul",
+        "year": 1989,
+        "directors": [
+          "Charles Stone III"
+        ],
+        "video": "https://www.youtube.com/watch?v=jdtKT5q-CW8",
+        "videoLabel": "MV",
+        "look": "教室には金の鎖や帽子を身につけた生徒が並ぶ。手前の一人が着た黄緑色の柄シャツは、周囲のラッパーらしい装いから浮いて見える。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で20位。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#3d2c26",
+          "#8a6d52",
+          "#6c8dab",
+          "#d4c693",
+          "#9fd0f2"
+        ],
+        "frames": [
+          {
+            "file": "124-0-0.webp",
+            "caption": "教室には金の鎖や帽子を身につけた生徒が並ぶ。手前の一人が着た黄緑色の柄シャツは、周囲のラッパーらしい装いから浮いて見える。",
+            "source": "https://i.ytimg.com/vi/jdtKT5q-CW8/maxres1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 125,
+    "edition": 5,
+    "title": "殴った相手を消し、拳の傷だけを残す",
+    "group": "身体の分け方",
+    "principle": "人の動作に合わせて視線の先に相手を置き、動作が頂点に達してから相手を取り去る。あとに残る痛みから、見たものの確かさを疑わせる。",
+    "near": 81,
+    "difference": "81では部屋の変化が不安の大きさを示す。ここでは同じ拳の行き先を見せ直して、それまでいた相手の存在を揺るがす。",
+    "ask": "どこまで相手を見せておけば、その不在が最も遅く伝わるか。",
+    "works": [
+      {
+        "title": "Mind Playing Tricks on Me",
+        "artist": "Geto Boys",
+        "year": 1991,
+        "directors": [
+          "Richard Hunt"
+        ],
+        "video": "https://www.youtube.com/watch?v=IJtHdkyo0hc",
+        "videoLabel": "MV",
+        "look": "枕元の明かりだけがついた寝室で、男が身を起こす。夜の路上での格闘は、殴っていたものが実は地面だったとわかる瞬間に意味が変わる。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で24位。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#1c1405",
+          "#3b2f14",
+          "#5a4730",
+          "#79614a",
+          "#af947c"
+        ],
+        "frames": [
+          {
+            "file": "125-0-0.webp",
+            "caption": "枕元の明かりだけがついた寝室で、男が身を起こす。夜の路上での格闘は、殴っていたものが実は地面だったとわかる瞬間に意味が変わる。",
+            "source": "https://i.ytimg.com/vi/IJtHdkyo0hc/maxres3.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 126,
+    "edition": 5,
+    "title": "作戦地図の駒を抵抗の象徴に替える",
+    "group": "役割と権力",
+    "principle": "政治の力関係を卓上の駒に割り振る。駒の形そのものを途中で替えると、個人が支配した場所を集団が取り返す過程を、一人の手で動かせる。",
+    "near": 105,
+    "difference": "105では車体を支える身体に負荷がかかる。ここでは権力を象徴する小さな駒を、誰の手が動かせるかに注目する。",
+    "ask": "最後に残った一つの駒だけで、誰に力が移ったとわかるか。",
+    "works": [
+      {
+        "title": "Ladies First",
+        "artist": "Queen Latifah feat. Monie Love",
+        "year": 1989,
+        "directors": [
+          "Fab 5 Freddy"
+        ],
+        "video": "https://www.youtube.com/watch?v=8Qimg_q7LbQ",
+        "videoLabel": "MV",
+        "look": "軍装のQueen Latifahが、大きな地図の駒を腕でなぎ払う。南アフリカの支配者をかたどった駒の代わりに、握り拳の駒を置いていく。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で31位。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "source": "https://cuny.manifoldapp.org/read/insert-1990s-hip-hop-bop-here-sonic-happenings-and-ethical-listening-for-1990s-hip-hop-projects-e434245e-7670-40a2-b952-f0ed7da77a9e/section/eed2a12d-f44a-44a2-b18f-bc538a44fd49",
+        "colors": [
+          "#12081c",
+          "#372835",
+          "#634b4b",
+          "#907087",
+          "#967fe6"
+        ],
+        "frames": [
+          {
+            "file": "126-0-0.webp",
+            "caption": "軍装のQueen Latifahが、大きな地図の駒を腕でなぎ払う。南アフリカの支配者をかたどった駒の代わりに、握り拳の駒を置いていく。",
+            "source": "https://www.songsthatsavedyou.com/p/ladies-first-queen-latifah"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 127,
+    "edition": 5,
+    "title": "空のリングでマイクを対戦相手にする",
+    "group": "視線と距離",
+    "principle": "対決する場所の照明や道具はそのままにして、相手の立ち位置を空けておく。どこへ力をぶつけるかを示すものだけを、目の高さに吊るす。",
+    "near": 106,
+    "difference": "106では二人が接触して互いを消耗させる。ここでは対戦相手の不在が、声を武器に変える。",
+    "ask": "相手が立っていた高さに、どんなものを吊るすと対決が続くか。",
+    "works": [
+      {
+        "title": "Mama Said Knock You Out",
+        "artist": "LL Cool J",
+        "year": 1991,
+        "directors": [
+          "Paris Barclay"
+        ],
+        "video": "https://www.youtube.com/watch?v=vimZj8HW0Kg",
+        "videoLabel": "MV",
+        "look": "逆光のロープが四角いリングを浮かび上がらせ、フードをかぶった男が一人で立つ。中央に下がるマイクに向かって、相手を打つような勢いで声を出す。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で32位。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#221916",
+          "#503f37",
+          "#886e60",
+          "#be9e89",
+          "#f1d4b7"
+        ],
+        "frames": [
+          {
+            "file": "127-0-0.webp",
+            "caption": "逆光のロープが四角いリングを浮かび上がらせ、フードをかぶった男が一人で立つ。中央に下がるマイクに向かって、相手を打つような勢いで声を出す。",
+            "source": "https://i.ytimg.com/vi/vimZj8HW0Kg/maxres1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 128,
+    "edition": 5,
+    "title": "画面のメニューでラッパーの髪型を選ぶ",
+    "group": "身体の分け方",
+    "principle": "人のすぐ横に、見た目の一部分だけを選べる操作盤を置く。観客が次に押したいものと、映像で実際に選ばれるものの間に小さな遊びを作る。",
+    "near": 92,
+    "difference": "92は同じ声の持ち主を顔の変化から考えさせる。ここでは見た目をいじるための操作そのものを見せる。",
+    "ask": "次の変化を試したくなる選択肢は、顔のどちら側に置くか。",
+    "works": [
+      {
+        "title": "Scenario",
+        "artist": "A Tribe Called Quest feat. Leaders of the New School",
+        "year": 1992,
+        "directors": [
+          "Jim Swaffield"
+        ],
+        "video": "https://www.youtube.com/watch?v=Q6TLWqn82J4",
+        "videoLabel": "MV",
+        "look": "金網を背にした顔の左側に、美容室の操作パネルが浮かぶ。カールを選ぶ小さなボタンと頭いっぱいの髪が並び、選んだ結果をその場で確かめられる。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で33位。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#25232c",
+          "#2841a0",
+          "#534950",
+          "#2f54de",
+          "#a6836c"
+        ],
+        "frames": [
+          {
+            "file": "128-0-0.webp",
+            "caption": "金網を背にした顔の左側に、美容室の操作パネルが浮かぶ。カールを選ぶ小さなボタンと頭いっぱいの髪が並び、選んだ結果をその場で確かめられる。",
+            "source": "https://i.ytimg.com/vi/Q6TLWqn82J4/maxres1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 129,
+    "edition": 5,
+    "title": "豪邸を見せた直後に借り物だと明かす",
+    "group": "放送と舞台裏",
+    "principle": "成功の象徴をまず見慣れた豪華な構図で撮る。画面を保ったまま、撮影のために誰が何を用意したかを明かし、見せびらかす側まで笑いに巻き込む。",
+    "near": 91,
+    "difference": "91は流行した一場面の前後を作る。ここでは出来上がった一場面の中で、撮影の仕掛けまで暴く。",
+    "ask": "どの瞬間に借り物だと知らせれば、観客は一度その豪華さを信じるか。",
+    "works": [
+      {
+        "title": "What They Do",
+        "artist": "The Roots",
+        "year": 1996,
+        "directors": [
+          "Charles Stone III"
+        ],
+        "video": "https://www.youtube.com/watch?v=_qzacv8dtb4",
+        "videoLabel": "MV",
+        "look": "車の窓から眺めるようにして、奥に白い豪邸が建つ芝生を見せる。字幕入りの初期版では建物の名前の下に、その日だけ借りたという注釈が付く。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で36位。図版は字幕入りの初期版。公式配信版ではこの字幕が省かれている。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#2b2c19",
+          "#5d8124",
+          "#4e91f6",
+          "#969480",
+          "#b8d3ed"
+        ],
+        "frames": [
+          {
+            "file": "129-0-0.webp",
+            "caption": "車の窓から眺めるようにして、奥に白い豪邸が建つ芝生を見せる。字幕入りの初期版では建物の名前の下に、その日だけ借りたという注釈が付く。",
+            "source": "https://afistfulofsoundtracks.blogspot.com/2012/06/10-best-subtitles-that-universal-music.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 130,
+    "edition": 5,
+    "title": "電線の靴が増えるたびに街の喪失を数える",
+    "group": "時間と記憶",
+    "principle": "変わり続ける街並みに、離れた場面を同じ場所だとわからせる目印を残す。最後にその数だけを増やすと、いなくなった人の数が見えてくる。",
+    "near": 89,
+    "difference": "89は土地の記憶を異なる場所の細部から拾う。ここでは同じ電線に何が増えたかで、失われたものを数える。",
+    "ask": "冒頭と最後で同じ構図を使うとき、増やすものを一つに絞れるか。",
+    "works": [
+      {
+        "title": "On My Block",
+        "artist": "Scarface",
+        "year": 2002,
+        "directors": [
+          "Marc Klasfeld"
+        ],
+        "video": "https://www.youtube.com/watch?v=DHyqs0PoBgE",
+        "videoLabel": "MV",
+        "look": "冒頭、住宅街の電線にスニーカーが一足ぶら下がる。同じ街区を約32年分たどって戻ると、同じ場所に下がる靴は二足になっている。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で41位。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#453e25",
+          "#796f50",
+          "#a0987b",
+          "#b9b59a",
+          "#d1d2b9"
+        ],
+        "frames": [
+          {
+            "file": "130-0-0.webp",
+            "caption": "冒頭、住宅街の電線にスニーカーが一足ぶら下がる。同じ街区を約32年分たどって戻ると、同じ場所に下がる靴は二足になっている。",
+            "source": "https://www.chucksconnection.com/video275.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 131,
+    "edition": 5,
+    "title": "街路をレコードの溝にして演奏する",
+    "group": "見立てと接続",
+    "principle": "地図と再生装置の形が重なる場所を探す。装置を触った結果が通りの人や物の動きに返ってくるようにして、遠く離れた二つの尺度をつなぐ。",
+    "near": 75,
+    "difference": "75は重力の方向を変えて街を揺らす。ここでは針や手が盤を動かす規則で、街全体の進み方が決まる。",
+    "ask": "盤面をほんの少し戻したとき、街角では何が先に逆向きになるか。",
+    "works": [
+      {
+        "title": "Everything Is Everything",
+        "artist": "Lauryn Hill",
+        "year": 1999,
+        "directors": [
+          "Sanji Senaka"
+        ],
+        "video": "https://www.youtube.com/watch?v=i3_dOWYHS7I",
+        "videoLabel": "MV",
+        "look": "子どもが銀色の面に手を置く。円盤を手でこするような動作と、ニューヨークの街路を針がなぞる俯瞰が重なり、道行く人まで曲の一部になる。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で48位。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#28201b",
+          "#595b4d",
+          "#9ba58e",
+          "#dceae7",
+          "#f2fbe9"
+        ],
+        "frames": [
+          {
+            "file": "131-0-0.webp",
+            "caption": "子どもが銀色の面に手を置く。円盤を手でこするような動作と、ニューヨークの街路を針がなぞる俯瞰が重なり、道行く人まで曲の一部になる。",
+            "source": "https://i.ytimg.com/vi/i3_dOWYHS7I/maxres1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 132,
+    "edition": 5,
+    "title": "髪と衣装と舞台を一斉に着替えさせる",
+    "group": "色と表面",
+    "principle": "人と背景に同じ色の組をいくつか用意して、組ごと画面を切り替える。人は同じでも、顔のすぐ近くまで色が替わるたびに別の役に見える。",
+    "near": 80,
+    "difference": "80は色が初めて現れる瞬間を待たせる。ここでは色の切り替えを、舞台全体の早着替えとして繰り返す。",
+    "ask": "髪と服が変わる一拍に、背景の何まで着替えさせるか。",
+    "works": [
+      {
+        "title": "Crush on You (Remix)",
+        "artist": "Lil’ Kim feat. Lil’ Cease",
+        "year": 1997,
+        "directors": [
+          "Lance “Un” Rivera"
+        ],
+        "video": "https://www.youtube.com/watch?v=G6yC4KXGixE",
+        "videoLabel": "MV",
+        "look": "青いボブ、光沢のある手袋、毛足の長い上着が、素材の違う同じ青で揃う。舞台の色が替わると、髪と服も一組ずつ別の色に替わる。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で54位。VICEは4色で統一した装いがリアーナのステージ衣装に受け継がれたと指摘。",
+        "proofLink": "https://www.vice.com/en/article/lil-kim-hard-core-style-beyonce-cardi-b-nicki-minaj/",
+        "source": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#19105f",
+          "#3b3bbd",
+          "#9b675d",
+          "#b9b4bd",
+          "#d4d2dd"
+        ],
+        "frames": [
+          {
+            "file": "132-0-0.webp",
+            "caption": "青いボブ、光沢のある手袋、毛足の長い上着が、素材の違う同じ青で揃う。舞台の色が替わると、髪と服も一組ずつ別の色に替わる。",
+            "source": "https://i.ytimg.com/vi/G6yC4KXGixE/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 133,
+    "edition": 5,
+    "title": "スターの誕生を研究施設の検査工程にする",
+    "group": "物語を置く場所",
+    "principle": "人前に出るまでの過程を複数の検査室に分ける。最後の晴れ舞台にまで観察する人の視線を通せば、自然な人気さえも試験の結果に見えてくる。",
+    "near": 84,
+    "difference": "84では人間がすでに持つ価値を審査する。ここでは身体から人気者らしい身のこなしまで、工程を追って作る。",
+    "ask": "どの壁に観察窓を置けば、楽しいパーティーが最終試験に変わるか。",
+    "works": [
+      {
+        "title": "In Da Club",
+        "artist": "50 Cent",
+        "year": 2003,
+        "directors": [
+          "Philip G. Atwell"
+        ],
+        "video": "https://www.youtube.com/watch?v=5qm8PH4xAss",
+        "videoLabel": "MV",
+        "look": "白いヘッドバンドを着けた50 Centの背後には、身体を鍛える器具が並ぶ。手術台からジム、さらにクラブへと進み、遊ぶ姿まで観察されている。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で58位。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#1f1a17",
+          "#48423d",
+          "#6d736b",
+          "#96968b",
+          "#d8dbd5"
+        ],
+        "frames": [
+          {
+            "file": "133-0-0.webp",
+            "caption": "白いヘッドバンドを着けた50 Centの背後には、身体を鍛える器具が並ぶ。手術台からジム、さらにクラブへと進み、遊ぶ姿まで観察されている。",
+            "source": "https://i.ytimg.com/vi/5qm8PH4xAss/maxres1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 134,
+    "edition": 5,
+    "title": "別々に亡くなった人々を一列に歩かせる",
+    "group": "時間と記憶",
+    "principle": "離れた場所で別々に起きる別れの場面に、同じ迎えの人を登場させる。最後に全員を一つの行列に集めると、悲しみに集団の形が生まれる。",
+    "near": 94,
+    "difference": "94は故人の時間を絵で先へ続ける。ここでは個々の死を、遺された人たちが一緒に見送れる一つの出来事にまとめる。",
+    "ask": "別れの場面が何度続いたら、先に見送った人の背中をもう一度見せるか。",
+    "works": [
+      {
+        "title": "Tha Crossroads",
+        "artist": "Bone Thugs-N-Harmony",
+        "year": 1996,
+        "directors": [
+          "Michael Martin"
+        ],
+        "video": "https://www.youtube.com/watch?v=VMYAEHE2GrM",
+        "videoLabel": "MV",
+        "look": "雲の光を前に、一人の男の後頭部が黒く浮かび上がる。別々の家を訪れた死の案内人が、亡くなった人たちを連れて同じ方角へ進んでいく。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で63位。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#271910",
+          "#7e4621",
+          "#9b652d",
+          "#b3833d",
+          "#bd8e71"
+        ],
+        "frames": [
+          {
+            "file": "134-0-0.webp",
+            "caption": "雲の光を前に、一人の男の後頭部が黒く浮かび上がる。別々の家を訪れた死の案内人が、亡くなった人たちを連れて同じ方角へ進んでいく。",
+            "source": "https://i.ytimg.com/vi/VMYAEHE2GrM/hqdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 135,
+    "edition": 5,
+    "title": "映写された窓を次の場面の入口にする",
+    "group": "放送と舞台裏",
+    "principle": "進路に沿って窓やスクリーンを置き、その先の映像と実際の部屋の寸法を揃える。カメラが止まらずに進むうちに、どこまでが投影かを見失わせる。",
+    "near": 99,
+    "difference": "99では壁を挟んだ二人の距離がわかる。ここでは窓をくぐるたびに、実際の奥行きと映像の奥行きが入れ替わる。",
+    "ask": "映像の中の顔と手前の顔を、どの地点で同じ大きさに揃えるか。",
+    "works": [
+      {
+        "title": "Lucas with the Lid Off",
+        "artist": "Lucas",
+        "year": 1994,
+        "directors": [
+          "Michel Gondry"
+        ],
+        "video": "https://www.youtube.com/watch?v=sY5zaDZq0sc",
+        "videoLabel": "MV（投稿版）",
+        "look": "機材に向かう男の横で、小さなモニターに同じ顔が現れる。部屋を巡るカメラが奥の映像を次々と拾い、別の場所へ切り替わったように見せる。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で66位。第37回グラミー賞の短編ミュージックビデオ部門にノミネート。動画はRolling Stone掲載の投稿版。",
+        "proofLink": "https://www.grammy.com/songs/lucas-with-the-lid-off-video/",
+        "source": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#191813",
+          "#393630",
+          "#605a54",
+          "#938e87",
+          "#c3c1ba"
+        ],
+        "frames": [
+          {
+            "file": "135-0-0.webp",
+            "caption": "機材に向かう男の横で、小さなモニターに同じ顔が現れる。部屋を巡るカメラが奥の映像を次々と拾い、別の場所へ切り替わったように見せる。",
+            "source": "https://i.ytimg.com/vi/sY5zaDZq0sc/hq1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 136,
+    "edition": 5,
+    "title": "仲間への失恋話を大作曲家の独唱会に変える",
+    "group": "役割と権力",
+    "principle": "語りの部分では仲間との距離を近くして、声を張る部分だけ一人用の晴れ舞台に移す。本人にとっての一大事を、衣装と会場の格式で測る。",
+    "near": 93,
+    "difference": "93は架空の経歴が本当らしく見えるように作る。ここでは明らかな時代違いを、感情の大きさを伝えるために使う。",
+    "ask": "友人に言えなかった気持ちを歌うなら、どれくらい大げさな衣装が要るか。",
+    "works": [
+      {
+        "title": "Just a Friend",
+        "artist": "Biz Markie",
+        "year": 1989,
+        "directors": [
+          "Lionel C. Martin"
+        ],
+        "video": "https://www.youtube.com/watch?v=9aofoBrFNdg",
+        "videoLabel": "MV",
+        "look": "紫の服を着たビズが、耳に手を当てて隣の友人を振り返る。気の置けない仲間との恋の話が、サビになると白いかつらをかぶりピアノを弾く大仰な独唱に変わる。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で78位。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#41352e",
+          "#634d45",
+          "#8d644f",
+          "#a88378",
+          "#c5b4ba"
+        ],
+        "frames": [
+          {
+            "file": "136-0-0.webp",
+            "caption": "紫の服を着たビズが、耳に手を当てて隣の友人を振り返る。気の置けない仲間との恋の話が、サビになると白いかつらをかぶりピアノを弾く大仰な独唱に変わる。",
+            "source": "https://i.ytimg.com/vi/9aofoBrFNdg/sd1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 137,
+    "edition": 5,
+    "title": "返事を待つ部屋を相手の顔で埋める",
+    "group": "物語を置く場所",
+    "principle": "返事の来ない相手の写真を、部屋のどこを向いても目が合うように置く。一方的に見ているはずの人が、逆に見張られているような画面を作る。",
+    "near": 104,
+    "difference": "104では別の人格や分身が本人の席を奪う。ここでは会えない相手の写真が、待つ人の私生活を占めていく。",
+    "ask": "机から目を上げるたびに、どの写真と視線が合うようにするか。",
+    "works": [
+      {
+        "title": "Stan",
+        "artist": "Eminem feat. Dido",
+        "year": 2000,
+        "directors": [
+          "Philip G. Atwell",
+          "Dr. Dre"
+        ],
+        "video": "https://www.youtube.com/watch?v=gOMhN-hfMtY",
+        "videoLabel": "MV",
+        "look": "壁に貼られた二枚の大きな顔写真の間にも、小さな切り抜きが重なる。手紙を書き続けるスタンは髪まで金色に染め、憧れの相手の顔に近づこうとする。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で96位。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#262815",
+          "#494e3e",
+          "#6e7772",
+          "#a2aaae",
+          "#dce6e9"
+        ],
+        "frames": [
+          {
+            "file": "137-0-0.webp",
+            "caption": "壁に貼られた二枚の大きな顔写真の間にも、小さな切り抜きが重なる。手紙を書き続けるスタンは髪まで金色に染め、憧れの相手の顔に近づこうとする。",
+            "source": "https://i.ytimg.com/vi/gOMhN-hfMtY/maxres1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 138,
+    "edition": 5,
+    "title": "二人の間を衣装と同じ液体で満たす",
+    "group": "時間と記憶",
+    "principle": "身につけた素材を、二人の間の空間にも広げる。離れているうちから同じ光の筋を肌や服に走らせて、触れ合う前に接触を予感させる。",
+    "near": 100,
+    "difference": "100では水の下でも生活の所作が続く。ここでは水のように流れる素材が、二人の身体の距離を縮める。",
+    "ask": "腕が相手に届く前に、どこへ同じ反射を走らせるか。",
+    "works": [
+      {
+        "title": "What’s It Gonna Be?!",
+        "artist": "Busta Rhymes feat. Janet Jackson",
+        "year": 1999,
+        "directors": [
+          "Hype Williams"
+        ],
+        "video": "https://www.youtube.com/watch?v=hUxN0K1ykNo",
+        "videoLabel": "MV",
+        "look": "銀色の腕が紫色の衣装を抱き寄せる。壁も服も水銀のような反射を返し、どこからが身体でどこまでが流れてきた液体か、境目が揺らぐ。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で99位。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "source": "https://www.guinnessworldrecords.com/world-records/71843-most-expensive-music-video-special-effects",
+        "colors": [
+          "#191622",
+          "#394166",
+          "#ae5830",
+          "#646d95",
+          "#b1aec1"
+        ],
+        "frames": [
+          {
+            "file": "138-0-0.webp",
+            "caption": "銀色の腕が紫色の衣装を抱き寄せる。壁も服も水銀のような反射を返し、どこからが身体でどこまでが流れてきた液体か、境目が揺らぐ。",
+            "source": "https://i.ytimg.com/vi/hUxN0K1ykNo/maxres3.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 139,
+    "edition": 5,
+    "title": "白い余白を残し、首の傾きを一拍にする",
+    "group": "身体の分け方",
+    "principle": "白地に濃い輪郭を少数だけ置き、カメラもすぐには切り替えない。動かない時間を十分に取ると、首を傾けるだけで強い打音に応えられる。",
+    "near": 97,
+    "difference": "97が目と口の明暗を操作して顔を際立たせるのに対し、ここでは帽子から顎までの輪郭のわずかな動きで拍を刻む。",
+    "ask": "背景を止めたまま、首は何度傾くだけで一拍が見えるか。",
+    "works": [
+      {
+        "title": "Drop It Like It’s Hot",
+        "artist": "Snoop Dogg feat. Pharrell Williams",
+        "year": 2004,
+        "directors": [
+          "Paul Hunter"
+        ],
+        "video": "https://www.youtube.com/watch?v=GtUVQei3nX4",
+        "videoLabel": "MV",
+        "look": "白い背景から、黒い帽子のつばと顎ひげが斜めに切れ出す。背景に動くものがないぶん、首を少し傾けた角度と目線のずれが一拍ずつ読み取れる。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で102位。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#202020",
+          "#3b3b3b",
+          "#585858",
+          "#818181",
+          "#e3e3e3"
+        ],
+        "frames": [
+          {
+            "file": "139-0-0.webp",
+            "caption": "白い背景から、黒い帽子のつばと顎ひげが斜めに切れ出す。背景に動くものがないぶん、首を少し傾けた角度と目線のずれが一拍ずつ読み取れる。",
+            "source": "https://i.ytimg.com/vi/GtUVQei3nX4/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 140,
+    "edition": 5,
+    "title": "前腕を膨らませて人を遠ざける",
+    "group": "身体の分け方",
+    "principle": "触られたくない距離を、身体の一部分だけ誇張して表す。ほかの人と器具の大きさを日常のままにして、窮屈さを周囲の人にも味わわせる。",
+    "near": 96,
+    "difference": "96は衣装で関節の位置を隠す。ここでは腕の位置をはっきり示し、そこから先へ他人を通さない。",
+    "ask": "手を下ろしていても、近寄りにくさがわかる太さはどれくらいか。",
+    "works": [
+      {
+        "title": "Get Back",
+        "artist": "Ludacris",
+        "year": 2004,
+        "directors": [
+          "Spike Jonze"
+        ],
+        "video": "https://www.youtube.com/watch?v=5yt849wJyVk",
+        "videoLabel": "MV",
+        "look": "公衆トイレで隣の男が顔を近づける。ルダクリスの上腕と比べて不自然なほど膨れた前腕が、二人の間に割って入る壁のように見える。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で121位。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#29110b",
+          "#453127",
+          "#645144",
+          "#918177",
+          "#bdaea2"
+        ],
+        "frames": [
+          {
+            "file": "140-0-0.webp",
+            "caption": "公衆トイレで隣の男が顔を近づける。ルダクリスの上腕と比べて不自然なほど膨れた前腕が、二人の間に割って入る壁のように見える。",
+            "source": "https://i.ytimg.com/vi/5yt849wJyVk/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 141,
+    "edition": 5,
+    "title": "街の誰にも同じ赤い銃を持たせる",
+    "group": "役割と権力",
+    "principle": "場所と人物は次々に替え、一つの道具の形と色だけを固定する。誰が現れても同じことが起きるとわかった頃、道具が見える前から観客は身構える。",
+    "near": 82,
+    "difference": "82は整った風景に異物が入り込む一瞬を見せる。ここでは繰り返しによって、見慣れた風景すべてを疑わしくする。",
+    "ask": "その色が見えない場面でも、観客は誰の手を探すだろうか。",
+    "works": [
+      {
+        "title": "Deep Space 9mm",
+        "artist": "El-P",
+        "year": 2002,
+        "directors": [
+          "Brian Beletic"
+        ],
+        "video": "https://www.youtube.com/watch?v=2Zn5o-gxtFA",
+        "videoLabel": "MV",
+        "look": "夜の店先の緑がかった光の中で、帽子をかぶる男の耳の横に赤い銃が光る。街を歩く先々で、まるで違う人の手に同じ赤が繰り返し現れる。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で122位。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#0b1b0a",
+          "#333820",
+          "#5b6748",
+          "#879a7a",
+          "#cddec8"
+        ],
+        "frames": [
+          {
+            "file": "141-0-0.webp",
+            "caption": "夜の店先の緑がかった光の中で、帽子をかぶる男の耳の横に赤い銃が光る。街を歩く先々で、まるで違う人の手に同じ赤が繰り返し現れる。",
+            "source": "https://i.ytimg.com/vi/2Zn5o-gxtFA/maxres1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 142,
+    "edition": 5,
+    "title": "黒い衣装と黒い水面を光沢で分ける",
+    "group": "色と表面",
+    "principle": "前景から背景まで明るさを近づけて、面ごとに反射の鋭さを変える。光が一点で跳ねるか、帯のように広がるかで、人物と地面に奥行きを作る。",
+    "near": 97,
+    "difference": "97は顔の中の明暗を入れ替える。ここでは全身から空まで同じ暗さに近づけ、材質で距離を描き分ける。",
+    "ask": "色が同じとき、衣装と床の境をどの反射で知らせるか。",
+    "works": [
+      {
+        "title": "She’s a Bitch",
+        "artist": "Missy Elliott",
+        "year": 1999,
+        "directors": [
+          "Hype Williams"
+        ],
+        "video": "https://www.youtube.com/watch?v=opkRF3UZSJw",
+        "videoLabel": "MV",
+        "look": "黒い空の下、黒い衣装のダンサーたちが濡れた面に並ぶ。服の細かな白い筋、足元の長い反射、背後の雲の太い縁が、それぞれ違う黒を分けている。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で129位。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#151a1e",
+          "#353b40",
+          "#5e6669",
+          "#90999d",
+          "#c8d1d6"
+        ],
+        "frames": [
+          {
+            "file": "142-0-0.webp",
+            "caption": "黒い空の下、黒い衣装のダンサーたちが濡れた面に並ぶ。服の細かな白い筋、足元の長い反射、背後の雲の太い縁が、それぞれ違う黒を分けている。",
+            "source": "https://i.ytimg.com/vi/opkRF3UZSJw/sd2.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 143,
+    "edition": 5,
+    "title": "壊れた関係を雨漏りの修理で見せる",
+    "group": "物語を置く場所",
+    "principle": "仲たがいした人たちが共有した場所に、一人では直しきれない傷みを作る。誰が何を直し、どこを放置したかを追うと、言葉にしにくい責任の分担が見える。",
+    "near": 81,
+    "difference": "81は変化する居間を通して本人の不安を見せる。ここでは家にできた傷を誰が修理するかで、関係への向き合い方を示す。",
+    "ask": "一つ直すと別の場所が傷むとしたら、どこへ最初の雨粒を落とすか。",
+    "works": [
+      {
+        "title": "Ms. Jackson",
+        "artist": "OutKast",
+        "year": 2000,
+        "directors": [
+          "F. Gary Gray"
+        ],
+        "video": "https://www.youtube.com/watch?v=MYxAiK6VnXw",
+        "videoLabel": "MV",
+        "look": "上を見つめたビッグ・ボーイの顔に、水滴が光る。家のあちこちで雨漏りへの対処が続き、家族の関係にどう手を尽くすのかが作業の姿に重なる。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で140位。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#0e1413",
+          "#282623",
+          "#52463c",
+          "#7e8180",
+          "#d5dad9"
+        ],
+        "frames": [
+          {
+            "file": "143-0-0.webp",
+            "caption": "上を見つめたビッグ・ボーイの顔に、水滴が光る。家のあちこちで雨漏りへの対処が続き、家族の関係にどう手を尽くすのかが作業の姿に重なる。",
+            "source": "https://i.ytimg.com/vi/MYxAiK6VnXw/maxres3.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 144,
+    "edition": 5,
+    "title": "被災地を歩く子どもに為政者の顔を被せる",
+    "group": "街と群れ",
+    "principle": "現場に来ない人の顔写真を、そこで暮らす人の身体に重ねる。印刷された表情を固定すると、荒れた風景との食い違いが際立つ。",
+    "near": 85,
+    "difference": "85は似顔絵の描き方に偏見を読み取る。ここでは被災地と政治の距離を、顔と身体の寸法の差で見せる。",
+    "ask": "現場のどの跡を背後に残せば、仮面の笑顔が場違いに見えるか。",
+    "works": [
+      {
+        "title": "Get Ya Hustle On",
+        "artist": "Juvenile",
+        "year": 2006,
+        "directors": [
+          "Ben Mor"
+        ],
+        "video": "https://www.youtube.com/watch?v=moZTSHWP7kQ",
+        "videoLabel": "MV",
+        "look": "ハリケーン・カトリーナ後のニューオーリンズ。子どもの細い肩の上に、政治家の笑みが大きすぎる仮面になって並ぶ。後ろには崩れた家々が残る。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で91位。被災直後の街を写した記録と追悼の両面を評価。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#152a38",
+          "#506973",
+          "#7d939c",
+          "#b6bec3",
+          "#dbe2e5"
+        ],
+        "frames": [
+          {
+            "file": "144-0-0.webp",
+            "caption": "ハリケーン・カトリーナ後のニューオーリンズ。子どもの細い肩の上に、政治家の笑みが大きすぎる仮面になって並ぶ。後ろには崩れた家々が残る。",
+            "source": "https://i.ytimg.com/vi/moZTSHWP7kQ/hq2.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 145,
+    "edition": 5,
+    "title": "無謀な挑戦を大げさな記念行事にする",
+    "group": "移動と足場",
+    "principle": "個人の思いつきに式典の装いを与え、取材陣や見物人を先に配置する。準備が念入りなほど本番の無茶が際立つ。",
+    "near": 86,
+    "difference": "86は機体の外で保つ姿勢そのものが見せ場。ここでは飛び立つ前から膨らむ期待と結末の落差が効く。",
+    "ask": "挑戦する本人より先に誰を映せば、町じゅうを巻き込んだと伝わるか。",
+    "works": [
+      {
+        "title": "Touch the Sky",
+        "artist": "Kanye West feat. Lupe Fiasco",
+        "year": 2006,
+        "directors": [
+          "Chris Milk"
+        ],
+        "video": "https://www.youtube.com/watch?v=YkwQbuAGLj4",
+        "videoLabel": "MV",
+        "look": "星条旗を思わせる塗装の機体に、同じ色のヘルメットをかぶった男が乗り込む。記者や観客まで集まる峡谷越えの大舞台に、本人の自信ばかりが膨らんでいく。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で106位。1970年代の意匠と本人の自信を笑いに変える演出を紹介。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#183437",
+          "#505048",
+          "#786455",
+          "#a47e67",
+          "#e0b38e"
+        ],
+        "frames": [
+          {
+            "file": "145-0-0.webp",
+            "caption": "星条旗を思わせる塗装の機体に、同じ色のヘルメットをかぶった男が乗り込む。記者や観客まで集まる峡谷越えの大舞台に、本人の自信ばかりが膨らんでいく。",
+            "source": "https://m.media-amazon.com/images/M/MV5BZGQ1OTFmYTgtMTJkZi00MTg1LWEwZTEtYzlmNTEwYzlhNzMyXkEyXkFqcGc%40._V1_.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 146,
+    "edition": 5,
+    "title": "踊りをまねる人から発信者を探す",
+    "group": "見立てと接続",
+    "principle": "流行が届いた先の人から見せる。場所も画質も違う映像に一つだけ同じ所作を残し、観客がその出どころをたどれるようにする。",
+    "near": 91,
+    "difference": "91は広まった一瞬の前後を作る。ここでは場所をまたいで同じ踊りが広がっていく経路を描く。",
+    "ask": "小さな携帯画面でも、どの動きが残れば同じ踊りだとわかるか。",
+    "works": [
+      {
+        "title": "Crank That (Soulja Boy)",
+        "artist": "Soulja Boy Tell’em",
+        "year": 2007,
+        "directors": [
+          "Dale Resteghini"
+        ],
+        "video": "https://www.youtube.com/watch?v=8UFIYGkROII",
+        "videoLabel": "MV",
+        "look": "子どもたちが腕をそろえて踊り、大人もその動きを追いかける。携帯の小さな画面から大勢で踊る体育館まで、手足の向きが同じ振付を伝えていく。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で145位。携帯電話で流行が広がった時代を映す一本として選出。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#2b2628",
+          "#635f63",
+          "#4276b0",
+          "#9ca2a1",
+          "#deece7"
+        ],
+        "frames": [
+          {
+            "file": "146-0-0.webp",
+            "caption": "子どもたちが腕をそろえて踊り、大人もその動きを追いかける。携帯の小さな画面から大勢で踊る体育館まで、手足の向きが同じ振付を伝えていく。",
+            "source": "https://i.ytimg.com/vi/8UFIYGkROII/maxres3.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 147,
+    "edition": 5,
+    "title": "通りすがりの人に一瞬だけ空想を重ねる",
+    "group": "色と表面",
+    "principle": "目に入った人物や店ごとに、主人公が思いついた空想を短く描き足す。現実の背景を残すと、どこからが想像か見分けられる。",
+    "near": 116,
+    "difference": "116では筆跡が実際の身振りを追う。ここでは実写に存在しないものを描き、歩く人の連想を見せる。",
+    "ask": "通り過ぎるまでの短さで、その人に何を一つ描き足したくなるか。",
+    "works": [
+      {
+        "title": "Day ’N’ Nite",
+        "artist": "Kid Cudi",
+        "year": 2009,
+        "directors": [
+          "So Me"
+        ],
+        "video": "https://www.youtube.com/watch?v=VrDfSZ_6f4U",
+        "videoLabel": "MV",
+        "look": "店の女性の顔の両側に、輪のついた小さな白い惑星が浮かぶ。街を歩く主人公が次の人に出会うと、さっきまでとは違う絵がその場の景色に重なる。",
+        "proof": "Motionographerが手描きの温かさと、街に空想を重ねる奔放な発想を評価。",
+        "proofLink": "https://partners.motionographer.com/2009/03/02/so-me-kid-cudi-day-n-nite/",
+        "colors": [
+          "#1a1310",
+          "#39241e",
+          "#653b31",
+          "#947056",
+          "#cdcac6"
+        ],
+        "frames": [
+          {
+            "file": "147-0-0.webp",
+            "caption": "店の女性の顔の両側に、輪のついた小さな白い惑星が浮かぶ。街を歩く主人公が次の人に出会うと、さっきまでとは違う絵がその場の景色に重なる。",
+            "source": "https://i.ytimg.com/vi/VrDfSZ_6f4U/maxres3.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 148,
+    "edition": 5,
+    "title": "黒と白の比率をそろえて無関係な物をつなぐ",
+    "group": "見立てと接続",
+    "principle": "被写体の大きさや用途をいったん忘れ、白と黒の面積や配置が似ているものをつなぐ。遠い組み合わせほど形の近さが際立つ。",
+    "near": 97,
+    "difference": "97は顔の一部で明暗を逆転する。こちらはカットを越えて黒い面の位置と大きさを引き継ぐ。",
+    "ask": "指紋の黒い楕円を人の顔に置き換えるなら、どこまで寄るか。",
+    "works": [
+      {
+        "title": "On to the Next One",
+        "artist": "Jay-Z feat. Swizz Beatz",
+        "year": 2010,
+        "directors": [
+          "Sam Brown"
+        ],
+        "video": "https://www.youtube.com/watch?v=VTYXVwrWz4Y",
+        "videoLabel": "MV",
+        "look": "白い四角の中央に黒い指紋が一つだけ浮かぶ。サングラスをかけた顔、液体、頭蓋骨と被写体が飛んでも、暗い塊と白い余白の配分を目が追い続ける。",
+        "proof": "Promonewsが大胆なモノクロの造形と、見続けたくなるヒップホップ映像としての美しさを評価。",
+        "proofLink": "https://www.promonews.tv/videos/2010/01/14/jay-z%E2%80%99s-next-one-sam-brown/4146",
+        "colors": [
+          "#515151",
+          "#adadad",
+          "#c7c7c7",
+          "#dedede",
+          "#f1f1f1"
+        ],
+        "frames": [
+          {
+            "file": "148-0-0.webp",
+            "caption": "白い四角の中央に黒い指紋が一つだけ浮かぶ。サングラスをかけた顔、液体、頭蓋骨と被写体が飛んでも、暗い塊と白い余白の配分を目が追い続ける。",
+            "source": "https://i.ytimg.com/vi/VTYXVwrWz4Y/hq1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 149,
+    "edition": 5,
+    "title": "肖像の外側を少しずつ開き危機を明かす",
+    "group": "物語を置く場所",
+    "principle": "人物の表情を固定したまま、見える範囲だけを広げていく。最も外側に、その人物が優位に見えた理由を覆すものを置く。",
+    "near": 87,
+    "difference": "87は攻撃を受けても保つ姿勢に注目する。ここでは攻撃する側が見えるまで、観客に権力者の肖像を見せておく。",
+    "ask": "どこまで引いた時点で、ここが処刑の場にも見え始めるか。",
+    "works": [
+      {
+        "title": "POWER",
+        "artist": "Kanye West feat. Dwele",
+        "year": 2010,
+        "directors": [
+          "Marco Brambilla"
+        ],
+        "video": "https://www.youtube.com/watch?v=L53gjP-TtGE",
+        "videoLabel": "MV",
+        "look": "最初にこちらを見つめる顔があり、画面が引くにつれて柱や両脇の人物が現れる。最後に左右から剣を振り上げた二人が見え、中心の男の立場が反転する。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で46位。90秒の映像全体を動く絵画として構成した点を紹介。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#23211b",
+          "#50473c",
+          "#73716b",
+          "#a49a92",
+          "#d5c9c4"
+        ],
+        "frames": [
+          {
+            "file": "149-0-0.webp",
+            "caption": "最初にこちらを見つめる顔があり、画面が引くにつれて柱や両脇の人物が現れる。最後に左右から剣を振り上げた二人が見え、中心の男の立場が反転する。",
+            "source": "https://i.ytimg.com/vi/L53gjP-TtGE/maxres3.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 150,
+    "edition": 5,
+    "title": "ピントの合う帯を傾けて顔を不安定にする",
+    "group": "視線と距離",
+    "principle": "斜めに傾けたピントの面を横切るように人物を動かす。撮影位置を変えずに、同じ顔の中に鮮明な部分と見えない部分を作る。",
+    "near": 97,
+    "difference": "97では光の明暗で目と口を切り離す。ここではピントの境目が身体を横切り、見る人の焦点まで迷わせる。",
+    "ask": "目と手のどちらを先にぼかすと、もう片方から視線が離れなくなるか。",
+    "works": [
+      {
+        "title": "Yonkers",
+        "artist": "Tyler, The Creator",
+        "year": 2011,
+        "directors": [
+          "Tyler Okonma"
+        ],
+        "video": "https://www.youtube.com/watch?v=XSbZidsgMfw",
+        "videoLabel": "MV",
+        "look": "白い背景に座る黒い帽子の人物。手に乗った虫へ顔を近づけると、顔や手の一部だけがはっきりし、すぐ隣の輪郭が不自然にぼやける。",
+        "crew": "監督名義　Wolf Haley",
+        "crewLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で28位。撮影監督が特殊レンズの傾きで生む不穏さを解説。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#1f1e23",
+          "#4f4f53",
+          "#7c7b7f",
+          "#ababad",
+          "#d3d2d4"
+        ],
+        "frames": [
+          {
+            "file": "150-0-0.webp",
+            "caption": "白い背景に座る黒い帽子の人物。手に乗った虫へ顔を近づけると、顔や手の一部だけがはっきりし、すぐ隣の輪郭が不自然にぼやける。",
+            "source": "https://i.ytimg.com/vi/XSbZidsgMfw/maxres1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 151,
+    "edition": 5,
+    "title": "高級品を壊して遊び道具に変える",
+    "group": "移動と足場",
+    "principle": "値打ちを示す外装を取り外す工程から撮る。残った骨組みを使って遊ばせると、何を手放せば何を楽しめるのかが映る。",
+    "near": 105,
+    "difference": "105は車の重量に力関係が表れる。こちらでは価値のある外装を失うほど、車体の中の人が自由になる。",
+    "ask": "手を加える前に、どの部品を見せれば壊すぜいたくがわかるか。",
+    "works": [
+      {
+        "title": "Otis",
+        "artist": "Jay-Z & Kanye West feat. Otis Redding",
+        "year": 2011,
+        "directors": [
+          "Spike Jonze"
+        ],
+        "video": "https://www.youtube.com/watch?v=BoEKWtgJQAU",
+        "videoLabel": "MV",
+        "look": "高級車の屋根やドアを工具で切り落とす。むき出しの座席では二人の顔に直接日が当たり、笑いながら風を受ける姿まで乗り物の一部に見える。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で51位。高級車マイバッハを切り開いて走らせる発想を紹介。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#23231a",
+          "#473e31",
+          "#7c7265",
+          "#b9b0a7",
+          "#e5eeec"
+        ],
+        "frames": [
+          {
+            "file": "151-0-0.webp",
+            "caption": "高級車の屋根やドアを工具で切り落とす。むき出しの座席では二人の顔に直接日が当たり、笑いながら風を受ける姿まで乗り物の一部に見える。",
+            "source": "https://i.ytimg.com/vi/BoEKWtgJQAU/maxres2.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 152,
+    "edition": 5,
+    "title": "笑顔のまま口元だけを相手に突きつける",
+    "group": "視線と距離",
+    "principle": "親しげな表情が読める距離と、発音する器官だけが見える距離を交互に使う。同じ笑顔から愛嬌と威圧感を引き出す。",
+    "near": 97,
+    "difference": "97は目と口の光り方を変える。ここでは画面から目そのものを切り落とし、笑顔の受け取り方を変える。",
+    "ask": "目を残した笑顔と歯だけが見える笑顔を、どの発音で切り替えるか。",
+    "works": [
+      {
+        "title": "212",
+        "artist": "Azealia Banks feat. Lazy Jay",
+        "year": 2011,
+        "directors": [
+          "Vincent Tsang",
+          "Paul Labonté"
+        ],
+        "video": "https://www.youtube.com/watch?v=i3Jv9fNPjgk",
+        "videoLabel": "MV",
+        "look": "レンガの壁を背に笑っていた二つ編みの女性。その口元へ急に寄り、目を画面から外す。白い歯と唇の動きだけが大きく残り、言葉が急に近く感じられる。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で130位。共同監督の表記は映像を分析したケンブリッジ大学出版局の学術誌に従った。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "source": "https://www.cambridge.org/core/journals/journal-of-the-society-for-american-music/article/azealia-bankss-212-black-female-identity-and-the-white-gaze-in-contemporary-hiphop/E92F760EC71C30E1F0FD2AE55E18745F",
+        "colors": [
+          "#292929",
+          "#595959",
+          "#8b8b8b",
+          "#b3b3b3",
+          "#dddddd"
+        ],
+        "frames": [
+          {
+            "file": "152-0-0.webp",
+            "caption": "レンガの壁を背に笑っていた二つ編みの女性。その口元へ急に寄り、目を画面から外す。白い歯と唇の動きだけが大きく残り、言葉が急に近く感じられる。",
+            "source": "https://i.ytimg.com/vi/i3Jv9fNPjgk/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 153,
+    "edition": 5,
+    "title": "集合写真が崩れた瞬間から撮影を始める",
+    "group": "街と群れ",
+    "principle": "全員に同じ方向を向かせるために用意した場所で、整列をやめた後も撮り続ける。人の入れ替わりが、そのままラップの順番になる。",
+    "near": 72,
+    "difference": "72では一枚の写真に収まった距離から仲を読む。こちらは写真に収まりきらなくなる過程に注目する。",
+    "ask": "一人が前へ出たとき、後ろに残る誰の反応まで画面に入れるか。",
+    "works": [
+      {
+        "title": "Oldie",
+        "artist": "Odd Future",
+        "year": 2012,
+        "directors": [
+          "Lance Bangs"
+        ],
+        "video": "https://www.youtube.com/watch?v=fzi24Nssiow",
+        "videoLabel": "MV",
+        "look": "雑誌『XXL』の表紙撮影で集まった面々が、白い背景の前へ次々に割り込む。顔を隠す手や横から入る仲間まで残り、撮られる側が場を仕切り始める。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で117位。雑誌撮影を即興のMVに変えた現場の熱を評価。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#211916",
+          "#4b3a30",
+          "#7c6051",
+          "#c89688",
+          "#f7e1e5"
+        ],
+        "frames": [
+          {
+            "file": "153-0-0.webp",
+            "caption": "雑誌『XXL』の表紙撮影で集まった面々が、白い背景の前へ次々に割り込む。顔を隠す手や横から入る仲間まで残り、撮られる側が場を仕切り始める。",
+            "source": "https://i.ytimg.com/vi/fzi24Nssiow/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 154,
+    "edition": 5,
+    "title": "一人ずつ観客を迎え、返事を顔で受け取る",
+    "group": "視線と距離",
+    "principle": "歌い手の立つ場所を決め、一対一で向き合う相手だけを替える。言葉が届いた証拠を、相手の表情とそれを受けた歌い手の顔で見せる。",
+    "near": 98,
+    "difference": "98では作品と見物人の位置を交換する。ここでは展示室の中で目の前の一人との応答が演技を変えていく。",
+    "ask": "どの表情を受けたとき、歌い手のほうが先に視線を外すか。",
+    "works": [
+      {
+        "title": "Picasso Baby: A Performance Art Film",
+        "artist": "Jay-Z",
+        "year": 2013,
+        "directors": [
+          "Mark Romanek"
+        ],
+        "video": "https://www.youtube.com/watch?v=67m0ng6fKQE",
+        "videoLabel": "MV",
+        "look": "白いギャラリーでジェイ・Zが来場者と額を合わせる。六時間のパフォーマンスから、笑う人、身を乗り出す人、本人を驚かせる人との短い対面をつないでいる。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で111位。来場者を共演者にしたパフォーマンスの即興性に注目。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#212420",
+          "#5c4e42",
+          "#81746c",
+          "#c5ced7",
+          "#e2ecf2"
+        ],
+        "frames": [
+          {
+            "file": "154-0-0.webp",
+            "caption": "白いギャラリーでジェイ・Zが来場者と額を合わせる。六時間のパフォーマンスから、笑う人、身を乗り出す人、本人を驚かせる人との短い対面をつないでいる。",
+            "source": "https://i.ytimg.com/vi/67m0ng6fKQE/maxres1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 155,
+    "edition": 5,
+    "title": "投げた物の落下を見せず、踊りだけを残す",
+    "group": "時間と記憶",
+    "principle": "一度はっきり見せた小物を上へ飛ばし、落ち場所を追うカットを省く。戻ってくると期待していた観客の目が、空いた場所に引き留められる。",
+    "near": 91,
+    "difference": "91は拡散した場面に前後を補う。ここでは小物の行方が見えないまま続く踊りが、想像の余地を作る。",
+    "ask": "何を投げたら、踊りが始まってからも画面の上を見てしまうか。",
+    "works": [
+      {
+        "title": "Hot N*gga",
+        "artist": "Bobby Shmurda",
+        "year": 2014,
+        "directors": [
+          "Maine Fetti"
+        ],
+        "video": "https://www.youtube.com/watch?v=vJwKKKd2ZYE",
+        "videoLabel": "MV",
+        "look": "青い縁のキャップをかぶったボビーが、仲間の前で身を揺らす。帽子を後ろへ放り投げた後もカメラは踊る姿にとどまり、落ちた先は画面の外に残る。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で73位。ダンスが短尺動画やスポーツの祝福の場にまで広がったことを紹介。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#2e2e41",
+          "#6c5960",
+          "#9f8486",
+          "#bdb6bc",
+          "#e3e7ef"
+        ],
+        "frames": [
+          {
+            "file": "155-0-0.webp",
+            "caption": "青い縁のキャップをかぶったボビーが、仲間の前で身を揺らす。帽子を後ろへ放り投げた後もカメラは踊る姿にとどまり、落ちた先は画面の外に残る。",
+            "source": "https://i.ytimg.com/vi/vJwKKKd2ZYE/maxres2.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 156,
+    "edition": 5,
+    "title": "観客が見ていない間に見せ場を使い切る",
+    "group": "視線と距離",
+    "principle": "演者と、振り向いてほしい一人を同じ画面に置く。踊りが大きくなるほど相手の小さな目線の変化に注意が向くよう、反応を待たせる。",
+    "near": 71,
+    "difference": "71では踊りの背後に別の出来事が進む。ここでは目の前の一人が踊りを見ようとしないことが出来事になる。",
+    "ask": "相手が一度目を上げるまで、踊りをどこまで派手にしてよいか。",
+    "works": [
+      {
+        "title": "Sober",
+        "artist": "Childish Gambino",
+        "year": 2015,
+        "directors": [
+          "Hiro Murai"
+        ],
+        "video": "https://www.youtube.com/watch?v=jx96Twg-Aew",
+        "videoLabel": "MV",
+        "look": "夜の飲食店で、ガンビーノが空いた床を広く使って踊り出す。黄色い椅子の女性は座ったまま。彼が張り切るほど、彼女が顔を上げるかどうかが気になってくる。",
+        "proof": "2015年のmtvU Woodie Awardsで年間最優秀ビデオにあたるBest Video Woodieを受賞。",
+        "proofLink": "https://www.paramountpressexpress.com/mtv/releases/?view=104851-childish-gambino-wins-big-big-sean-shines-bright-fall-out-boy-lights-up-career-defining-set",
+        "source": "https://www.promonews.tv/videos/2015/01/14/childish-gambino-sober-hiro-murai/31106",
+        "colors": [
+          "#0e1316",
+          "#29231e",
+          "#4a3e1a",
+          "#71582d",
+          "#807a51"
+        ],
+        "frames": [
+          {
+            "file": "156-0-0.webp",
+            "caption": "夜の飲食店で、ガンビーノが空いた床を広く使って踊り出す。黄色い椅子の女性は座ったまま。彼が張り切るほど、彼女が顔を上げるかどうかが気になってくる。",
+            "source": "https://miro.medium.com/v2/resize%3Afit%3A2696/1%2ADUvRm5rwVy0QRkQYPKndgg.png"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 157,
+    "edition": 5,
+    "title": "街の人が集まる場所を即席の玉座にする",
+    "group": "街と群れ",
+    "principle": "身近な場所に権威を示す椅子を一脚置く。次に、その土地で大勢が知る建物に人物を立たせ、椅子がなくても同じ格を感じさせる。",
+    "near": 110,
+    "difference": "110は食卓で中央の席を際立たせる。こちらは地元の人ならわかる場所の来歴が、椅子の役割を引き継ぐ。",
+    "ask": "その街の人なら、どの建物の上に立つだけで特別な意味を感じるか。",
+    "works": [
+      {
+        "title": "King Kunta",
+        "artist": "Kendrick Lamar",
+        "year": 2015,
+        "directors": [
+          "Director X"
+        ],
+        "video": "https://www.youtube.com/watch?v=hRK7PVJFbS8",
+        "videoLabel": "MV",
+        "look": "撮影現場の写真では、野球帽の下に赤と金の椅子がのぞく。MVはコンプトンの街角から地元の音楽流通を支えた商業施設の屋上へ、立つ場所を移していく。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で76位。地元の歴史と商業施設の屋上でのパフォーマンスを結ぶ演出に注目。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#1f1118",
+          "#4b333b",
+          "#765765",
+          "#9c8e88",
+          "#d3cdbb"
+        ],
+        "frames": [
+          {
+            "file": "157-0-0.webp",
+            "caption": "撮影現場の写真では、野球帽の下に赤と金の椅子がのぞく。MVはコンプトンの街角から地元の音楽流通を支えた商業施設の屋上へ、立つ場所を移していく。",
+            "source": "https://pitchfork.com/news/59317-kendrick-lamar-shares-behind-the-scenes-clip-for-king-kunta-video/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 158,
+    "edition": 5,
+    "title": "街の照明を頭の後ろから放射させる",
+    "group": "色と表面",
+    "principle": "奥行きのある照明の消失点を、人物の頭や目に合わせる。街の遠近感を手がかりに、本人だけが感じているまぶしさを外へ広げる。",
+    "near": 75,
+    "difference": "75では街の重力が変わり身体が動く。ここでは顔を動かさず、街の光の向きに人物の感覚を託す。",
+    "ask": "顔のどこに光の列を集めると、街が人物の内面から広がって見えるか。",
+    "works": [
+      {
+        "title": "L$D",
+        "artist": "A$AP Rocky",
+        "year": 2015,
+        "directors": [
+          "Dexter Navy",
+          "A$AP Rocky"
+        ],
+        "video": "https://www.youtube.com/watch?v=yEG2VTHS9yg",
+        "videoLabel": "MV",
+        "look": "東京の夜、ロッキーが手を口元へ添える。頭の後ろに青や白の光の列が集まり、視線を追って奥行きを読もうとすると、光が頭の中から外へ飛んでいくようにも見える。",
+        "proof": "第58回グラミー賞の最優秀ミュージックビデオ部門にノミネート。",
+        "proofLink": "https://www.grammy.com/songs/lsd/",
+        "colors": [
+          "#202635",
+          "#5f3d3e",
+          "#318ebf",
+          "#8c7c95",
+          "#c5d4e6"
+        ],
+        "frames": [
+          {
+            "file": "158-0-0.webp",
+            "caption": "東京の夜、ロッキーが手を口元へ添える。頭の後ろに青や白の光の列が集まり、視線を追って奥行きを読もうとすると、光が頭の中から外へ飛んでいくようにも見える。",
+            "source": "https://is1-ssl.mzstatic.com/image/thumb/Video125/v4/42/f0/64/42f0649f-fd76-ff4a-1dc4-d082544c0f54/dj.tvrqpsje.jpg/1920x1080mv.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 159,
+    "edition": 5,
+    "title": "光の境目だけで部屋の広さを変える",
+    "group": "色と表面",
+    "principle": "白い床と壁から寸法の手がかりになる家具を取り去る。色の違う光が出会う位置や明暗の段差だけを動かし、空間の奥行きを描き替える。",
+    "near": 79,
+    "difference": "79では身体と室内の寸法が食い違う。こちらでは同じ身体を基準にして、光で壁があるように見える場所を動かす。",
+    "ask": "踊り手を動かさず部屋を狭く見せるなら、どの境目を暗くするか。",
+    "works": [
+      {
+        "title": "Hotline Bling",
+        "artist": "Drake",
+        "year": 2015,
+        "directors": [
+          "Director X"
+        ],
+        "video": "https://www.youtube.com/watch?v=uxpDa-c-4Mc",
+        "videoLabel": "MV",
+        "look": "長い階段の真ん中にドレイクが一人。天井の光は白から桃色へと分かれ、壁の端が薄い青に溶ける。別の場面では光の四角い縁が踊る場所を囲む。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で21位。光と空間を扱う美術の発想を広く知られる映像にした点を評価。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#425285",
+          "#6778a5",
+          "#8392bb",
+          "#a5a1c2",
+          "#c8d2e0"
+        ],
+        "frames": [
+          {
+            "file": "159-0-0.webp",
+            "caption": "長い階段の真ん中にドレイクが一人。天井の光は白から桃色へと分かれ、壁の端が薄い青に溶ける。別の場面では光の四角い縁が踊る場所を囲む。",
+            "source": "https://i.ytimg.com/vi/uxpDa-c-4Mc/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 160,
+    "edition": 5,
+    "title": "街の商売を雪山の狩りに置き換える",
+    "group": "見立てと接続",
+    "principle": "二つの世界で共通する仕事の手順や言葉を探す。景色と道具を片方に大きく寄せ、装身具だけに元の暮らしを残す。",
+    "near": 111,
+    "difference": "111は制服で客と働き手の関係を見せる。こちらは離れた場所にある二つの稼業を、身なりと道具で同じ画面に重ねる。",
+    "ask": "時代も場所も違う仕事に替えるとき、元の職業から何を一つ残すか。",
+    "works": [
+      {
+        "title": "T-Shirt",
+        "artist": "Migos",
+        "year": 2017,
+        "directors": [
+          "Daps",
+          "Quavo"
+        ],
+        "video": "https://www.youtube.com/watch?v=1VUa99-tJqs",
+        "videoLabel": "MV",
+        "look": "毛皮の頭巾の下には丸いサングラス、弓を引く指には宝飾品が光る。街での稼ぎを語る三人が雪山の猟師に扮し、身につける物に二つの暮らしが同居する。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で116位。語られる街での来歴とタホ湖の雪景色の隔たりを評価。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#303232",
+          "#7d5a42",
+          "#b2835b",
+          "#b4a28f",
+          "#bfbfc0"
+        ],
+        "frames": [
+          {
+            "file": "160-0-0.webp",
+            "caption": "毛皮の頭巾の下には丸いサングラス、弓を引く指には宝飾品が光る。街での稼ぎを語る三人が雪山の猟師に扮し、身につける物に二つの暮らしが同居する。",
+            "source": "https://i.ytimg.com/vi/1VUa99-tJqs/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 161,
+    "edition": 5,
+    "title": "不在の主役を現場に届いた注文だけで描く",
+    "group": "放送と舞台裏",
+    "principle": "本人の登場に先立って、その人が選んだ無茶な小道具を準備する。持ち主のいない時間を長く取ると、並んだ物から人物像を逆算できる。",
+    "near": 90,
+    "difference": "90は子どもが大人の成功の道具を使う。こちらは誰がこの光景を注文したのか、不在の主役を物から想像させる。",
+    "ask": "本人を一度も映せないとしたら、何を用意すればその人らしさが残るか。",
+    "works": [
+      {
+        "title": "Wyclef Jean",
+        "artist": "Young Thug",
+        "year": 2017,
+        "directors": [
+          "Ryan Staake",
+          "Young Thug"
+        ],
+        "video": "https://www.youtube.com/watch?v=_9L3j-lVLwk",
+        "videoLabel": "MV",
+        "look": "坂道に子ども用の小さな車が何台も並び、大人がそこに乗る。現場でカメラの前に出なかった主役が事前に伝えた要望だけは、現場のあちこちで実物になっている。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で50位。予定どおり撮れなかった事実を映像の構成に変えた手腕を評価。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#362a28",
+          "#605441",
+          "#7a766f",
+          "#a5a6a7",
+          "#afc2d6"
+        ],
+        "frames": [
+          {
+            "file": "161-0-0.webp",
+            "caption": "坂道に子ども用の小さな車が何台も並び、大人がそこに乗る。現場でカメラの前に出なかった主役が事前に伝えた要望だけは、現場のあちこちで実物になっている。",
+            "source": "https://i.ytimg.com/vi/_9L3j-lVLwk/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 162,
+    "edition": 5,
+    "title": "面通しに並べる顔ぶれで証人の答えを誘導する",
+    "group": "役割と権力",
+    "principle": "同じ背景、同じ距離、同じ姿勢で候補を並べる。比較する相手だけを極端に替え、選ぶ側が気づかないうちに答えを一つへ誘導する。",
+    "near": 84,
+    "difference": "84は審査される人の置かれた立場を見せる。こちらは隣に誰を立たせれば判定が変わるかを実演する。",
+    "ask": "同じ一人が無実にも有罪にも見えるよう、隣に誰を立たせるか。",
+    "works": [
+      {
+        "title": "Legend Has It",
+        "artist": "Run The Jewels",
+        "year": 2017,
+        "directors": [
+          "Brian Beletic"
+        ],
+        "video": "https://www.youtube.com/watch?v=vWaljXUiCaE",
+        "videoLabel": "MV",
+        "look": "身長を示す目盛りの前に、修道服を着た女性と黒ずくめの男が並ぶ。容疑者を選ばせるための列に、どう見ても選ばれにくい人が次々と加わる。",
+        "proof": "Promonewsが警察の誘導を笑いと幻覚的な演出で描いた点を取り上げた。",
+        "proofLink": "https://www.promonews.tv/videos/2017/03/24/run-jewels-legend-has-it-brian-beletic/46993",
+        "colors": [
+          "#0e1317",
+          "#293032",
+          "#4b5053",
+          "#838183",
+          "#bbc5c5"
+        ],
+        "frames": [
+          {
+            "file": "162-0-0.webp",
+            "caption": "身長を示す目盛りの前に、修道服を着た女性と黒ずくめの男が並ぶ。容疑者を選ばせるための列に、どう見ても選ばれにくい人が次々と加わる。",
+            "source": "https://i.ytimg.com/vi/vWaljXUiCaE/maxres1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 163,
+    "edition": 5,
+    "title": "助けを求める場面に客席の笑いを重ねる",
+    "group": "放送と舞台裏",
+    "principle": "まず同じ場面で何度か笑いを促し、視聴者に番組の約束を覚えさせる。内容が悲劇へ移っても、客席の反応だけはその約束に従わせる。",
+    "near": 81,
+    "difference": "81で変化を伝えるのは居間の内装や年月。こちらでは演技の深刻さと客席が返す笑いのずれが大きくなる。",
+    "ask": "どの時点で、客席の笑顔のほうが主人公より怖く見え始めるか。",
+    "works": [
+      {
+        "title": "Ain’t It Funny",
+        "artist": "Danny Brown",
+        "year": 2017,
+        "directors": [
+          "Jonah Hill"
+        ],
+        "video": "https://www.youtube.com/watch?v=7L4JnAuW00k",
+        "videoLabel": "MV",
+        "look": "明るい居間のソファに家族が並び、頭上には陽気な番組タイトルが出る。主人公の苦痛が深刻になっても、スタジオの客席はいつもの家族コメディーを見ているように笑う。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で80位。家族向けコメディーの型で依存と不安を描いた映像を選出。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#393029",
+          "#685841",
+          "#908262",
+          "#b5a37f",
+          "#e7de94"
+        ],
+        "frames": [
+          {
+            "file": "163-0-0.webp",
+            "caption": "明るい居間のソファに家族が並び、頭上には陽気な番組タイトルが出る。主人公の苦痛が深刻になっても、スタジオの客席はいつもの家族コメディーを見ているように笑う。",
+            "source": "https://i.ytimg.com/vi/7L4JnAuW00k/hqdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 164,
+    "edition": 5,
+    "title": "取り調べる刑事に容疑者の言葉を乗り移らせる",
+    "group": "身体の分け方",
+    "principle": "一方が操作し、もう一方の反応を測る機械を二人の間に置く。作動した瞬間、操作した人の身体に変化を起こして支配の向きを逆転する。",
+    "near": 92,
+    "difference": "92では声が複数の顔を通して語る。こちらは相手を調べようとした行為が、本人に跳ね返る瞬間を見せる。",
+    "ask": "スイッチを押した側の異変を、最初に顔と手のどちらで知らせるか。",
+    "works": [
+      {
+        "title": "DNA.",
+        "artist": "Kendrick Lamar",
+        "year": 2017,
+        "directors": [
+          "Nabil",
+          "The Little Homies"
+        ],
+        "video": "https://www.youtube.com/watch?v=NLZRYQMLDW4",
+        "videoLabel": "MV",
+        "look": "取調室の机に機械を置き、刑事と手錠をかけられたラマーが向かい合う。うそ発見器のスイッチをきっかけに、問い詰めていた刑事の口からラップが飛び出す。",
+        "proof": "Pitchforkが2017年のベストMVに選出。ドン・チードルとラマーが交互にラップする演技を評価。",
+        "proofLink": "https://pitchfork.com/features/lists-and-guides/the-best-music-videos-of-2017/",
+        "source": "https://pitchfork.com/news/72863-watch-kendrick-lamars-new-dna-video-featuring-don-cheadle/",
+        "colors": [
+          "#0d1615",
+          "#212e2a",
+          "#404948",
+          "#69716e",
+          "#aab2ae"
+        ],
+        "frames": [
+          {
+            "file": "164-0-0.webp",
+            "caption": "取調室の机に機械を置き、刑事と手錠をかけられたラマーが向かい合う。うそ発見器のスイッチをきっかけに、問い詰めていた刑事の口からラップが飛び出す。",
+            "source": "https://www.capitalxtra.com/artists/kendrick-lamar/lists/facts/kung-fu-kenny-meaning-dna/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 165,
+    "edition": 5,
+    "title": "水平線を固定して足場だけを沈める",
+    "group": "移動と足場",
+    "principle": "遠景には動かない基準線を引き、手前の足場を傾ける。立てる面積が減っていくほど、そこに居続ける人の静けさが不思議に見える。",
+    "near": 100,
+    "difference": "100では水中に生活の所作を持ち込む。ここでは水面より上に残る足場の少なさが、主人公の落ち着きとの落差を作る。",
+    "ask": "水平線と船べりの角度がどこまで開くと、静かな風景が切迫して見えるか。",
+    "works": [
+      {
+        "title": "Big Fish",
+        "artist": "Vince Staples",
+        "year": 2017,
+        "directors": [
+          "David M. Helman"
+        ],
+        "video": "https://www.youtube.com/watch?v=0l9kzS_B7gg",
+        "videoLabel": "MV",
+        "look": "遠くの水平線を真っすぐに保ったまま、白い船の片端だけが海に沈む。白い服のステイプルズは高く残った先端に一人で座り、慌てるそぶりを見せない。",
+        "proof": "Promonewsが青と白に絞った配色と、危機の中に瞑想のような静けさを生む演技を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2017/05/23/vince-staples-big-fish-david-m-helman/47881",
+        "colors": [
+          "#233745",
+          "#476172",
+          "#72828f",
+          "#8e9da8",
+          "#b1bec7"
+        ],
+        "frames": [
+          {
+            "file": "165-0-0.webp",
+            "caption": "遠くの水平線を真っすぐに保ったまま、白い船の片端だけが海に沈む。白い服のステイプルズは高く残った先端に一人で座り、慌てるそぶりを見せない。",
+            "source": "https://i.ytimg.com/vi/0l9kzS_B7gg/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 166,
+    "edition": 5,
+    "title": "記録写真の構図に動作の続きを与える",
+    "group": "物語を置く場所",
+    "principle": "記録写真を一枚選び、人物の視線や身ぶりの方向を保って再演する。その姿勢へ至る短い動きと、その先の時間を撮る。",
+    "near": 118,
+    "difference": "118はジャケットの人物を自分に替え、音楽の系譜を示す。こちらは歴史を記録した身ぶりを動かし、過去を現在に引き寄せる。",
+    "ask": "元の写真がわかる最後の手がかりは、背景か、立ち位置か、腕の角度か。",
+    "works": [
+      {
+        "title": "ELEMENT.",
+        "artist": "Kendrick Lamar",
+        "year": 2017,
+        "directors": [
+          "Jonas Lindstroem",
+          "The Little Homies"
+        ],
+        "video": "https://www.youtube.com/watch?v=glaG64Ao7sM",
+        "videoLabel": "MV",
+        "look": "図版の下はゴードン・パークスの写真、上はMV。白いシャツの男性たちが一斉に腕を伸ばす。腕の角度や列を受け継ぎながら、光と色や部屋の奥行きが変わる。",
+        "proof": "D&AD Awards 2018でGraphite PencilとWood Pencilを受賞。写真を記憶のように動かす編集と撮影が紹介された。",
+        "proofLink": "https://www.dandad.org/work/d-ad-awards-archive/kendrick-lamar-element",
+        "colors": [
+          "#211411",
+          "#573c2b",
+          "#7d726c",
+          "#a4a1a4",
+          "#dcd9dd"
+        ],
+        "frames": [
+          {
+            "file": "166-0-0.webp",
+            "caption": "図版の下はゴードン・パークスの写真、上はMV。白いシャツの男性たちが一斉に腕を伸ばす。腕の角度や列を受け継ぎながら、光と色や部屋の奥行きが変わる。",
+            "source": "https://www.dazeddigital.com/music/article/36548/1/kendrick-lamar-element-video-gordon-parks-references"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 167,
+    "edition": 5,
+    "title": "笑顔の一部を前の瞬間に置き去りにする",
+    "group": "時間と記憶",
+    "principle": "ひとつの表情を上下に区切り、隣り合う帯のタイミングを少しずつ外す。誰の顔かわかる目印を残しながら、一瞬の変化を引き延ばす。",
+    "near": 103,
+    "difference": "103では過去の人物像が空間に残る。ここでは同じ顔の一部だけが遅れてついてきて、ひとつの瞬間に見えなくなる。",
+    "ask": "顔のどこを時間どおりに動かせば、残りを崩しても表情が読み取れるか。",
+    "works": [
+      {
+        "title": "Catch Me Outside",
+        "artist": "Ski Mask the Slump God",
+        "year": 2017,
+        "directors": [
+          "Cole Bennett"
+        ],
+        "video": "https://www.youtube.com/watch?v=JpIlnaAmiCg",
+        "videoLabel": "MV",
+        "look": "黒い帽子のつばの下で、まぶたや頬だけが細い帯になってずれる。口元に笑いが残っている間に別の表情が上から入り込み、顔が一度では動ききらない。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で137位。即興で撮った人々の反応を通じ、当時のサウンドクラウド・ラップの空気を伝えた点を評価。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#110f1d",
+          "#302832",
+          "#4d4046",
+          "#825a56",
+          "#c5a789"
+        ],
+        "frames": [
+          {
+            "file": "167-0-0.webp",
+            "caption": "黒い帽子のつばの下で、まぶたや頬だけが細い帯になってずれる。口元に笑いが残っている間に別の表情が上から入り込み、顔が一度では動ききらない。",
+            "source": "https://i.ytimg.com/vi/JpIlnaAmiCg/maxres1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 168,
+    "edition": 5,
+    "title": "見慣れた番組を再演し、配役の違いを問う",
+    "group": "放送と舞台裏",
+    "principle": "有名な場面を家具の配置や台詞の間まで丁寧に再現し、誰がその役を演じるかだけを替える。途中で俳優を舞台の外へ出し、本人の戸惑いも写す。",
+    "near": 93,
+    "difference": "93は存在しなかった芸能史を作る。ここではすでに広まった番組を別の配役で繰り返し、元の画面から誰が抜けていたかを問う。",
+    "ask": "出演者が替わっても元の番組だと気づかせるには、どの位置に何を残すか。",
+    "works": [
+      {
+        "title": "Moonlight",
+        "artist": "Jay-Z",
+        "year": 2017,
+        "directors": [
+          "Alan Yang"
+        ],
+        "video": "https://www.youtube.com/watch?v=FCSh48OlvMo",
+        "videoLabel": "MV",
+        "look": "よく知られた『フレンズ』の居間で、黒人俳優たちが同じ場面を演じる。再現が続いた後で俳優の一人がセットを出ると、笑いを取っていた役と演じる本人の間に距離ができる。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で123位。『フレンズ』の元のセットで再演を続け、やがて舞台裏へ出る構成を紹介。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#181b13",
+          "#483834",
+          "#6f5958",
+          "#ab937e",
+          "#c9b4a7"
+        ],
+        "frames": [
+          {
+            "file": "168-0-0.webp",
+            "caption": "よく知られた『フレンズ』の居間で、黒人俳優たちが同じ場面を演じる。再現が続いた後で俳優の一人がセットを出ると、笑いを取っていた役と演じる本人の間に距離ができる。",
+            "source": "https://i.ytimg.com/vi/FCSh48OlvMo/maxres2.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 169,
+    "edition": 5,
+    "title": "赤信号の間だけ交差点を舞台にする",
+    "group": "街と群れ",
+    "principle": "いつ動き出すかわからない交通を背に、通行が途切れる短い間だけ踊る。止まっていられる時間が限られるほど、遊びの切迫感が増す。",
+    "near": 74,
+    "difference": "74の観客は踊る輪に入る。ここで踊りの長さを決めるのは、頭の上にある信号のほうだ。",
+    "ask": "次の青信号を見せずに、残り時間をどう感じさせるか。",
+    "works": [
+      {
+        "title": "F.N.F. (Let’s Go)",
+        "artist": "Hitkidd & GloRilla",
+        "year": 2022,
+        "directors": [
+          "RSEVN"
+        ],
+        "video": "https://www.youtube.com/watch?v=ww6ykF2ktaI",
+        "videoLabel": "MV",
+        "look": "グロリラがスマホをかざし、空中に並ぶ信号機の下で腕を振る。駐車場で車を回して遊んでいた勢いが、そのまま車道にはみ出していく。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で144位。日常の遊びと撮影の区別がつかない熱気に注目した。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#2e2b2d",
+          "#7e7469",
+          "#afa99b",
+          "#dedbcd",
+          "#ebe7db"
+        ],
+        "frames": [
+          {
+            "file": "169-0-0.webp",
+            "caption": "グロリラがスマホをかざし、空中に並ぶ信号機の下で腕を振る。駐車場で車を回して遊んでいた勢いが、そのまま車道にはみ出していく。",
+            "source": "https://i.ytimg.com/vi/ww6ykF2ktaI/maxres2.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 170,
+    "edition": 5,
+    "title": "異星人の夜遊びに地球の普段着を混ぜる",
+    "group": "物語を置く場所",
+    "principle": "生き物や建築の形は思い切って遠い未来に振る。仲間とのくつろぎ方や服の選び方だけを日常に残すと、知らない星にも生活感が出る。",
+    "near": 97,
+    "difference": "97は目や口の光で異形の顔へ視線を集める。こちらは異形の人々を見慣れた友人のように見せる。",
+    "ask": "どの小物を一つだけ今の地球から持ち込むか。",
+    "works": [
+      {
+        "title": "Need to Know",
+        "artist": "Doja Cat",
+        "year": 2021,
+        "directors": [
+          "Miles Cable",
+          "AJ Favicchio"
+        ],
+        "video": "https://www.youtube.com/watch?v=dI3xkL7qUAc",
+        "videoLabel": "MV",
+        "look": "肌の色も耳の形も違う仲間が、ソファに集まって夜遊びを始める。中央の青い肌に重なるのは、宇宙機関のマークによく似たロゴのＴシャツだ。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で141位。大規模なセットと特殊メイクで作った異星の夜を取り上げた。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#322a38",
+          "#5a415f",
+          "#73668b",
+          "#a47b9f",
+          "#d5a69e"
+        ],
+        "frames": [
+          {
+            "file": "170-0-0.webp",
+            "caption": "肌の色も耳の形も違う仲間が、ソファに集まって夜遊びを始める。中央の青い肌に重なるのは、宇宙機関のマークによく似たロゴのＴシャツだ。",
+            "source": "https://i.ytimg.com/vi/dI3xkL7qUAc/maxres1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 171,
+    "edition": 5,
+    "title": "笑顔で預かった小包を蹴り飛ばす",
+    "group": "役割と権力",
+    "principle": "仕事で繰り返す一つの動作を選ぶ。相手に向ける顔と、預かった物の扱いを正反対にすると、説明を挟まずに人物の裏表が出る。",
+    "near": 111,
+    "difference": "111は客が誰の仕事に頼っているかを見せる。こちらでは客が目を離した瞬間の所作が笑いを生む。",
+    "ask": "声を消しても、どの瞬間に接客の笑顔がうそだとわかるか。",
+    "works": [
+      {
+        "title": "Suge",
+        "artist": "DaBaby",
+        "year": 2019,
+        "directors": [
+          "Reel Goats"
+        ],
+        "video": "https://www.youtube.com/watch?v=KvuQNNVrbtM",
+        "videoLabel": "MV",
+        "look": "青い帽子を斜めにかぶった配達員が、レンズへ歯を見せて笑う。人当たりのよさと、小包を蹴り飛ばす足さばきが同じ人の中に同居する。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で97位。二つの役を同じ勢いで演じる喜劇性を評価した。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "source": "https://thereelgoats.com/project/dababy-suge/",
+        "colors": [
+          "#24261d",
+          "#494e43",
+          "#7a7a6a",
+          "#b3af9e",
+          "#f4eed8"
+        ],
+        "frames": [
+          {
+            "file": "171-0-0.webp",
+            "caption": "青い帽子を斜めにかぶった配達員が、レンズへ歯を見せて笑う。人当たりのよさと、小包を蹴り飛ばす足さばきが同じ人の中に同居する。",
+            "source": "https://i.ytimg.com/vi/KvuQNNVrbtM/maxres2.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 172,
+    "edition": 5,
+    "title": "一つの動きを姿勢に分けて円に並べる",
+    "group": "時間と記憶",
+    "principle": "一つの仕草を何体もの像に分けて同じ空間に置く。列として見える距離と、ひと続きの運動に見える距離を一往復する。",
+    "near": 78,
+    "difference": "78の人形は本人の代役。こちらは動きの途中を一体ずつが担当し、全員がそろって初めて一動作になる。",
+    "ask": "一瞬だけ回転を止めたら、どの姿勢を手前に見せたいか。",
+    "works": [
+      {
+        "title": "Cash In Cash Out",
+        "artist": "Pharrell Williams feat. 21 Savage & Tyler, The Creator",
+        "year": 2022,
+        "directors": [
+          "François Rousselet"
+        ],
+        "video": "https://www.youtube.com/watch?v=cKEwnhc8ItY",
+        "videoLabel": "MV",
+        "look": "赤と青に照らされた顔の列の下に、身体の列がもう一段走る。少しずつ向きの違う人形を円周に並べ、回転の速さが合うと一人が動き出す。",
+        "proof": "UK Music Video Awards 2022で年間最優秀ビデオとヒップホップ／グライム／ラップ部門（国際）の最優秀賞を受賞。",
+        "proofLink": "https://awards.ukmva.com/years/2022",
+        "colors": [
+          "#120f20",
+          "#36151f",
+          "#0e307c",
+          "#7e333f",
+          "#6e76a6"
+        ],
+        "frames": [
+          {
+            "file": "172-0-0.webp",
+            "caption": "赤と青に照らされた顔の列の下に、身体の列がもう一段走る。少しずつ向きの違う人形を円周に並べ、回転の速さが合うと一人が動き出す。",
+            "source": "https://www.promonews.tv/videos/2022/06/13/pharrell-ft-21-savage-tyler-creator-cash-cash-out-francois-rousselet/76822"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 173,
+    "edition": 5,
+    "title": "撮影予算を通行人に渡し、その反応を撮る",
+    "group": "見立てと接続",
+    "principle": "通常は映像をつくる裏側で動くお金を、撮影中に本当に使う。渡す手から受け取った人の顔に焦点を移し、反応を待つ間も残す。",
+    "near": 90,
+    "difference": "90は子どもが選ぶ物で将来を先取りする。こちらは実際の支払いが起きた直後の戸惑いまで記録する。",
+    "ask": "金額を隠しても、受け手のどの反応に出来事の大きさが残るか。",
+    "works": [
+      {
+        "title": "God’s Plan",
+        "artist": "Drake",
+        "year": 2018,
+        "directors": [
+          "Karena Evans"
+        ],
+        "video": "https://www.youtube.com/watch?v=xpVfcZ0ZcFM",
+        "videoLabel": "MV",
+        "look": "ドレイクが売り場のカウンターで女性に寄り添い、彼女は思わず自分の手に目を落とす。ほかの場面では、買い物中の客の会計まで引き受ける。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で83位。記録映像の中にMV特有の華やかさを見つけた点を評価。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#1f1d12",
+          "#625443",
+          "#837c74",
+          "#adacac",
+          "#cecdca"
+        ],
+        "frames": [
+          {
+            "file": "173-0-0.webp",
+            "caption": "ドレイクが売り場のカウンターで女性に寄り添い、彼女は思わず自分の手に目を落とす。ほかの場面では、買い物中の客の会計まで引き受ける。",
+            "source": "https://i.ytimg.com/vi/xpVfcZ0ZcFM/maxres3.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 174,
+    "edition": 5,
+    "title": "親族が集う席で一人ずつ過去を映す",
+    "group": "時間と記憶",
+    "principle": "儀礼の場では全員の服装と振る舞いをそろえる。そこから一人を選ぶたびに、その人が皆に見せずにいる時間を短く挟む。",
+    "near": 110,
+    "difference": "110では卓上の配置が主役やよそ者を決める。ここでは一人ずつ席の外の時間を見せ、誰もが抱える事情を浮かべる。",
+    "ask": "最初に差し込む過去を誰のものにすれば、次の笑顔が違って見えるか。",
+    "works": [
+      {
+        "title": "a lot",
+        "artist": "21 Savage feat. J. Cole",
+        "year": 2019,
+        "directors": [
+          "Aisultan Seitov"
+        ],
+        "video": "https://www.youtube.com/watch?v=DmWWqogr_r8",
+        "videoLabel": "MV",
+        "look": "黒い服の女性が二つのランプの間で微笑む。一族が弔いの席を囲む場面に、病気や収監など、集まった人たちがそれぞれに抱える事情が差し込まれる。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で82位。一族の明るい表情と内に抱える悲しみの対比に注目した。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#13110d",
+          "#1e160f",
+          "#302113",
+          "#563a1d",
+          "#936b31"
+        ],
+        "frames": [
+          {
+            "file": "174-0-0.webp",
+            "caption": "黒い服の女性が二つのランプの間で微笑む。一族が弔いの席を囲む場面に、病気や収監など、集まった人たちがそれぞれに抱える事情が差し込まれる。",
+            "source": "https://i.ytimg.com/vi/DmWWqogr_r8/maxres1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 175,
+    "edition": 5,
+    "title": "一分たつたびに世界のルールを替える",
+    "group": "見立てと接続",
+    "principle": "持ち時間だけを全場面で統一して、見た目と役柄は毎回一から組み立てる。観客は歌い手を覚えると同時に、次の変身までの時間を覚える。",
+    "near": 92,
+    "difference": "92は声を保ちながら顔を取り替える。こちらでは本人の顔を残したまま、曲と空間を一分ごとに総入れ替えする。",
+    "ask": "観客がもうすぐ世界が替わると予感し始めるのは何曲目か。",
+    "works": [
+      {
+        "title": "Whack World",
+        "artist": "Tierra Whack",
+        "year": 2018,
+        "directors": [
+          "Thibaut Duverneix",
+          "Mathieu Léger"
+        ],
+        "video": "https://www.youtube.com/watch?v=EOTebhPy04g",
+        "videoLabel": "MV",
+        "look": "黄色い壁の前でヘアバンドとスポーツウエアを着たティエラが両腕を上げる。この場所も衣装も一曲一分で終わり、次の一曲には別のセットが待つ。",
+        "proof": "2019年のADC AwardsでシリーズのMVに贈るSilver Cubeを受賞。15のセットを用意して2日間で撮影した。",
+        "proofLink": "https://www.oneclub.org/awards/adcawards/-award/32138/whack-world/",
+        "source": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#3e331f",
+          "#3e7165",
+          "#8c7420",
+          "#b3b9b5",
+          "#c8c93e"
+        ],
+        "frames": [
+          {
+            "file": "175-0-0.webp",
+            "caption": "黄色い壁の前でヘアバンドとスポーツウエアを着たティエラが両腕を上げる。この場所も衣装も一曲一分で終わり、次の一曲には別のセットが待つ。",
+            "source": "https://i.ytimg.com/vi/EOTebhPy04g/maxres3.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 176,
+    "edition": 5,
+    "title": "囚人服の色を仲間の旗印に変える",
+    "group": "色と表面",
+    "principle": "管理される側が全員に着せられる服に、遠くからでも拾える一色を選ぶ。寄りでは一人の装い、引きでは集団の連帯として見せる。",
+    "near": 106,
+    "difference": "106では乱闘のうちに制服の意味が薄れる。ここでは同じ服だと最後までわかることが、隊列の強さを支える。",
+    "ask": "体の一部分しか見えない近景でも、どの色で仲間を識別できるか。",
+    "works": [
+      {
+        "title": "INDUSTRY BABY",
+        "artist": "Lil Nas X & Jack Harlow",
+        "year": 2021,
+        "directors": [
+          "Christian Breslauer"
+        ],
+        "video": "https://www.youtube.com/watch?v=UTHLKHL_whs",
+        "videoLabel": "MV",
+        "look": "壁の電話の脇でリル・ナズ・Ｘが身をかがめ、鮮やかなピンクの布が肩に集まる。外へ出ると同じ色の囚人服が何列にも広がり、踊りの隊列になる。",
+        "proof": "Rolling Stoneの歴代ヒップホップMV150選で56位。服と振付で刑務所のイメージを変えた点に注目した。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "source": "https://pitchfork.com/news/lil-nas-x-and-jack-harlow-break-out-of-jail-in-incredible-new-industry-baby-video-watch/",
+        "colors": [
+          "#10191e",
+          "#143134",
+          "#2e4b50",
+          "#4a7f78",
+          "#9e6f92"
+        ],
+        "frames": [
+          {
+            "file": "176-0-0.webp",
+            "caption": "壁の電話の脇でリル・ナズ・Ｘが身をかがめ、鮮やかなピンクの布が肩に集まる。外へ出ると同じ色の囚人服が何列にも広がり、踊りの隊列になる。",
+            "source": "https://i.ytimg.com/vi/UTHLKHL_whs/maxres2.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 177,
+    "edition": 5,
+    "title": "月面中継の裏方を画面に引きずり出す",
+    "group": "放送と舞台裏",
+    "principle": "誰もが知る中継映像の構図を整えたら、一つだけ撮影道具を写し込む。そこを手掛かりに視野を広げ、本番を支える側の失敗を追う。",
+    "near": 115,
+    "difference": "115は報道の画面内でスタジオと現場を往復する。こちらは一つの中継画面の外へ出て、仕込みを見せる。",
+    "ask": "観客が最初に疑うのは、照明の位置か、足元のケーブルか。",
+    "works": [
+      {
+        "title": "Rocket Fuel",
+        "artist": "DJ Shadow feat. De La Soul",
+        "year": 2019,
+        "directors": [
+          "Sam Pilling"
+        ],
+        "video": "https://www.youtube.com/watch?v=8XK7nzAW_b0",
+        "videoLabel": "MV",
+        "look": "着陸船の横で宇宙飛行士が倒れ、月面のはずの地面に青いケーブルが走る。月着陸の中継を地上で撮ったという架空の設定で、裏方の混乱を喜劇にする。",
+        "proof": "UK Music Video Awards 2020でヒップホップ／グライム／ラップ部門（国際）の最優秀賞を受賞。",
+        "proofLink": "https://awards.ukmva.com/years/2020",
+        "colors": [
+          "#242221",
+          "#505558",
+          "#717c86",
+          "#95a0aa",
+          "#b3c3cd"
+        ],
+        "frames": [
+          {
+            "file": "177-0-0.webp",
+            "caption": "着陸船の横で宇宙飛行士が倒れ、月面のはずの地面に青いケーブルが走る。月着陸の中継を地上で撮ったという架空の設定で、裏方の混乱を喜劇にする。",
+            "source": "https://www.promonews.tv/videos/2019/11/15/dj-shadow-ft-de-la-soul-rocket-fuel-sam-pilling/61945"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 178,
+    "edition": 5,
+    "title": "ラップする身体を骨まで透かす",
+    "group": "身体の分け方",
+    "principle": "実写の身体に内部の骨格を重ね、動きと正確に合わせる。髪や布のように骨から遅れて揺れるものを残すと、表面と内側を同時に追える。",
+    "near": 97,
+    "difference": "97は顔の表面の明暗を入れ替える。こちらでは表面の奥にもう一つ、関節を持った身体を見せる。",
+    "ask": "骨が先に動き、衣服が遅れてついてくるのはどの関節か。",
+    "works": [
+      {
+        "title": "Afterlife",
+        "artist": "Flatbush Zombies",
+        "year": 2020,
+        "directors": [
+          "Arnaud Bresson"
+        ],
+        "video": "https://www.youtube.com/watch?v=fjQo4xqERqk",
+        "videoLabel": "MV",
+        "look": "黒い空間で、上着の襟や長い髪を残したまま顔の下に頭蓋骨が重なる。生身の動きに追随する骨の位置から、首の傾きや肩の奥行きまで見える。",
+        "proof": "UK Music Video Awards 2020のヒップホップ／グライム／ラップ部門（国際）で最終候補に選出。",
+        "proofLink": "https://awards.ukmva.com/years/2020",
+        "source": "https://www.stashmedia.tv/flatbush-zombies-afterlife-music-video-arnaud-bresson/",
+        "colors": [
+          "#091514",
+          "#162527",
+          "#273641",
+          "#414e60",
+          "#848891"
+        ],
+        "frames": [
+          {
+            "file": "178-0-0.webp",
+            "caption": "黒い空間で、上着の襟や長い髪を残したまま顔の下に頭蓋骨が重なる。生身の動きに追随する骨の位置から、首の傾きや肩の奥行きまで見える。",
+            "source": "https://i.ytimg.com/vi/fjQo4xqERqk/maxres2.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 179,
+    "edition": 5,
+    "title": "警官への悪口をそのまま顔にする",
+    "group": "役割と権力",
+    "principle": "権力者に向けられる俗称を一つ選び、比喩に使う動物の特徴を特殊メイクで加える。制服と職務はそのままにして、見た目との落差を保つ。",
+    "near": 85,
+    "difference": "85は似顔絵を通して観客自身の偏見を問う。こちらは追われる側が使う蔑称を、追う側の造形に組み込む。",
+    "ask": "帽子を取ってもどの特徴から皮肉を読み取れるか。",
+    "works": [
+      {
+        "title": "Babushka Boi",
+        "artist": "A$AP Rocky",
+        "year": 2019,
+        "directors": [
+          "Nadia Lee Cohen"
+        ],
+        "video": "https://www.youtube.com/watch?v=KViOTZ62zBg",
+        "videoLabel": "MV",
+        "look": "青空を背にした警察官の鼻が丸く上を向き、大きな耳が左右へ張り出す。警官を豚にたとえる言い回しが、銀行強盗を追う実物の顔つきになっている。",
+        "proof": "UK Music Video Awards 2020のヒップホップ／グライム／ラップ部門（国際）で最終候補に選出。",
+        "proofLink": "https://awards.ukmva.com/years/2020",
+        "source": "https://pitchfork.com/news/asap-rocky-drops-video-for-new-song-babushka-boi/",
+        "colors": [
+          "#1f1b23",
+          "#553b40",
+          "#955d54",
+          "#b98577",
+          "#59a0b6"
+        ],
+        "frames": [
+          {
+            "file": "179-0-0.webp",
+            "caption": "青空を背にした警察官の鼻が丸く上を向き、大きな耳が左右へ張り出す。警官を豚にたとえる言い回しが、銀行強盗を追う実物の顔つきになっている。",
+            "source": "https://i.ytimg.com/vi/KViOTZ62zBg/maxres3.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 180,
+    "edition": 5,
+    "title": "紙幣を祭りのたき火にくべる",
+    "group": "見立てと接続",
+    "principle": "富を示す物を大量に出し、誰かが拾い集めるはずの瞬間を外す。皆が燃料として使い始めれば、価値の基準が変わったことが伝わる。",
+    "near": 77,
+    "difference": "77では宝石が富の持ち主を引き立てる。ここでは財産を惜しげもなく燃やす集団が、価値の消えた世界を伝える。",
+    "ask": "一人でも火から紙幣を取り戻そうとしたら、どんな社会に見えるか。",
+    "works": [
+      {
+        "title": "Ooh LA LA",
+        "artist": "Run The Jewels feat. Greg Nice & DJ Premier",
+        "year": 2020,
+        "directors": [
+          "Brian Beletic",
+          "Vanessa Beletic"
+        ],
+        "video": "https://www.youtube.com/watch?v=Sff7Kc77QAY",
+        "videoLabel": "MV",
+        "look": "キラー・マイクが笑いながら身を乗り出し、そのすぐ後ろで山になった紙幣が燃えている。現金がいらなくなった世界で、皆がたき火を囲む。",
+        "proof": "UK Music Video Awards 2020のヒップホップ／グライム／ラップ部門（国際）で最終候補に選出。",
+        "proofLink": "https://awards.ukmva.com/years/2020",
+        "colors": [
+          "#15161c",
+          "#353535",
+          "#5f5b56",
+          "#87827a",
+          "#caae54"
+        ],
+        "frames": [
+          {
+            "file": "180-0-0.webp",
+            "caption": "キラー・マイクが笑いながら身を乗り出し、そのすぐ後ろで山になった紙幣が燃えている。現金がいらなくなった世界で、皆がたき火を囲む。",
+            "source": "https://www.promonews.tv/videos/2020/04/28/run-jewels-ft-greg-nice-dj-premier-ooh-la-la-brian-vanessa-beletic/64546"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 181,
+    "edition": 5,
+    "title": "子どもの誕生会へ大人の独白を持ち込む",
+    "group": "物語を置く場所",
+    "principle": "本来なら話を聞かせるはずのない観客を席に着かせる。歌い手が熱を帯びるほど、背景の飾りや戸惑う客との温度差が広がる。",
+    "near": 90,
+    "difference": "90では子どもが大人の未来を演じる。こちらは子どもの日常に大人が入り込み、場違いな振る舞いを続ける。",
+    "ask": "パフォーマンスの激しさを測るために、どの客の顔を残すか。",
+    "works": [
+      {
+        "title": "CORSO",
+        "artist": "Tyler, The Creator",
+        "year": 2021,
+        "directors": [
+          "Tyler Okonma"
+        ],
+        "video": "https://www.youtube.com/watch?v=Lqvwm3zAILI",
+        "videoLabel": "MV",
+        "look": "水色とピンクの風船を飾った会場で、小さな正装の客たちが座っている。そこにタイラーが突然現れ、祝いの場にはあまりに激しい身振りで歌い始める。",
+        "crew": "監督名義　Wolf Haley",
+        "crewLink": "https://pitchfork.com/news/watch-tyler-the-creators-new-video-for-corso/",
+        "proof": "UK Music Video Awards 2021のヒップホップ／グライム／ラップ部門（国際）で最終候補に選出。",
+        "proofLink": "https://awards.ukmva.com/years/2021",
+        "colors": [
+          "#08201f",
+          "#123436",
+          "#4a4b3e",
+          "#6f8b80",
+          "#c1aa9d"
+        ],
+        "frames": [
+          {
+            "file": "181-0-0.webp",
+            "caption": "水色とピンクの風船を飾った会場で、小さな正装の客たちが座っている。そこにタイラーが突然現れ、祝いの場にはあまりに激しい身振りで歌い始める。",
+            "source": "https://i.ytimg.com/vi/Lqvwm3zAILI/maxres1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 182,
+    "edition": 5,
+    "title": "働く人に一人ずつ主役を譲る",
+    "group": "役割と権力",
+    "principle": "有名な歌い手の声を残し、画面には事業を手がけた本人を迎える。規模の違う仕事を同じ目線と近さで見せ、見る人が顔を覚える時間を取る。",
+    "near": 111,
+    "difference": "111ではスターが別の職業を演じる。この作品では実際にその仕事をしている人自身が主役として映る。",
+    "ask": "肩書きを読む前に一人の顔を覚えられる時間をどれだけ取るか。",
+    "works": [
+      {
+        "title": "Entrepreneur",
+        "artist": "Pharrell Williams feat. JAY-Z",
+        "year": 2020,
+        "directors": [
+          "Calmatic"
+        ],
+        "video": "https://www.youtube.com/watch?v=bTOoY5MIkvM",
+        "videoLabel": "MV",
+        "look": "カメラの正面で眼鏡の女性がほほ笑む。その人が助産の事業を率いるとわかる短い説明が入り、次々に登場する黒人起業家の仕事と顔が結びついていく。",
+        "proof": "UK Music Video Awards 2021のヒップホップ／グライム／ラップ部門（国際）で最終候補に選出。",
+        "proofLink": "https://awards.ukmva.com/years/2021",
+        "source": "https://shots.net/news/view/calmatics-inspirational-film-for-entrepreneur-salutes-black-trailblazers",
+        "colors": [
+          "#141214",
+          "#2a2528",
+          "#3a4242",
+          "#585a5b",
+          "#7d7e7f"
+        ],
+        "frames": [
+          {
+            "file": "182-0-0.webp",
+            "caption": "カメラの正面で眼鏡の女性がほほ笑む。その人が助産の事業を率いるとわかる短い説明が入り、次々に登場する黒人起業家の仕事と顔が結びついていく。",
+            "source": "https://i.ytimg.com/vi/bTOoY5MIkvM/maxres3.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 183,
+    "edition": 5,
+    "title": "警官の盾の前にカップの玉座を置く",
+    "group": "街と群れ",
+    "principle": "同じ形が続く人の壁の真ん中に、別の材料の反復で作った一人分の席を置く。身につけたものや座る高さで、誰に発言権があるのかを問い直す。",
+    "near": 71,
+    "difference": "71では背後の事件が踊りの途中に目に入る。こちらは子どもと警官を同じ正面に並べ、両者の対立を一度に見せる。",
+    "ask": "どの材料を積み上げると、玉座と盾の関係が変わるか。",
+    "works": [
+      {
+        "title": "This Is Not America",
+        "artist": "Residente feat. Ibeyi",
+        "year": 2022,
+        "directors": [
+          "Gregory Ohrel"
+        ],
+        "video": "https://www.youtube.com/watch?v=GK87AKIPyZY",
+        "videoLabel": "MV",
+        "look": "警官の盾が横一列にそろう。その手前には使い捨てカップをいくつも積んだ椅子があり、羽根飾りを着けた子どもが片手を上げて座っている。",
+        "proof": "UK Music Video Awards 2022のヒップホップ／グライム／ラップ部門（国際）で最終候補に選出。",
+        "proofLink": "https://awards.ukmva.com/years/2022",
+        "source": "https://www.promonews.tv/videos/2022/03/25/residente-ft-ibeyi-not-america-greg-ohrel/75548",
+        "colors": [
+          "#201f14",
+          "#48432d",
+          "#67684c",
+          "#829883",
+          "#a7c6b5"
+        ],
+        "frames": [
+          {
+            "file": "183-0-0.webp",
+            "caption": "警官の盾が横一列にそろう。その手前には使い捨てカップをいくつも積んだ椅子があり、羽根飾りを着けた子どもが片手を上げて座っている。",
+            "source": "https://i.ytimg.com/vi/GK87AKIPyZY/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 184,
+    "edition": 5,
+    "title": "怪物をいつもの買い物相手として撮る",
+    "group": "物語を置く場所",
+    "principle": "怪物を見せるときにも日常の買い物の手順と店内照明を変えない。隣の人が見慣れた相手として接するほど、観客の驚きだけが宙に浮く。",
+    "near": 107,
+    "difference": "107では猛獣との間合いが人物の強さを示す。こちらでは架空の相手と何げない用事を済ませることが笑いを生む。",
+    "ask": "相棒の異様な大きさを示すのに、レジの上に何を一つ置くか。",
+    "works": [
+      {
+        "title": "HEADSPACE/BENT",
+        "artist": "Benjamin Earl Turner",
+        "year": 2023,
+        "directors": [
+          "Abteen Bagheri"
+        ],
+        "video": "https://www.youtube.com/watch?v=oYxohKbeMZw",
+        "videoLabel": "MV",
+        "look": "コンビニのレジの向こうに、白い服の男性と肩を並べる大きな生き物がいる。飲み物のそばまで伸びた太い指に、店の蛍光灯がそのまま当たる。",
+        "proof": "UK Music Video Awards 2023でヒップホップ／グライム／ラップ部門（国際）の最優秀賞を受賞。",
+        "proofLink": "https://awards.ukmva.com/years/2023",
+        "colors": [
+          "#1c1e25",
+          "#3f4d49",
+          "#587c81",
+          "#6b97a1",
+          "#95bac1"
+        ],
+        "frames": [
+          {
+            "file": "184-0-0.webp",
+            "caption": "コンビニのレジの向こうに、白い服の男性と肩を並べる大きな生き物がいる。飲み物のそばまで伸びた太い指に、店の蛍光灯がそのまま当たる。",
+            "source": "https://www.promonews.tv/videos/2023/08/24/benjamin-earl-turner-headspacebent-abteen-bagheri/82956"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 185,
+    "edition": 5,
+    "title": "迫る通行人の中で歩調だけを守る",
+    "group": "視線と距離",
+    "principle": "主役の正面から一定の速さでカメラを引く。脇からぶつかりそうな通行人を何度も入れ、乱されない足取りそのものを強い返事にする。",
+    "near": 74,
+    "difference": "74では周囲の人と一緒に揺れる。ここでは主役が周囲に歩調を合わせないことに目がいく。",
+    "ask": "何人目のすれ違いから、普通に歩き続けることが意志に見えるか。",
+    "works": [
+      {
+        "title": "Attention",
+        "artist": "Doja Cat",
+        "year": 2023,
+        "directors": [
+          "Tanu Muino"
+        ],
+        "video": "https://www.youtube.com/watch?v=agXQQDasq0U",
+        "videoLabel": "MV",
+        "look": "夜の通りでドージャ・キャットがカメラを正面から見返す。すれ違う人が乱暴に距離を詰めても、彼女の顔は街灯の列を背に同じ調子で近づく。",
+        "proof": "UK Music Video Awards 2023のヒップホップ／グライム／ラップ部門（国際）で最終候補に選出。",
+        "proofLink": "https://awards.ukmva.com/years/2023",
+        "source": "https://www.promonews.tv/videos/2023/06/21/doja-cat-attention-tanu-muino/82086",
+        "colors": [
+          "#101416",
+          "#252927",
+          "#48443a",
+          "#558075",
+          "#a7b09d"
+        ],
+        "frames": [
+          {
+            "file": "185-0-0.webp",
+            "caption": "夜の通りでドージャ・キャットがカメラを正面から見返す。すれ違う人が乱暴に距離を詰めても、彼女の顔は街灯の列を背に同じ調子で近づく。",
+            "source": "https://i.ytimg.com/vi/agXQQDasq0U/maxres1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 186,
+    "edition": 5,
+    "title": "面談する二人の間に記憶の窓を開ける",
+    "group": "時間と記憶",
+    "principle": "聞き手と話し手の顔を両端に残し、中央だけを別の時間へ開く。話し手の内面にどれほど深く入っても、傍らで誰かが聞いている。",
+    "near": 102,
+    "difference": "102では二つの日常が画面の境で触れ合う。こちらでは両端の人物が同じ面談の場にいて、真ん中だけが心の中へ移る。",
+    "ask": "記憶の映像を広げたとき、聞き手の表情をどこまで残すか。",
+    "works": [
+      {
+        "title": "Count Me Out",
+        "artist": "Kendrick Lamar",
+        "year": 2022,
+        "directors": [
+          "Dave Free",
+          "Kendrick Lamar"
+        ],
+        "video": "https://www.youtube.com/watch?v=5GhhVHpPR_M",
+        "videoLabel": "MV",
+        "look": "左にセラピスト、右にケンドリックが白黒で残る。その間に、赤い服の彼を真上から捉えた色鮮やかな場面が入り、言葉にしづらい感情を占めていく。",
+        "proof": "UK Music Video Awards 2023のヒップホップ／グライム／ラップ部門（国際）で最終候補に選出。",
+        "proofLink": "https://awards.ukmva.com/years/2023",
+        "source": "https://www.promonews.tv/videos/2022/12/19/kendrick-lamar-count-me-out-dave-free-kendrick-lamar/79770",
+        "colors": [
+          "#1c1516",
+          "#730d1c",
+          "#3f3938",
+          "#7a6f67",
+          "#a7a59f"
+        ],
+        "frames": [
+          {
+            "file": "186-0-0.webp",
+            "caption": "左にセラピスト、右にケンドリックが白黒で残る。その間に、赤い服の彼を真上から捉えた色鮮やかな場面が入り、言葉にしづらい感情を占めていく。",
+            "source": "https://i.ytimg.com/vi/5GhhVHpPR_M/maxres3.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 187,
+    "edition": 5,
+    "title": "展示室で作品を見ない客を観察する",
+    "group": "視線と距離",
+    "principle": "美術展に立つ人物の視線を、壁の絵から人間同士の振る舞いへ移す。動かない観察者を一人残すと、自分に夢中な客たちが見せ物になる。",
+    "near": 98,
+    "difference": "98は展示物と同じ正面に立って人を作品に見立てる。こちらは来場者が展示を見ていないこと自体を主題にする。",
+    "ask": "絵が一枚も見えないところでも、誰が何を見に来たかわかるか。",
+    "works": [
+      {
+        "title": "Locket",
+        "artist": "Audrey Nuna",
+        "year": 2023,
+        "directors": [
+          "Valentin Petit"
+        ],
+        "video": "https://www.youtube.com/watch?v=sDMLGzeHH6E",
+        "videoLabel": "MV",
+        "look": "白い服のオードリーがヘッドホンを着け、足を止める。背後の絵より、ぼやけるほど身振りの大きな来場者たちのほうが次第に気になってくる。",
+        "proof": "UK Music Video Awards 2023のヒップホップ／グライム／ラップ部門（国際）で最終候補に選出。",
+        "proofLink": "https://awards.ukmva.com/years/2023",
+        "colors": [
+          "#3d5058",
+          "#707f82",
+          "#9ea5a3",
+          "#c5c9c5",
+          "#daddd9"
+        ],
+        "frames": [
+          {
+            "file": "187-0-0.webp",
+            "caption": "白い服のオードリーがヘッドホンを着け、足を止める。背後の絵より、ぼやけるほど身振りの大きな来場者たちのほうが次第に気になってくる。",
+            "source": "https://www.promonews.tv/videos/2023/10/04/audrey-nuna-locket-valentin-petit/83447"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 188,
+    "edition": 5,
+    "title": "自分の皮を一枚脱いで変化を見せる",
+    "group": "色と表面",
+    "principle": "動物に固有の変化を、そのまま人間の身体に一段ずつ移す。変身の前後をつなぐ手の動きと、古い皮が残る時間を見せる。",
+    "near": 97,
+    "difference": "97では顔の明暗を替えて異様さを出す。ここでは古い姿を手放す動作そのものが、変わる決意を語る。",
+    "ask": "生まれ変わったことを伝えるには、新しい顔と抜け殻のどちらを長く映すか。",
+    "works": [
+      {
+        "title": "Cobra",
+        "artist": "Megan Thee Stallion",
+        "year": 2023,
+        "directors": [
+          "Douglas Bernardt"
+        ],
+        "video": "https://www.youtube.com/watch?v=DOZNRoL0310",
+        "videoLabel": "MV",
+        "look": "緑の光の中で、大きく開いた口から二本の牙がのぞく。ミーガンは蛇の口からはい出し、自分の皮まで自分の手ではがし始める。",
+        "proof": "UK Music Video Awards 2024のヒップホップ／グライム／ラップ部門（国際）で最終候補に選出。",
+        "proofLink": "https://awards.ukmva.com/years/2024",
+        "colors": [
+          "#13362b",
+          "#225442",
+          "#357b6b",
+          "#49a491",
+          "#5bc7b4"
+        ],
+        "frames": [
+          {
+            "file": "188-0-0.webp",
+            "caption": "緑の光の中で、大きく開いた口から二本の牙がのぞく。ミーガンは蛇の口からはい出し、自分の皮まで自分の手ではがし始める。",
+            "source": "https://www.promonews.tv/videos/2023/12/07/megan-thee-stallion-cobra-directors-cut-douglas-bernardt/84441"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 189,
+    "edition": 5,
+    "title": "一周する視線の途中で被写体を替える",
+    "group": "視線と距離",
+    "principle": "背景から距離の手掛かりを消し、回転の中心だけを決める。向きの続く瞬間に人を替えれば、年齢や人数が違っても一回の旋回に見える。",
+    "near": 92,
+    "difference": "92で保たれるのは歌い続ける一人の顔の位置。この作品で別々の人物をつなぐのは、周囲を回り続ける視線だ。",
+    "ask": "正面と背中のどちらで人を替えると、視線の回転が途切れないか。",
+    "works": [
+      {
+        "title": "FE!N",
+        "artist": "Travis Scott feat. Playboi Carti",
+        "year": 2024,
+        "directors": [
+          "Gabriel Moses"
+        ],
+        "video": "https://www.youtube.com/watch?v=B9synWjqBn8",
+        "videoLabel": "MV",
+        "look": "暗闇に白い花を髪に挿した女性が浮かぶ。96台のカメラを人物の周りに配置し、視点が回っていく間にラッパー、聖歌隊、騎手などへと次々に姿が移る。",
+        "proof": "UK Music Video Awards 2024のヒップホップ／グライム／ラップ部門（国際）で最終候補に選出。",
+        "proofLink": "https://awards.ukmva.com/years/2024",
+        "source": "https://www.promonews.tv/videos/2024/05/16/travis-scott-ft-playboy-carti-fen-gabriel-moses/86456",
+        "colors": [
+          "#1c1619",
+          "#3f353b",
+          "#61585f",
+          "#887d85",
+          "#a49ba2"
+        ],
+        "frames": [
+          {
+            "file": "189-0-0.webp",
+            "caption": "暗闇に白い花を髪に挿した女性が浮かぶ。96台のカメラを人物の周りに配置し、視点が回っていく間にラッパー、聖歌隊、騎手などへと次々に姿が移る。",
+            "source": "https://i.ytimg.com/vi/B9synWjqBn8/maxres1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 190,
+    "edition": 5,
+    "title": "楽団とリングで主役の立ち位置をそろえる",
+    "group": "移動と足場",
+    "principle": "種類の違う競技場を、一人の身体とそれに反応する大勢という同じ配置で撮る。役が替わっても、その人が場を動かす瞬間をつなげる。",
+    "near": 73,
+    "difference": "73では人の集まりが建築の形をつくる。こちらでは一人に応える集団の役が、楽団から観客へ替わる。",
+    "ask": "楽器と歓声を消しても、いつ会場が一人に応えたかが伝わるか。",
+    "works": [
+      {
+        "title": "4X4",
+        "artist": "Travis Scott",
+        "year": 2025,
+        "directors": [
+          "Gabriel Moses"
+        ],
+        "video": "https://www.youtube.com/watch?v=LkIS4DpRPHY",
+        "videoLabel": "MV",
+        "look": "金管楽器のベルが客席を埋め、手前のトラヴィスだけが低く頭を垂れる。楽団の前の一人が、やがて大勢を沸かせるプロレスのリングにも立つ。",
+        "proof": "UK Music Video Awards 2025のヒップホップ／グライム／ラップ部門（国際）で最終候補に選出。",
+        "proofLink": "https://awards.ukmva.com/years/2025",
+        "colors": [
+          "#09111a",
+          "#15242c",
+          "#27393f",
+          "#364c55",
+          "#67777e"
+        ],
+        "frames": [
+          {
+            "file": "190-0-0.webp",
+            "caption": "金管楽器のベルが客席を埋め、手前のトラヴィスだけが低く頭を垂れる。楽団の前の一人が、やがて大勢を沸かせるプロレスのリングにも立つ。",
+            "source": "https://www.promonews.tv/videos/2025/01/28/travis-scott-4x4-gabriel-moses/89826"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 191,
+    "edition": 5,
+    "title": "天井灯を六つ見せて顔を影に置く",
+    "group": "色と表面",
+    "principle": "光源を画面にたくさん入れても、人物には正面から照明を足さない。天井と壁ばかりが明るく整うほど、そこで黙って立つ人の表情が気になる。",
+    "near": 97,
+    "difference": "97は目と口の明暗を強調する。ここでは光の行き先を天井と壁に偏らせて、顔全体を読みにくくする。",
+    "ask": "顔が暗いままでも、どこまで上着や手に光を残せば姿勢が伝わるか。",
+    "works": [
+      {
+        "title": "Chains & Whips",
+        "artist": "Clipse feat. Kendrick Lamar",
+        "year": 2025,
+        "directors": [
+          "Gabriel Moses"
+        ],
+        "video": "https://www.youtube.com/watch?v=ecIH-4RbbOk",
+        "videoLabel": "MV",
+        "look": "左右三つずつの蛍光灯が木目の壁に向けて小さくなる。奥に立つ二人は革の上着だけが光を拾い、脇にあるスタンドの傘まで顔より明るい。",
+        "proof": "英国撮影監督協会の2026年の授賞式でJake GabbayがMV撮影賞を受賞。",
+        "proofLink": "https://www.promonews.tv/news/2026/02/16/jake-gabbay-wins-bsc-music-video-award-clipses-chains-whips/94098",
+        "source": "https://www.promonews.tv/videos/2025/07/22/clipse-ft-kendrick-lamar-chains-whips-gabriel-moses/91861",
+        "colors": [
+          "#1c1311",
+          "#392d2c",
+          "#564b4b",
+          "#80767b",
+          "#c7c3c6"
+        ],
+        "frames": [
+          {
+            "file": "191-0-0.webp",
+            "caption": "左右三つずつの蛍光灯が木目の壁に向けて小さくなる。奥に立つ二人は革の上着だけが光を拾い、脇にあるスタンドの傘まで顔より明るい。",
+            "source": "https://i.ytimg.com/vi/ecIH-4RbbOk/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 192,
+    "edition": 5,
+    "title": "二人組に一つの身体を割り当てる",
+    "group": "身体の分け方",
+    "principle": "二人組の片方が日常動作をすると、もう片方の姿勢も必ず変わる身体を考える。意思を別々に保ったまま、動ける範囲だけを共有させる。",
+    "near": 99,
+    "difference": "99は別室の二人に近さを感じさせる。ここでは最初から身体が離れず、一人でできることの少なさを見せる。",
+    "ask": "どちらかが身支度を始めたら、もう一人は何を中断しなければならないか。",
+    "works": [
+      {
+        "title": "They Left Me With The Sword",
+        "artist": "Paris Texas",
+        "year": 2025,
+        "directors": [
+          "Dan Streit"
+        ],
+        "video": "https://www.youtube.com/watch?v=HMYtagecwKg",
+        "videoLabel": "MV",
+        "look": "鏡の前に立つ一人の肩から、もう一人の上半身が横倒しに伸びる。二人でシャツを整えるだけの場面にも、どちらが動きを主導するかという問題が生じる。",
+        "proof": "続編『They Left Me With A Gun』と合わせてUK Music Video Awards 2025のヒップホップ／グライム／ラップ部門（国際）で最終候補に選出。",
+        "proofLink": "https://awards.ukmva.com/years/2025",
+        "colors": [
+          "#181b16",
+          "#393a33",
+          "#645e59",
+          "#8d8b88",
+          "#bec0c1"
+        ],
+        "frames": [
+          {
+            "file": "192-0-0.webp",
+            "caption": "鏡の前に立つ一人の肩から、もう一人の上半身が横倒しに伸びる。二人でシャツを整えるだけの場面にも、どちらが動きを主導するかという問題が生じる。",
+            "source": "https://www.promonews.tv/videos/2025/03/07/paris-texas-they-left-me-sword-dan-streit/90306"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 193,
+    "edition": 5,
+    "title": "電話交換手に時代の切り替えを任せる",
+    "group": "見立てと接続",
+    "principle": "いつ場面を替えるかを、物語の中の一人に決めさせる。離れた時代の映像でも、受話器を耳に当てる仕草と交換台の操作で一続きの会話になる。",
+    "near": 115,
+    "difference": "115は同じ時間のスタジオと現場をつなぐ。この電話では回線を替えるたびに、話す人の時代まで飛び越える。",
+    "ask": "相手が次の時代へ替わったと最初に知らせるのは、服装か受話器の形か。",
+    "works": [
+      {
+        "title": "Calling My Line",
+        "artist": "Rich The Kid",
+        "year": 2026,
+        "directors": [
+          "Bleu Désert"
+        ],
+        "video": "https://www.youtube.com/watch?v=ZMVsNvFM7Z0",
+        "videoLabel": "MV",
+        "look": "茶色いダイヤル式電話のアップ。交換手が回線をつなぎ替えるたびに服装や電話機が替わり、時代の異なる人物まで同じ電話に加わる。",
+        "proof": "UK Music Video Awards 2026のヒップホップ／グライム／ラップ部門（国際）で最終候補に選出。",
+        "proofLink": "https://www.promonews.tv/news/2026/10/27/uk-music-video-awards-2026-best-video-international-nominations-full/96759",
+        "source": "https://lbbonline.com/news/Bleu-Desert-Rich-The-Kid-Calling-My-Line-Music-Video",
+        "colors": [
+          "#251811",
+          "#422516",
+          "#52321d",
+          "#675c50",
+          "#867c6d"
+        ],
+        "frames": [
+          {
+            "file": "193-0-0.webp",
+            "caption": "茶色いダイヤル式電話のアップ。交換手が回線をつなぎ替えるたびに服装や電話機が替わり、時代の異なる人物まで同じ電話に加わる。",
+            "source": "https://www.henry.tv/news/bleu-desert-for-rich-the-kid-calling-my-line"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 194,
+    "edition": 5,
+    "title": "夜の窓明かりをメンバーの背丈で区切る",
+    "group": "街と群れ",
+    "principle": "夜景の手前に間隔を空けて人を立たせる。窓の格子が一人ずつ途切れると、誰がどれだけ街を背負っているかが見える。",
+    "near": 72,
+    "difference": "72は肩の近さで親しさを描く。ここでは人の隙間から地元の夜景を見せる。",
+    "ask": "一人抜けたら、どの窓が見えるか。",
+    "works": [
+      {
+        "title": "Champion Road",
+        "artist": "BAD HOP",
+        "year": 2023,
+        "directors": [
+          "Spikey John"
+        ],
+        "video": "https://www.youtube.com/watch?v=SPQJID942KQ",
+        "videoLabel": "MV",
+        "look": "広い路面にメンバーが間隔を空けて立つ。夜に溶ける黒い服を縁取る反射と、背後の建物の窓明かり。人がいない部分にこそ、地元の風景が残る。",
+        "proof": "MTV VMAJ 2023で最優秀ヒップホップビデオ賞を受賞。",
+        "proofLink": "https://prtimes.jp/main/html/rd/p/000000302.000023241.html",
+        "colors": [
+          "#0b1112",
+          "#162019",
+          "#222e24",
+          "#4b4a41",
+          "#848c7d"
+        ],
+        "frames": [
+          {
+            "file": "194-0-0.webp",
+            "caption": "広い路面にメンバーが間隔を空けて立つ。夜に溶ける黒い服を縁取る反射と、背後の建物の窓明かり。人がいない部分にこそ、地元の風景が残る。",
+            "source": "https://i.ytimg.com/vi/SPQJID942KQ/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 195,
+    "edition": 5,
+    "title": "横滑りする車の前でまっすぐに立つ",
+    "group": "移動と足場",
+    "principle": "手前の人物と背景の車に別の進行方向を与える。背景の軌道が乱れるほど、前を向き続ける意志がはっきりする。",
+    "near": 105,
+    "difference": "105で効くのは車体の重さ。ここではタイヤが横滑りする方向と人の向きが食い違う。",
+    "ask": "背景の動きにどれだけ逆らって立てるか。",
+    "works": [
+      {
+        "title": "かつて天才だった俺たちへ",
+        "artist": "Creepy Nuts",
+        "year": 2020,
+        "directors": [
+          "永田俊（NAGATA SHUN）",
+          "山本広司"
+        ],
+        "video": "https://www.youtube.com/watch?v=_dAzUOzWvrk",
+        "videoLabel": "MV",
+        "look": "両腕を広げた人物の後ろで車が横を向く。逆光の中でタイヤの煙が広がり、車の輪郭が薄れても、正面に立つ姿は崩れない。",
+        "proof": "MTV VMAJ 2020で最優秀ヒップホップビデオ賞を受賞。監督名は公開MVの説明欄に準拠。",
+        "proofLink": "https://www.oricon.co.jp/news/2177181/full/",
+        "source": "https://yutura.net/channel/8192/popular/_dAzUOzWvrk/",
+        "review": "https://www.billboard-japan.com/d_news/detail/91288/2",
+        "colors": [
+          "#857558",
+          "#a9967c",
+          "#caad94",
+          "#ebcdab",
+          "#faefd8"
+        ],
+        "frames": [
+          {
+            "file": "195-0-0.webp",
+            "caption": "両腕を広げた人物の後ろで車が横を向く。逆光の中でタイヤの煙が広がり、車の輪郭が薄れても、正面に立つ姿は崩れない。",
+            "source": "https://i.ytimg.com/vi/_dAzUOzWvrk/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 196,
+    "edition": 5,
+    "title": "届きそうな拳をぼかし、奥の口元を残す",
+    "group": "視線と距離",
+    "principle": "手をレンズのすぐそばまで寄せ、ピントは奥で語る顔に合わせる。手前に大きく写った拳と、小さくても鮮明な口元が視線を取り合う。",
+    "near": 113,
+    "difference": "113では観客が手の持ち主になる。ここでは向こう側から手を伸ばされる。",
+    "ask": "手と顔のどちらにピントを残すと、隔たりが深くなるか。",
+    "works": [
+      {
+        "title": "Fate",
+        "artist": "ANARCHY",
+        "year": 2008,
+        "directors": [
+          "上山亮二"
+        ],
+        "video": "https://www.youtube.com/watch?v=P4_HwzxnG0I",
+        "videoLabel": "MV",
+        "look": "帽子の下で歌う顔と、こちらへ突き出す拳。指に入った模様は大きくぼけるのに、その奥で動く口は見える。拳が近づくほど、声を出す顔に目が戻る。",
+        "proof": "SPACE SHOWER Music Video Awards 2009でBEST HIP HOP VIDEOを受賞。",
+        "proofLink": "https://rratedrecords.amebaownd.com/posts/2955798/",
+        "source": "https://avexnet.jp/release/1007138",
+        "colors": [
+          "#141316",
+          "#2a2930",
+          "#483e40",
+          "#765b51",
+          "#a07a6c"
+        ],
+        "frames": [
+          {
+            "file": "196-0-0.webp",
+            "caption": "帽子の下で歌う顔と、こちらへ突き出す拳。指に入った模様は大きくぼけるのに、その奥で動く口は見える。拳が近づくほど、声を出す顔に目が戻る。",
+            "source": "https://i.ytimg.com/vi/P4_HwzxnG0I/sd3.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 197,
+    "edition": 5,
+    "title": "垂直の壁を観客の足元の道路にする",
+    "group": "移動と足場",
+    "principle": "客席、車輪、底の三つを同じ画角に残す。目が車輪を頼りに地面を決め直すたび、客席の向きとつじつまが合わなくなる。",
+    "near": 75,
+    "difference": "75では街そのものの上下が揺らぐ。ここでは観客のいる縁を水平の基準として残す。",
+    "ask": "画面を回さずに、どこまで床と壁を取り違えさせられるか。",
+    "works": [
+      {
+        "title": "Big Dawgs",
+        "artist": "Hanumankind (Prod. Kalmi)",
+        "year": 2024,
+        "directors": [
+          "Bijoy Shetty"
+        ],
+        "video": "https://www.youtube.com/watch?v=hOHKltAiKXQ",
+        "videoLabel": "MV",
+        "look": "インドの「死の井戸」と呼ばれる見世物小屋。観客が身を乗り出す縁のすぐ下を、白い車とバイクが木の壁に沿って走る。",
+        "proof": "Bandwagonが映像の反響を特集。公開から約4週間でYouTube再生2,640万回超と報じた。",
+        "proofLink": "https://www.bandwagon.asia/articles/indian-rapper-hanumankind-goes-viral-with-his-wild-music-video-for-big-dawgs-watch",
+        "colors": [
+          "#44281c",
+          "#673e2b",
+          "#7f533c",
+          "#a2876e",
+          "#dcc9b4"
+        ],
+        "frames": [
+          {
+            "file": "197-0-0.webp",
+            "caption": "インドの「死の井戸」と呼ばれる見世物小屋。観客が身を乗り出す縁のすぐ下を、白い車とバイクが木の壁に沿って走る。",
+            "source": "https://www.bandwagon.asia/articles/indian-rapper-hanumankind-goes-viral-with-his-wild-music-video-for-big-dawgs-watch"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 198,
+    "edition": 5,
+    "title": "聴いている曲の歌手を手元の道具に変える",
+    "group": "見立てと接続",
+    "principle": "曲を聴いている人の行動に合う道具を探し、歌い手をそこへ移す。選曲が変われば、歌い手の居場所も変わる。",
+    "near": 77,
+    "difference": "77は装飾品が持ち主の隣で動き出す。ここでは聴き手が扱う物の中に歌い手が移る。",
+    "ask": "イヤホンの中の人が目の前に現れるなら、何に宿るか。",
+    "works": [
+      {
+        "title": "Kodak",
+        "artist": "ONHA",
+        "year": 2024,
+        "directors": [
+          "Nitram"
+        ],
+        "video": "https://www.youtube.com/watch?v=GC5H9MchR6k",
+        "videoLabel": "MV",
+        "look": "バスケットボールの溝が顔を横切る。選手の手に抱えられたボールにONHAの顔がつき、プレイの最中も口はラップを続ける。",
+        "proof": "UK Music Video Awards 2024のヒップホップ／グライム／ラップ新人部門で最終候補。",
+        "proofLink": "https://awards.ukmva.com/years/2024",
+        "source": "https://www.promonews.tv/videos/2024/05/29/onha-kodak-nitram/86615",
+        "colors": [
+          "#06233f",
+          "#5b362a",
+          "#74655e",
+          "#a49b86",
+          "#a5c0b6"
+        ],
+        "frames": [
+          {
+            "file": "198-0-0.webp",
+            "caption": "バスケットボールの溝が顔を横切る。選手の手に抱えられたボールにONHAの顔がつき、プレイの最中も口はラップを続ける。",
+            "source": "https://i.ytimg.com/vi/GC5H9MchR6k/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 199,
+    "edition": 5,
+    "title": "ビルの窓を歩幅の目盛りにする",
+    "group": "移動と足場",
+    "principle": "足が触れる面を画面の端に寄せ、反対側には遠景を広く取る。規則的な窓枠が、足の運びと地上までの距離を同時に測る。",
+    "near": 86,
+    "difference": "86は移動する機体に足場を見つける。ここでは静止した建築の反復が落差を教える。",
+    "ask": "人物の周囲に何階分を残すと高さが伝わるか。",
+    "works": [
+      {
+        "title": "Slide",
+        "artist": "Sopico",
+        "year": 2021,
+        "directors": [
+          "Scotty Simper"
+        ],
+        "video": "https://www.youtube.com/watch?v=Ddw9CVIn6Zg",
+        "videoLabel": "MV",
+        "look": "サン＝ドニのプレイエル塔。壁面に足をつけたSopicoの身体が街の上へ水平に伸びる。窓枠と遠い地平線が同時に写る。",
+        "proof": "UK Music Video Awards 2022のヒップホップ／グライム／ラップ国際部門で最終候補。",
+        "proofLink": "https://awards.ukmva.com/years/2022",
+        "source": "https://www.nova.fr/news/sopico-sur-le-toit-du-monde-ou-plutot-sur-le-toit-de-saint-denis-153083-09-09-2021/",
+        "colors": [
+          "#261f17",
+          "#483727",
+          "#625848",
+          "#827766",
+          "#afa79e"
+        ],
+        "frames": [
+          {
+            "file": "199-0-0.webp",
+            "caption": "サン＝ドニのプレイエル塔。壁面に足をつけたSopicoの身体が街の上へ水平に伸びる。窓枠と遠い地平線が同時に写る。",
+            "source": "https://i.ytimg.com/vi/Ddw9CVIn6Zg/sddefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 200,
+    "edition": 5,
+    "title": "額を合わせて二人の表情を一つにする",
+    "group": "視線と距離",
+    "principle": "互いの横顔を一枚の輪郭に閉じ込める。手に入る力と口元の緩みを同時に残すと、抱擁と衝突のどちらにも見える。",
+    "near": 106,
+    "difference": "106は組み合う全身を追う。ここでは額と手のわずかな接触だけで感情を読ませる。",
+    "ask": "二人の隙間をどこまで消すと顔が一つに見えるか。",
+    "works": [
+      {
+        "title": "plus rien n’est grave",
+        "artist": "Wallace Cleaver",
+        "year": 2024,
+        "directors": [
+          "Sangfroid"
+        ],
+        "video": "https://www.youtube.com/watch?v=DFmHWCN5VxY",
+        "videoLabel": "MV",
+        "look": "濡れた二人の額が接し、手が相手の首の後ろを支える。海を背に顔が両側から入ってくると、二人の間にはほとんど空が残らない。",
+        "proof": "UK Music Video Awards 2024で新人撮影賞を受賞。ヒップホップ／グライム／ラップ新人部門でも最終候補。",
+        "proofLink": "https://awards.ukmva.com/years/2024",
+        "source": "https://www.promonews.tv/videos/2024/06/05/wallace-cleaver-plus-rien-nest-grave-sangfroid/89566",
+        "review": "https://www.booska-p.com/musique/wallace-cleaver-se-livre-sur-plus-rien-nest-grave/",
+        "colors": [
+          "#221c14",
+          "#472f23",
+          "#694d3b",
+          "#8b7666",
+          "#c7c1b4"
+        ],
+        "frames": [
+          {
+            "file": "200-0-0.webp",
+            "caption": "濡れた二人の額が接し、手が相手の首の後ろを支える。海を背に顔が両側から入ってくると、二人の間にはほとんど空が残らない。",
+            "source": "https://i.ytimg.com/vi/DFmHWCN5VxY/sddefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 201,
+    "edition": 5,
+    "title": "一人の落下で社会の各階を通り抜ける",
+    "group": "移動と足場",
+    "principle": "建物の階ごとに別の階層の生活を置く。落ちていく身体を一本の縦線にして、交わらない人々を通過させる。",
+    "near": 76,
+    "difference": "76は宙に留まる姿を見せる。こちらは落ち続けることが次の場面を呼び込む。",
+    "ask": "どの階からどの階へ落ちると、生活の差が最も際立つか。",
+    "works": [
+      {
+        "title": "Blokke Gepikt",
+        "artist": "Mula B",
+        "year": 2023,
+        "directors": [
+          "Folkert Verdoorn"
+        ],
+        "video": "https://www.youtube.com/watch?v=awwempBY5OA",
+        "videoLabel": "MV",
+        "look": "青空を横切る人の体と、その後ろに尾を引く炎。窓から飛び出した一人が落ちていく間に、次々と異なる暮らしが現れる。",
+        "proof": "オランダ映画祭の上映企画Fullscreen × XITE 2024で審査員賞を受賞。",
+        "proofLink": "https://www.filmfestival.nl/en/film/mula-b-blokke-gepikt",
+        "colors": [
+          "#1b354b",
+          "#394f68",
+          "#105e8c",
+          "#917f80",
+          "#e7d8c0"
+        ],
+        "frames": [
+          {
+            "file": "201-0-0.webp",
+            "caption": "青空を横切る人の体と、その後ろに尾を引く炎。窓から飛び出した一人が落ちていく間に、次々と異なる暮らしが現れる。",
+            "source": "https://i.ytimg.com/vi/awwempBY5OA/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 202,
+    "edition": 5,
+    "title": "鎧の重さを残したまま踊らせる",
+    "group": "身体の分け方",
+    "principle": "踊るために作られていない衣装を選ぶ。曲げにくい場所と光が跳ねる場所をそろえると、動くたびに装備の重みが出る。",
+    "near": 96,
+    "difference": "96は服で関節を隠す。ここでは鎧の継ぎ目が動ける方向を示す。",
+    "ask": "一番動きにくい箇所にどんな振りを与えるか。",
+    "works": [
+      {
+        "title": "Racked",
+        "artist": "Tommy Cash",
+        "year": 2021,
+        "directors": [
+          "Anna Himma"
+        ],
+        "video": "https://www.youtube.com/watch?v=w7yG1P2Nq_w",
+        "videoLabel": "MV",
+        "look": "真ん中の顔を囲んで、磨かれた甲冑と剣が光る。戦場の装いのまま騎士たちが踊ると、関節を曲げられる範囲が振付の一部になる。",
+        "proof": "UK Music Video Awards 2021のヒップホップ／グライム／ラップ国際部門で最終候補。",
+        "proofLink": "https://awards.ukmva.com/years/2021",
+        "source": "https://www.promonews.tv/videos/2021/05/14/tommy-cash-racked-anna-himma/70896",
+        "colors": [
+          "#242c31",
+          "#c13637",
+          "#485f71",
+          "#688393",
+          "#a3abad"
+        ],
+        "frames": [
+          {
+            "file": "202-0-0.webp",
+            "caption": "真ん中の顔を囲んで、磨かれた甲冑と剣が光る。戦場の装いのまま騎士たちが踊ると、関節を曲げられる範囲が振付の一部になる。",
+            "source": "https://i.ytimg.com/vi/w7yG1P2Nq_w/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 203,
+    "edition": 5,
+    "title": "借りた車の塗装に物語の緊張を預ける",
+    "group": "移動と足場",
+    "principle": "壊してはいけない物を先にきれいな状態で見せる。走りが激しくなるにつれ、見る人が車そのものより表面の傷を探し始める。",
+    "near": 109,
+    "difference": "109では移動が土地の広さを教える。ここでは道の荒さを車体が無事かどうかで感じる。",
+    "ask": "最初にどの部分を見せておけば、無事を祈ってもらえるか。",
+    "works": [
+      {
+        "title": "Zigidi",
+        "artist": "BIJI",
+        "year": 2024,
+        "directors": [
+          "Maceo Frost"
+        ],
+        "video": "https://www.youtube.com/watch?v=2OlYmgJAxJA",
+        "videoLabel": "MV",
+        "look": "山あいの草地に白い車が止まる。男が車体に寄りかかる穏やかな姿に、傷一つつけずに届けろという約束と、砂地を走る場面が重なる。",
+        "proof": "UK Music Video Awards 2023のヒップホップ／グライム／ラップ国際部門で最終候補。年は公式MVの一般公開年。",
+        "proofLink": "https://awards.ukmva.com/years/2023",
+        "source": "https://www.promonews.tv/videos/2024/06/17/biji-zigidi-maceo-frost/86926",
+        "colors": [
+          "#1a2944",
+          "#2f4f6d",
+          "#5b5646",
+          "#7d7263",
+          "#aab2a7"
+        ],
+        "frames": [
+          {
+            "file": "203-0-0.webp",
+            "caption": "山あいの草地に白い車が止まる。男が車体に寄りかかる穏やかな姿に、傷一つつけずに届けろという約束と、砂地を走る場面が重なる。",
+            "source": "https://music.apple.com/az/music-video/zigidi/1752181488"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 204,
+    "edition": 5,
+    "title": "消えた人の輪郭を現場に置き去りにする",
+    "group": "時間と記憶",
+    "principle": "人物を描く線から本人を抜き、持ち物だけをそこへ戻す。光の円の中に手がかりを閉じ込め、消えた人を想像させる。",
+    "near": 94,
+    "difference": "94は描き足して人物の先を見せる。ここでは白線の内側を空けて不在を保つ。",
+    "ask": "一つだけ置き去りにするとしたら、誰の何が残るか。",
+    "works": [
+      {
+        "title": "Robbery Rings",
+        "artist": "Archy Moor",
+        "year": 2025,
+        "directors": [
+          "Nicolas de Sola"
+        ],
+        "video": "https://www.youtube.com/watch?v=jF5F34ZY7vQ",
+        "videoLabel": "MV",
+        "look": "夜の路面に人型の白線と金管楽器が残る。横から顔を出すMoorと空いた輪郭を、丸い光が同時に拾う。",
+        "proof": "UK Music Video Awards 2025でヒップホップ／グライム／ラップ新人部門を受賞。",
+        "proofLink": "https://awards.ukmva.com/years/2025",
+        "source": "https://www.promonews.tv/videos/2025/07/21/archy-moor-robbery-rings-nico-de-sola/91913",
+        "colors": [
+          "#0c0e13",
+          "#141923",
+          "#2b394a",
+          "#3c526b",
+          "#90a1b9"
+        ],
+        "frames": [
+          {
+            "file": "204-0-0.webp",
+            "caption": "夜の路面に人型の白線と金管楽器が残る。横から顔を出すMoorと空いた輪郭を、丸い光が同時に拾う。",
+            "source": "https://i.ytimg.com/vi/jF5F34ZY7vQ/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 205,
+    "edition": 5,
+    "title": "路地の両側から腕を伸ばし一人の居場所を作る",
+    "group": "街と群れ",
+    "principle": "壁の間に余白を作り、互いに手を伸ばす仲間で埋める。腕の重なりが、中央の人を閉じ込める力にも支える力にも見える。",
+    "near": 73,
+    "difference": "73は群衆全体が作る形を遠くから見る。ここでは腕の隙間にいる一人が見えることを優先する。",
+    "ask": "顔が隠れる直前、どの手を少し下げるか。",
+    "works": [
+      {
+        "title": "Statue In The Square",
+        "artist": "Kae Tempest",
+        "year": 2025,
+        "directors": [
+          "Boy Dykes"
+        ],
+        "video": "https://www.youtube.com/watch?v=aTDOFaAcEyc",
+        "videoLabel": "MV",
+        "look": "空が細く見える路地。両側からいくつもの腕が伸び、黒い服同士がつながる。そのわずかな隙間にKaeの表情が残る。",
+        "crew": "Juliette Larthe / Jess Kohl / Lydia Garnett / Jesse Glazzard / Romeo Roxman Gatt",
+        "crewLink": "https://www.promonews.tv/videos/2025/03/25/kae-tempest-statue-square-juliette-larthe-jess-kohl-jesse-glazzard-lydia-garnett/90490",
+        "proof": "UK Music Video Awards 2025で英国ヒップホップ／グライム／ラップ部門を受賞。",
+        "proofLink": "https://awards.ukmva.com/years/2025",
+        "colors": [
+          "#1a1a1a",
+          "#3b3b3b",
+          "#5e5e5e",
+          "#8f8f8f",
+          "#dedede"
+        ],
+        "frames": [
+          {
+            "file": "205-0-0.webp",
+            "caption": "空が細く見える路地。両側からいくつもの腕が伸び、黒い服同士がつながる。そのわずかな隙間にKaeの表情が残る。",
+            "source": "https://i.ytimg.com/vi/aTDOFaAcEyc/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 206,
+    "edition": 5,
+    "title": "病気に姿を与え、親子の散歩に忍び込ませる",
+    "group": "物語を置く場所",
+    "principle": "家族の関係を小さな動物の距離で描き、その平穏を脅かすものにも身体を与える。見えない心配が、後ろをついてくるものになる。",
+    "near": 78,
+    "difference": "78では人形を見ても本人だとわかることが大切。ここでは病気まで登場人物になる。",
+    "ask": "不安の足音は、誰の後ろから近づくか。",
+    "works": [
+      {
+        "title": "3rd Time Lucky",
+        "artist": "AJ Tracey",
+        "year": 2025,
+        "directors": [
+          "LateMilk",
+          "Dario Imbrogno"
+        ],
+        "video": "https://www.youtube.com/watch?v=YiL-3-anYJ0",
+        "videoLabel": "MV",
+        "look": "柔らかな毛のウサギが二匹並ぶ。二匹で歩けるはずの庭に、母親をつけ回す怪物が加わる。AJ Traceyと母の闘病の記憶をもとにした映像。",
+        "proof": "UK Music Video Awards 2025の英国ヒップホップ／グライム／ラップ部門で最終候補。",
+        "proofLink": "https://awards.ukmva.com/years/2025",
+        "source": "https://www.promonews.tv/videos/2025/06/18/aj-tracey-3rd-time-lucky-latemilk-imbro/91499",
+        "colors": [
+          "#2c2704",
+          "#592304",
+          "#5d5215",
+          "#9f7129",
+          "#d6a453"
+        ],
+        "frames": [
+          {
+            "file": "206-0-0.webp",
+            "caption": "柔らかな毛のウサギが二匹並ぶ。二匹で歩けるはずの庭に、母親をつけ回す怪物が加わる。AJ Traceyと母の闘病の記憶をもとにした映像。",
+            "source": "https://i.ytimg.com/vi/YiL-3-anYJ0/maxres1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 207,
+    "edition": 5,
+    "title": "強盗の一瞬をゲームの読み込み画面で待たせる",
+    "group": "放送と舞台裏",
+    "principle": "切迫した動作の途中でシステム側の都合を割り込ませる。進めない時間を使って、人物と道具を一枚の絵に整理する。",
+    "near": 103,
+    "difference": "103では止まった事件の中を歩ける。こちらでは観客自身も再開を待たされる。",
+    "ask": "いつ待たせれば、次の行動を先回りして考えたくなるか。",
+    "works": [
+      {
+        "title": "Habits",
+        "artist": "Pozer",
+        "year": 2025,
+        "directors": [
+          "Lauzza"
+        ],
+        "video": "https://www.youtube.com/watch?v=Rt1E0OUWHGo",
+        "videoLabel": "MV",
+        "look": "金庫の前でポーズを決めた二人。画面の左下には読み込みの表示がある。急いで逃げるはずの場面で、人物をゆっくり眺める時間が生まれる。",
+        "proof": "UK Music Video Awards 2025の英国ヒップホップ／グライム／ラップ部門で最終候補。",
+        "proofLink": "https://awards.ukmva.com/years/2025",
+        "source": "https://www.promonews.tv/videos/2025/03/04/pozer-habits-lauzza/90249",
+        "colors": [
+          "#132126",
+          "#283d4a",
+          "#2d62b5",
+          "#4f6472",
+          "#8b9da8"
+        ],
+        "frames": [
+          {
+            "file": "207-0-0.webp",
+            "caption": "金庫の前でポーズを決めた二人。画面の左下には読み込みの表示がある。急いで逃げるはずの場面で、人物をゆっくり眺める時間が生まれる。",
+            "source": "https://i.ytimg.com/vi/Rt1E0OUWHGo/sd1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 208,
+    "edition": 5,
+    "title": "若者への小言を一番やんちゃな老人に言わせる",
+    "group": "役割と権力",
+    "principle": "年齢がわかる部分は細部まで作り込み、声と身振りは勢いのあるまま残す。説教をする人が、その説教の一番よい反例になる。",
+    "near": 90,
+    "difference": "90では子どもに大人の選択を託す。こちらは老いた外見から若い反抗心がはみ出す。",
+    "ask": "指先と目つきのどちらに若さを残すか。",
+    "works": [
+      {
+        "title": "Young",
+        "artist": "Little Simz",
+        "year": 2025,
+        "directors": [
+          "Dave Meyers"
+        ],
+        "video": "https://www.youtube.com/watch?v=s07gWh37Xcc",
+        "videoLabel": "MV",
+        "look": "白髪をまとめた年配の女性がレンズの前に指を突き出す。皺や歯の細工に目が慣れると、表情と動きにSimzの勢いが見えてくる。",
+        "proof": "UK Music Video Awards 2025の英国ヒップホップ／グライム／ラップ部門で最終候補。",
+        "proofLink": "https://awards.ukmva.com/years/2025",
+        "source": "https://www.promonews.tv/videos/2025/05/30/little-simz-young-dave-meyers/91224",
+        "colors": [
+          "#1c2823",
+          "#514a39",
+          "#2c6761",
+          "#6c9c92",
+          "#c9d3c9"
+        ],
+        "frames": [
+          {
+            "file": "208-0-0.webp",
+            "caption": "白髪をまとめた年配の女性がレンズの前に指を突き出す。皺や歯の細工に目が慣れると、表情と動きにSimzの勢いが見えてくる。",
+            "source": "https://i.ytimg.com/vi/s07gWh37Xcc/maxres3.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 209,
+    "edition": 5,
+    "title": "寝室を出た人を客席から同じ寝室へ戻す",
+    "group": "放送と舞台裏",
+    "principle": "出発点の家具を観客に覚えさせ、別の場所では舞台装置として再登場させる。いちばん私的な空間が、公開されていたと気づく。",
+    "near": 81,
+    "difference": "81では同じ部屋で時間が移る。ここでは部屋の外を回って、見られる側の自分に出会う。",
+    "ask": "最初から舞台だったと伝える家具を、一つ選ぶなら何か。",
+    "works": [
+      {
+        "title": "lyin",
+        "artist": "Loyle Carner",
+        "year": 2025,
+        "directors": [
+          "Ben Coyle-Larner（Loyle Carner）"
+        ],
+        "video": "https://www.youtube.com/watch?v=2T1zfi0xvQc",
+        "videoLabel": "MV",
+        "look": "海に浮かぶベッドの縁に、寝間着のまま座る。旅の末に劇場へ入ると、観客の前にあるのは出発した部屋のセットだ。",
+        "proof": "UK Music Video Awards 2025のヒップホップ／グライム／ラップ新人部門で最終候補。",
+        "proofLink": "https://awards.ukmva.com/years/2025",
+        "source": "https://www.promonews.tv/videos/2025/05/21/loyle-carner-lyin-ben-coyle-larner/91131",
+        "colors": [
+          "#2d393f",
+          "#3d5a64",
+          "#607b81",
+          "#7d8f8f",
+          "#c8c6bb"
+        ],
+        "frames": [
+          {
+            "file": "209-0-0.webp",
+            "caption": "海に浮かぶベッドの縁に、寝間着のまま座る。旅の末に劇場へ入ると、観客の前にあるのは出発した部屋のセットだ。",
+            "source": "https://i.ytimg.com/vi/2T1zfi0xvQc/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 210,
+    "edition": 5,
+    "title": "車内の二人を遊戯機の操縦席に座らせる",
+    "group": "見立てと接続",
+    "principle": "車の中で触れる部分だけ色と質感を変える。窓の外を見せる前に、誰がこの世界を操れるのかを手元から考えさせる。",
+    "near": 105,
+    "difference": "105は車を支える身体の負荷が見える。こちらは運転者の手が何を動かしているかを疑わせる。",
+    "ask": "どの操作部だけが光れば、乗り物が遊具に変わるか。",
+    "works": [
+      {
+        "title": "Hocus Pocus",
+        "artist": "Unknown T feat. Loyle Carner",
+        "year": 2024,
+        "directors": [
+          "Felix Brady"
+        ],
+        "video": "https://www.youtube.com/watch?v=bU-fzbrvfAw",
+        "videoLabel": "MV",
+        "look": "スーツ姿の二人の手元に、輪郭だけが緑に光る操作部が浮く。車体を機械の腕で動かす場面もあり、移動する車とゲーム筐体の感覚が重なる。",
+        "proof": "UK Music Video Awards 2024の英国ヒップホップ／グライム／ラップ部門で最終候補。",
+        "proofLink": "https://awards.ukmva.com/years/2024",
+        "source": "https://www.promonews.tv/videos/2024/01/18/unknown-t-ft-loyle-carner-hocus-pocus-felix-brady/84692",
+        "colors": [
+          "#131213",
+          "#072835",
+          "#08505d",
+          "#563d32",
+          "#29b879"
+        ],
+        "frames": [
+          {
+            "file": "210-0-0.webp",
+            "caption": "スーツ姿の二人の手元に、輪郭だけが緑に光る操作部が浮く。車体を機械の腕で動かす場面もあり、移動する車とゲーム筐体の感覚が重なる。",
+            "source": "https://i.ytimg.com/vi/bU-fzbrvfAw/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 211,
+    "edition": 5,
+    "title": "幼い日の肖像から記憶の画材を替えていく",
+    "group": "物語を置く場所",
+    "principle": "同じ人物を残し、記憶の断片ごとに描き方を替える。写真として残ったことと、当時どう感じたかを別の手触りで見せる。",
+    "near": 116,
+    "difference": "116は一拍の身振りに筆跡を重ねる。ここでは幼少期の記憶ごとに材料を選び直す。",
+    "ask": "写真の外にあった怖さは、どの画材で足すか。",
+    "works": [
+      {
+        "title": "Sweet Boys Turned Sour",
+        "artist": "Bashy",
+        "year": 2024,
+        "directors": [
+          "George Power"
+        ],
+        "video": "https://www.youtube.com/watch?v=Z4NL9UabZVo",
+        "videoLabel": "MV",
+        "look": "家庭の写真に混ざった制服の少年の肖像。大人のBashyの実写と少年時代の再現の間に、走り描きや粘土の動きが挟まる。",
+        "proof": "UK Music Video Awards 2024の英国ヒップホップ／グライム／ラップ部門で最終候補。",
+        "proofLink": "https://awards.ukmva.com/years/2024",
+        "source": "https://www.promonews.tv/videos/2024/04/29/bashy-sweet-boys-turn-sour-george-power/86304",
+        "colors": [
+          "#1f1c19",
+          "#484341",
+          "#6d6a68",
+          "#969796",
+          "#bec0be"
+        ],
+        "frames": [
+          {
+            "file": "211-0-0.webp",
+            "caption": "家庭の写真に混ざった制服の少年の肖像。大人のBashyの実写と少年時代の再現の間に、走り描きや粘土の動きが挟まる。",
+            "source": "https://i.ytimg.com/vi/Z4NL9UabZVo/maxres1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 212,
+    "edition": 5,
+    "title": "豪華なゲストをテレビの向こうの視聴者に回す",
+    "group": "放送と舞台裏",
+    "principle": "舞台上に集められるはずの有名人を、放送を受け取る側にも配役する。画面を切り返すたびに、作品が届く範囲が遠くなる。",
+    "near": 115,
+    "difference": "115はキャスターと現場の掛け合いを扱う。ここでは番組を見ている人までが特別出演者になる。",
+    "ask": "出演者一覧の誰を視聴者の椅子に座らせるか。",
+    "works": [
+      {
+        "title": "Mel Made Me Do It",
+        "artist": "Stormzy",
+        "year": 2022,
+        "directors": [
+          "KLVDR"
+        ],
+        "video": "https://www.youtube.com/watch?v=2litzsFCwkA",
+        "videoLabel": "MV",
+        "look": "カーテンの前で並ぶ二人をショーの照明が包む。トーク番組にStormzyが登場すると、ジャマイカの自宅で番組を見る側にもウサイン・ボルトがいる。",
+        "proof": "UK Music Video Awards 2023の英国ヒップホップ／グライム／ラップ部門で最終候補。",
+        "proofLink": "https://awards.ukmva.com/years/2023",
+        "source": "https://www.promonews.tv/videos/2022/09/27/stormzy-mel-made-me-do-it-klvdr/78544",
+        "colors": [
+          "#1c0a0a",
+          "#30100c",
+          "#4f2118",
+          "#824227",
+          "#bb774c"
+        ],
+        "frames": [
+          {
+            "file": "212-0-0.webp",
+            "caption": "カーテンの前で並ぶ二人をショーの照明が包む。トーク番組にStormzyが登場すると、ジャマイカの自宅で番組を見る側にもウサイン・ボルトがいる。",
+            "source": "https://i.ytimg.com/vi/2litzsFCwkA/maxres2.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 213,
+    "edition": 5,
+    "title": "街の行く先々で写真館の一枚に出会う",
+    "group": "街と群れ",
+    "principle": "実在の壁と椅子をその場の背景紙と台に見立てる。人が動く街の途中に、記念写真のように静かな正面を何度も作る。",
+    "near": 72,
+    "difference": "72は仲間の親しさを一枚に残す。ここでは街を進むたびに別の肖像に出会う。",
+    "ask": "次に写真館に見立てられる壁はどこか。",
+    "works": [
+      {
+        "title": "Point and Kill",
+        "artist": "Little Simz feat. Obongjayar",
+        "year": 2021,
+        "directors": [
+          "Ebeneza Blanche"
+        ],
+        "video": "https://www.youtube.com/watch?v=tvY31eN3gtE",
+        "videoLabel": "MV",
+        "look": "ラゴスの壁に小さな絵。白い椅子に座る一人と、その背後に立つ一人。街の移動の途中に、写真館で姿勢を整えたような人物の組が現れる。",
+        "proof": "UK Music Video Awards 2022で英国ヒップホップ／グライム／ラップ部門と衣装スタイリング部門を受賞。",
+        "proofLink": "https://awards.ukmva.com/years/2022",
+        "source": "https://www.promonews.tv/videos/2021/09/10/little-simz-ft-obongjayar-point-and-kill-ebeneza-blanche/72741",
+        "colors": [
+          "#464e51",
+          "#787a73",
+          "#969889",
+          "#abb19d",
+          "#b8bfab"
+        ],
+        "frames": [
+          {
+            "file": "213-0-0.webp",
+            "caption": "ラゴスの壁に小さな絵。白い椅子に座る一人と、その背後に立つ一人。街の移動の途中に、写真館で姿勢を整えたような人物の組が現れる。",
+            "source": "https://i.ytimg.com/vi/tvY31eN3gtE/sddefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 214,
+    "edition": 5,
+    "title": "街角に貼った連続写真を歩く速さで再生する",
+    "group": "時間と記憶",
+    "principle": "隣の壁に一瞬先の写真を貼る。次の壁が画面を通る間隔を合わせると、街を横切る移動がそのまま小さな動画の再生になる。",
+    "near": 101,
+    "difference": "101では時間を逆にした路地を進む。ここでは別々の壁に置いた一瞬を順に拾う。",
+    "ask": "歩く速さを二倍にしたら、写真の間隔はどう変わるか。",
+    "works": [
+      {
+        "title": "3210",
+        "artist": "Jeshi",
+        "year": 2022,
+        "directors": [
+          "Will Dohrn"
+        ],
+        "video": "https://www.youtube.com/watch?v=zesWPYv-wbE",
+        "videoLabel": "MV",
+        "look": "駅名を記した路線図と、壁に貼られた小さな写真。カメラが街を進むと、通りすぎる写真の中でも人が動き出す。",
+        "proof": "UK Music Video Awards 2022の英国ヒップホップ／グライム／ラップ部門で最終候補。ADCの制作資料は約4,000枚の再撮影を記録。",
+        "proofLink": "https://awards.ukmva.com/years/2022",
+        "source": "https://www.oneclub.org/awards/adcawards/-award/47378/3210-music-video/",
+        "colors": [
+          "#161a23",
+          "#535960",
+          "#838c95",
+          "#b5b5ba",
+          "#e8e7e8"
+        ],
+        "frames": [
+          {
+            "file": "214-0-0.webp",
+            "caption": "駅名を記した路線図と、壁に貼られた小さな写真。カメラが街を進むと、通りすぎる写真の中でも人が動き出す。",
+            "source": "https://i.ytimg.com/vi/zesWPYv-wbE/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 215,
+    "edition": 5,
+    "title": "怒りを止める自分を後部座席に乗せる",
+    "group": "身体の分け方",
+    "principle": "前に飛び出す衝動と、引き止める理性に別々の座席を与える。一人の中の葛藤を、身体を引っ張り合う力で見せる。",
+    "near": 104,
+    "difference": "104の分身は本人の居場所を奪う。こちらは本人が一線を越えないように引き戻す。",
+    "ask": "後ろの自分はどこまで手を出してよいか。",
+    "works": [
+      {
+        "title": "Hate",
+        "artist": "Loyle Carner",
+        "year": 2022,
+        "directors": [
+          "Greg Hackett",
+          "Ben Coyle-Larner（Loyle Carner）"
+        ],
+        "video": "https://www.youtube.com/watch?v=4tC5qmZz4Ec",
+        "videoLabel": "MV",
+        "look": "運転席の顔に後ろから腕が回り、頬を押さえる。煽られて車を降りようとする本人を止めているのも、同じ顔をした自分たちだ。",
+        "proof": "UK Music Video Awards 2022の英国ヒップホップ／グライム／ラップ部門で最終候補。",
+        "proofLink": "https://awards.ukmva.com/years/2022",
+        "source": "https://www.promonews.tv/videos/2022/07/06/loyle-carner-hate-greg-hackett-loyle-carner/77208",
+        "colors": [
+          "#17181b",
+          "#253139",
+          "#416074",
+          "#678fa5",
+          "#9dccdf"
+        ],
+        "frames": [
+          {
+            "file": "215-0-0.webp",
+            "caption": "運転席の顔に後ろから腕が回り、頬を押さえる。煽られて車を降りようとする本人を止めているのも、同じ顔をした自分たちだ。",
+            "source": "https://i.ytimg.com/vi/4tC5qmZz4Ec/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 216,
+    "edition": 5,
+    "title": "同じカメラの通り道を別々の仲間に渡す",
+    "group": "街と群れ",
+    "principle": "機械でカメラの動きを正確に繰り返し、別々の一団を同じ軌道で撮る。声が替わる瞬間に、カメラの動きだけを引き継ぐ。",
+    "near": 74,
+    "difference": "74では観客を一つの輪の内側に置く。ここでは違う集団を同じ運動でつなぐ。",
+    "ask": "人が全員替わっても同じ場所にいると感じる動きは何か。",
+    "works": [
+      {
+        "title": "My Family",
+        "artist": "Pa Salieu feat. BackRoad Gee",
+        "year": 2020,
+        "directors": [
+          "Femi Ladi"
+        ],
+        "video": "https://www.youtube.com/watch?v=xxTV3vODb3s",
+        "videoLabel": "MV",
+        "look": "白い服の人物が一歩手前に出て、その周囲を仲間が埋める。別の一団へ切り替わっても、カメラの勢いと近づき方が続く。",
+        "proof": "UK Music Video Awards 2021で英国ヒップホップ／グライム／ラップ部門を受賞。",
+        "proofLink": "https://awards.ukmva.com/years/2021",
+        "source": "https://www.promonews.tv/videos/2020/09/12/pa-salieu-x-backroad-gee-my-family-femi-ladi/68390",
+        "colors": [
+          "#2c2c2c",
+          "#595959",
+          "#8e8e8e",
+          "#aeaeae",
+          "#dfdfdf"
+        ],
+        "frames": [
+          {
+            "file": "216-0-0.webp",
+            "caption": "白い服の人物が一歩手前に出て、その周囲を仲間が埋める。別の一団へ切り替わっても、カメラの勢いと近づき方が続く。",
+            "source": "https://i.ytimg.com/vi/xxTV3vODb3s/maxres1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 217,
+    "edition": 5,
+    "title": "出産に付き添う人を分娩台に移す",
+    "group": "身体の分け方",
+    "principle": "室内の道具と働く人の手順を現実に近づけ、誰がその処置を受けるかだけを替える。立ち位置の移動で他人の経験を引き受けさせる。",
+    "near": 112,
+    "difference": "112は式の意味を後から変える。ここでは出来事を変えずに、身体で経験する側を替える。",
+    "ask": "立ち会う人と当事者を入れ替える境目はどこか。",
+    "works": [
+      {
+        "title": "feel away",
+        "artist": "slowthai feat. James Blake & Mount Kimbie",
+        "year": 2020,
+        "directors": [
+          "Oscar Hudson"
+        ],
+        "video": "https://www.youtube.com/watch?v=oXx2TczveMI",
+        "videoLabel": "MV",
+        "look": "青い布の向こうに病院の照明とスタッフの顔が並ぶ。待合室にいた男性が出産する立場になり、病院の当たり前の配置が急に奇妙に見える。",
+        "proof": "UK Music Video Awards 2021の英国ヒップホップ／グライム／ラップ部門で最終候補。",
+        "proofLink": "https://awards.ukmva.com/years/2021",
+        "source": "https://oscarhudson.com/work/slowthai/",
+        "colors": [
+          "#12222a",
+          "#254759",
+          "#4f6473",
+          "#7d8894",
+          "#d9e2e6"
+        ],
+        "frames": [
+          {
+            "file": "217-0-0.webp",
+            "caption": "青い布の向こうに病院の照明とスタッフの顔が並ぶ。待合室にいた男性が出産する立場になり、病院の当たり前の配置が急に奇妙に見える。",
+            "source": "https://i.ytimg.com/vi/oXx2TczveMI/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 218,
+    "edition": 5,
+    "title": "社会が見過ごした一人に国葬の規模を与える",
+    "group": "役割と権力",
+    "principle": "公的な儀礼の衣装と整列を保ち、誰のための式かを明かす。式典の大きさから、生前その人にどれだけの敬意が払われていたかを問い直す。",
+    "near": 112,
+    "difference": "112では挙式が葬儀に変わる。ここでは国葬にふさわしいのは誰かという判断が揺らぐ。",
+    "ask": "町が丸ごと足を止めたら、その人の人生はどう見えるか。",
+    "works": [
+      {
+        "title": "Fils de joie",
+        "artist": "Stromae",
+        "year": 2022,
+        "directors": [
+          "Henry Scholfield"
+        ],
+        "video": "https://www.youtube.com/watch?v=M7Z2tgJo8Hg",
+        "videoLabel": "MV",
+        "look": "勲章をつけたStromaeが式典の中央に立ち、左右に花輪と弔問客が並ぶ。架空の国が、セックスワーカーだった母を国の英雄として送る。",
+        "proof": "UK Music Video Awards 2022の国際ポップビデオ部門と衣装スタイリング部門で最終候補。StormzyのMVも手がける監督の隣接作。",
+        "proofLink": "https://awards.ukmva.com/years/2022",
+        "source": "https://www.promonews.tv/videos/2022/03/09/stromae-fils-de-joie-henry-scholfield/75305",
+        "review": "https://www.academyfilms.com/henry-scholfield",
+        "colors": [
+          "#242122",
+          "#434242",
+          "#5f5f5e",
+          "#8f8b86",
+          "#d6d9d3"
+        ],
+        "frames": [
+          {
+            "file": "218-0-0.webp",
+            "caption": "勲章をつけたStromaeが式典の中央に立ち、左右に花輪と弔問客が並ぶ。架空の国が、セックスワーカーだった母を国の英雄として送る。",
+            "source": "https://i.ytimg.com/vi/M7Z2tgJo8Hg/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  }
+];
+
+// One comparison per pair. Each film belongs to a single direction.
+const filmPairs = [
+  {
+    "ids": [
+      119,
+      216
+    ],
+    "name": "先頭の顔が背負うもの",
+    "comment": "行進と一緒に下がれば、後ろから人がいくらでも現れる。同じ軌道をもう一度たどれば、別の仲間が同じ勢いで現れる。"
+  },
+  {
+    "ids": [
+      153,
+      213
+    ],
+    "name": "街角が写真館になる前後",
+    "comment": "一方は記念撮影が崩れるところから始まり、もう一方は人が行き交う街で記念撮影の姿勢が整う瞬間を拾う。"
+  },
+  {
+    "ids": [
+      169,
+      157
+    ],
+    "name": "誰が道路や屋上を舞台にするか",
+    "comment": "赤信号の短さがその場限りの熱を生む。街の人が集まる場所に王を置くと、今度はその場所が歩んできた時間が効く。"
+  },
+  {
+    "ids": [
+      194,
+      205
+    ],
+    "name": "人と人のあいだに残す幅",
+    "comment": "肩と肩の間から街の光を見せるか。逆に腕を重ね、守りたい一人の顔だけを隙間から見せるか。"
+  },
+  {
+    "ids": [
+      144,
+      183
+    ],
+    "name": "権力のしるしを持たせる相手",
+    "comment": "政治家の顔を子どもにかぶせる。身近な物で王座を作り、盾の列に向き合わせる。権力を表す物が置き場所を変える。"
+  },
+  {
+    "ids": [
+      122,
+      195
+    ],
+    "name": "車と顔の向きが合わない",
+    "comment": "車を後ろ向きに走らせると追われる人が追っ手を見返せる。車だけが横を向くと、動かない人の意志が際立つ。"
+  },
+  {
+    "ids": [
+      151,
+      203
+    ],
+    "name": "車の値打ちを決める最初の傷",
+    "comment": "高級車を壊すほど遊びが広がる二人と、他人の車に傷一つつけられない運転手。最初の傷を楽しみにするか怖がるかが逆になる。"
+  },
+  {
+    "ids": [
+      165,
+      199
+    ],
+    "name": "水平線をどこに残すか",
+    "comment": "海と空の境を動かさず船を沈める。ビルの壁に足をつけて遠くの街を残す。遠景が安定しているほど足元が危うい。"
+  },
+  {
+    "ids": [
+      197,
+      201
+    ],
+    "name": "壁を走る車と階を貫く身体",
+    "comment": "円筒の縁を何度も回る運動は同じ観客の前に戻る。窓から下へ落ちる運動は、二度と同じ暮らしの前に戻らない。"
+  },
+  {
+    "ids": [
+      145,
+      190
+    ],
+    "name": "観客の数で挑戦の重みを量る",
+    "comment": "無謀な挑戦に式典の格式を与える。指揮者とレスラーを同じ位置に立たせる。周囲の備えから主役にかかる期待がわかる。"
+  },
+  {
+    "ids": [
+      127,
+      154
+    ],
+    "name": "マイクの先の対戦相手",
+    "comment": "誰もいないリングではマイクが相手になる。一人ずつ迎え入れる会場では、返ってくる表情が次の動きを決める。"
+  },
+  {
+    "ids": [
+      150,
+      196
+    ],
+    "name": "顔のどこまで鮮明にするか",
+    "comment": "細い焦点の帯が顔をずれると、表情をつかみにくくなる。逆に手だけをぼかすと、奥で動く口が目に残る。"
+  },
+  {
+    "ids": [
+      152,
+      200
+    ],
+    "name": "カメラに近づく顔、互いに近づく顔",
+    "comment": "笑う口がこちらへ迫ると、観客はその距離の近さに戸惑う。額を寄せた二人を横から見ると、入り込めない距離が生まれる。"
+  },
+  {
+    "ids": [
+      156,
+      187
+    ],
+    "name": "見てくれない人を撮る",
+    "comment": "踊りに目を向けない一人と、展示物を素通りする人々。力を注いだものに誰が気づかなかったかを追ってみる。"
+  },
+  {
+    "ids": [
+      185,
+      189
+    ],
+    "name": "移動しながら変わらないもの",
+    "comment": "人混みを抜けても歩調は一定。カメラが回り込む途中で顔が替わっても回転は一定。目印があると周囲の変化を拾いやすい。"
+  },
+  {
+    "ids": [
+      121,
+      158
+    ],
+    "name": "風景を人物の感覚に染める",
+    "comment": "街路に沿って色を塗り替えるか、照明の消失点を頭に集めるか。感覚が街のどこから広がっていくかに注目したい。"
+  },
+  {
+    "ids": [
+      132,
+      176
+    ],
+    "name": "一人の色をどこまで広げるか",
+    "comment": "髪と部屋が一緒に着替えると、一人の支配力が強まる。同じ色を仲間の服で繰り返すと、集団の結束が見える。"
+  },
+  {
+    "ids": [
+      191,
+      159
+    ],
+    "name": "照明器具と光の境界",
+    "comment": "天井灯を見せながら顔を暗くする。逆に照明器具を隠し、光の境だけで部屋を作る。光を放つ物と照らされる物の関係が裏返る。"
+  },
+  {
+    "ids": [
+      142,
+      188
+    ],
+    "name": "表面の下の身体",
+    "comment": "黒一色の中で光沢を変えて身体を見つけさせるか。身体を覆う皮を一枚脱いで、その内側を見せるか。"
+  },
+  {
+    "ids": [
+      123,
+      147
+    ],
+    "name": "落書きに入る人、落書きをまとう人",
+    "comment": "実写の人が描き割りの世界に顔の動きを合わせる。街の人にだけ絵が入り込む。どちらから先に境界を越えたかが違う。"
+  },
+  {
+    "ids": [
+      172,
+      214
+    ],
+    "name": "一つの動きをどこに並べるか",
+    "comment": "一拍分の姿勢を回転台の円周に並べる。街の壁に写真を分けて貼る。一方は物の回転、もう一方は見る側の移動で動きがつながる。"
+  },
+  {
+    "ids": [
+      167,
+      138
+    ],
+    "name": "輪郭が変化に追いつかない",
+    "comment": "笑顔の一部だけが遅れて動くと、時間が伸びて見える。衣装の素材が液体になると、二人を隔てていた空間がゆるむ。"
+  },
+  {
+    "ids": [
+      155,
+      204
+    ],
+    "name": "消えた物の場所を覚えている",
+    "comment": "投げた帽子の落下を省くと、視線は空に戻る。路上に輪郭だけを残すと、中にいた人の姿を想像する。"
+  },
+  {
+    "ids": [
+      174,
+      186
+    ],
+    "name": "過去を差し込む隙間",
+    "comment": "集まった親族の一人ずつに別の時間を挟む。面談する二人の間に記憶を開く。過去に入っても誰の現在かがわかる。"
+  },
+  {
+    "ids": [
+      130,
+      134
+    ],
+    "name": "喪失を一つずつ数える",
+    "comment": "電線に残る靴を増やす。亡くなった人の列を長くする。いなくなった人数を、残った物と歩き出す人の両方から見つめる。"
+  },
+  {
+    "ids": [
+      124,
+      162
+    ],
+    "name": "隣に並べる人が異端を作る",
+    "comment": "流行を一つにそろえた教室と、顔ぶれが変わる面通し。同じ人なのに、周囲の選び方だけで場違いに見えてくる。"
+  },
+  {
+    "ids": [
+      126,
+      141
+    ],
+    "name": "持ち主が変わる武器",
+    "comment": "地図の駒を変えると、誰が戦況を動かすのかが変わる。同じ物をあらゆる人に持たせると、誰を警戒するべきかわからなくなる。"
+  },
+  {
+    "ids": [
+      171,
+      182
+    ],
+    "name": "働く姿を見せる主導権",
+    "comment": "作業の手つきで配達員の二面性を明かす。仕事をしている本人に画面を譲る。どの時点で働く人の顔が記憶に残るか。"
+  },
+  {
+    "ids": [
+      179,
+      208
+    ],
+    "name": "特殊メイクが人物評を裏切る",
+    "comment": "警官に対する蔑称を外見に移すと、先入観が即座に読める。年老いた顔の中に反抗心を残すと、逆に先入観が外れる。"
+  },
+  {
+    "ids": [
+      136,
+      218
+    ],
+    "name": "小さな話に大きな儀式を与える",
+    "comment": "仲間に語る失恋を独唱会にする。母の弔いを国葬にする。規模の飛躍が、笑いにも、それまで払われなかった敬意にもなる。"
+  },
+  {
+    "ids": [
+      128,
+      178
+    ],
+    "name": "身体の一層だけを操作する",
+    "comment": "画面で髪型を選び直す。皮膚の奥の骨格を透かす。本人の何を固定すると、変化した部分がよく見えるか。"
+  },
+  {
+    "ids": [
+      139,
+      202
+    ],
+    "name": "小さな動きが一拍に見える条件",
+    "comment": "白い余白で首の傾きを目立たせる。重い甲冑で関節の可動範囲を限る。踊りを小さくしても拍が伝わる。"
+  },
+  {
+    "ids": [
+      140,
+      192
+    ],
+    "name": "身体の配分を変えて関係を作る",
+    "comment": "腕だけを大きくすれば、相手と距離を取れる。二人に一つの身体しかなければ、離れたくても離れられない。"
+  },
+  {
+    "ids": [
+      125,
+      215
+    ],
+    "name": "自分の中の争いに何人必要か",
+    "comment": "殴った相手を消して傷だけを残す。後部座席に何人もの自分を詰め込む。どちらも自分の衝動に自分が対峙する。"
+  },
+  {
+    "ids": [
+      164,
+      217
+    ],
+    "name": "装置の反対側へ移る瞬間",
+    "comment": "検査する人が被検者の声を発する。付き添う人が出産する。装置の置き方が自然なほど、当事者の交代が際立つ。"
+  },
+  {
+    "ids": [
+      120,
+      168
+    ],
+    "name": "見覚えがある番組の正体",
+    "comment": "存在しない刑事ドラマに本物らしい冒頭を作る。誰もが知る番組の出演者を替える。観客の記憶が番組の外側を補う。"
+  },
+  {
+    "ids": [
+      129,
+      161
+    ],
+    "name": "制作上の都合を表に出す",
+    "comment": "撮影用の豪邸だと明かせば成功のイメージが揺らぐ。主役が来なくても、届いた注文を追えば本人の癖が見える。"
+  },
+  {
+    "ids": [
+      135,
+      209
+    ],
+    "name": "部屋から出た先にある舞台",
+    "comment": "窓の向こうは次の場面を映すスクリーン。劇場に出てみると出発した部屋が舞台。空間のつなぎ目が表と裏を入れ替える。"
+  },
+  {
+    "ids": [
+      163,
+      212
+    ],
+    "name": "誰がどう見ているかを放送に含める",
+    "comment": "助けを求める人物に観客の笑いが重なる。トーク番組を見る人も大物ゲストだ。受け手の反応が番組の意味を変える。"
+  },
+  {
+    "ids": [
+      177,
+      207
+    ],
+    "name": "進行を止める裏側の事情",
+    "comment": "月面中継の裏方が見えてしまう。強盗の途中にゲームの読み込みが入る。途切れた瞬間に、いま見ていた映像の仕組みが露出する。"
+  },
+  {
+    "ids": [
+      133,
+      149
+    ],
+    "name": "スターの前後に隠されたもの",
+    "comment": "完成したスターの前に検査工程がある。権力者の肖像の外には迫る剣がある。人物の強さが成立する条件が見えてくる。"
+  },
+  {
+    "ids": [
+      137,
+      181
+    ],
+    "name": "気持ちが場を占領する",
+    "comment": "返事を待つ部屋を相手の顔でいっぱいにする。他人の誕生会に自分の独白を持ち込む。一人の思いが部屋の用途を変える。"
+  },
+  {
+    "ids": [
+      143,
+      206
+    ],
+    "name": "関係を脅かすものに形を与える",
+    "comment": "雨漏りが始まると、誰が家を直すかが問われる。病気が怪物になると、誰が誰を守るかを目で追える。"
+  },
+  {
+    "ids": [
+      170,
+      184
+    ],
+    "name": "異世界を日常に近づける方法",
+    "comment": "異星人の休日に普段着を残す。いつもの買い物に怪物を連れていく。どちらの世界を一つだけ混ぜるかで違和感の質が変わる。"
+  },
+  {
+    "ids": [
+      166,
+      211
+    ],
+    "name": "写真に残らなかった記憶を補う",
+    "comment": "記録写真と同じ姿勢の前後を演じる。幼少期の断片を別の画材でつなぐ。写真だけでは見えなかった時間が動き始める。"
+  },
+  {
+    "ids": [
+      131,
+      198
+    ],
+    "name": "触ると音が聞こえそうな物",
+    "comment": "街を巨大なレコードにして手で回す。歌い手の顔をボールに移して手で弾く。手が触れる場所から、音の出どころをつくり直す。"
+  },
+  {
+    "ids": [
+      173,
+      180
+    ],
+    "name": "紙幣の価値を決める次の一手",
+    "comment": "撮影予算を人に手渡して反応を待つ。人が集まる場所で紙幣をたき火にする。同じ物を手放しても、まったく違う価値が立ち上がる。"
+  },
+  {
+    "ids": [
+      160,
+      210
+    ],
+    "name": "別の世界へ持ち込める道具",
+    "comment": "取引の手つきを雪山に持ち込む。車の操作部をゲームのように光らせる。知っている動作が、違う世界の入口になる。"
+  },
+  {
+    "ids": [
+      148,
+      175
+    ],
+    "name": "切り替わるたびに何を守るか",
+    "comment": "物が替わるたびに白黒の面積をそろえる。世界が替わるたびに持ち時間をそろえる。一つだけ固定すると、ほかを思い切って変えられる。"
+  },
+  {
+    "ids": [
+      193,
+      146
+    ],
+    "name": "遠く離れた人をつなぐ合図",
+    "comment": "電話交換手が回線をつなぐ手元と、各地で同じ踊りをまねる人。情報が人から人へ渡った瞬間を、それぞれ別の身体の動きが示す。"
   }
 ];

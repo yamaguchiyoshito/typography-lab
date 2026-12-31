@@ -11,8 +11,15 @@ const link = (url, label, style = '') =>
   `<a href="${esc(url)}" class="${style}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
 const works = filmDirections.flatMap(d => d.works);
 const directors = unique(works.flatMap(w => w.directors)).sort((a,b) => a.localeCompare(b, 'en'));
+const byId = new Map(filmDirections.map(d => [d.id,d]));
+const pairs = filmPairs.map(({ids,name,comment},i) => ({
+  number:i+1, name, comment, directions:ids.map(id => byId.get(id))
+}));
+const pairById = new Map(pairs.flatMap(pair => pair.directions.map(d => [d.id,pair])));
+const pairedDirectors = new Set(pairs.flatMap(p => p.directions.flatMap(d => d.works[0].directors)));
 // Keep the original shared links for the second edition.
 const editions = [
+  {id:5, range:'119-218'},
   {id:4, range:'107-118'},
   {id:3, range:'95-106'},
   {id:2, range:'83-94', alias:'new'},
@@ -31,23 +38,28 @@ let frameIndex = 0;
 let lastCard;
 
 function normalize(s) {
-  return s.normalize('NFKC').toLowerCase().replace(/[\s’'$.,!?・_＆&-]/g, '');
+  return s.normalize('NFKC').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .normalize('NFC').replace(/[\s’'$.,!?・_＆&-]/g, '');
 }
 const index = new Map();
 for (const d of filmDirections) {
   for (const w of d.works) {
-    index.set(w, normalize([d.id, d.group, d.title, d.short, d.principle, w.title,
+    index.set(w, normalize([d.id, d.group, d.title, d.short, d.principle, d.ask, w.title,
       w.artist, ...w.directors, w.crew, w.year, w.focus, w.look, w.note, w.proof,
       ...w.frames.map(f => f.caption)].join(' ')));
   }
 }
 
-const features = [[108,1],[114,1],[118,1],[110,0],[95,1],[99,0],[98,0],[103,1],[86,0],[89,0],[87,1],[94,0],[76,0],[73,0],[81,0],[82,1],[72,0],[71,0]];
+const features = [
+  [172,0],[132,0],[197,0],[198,0],[214,0],[176,0],[142,0],[165,0],
+  [108,1],[114,1],[118,1],[110,0],[95,1],[99,0],[98,0],[103,1],
+  [86,0],[89,0],[87,1],[94,0],[76,0],[73,0],[81,0],[82,1],[72,0],[71,0]
+];
 let featured = 0;
 function showFeature(step) {
   featured = (featured + step + features.length) % features.length;
   const [id, which] = features[featured];
-  const d = filmDirections.find(x => x.id === id);
+  const d = byId.get(id);
   const w = d.works[which];
   const f = w.frames[0];
   $('#cover').innerHTML = `<img data-id="${id}" src="images/${f.file}" alt="${esc(f.caption)}" fetchpriority="high">`;
@@ -76,31 +88,75 @@ function card(d, selected) {
   </a>`;
 }
 
+function pairCard(pair) {
+  const {number,name,directions} = pair;
+  const stills = directions.map(d => {
+    const w = d.works[0];
+    return `<span class="still"><img loading="lazy" src="images/${w.frames[0].file}" alt="${esc(w.title)}"><span>${d.id}</span></span>`;
+  }).join('');
+  const titles = directions.map(d =>
+    `<a href="#${d.id}" aria-label="${d.id}　${esc(d.title)}">${esc(d.works[0].title)} ↗</a>`).join('　×　');
+  return `<article class="card pair">
+    <button data-pair="${number}" aria-haspopup="dialog" aria-controls="comparison">
+      <span class="diptych">${stills}</span>
+      <span class="category">PAIR ${pad(number)}　/　${esc(directions[0].group)}</span>
+      <strong>${esc(name)}</strong>
+    </button>
+    <p>${titles}</p>
+  </article>`;
+}
+
 function renderGrid() {
   const {mode, director, group, search, edition} = filters;
-  const terms = search.trim().split(/\s+/).map(normalize).filter(Boolean);
+  // A plain number can also be a song (e.g. 212). Match titles and IDs,
+  // but don't return every work mentioned in a top-150 list.
+  const query = search.trim().normalize('NFKC');
+  const exact = /^#?\d+$/.test(query) && byId.get(Number(query.replace('#','')));
+  const terms = exact ? [] : query.split(/\s+/).map(normalize).filter(Boolean);
+  const matchesNumber = d => !exact || d === exact || d.works.some(w => w.title === query);
   const cards = [];
-  for (const d of filmDirections) {
-    if (edition && editionOf(d) !== edition) continue;
-    if (group && group !== d.group) continue;
-    const matches = d.works.filter(w => (!director || w.directors.includes(director))
-      && terms.every(term => index.get(w).includes(term)));
-    if (!matches.length) continue;
-    if (mode === 'works') {
-      for (const w of matches) cards.push(card(d,[w]));
-    } else cards.push(card(d,matches));
+  const paired = mode === 'pairs';
+  if (paired) {
+    for (const pair of pairs) {
+      if (!pair.directions.some(matchesNumber)) continue;
+      if (group && group !== pair.directions[0].group) continue;
+      const videos = pair.directions.map(d => d.works[0]);
+      if (director && !videos.some(w => w.directors.includes(director))) continue;
+      const description = normalize(pair.name + pair.comment);
+      if (terms.every(t => description.includes(t) || videos.some(w => index.get(w).includes(t)))) {
+        cards.push(pairCard(pair));
+      }
+    }
+  } else {
+    for (const d of filmDirections) {
+      if (!matchesNumber(d) || (edition && editionOf(d) !== edition)) continue;
+      if (group && group !== d.group) continue;
+      const matches = d.works.filter(w => (!director || w.directors.includes(director))
+        && terms.every(term => index.get(w).includes(term)));
+      if (!matches.length) continue;
+      if (mode === 'works') {
+        for (const w of matches) cards.push(card(d,[w]));
+      } else cards.push(card(d,matches));
+    }
   }
   for (const button of all('[data-mode]')) button.setAttribute('aria-pressed',button.dataset.mode === mode);
+  if ($('#pair-scope').hidden === paired) {
+    $('#pair-scope').hidden = !paired;
+    for (const button of all('#groups button')) button.hidden = paired;
+    for (const section of all('#theme optgroup')) section.disabled = section.hidden = paired && section.dataset.edition !== '5';
+    for (const opt of $('#director').options) opt.disabled = opt.hidden = paired && !!opt.value && !pairedDirectors.has(opt.value);
+  }
   $('[data-group=""]').setAttribute('aria-pressed',!edition && !group);
   for (const button of all('[data-edition]')) button.setAttribute('aria-pressed',Number(button.dataset.edition) === edition);
   $('#theme').value = group;
   $('#grid').innerHTML = cards.join('');
   $('#none').hidden = !!cards.length;
-  $('#count').textContent = cards.length + (mode === 'works' ? ' 作品' : ' 方向');
+  $('#count').textContent = cards.length + (paired ? ' 組' : mode === 'works' ? ' 作品' : ' 方向');
   $('#reset').hidden = !(group || search || director || edition);
 }
 
 function listHash() {
+  if (filters.mode === 'pairs') return '#pairs';
   const edition = editions.find(e => e.id === filters.edition);
   const showWorks = filters.mode === 'works';
   if (!edition) return showWorks ? '#works' : '#index';
@@ -127,25 +183,30 @@ function workPanel(d,w,i) {
        <img src="images/${f.file}" alt="${esc(f.caption)}"><span>${pad(k+1)} ＋</span>
     </button>`).join('');
   const swatches = w.colors.map(c => `<span style="background:${c}" title="${c}"></span>`).join('');
+  const videoLabel = w.videoLabel || (w.video.includes('vimeo.com/') ? '監督版MV' : '公式MV');
   return `<article class="work" id="work-${i+1}">
-    <div class="shots n${w.frames.length}">${pictures}</div>
-    <div class="swatches" aria-label="先頭の図版の参考色　${w.colors.join(' ')}">${swatches}</div>
-    <div class="artist">${w.year}　/　${esc(w.artist)}</div>
-    <h2><a href="#${d.id}/${i+1}">${esc(w.title)}</a></h2>
-    <div class="credits">監督　${credits}</div>
-    ${w.crew ? `<div class="credits crew">${link(w.crewLink,w.crew)}</div>` : ''}
-    <p class="observation">${esc(w.look)}</p>
-    ${w.note ? `<p class="note">${link(w.noteLink,'制作の背景')}　${esc(w.note)}</p>` : ''}
-    <p class="proof">${esc(w.proof)} ${w.proofLink !== w.video ? link(w.proofLink,'出典') : ''}</p>
-    <div class="links">${link(w.video,w.video.includes('vimeo.com/') ? '監督版MV' : '公式MV','mv')}
-      ${[...sources].map(([url,label]) => link(url,label)).join('')}
-      <span>図版　${w.frames.map((f,k) => link(f.source,k+1)).join('　')}</span>
+    <div>
+      <div class="shots n${w.frames.length}">${pictures}</div>
+      <div class="swatches" aria-label="先頭の図版の参考色　${w.colors.join(' ')}">${swatches}</div>
+    </div>
+    <div class="description">
+      <div class="artist">${w.year}　/　${esc(w.artist)}</div>
+      <h2><a href="#${d.id}/${i+1}">${esc(w.title)}</a></h2>
+      <div class="credits">監督　${credits}</div>
+      ${w.crew ? `<div class="credits crew">${link(w.crewLink,w.crew)}</div>` : ''}
+      <p class="observation">${esc(w.look)}</p>
+      ${w.note ? `<p class="note">${link(w.noteLink,'制作の背景')}　${esc(w.note)}</p>` : ''}
+      <p class="proof">${esc(w.proof)} ${w.proofLink !== w.video ? link(w.proofLink,'出典') : ''}</p>
+      <div class="links">${link(w.video,videoLabel,'mv')}
+        ${[...sources].map(([url,label]) => link(url,label)).join('')}
+        <span>図版　${w.frames.map((f,k) => link(f.source,k+1)).join('　')}</span>
+      </div>
     </div>
   </article>`;
 }
 
 function relatedPanel(d) {
-  const other = filmDirections.find(item => item.id === d.near);
+  const other = byId.get(d.near);
   if (!other) return '';
   return `<section class="related">
     <a href="#${other.id}"><img src="images/${other.works[0].frames[0].file}" alt="" loading="lazy">
@@ -154,8 +215,42 @@ function relatedPanel(d) {
   </section>`;
 }
 
+function readingPanel(d,pair) {
+  if (!pair) return `<section class="reading">
+    <div><h2>画面をつくるもの</h2><p>${esc(d.principle)}</p></div>
+    <div><h2>見比べるところ</h2><p>${esc(d.compare)}</p></div>
+  </section>`;
+  const other = pair.directions.find(item => item !== d);
+  return `<section class="reading paired">
+    <a href="#${other.id}"><img src="images/${other.works[0].frames[0].file}" alt="" loading="lazy">
+      <span><small>比較する方向　 /　${other.id}</small>${esc(other.title)} →</span></a>
+    <div><h2>${esc(pair.name)}</h2><p>${esc(pair.comment)}</p>
+      <button class="compare-link" aria-haspopup="dialog" aria-controls="comparison">2作品を並べて見る ↗</button></div>
+  </section>`;
+}
+
+// Earlier studies compare works within a direction. New ones share a comparison
+// across two directions, without counting either film twice in the works index.
+function showComparison(d, pair) {
+  const entries = pair
+    ? [d, pair.directions.find(other => other !== d)].map(item => ({item,w:item.works[0]}))
+    : d.works.map(w => ({item:d,w}));
+  $('#comparison-title').textContent = pair ? 'PAIR ' + pad(pair.number) + '　' + pair.name : d.id + '　' + d.title;
+  $('#comparison-images').innerHTML = entries.map(({item,w}) => {
+    const frame = w.frames[0];
+    const heading = pair ? `<a class="direction-link" href="#${item.id}">${item.id}　${esc(item.title)} →</a>` : '';
+    return `<figure><img src="images/${frame.file}" alt="${esc(frame.caption)}">
+      <figcaption>${heading}${link(frame.source,w.title)}　${esc(w.artist)}</figcaption></figure>`;
+  }).join('');
+  $('#comparison-note').textContent = pair ? pair.comment : d.compare;
+  comparison.showModal();
+  comparison.scrollTop = 0;
+}
+
 function renderDetail(d, work) {
   activeImages = d.works.flatMap(w => w.frames.map(frame => ({w,frame})));
+  $('#viewer .arrows').hidden = activeImages.length < 2;
+  const pair = pairById.get(d.id);
   const idx = filmDirections.indexOf(d);
   const prev = filmDirections[(idx+filmDirections.length-1)%filmDirections.length];
   const next = filmDirections[(idx+1)%filmDirections.length];
@@ -170,29 +265,18 @@ function renderDetail(d, work) {
     </div>
     <div class="title-block">
       <div><p class="category"><b>${d.id}</b> ${esc(d.group)}</p>
-      <h1 tabindex="-1">${esc(d.title)}</h1></div><p>${esc(d.short)}</p>
+      <h1 tabindex="-1">${esc(d.title)}</h1></div><p>${esc(d.short || d.principle)}</p>
     </div>
     <div class="works size-${d.works.length}">${d.works.map((w,i) => workPanel(d,w,i)).join('')}</div>
-    <section class="reading">
-      <div><h2>画面をつくるもの</h2><p>${esc(d.principle)}</p></div>
-      <div><h2>見比べるところ</h2><p>${esc(d.compare)}</p></div>
-    </section>
+    ${readingPanel(d,pair)}
     ${relatedPanel(d)}
     <p class="question">${esc(d.ask)}</p>
     <nav class="end"><a href="#${prev.id}">← ${prev.id}　${esc(prev.title)}</a>
     <a href="#${next.id}">${next.id}　${esc(next.title)} →</a></nav>
   </div>`;
-  $('#compare').onclick = () => {
-    $('#comparison-title').textContent = d.id + '　' + d.title;
-    $('#comparison-images').innerHTML = d.works.map(w => {
-      const frame = w.frames[0];
-      return `<figure><img src="images/${frame.file}" alt="${esc(frame.caption)}">
-        <figcaption>${link(frame.source,w.title)}　${esc(w.artist)}</figcaption></figure>`;
-    }).join('');
-    $('#comparison-note').textContent = d.compare;
-    comparison.showModal();
-    comparison.scrollTop = 0;
-  };
+  for (const button of all('#detail [aria-controls="comparison"]')) {
+    button.onclick = () => showComparison(d,pair);
+  }
   $('#detail h1').focus({preventScroll:true});
   if (work) {
     const panel = $('#work-'+(d.works.indexOf(work)+1));
@@ -221,11 +305,17 @@ $('#detail').addEventListener('click', e => {
 $('#left').onclick = () => showFrame(frameIndex-1);
 $('#right').onclick = () => showFrame(frameIndex+1);
 viewer.onkeydown = e => {
-  if (['ArrowRight','ArrowLeft'].includes(e.key)) {
+  if (activeImages.length > 1 && ['ArrowRight','ArrowLeft'].includes(e.key)) {
     e.preventDefault();
     showFrame(frameIndex + (e.key === 'ArrowRight' ? 1 : -1));
   }
 };
+comparison.addEventListener('click', e => {
+  const anchor = e.target.closest('.direction-link');
+  if (!anchor) return;
+  comparison.close();
+  if (!$('#browse').hidden) rememberCard($('#grid a[href="'+anchor.hash+'"]'));
+});
 $('#about').onclick = () => info.showModal();
 for (const dialog of [info,viewer,comparison]) {
   dialog.onclick = e => {
@@ -252,7 +342,7 @@ function route() {
   const state = history.state?.filters || (lastCard ? filters : initialFilters);
   const scope = key.replace(/^works-/, '');
   const edition = editions.find(e => e.range === scope || e.alias === scope)?.id || 0;
-  const mode = key === 'works' || key.startsWith('works-') ? 'works' : 'directions';
+  const mode = key === 'pairs' ? 'pairs' : key === 'works' || key.startsWith('works-') ? 'works' : 'directions';
   filters = {...state,edition,mode};
   if (choice) filters = {...initialFilters,mode:'works',director:choice};
   document.title = collectionTitle;
@@ -262,26 +352,34 @@ function route() {
   renderGrid();
   if (!$('#cover img')) showFeature(0);
   if (lastCard && !choice) {
-    const card = all('#grid .card').find(a => a.hash === lastCard.hash);
+    const card = all('#grid a').find(a => a.hash === lastCard.hash);
     if (card) {
       card.focus({preventScroll:true});
       window.scrollTo(0,card.getBoundingClientRect().top-lastCard.offset);
     }
-  } else if (choice || edition) $('#catalog').scrollIntoView();
+  } else if (choice || edition || mode === 'pairs') $('#catalog').scrollIntoView();
   lastCard = null;
 }
 
 history.scrollRestoration = 'manual';
-$('#grid').onclick = e => {
-  const card = e.target.closest('a');
+function rememberCard(card) {
   if (card) lastCard = {hash:card.hash,offset:card.getBoundingClientRect().top};
+}
+$('#grid').onclick = e => {
+  const button = e.target.closest('[data-pair]');
+  if (button) {
+    const pair = pairs[Number(button.dataset.pair)-1];
+    showComparison(pair.directions[0],pair);
+  } else rememberCard(e.target.closest('a'));
 };
 $('.stats').textContent = filmDirections.length+' 方向　 /　 '+works.length+' 作品　 /　 '+totalFrames+' 図版';
 $('[data-mode="directions"] span').textContent = filmDirections.length;
 $('[data-mode="works"] span').textContent = works.length;
+$('[data-mode="pairs"] span').textContent = pairs.length+'組';
 for (const name of directors) $('#director').add(new Option(name,name));
 for (const {id,range} of editions) {
   const section = document.createElement('optgroup');
+  section.dataset.edition = id;
   section.label = range.replace('-', '〜');
   const themes = unique(filmDirections.filter(d => editionOf(d) === id).map(d => d.group));
   for (const theme of themes) section.append(new Option(theme,theme));
@@ -289,7 +387,13 @@ for (const {id,range} of editions) {
   const button = $('#groups [data-edition="'+id+'"]');
   button.onclick = () => setFilters({edition:filters.edition === id ? 0 : id,group:''});
 }
-for (const button of all('[data-mode]')) button.onclick = () => setFilters({mode:button.dataset.mode});
+for (const button of all('[data-mode]')) button.onclick = () => {
+  const mode = button.dataset.mode;
+  if (mode !== 'pairs') return setFilters({mode});
+  const group = pairs.some(p => p.directions[0].group === filters.group) ? filters.group : '';
+  const director = pairedDirectors.has(filters.director) ? filters.director : '';
+  setFilters({mode,group,director,edition:0});
+};
 $('[data-group=""]').onclick = () => setFilters({group:'',edition:0});
 $('#theme').onchange = e => setFilters({group:e.target.value,edition:0});
 $('#reset').onclick = () => setFilters({...initialFilters,mode:filters.mode});
