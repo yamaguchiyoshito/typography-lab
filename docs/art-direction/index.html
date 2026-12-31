@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>HIP HOP MV — Art Direction Library</title>
+  <meta name="description" content="HIP HOPのMVを中心に、監督と美術・衣装・撮影チームが作る世界を12の方向、25作品、48枚の図版で見比べる。">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="collection.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="./index.html"><img src="mark.svg" alt="" width="31" height="31">Art Direction Library</a>
+      <nav>
+        <button type="button" id="about" aria-haspopup="dialog">収録について</button>
+        <a class="home" href="../index.html">Typography Lab. <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <noscript>このライブラリの閲覧にはJavaScriptを有効にしてください。</noscript>
+  <main>
+    <div id="browse">
+      <section class="hero" aria-label="HIP HOP MV 特集">
+        <div class="wrap feature">
+          <div id="cover"></div>
+          <div class="intro">
+            <p class="micro">FILM STUDIES <span></span> 2010 – 2026</p>
+            <h1>HIP HOP <em>MV</em></h1>
+            <p>美術、衣装、光、人物の配置。<br>監督たちが描く世界を、作品から読み解く。</p>
+            <p class="stats"></p>
+          </div>
+          <div class="slide">
+            <a id="feature-link" aria-live="polite"></a>
+            <div class="arrows">
+              <button aria-label="前の注目作品" id="prev">←</button>
+              <button aria-label="次の注目作品" id="next">→</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="wrap" id="catalog">
+        <div class="tools">
+          <div class="modes" role="group" aria-label="一覧の切替">
+            <button data-mode="directions" aria-pressed="true">演出の方向 <span></span></button>
+            <button data-mode="works" aria-pressed="false">参考作品 <span></span></button>
+          </div>
+          <div class="inputs">
+            <label class="search">
+              <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+              <input id="search" type="search" placeholder="作品・監督・美術" aria-label="キーワード検索" autocomplete="off">
+            </label>
+            <select id="director" aria-label="監督で絞り込む"><option value="">すべての監督</option></select>
+          </div>
+        </div>
+        <div class="filters">
+          <div id="groups" role="group" aria-label="テーマで絞り込む"></div>
+          <div class="result"><output id="count" aria-live="polite"></output><button id="reset" hidden>条件を解除 ×</button></div>
+        </div>
+        <div id="grid"></div>
+        <p id="none" hidden>該当する作品がありません。検索語や絞り込み条件を変えてください。</p>
+      </div>
+    </div>
+    <section id="detail" hidden></section>
+  </main>
+  <footer class="wrap">
+    <div><strong>Art Direction Library</strong><p>HIP HOP MV　 /　 FILM STUDIES</p></div>
+    <a href="../index.html">Typography Lab. ↗</a>
+  </footer>
+  <dialog id="info" aria-labelledby="info-title">
+    <form method="dialog"><button aria-label="閉じる">×</button></form>
+    <p class="micro">ABOUT THIS COLLECTION</p>
+    <h2 id="info-title">収録について</h2>
+    <p>ヒップホップのMVを中心に、監督や制作チームが美術、衣装、光、人物の動きをどう組み合わせたかを見比べるライブラリです。12の見出しは比較のために付けた仮称です。番号は元の調査資料に合わせました。</p>
+    <p>各作品には、映像賞、監督への評価、批評や反響のいずれかと、確認できた制作クレジットを掲載しています。74には英国のヒップホップ部門で受賞したR&amp;B作品、82にはラッパーが出演するテクノ作品も収録しています。</p>
+    <p>図版は撮影スチル、公式サムネイル、制作スタジオの比較資料などを含みます。権利は各権利者に帰属します。画像を選ぶと全体と掲載元を確認できます。5色の帯は各作品の先頭画像から抽出した参考色です。</p>
+    <p class="date">調査日　2026年12月31日</p>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="photo-title">
+    <div class="viewer-bar">
+      <div><p id="photo-credit"></p><h2 id="photo-title"></h2></div>
+      <form method="dialog"><button aria-label="図版を閉じる">×</button></form>
+    </div>
+    <div class="display"><img id="photo" alt=""></div>
+    <p id="caption"></p>
+    <div class="viewer-bar">
+      <a id="original" target="_blank" rel="noopener noreferrer">図版の出典 ↗</a>
+      <div class="arrows">
+        <button id="left" aria-label="前の図版">←</button>
+        <output id="position" aria-live="polite"></output>
+        <button id="right" aria-label="次の図版">→</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
