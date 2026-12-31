@@ -42,14 +42,16 @@ main{display:block;max-width:none;padding:13px clamp(12px,2.6vw,36px) 56px}.cata
 .art-refs a:hover{color:var(--accent)}
 .list details.art-refs ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px}
 .list details.art-refs li+li{border:0;padding-top:0}
-.references .group-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 22px}
+.references .group-items{display:grid;grid-template-columns:minmax(0,1fr);row-gap:30px}
+#refDirection{border:1px solid var(--line);border-radius:5px;background:var(--paper);font-size:12px;padding:5px 7px;color:var(--ink);min-width:0;max-width:100%}
+.has-refs .result-head{column-gap:10px}
+.has-refs #resultCount{margin-right:auto}
+.has-refs .result-head #clear{margin-left:0}
 .ref-direction{border:0;border-top:1px solid #babbb2;padding:0;min-width:0}
-.ref-direction.ref-wide{grid-column:1/-1}
 .references .ref-direction h3{display:flex;align-items:baseline;justify-content:space-between;margin:10px 0;color:var(--ink);font-weight:650;font-size:16px;letter-spacing:-.035em}
 .references .ref-direction h3 a{color:var(--accent);font-size:12px;font-weight:500;letter-spacing:0;text-decoration:none}
 .references .ref-direction h3 a:hover{text-decoration:underline}
-.ref-direction ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.ref-wide ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ref-direction ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 14px}
 .ref-direction li,.ref-direction li+li{margin:0;padding:0;border:0}
 .ref-direction .ref-image{aspect-ratio:1.15;background:#e8e7e1;margin-bottom:10px}
 .ref-direction li a{font-size:14px;line-height:1.35;text-decoration:none}
@@ -58,12 +60,16 @@ main{display:block;max-width:none;padding:13px clamp(12px,2.6vw,36px) 56px}.cata
 .ref-direction li p{margin:6px 0 0;font-size:13px;line-height:1.65;color:#42453f}
 .result-head{flex-wrap:wrap;row-gap:5px}
 .view-switch button[hidden]{display:none}
-@media(max-width:900px){
- .references .group-items{grid-template-columns:1fr}
- .ref-wide ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
-}
+@media(max-width:1080px){.ref-direction ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:840px){.ref-direction ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){
- .ref-direction ul{column-gap:10px}.ref-direction li a{font-size:13px}
+ .ref-direction ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
+ .has-refs .result-head{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .has-refs #refDirection{width:100%}
+ .has-refs #resultCount{justify-self:end;margin:0}
+ .has-refs #clear{justify-self:start}
+ .has-refs .view-switch{justify-self:end}
+ .ref-direction li a{font-size:13px}
  .ref-direction li p,.ref-direction li small{font-size:12px}
  .ref-direction .ref-image{aspect-ratio:1}
  .references .ref-direction h3{font-size:15px}

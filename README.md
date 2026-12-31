@@ -282,7 +282,7 @@ https://yamaguchiyoshito.github.io/typography-lab/composition-gallery.html
 
 LabとTheaterの **Art Direction** は、作品の美的方向性を選ぶ上位の生成軸。単なる技法の寄せ集めではなく、候補を制約付きで組み合わせる。自由（従来どおり）、指定（同じ方向性で変奏）、ランダム（作品ごとに方向性を変更）から選択できる。Labでは変奏ボタン・全画面ランダム送り、Theaterでは変奏ボタン・通常の作品送りに対応。指定時の初回適用は全対象軸を生成し、その後は選択されたランダム対象だけを変える。方向性自体をランダムにする場合は全対象軸を生成する。人物・媒体は元の設定または個別のランダム設定に従う。
 
-[10方向・22点の参考画像を開く](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images)。作品名・作家名・収蔵先・着眼点も検索できる。資料は造形上の比較のために選定しており、各作家を特定の様式に分類する意図はない。リンクと着眼点は `docs/js/art-references.js` で管理する。比較用の縮小図版は `docs/assets/references/{方向性ID}-{連番}.webp` に長辺360px以内で保存する。各図版から出典を開ける。各作品の権利は原作者・権利者に帰属する。
+[10方向・100点の参考画像を開く](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images)。各方向を10点ずつ掲載。作品名・作家名・収蔵先・着眼点を入力すると、該当する作品を表示する。「全方向」から方向性を選ぶと、絞り込んだ状態のURLを共有できる。資料は造形上の比較のために選定しており、各作家を特定の様式に分類する意図はない。リンクと着眼点は `docs/js/art-references.js` で管理する。比較用の縮小図版は `docs/assets/references/{方向性ID}-{連番}.webp` に長辺360px以内で保存する。各図版から出典を開ける。各作品の権利は原作者・権利者に帰属する。
 
 旧版を含む方向性の一覧
 

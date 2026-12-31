@@ -32,7 +32,9 @@ function artSample(p,recipeIndex=0){
 const artEntries=ArtDirection.activeProfiles.map((p,i)=>{
  const sample=artSample(p),source=[p.name,p.id,p.id.replace(/-/g,' '),artAliases[p.id]||'',p.group,p.description,...['intent','composition','type','color','surface'].map(k=>p.rule[k]),'Art Direction',...p.effects.map(id=>modes[id-1]?.[0]),...p.layouts.map(id=>layoutPresets.find(r=>r[0]===id)?.[1]),...p.backgrounds.map(id=>backgroundRows.find(r=>r.id===id)?.name)].join(' ');
  const tags=tagRules.filter(([,re])=>re.test(source)).map(([tag])=>tag);
- return {id:'artDirection-'+p.id,number:i+1,name:p.name,category:p.group,description:p.rule.intent,tags,rule:p.rule,axis:'artDirection',preset:p.id,sample,search:normalize(source+' '+tags.join(' ')+' '+(artReferences[p.id]||[]).map(r=>r.title+' '+r.credit+' '+r.note).join(' '))};
+ const profileSearch=normalize(source+' '+tags.join(' '));
+ const references=(artReferences[p.id]||[]).map((r,index)=>({index,search:normalize([r.title,r.credit,r.note].join(' '))}));
+ return {id:'artDirection-'+p.id,number:i+1,name:p.name,category:p.group,description:p.rule.intent,tags,rule:p.rule,axis:'artDirection',preset:p.id,sample,profileSearch,references,search:[profileSearch,...references.map(r=>r.search)].join(' ')};
 });
 function artPreview(s){return {id:s.tech,text:s.text,subtitle:s.subtitle,font:s.font,weight:s.weight,size:s.size,ink:s.ink,bg:s.bg,typography:s.typography,layout:s.layout,background:{...backgroundDefault,id:s.background,strength:s.bgStrength,scale:s.bgScale,motion:s.bgMotion},params:[s.a,s.b],seed:s.seed,time:s.time,previewWidth:640}}
 function artLink(s){const {tech,...params}=s;return './lab.html?tech='+tech+'#'+new URLSearchParams({...params,artMode:s.artDirection,play:0})}
@@ -64,9 +66,12 @@ let entries=effectEntries,cats=[],axis='effect';
 const visibleLibrary=key=>key==='layout'&&!$('showExperimentalLayouts').checked?libraries.layout.filter(e=>isRecommendedLayout(e.preset)):key==='typography'&&!$('showExperimentalTypography').checked?libraries.typography.filter(e=>isRecommendedTypography(e.preset)):libraries[key];
 const allEntries=new Map(Object.values(libraries).flat().map(e=>[String(e.id),e]));
 for(const e of allEntries.values())if(e.category==='Swiss Modernism')e.search+=' '+artAliases.swiss;
+const refFilter=$('refDirection');
+for(const e of artEntries)refFilter.append(new Option(e.name,e.preset));
+refFilter.onchange=()=>{state.category='';$('category').value='';saveCatalogView();render()};
 const state={category:'',query:'',sort:'category',tags:new Set(),view:'grid'};
 function button(text,cl,action){let el=document.createElement('button');el.type='button';el.className=cl;el.textContent=text;el.addEventListener('click',action);return el}
-function selectAxis(next){const previous=axis;axis=next;
+function selectAxis(next){const previous=axis;axis=next;refFilter.value='';
  $('showReferences').hidden=axis!=='artDirection';
  $('query').placeholder=axis==='artDirection'?'方向性・作品名・作家名・着眼点':'技法名・説明・番号・パラメータ・タグ';
  if(axis!=='artDirection'&&state.view==='references')state.view='grid';
@@ -91,26 +96,44 @@ function card(e){let a=document.createElement('a');a.className='entry';a.href=e.
  const article=document.createElement('article');article.className='art-card';const details=document.createElement('details');details.className='art-rules';const summary=document.createElement('summary');summary.textContent='生成ルール';details.append(summary);const dl=document.createElement('dl');for(const [label,value] of [['設計意図',e.rule.intent],['構図',e.rule.composition],['文字組み・書体',e.rule.type],['配色',e.rule.color],['背景・質感',e.rule.surface],['避ける表現',e.rule.avoid]]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;dl.append(dt,dd)}details.append(dl);article.append(a,details);if(artReferences[e.preset]?.length)article.append(referenceDisclosure(e.preset));return article}
 function render(){const words=normalize(state.query.trim()).split(/\s+/).filter(Boolean);let list=entries.filter(e=>(!state.category||e.category===state.category)&&words.every(w=>e.search.includes(w))&&[...state.tags].every(tag=>e.tags.includes(tag)));if(state.sort==='newest')list.sort((a,b)=>(b.number??b.id)-(a.number??a.id));else if(state.sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'ja'));else if(state.sort==='category')list.sort((a,b)=>cats.indexOf(a.category)-cats.indexOf(b.category)||(a.number??a.id)-(b.number??b.id));
  const gallery=state.view==='references';
- if(gallery)list=list.filter(e=>artReferences[e.preset]?.length);
- $('resultCount').textContent=gallery?list.length+'方向・'+list.reduce((n,e)=>n+artReferences[e.preset].length,0)+'点':list.length+' / '+entries.length+(axis==='artDirection'?' 方向性':' 技法');$('noResults').hidden=list.length>0;$('results').className='results '+state.view;const groups=new Map();for(let e of list){let key=state.sort==='category'?e.category:'一覧';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(e)}let fragment=document.createDocumentFragment();for(let [name,items] of groups){let group=document.createElement('section');group.className='group';let h=document.createElement('h3');h.textContent=name+' · '+items.length+'件';let wrap=document.createElement('div');wrap.className='group-items';for(let e of items)wrap.append(gallery?referenceGallery(e):card(e));if(axis==='artDirection'&&state.sort!=='category')group.append(wrap);else group.append(h,wrap);fragment.append(group)}observer.disconnect();queued.clear();$('results').replaceChildren(fragment);for(let el of $('results').querySelectorAll('.entry'))if(!previews.has(el.dataset.id))observer.observe(el);for(let btn of document.querySelectorAll('.tags button'))btn.setAttribute('aria-pressed',String(state.tags.has(btn.dataset.tag)));for(let btn of document.querySelectorAll('[data-view]'))btn.setAttribute('aria-pressed',String(btn.dataset.view===state.view))}
+ refFilter.hidden=!gallery;
+ $('results').closest('.browse').classList.toggle('has-refs',gallery);
+ // A direction match includes all its works. Other terms must match the
+ // same work, so a title never picks up another work's attribution.
+ if(gallery){
+  list=list.filter(e=>!refFilter.value||e.preset===refFilter.value).map(e=>{
+   const terms=words.filter(w=>!e.profileSearch.includes(w));
+   const indices=e.references.filter(r=>terms.every(w=>r.search.includes(w))).map(r=>r.index);
+   return {...e,indices};
+  }).filter(e=>e.indices.length);
+ }
+ $('resultCount').textContent=gallery?list.length+'方向・'+list.reduce((n,e)=>n+e.indices.length,0)+'点':list.length+' / '+entries.length+(axis==='artDirection'?' 方向性':' 技法');$('noResults').hidden=list.length>0;$('results').className='results '+state.view;const groups=new Map();for(let e of list){let key=state.sort==='category'?e.category:'一覧';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(e)}let fragment=document.createDocumentFragment();for(let [name,items] of groups){let group=document.createElement('section');group.className='group';let h=document.createElement('h3');h.textContent=name+' · '+items.length+'件';let wrap=document.createElement('div');wrap.className='group-items';for(let e of items)wrap.append(gallery?referenceGallery(e,e.indices):card(e));if(axis==='artDirection'&&state.sort!=='category')group.append(wrap);else group.append(h,wrap);fragment.append(group)}observer.disconnect();queued.clear();$('results').replaceChildren(fragment);for(let el of $('results').querySelectorAll('.entry'))if(!previews.has(el.dataset.id))observer.observe(el);for(let btn of document.querySelectorAll('.tags button'))btn.setAttribute('aria-pressed',String(state.tags.has(btn.dataset.tag)));for(let btn of document.querySelectorAll('[data-view]'))btn.setAttribute('aria-pressed',String(btn.dataset.view===state.view))}
 let pending; $('query').addEventListener('input',e=>{state.query=e.target.value;clearTimeout(pending);pending=setTimeout(render,100)});
 function saveCatalogView(){
  const u=new URL(location.href),params=new URLSearchParams();
  if(axis!=='effect'||state.category)params.set('axis',axis);
  if(state.category)params.set('category',state.category);
- if(state.view==='references')params.set('refs','images');
+ if(state.view==='references'){
+  params.set('refs','images');
+  if(refFilter.value)params.set('direction',refFilter.value);
+ }
  u.hash=params.toString();history.replaceState(null,'',u);
 }
-$('category').onchange=e=>{state.category=e.target.value;saveCatalogView();render()};
+$('category').onchange=e=>{refFilter.value='';state.category=e.target.value;saveCatalogView();render()};
 $('sort').onchange=e=>{state.sort=e.target.value;render()};
-$('clear').onclick=()=>{state.category='';state.query='';state.tags.clear();$('category').value='';$('query').value='';saveCatalogView();render()};
+$('clear').onclick=()=>{refFilter.value='';state.category='';state.query='';state.tags.clear();$('category').value='';$('query').value='';saveCatalogView();render()};
 for(let btn of document.querySelectorAll('[data-view]'))btn.onclick=()=>{
  state.view=btn.dataset.view;
+ if(state.view!=='references')refFilter.value='';
  if(axis==='artDirection')saveCatalogView();
  render();
 };
 $('backTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});$('backTop').hidden=true;window.addEventListener('scroll',()=>{$('backTop').hidden=scrollY<450},{passive:true});function restoreCatalogHash(){const p=new URLSearchParams(location.hash.slice(1)),initialAxis=p.get('axis');if(initialAxis==='artDirection'&&p.get('refs')==='images')state.view='references';
  else if(state.view==='references')state.view='grid';
- selectAxis(Object.hasOwn(libraries,initialAxis)?initialAxis:'effect');const category=p.get('category');if(cats.includes(category)){state.category=category;$('category').value=category;render()}}
+ selectAxis(Object.hasOwn(libraries,initialAxis)?initialAxis:'effect');
+ const direction=p.get('direction'),category=p.get('category');
+ if(state.view==='references'&&artEntries.some(e=>e.preset===direction)){refFilter.value=direction;render()}
+ else if(cats.includes(category)){state.category=category;$('category').value=category;render()}
+}
 window.addEventListener('hashchange',restoreCatalogHash);restoreCatalogHash();
 
