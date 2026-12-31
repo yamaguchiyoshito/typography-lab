@@ -36,22 +36,29 @@ function silPreview(e){
 // A representative, reproducible composition per direction. The same snapshot powers
 // both its actual Canvas thumbnail and the Lab link. No second rendering implementation.
 const artAliases={
- swiss:'スイスモダニズム スイススタイル スイス 国際タイポグラフィ様式',bauhaus:'バウハウス','art-deco':'アールデコ',constructivism:'構成主義',editorial:'エディトリアル',
+ wayfinding:'交通サイン 道案内 駅 サイン計画 ウェイファインディング',
+ 'concrete-poetry':'具体詩 コンクリートポエトリー 視覚詩',
+ 'edo-lettering':'江戸文字 勘亭流 寄席文字 千社札',blackletter:'ブラックレター フラクトゥール 黒文字',
+ dada:'ダダ ダダイズム','de-stijl':'デ・ステイル デステイル デ・スティル デスティル',
+ 'new-wave':'ニューウェーブ ニューウェイブ ニューウェーヴ ニュー・ウェイヴ',
+ swiss:'スイスモダニズム スイススタイル スイス 国際タイポグラフィ様式',bauhaus:'バウハウス','art-deco':'アールデコ アール・デコ',constructivism:'構成主義',editorial:'エディトリアル',
  'pop-art':'ポップアート','op-art':'オプアート',psychedelic:'サイケデリック',vaporwave:'ヴェイパーウェイヴ ベイパーウェイブ','neo-pop':'ネオポップ',
  'japanese-minimalism':'和風 日本 ミニマリズム',minimalism:'ミニマリズム', 'quiet-luxury':'クワイエットラグジュアリー',monastic:'モナスティック 静寂',nordic:'北欧 ノルディック',
- 'riso-print':'リソグラフ リソ印刷',letterpress:'活版 レタープレス',brutalism:'ブルータリズム',collage:'コラージュ',archive:'アーカイブ',
+ 'riso-print':'リソグラフ リソ印刷',letterpress:'活版 レタープレス 木活字 木版ポスター',brutalism:'ブルータリズム',collage:'コラージュ',archive:'アーカイブ',
  kinetic:'キネティック',futurism:'未来派 フューチャリズム',cinematic:'映画 シネマティック',musical:'音楽 ミュージカル',temporal:'テンポラル 時間',
  generative:'ジェネラティブ 生成',organic:'オーガニック',glitch:'グリッチ',surrealism:'シュルレアリスム 超現実主義',deconstructivism:'脱構築主義 デコンストラクティビズム'
 };
-const artFonts={sans:'sans-serif',geo:'Futura, "Century Gothic", sans-serif',bold:'"Noto Sans JP", "Noto Sans CJK JP", sans-serif',serif:'serif',editorial:'serif',mincho:'serif',mono:'monospace',round:'ui-rounded, "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", sans-serif'};
+const artFonts={blackletter:'"UnifrakturMaguntia", "Hiragino Mincho ProN", "Yu Mincho", serif',sans:'sans-serif',geo:'Futura, "Century Gothic", sans-serif',bold:'"Noto Sans JP", "Noto Sans CJK JP", sans-serif',serif:'serif',editorial:'serif',mincho:'serif',mono:'monospace',round:'ui-rounded, "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", sans-serif'};
 function artSample(p,recipeIndex=0){
  const font=artFonts[p.font]||'sans-serif',reg={effects:modes,layouts:layoutPresets,typography:typographyPresets,backgrounds:backgroundRows,fonts:[[font,font]]};
- const s=ArtDirection.generate({text:'認識のかたち',time:.8},reg,p.id,{random:()=>.41,recipeIndex});
+ const [text,subtitle]=p.example||['認識のかたち',''];
+ const s=ArtDirection.generate({text,time:.8},reg,p.id,{random:()=>.41,recipeIndex});
+ if(subtitle)s.subtitle=subtitle;
  if(p.id==='swiss')s.subtitle='Forms of Perception';
  return s;
 }
 const artEntries=ArtDirection.activeProfiles.map((p,i)=>{
- const sample=artSample(p),source=[p.name,p.id,p.id.replace(/-/g,' '),artAliases[p.id]||'',p.group,p.description,...['intent','composition','type','color','surface'].map(k=>p.rule[k]),'Art Direction',...p.effects.map(id=>modes[id-1]?.[0]),...p.layouts.map(id=>layoutPresets.find(r=>r[0]===id)?.[1]),...p.backgrounds.map(id=>backgroundRows.find(r=>r.id===id)?.name)].join(' ');
+ const sample=artSample(p),source=[p.name,p.id,p.id.replace(/-/g,' '),artAliases[p.id]||'',...(p.example||[]),p.group,p.description,...['intent','composition','type','color','surface'].map(k=>p.rule[k]),'Art Direction',...p.effects.map(id=>modes[id-1]?.[0]),...p.layouts.map(id=>layoutPresets.find(r=>r[0]===id)?.[1]),...p.backgrounds.map(id=>backgroundRows.find(r=>r.id===id)?.name)].join(' ');
  const tags=tagRules.filter(([,re])=>re.test(source)).map(([tag])=>tag);
  const profileSearch=normalize(source+' '+tags.join(' '));
  const references=(artReferences[p.id]||[]).map((r,index)=>({index,search:normalize([r.title,r.credit,r.note].join(' '))}));
@@ -95,6 +102,7 @@ for(const p of ArtDirection.activeProfiles){
  for(const e of allEntries.values())if(e.category===p.name)e.search+=' '+(artAliases[p.id]||'');
 }
 const refFilter=$('refDirection');
+refFilter.append(new Option('追加した12方向','editions'));
 for(const e of artEntries)refFilter.append(new Option(e.name,e.preset));
 refFilter.onchange=()=>{state.category='';$('category').value='';saveCatalogView();render()};
 const state={category:'',query:'',sort:'category',tags:new Set(),view:'grid'};
@@ -115,7 +123,7 @@ $('showExperimentalTypography').onchange=()=>{document.querySelector('[data-axis
 // One hidden isolated renderer, actual Canvas snapshots, lazy by viewport.
 const previews=new Map(),queued=new Set();let previewFrame=null,previewReady=false,previewBusy=null,previewTimer=null;
 const targetOrigin=location.protocol==='file:'?'*':location.origin;
-function initPreviewFrame(){if(previewFrame)return;previewFrame=document.createElement('iframe');previewFrame.className='preview-frame';previewFrame.setAttribute('aria-hidden','true');previewFrame.tabIndex=-1;previewFrame.title='技法サムネイル生成';previewFrame.src='./lab.html?thumbnail=1&v='+modes.length+'studies1';document.body.append(previewFrame)}
+function initPreviewFrame(){if(previewFrame)return;previewFrame=document.createElement('iframe');previewFrame.className='preview-frame';previewFrame.setAttribute('aria-hidden','true');previewFrame.tabIndex=-1;previewFrame.title='技法サムネイル生成';previewFrame.src='./lab.html?thumbnail=1&v='+modes.length+'editions1';document.body.append(previewFrame)}
 function applyPreview(el,id){const image=previews.get(id);if(!image)return;const thumb=el.querySelector('.entry-thumb');if(!thumb||thumb.tagName==='IMG')return;const img=document.createElement('img');img.className='entry-thumb';img.alt='技法 '+id+' のプレビュー';img.src=image;thumb.replaceWith(img)}
 function pump(){if(!previewReady||previewBusy!==null)return;for(let id of queued){queued.delete(id);if(previews.has(id))continue;previewBusy=id;const entry=allEntries.get(id);previewFrame.contentWindow.postMessage({type:'typography-preview',id:entry.axis?1285:entry.id,requestId:id,text:entry.axis==='typography'?typographySample(entry.preset):entry.axis?'認識のかたち':undefined,typography:entry.axis==='typography'?entry.preset:undefined,format:entry.axis==='format'?{...formatDefault,id:entry.preset}:formatLayoutSpecs.has(entry.preset)?{...formatDefault,id:formatLayoutSpecs.get(entry.preset).id}:undefined,layout:entry.axis==='format'?'format-auto':entry.axis==='layout'?entry.preset:entry.axis==='typography'?typographySampleLayout(entry.preset):undefined,silhouette:silPreview(entry),background:entry.axis==='background'?{...backgroundDefault,id:entry.preset,strength:60}:undefined,...(catalogSample(entry)?artPreview(catalogSample(entry)):{})},targetOrigin);previewTimer=setTimeout(()=>{previewBusy=null;pump()},8000);return}}
 const observer=new IntersectionObserver(records=>{for(let rec of records){if(!rec.isIntersecting)continue;const el=rec.target,id=el.dataset.id;observer.unobserve(el);if(previews.has(id))applyPreview(el,id);else queued.add(id)}if(queued.size){initPreviewFrame();pump()}},{rootMargin:'250px'});
@@ -128,12 +136,14 @@ function card(e){let a=document.createElement('a');a.className='entry';a.href=e.
  article.append(a,styles,details);if(artReferences[e.preset]?.length)article.append(referenceDisclosure(e.preset));return article}
 function render(){const words=normalize(state.query.trim()).split(/\s+/).filter(Boolean);let list=entries.filter(e=>(!state.category||e.category===state.category)&&words.every(w=>e.search.includes(w))&&[...state.tags].every(tag=>e.tags.includes(tag)));if(state.sort==='newest')list.sort((a,b)=>(b.number??b.id)-(a.number??a.id));else if(state.sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'ja'));else if(state.sort==='category')list.sort((a,b)=>cats.indexOf(a.category)-cats.indexOf(b.category)||(a.number??a.id)-(b.number??b.id));
  const gallery=state.view==='references';
- refFilter.hidden=!gallery;
- $('results').closest('.browse').classList.toggle('has-refs',gallery);
+ refFilter.hidden=axis!=='artDirection';
+ if(refFilter.value==='editions')list=list.filter(e=>ArtDirection.byId.get(e.preset)?.collection==='editions');
+ else if(refFilter.value)list=list.filter(e=>e.preset===refFilter.value);
+ $('results').closest('.browse').classList.toggle('has-refs',axis==='artDirection');
  // A direction match includes all its works. Other terms must match the
  // same work, so a title never picks up another work's attribution.
  if(gallery){
-  list=list.filter(e=>!refFilter.value||e.preset===refFilter.value).map(e=>{
+  list=list.map(e=>{
    const terms=words.filter(w=>!e.profileSearch.includes(w));
    const indices=e.references.filter(r=>terms.every(w=>r.search.includes(w))).map(r=>r.index);
    return {...e,indices};
@@ -145,10 +155,8 @@ function saveCatalogView(){
  const u=new URL(location.href),params=new URLSearchParams();
  if(axis!=='effect'||state.category)params.set('axis',axis);
  if(state.category)params.set('category',state.category);
- if(state.view==='references'){
-  params.set('refs','images');
-  if(refFilter.value)params.set('direction',refFilter.value);
- }
+ if(state.view==='references')params.set('refs','images');
+ if(axis==='artDirection'&&refFilter.value)params.set('direction',refFilter.value);
  u.hash=params.toString();history.replaceState(null,'',u);
 }
 $('category').onchange=e=>{refFilter.value='';state.category=e.target.value;saveCatalogView();render()};
@@ -156,7 +164,6 @@ $('sort').onchange=e=>{state.sort=e.target.value;render()};
 $('clear').onclick=()=>{refFilter.value='';state.category='';state.query='';state.tags.clear();$('category').value='';$('query').value='';saveCatalogView();render()};
 for(let btn of document.querySelectorAll('[data-view]'))btn.onclick=()=>{
  state.view=btn.dataset.view;
- if(state.view!=='references')refFilter.value='';
  if(axis==='artDirection')saveCatalogView();
  render();
 };
@@ -164,7 +171,7 @@ $('backTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});$('backTop')
  else if(state.view==='references')state.view='grid';
  selectAxis(Object.hasOwn(libraries,initialAxis)?initialAxis:'effect');
  const direction=p.get('direction'),category=p.get('category');
- if(state.view==='references'&&artEntries.some(e=>e.preset===direction)){refFilter.value=direction;render()}
+ if(axis==='artDirection'&&(direction==='editions'||artEntries.some(e=>e.preset===direction))){refFilter.value=direction;render()}
  else if(cats.includes(category)){state.category=category;$('category').value=category;render()}
 }
 window.addEventListener('hashchange',restoreCatalogHash);restoreCatalogHash();

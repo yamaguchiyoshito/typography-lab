@@ -111,10 +111,10 @@ async function theater(p,href){
 async function references(p){
  await p.goto(cat+'#axis=artDirection&refs=all');
  await p.waitForSelector('.art-refs');
- assert.equal(await p.locator('.art-refs[open]').count(),10);
+ assert.equal(await p.locator('.art-refs[open]').count(),22);
  const links=await p.locator('.art-refs a').evaluateAll(els=>els.map(a=>a.href));
- assert.equal(links.length,100);
- assert.equal(new Set(links).size,100);
+ assert.equal(links.length,136);
+ assert.equal(new Set(links).size,136);
  assert(links.every(href=>new URL(href).protocol==='https:'));
  await p.setViewportSize(mobile);
  await fits(p);
@@ -125,8 +125,8 @@ async function references(p){
  await fits(p);
  await p.click('#clear');
  await p.click('#showReferences');
- assert.equal(await p.locator('.ref-direction').count(),10);
- assert.equal(await p.locator('.ref-image').count(),100);
+ assert.equal(await p.locator('.ref-direction').count(),22);
+ assert.equal(await p.locator('.ref-image').count(),136);
  assert.equal(new URLSearchParams(new URL(p.url()).hash.slice(1)).get('refs'),'images');
  await p.reload();
  await p.waitForSelector('.ref-direction');
@@ -134,11 +134,11 @@ async function references(p){
   await Promise.all(items.map(img=>{img.loading='eager';return img.decode()}));
   return items.map(img=>[img.src,img.naturalWidth,img.naturalHeight,img.closest('a').href,getComputedStyle(img).objectFit]);
  });
- assert.equal(new Set(images.map(i=>i[0])).size,100);
+ assert.equal(new Set(images.map(i=>i[0])).size,136);
  assert(images.every(([src,w,h,href,fit])=>src.includes('/assets/references/')&&w>0&&h>0&&Math.max(w,h)<=360&&links.includes(href)&&fit==='contain'));
  await fits(p);
- assert.equal(await p.locator('#resultCount').innerText(),'10方向・100点');
- assert.deepEqual(await p.locator('.ref-direction').evaluateAll(els=>els.map(e=>e.querySelectorAll('.ref-image').length)),Array(10).fill(10));
+ assert.equal(await p.locator('#resultCount').innerText(),'22方向・136点');
+ assert.deepEqual(await p.locator('.ref-direction').evaluateAll(els=>els.map(e=>e.querySelectorAll('.ref-image').length)),[...Array(10).fill(10),...Array(12).fill(3)]);
  await p.fill('#query','Riley');
  await p.waitForFunction(()=>document.querySelectorAll('.ref-image').length===3);
  await p.fill('#query','Riley Cataract');
@@ -156,11 +156,11 @@ async function references(p){
  await fits(p);
  await p.click('#clear');
  await p.selectOption('#category','構成・秩序');
- assert.equal(await p.locator('.ref-image').count(),20);
+ assert.equal(await p.locator('.ref-image').count(),32);
  await p.setViewportSize(desktop);
  await fits(p);
  await p.click('[data-view=grid]');
- assert.equal(await p.locator('.art-card').count(),2);
+ assert.deepEqual(await p.locator('.art-card .entry strong').allTextContents(),['Swiss Modernism','Bauhaus','Wayfinding','Art Deco','De Stijl','Constructivism']);
  await p.click('[data-axis=effect]');
  assert(await p.locator('#showReferences').isHidden());
 }

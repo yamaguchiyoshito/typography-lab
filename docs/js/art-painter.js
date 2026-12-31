@@ -1,3 +1,11 @@
+// The same local face is available to Canvas, the thumbnail frame and exports.
+// Resolve even on unsupported systems so the fallback font can take over.
+const artFontReady=(()=>{
+ if(typeof FontFace==='undefined'||!document.fonts)return Promise.resolve();
+ const face=new FontFace('UnifrakturMaguntia','url("./assets/fonts/UnifrakturMaguntia.ttf")');
+ document.fonts.add(face);
+ return face.load().catch(()=>null);
+})();
 // Measure actual ink at a stable reference size. Every poster uses the export
 // context's existing pixel ratio, including when it draws through a mask.
 const artBreaks=new Map();
@@ -51,7 +59,20 @@ function artStudyNative(){
 function drawArtStudy({direction,index},a,b){
  const d=artPainterData(direction,index,a,b);
  if(!artStudyNative()){d.h=H;d.u=Math.min(W,H);d.sub=''}
- const painters={bauhaus:paintBauhaus,'op-art':paintOp,'japanese-minimalism':paintJapanese,'riso-print':paintRiso,brutalism:paintBrutalism,cinematic:paintCinematic,organic:paintOrganic,glitch:paintGlitch};
+ const painters={bauhaus:paintBauhaus,'op-art':paintOp,'japanese-minimalism':paintJapanese,'riso-print':paintRiso,brutalism:paintBrutalism,cinematic:paintCinematic,organic:paintOrganic,glitch:paintGlitch,
+  'wayfinding':paintWayfinding,
+  'concrete-poetry':paintPoetry,
+  'art-deco':paintDeco,
+  'edo-lettering':paintEdo,
+  'blackletter':paintBlackletter,
+  'dada':paintDada,
+  'de-stijl':paintDeStijl,
+  'new-wave':paintNewWave,
+  'letterpress':paintLetterpress,
+  'constructivism':paintConstructivism,
+  'futurism':paintFuturism,
+  'psychedelic':paintPsychedelic
+ };
  ctx.save();
  try{
   ctx.fillStyle=d.bg;ctx.fillRect(0,0,d.w,d.h);

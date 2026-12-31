@@ -36,7 +36,14 @@ const artStudyGroups=[
   ['欠けた画素','一か所の字画が矩形の粒にほどけ、離れた位置に残る。'],
   ['信号の残像','一部分だけ色を分離し、遅れて届く残像を作る。']]]
 ];
-const artStudies=artStudyGroups.flatMap(([direction,category,p1,p2,styles])=>
- styles.map(([name,description],index)=>({direction,category,index,name,description,p1,p2})));
+const artStudies=[];
 const isArtStudy=id=>id>=artStudyFirst&&id<artStudyFirst+artStudies.length;
-registerTechniques(artStudies.map((r,i)=>[artStudyFirst+i,r.name,r.category,r.description,r.p1,r.p2,'Art Direction · '+r.category+'。'+r.description]),(a,b)=>drawArtStudy(artStudies[mode-artStudyFirst],a,b));
+function registerArtStudies(firstId,groups){
+ if(firstId!==artStudyFirst+artStudies.length)throw Error('Unexpected Art Direction ID '+firstId);
+ const additions=groups.flatMap(([direction,category,p1,p2,styles])=>
+  styles.map(([name,description],index)=>({direction,category,index,name,description,p1,p2})));
+ artStudies.push(...additions);
+ registerTechniques(additions.map((r,i)=>[firstId+i,r.name,r.category,r.description,r.p1,r.p2,'Art Direction · '+r.category+'。'+r.description]),
+  (a,b)=>drawArtStudy(artStudies[mode-artStudyFirst],a,b));
+}
+registerArtStudies(artStudyFirst,artStudyGroups);

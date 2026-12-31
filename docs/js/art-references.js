@@ -120,6 +120,66 @@ const artReferences={
   {"title":"Interpretations of Reality · 2010","credit":"Antonio Roberts","note":"黒い帯の切れ目から緑がのぞく。紙面を横切る線の太さと、途切れる位置を追う。","url":"https://hellocatfood.com/projects/interpretations-of-reality/"},
   {"title":"Se7en · 1995","credit":"Kyle Cooper / Art of the Title","note":"文字の上下に擦れた残像が重なる。中央の 7 が V の位置で読める理由を考える。","url":"https://www.artofthetitle.com/title/se7en/"},
   {"title":"The Peripheral · 2022","credit":"Antibody / Art of the Title","note":"THE と PERIPHERAL が H で交差する。横一列の中で反転した二つ目の R を探す。","url":"https://www.artofthetitle.com/title/the-peripheral/"}
+ ],
+ 'wayfinding':[
+  {"title":"JR新宿駅サイン計画 · 1989","credit":"GKグラフィックス・GK設計","url":"https://www.gk-design.co.jp/sekkei/jr-east-sign.html","note":"案内の種類が変わるとき、情報の色分けと表示位置に何が共通するかを追う。"},
+  {"title":"New York City Subway Street-Level Signage · 1979年版","credit":"Massimo Vignelli・Bob Noorda / MoMA","url":"https://www.moma.org/collection/works/89620","note":"黒い地に白い駅名を二行で組み、その下に路線を示す色付きの丸をまとめる。"},
+  {"title":"Toronto Pearson Airport · Terminal 1","credit":"Michael Gericke / Pentagram","url":"https://www.pentagram.com/work/toronto-pearson-airport","note":"柱の高い位置に置く大きな識別文字と、低い位置に集める運航情報の差を見る。"}
+ ],
+ 'concrete-poetry':[
+  {"title":"alleinsein","credit":"Eugen Gomringer / Museum Modern Art Hünfeld","url":"https://www.museum-modern.art/en/eugen-gomringer-en/","note":"上下の行は同じ綴り。間の三行では空白で語が分かれ、異なる読み方が生まれる。"},
+  {"title":"Acrobats · 1964","credit":"Ian Hamilton Finlay / Getty Research Institute","url":"https://www.getty.edu/research/exhibitions_events/exhibitions/concrete_poetry/","note":"展示作品の Acrobats では、左右へ交互に跳ぶ文字を目でつなぐと一語になる。"},
+  {"title":"Forsythia · 1966","credit":"Mary Ellen Solt / Indiana University Libraries","url":"https://blogs.libraries.indiana.edu/lilly/2023/03/23/selections-from-flora-fauna-mary-ellen-solts-forsythia-in-flowers-in-concrete/","note":"根元の一語が上へ枝分かれする。円形や渦巻きの草稿と比べ、形を決めた文字の流れを追う。"}
+ ],
+ 'art-deco':[
+  {"title":"Étoile du Nord · 1927","credit":"A. M. Cassandre / MoMA","url":"https://www.moma.org/collection/works/5807","note":"下段の白い題字から星の下へ収束する線路をたどり、四辺を囲む細い文字と比べる。"},
+  {"title":"Nord Express · 1927","credit":"A. M. Cassandre / MoMA","url":"https://www.moma.org/collection/works/105963","note":"上段の太い題字が、機関車と架線の斜線に沿って赤と紙色に切り替わる位置を見る。"},
+  {"title":"Tabarin · 1928","credit":"Paul Colin / MoMA","url":"https://www.moma.org/collection/works/4995","note":"踊り手の足元で赤い文字が一字ずつ傾く。下の小さな水平の文字列とリズムを比べる。"}
+ ],
+ 'edo-lettering':[
+  {"title":"浅草歌舞伎の看板","credit":"伏木寿亭 / 歌舞伎美人","url":"https://www.kabuki-bito.jp/special/more/lixil-shokunin/post-shokunin-20/3/","note":"演目の太い縦列と細い開演時刻の列を並べ、文字数が違っても看板の高さを揃える。"},
+  {"title":"人形町・末廣のビラ · 1966・1970","credit":"橘右近 / 日本芸術文化振興会","url":"https://www2.ntj.jac.go.jp/dglib/contents/learn/edc20/syoutai/hairu/index2.html","note":"上下の段に並ぶ出演者名。文字の右肩が上がり、隣の名前との白が細く残る。"},
+  {"title":"木版千社札","credit":"橘右之吉 / UNOS","url":"https://unos.co.jp/%E6%9C%A8%E7%89%88%E5%8D%83%E7%A4%BE%E6%9C%AD/","note":"太細二本の枠の中で、同じ名を墨文字と白抜きにしたときの線の太さを比べる。"}
+ ],
+ 'blackletter':[
+  {"title":"Biblia latina · 1455","credit":"Johann Gutenberg / 米国議会図書館","url":"https://www.loc.gov/exhibits/bibles/interactives/gutenberg/text.html","note":"密に並ぶ本文の縦画と、赤を加えた箇所の視線の止まり方を比べる。"},
+  {"title":"Gothique Composée · 1835","credit":"Jean Midolle / Letterform Archive","url":"https://letterformarchive.org/news/jean-midolle/","note":"建築装飾で組んだ大文字の白黒版と彩色版を比較し、字の骨格がどこに残るかを探す。"},
+  {"title":"Kinzig · 2020","credit":"Jeremy Tribby / Type West","url":"https://typewest.letterformarchive.org/2020/typeface/kinzig/","note":"極端に幅の狭い欧字を並べ、太い縦画と斜めに切った筆端を一続きの模様として読む。"}
+ ],
+ 'dada':[
+  {"title":"Kleine Dada Soirée · 1922","credit":"Theo van Doesburg, Kurt Schwitters / MoMA","url":"https://www.moma.org/collection/works/5533","note":"斜めに走る赤い大文字を、向きの違う黒い活字が何度も横切る。"},
+  {"title":"Salon Dada 展ポスター · 1921","credit":"Tristan Tzara / MoMA","url":"https://www.moma.org/collection/works/280315","note":"上半分の小さな囲みと、下半分で一字ごとに傾きが変わる展覧会名を見比べる。"},
+  {"title":"DADA soulève tout · 1921","credit":"Tristan Tzara / MoMA","url":"https://www.moma.org/collection/works/184054","note":"整列した本文の左で、短い肯定と否定が交互に跳ねる。"}
+ ],
+ 'de-stijl':[
+  {"title":"De Stijl · 1917","credit":"Vilmos Huszár / MoMA","url":"https://www.moma.org/collection/works/7893","note":"上の誌名と下の図形に同じ太さの水平・垂直の短い線を探す。"},
+  {"title":"De Stijl NB 73/74 · 1926","credit":"Theo van Doesburg / MoMA","url":"https://www.moma.org/collection/works/7899","note":"赤い大文字と黒い誌名が交差する。左下の号数と右の縦組みが囲う空白に注目。"},
+  {"title":"De Stijl NB 封筒 · 1926","credit":"Theo van Doesburg / MoMA","url":"https://www.moma.org/collection/works/203228","note":"縦向きの誌名を左に寄せ、右側に宛名のための広い余白を残す。"}
+ ],
+ 'new-wave':[
+  {"title":"The Modern Poster · 1988","credit":"April Greiman / MoMA","url":"https://www.moma.org/collection/works/4981","note":"右下に三行で組んだ題名と、赤い網点の上で一字ずつ螺旋を描く同じ言葉を見比べる。"},
+  {"title":"Das Schweizer Plakat · 1984","credit":"Wolfgang Weingart / MoMA","url":"https://www.moma.org/collection/works/7085","note":"粗い網点の風景に重ねた下端の黒い題字と、隙間に差し込まれた小さな日付を追う。"},
+  {"title":"Snow White + the Seven Pixels · 1986","credit":"April Greiman / MoMA","url":"https://www.moma.org/collection/works/7177","note":"画素の角が残る題字と黄色い縞が交差する上部から、左下で向きの変わる細い文字へ視線を移す。"}
+ ],
+ 'letterpress':[
+  {"title":"Type Specimen: Aldine","credit":"Hamilton Wood Type & Printing Museum","url":"https://woodtype.org/products/hamilton-specimen-aldine","note":"太いセリフの付いた大文字を五字ずつ組む。段ごとの黒い量と、揃わずに残る行末を見る。"},
+  {"title":"Diamond Wooden Type Works 見本帳 · 1975年頃","credit":"Diamond Wooden Type Works / Letterform Archive","url":"https://letterformarchive.org/news/diamond-wooden-type-works/","note":"Pakeezah No. 3 の複数サイズを見比べ、同じ書体で一行の密度が変わる様子を読む。"},
+  {"title":"Power of the Press","credit":"Hatch Show Print","url":"https://shop.hatchshowprint.com/products/hatch-show-print-power-of-the-press-poster-14960","note":"長い単語を大きく、短い語を小さく置き、段を追うごとに題字を右へ送る。"}
+ ],
+ 'constructivism':[
+  {"title":"Let’s Fulfill the Plan of Great Works · 1930","credit":"Gustav Klutsis / MoMA","url":"https://www.moma.org/collection/works/6487","note":"右下の小さな手から左上の大きな手を追い、腕の両側で白い見出しが同じ角度に傾く様子を見る。"},
+  {"title":"Rechevik. Stikhi (Orator. Verse) · 1929","credit":"Aleksandr Rodchenko / MoMA","url":"https://www.moma.org/collection/works/16455","note":"交差する黒い斜線が右の菱形に集まり、赤い題字が右へ行くほど小さくなる。"},
+  {"title":"USSR Russische Ausstellung · 1929","credit":"El Lissitzky / MoMA","url":"https://www.moma.org/collection/works/6758","note":"額と建物に重ねた赤い文字を追い、左端の赤い縦帯で読みの方向が変わる位置を見る。"}
+ ],
+ 'futurism':[
+  {"title":"Zang Tumb Tumb · 1914","credit":"Filippo Tommaso Marinetti / MoMA","url":"https://www.moma.org/collection/works/31450","note":"大きな題字の下で同じ音が右下へ小さくなり、距離と音量が結びつく。"},
+  {"title":"Les mots en liberté futuristes · 1919","credit":"Filippo Tommaso Marinetti / MoMA","url":"https://www.moma.org/collection/works/105575","note":"傾いた黒い三行に、縦方向の赤い活字が差し込む。視線が曲がる位置を追う。"},
+  {"title":"Vive la France · 1914–15","credit":"Filippo Tommaso Marinetti / MoMA","url":"https://www.moma.org/collection/works/36625","note":"曲線に沿って連なる小さな文字と、急に現れる大きな文字の速度差を読む。"}
+ ],
+ 'psychedelic':[
+  {"title":"Eric Burdon and the Animals, Mother Earth, Hour Glass · 1967","credit":"Bonnie MacLean / MoMA","url":"https://www.moma.org/collection/works/8790","note":"頭飾りの波打つ赤い帯を境に、上下の文字が隙間を埋めるように伸び縮みする。"},
+  {"title":"Quicksilver Messenger Service, Mount Rushmore, Big Brother and the Holding Company, Blue Cheer · 1967","credit":"Victor Moscoso / MoMA","url":"https://www.moma.org/collection/works/5418","note":"上下の文字列から伸びる細い線が、青と緑の境で二つの渦へ巻き込まれる。"},
+  {"title":"The Sound · 1966","credit":"Wes Wilson / MoMA","url":"https://www.moma.org/collection/works/8896","note":"人物の腕に沿った上部の弧と、腰のくびれに合わせて左右に広がる文字の幅を比べる。"}
  ]
 };
 

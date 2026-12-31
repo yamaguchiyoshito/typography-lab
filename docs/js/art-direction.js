@@ -9,7 +9,19 @@ const artStudyColors={
  brutalism:[['#181916','#d7d2c6','#b0260e','#312e29'],['#171816','#e5ef39','#111111','#464932'],['#f1efe6','#1c1c1b','#d7ed53','#fcfbf4']],
  cinematic:[['#f8e6be','#160d13','#e94825','#f58c46'],['#e4f2ef','#071320','#50acba','#aac8e1'],['#f5e7de','#160a0e','#a31836','#fb683c']],
  organic:[['#143c30','#eeeed4','#4d7950','#bc6031'],['#ffefbf','#102c26','#61bf89','#e79b60'],['#2c2362','#f5dfcc','#9361a4','#c24234']],
- glitch:[['#f6f4e8','#12111b','#24e6dc','#fa4371'],['#d7f9b1','#121814','#83ec73','#f7b9df'],['#dfe7fb','#14102f','#61bfff','#ff568d']]
+ glitch:[['#f6f4e8','#12111b','#24e6dc','#fa4371'],['#d7f9b1','#121814','#83ec73','#f7b9df'],['#dfe7fb','#14102f','#61bfff','#ff568d']],
+ "wayfinding":[["#f8faf9","#12171d","#ffd52d","#131713"],["#132332","#f5f4eb","#1264ab","#ffffff"],["#ffffff","#073c77","#e3f55c","#142433"]],
+ "concrete-poetry":[["#162019","#fbf9f0","#a03923","#575b50"],["#0e2748","#e6ecf0","#1e4fa0","#4c6577"],["#242218","#f3cb52","#812c16","#524622"]],
+ "art-deco":[["#f9ebc9","#102d40","#e4b268","#386984"],["#f9e6bc","#3c232a","#d69864","#924345"],["#fff1c5","#14332e","#e6bb72","#367966"]],
+ "edo-lettering":[["#211711","#fff4cf","#b5311f","#edb637"],["#191b16","#f9f2de","#1b574c","#eda231"],["#fff0cf","#271c1b","#c83b23","#ebc05a"]],
+ "blackletter":[["#181511","#f7f0dc","#b12521","#896226"],["#f1eace","#161816","#f3654d","#c3a362"],["#161932","#f2eedf","#2857a4","#b13529"]],
+ "dada":[["#211e19","#f1e6cc","#c4311c","#433d32"],["#1e201c","#f3c453","#a12516","#3e382a"],["#151827","#f0eddb","#2641aa","#35354b"]],
+ "de-stijl":[["#161713","#f4f0df","#d53621","#163e87"],["#111619","#efece2","#1744a4","#d22f1b"],["#121311","#faf6e8","#edb711","#243c73"]],
+ "new-wave":[["#1c1934","#f5edd8","#f04b41","#4d79e2"],["#e6f9fa","#151638","#fa553e","#94ddaf"],["#1b1a1e","#ecebe5","#f8c92f","#315ebe"]],
+ "letterpress":[["#211c16","#f3e5bf","#b62f1c","#845730"],["#152c41","#f6e9cb","#e44520","#85453c"],["#e9dcba","#212624","#ff6946","#e6b551"]],
+ "constructivism":[["#19191a","#f4e4c6","#d43221","#a78e66"],["#f7edcd","#ad251a","#15171b","#e99a56"],["#f6eacf","#202222","#df4123","#a8a797"]],
+ "futurism":[["#1b1b18","#eba834","#972711","#45352a"],["#221e19","#f4ebd4","#c23119","#675143"],["#ede4c8","#142137","#f17449","#c1b79f"]],
+ "psychedelic":[["#ffdb65","#42155e","#f46278","#e879c9"],["#f9cddd","#192974","#fb6743","#72e2d4"],["#251440","#f7ac4f","#ba214e","#6e2a7d"]]
 };
 // Art directions are curated generators, not new technique IDs. Stable IDs and
 // independent candidate pools allow more profiles to be added without renderer changes.
@@ -155,6 +167,136 @@ const ArtDirection=(()=>{
    avoid:'全面の点滅、全行を覆うノイズ、常時三重に見える字。'
  }
  };
+ // Keep the old profile IDs for saved links. The five returning directions
+ // only acquire their new recipes when generating a new composition.
+ const editions=[
+  {
+   id:"wayfinding",name:"Wayfinding",group:groups[0],example:["北口 →","North Exit"],
+   ...study(1345,"sans",["700","900"],[[25,65],[32,68]]),
+   intent:"遠くから行き先と方向を読み、近づくと補足を読めるようにする。",
+   composition:"《JR新宿駅サイン計画》の案内欄を手がかりに、横長の標識、駅入口の標札、縦の誘導柱を組む。",
+   type:"主題は太いゴシックでまとめ、副題の先頭を主題と揃える。",
+   color:"文字と地の明暗を分け、方向を知らせる欄にだけ色を差す。",
+   surface:"矢印の線と地の境をくっきり保ち、反射や影を加えない。",
+   avoid:"入力にない駅名・番号・矢印の補完、飾りの路線記号。"
+  },
+  {
+   id:"concrete-poetry",name:"Concrete Poetry",group:groups[2],example:["ここではきものをぬぐ",""],
+   ...study(1348,"mono",["700"],[[26,58],[35,72]]),
+   intent:"同じ文字列に空白を開け、区切り方から別の読みを引き出す。",
+   composition:"《alleinsein》の動く空白、《Acrobats》の飛び石、《Forsythia》の枝分かれから三つの読み筋を作る。",
+   type:"等幅を軸に一字ずつの位置を決める。副題は反復の外に一度だけ置く。",
+   color:"紙白に墨、薄青に紺、黄に焦茶を置く。区切りの一字だけに色を引く。",
+   surface:"文字が置かれていない部分にも、行をまたいで追える輪郭を残す。",
+   avoid:"文字の外に描く図形、読み順を失う散布、意味のない記号の挿入。"
+  },
+  {
+   id:"art-deco",name:"Art Deco",group:groups[0],example:["NIGHT EXPRESS","夜行便"],
+   ...study(1351,"geo",["700","900"],[[26,73],[36,80]]),
+   intent:"手前の題字と遠くの一点を結び、画面の奥行きを作る。",
+   composition:"《Étoile du Nord》の線路が集まる一点を起点に、正面の遠近、片側からの斜光、扇状の広がりを描く。",
+   type:"幾何学的なサンセリフ。太い見出しの字間を測り、副題は細く外縁に配する。",
+   color:"深い紺・葡萄色・緑を地に、明るい象牙色と黄銅色を置く。",
+   surface:"一点に集まる明暗の面と、細く先細りする線で距離を示す。",
+   avoid:"金属の縁取り、題字から離れた飾り罫、均一な放射線。"
+  },
+  {
+   id:"edo-lettering",name:"Edo Lettering",group:groups[3],example:["花見小路","春の寄席"],
+   ...study(1354,"mincho",["900"],[[52,84],[32,72]]),
+   intent:"縦札いっぱいに名前を組み、隣り合う字の間に細い白を残す。",
+   composition:"《浅草歌舞伎の看板》の列の高さ、《人形町・末廣のビラ》の右肩上がり、《木版千社札》の白抜きを使い分ける。",
+   type:"見出しの筆画を太らせ、脇の細い列に副題を通す。",
+   color:"墨と紙の二色を軸に、朱や深緑は札の一部に絞る。",
+   surface:"内へ丸めた字面と右肩を持ち上げた字面を別々に組む。",
+   avoid:"架空の屋号や落款、入力した名前の無意味な反復。"
+  },
+  {
+   id:"blackletter",name:"Blackletter",group:groups[3],example:["Midnight","夜半"],
+   ...study(1357,"blackletter",["700","900"],[[32,74],[18,60]]),
+   intent:"太い縦画とその間の細い白を、単語の端までリズムよく連ねる。",
+   composition:"《Biblia latina》の彩色頭文字、《Gothique Composée》の装飾頭字、《Kinzig》の狭い字幅を三つの組みに分ける。",
+   type:"頭字と後続の文字に寸法差をつけ、和文の副題は下端に小さく組む。",
+   color:"墨と生成りを基本に、朱または青を頭字や細い罫に置く。",
+   surface:"縦画の太さを保ちながら横幅を詰め、筆端の折れを揃える。",
+   avoid:"意味のない紋章、読めないほど重なった縦画、和文の欧字への置換。"
+  },
+  {
+   id:"dada",name:"Dada",group:groups[5],example:["声を出す 声を消す","YES NO"],
+   ...study(1360,"bold",["900"],[[35,78],[28,65]]),
+   intent:"声の違う活字を衝突させ、主題を読む順番に揺さぶりをかける。",
+   composition:"《Kleine Dada Soirée》の斜めの大文字と黒い活字の交差を、語の衝突、切り抜き、欄外の応答に展開。",
+   type:"太い見出しと細いセリフ体を語のまとまりで切り替え、全文を一度は通して読めるようにする。",
+   color:"紙色に黒を置き、声の大きな語だけ朱か群青で刷る。",
+   surface:"見出し、切り抜きの縁、余白の短い活字が異なる角度で接する。",
+   avoid:"無作為な一字ごとの散乱、画素の欠け、入力にない記号の追加。"
+  },
+  {
+   id:"de-stijl",name:"De Stijl",group:groups[0],example:["水平と垂直","HORIZONTAL VERTICAL"],
+   ...study(1363,"bold",["900"],[[31,71],[29,64]]),
+   intent:"文字の縦画と横画を、紙面を分割する線の一部にする。",
+   composition:"《De Stijl》の誌名と図形に共通する線幅、《NB 73/74》の交差を手がかりに、字画、直交する語、紙端を分割する。",
+   type:"太い活字に縦横の切れ目を通す。漢字は細い画が残る幅で切る。",
+   color:"温かい白に墨を置き、一つの区画にだけ赤、青、黄のいずれかを差す。",
+   surface:"水平線と垂直線の太さを揃え、紙端へつながる大きな余白を取る。",
+   avoid:"斜線、曲線の飾り、無関係な色面の散布、細い画を消す分割。"
+  },
+  {
+   id:"new-wave",name:"New Wave Typography",group:groups[1],example:["別の読み方","SECOND READING"],
+   ...study(1366,"sans",["700","900"],[[27,70],[30,76]]),
+   intent:"同じ言葉を異なる角度と密度で二度読ませる。",
+   composition:"《The Modern Poster》にある二つの題名を手掛かりに、回転する活字、網点の斜面、粗い画素と精細な文字を対置する。",
+   type:"水平な主題は太く、もう一つの主題は字間を広げて傾ける。副題は二つの読み筋の隙間に置く。",
+   color:"紙色に赤と青、紺に朱と薄緑、灰白に黄と青を重ねる。",
+   surface:"網点の粗さと画素の大きさを変え、活字の置かれた層を読み分ける。",
+   avoid:"意味のない記号、両方の題名を覆うノイズ、文字列の欠落。"
+  },
+  {
+   id:"letterpress",name:"Letterpress",group:groups[3],example:["PRINT THE PRINT","一枚ずつ刷る"],
+   ...study(1369,"serif",["900"],[[42,78],[22,66]]),
+   intent:"段ごとの字幅の違いと、同じ活字に繰り返し現れる欠けを見せる。",
+   composition:"《Type Specimen: Aldine》の太い段組、《Diamond Wooden Type Works 見本帳》の大小、《Power of the Press》の段送りを使い分ける。",
+   type:"語ごとに活字の縦横比を変え、副題は版の下端に小さく置く。",
+   color:"紙と墨の二色を基本に、強調する一段に別色を刷る。",
+   surface:"字形ごとに固定した欠けをインクの内側だけに残す。",
+   avoid:"紙全体の汚し、時間でちらつく傷、単語の途中での改行。"
+  },
+  {
+   id:"constructivism",name:"Constructivism",group:groups[0],example:["声を届ける","遠くまで"],
+   ...study(1372,"bold",["900"],[[34,79],[30,78]]),
+   intent:"一字から広がる見出しで、声の届く方向を示す。",
+   composition:"《Rechevik. Stikhi》の斜線と題字の尺度に着目。拡声器のように開く面、交差する二つの軸、縦帯から立ち上がる見出しを使い分ける。",
+   type:"極太のゴシック。起点に置く一字と、斜線に沿って大きさの変わる文字を組む。",
+   color:"紙色・墨・朱の三色。人の目を引く朱を、声が広がる面か一字に集中させる。",
+   surface:"切り出した平面と斜線。副題は外縁で向きを変える。",
+   avoid:"字ごとにばらばらの傾き、影、無関係な記号。"
+  },
+  {
+   id:"futurism",name:"Futurism",group:groups[4],example:["ドン ドン ドン","遠雷"],
+   ...study(1375,"bold",["900"],[[34,69],[33,70]]),
+   intent:"発音の反復から、遠ざかる音の距離と速度を描く。",
+   composition:"《Zang Tumb Tumb》の小さくなる音と《Vive la France》の曲がる文字列を、斜めの反響、扇形の放射、弧を描く軌道に展開。",
+   type:"太い活字を起点に置き、字間を広げながら反復ごとに字幅と高さを絞る。",
+   color:"黄土や紙白に黒と赤錆、濃紺に生成りと橙を合わせる。",
+   surface:"紙面の起点に副題を残し、文字の進行先へ空白を広げる。",
+   avoid:"進行方向の混在、飾りの速度線、画面全体の揺れ。"
+  },
+  {
+   id:"psychedelic",name:"Psychedelic",group:groups[1],example:["波のうえ 波のした","TIDAL FORMS"],
+   ...study(1378,"round",["900"],[[32,77],[15,59]]),
+   intent:"上下の行の輪郭を噛み合わせ、言葉を一枚の模様にする。",
+   composition:"《Eric Burdon and the Animals》の頭飾りに沿う文字から、上下に波を分け合う行、渦のふくらみ、中央のくびれを展開する。",
+   type:"丸みのある太字。隣の行が伸びた部分で一方を縮め、字の内側に空間を残す。",
+   color:"紫と黄、青と桃、橙と濃紫。文字と地の明度差を保ち、境界に別の色を通す。",
+   surface:"輪郭が続く曲面に文字を刷り、副題を波の外へ出す。",
+   avoid:"一字ずつの不規則な回転、読めないほどの圧縮、激しい明滅。"
+  }
+ ];
+ for(const {id,name,group,example,...rule} of editions){
+  let profile=profiles.find(p=>p.id===id);
+  if(!profile){profile={id};profiles.push(profile)}
+  Object.assign(profile,{name,group,example,collection:'editions',params:rule.params[0]});
+  curation[id]=rule;
+ }
  for(const p of profiles){const rule=curation[p.id];if(!rule)continue;
    p.rule=rule;p.description=rule.intent;
    if(artStudyColors[p.id]){
@@ -165,7 +307,7 @@ const ArtDirection=(()=>{
  // Curated order balances restrained, expressive, print and digital choices.
  const activeProfiles=Object.keys(curation).map(id=>profiles.find(p=>p.id===id));
  const byId=new Map(profiles.map(p=>[p.id,p]));
- const fonts={sans:/ゴシック|Helvetica|Arial|Avenir|Futura|sans-serif/i,geo:/Futura|Avenir|Gill Sans|ゴシック|sans-serif/i,bold:/Impact|Arial Black|極太|ゴシック|sans-serif/i,serif:/明朝|Baskerville|Garamond|Georgia|Times|serif/i,editorial:/明朝|Garamond|Baskerville|Helvetica|serif|sans-serif/i,mincho:/明朝|教科書|serif/i,mono:/等幅|Mono|Courier|Menlo/i,round:/丸|Rounded|Avenir|sans-serif/i};
+ const fonts={blackletter:/UnifrakturMaguntia/i,sans:/ゴシック|Helvetica|Arial|Avenir|Futura|sans-serif/i,geo:/Futura|Avenir|Gill Sans|ゴシック|sans-serif/i,bold:/Impact|Arial Black|極太|ゴシック|sans-serif/i,serif:/明朝|Baskerville|Garamond|Georgia|Times|serif/i,editorial:/明朝|Garamond|Baskerville|Helvetica|serif|sans-serif/i,mincho:/明朝|教科書|serif/i,mono:/等幅|Mono|Courier|Menlo/i,round:/丸|Rounded|Avenir|sans-serif/i};
  const allAxes=['tech','font','typography','layout','palette','background','params'];
  const validMode=v=>v==='random'||byId.has(v)?v:'free';
  const lum=hex=>{const a=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return a[0]*.2126+a[1]*.7152+a[2]*.0722};
@@ -196,7 +338,10 @@ const ArtDirection=(()=>{
 
    if(axes.has('tech')){const pool=p.effects.filter(i=>i>0&&i<=reg.effects.length);s.tech=recipe?recipe[0]:axes.size===1?draw(pool,s.tech):pool[Math.floor(rand()*pool.length)]??s.tech;}
    if(axes.has('font')){
-     const pool=options.fonts||reg.fonts.map(r=>r[0]),matches=pool.filter(f=>{const label=reg.fonts.find(r=>r[0]===f)?.[1]||f;return fonts[p.font].test(label.replace(/sans-serif/ig,p.font==='serif'||p.font==='mincho'?'sans':'sans-serif'))||((p.font==='serif'||p.font==='mincho')&&/(^|,\s*)serif$/.test(f))});
+     const allowed=options.fonts||reg.fonts.map(r=>r[0]);
+     const normal=allowed.filter(f=>!f.includes('UnifrakturMaguntia'));
+     const pool=p.font==='blackletter'||!normal.length?allowed:normal;
+     const matches=pool.filter(f=>{const label=reg.fonts.find(r=>r[0]===f)?.[1]||f;if(p.font==='blackletter')return fonts.blackletter.test(f);return fonts[p.font].test(label.replace(/sans-serif/ig,p.font==='serif'||p.font==='mincho'?'sans':'sans-serif'))||((p.font==='serif'||p.font==='mincho')&&/(^|,\s*)serif$/.test(f))});
      // Match the first family, not the sans-serif fallback of display faces.
      // Preserve explicitly selected local families, including mixed Theater pools.
      let strong=[];

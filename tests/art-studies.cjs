@@ -11,7 +11,28 @@ async function fromCatalog(page){
  const links=await page.locator('.art-card').evaluateAll(cards=>cards.map(card=>({
   category:card.querySelector('.entry strong').textContent,href:card.querySelector('.art-compositions').href
  })));
- assert.equal(links.length,10);
+ assert.equal(links.length,22);
+ await page.selectOption('#refDirection','editions');
+ assert.equal(await page.locator('.art-card').count(),12);
+ const added=await page.locator('.art-card .entry').evaluateAll(els=>els.map(el=>el.href));
+ for(const [i,href] of added.entries()){
+  const url=new URL(href),params=new URLSearchParams(url.hash.slice(1));
+  assert.equal(+url.searchParams.get('tech'),1345+3*i);
+  assert(params.get('text')&&params.get('artMode')===params.get('artDirection'));
+  if(params.get('artMode')==='blackletter')assert.match(params.get('font'),/UnifrakturMaguntia/);
+ }
+ await page.click('#showReferences');
+ assert.equal(await page.locator('.ref-image').count(),36);
+ await page.reload();
+ await page.waitForSelector('.ref-direction');
+ assert.equal(await page.locator('#resultCount').innerText(),'12方向・36点');
+ assert.equal(await page.locator('#refDirection').inputValue(),'editions');
+ await page.click('[data-view=grid]');
+ assert.equal(await page.locator('.art-card').count(),12);
+ await page.fill('#query','ここではきものをぬぐ');
+ await page.waitForFunction(()=>document.querySelectorAll('.art-card').length===1);
+ assert.equal(await page.locator('.art-card .entry strong').innerText(),'Concrete Poetry');
+ await page.click('#clear');
  for(const {category,href} of links){
   const url=new URL(href),params=new URLSearchParams(url.hash.slice(1));
   assert(url.pathname.endsWith('/catalog.html'));
@@ -79,9 +100,9 @@ async function renderStudies(p){
   return {ids,groups,issues,unique:images.size};
  });
  assert.deepEqual(proof.issues,[]);
- assert.deepEqual(proof.ids.sort((a,b)=>a-b),Array.from({length:34},(_,i)=>1311+i));
- assert.equal(proof.groups.length,8);
- assert.equal(proof.unique,25);
+ assert.deepEqual(proof.ids.sort((a,b)=>a-b),Array.from({length:70},(_,i)=>1311+i));
+ assert.equal(proof.groups.length,20);
+ assert.equal(proof.unique,61);
  return proof.groups;
 }
 
@@ -114,7 +135,7 @@ async function restore(p){
  const before=await snapshot();
  await p.goto('about:blank');
  await p.goto(before.url);
- await p.waitForFunction(()=>labUIReady&&labArtCurrent==='glitch'&&!playing);
+ await p.waitForFunction(()=>labUIReady&&labArtCurrent==='psychedelic'&&!playing);
  await p.evaluate(()=>document.fonts.ready);
  const after=await snapshot();
  assert.equal(after.url,before.url);
@@ -155,6 +176,6 @@ async function exportsForStudy(p){
   await restore(lab);
   await exportsForStudy(lab);
   assert.deepEqual(errors,[]);
-  console.log('Art studies: 34 native IDs, 25 distinct renderings, both sliders, eight style grids, gallery, URL, PNG and GIF passed');
+  console.log('Art studies: 70 native IDs, 61 distinct renderings, both sliders, 20 style grids, gallery, URL, PNG and GIF passed');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

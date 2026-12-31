@@ -301,4 +301,4 @@ ge('evoColors').onchange=()=>evoUpdate(evoCurrent().distance,ge('evoColors').che
 for(const b of document.querySelectorAll('[data-distance]'))b.onclick=()=>{if(evoCurrent().distance!==b.dataset.distance)evoUpdate(b.dataset.distance,evoCurrent().colors)};
 ge('evoText').onchange=()=>{const r=copy(evoCurrent().parent);r.text=Array.from(ge('evoText').value).slice(0,32).join('');evoUpdate(evoCurrent().distance,evoCurrent().colors,r);evoRootsRefresh()};
 document.addEventListener('keydown',e=>{if(!evolutionMode||e.altKey||e.ctrlKey||e.metaKey||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;const n=Number(e.key);if(n>=1&&n<=6){const b=ge('recipeGrid').querySelectorAll('button.recipe-art')[n-1];if(b&&!b.disabled){e.preventDefault();b.click()}}});
-invalidateGeneration();switchEvolution(new URLSearchParams(location.search).get('mode')==='evolve',new URLSearchParams(location.search).get('mode')==='evolve'?customBasis:null);
+invalidateGeneration();artFontReady.then(()=>switchEvolution(new URLSearchParams(location.search).get('mode')==='evolve',new URLSearchParams(location.search).get('mode')==='evolve'?customBasis:null));

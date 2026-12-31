@@ -180,4 +180,4 @@ for(const [id,kind] of [['randomAll','all'],['randomOperators','operators'],['ra
 el('randomUndo').onclick=()=>{if(!beforeRandom)return;const previous=beforeRandom;beforeRandom=null;el('randomUndo').disabled=true;loadRecipe(previous);notify('ランダム生成前のレシピに戻しました')};
 el('galleryLink').addEventListener('click',()=>{el('galleryLink').href='./composition-gallery.html?mode=evolve#'+new URLSearchParams({recipe:JSON.stringify(recipe)})});
 syncFields();switchTab('source');renderStack();updateFavorites();setPlaying(compPlaying);
-try{gpu=new CompositionGPU(WIDTH,HEIGHT);seek(0);requestAnimationFrame(tick)}catch(e){fail(e);el('renderStatus').textContent='WebGL2非対応 — 対応ブラウザで開いてください'}
+try{gpu=new CompositionGPU(WIDTH,HEIGHT);artFontReady.then(()=>seek(0));requestAnimationFrame(tick)}catch(e){fail(e);el('renderStatus').textContent='WebGL2非対応 — 対応ブラウザで開いてください'}

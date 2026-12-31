@@ -80,3 +80,8 @@ main{display:block;max-width:none;padding:13px clamp(12px,2.6vw,36px) 56px}.cata
 .art-compositions{display:block;border-top:1px solid var(--line);color:var(--accent);font-size:11px;padding:8px 10px;font-weight:600;text-decoration:none}
 .art-compositions::after{content:"→";float:right}
 .art-compositions:hover{text-decoration:underline}
+
+@media(min-width:651px){
+ .ref-direction ul:has(> li:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ref-direction ul:has(> li:nth-child(3):last-child) .ref-image{aspect-ratio:1.4}
+}

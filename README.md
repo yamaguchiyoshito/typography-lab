@@ -1,14 +1,14 @@
 # Typography Lab
 
-1344種類の文字表現を選択し、入力文字、配色、2つのパラメータをリアルタイムに調整する実験室。
+1380種類の文字表現を選択し、入力文字、配色、2つのパラメータをリアルタイムに調整する実験室。
 
 - トップページ: https://yamaguchiyoshito.github.io/typography-lab/
 - 実験室: https://yamaguchiyoshito.github.io/typography-lab/lab.html — パラメータ調整・全画面・PNG/GIF保存。旧 `index.html?tech=...` リンクは引き継ぎます。
 - 技法索引: https://yamaguchiyoshito.github.io/typography-lab/catalog.html — 別タブで全技法を全幅の実描画サムネイル・件数付きカテゴリ選択・横断タグ・キーワード・並び順で検索し、番号指定で実験室へ移動。
 - URL共有: 実験室の「URL コピー」（全画面時は下部リンクアイコン）で現在の技法・文字・2パラメータ・配色・書体・サイズ・太さ・速度・乱数シード・変換先・再生状態・時刻を共有。操作直後はアドレスバーも更新（ページ再読み込みなし）。
-- 組合せギャラリー: https://yamaguchiyoshito.github.io/typography-lab/explore.html — 文字列と配色を直接変更して実描画を見比べる（初期文字列：認識のかたち、1〜8列の列数選択）。全48配色を文字色・背景色の見本から選択。カテゴリ、無限スクロール、シャッフルで全1310技法を探索。選択内容をURLフラグメントで実験室へ引き継ぐ。
-- 書体: 37種類の端末フォントプリセット（書体の実体が未導入の場合は代替表示）。TTF/OTF/WOFF/WOFF2の任意ファイルを端末内で一時追加可能。
-- 配色: 60種類の文字色・背景色プリセット、任意色、ランダム配色、反転。技法固有の色彩は保持。
+- 組合せギャラリー: https://yamaguchiyoshito.github.io/typography-lab/explore.html — 文字列と配色を直接変更して実描画を見比べる（初期文字列：認識のかたち、1〜8列の列数選択）。全61配色を文字色・背景色の見本から選択。カテゴリ、無限スクロール、シャッフルで全1380技法を探索。選択内容をURLフラグメントで実験室へ引き継ぐ。
+- 書体: 37種類の端末フォントプリセット（書体の実体が未導入の場合は代替表示）と、同梱の欧文書体 [UnifrakturMaguntia](docs/assets/fonts/UnifrakturMaguntia-OFL.txt) で計38種類。TTF/OTF/WOFF/WOFF2の任意ファイルを端末内で一時追加可能。
+- 配色: 61種類の文字色・背景色プリセット、任意色、ランダム配色、反転。技法固有の色彩は保持。
 - 全画面: キャンバス右上のアイコンで切替。全画面時は下部に前・次・フォント送り・ランダム・再生/一時停止・再実行・終了のアイコンを表示し、約1.6秒後に消え、マウス移動・タップ・キー操作で再表示（Escで終了）。全画面中は左右矢印キーで技法送り、Fキーでフォント順送り（末尾から先頭に循環。操作アイコンが消えている場合はそのまま維持。選択したフォント名だけ約1.4秒表示してフェードアウト）。
 - PNG: プレビューを現在の状態で保存
 - GIF: ループアニメーションをブラウザ内で生成。無限ループ、2〜4秒、12〜20fps、長辺360〜720px
@@ -68,14 +68,14 @@ npm run check
 
 1. 対応する `docs/js/techniques/NN-category.js` を編集します。
 2. `registerTechniques` の配列末尾へ ID・名前・カテゴリ・説明・パラメータ名2つ・詳細の計7要素を登録します。
-3. 同ファイルの描画関数の switch に同じIDの case を追加します。IDは0始まり、画面番号はID + 1。次のIDは1344。既存IDを変更・再利用しません。
+3. 同ファイルの描画関数の switch に同じIDの case を追加します。IDは0始まり、画面番号はID + 1。次のIDは1380。既存IDを変更・再利用しません。
 4. 新カテゴリの場合はファイルを作成し、`docs/lab.html` の `registry.js` と `app.js` の間に script を追加してください。
 5. `npm run catalog:sync` 、`npm run check` とブラウザ試験を実行します。
 
 ```js
-[1344,"文字の新表現","形態","説明","強度","密度","描画の仕組み"]
+[1380,"文字の新表現","形態","説明","強度","密度","描画の仕組み"]
 // 同じファイルの switch 内
-case 1344: {
+case 1380: {
   for (const p of pts) {
     ctx.globalAlpha = .2 + b * .8;
     dot(p.x + Math.sin(t + p.y * .03) * a * 20, p.y, step * .6);
@@ -287,15 +287,15 @@ https://yamaguchiyoshito.github.io/typography-lab/composition-gallery.html
 - 現在の曲に歌詞を紐付け、別の曲ではその歌詞を使わない。同じタブで元の曲へ戻ると復元。歌詞データはタブのメモリ内にのみ保持し、外部送信・永続保存しない。共有URLは設定と通常の曲名/副題のみ。受信側は同じ歌詞を読み込む必要がある。Labリンクは通常の曲名による作品設定を開く。歌詞付きの完成画像はTheaterのPNG/GIFを使用。
 - `npm run test:theater-lyrics` で模擬Music再生位置、LRC、曲切替、全モード、URL、PNG、手動入力を検証。実機の再生位置取得・音響同期は未検証。
 
-### Art Direction（厳選10方向性）
+### Art Direction（22方向）
 
-技法索引の [Art Direction](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection) タブでは、6カテゴリ・厳選10方向性の実描画を比較できる。英語名・日本語名・説明・横断タグで検索し、カードを開くと同じパラメータの作品をLabで再現する。各カードの「生成ルール」から設計意図・構図・文字組み・配色・背景・禁止事項を読める。従来の30方向性のうち20は選択・ランダム・索引から除外し、共有URL互換のために旧IDを保持する。新しい方向性はルールと結合レシピを定義してから公開する。[デザイン規則](design/ART_DIRECTION.md) は `npm run art:sync` で共通レジストリから再生成する。
+技法索引の [Art Direction](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection) タブでは、6カテゴリ・22方向の実描画を比較できる。英語名・日本語名・説明・横断タグで検索し、カードを開くと同じパラメータの作品をLabで再現する。各カードの「生成ルール」から設計意図・構図・文字組み・配色・背景・禁止事項を読める。従来の30方向のうち5方向を再設計し、7方向を新設。選択・ランダム・索引から除外した15方向も共有URL用にIDを保持する。新しい方向性はルールと結合レシピを定義してから公開する。[デザイン規則](design/ART_DIRECTION.md) は `npm run art:sync` で共通レジストリから再生成する。
 
 LabとTheaterの **Art Direction** は、作品の美的方向性を選ぶ上位の生成軸。単なる技法の寄せ集めではなく、候補を制約付きで組み合わせる。自由（従来どおり）、指定（同じ方向性で変奏）、ランダム（作品ごとに方向性を変更）から選択できる。Labでは変奏ボタン・全画面ランダム送り、Theaterでは変奏ボタン・通常の作品送りに対応。指定時の初回適用は全対象軸を生成し、その後は選択されたランダム対象だけを変える。方向性自体をランダムにする場合は全対象軸を生成する。人物・媒体は元の設定または個別のランダム設定に従う。
 
-[10方向・100点の参考画像を開く](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images)。各方向を10点ずつ掲載。作品名・作家名・収蔵先・着眼点を入力すると、該当する作品を表示する。「全方向」から方向性を選ぶと、絞り込んだ状態のURLを共有できる。資料は造形上の比較のために選定しており、各作家を特定の様式に分類する意図はない。リンクと着眼点は `docs/js/art-references.js` で管理する。比較用の縮小図版は `docs/assets/references/{方向性ID}-{連番}.webp` に長辺360px以内で保存する。各図版から出典を開ける。各作品の権利は原作者・権利者に帰属する。
+[22方向・136点の参考画像を開く](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images)。従来の10方向には各10点、追加12方向には各3点を掲載。作品名・作家名・収蔵先・着眼点を入力すると、該当する作品を表示する。「全方向」から方向性を選ぶと、絞り込んだ状態のURLを共有できる。資料は造形上の比較のために選定しており、各作家を特定の様式に分類する意図はない。リンクと着眼点は `docs/js/art-references.js` で管理する。比較用の縮小図版は `docs/assets/references/{方向性ID}-{連番}.webp` に長辺360px以内で保存する。各図版から出典を開ける。各作品の権利は原作者・権利者に帰属する。
 
-[デザイン規則](design/ART_DIRECTION.md) に沿い、10方向に固有の34構図を使用する。各カードの「構図を比較する」から同じ主題の作例を一覧できる。実験室の方向性パネルでは入力した主題をそのまま比較する。
+[デザイン規則](design/ART_DIRECTION.md) に沿い、22方向に固有の70構図を使用する。各カードの「構図を比較する」から同じ主題の作例を一覧できる。実験室の方向性パネルでは入力した主題をそのまま比較する。
 
 | 方向 | 技法番号 | 構図の決め方 |
 | --- | --- | --- |
@@ -309,17 +309,31 @@ LabとTheaterの **Art Direction** は、作品の美的方向性を選ぶ上位
 | Cinematic | 1336–1338 | 水平線、字形の窓、輪郭の光 |
 | Organic | 1339–1341 | 帯の伸縮、植物の茎、花弁の環 |
 | Glitch | 1342–1344 | 水平走査、画素の欠損、残像 |
+| Wayfinding | 1345–1347 | 吊り下げ標識、駅入口、誘導柱 |
+| Concrete Poetry | 1348–1350 | 一字の間、飛び石の詩、分かれる語 |
+| Art Deco | 1351–1353 | 夜行線、斜光の走路、扇の舞台 |
+| Edo Lettering | 1354–1356 | 芝居看板、寄席ビラ、抜き千社札 |
+| Blackletter | 1357–1359 | 彩色頭文字、装飾頭字、狭幅連字 |
+| Dada | 1360–1362 | 声の交差、切り抜き活字、欄外の応答 |
+| De Stijl | 1363–1365 | 活字の分割、直交する語、封筒の余白 |
+| New Wave Typography | 1366–1368 | 回転する再読、傾斜する版、画素と活字 |
+| Letterpress | 1369–1371 | 木活字見本、大小見本、段送り |
+| Constructivism | 1372–1374 | 声の起点、交差する声、縦帯からの発声 |
+| Futurism | 1375–1377 | 遠ざかる音、放射する活字、音の軌道 |
+| Psychedelic | 1378–1380 | うねりの継ぎ目、双つの渦、くびれたアーチ |
 
-[追加候補12方向と参考作品36点](design/ART_DIRECTION_CANDIDATES.md) は検討中。選択メニューやランダム再生には含めていない。
+[追加12方向を比較する](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&direction=editions) · [参考作品36点を画像で見る](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images&direction=editions) · [設計と出典](design/ART_DIRECTION_CANDIDATES.md)
+
+江戸文字は手元の書体で看板や札の字詰めと太さを再構成する。勘亭流の専用フォントは同梱していない。
 
 旧版を含む方向性の一覧
 
-- 構成・秩序：Swiss Modernism / Bauhaus / Art Deco / Constructivism / Editorial
-- 色彩・刺激：Pop Art / Op Art / Psychedelic / Vaporwave / Neo Pop
-- 余白・静寂：Japanese Minimalism / Minimalism / Quiet Luxury / Monastic / Nordic
-- 物質・印刷：Riso Print / Letterpress / Brutalism / Collage / Archive
+- 構成・秩序：Swiss Modernism / Bauhaus / Wayfinding / De Stijl / Art Deco / Constructivism / Editorial
+- 色彩・刺激：Pop Art / Op Art / New Wave Typography / Psychedelic / Vaporwave / Neo Pop
+- 余白・静寂：Japanese Minimalism / Concrete Poetry / Minimalism / Quiet Luxury / Monastic / Nordic
+- 物質・印刷：Riso Print / Edo Lettering / Blackletter / Letterpress / Brutalism / Collage / Archive
 - 運動・時間：Kinetic / Futurism / Cinematic / Musical / Temporal
-- 抽象・実験：Generative / Organic / Glitch / Surrealism / Deconstructivism
+- 抽象・実験：Generative / Organic / Glitch / Dada / Surrealism / Deconstructivism
 
 プロファイルを追加する場合は `docs/js/art-direction.js` のデータを追加。各行に安定ID、説明、技法ID候補、文字組み、レイアウト、背景、フォント系統、限定配色、文字の太さ/サイズ、技法パラメータ範囲、背景強度上限を定義する。前景/背景のコントラスト3:1以上、密度の高い組み合わせでは背景の強度上限を下げる。高速再生時は既存の明度差制限を維持。Apple Musicのジャケット配色・音響背景・歌詞などを明示的に有効にした場合はそれらの演出を重ねるので、実際の配色・配置がプロファイル候補と異なることがある。
 

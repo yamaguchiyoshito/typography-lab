@@ -3,11 +3,11 @@ const {chromium}=require('playwright');const assert=require('node:assert/strict'
 try{
  const p=await browser.newPage({viewport:{width:900,height:650}}),errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.goto('file://'+path.resolve(__dirname,'../docs/lab.html')+'?tech=1261#play=0&text=認識のかたち');
- await p.waitForFunction(()=>document.querySelector('#count').textContent==='1261 / 1344');const current=()=>p.evaluate(()=>mode);
+ await p.waitForFunction(()=>document.querySelector('#count').textContent==='1261 / 1380');const current=()=>p.evaluate(()=>mode);
  await p.click('#fullscreenToggle');await p.waitForFunction(()=>isStageFull());
  await p.keyboard.press('ArrowRight');assert.equal(await current(),1261);
  await p.click('#fsShuffle');assert.equal(await p.locator('#fsShuffle').getAttribute('aria-pressed'),'true');
- assert.deepEqual(await p.evaluate(()=>{const b=shuffledTechniques(mode);return [b.length,new Set(b).size,b.includes(mode)]}),[1343,1343,false]);
+ assert.deepEqual(await p.evaluate(()=>{const b=shuffledTechniques(mode);return [b.length,new Set(b).size,b.includes(mode)]}),[1379,1379,false]);
  const start=await current(),ids=[start];
  for(let i=0;i<8;i++){await p.keyboard.press('ArrowRight');ids.push(await current())}
  assert.equal(new Set(ids).size,ids.length);assert.equal(await p.locator('#word').inputValue(),'認識のかたち');
@@ -15,7 +15,7 @@ try{
  await p.locator('#fsNext').click();assert.equal(await current(),ids.at(-1));
  await p.click('#fsRandom');assert.equal(await current(),ids.at(-1));assert.equal(await p.locator('#fsShuffle').getAttribute('aria-pressed'),'true');
  await p.waitForFunction(()=>stage.classList.contains('controls-faded'));await p.keyboard.press('ArrowLeft');assert.equal(await current(),ids.at(-2));assert(await p.evaluate(()=>stage.classList.contains('controls-faded')));
- await p.mouse.move(120,180);await p.click('#fsShuffle');const now=await current();await p.keyboard.press('ArrowRight');assert.equal(await current(),(now+1)%1344);
+ await p.mouse.move(120,180);await p.click('#fsShuffle');const now=await current();await p.keyboard.press('ArrowRight');assert.equal(await current(),(now+1)%1380);
  // Multi-axis selection, pinned axes, history replay and URL state.
  await p.click('#fsShuffleOptions');assert.equal(await p.locator('#fsShuffleOptions').getAttribute('aria-expanded'),'true');
  await p.waitForTimeout(1800);assert.equal(await p.evaluate(()=>stage.classList.contains('controls-faded')),false);
