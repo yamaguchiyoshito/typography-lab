@@ -38,7 +38,7 @@ const url=name=>pathToFileURL(path.resolve(__dirname,'../docs',name+'.html')).hr
   assert.deepEqual(proof.faces,['loaded','loaded','loaded']);
   assert.deepEqual(proof.diff,[true,true]);
   assert.equal(new Set(proof.families).size,35);
-  assert.equal(Object.keys(proof.directions).length,68);
+  assert.equal(Object.keys(proof.directions).length,92);
   for(const [font,expected] of [['Dela Gothic One',['pop-art/ja','brutalism/ja','constructivism/ja','zuan/ja']],['Alfa Slab One',['letterpress/latin']]]){
    const assigned=Object.entries(proof.directions).filter(([,v])=>v.some(f=>f.includes(font)));
    assert.deepEqual(assigned.map(([id])=>id).sort(),expected.sort());
@@ -54,6 +54,6 @@ const url=name=>pathToFileURL(path.resolve(__dirname,'../docs',name+'.html')).hr
    assert.equal(await page.inputValue('#font'),proof.families[0]);
   }
   assert.deepEqual(errors,[]);
-  console.log('35 presets, 3 bundled faces, distinct glyphs, 68 assignments, font locks, local-only pool and 5 legacy URLs passed');
+  console.log('35 presets, 3 bundled faces, distinct glyphs, 92 assignments, font locks, local-only pool and 5 legacy URLs passed');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

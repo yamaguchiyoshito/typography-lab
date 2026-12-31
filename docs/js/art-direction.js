@@ -33,7 +33,19 @@ const artStudyColors={
  typewriter:[["#2c2420","#f5ead7","#96281d","#243e73"],["#262827","#f7f4e9","#9d3029","#2b4768"],["#2b3047","#e7ecf0","#9e1c35","#22365a"]],
  isotype:[["#1b2224","#f6eedd","#b02c18","#165380"],["#12262d","#f5efdf","#b5321c","#155a8a"],["#17171d","#f1f1eb","#0b5e54","#963613"]],
  plate:[["#21251f","#f3edd9","#953a20","#344564"],["#192a2b","#f5efdf","#933e23","#25465b"],["#25232e","#f3f0e7","#6e342e","#274c52"]],
- fluxus:[["#23211b","#f5efdc","#22201c","#46413c"],["#1e1f20","#f6f4ec","#1e1f20","#48493f"],["#252b28","#e8edeb","#252b28","#424645"]]
+ fluxus:[["#23211b","#f5efdc","#22201c","#46413c"],["#1e1f20","#f6f4ec","#1e1f20","#48493f"],["#252b28","#e8edeb","#252b28","#424645"]],
+ erasure:[["#171711","#f1ebdb","#8a3523","#50473e"],["#12263d","#e6ecec","#784932","#4a6572"],["#efe3be","#292823","#c59772","#e6ba76"]],
+ perspective:[["#fffbe7","#1127ae","#4563ef","#738df1"],["#ffffff","#9a2416","#df4428","#ea896c"],["#fff6da","#143632","#307462","#559b89"]],
+ micro:[["#132733","#e0ebec","#b33223","#25445b"],["#33241d","#f6eace","#953628","#79523b"],["#ffedc0","#211d2f","#f57960","#b8ace3"]],
+ seal:[["#ae2519","#ede5d0","#852216","#b53b25"],["#192521","#f3ebd9","#384439","#78664e"],["#7e261a","#f5e1c6","#be4326","#69332a"]],
+ banzuke:[["#152537","#f4d58e","#953d20","#203749"],["#27231b","#f5ecd7","#8a2016","#464438"],["#eeebd4","#172d40","#f4c970","#b3c2c1"]],
+ spine:[["#171818","#f6efd9","#d94b2e","#598e9d"],["#261628","#f6e7e4","#c44466","#687bb3"],["#111e25","#ecf0e1","#ebb548","#178e7b"]],
+ woven:[["#213340","#e8e1c6","#e9b347","#108684"],["#2d1b31","#f4dab7","#cb4928","#46759d"],["#172d29","#f8dcce","#e0678e","#62924e"]],
+ calendar:[["#191817","#fbf8ed","#ce3322","#893023"],["#101a2e","#e5edf7","#1949b5","#8d2616"],["#f6f3e5","#181a1e","#943622","#f69863"]],
+ light:[["#ff551f","#100f0e","#83ece9","#e83f19"],["#85edca","#0c181c","#ed6849","#1a8e9d"],["#eeeec5","#121028","#a697ff","#6c92eb"]],
+ mail:[["#18385a","#ede5d2","#ba2b16","#486859"],["#2a281e","#f9eace","#943111","#3d6080"],["#193623","#e8e7de","#a5272f","#975620"]],
+ neon:[["#e4dcff","#120f1b","#9b52ff","#ff3748"],["#ffe2bc","#1a0f12","#ff642a","#4fd9ff"],["#d5fff4","#08151e","#1fb897","#ff5496"]],
+ rebus:[["#272622","#f6f0e1","#b63724","#293b51"],["#141b24","#e5eded","#963830","#1b4e70"],["#efdaac","#2c2330","#f07843","#a6cfdb"]]
 };
 // Art directions are curated generators, not new technique IDs. Stable IDs and
 // independent candidate pools allow more profiles to be added without renderer changes.
@@ -425,7 +437,129 @@ const ArtDirection=(()=>{
    avoid:"指示文の自動補完、架空の署名、装飾的なアイコン。"
   }
  ];
- for(const [collection,entries] of Object.entries({editions,folios}))for(const {id,name,group,example,...rule} of entries){
+ const readings=[
+  {
+   id:"erasure",name:"消去詩",group:groups[2],example:["認識のかたち",""],
+   ...study(1417,"mincho",["400","700"],[[55,100],[8,85]]),preview:[100,54],
+   intent:"隠した文章の隙間に言葉を残し、行をまたぐ一文を読ませる。",
+   composition:"《A Humument》の通路と《Nets》の薄い本文を手掛かりに、段落の中、欄外、見開きに読み口を作る。",
+   type:"入力を読む順に区切り、窓の幅を語ごとに測る。副題は本文と離して添える。",
+   color:"紙と墨、薄い青と濃紺、暗い紙と生成りの三組。",
+   surface:"帯の下に細かい活字を置き、墨の濃さで読める量を変える。",
+   avoid:"語順の変更、主題にかかる墨、無関係な引用。"
+  },
+  {
+   id:"perspective",name:"視点でつながる文字",group:groups[5],example:["認識のかたち",""],
+   ...study(1420,"sans",["700","900"],[[28,72],[24,86]]),preview:[50,72],
+   intent:"手前と奥に分けた言葉を、正面の一点でつなぐ。",
+   composition:"《Réalité》の柱の列と《Eureka Carpark》の壁を手掛かりに、折れ壁、柱列、床で文字を分割する。",
+   type:"太い角ゴシックで、同じ一行を面ごとに切り分ける。視点の左右を50に合わせると文字がつながる。",
+   color:"群青、赤土、深緑の面から明るい文字を浮かせる。",
+   surface:"壁の向きごとに明暗を変え、奥ほど視点によるずれを大きくする。",
+   avoid:"正面での字画のずれ、主題と接しない装飾。"
+  },
+  {
+   id:"micro",name:"微細書",group:groups[5],example:["認識のかたち",""],
+   ...study(1423,"mincho",["400","700"],[[20,77],[24,88]]),preview:[44,72],
+   intent:"離れると輪郭、近づくと一字ずつ読める文章になる。",
+   composition:"《Rothschild Pentateuch》の細かな字の縁と《The Burrow》の折り返しから、眼、気流、向き合う横顔を組む。",
+   type:"曲線の接線に向きを合わせ、表と裏で字が重ならない間隔を取る。",
+   color:"濃紺と水色、焦茶と紙色、淡黄と濃紫。中心に一色を添える。",
+   surface:"塗りつぶしを使わず、小さな文字の列だけで輪郭と陰影を描く。",
+   avoid:"輪郭を代用する太線、判別できない密集。"
+  },
+  {
+   id:"seal",name:"朱文と白文",group:groups[3],example:["認識のかたち",""],
+   ...study(1426,"mincho",["700"],[[9,57],[17,78]]),preview:[24,44],
+   intent:"印面の字と地を反転し、細い余白の通り方を比べる。",
+   composition:"《官藩公印譜》の反転を、対の印、一字と残りの入れ子、細長い印に移す。",
+   type:"既存書体の字面を印面に合わせ、詰めても穴が残るように調整する。",
+   color:"朱または墨と、温かな紙色で輪郭を立てる。",
+   surface:"外枠と文字のあいだを狭め、朱と白の面積を調整する。",
+   avoid:"篆書の模倣、無関係な落款、判読を妨げる欠け。"
+  },
+  {
+   id:"banzuke",name:"番付",group:groups[0],example:["認識のかたち",""],
+   ...study(1429,"mincho",["700"],[[16,76],[21,78]]),preview:[38,67],
+   intent:"左右の同じ高さを同じ順位として、上段から下段へ字を細くする。",
+   composition:"《儒者競》の左右の対応を、東西の対、柱を挟む三段、下段の密集として組む。",
+   type:"中央の太い縦書きと両脇の小さな列の字幅を変える。",
+   color:"黄味の紙と藍、生成りと墨、濃藍と白。",
+   surface:"一段の列数が多いほど一人分の幅を小さく取る。",
+   avoid:"架空の順位や実名の追加、すべての段を同じ字幅にすること。"
+  },
+  {
+   id:"spine",name:"連作の背表紙",group:groups[0],example:["認識のかたち",""],
+   ...study(1432,"serif",["700"],[[26,82],[8,81]]),preview:[62,15],
+   intent:"各巻の背をひと続きの面にし、巻をまたいで一行を読む。",
+   composition:"《Penguin Drop Caps》の色の順と《Little Clothbound Classics》の横積みを、縦、横、抜き出しへ展開する。",
+   type:"巻ごとの厚みに合わせて主題を分け、文字の位置を隣の巻と揃える。",
+   color:"暖色から寒色への移り変わりを、共通の活字色でつなぐ。",
+   surface:"本の境目と横断する文字列を同時に見せる。",
+   avoid:"入力にない書名や著者名、過度な立体影。"
+  },
+  {
+   id:"woven",name:"文字の刺繍格子",group:groups[1],example:["認識のかたち",""],
+   ...study(1435,"sans",["700","900"],[[12,94],[50,96]]),preview:[35,82],
+   intent:"文字の内側と外側で色を受け渡し、語と模様を交互に読ませる。",
+   composition:"《Ordine e disordine》の四角い文字面を、一節、縦糸、九枚の組として構成する。",
+   type:"角ゴシックの字面を升に合わせ、列の中では読む順を保つ。",
+   color:"濃紺、生成り、黄土や青緑を軸に、隣の字と地の色を交換する。",
+   surface:"細い縫い目を残し、文字の穴も小さな色面として扱う。",
+   avoid:"無関係な柄の重ね掛け、隣り合う文字の同化。"
+  },
+  {
+   id:"calendar",name:"暦の文字組み",group:groups[0],example:["認識のかたち",""],
+   ...study(1438,"sans",["700"],[[0,97],[46,99]]),preview:[41,87],
+   intent:"定期的に折り返す日付の列に文字を入れ、次の語を探す。",
+   composition:"《Stendig Calendar》の曜日の柱と《Formosa》の独立した日付から、月間、二桁、年表を作る。",
+   type:"太い数字と文字の中心を揃える。副題に YYYY-MM を入れると対象月を切り替えられる。",
+   color:"黒と白に朱赤、淡い青と濃紺、黒地と白。",
+   surface:"七日ごとの区切りと先頭の空白に年月の違いを表す。",
+   avoid:"曜日と日付の食い違い、端末の今日の日付に依存した表示。"
+  },
+  {
+   id:"light",name:"電光の列",group:groups[4],example:["認識のかたち",""],
+   ...study(1441,"sans",["700","900"],[[5,84],[11,77]]),preview:[13,26],
+   intent:"同じ言葉を少しずつ異なる時刻に流し、隣の列でも読めるようにする。",
+   composition:"《Installation for Bilbao》の並行する表示板を、横帯、縦の柱、周回する行に置き換える。",
+   type:"小さな発光点で一字の太さを保ち、帯ごとの送りをずらす。",
+   color:"暗い地に橙と青緑、青緑と珊瑚色、淡黄と薄紫。",
+   surface:"点のない暗い余白で帯の境目を作る。",
+   avoid:"高速の点滅、無関係なノイズ、白飛び。"
+  },
+  {
+   id:"mail",name:"メールアート",group:groups[3],example:["認識のかたち",""],
+   ...study(1444,"mono",["400","700"],[[13,84],[0,89]]),preview:[53,25],
+   intent:"固定した宛名の上に印が重なる順序で、時間の経過を見せる。",
+   composition:"《I Got Up...》の定位置の反復と《Viaggi postali》の切手の列を、一通の往信、消印の列、折り返す返信に使う。",
+   type:"整った宛名と回転する日付印の字間を分ける。",
+   color:"朱の消印と濃い宛名が別の層に見える紙色を使う。",
+   surface:"掛け合わせた位置では線と文字が透ける。",
+   avoid:"実在の住所、ランダムな汚れ、無関係な地名。"
+  },
+  {
+   id:"neon",name:"ネオン管の筆跡",group:groups[1],example:["認識のかたち",""],
+   ...study(1447,"sans",["400","700"],[[42,100],[21,81]]),preview:[100,65],
+   intent:"管がどこから点き、どこで折り返すかで、文字を書く順序を見せる。",
+   composition:"《Save Me》の下線と《Rückenfigur》の字ごとの反転に倣い、二色、折り返し、反転の三通りで線をつなぐ。",
+   type:"選んだ書体の輪郭を生かし、字の内側に暗い空間を残す。",
+   color:"青紫と赤、橙と水色、青緑と桃色。",
+   surface:"明るい芯と周囲の淡い光を分ける。",
+   avoid:"激しい点滅、面全体を覆うにじみ、安易な鏡文字の連続。"
+  },
+  {
+   id:"rebus",name:"判じ絵",group:groups[5],example:["認識のかたち",""],
+   ...study(1450,"mincho",["400","700"],[[0,100],[22,78]]),preview:[20,53],
+   intent:"絵と字を順に音へ戻すと、主題が浮かぶ。",
+   composition:"《江戸名所はんじもの》の絵と仮名の接続を、一列の謎、二段の問い、欄外の答えに移す。",
+   type:"登録した語だけを絵や記号に置き換え、残りは入力のまま読む。",
+   color:"墨の字と朱の手掛かりを紙の上で離す。",
+   surface:"語の切れ目に空きを取り、読み仮名の濃度を変える。",
+   avoid:"未登録語の当て推量、勝手な語順の変更、無関係な記号。"
+  }
+ ];
+ for(const [collection,entries] of Object.entries({editions,folios,readings}))for(const {id,name,group,example,...rule} of entries){
   let profile=profiles.find(p=>p.id===id);
   if(!profile){profile={id};profiles.push(profile)}
   Object.assign(profile,{name,group,example,collection,params:rule.params[0]});
@@ -478,7 +612,19 @@ const ArtDirection=(()=>{
    typewriter:pair(["MS Gothic","monospace"],["Courier New","Menlo"]),
    isotype:pair(["Noto Sans JP","Hiragino Sans"],["Gill Sans","Helvetica Neue"]),
    plate:pair(["Hiragino Mincho ProN","Yu Mincho"],["Baskerville","Garamond"]),
-   fluxus:pair(["Yu Mincho","YuKyokasho"],["Courier New","Menlo"])
+   fluxus:pair(["Yu Mincho","YuKyokasho"],["Courier New","Menlo"]),
+   erasure:pair(["Yu Mincho","Hiragino Mincho ProN"],["Baskerville","Georgia"]),
+   perspective:pair(["Hiragino Sans","Noto Sans JP"],["Helvetica Neue","Arial"]),
+   micro:pair(["Yu Mincho","Hiragino Mincho ProN"],["Garamond","Baskerville"]),
+   seal:pair(["Hiragino Mincho ProN","Yu Mincho"],["Garamond","Palatino"]),
+   banzuke:pair(["Yu Mincho","Hiragino Mincho ProN"],["Baskerville","Georgia"]),
+   spine:pair(["Yu Mincho","Hiragino Mincho ProN"],["Garamond","Baskerville"]),
+   woven:pair(["Hiragino Sans","Yu Gothic"],["Arial Black","Helvetica Neue"]),
+   calendar:pair(["Hiragino Sans","Noto Sans JP"],["Helvetica Neue","Arial"]),
+   light:pair(["Noto Sans JP","Hiragino Sans"],["Helvetica Neue","Arial"]),
+   mail:pair(["Yu Mincho","MS Gothic"],["Courier New","Menlo"]),
+   neon:pair(["Hiragino Sans","Yu Gothic"],["Helvetica Neue","Arial"]),
+   rebus:pair(["Yu Mincho","Hiragino Mincho ProN"],["Baskerville","Garamond"])
  };
  // Archived directions retain their broad families, without inheriting any
  // bundled display faces. Keep their saved CSS stacks intact on URL restore.
@@ -547,6 +693,8 @@ const ArtDirection=(()=>{
      s.weight=p.rule?draw(p.rule.weights,s.weight):String(weights.length?weights[Math.floor(rand()*weights.length)]:supported.reduce((a,b)=>Math.abs(b-p.range[0])<Math.abs(a-p.range[0])?b:a));
      s.size=int(p.range[2],p.range[3]);
    }
+   // Only explicit compositions use the curated starting values. Variations keep the full ranges.
+   const preview=Number.isInteger(options.recipeIndex)&&p.rule?.preview;
    const singleGlyph=!['swiss','pop-art'].includes(p.id)&&Array.from((s.text||' ').trim()).length<2;
    if(axes.has('layout')){let pool=p.layouts.filter(id=>ids(reg.layouts).has(id));if(singleGlyph)pool=pool.filter(id=>['original','editorial-margin','editorial-corner','vertical'].includes(id));s.layout=recipe&&pool.includes(recipe[1])?recipe[1]:draw(pool.length?pool:['original'],s.layout)}
    if(axes.has('typography')){let pool=p.typography.filter(id=>ids(reg.typography).has(id));if(singleGlyph)pool=['original'];if(['grid','circle','spiral','sine','vertical'].includes(s.layout))pool=pool.filter(id=>!['optical-spacing','word-spaces','word-density'].includes(id));s.typography=recipe&&pool.includes(recipe[2])?recipe[2]:draw(pool.length?pool:['original'],s.typography)}
@@ -563,7 +711,7 @@ const ArtDirection=(()=>{
          if(compatible.length)pool=compatible;
        }
      }
-     const different=pool.filter(([a,b])=>a!==s.ink||b!==s.bg);const pair=draw(different.length?different:pool,null)||p.palettes[0];[s.ink,s.bg]=pair;
+     const different=pool.filter(([a,b])=>a!==s.ink||b!==s.bg);const pair=preview?pairs[0]:draw(different.length?different:pool,null)||p.palettes[0];[s.ink,s.bg]=pair;
    }
    if(axes.has('background')){
      const known=new Set(reg.backgrounds.map(r=>r.id)),pool=p.backgrounds.filter(x=>known.has(x));s.background=recipe&&pool.includes(recipe[3])?recipe[3]:draw(pool,s.background);delete s.bgSignal;delete s.bgTone;
@@ -572,7 +720,7 @@ const ArtDirection=(()=>{
    }
    if(axes.has('params')){
      const [first,second]=p.rule?.params??(s.tech===1285?[[47,60],[90,100]]:p.rule?[[18,38],[36,65]]:[p.params,p.params]);
-     s.a=int(...first);s.b=int(...second);s.seed=int(0,999999);
+     [s.a,s.b]=preview||[int(...first),int(...second)];s.seed=int(0,999999);
    }
    return s;
  }

@@ -94,7 +94,19 @@ function drawArtStudy({direction,index},a,b){
   typewriter:paintTypewriter,
   isotype:paintIsotype,
   plate:paintPlate,
-  fluxus:paintFluxus
+  fluxus:paintFluxus,
+  erasure:paintErasure,
+  perspective:paintPerspective,
+  micro:paintMicro,
+  seal:paintSeal,
+  banzuke:paintBanzuke,
+  spine:paintSpine,
+  woven:paintWoven,
+  calendar:paintCalendar,
+  light:paintLight,
+  mail:paintMail,
+  neon:paintNeon,
+  rebus:paintRebus
  };
  ctx.save();
  try{

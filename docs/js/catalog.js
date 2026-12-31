@@ -36,6 +36,18 @@ function silPreview(e){
 // A representative, reproducible composition per direction. The same snapshot powers
 // both its actual Canvas thumbnail and the Lab link. No second rendering implementation.
 const artAliases={
+ erasure:"Erasure Poetry 消去詩 抹消 黒塗り 墨消し blackout poetry 行間",
+ perspective:"Anamorphic Type 空間文字 錯視 遠近法 遠近 透視図法 アナモルフォーシス 建築 サイン",
+ micro:"Micrography 微細書 微小文字 極小文字 文字絵 マイクログラフィー 輪郭 筆写",
+ seal:"Seal Impressions 印章 朱文 白文 印譜 朱印 蔵書印 落款 篆刻",
+ banzuke:"Banzuke 番附 番付 ばんづけ 相撲 みたて 見立番付 江戸 階層",
+ spine:"Book Spines 背表紙 書架 装丁 叢書 本棚 平積み ペンギンブックス",
+ woven:"Letter Embroidery 刺繍 格子 縫い目 織物 タペストリー アリギエロ ボエッティ Arazzi",
+ calendar:"Calendar Type 暦 日めくり 万年暦 年表 カレンダー 日付 日曜 週間 月間 日付組み",
+ light:"LED Text 電光掲示板 LED 点灯 残像 マトリクス メッセージ 電飾 スクロール",
+ mail:"Mail Art 郵便 消印 往復書簡 ポストカード メールアート はがき 切手",
+ neon:"Neon Script ネオン ネオン管 看板 ガラス管 光跡 手書き 発光",
+ rebus:"Rebus 判じ絵 はんじえ 判じ物 絵解き なぞなぞ 音 ことば 絵文字",
  chirashi:"散し書き 散らし書き 仮名 和歌 古筆 色紙 Chirashigaki Scattered Kana",
  jazz:"ジャズジャケット レコード アルバム ジャズ スリーブ Blue Note Jazz album covers",
  map:"文字地図 活字地図 地形 街路 川 都市 タイポグラフィックマップ",
@@ -113,7 +125,7 @@ for(const p of ArtDirection.activeProfiles){
  for(const e of allEntries.values())if(e.category===p.name)e.search+=' '+(artAliases[p.id]||'');
 }
 const refFilter=$('refDirection');
-const collections=new Map([['folios','新着12方向'],['editions','第2弾の12方向']]);
+const collections=new Map([['readings','新着12方向'],['folios','第3弾の12方向'],['editions','第2弾の12方向']]);
 for(const [id,label] of collections)refFilter.append(new Option(label,id));
 for(const e of artEntries)refFilter.append(new Option(e.name,e.preset));
 refFilter.onchange=()=>{state.category='';$('category').value='';saveCatalogView();render()};

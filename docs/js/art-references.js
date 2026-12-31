@@ -408,6 +408,66 @@ const artReferences={
   {"title":"Reading Work Piece No. 10: fill with own imagination · 1962","credit":"Arthur Köpcke / MoMA","note":"紙の中央に切り抜いた穴を細長い文字の帯が渡る。印刷面と穴の境をまたいで指示を読む。","url":"https://www.moma.org/collection/works/127414"},
   {"title":"Events · 1965","credit":"小杉武久（Takehisa Kosugi） / MoMA","note":"箱の脇に広げたカードを見比べる。短い指示の横に添えた指差しや渦巻きが、一枚ごとに読み始める位置を変える。","url":"https://www.moma.org/collection/works/128091"},
   {"title":"Events and Games · 1964年頃","credit":"塩見允枝子（Mieko Shiomi） / MoMA","note":"ケースの縦いっぱいに伸びる太い線をたどる。左右に離れた小文字が線の曲がり角で一つずつ拾える。","url":"https://www.moma.org/collection/works/128122"}
+ ],
+ 'erasure':[
+  {"title":"A Humument, p. 2（第1稿）","credit":"Tom Phillips · 1973 · 作家公式アーカイブ","note":"横顔の下から白く残した語をたどると、細い通路が行をまたいで次の語に続く。","url":"https://www.tomphillips.co.uk/works/humument/slideshow/1-50/9612-page-2"},
+  {"title":"Nets（ソネット第20番）","credit":"Jen Bervin · 2004 · 作家公式サイト","note":"灰色の原文から黒い語だけを拾うと、中央の空白を飛び越え、終盤で一気に右端へ進む。","url":"https://www.jenbervin.com/projects/nets"},
+  {"title":"Un coup de dés jamais n’abolira le hasard","credit":"Marcel Broodthaers · 1969 · MoMA","note":"語をすべて横棒に置き換えても、左右のページで線の太さと書き出しの位置が詩の強弱を伝える。","url":"https://www.moma.org/collection/works/12805"}
+ ],
+ 'perspective':[
+  {"title":"It’s More Than Just Print","credit":"Joseph Egan & Hunter Thomson · 2010 · designboom","note":"廊下の左右の壁と天井の梁に分かれた赤い文字が、手前から見ると左揃えの三行につながる。","url":"https://www.designboom.com/design/joseph-egan-hunter-thomson-anamorphic-typography/"},
+  {"title":"Réalité","credit":"Boa Mistura · 2014 · 作家公式サイト","note":"手前の石柱から奥の細い柱まで、水色の帯の上下が揃う位置で白い一語が浮かぶ。","url":"https://boamistura.com/proyectos/realite-2/"},
+  {"title":"Eureka Carpark","credit":"emerystudio（Axel Peemoeller ほか） · 2006 · SEGD","note":"分岐点から左の青い壁と右の赤い壁を見比べ、進む方向ごとに形が整うよう引き伸ばした文字を追う。","url":"https://segd.org/projects/eureka-carpark/"}
+ ],
+ 'micro':[
+  {"title":"Rothschild Pentateuch, fol. 224v","credit":"Elijah ben Jehiel（微細書） · 1296 · Getty Museum","note":"上半分では微小な文字が大きな字の縁を描き、下半分では四角い枠の中で同心円を描く。","url":"https://www.getty.edu/news/an-introduction-to-the-rothschild-pentateuch-an-illuminated-hebrew-masterpiece/"},
+  {"title":"Sukkah Decoration","credit":"Israel David Luzzatto · 1775年頃 · The Jewish Museum","note":"天体観測器の外周を巡る大きな字から、内側で幾重にも交差する細い文字の弧へ目を移す。","url":"https://collections.thejewishmuseum.org/collection/22450-sukkah-decoration"},
+  {"title":"“The Burrow” Franz Kafka","credit":"Alice Attie · 2003 · The Jewish Museum","note":"画面中央で文字の列が何度も折り返し、列の間を狭めたところだけが濃い影になる。","url":"https://collections.thejewishmuseum.org/collection/29816-the-burrow-franz-kafka"}
+ ],
+ 'seal':[
+  {"title":"天爵堂図書記","credit":"新井白石の蔵書印 · 江戸時代 · 国立国会図書館","note":"縦長の枠の中で三字ずつが二列に並び、画数の違う「天」と「爵」がほぼ同じ幅を取る。","url":"https://www.ndl.go.jp/zoshoin/collection/01.html"},
+  {"title":"大","credit":"大野屋惣八の蔵書印 · 江戸〜明治期 · 国立国会図書館","note":"四角い枠の中に黒い円を置き、白く抜いた「大」の左右の払いを円の縁で止める。","url":"https://www.ndl.go.jp/zoshoin/collection/05.html"},
+  {"title":"官藩公印譜（第11画像）","credit":"中村元祥 篆刻 · 明治初期の印影 · 京都大学附属図書館","note":"右から二列目だけが白抜きになり、隣の印とほぼ同じ寸法でも朱の重みが変わる。","url":"https://rmda.kulib.kyoto-u.ac.jp/item/rb00013606?page=10"}
+ ],
+ 'banzuke':[
+  {"title":"儒者競","credit":"作者不詳 · 19世紀初頭頃 · 玉川大学教育博物館","note":"中央の大きな三文字を境に左右の人名が向き合い、下の段へ進むほど一人分の幅が狭くなる。","url":"https://www.tamagawa.ac.jp/museum/archive/2020/336.html"},
+  {"title":"諸国温泉功能鑑","credit":"作者不詳 · 1851年 · Wikimedia Commons（Namazu-tron 提供）","note":"中央の縦長の白場を挟み、温泉名を記す太い列と効能を記す細い列が交互に現れる。","url":"https://commons.wikimedia.org/wiki/File:Shokoku_Onsen_Kounou_Kan-2.jpg"},
+  {"title":"全国銀行番附","credit":"東京番附調査会 編 · 1923年 · 『今古大番附』22頁／Wikimedia Commons","note":"最上部の黒い題字帯から一段下がると、左右の銀行名の末尾で「銀行」が横一列に揃う。","url":"https://commons.wikimedia.org/wiki/File:Japan_Biggest_Banks_Ranking_in_1923.jpg"}
+ ],
+ 'spine':[
+  {"title":"Penguin Drop Caps Complete Set","credit":"Jessica Hische、Paul Buckley · 2014 · Penguin Random House","note":"巻ごとに厚みが違っても、両端の細い帯が一直線につながり、26冊を色の順で読める。","url":"https://www.penguinrandomhouse.com/books/550371/penguin-drop-caps-complete-set-by-various/"},
+  {"title":"Little Black Classics Box Set","credit":"Penguin Books · 2015 · Penguin Shop","note":"黒い背に白い書名が連なる。文字の長短が、細く規則的な境目に不規則な起伏を作る。","url":"https://shop.penguin.co.uk/products/little-black-classics-box-set"},
+  {"title":"Little Clothbound Classics, Spring Collection","credit":"Coralie Bickford-Smith · Penguin Shop","note":"横積みの本の両端を同じ長さの模様で押さえ、間に一行ずつ書名を通している。","url":"https://shop.penguin.co.uk/products/little-clothbound-classics-spring-collection-12-books"}
+ ],
+ 'woven':[
+  {"title":"Ordine e disordine","credit":"Alighiero Boetti · 1973 · Christie’s","note":"左上から下へ四文字ずつ読むと、別々の色で埋めた十六のマスが一つの句になる。","url":"https://www.christies.com/en/lot/lot-6195499"},
+  {"title":"Ammazzare il tempo","credit":"Alighiero Boetti · 1978 · Christie’s","note":"九枚の左上を見比べる。同じ A でも、地と糸の色を替えると隣の文字との境目が動いて見える。","url":"https://www.christies.com/zh/lot/lot-6226948"},
+  {"title":"Oggi decimo giorno del quarto mese anno uno nove otto nove","credit":"Alighiero Boetti · 1989 · Christie’s","note":"字の中の小さな三角や穴も色面に変わり、離れると一枚の中に小さな格子が浮かぶ。","url":"https://www.christies.com/en/lot/lot-6195512"}
+ ],
+ 'calendar':[
+  {"title":"Stendig Calendar","credit":"Massimo Vignelli · 1966年設計 · Stendig Calendars","note":"一桁が二桁に替わるところで数字の間隔を見る。曜日の列を崩さずに黒の密度が跳ね上がる。","url":"https://stendigcalendars.com/products/stendig-calendar"},
+  {"title":"Formosa","credit":"Enzo Mari · 1963 · Danese Milano","note":"上の二桁を一枚ずつ独立させ、下の曜日と月には同じ幅の中で違う字数を収める。","url":"https://onlinestore.danesemilano.com/products/formosa"},
+  {"title":"Timor Perpetual Calendar","credit":"Enzo Mari · 1966 · MoMA","note":"左の支点から伸びる短い一行に、大きな日と二段に分けた月・曜日が収まる。","url":"https://www.moma.org/collection/works/1692"}
+ ],
+ 'light':[
+  {"title":"Installation for the Solomon R. Guggenheim Museum","credit":"Jenny Holzer · 1989／2024 · Jenny Holzer Studio（撮影 Filip Wolak）","note":"下から見上げると、螺旋の縁を走る一行が吹き抜けを何周もし、奥ほど文字も行間も小さくなる。","url":"https://www.jennyholzer.com/installation-for-the-solomon-r-guggenheim-museum-19892024"},
+  {"title":"Installation for Bilbao","credit":"Jenny Holzer · 1997／2017 · Guggenheim Museum Bilbao","note":"九本の縦長の表示板で同じ高さに同じ青い文字が並び、列と列の隙間から赤い壁が見える。","url":"https://www.guggenheim-bilbao.eus/en/the-collection/works/installation-for-bilbao"},
+  {"title":"Region No. 43701–No. 43900","credit":"宮島達男 · 1998 · M+","note":"二十列の数字の中で七台ごとに緑が点滅し、赤い横列を斜めに横切るもう一つの並びが現れる。","url":"https://www.mplus.org.hk/en/collection/objects/region-no-43701no-43900-2015299/"}
+ ],
+ 'mail':[
+  {"title":"Postcard from Nam June Paik to Jan van der Marck","credit":"Nam June Paik · 1970 · MoMA","note":"中央の緑の縦線を境に、左の短い紫の活字と右の赤い郵便番号枠にまで届く手書きを見比べる。","url":"https://www.moma.org/collection/works/270914"},
+  {"title":"I Got Up...","credit":"河原温（On Kawara） · 1977 · MoMA","note":"中央の街の写真を挟む二列のはがきで、右上の切手と右下の青い帯が縦に繰り返される。","url":"https://www.moma.org/collection/works/79546"},
+  {"title":"Viaggi postali（Postal Voyages）","credit":"Alighiero Boetti · 1969–70 · MoMA","note":"大小の封筒の右上を順に追うと、色の違う切手が壁の上にもう一つの点の列を作る。","url":"https://www.moma.org/collection/works/137301"}
+ ],
+ 'neon':[
+  {"title":"Save Me","credit":"Tracey Emin · 2018 · Art Gallery of South Australia","note":"紫の筆記体の下を走る二本の赤い線が、右へ進むにつれて一本に重なる。","url":"https://www.agsa.sa.gov.au/collection-publications/collection/works/save-me/37253/"},
+  {"title":"The True Artist Helps the World by Revealing Mystic Truths (Window or Wall Sign)","credit":"Bruce Nauman · 1967 · Philadelphia Museum of Art","note":"中心から外へ向かう青い筆記体を追うと、赤い螺旋が文字の列と列を区切っている。","url":"https://www.philamuseum.org/objects/31965"},
+  {"title":"Rückenfigur","credit":"Glenn Ligon · 2009 · Whitney Museum of American Art","note":"AMERICA の字順を保って一字ずつ裏返すと、左右対称の A・M・I に挟まれた E・R・C だけが逆向きに見える。","url":"https://whitney.org/collection/works/37014"}
+ ],
+ 'rebus':[
+  {"title":"江戸名所はんじもの","credit":"重宣 · 1858年 · 国立国会図書館","note":"中央の四枚の葉に一つずつ濁点を振り、右隣では人の頭と黄色い三角の中に「あ」「さ」を置く。","url":"https://ndlsearch.ndl.go.jp/books/R100000039-I1304030"},
+  {"title":"新吉原はんじ物","credit":"作者不詳 · 1847〜50年 · 台東区立図書館（CC BY 4.0・縮小）","note":"屋根の絵を何度も使い、各升目で隣の物や生き物を入れ替えて別の屋号を表す。","url":"https://adeac.jp/taito-lib/catalog/mp052590-100050","license":"https://creativecommons.org/licenses/by/4.0/"},
+  {"title":"しん板手あそひづくしはんじもの","credit":"一隣斎芳兼 · 刊年不詳 · 国立国会図書館","note":"左上の馬の隣では、魚を武者の頭の位置に載せて二つの絵を一つの輪郭に収める。","url":"https://dl.ndl.go.jp/pid/1304031"}
  ]
 };
 
@@ -423,7 +483,13 @@ function referenceList(direction,indices=artReferences[direction].keys()){
   image.src='./assets/references/'+direction+'-'+i+'.webp';
   link.href=ref.url;link.target='_blank';link.rel='noopener noreferrer';
   label.textContent=ref.title+' ↗';link.append(image,label);
-  by.textContent=ref.credit;note.textContent=ref.note;row.append(link,by,note);list.append(row);
+  by.textContent=ref.credit;
+  if(ref.license){
+   const terms=document.createElement('a');
+   terms.href=ref.license;terms.target='_blank';terms.rel='noopener noreferrer';terms.textContent='利用条件 ↗';
+   by.append(' ',terms);
+  }
+  note.textContent=ref.note;row.append(link,by,note);list.append(row);
  }
  return list;
 }

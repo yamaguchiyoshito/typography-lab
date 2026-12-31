@@ -104,6 +104,9 @@ function paintMetaGlyph(pattern,a,b,source=null,overlay=false,stencil=null){
    case 24:{const shift=Math.sin(phase*2+y/pitch*.2)*pitch*b;X+=shift;Y+=Math.cos(phase*1.7+x/pitch*.21)*pitch*b*.55;show=inside&&get(X,Y)>=0;break}
   }
   if(show){
+   // Reuse the same fractional font sizes on the first paint and on
+   // export. Near-identical sizes can rasterize differently in Chromium.
+   if(pattern===3||pattern===11)z=Math.round(z*16)/16;
    const macroChar=pattern===19?m.spans.find(r=>x>=r.x0&&x<r.x1&&y>=r.y0&&y<r.y1)?.ch:null;
    text(macroChar||ch,X,Y,z,ang,alpha,weight);
    if(pattern===20&&col%4===0&&row%4===0&&inside){for(let q=0;q<4;q++){const angle=q*Math.PI/2;text(ch,X+Math.cos(angle)*pitch*.65,Y+Math.sin(angle)*pitch*.65,size*.38,angle,.8)}}
