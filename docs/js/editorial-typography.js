@@ -37,6 +37,7 @@ function typographyRuns(placed){
 }
 function applyEditorialTypography(placed,id){
  const {breaks,ids,particles,keyword}=typeGroups();
+ const tracking={'swiss-type-close':-.04,'swiss-type-balanced':.015,'swiss-type-tight':-.065}[id];
  const emphasis=i=>keyword&&i>=keyword.start&&i<keyword.end;
  for(const {items,vertical,align} of typographyRuns(placed)){
   const axis=vertical?'y':'x',cross=vertical?'x':'y',scale=vertical?'sy':'sx',crossScale=vertical?'sx':'sy';
@@ -66,7 +67,12 @@ function applyEditorialTypography(placed,id){
   for(let k=1;k<items.length;k++){
    const prev=items[k-1],cur=items[k],a=original[k-1],b=original[k],boundary=breaks.has(cur.i);
    let d=(advance(k-1,prev.p)+advance(k,cur.p)-advance(k-1,a)-advance(k,b))/2;
-   if(id==='optical-spacing'||id==='compact-ink'){
+   if(tracking!==undefined){
+    // Track the run in ems, retaining enough clearance for dense strokes.
+    const gap=b[axis]+edge(k,'left')*b[scale]-a[axis]-edge(k-1,'right')*a[scale];
+    const clearance=id==='swiss-type-tight'?.012:id==='swiss-type-close'?.022:.04;
+    if(!/\s/u.test(prev.g.ch+cur.g.ch))d+=Math.max(em*tracking,em*clearance-gap);
+   }else if(id==='optical-spacing'||id==='compact-ink'){
     if(!typePunct(prev.g.ch)&&!typePunct(cur.g.ch)){
      const gap=b[axis]+edge(k,'left')*b[scale]-a[axis]-edge(k-1,'right')*a[scale];
      d+=clamp(em*(id==='optical-spacing'?.12:.035)-gap,-em*.28,em*.20);

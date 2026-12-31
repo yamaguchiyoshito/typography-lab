@@ -1,6 +1,6 @@
 // Art-directed arrangements. All coordinates are relative to the artboard.
 // A run keeps natural advance widths and a common axis; arbitrary text stays intact.
-const isEditorialLayout=id=>id.startsWith('editorial-')||id.startsWith('pop-');
+const isEditorialLayout=id=>id.startsWith('editorial-')||id.startsWith('pop-')||id.startsWith('swiss-');
 let editorialSegmenter=null,editorialText=null,editorialBoundaries=new Set();
 try{editorialSegmenter=new Intl.Segmenter('ja',{granularity:'word'})}catch{}
 function editorialBreaks(text){
@@ -58,7 +58,41 @@ function editorialPlan(id){
   lines.forEach((ids,j)=>{const yy=H*(y+(j-(lines.length-1)/2)*Math.min(.24,.78/count));let xx=x,aa=align;if(medium==='spread'&&count===2){xx=j===0?.10:.90;aa=j===0?'left':'right'}run(ids,{x:W*xx,y:yy,w:W*budget,em:M*em,align:aa,gap:.025})});return result
  }
  switch(id){
-
+ case 'swiss-left':
+ case 'swiss-baseline':
+ case 'swiss-step':{
+  // Match the native Swiss line break without losing source columns (including spaces).
+  const text=glyphs.map(g=>g.ch).join(''),lines=swissSplit(text);
+  const cut=lines.length>1?Array.from(text.slice(0,text.indexOf(lines[0])+lines[0].length)).length:n;
+  const parts=[all.slice(0,cut),all.slice(cut)];
+  const [a,b]=parts.map(ids=>{
+   const visible=i=>glyphs[i].ch.trim().length>0;
+   return lineWidth(ids.slice(ids.findIndex(visible),ids.findLastIndex(visible)+1));
+  });
+  const x=W*.065,budget=W-2*x;
+  if(!b){
+   run(parts[0],{x,y:H*(id==='swiss-left'?.37:id==='swiss-step'?.62:.5),w:budget,em:M*.52,gap:0});
+  }else if(id==='swiss-baseline'){
+   // Canvas draws glyphs through their middles. Convert the font baseline to
+   // that coordinate system before placing two runs at different point sizes.
+   ctx.save();ctx.font=font(fs);ctx.textBaseline='middle';
+   const baseline=-(ctx.measureText('H').alphabeticBaseline??-fs*.35)/fs;
+   ctx.restore();
+   const large=Math.min(.43*H*sizeFactor,.55*W/Math.max(.1,a));
+   const small=Math.min(large*.48,.265*W/b);
+   const y=H*.5+large*baseline;
+   parts.forEach((ids,j)=>{
+    const em=j?small:large;
+    run(ids,{x:j?W*.67:x,y:y-em*baseline,w:Infinity,em:em/sizeFactor,gap:0});
+   });
+  }else{
+   const step=id==='swiss-step',units=step?a+b:Math.max(a,b);
+   const em=Math.min(.36*H*sizeFactor,budget/Math.max(.1,units));
+   const dy=em*(step?1.18:1.07);
+   parts.forEach((ids,j)=>run(ids,{x:x+(step&&j?a*em:0),y:H*.5+(j-.5)*dy,w:Infinity,em:em/sizeFactor,gap:0}));
+  }
+  break;
+ }
  case 'pop-graphic-monumental':{const lines=splitAt(all,Math.min(3,Math.max(1,Math.ceil(all.length/5))));lines.forEach((ids,i)=>run(ids,{x:W*.075,y:H*(.12+.76*(i+.5)/lines.length),w:W*.85,em:M*.68/lines.length,gap:.012}));break}
  case 'pop-graphic-serial':for(let j=0;j<4;j++){const lines=splitAt(all,Math.min(2,Math.max(1,Math.ceil(all.length/5))));lines.forEach((ids,i)=>run(ids,{x:W*(.25+.5*(j%2)),y:H*(.06+.5*Math.floor(j/2)+.38*(i+.5)/lines.length),w:W*.42,em:M*.36/lines.length,align:'center',gap:.025}))}break;
  case 'pop-graphic-field':{const lines=splitAt(all,Math.min(3,Math.max(1,Math.ceil(all.length/5))));lines.forEach((ids,i)=>run(ids,{x:W*.085,y:H*(.22+.58*(i+.5)/lines.length),w:W*.78,em:M*.62/lines.length,gap:.025}));break}

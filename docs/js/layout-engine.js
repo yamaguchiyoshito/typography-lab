@@ -66,7 +66,28 @@ function editorialTypography(p,i,n,type){
 function currentPlacements(){
  const pop=typographyMode.startsWith('pop-'),modern=isEditorialTypography(typographyMode),type=modern||pop?'original':typographyMode;
  const placed=isEditorialLayout(layoutMode)?editorialPlan(layoutMode).map(({i,p})=>({i,g:glyphs[i],p:editorialTypography(p,i,glyphs.length,type)})):glyphs.map((g,i)=>({i,g,p:arrangedGlyph(g,i,glyphs.length,type,layoutMode)}));
- return pop?applyPopTypography(placed,typographyMode):isAdvancedTypography(typographyMode)?applyAdvancedTypography(placed,typographyMode):modern?applyEditorialTypography(placed,typographyMode):placed;
+ const result=pop?applyPopTypography(placed,typographyMode):isAdvancedTypography(typographyMode)?applyAdvancedTypography(placed,typographyMode):modern?applyEditorialTypography(placed,typographyMode):placed;
+ if(layoutMode.startsWith('swiss-'))alignSwissEdges(result);
+ return result;
+}
+// Align the actual ink after the independent typography pass has changed the
+// advances. An indent based on unadjusted glyph widths would break the step.
+function alignSwissEdges(placed){
+ let end=null;
+ for(const {items} of typographyRuns(placed)){
+  let left=Infinity,right=-Infinity;
+  for(const {g,p} of items){
+   if(p.skipNeutral||!g.ch.trim())continue;
+   const m=inkMetrics(g),scale=p.sx*(mode===1284?.5+values[mode][0]/100:1);
+   left=Math.min(left,p.x+(p.shapedWidth?-p.shapedWidth/2:m.left)*scale);
+   right=Math.max(right,p.x+(p.shapedWidth?p.shapedWidth/2:m.right)*scale);
+  }
+  if(!Number.isFinite(left))continue;
+  const anchor=items[0].p.anchorX;
+  const start=end===null?anchor:layoutMode==='swiss-step'?end:layoutMode==='swiss-baseline'?Math.max(anchor,end+W*.04):anchor;
+  for(const {p} of items)p.x+=start-left;
+  end=start+right-left;
+ }
 }
 function placementFit(l,r,top,bottom){
  if(['editorial-cut','editorial-fullbleed','editorial-section'].includes(layoutMode))return {f:1,dx:0,dy:0}; // crop is intentional, not an overflow bug

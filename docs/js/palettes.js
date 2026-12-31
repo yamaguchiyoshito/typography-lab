@@ -25,5 +25,6 @@ const paletteGroups=[
   ['白と濃青','#ffffff','#22368d'],['濃青と白','#172e75','#ffffff'],['濃赤と淡黄','#8a172b','#fff5b7'],['濃紫と薄緑','#4c2867','#def4b6']
  ]]
 ,
- ['Pop Art',popPalettes.map(([name,fg,bg])=>[name,fg,bg])]
+ ['Pop Art',popPalettes.map(([name,fg,bg])=>[name,fg,bg])],
+ ['Swiss Modernism',swissPalettes.map(([name,fg,bg])=>[name,fg,bg])]
 ];

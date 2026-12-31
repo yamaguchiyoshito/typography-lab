@@ -43,7 +43,15 @@ function paintFormatView(){if(formatView&&!formatView.hidden)composeFormat(forma
 function formattedOutput(){return composeFormat(formatExportCanvas,currentFormat.exportMockup)}
 function setFormat(v,auto=false){
  currentFormat=formatState(v);if($('formatPreset')){$('formatPreset').value=currentFormat.id;$('formatMargin').value=currentFormat.margin;$('formatMarginField').hidden=formatById.get(currentFormat.id)[4]!=='mat';$('formatMockup').checked=currentFormat.mockup;$('formatExportMockup').checked=currentFormat.exportMockup;$('formatMockup').disabled=currentFormat.id==='screen';$('formatExportMockup').disabled=currentFormat.id==='screen';document.querySelectorAll('[data-format-id]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.formatId===currentFormat.id)))}
- if(auto)setArrangement(typographyMode,currentFormat.id==='screen'?'original':'format-auto');resize();dirty=true;
+ if(auto&&labArtCurrent==='swiss'&&isSwissEffect(mode)&&swissNative()){
+  // Preserve manual colours and font while the medium selects a fitting structure.
+  const index=swissFormatIndex[currentFormat.id];
+  if(index!==undefined){
+   const type=swissTypographyRows.some(r=>r[0]===typographyMode)?swissTypographyRows[index][0]:typographyMode;
+   setArrangement(type,swissLayoutRows[index][0]);if(mode!==swissFirst+index)selectMode(swissFirst+index);
+  }
+ }else if(auto)setArrangement(typographyMode,currentFormat.id==='screen'?'original':'format-auto');
+ resize();dirty=true;
 }
 function initFormat(){
  const select=$('formatPreset'),options=$('formatOptions');

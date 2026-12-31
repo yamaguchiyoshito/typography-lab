@@ -11,7 +11,7 @@ const techniques=files.filter(f=>f.startsWith('js/techniques/'));
 assert.deepEqual([...techniques].sort(),readdirSync(resolve(docs,'js/techniques')).filter(f=>f.endsWith('.js')).map(f=>'js/techniques/'+f).sort());
 const catalog=readFileSync(resolve(docs,"catalog.html"),"utf8");
 const catalogFiles=[...catalog.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
-assert.deepEqual(catalogFiles,["js/registry.js",...techniques,"js/palettes.js","js/format-presets.js","js/layout-presets.js","js/background-expansion.js","js/music-backgrounds.js","js/background-presets.js","js/silhouette-assets.js","js/silhouette-presets.js","js/art-direction.js","js/catalog.js"],"Run npm run catalog:sync after adding techniques");
+assert.deepEqual(catalogFiles,["js/registry.js",...techniques,"js/palettes.js","js/format-presets.js","js/layout-presets.js","js/background-expansion.js","js/music-backgrounds.js","js/background-presets.js","js/silhouette-assets.js","js/silhouette-presets.js","js/art-direction.js","js/art-references.js","js/catalog.js"],"Run npm run catalog:sync after adding techniques");
 const explorer=readFileSync(resolve(docs,"explore.html"),"utf8");
 const explorerFiles=[...explorer.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
 assert.deepEqual(explorerFiles,["js/registry.js",...techniques,"js/palettes.js","js/format-presets.js","js/layout-presets.js","js/background-expansion.js","js/music-backgrounds.js","js/background-presets.js","js/silhouette-assets.js","js/silhouette-presets.js","js/explore.js"],"Run npm run catalog:sync after adding techniques");
@@ -21,7 +21,7 @@ assert.deepEqual(homeFiles,["js/registry.js",...techniques,"js/home.js"],"Run np
 const scope=vm.createContext({});
 for(const f of files){const source=readFileSync(resolve(docs,f),'utf8');const script=new vm.Script(source,{filename:f});if(f==='js/registry.js'||f.startsWith('js/techniques/'))script.runInContext(scope)}
 const count=vm.runInContext('validateRegistry(); modes.length',scope);
-assert(count===1316);
+assert(count===1319);
 const expectedNew=[20,16,16,16,16,12,8];
 assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(Object.values(modes.slice(1096,1200).reduce((a,m)=>(a[m[1]]=(a[m[1]]||0)+1,a),{})))",scope)),expectedNew);
 assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(Object.values(modes.slice(1200,1260).reduce((a,m)=>(a[m[1]]=(a[m[1]]||0)+1,a),{})))",scope)),[10,10,10,10,10,10]);
@@ -72,3 +72,23 @@ for(const m of homeThumbnails){const bytes=Buffer.from(m[1],'base64');assert.equ
 assert(!readFileSync(resolve(docs,'js/home.js'),'utf8').includes('createElement'));
 console.log('Homepage thumbnail assets valid: nine inline WebP previews');
 
+
+// Every active direction must have a source and an associated local thumbnail.
+const refSet=vm.runInNewContext(readFileSync(resolve(docs,'js/art-references.js'),'utf8')+'\nartReferences');
+const active=vm.runInNewContext(readFileSync(resolve(docs,'js/art-direction.js'),'utf8')+'\nArtDirection.activeProfiles.map(p=>p.id)',{window:{}});
+const images=[],sources=new Set();
+for(const key of active){
+ const refs=refSet[key];
+ assert(refs?.length,'Missing reference for '+key);
+ for(const [i,ref] of refs.entries()){
+  assert(ref.title&&ref.note&&ref.credit&&new URL(ref.url).protocol==='https:',key);
+  const file=key+'-'+i+'.webp';
+  const bytes=readFileSync(resolve(docs,'assets/references',file));
+  assert.equal(bytes.toString('ascii',0,4),'RIFF');
+  assert.equal(bytes.toString('ascii',8,12),'WEBP');
+  images.push(file);sources.add(ref.url);
+ }
+}
+assert.deepEqual(images.sort(),readdirSync(resolve(docs,'assets/references')).filter(name=>name.endsWith('.webp')).sort());
+assert.equal(sources.size,images.length);
+console.log('Art Direction references:',images.length,'sources with local previews');

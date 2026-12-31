@@ -6,7 +6,7 @@ const ArtDirection=(()=>{
  // id, title, description, effects (1-based), layouts, type, backgrounds,
  // font family preference, foreground/background pairs, weight/size, effect parameter range, density cap
  const rows=[
- ['swiss','Swiss Modernism','整列・明快な視覚階層','1285 1285 1285 1285 83 47','editorial-grid editorial-stack editorial-baseline editorial-justify','original optical-spacing tight','plain plain grid local-plane','sans','242424/f5f2ea 152a47/f1f4f7 b71c22/fff9eb','600 800 78 110','25 65 14'],
+ ['swiss','Swiss Modernism','左端・基線・行末で主題と副題を結ぶ','1317 1318 1319','swiss-left swiss-baseline swiss-step','swiss-type-close swiss-type-balanced swiss-type-tight','plain','sans','171816/f0efe9 161616/ffffff 132943/e9edf1 171816/ef4027 f5f2e9/20201f','700 700 97 106','42 66 0'],
  ['bauhaus','Bauhaus','幾何学的な面と機能性','1285 1285 1285 1285 62 33 46','editorial-cross editorial-grid editorial-asym grid','original compact-ink scale-junction','split diagonal triptych grid','geo','19262f/f5d64a f8efe0/bd302a f9e7c2/214f93','700 900 82 120','30 75 32'],
  ['art-deco','Art Deco','対称性と幾何装飾','1285 1285 1285 1285 32 31 46','editorial-symmetry editorial-center-stack circle editorial-arc','wide optical-spacing refined-air','rings hatch grid plain','serif','d8ba79/222025 f7e2b1/183b38 6a4928/f5e8cf','400 700 65 100','25 65 22'],
  ['constructivism','Constructivism','斜線・力学的配置・強い色面','1285 1285 1285 1285 155 83 62','diagonal editorial-oblique-cross editorial-cut editorial-asym','tight stretch keyword-weight','diagonal split local-plane','bold','f5e8c7/b72d29 171717/e4cf9b ffe9bf/262626','800 900 98 140','40 80 32'],
@@ -43,8 +43,20 @@ const ArtDirection=(()=>{
  // a composition, a typography treatment and a surface. Archived IDs still open
  // old shared URLs but do not participate in the picker or random direction.
  const curation={
- swiss:{intent:'情報を秩序へ変える。余白と共通軸が視覚階層を作る。',composition:'左軸・明確な段組み・モジュラーグリッド。文字は画面内に収める。',type:'中太〜太いサンセリフ。サイズ差で階層化し、字間は光学的に整える。',color:'白・生成りを主面に、黒または濃紺を主文字色とする。赤は限定的に使う。',surface:'無地または極細のグリッドのみ。',avoid:'波形、粒子化、過剰な縁取り、無秩序な回転。',size:[86,112],weights:['400','700'],maxBg:14,recipes:[
- [1285,'editorial-stack','optical-spacing','plain'],[1285,'editorial-grid','original','grid'],[1285,'editorial-baseline','optical-spacing','plain']]},
+ swiss:{
+   intent:'主題と副題が共有する軸で、視線を次の行へ送る。',
+   composition:'左端揃えは主題と副題の左端を揃える。共通基線は主題の一行目と右の副題の基線を合わせる。行末折り返しは上段の右端から下段を始め、その左端に副題を置く。副題が空なら主題だけで組み直す。',
+   type:'太い角ゴシックとサンセリフ。字面の端を実測し、和文の助詞や欧文の単語が不自然に分かれない位置で改行する。主題が小さくなりすぎる場合は副題を折り返す。',
+   color:'生成り・白・淡い灰青に黒や濃紺を置く。朱のアクセント、朱地、暗い地に紙白を使う構成を含む五組。単色でも揃えの規則を保つ。',
+   surface:'無地。文字の位置と余白だけで段組みを示す。書影では上下の距離、正方形では左右の均衡、スマホ壁紙では上部の空きを重視する。',
+   avoid:'罫線によるグリッドの強調、助詞だけの行、回転や影、画面外への裁ち落とし。',
+   size:[97,106],weights:['700'],maxBg:0,params:[[42,66],[38,65]],
+   recipes:[
+    [1317,'swiss-left','swiss-type-close','plain'],
+    [1318,'swiss-baseline','swiss-type-balanced','plain'],
+    [1319,'swiss-step','swiss-type-tight','plain']
+   ],paletteMap:[[1,0,2],[2,0,3],[1,0,4]]
+ },
  bauhaus:{intent:'文字と幾何学的な面を等価な造形要素として扱う。',composition:'非対称の軸と明快な二分割・斜線。主題は面の重心を作る。',type:'幾何学的なゴシック、太字。文字群を凝集させる。',color:'赤・青・黄を中心に、黒・生成りと強く対比。色面は二〜三領域に抑える。',surface:'斜めの色面、二分割、グリッド。平面的で明瞭。',avoid:'写実的な光、ぼかし、微粒子、複雑な装飾。',size:[98,128],weights:['700','900'],maxBg:36,recipes:[
  [1285,'editorial-asym','original','diagonal'],[1285,'editorial-grid','compact-ink','grid'],[1285,'editorial-block','compact-ink','split']]},
  'pop-art':{intent:'活字そのものを大衆印刷の強い像へ変える。平面色、余白、反復、尺度、正負の関係で成立させる。',composition:'Monumental / Serial / Color Field / Screenprint / Cropped / Negative の六つの造形規則。裁ち落とし以外は全文の判読を保つ。裁ち落としには全文の小さな活字面を残す。',type:'太いサンセリフ。実測した行幅とインク境界で組む。文字の不規則な大小・回転は行わない。',color:'8組の限定特色。彩度は高くても色数を抑え、各色面の文字コントラストを確保する。',surface:'無地を原則とし、必要なときだけ紙の微細な粒子を加える。色面自体が構図であり装飾ではない。',avoid:'太い縁取り、二重輪郭、擬似立体影、漫画の集中線、放射、ジグザグ、全面網点、跳ねる基線。',size:[96,110],weights:['900'],maxBg:18,recipes:[
@@ -54,7 +66,7 @@ const ArtDirection=(()=>{
  [1314,'pop-graphic-print','pop-type-optical','pop-field-paper'],
  [1315,'pop-graphic-crop','pop-type-air','plain'],
  [1316,'pop-graphic-negative','pop-type-tall','plain']
- ],paletteMap:[[0,1,5],[1,3,5],[0,3,7],[1,2,7],[2,4,6],[3,4,6]]},
+ ],params:[[32,63],[38,72]],paletteMap:[[0,1,5],[1,3,5],[0,3,7],[1,2,7],[2,4,6],[3,4,6]]},
  'op-art':{intent:'色の情報を削り、周期性・反転・干渉そのものを知覚させる。',composition:'中央対称、等間隔、反復。視覚の中心は一つ。',type:'均質なサンセリフ。輪郭は連続し、文字の反復間隔を明確にする。',color:'黒と白に近い無彩色。色相ではなく明暗差で成立させる。',surface:'斜線、同心円、干渉縞。反復密度を管理する。',avoid:'多色、ランダムな粒子、装飾的な曲線、過剰な変形。',size:[92,124],weights:['700','900'],maxBg:29,recipes:[
  [1285,'editorial-symmetry','original','hatch'],[1285,'original','tight','rings'],[32,'original','wide','hatch'],[1285,'grid','wide','interference']]},
  'japanese-minimalism':{intent:'文字のある場所ではなく、文字の周囲に残る間を構図の主役とする。',composition:'非対称の余白、静かな縦組み、左下または上部の小さな重心。',type:'明朝を基準に、標準ウェイトと自然な字間。行や字の間を広く保つ。',color:'墨、紙、深緑、茶。低彩度で色数を制限する。',surface:'無地、微かな紙繊維。余白は均質に保つ。',avoid:'極太字、高彩度、全面充填、強い影、密集する装飾。',size:[58,88],weights:['400'],maxBg:10,recipes:[
@@ -93,26 +105,46 @@ const ArtDirection=(()=>{
    if(p.rule){
      const recipes=p.rule.recipes.filter(r=>r[0]<=reg.effects.length&&ids(reg.layouts).has(r[1])&&ids(reg.typography).has(r[2])&&reg.backgrounds.some(b=>b.id===r[3]));
      const match=r=>recipeKeys.reduce((sum,k,i)=>sum+(!axes.has(k)&&s[k]===r[i]?1:0),0);
-     const highest=Math.max(...recipes.map(match)),matched=recipes.filter(r=>match(r)===highest);
-     const different=matched.filter(r=>recipeKeys.some((k,i)=>axes.has(k)&&s[k]!==r[i]));const pool=different.length?different:matched;
+     // Swiss styles have a one-to-one relationship between effect, layout and type.
+     // For a single unlocked axis, prefer a real change before scoring locked settings.
+     const changed=r=>recipeKeys.some((k,i)=>axes.has(k)&&s[k]!==r[i]);
+     const alternatives=p.id==='swiss'?recipes.filter(changed):[];
+     const eligible=alternatives.length?alternatives:recipes;
+     const highest=Math.max(...eligible.map(match)),matched=eligible.filter(r=>match(r)===highest);
+     const different=matched.filter(changed),pool=different.length?different:matched;
      recipe=Number.isInteger(options.recipeIndex)?recipes[options.recipeIndex]||pool[0]:pool[Math.floor(rand()*pool.length)]||null;
    }
 
    if(axes.has('tech')){const pool=p.effects.filter(i=>i>0&&i<=reg.effects.length);s.tech=recipe?recipe[0]:axes.size===1?draw(pool,s.tech):pool[Math.floor(rand()*pool.length)]??s.tech;}
    if(axes.has('font')){
      const pool=options.fonts||reg.fonts.map(r=>r[0]),matches=pool.filter(f=>{const label=reg.fonts.find(r=>r[0]===f)?.[1]||f;return fonts[p.font].test(label.replace(/sans-serif/ig,p.font==='serif'||p.font==='mincho'?'sans':'sans-serif'))||((p.font==='serif'||p.font==='mincho')&&/(^|,\s*)serif$/.test(f))});
-     const strong=p.id==='pop-art'?matches.filter(f=>/Noto Sans|Hiragino Sans|Helvetica|Arial|ゴシック|sans-serif/i.test(f+' '+(reg.fonts.find(r=>r[0]===f)?.[1]||''))&&!/Impact|Arial Black|丸|Rounded/i.test(f)) :p.font==='bold'?matches.filter(f=>/Impact|Arial Black|極太|Hiragino Sans|Noto Sans JP/i.test(f+' '+(reg.fonts.find(r=>r[0]===f)?.[1]||''))):[];
+     // Match the first family, not the sans-serif fallback of display faces.
+     // Preserve explicitly selected local families, including mixed Theater pools.
+     let strong=[];
+     if(p.id==='swiss')strong=pool.filter(f=>/^(?:local:|sans-serif$|system-ui\b|["']?(?:Helvetica|Arial(?! Black)|Hiragino Sans|Noto Sans|Yu Gothic)\b)/i.test(f));
+     else if(p.id==='pop-art')strong=matches.filter(f=>/Noto Sans|Hiragino Sans|Helvetica|Arial|ゴシック|sans-serif/i.test(f+' '+(reg.fonts.find(r=>r[0]===f)?.[1]||''))&&!/Impact|Arial Black|丸|Rounded/i.test(f));
+     else if(p.font==='bold')strong=matches.filter(f=>/Impact|Arial Black|極太|Hiragino Sans|Noto Sans JP/i.test(f+' '+(reg.fonts.find(r=>r[0]===f)?.[1]||'')));
      s.font=draw(strong.length?strong:matches.length?matches:pool,s.font);
      const supported=[400,700,900],weights=supported.filter(w=>w>=p.range[0]&&w<=p.range[1]);
      s.weight=p.rule?draw(p.rule.weights,s.weight):String(weights.length?weights[Math.floor(rand()*weights.length)]:supported.reduce((a,b)=>Math.abs(b-p.range[0])<Math.abs(a-p.range[0])?b:a));
      s.size=int(p.range[2],p.range[3]);
    }
-   if(axes.has('layout')){let pool=p.layouts.filter(id=>ids(reg.layouts).has(id));if(p.id!=='pop-art'&&Array.from((s.text||' ').trim()).length<2)pool=pool.filter(id=>['original','editorial-margin','editorial-corner','vertical'].includes(id));s.layout=recipe&&pool.includes(recipe[1])?recipe[1]:draw(pool.length?pool:['original'],s.layout)}
-   if(axes.has('typography')){let pool=p.typography.filter(id=>ids(reg.typography).has(id));if(p.id!=='pop-art'&&Array.from((s.text||' ').trim()).length<2)pool=['original'];if(['grid','circle','spiral','sine','vertical'].includes(s.layout))pool=pool.filter(id=>!['optical-spacing','word-spaces','word-density'].includes(id));s.typography=recipe&&pool.includes(recipe[2])?recipe[2]:draw(pool.length?pool:['original'],s.typography)}
+   const singleGlyph=!['swiss','pop-art'].includes(p.id)&&Array.from((s.text||' ').trim()).length<2;
+   if(axes.has('layout')){let pool=p.layouts.filter(id=>ids(reg.layouts).has(id));if(singleGlyph)pool=pool.filter(id=>['original','editorial-margin','editorial-corner','vertical'].includes(id));s.layout=recipe&&pool.includes(recipe[1])?recipe[1]:draw(pool.length?pool:['original'],s.layout)}
+   if(axes.has('typography')){let pool=p.typography.filter(id=>ids(reg.typography).has(id));if(singleGlyph)pool=['original'];if(['grid','circle','spiral','sine','vertical'].includes(s.layout))pool=pool.filter(id=>!['optical-spacing','word-spaces','word-density'].includes(id));s.typography=recipe&&pool.includes(recipe[2])?recipe[2]:draw(pool.length?pool:['original'],s.typography)}
    if(axes.has('palette')){
      let pairs=p.palettes;if(p.rule?.paletteMap&&recipe){const indices=p.rule.paletteMap[p.rule.recipes.indexOf(recipe)];if(indices)pairs=indices.map(i=>p.palettes[i])}
      let pool=pairs.filter(([a,b])=>contrast(a,b)>=3);
-     if(options.rapid){const safe=pool.filter(([,b])=>Math.abs(shade(b)-shade(state.bg))<48);if(safe.length)pool=safe}
+     if(options.rapid){
+       const near=([,b])=>Math.abs(shade(b)-shade(state.bg))<48;
+       const safe=pool.filter(near);
+       if(safe.length)pool=safe;
+       else if(p.id==='swiss'){
+         // In rapid playback keep a compatible ground across a change of composition.
+         const compatible=p.palettes.filter(near);
+         if(compatible.length)pool=compatible;
+       }
+     }
      const different=pool.filter(([a,b])=>a!==s.ink||b!==s.bg);const pair=draw(different.length?different:pool,null)||p.palettes[0];[s.ink,s.bg]=pair;
    }
    if(axes.has('background')){
@@ -120,7 +152,10 @@ const ArtDirection=(()=>{
      const busy=[33,34,48,75,21,50,51].includes(s.tech)||['grid','editorial-grid','editorial-overlay','editorial-dual-scale'].includes(s.layout);
      const cap=busy?Math.min(p.maxBg,23):p.maxBg;s.bgStrength=s.background==='plain'?0:int(Math.round(cap*(p.rule?.maxBg>=30?.75:.55)),cap);s.bgScale=int(80,135);s.bgMotion=['kinetic','futurism','musical','temporal','organic','glitch','psychedelic'].includes(p.id)?int(35,75):int(10,35);
    }
-   if(axes.has('params')){s.a=p.id==='pop-art'?int(32,63):s.tech===1285?int(47,60):p.rule?int(18,38):int(...p.params);s.b=p.id==='pop-art'?int(38,72):s.tech===1285?int(90,100):p.rule?int(36,65):int(...p.params);s.seed=int(0,999999)}
+   if(axes.has('params')){
+     const [first,second]=p.rule?.params??(s.tech===1285?[[47,60],[90,100]]:p.rule?[[18,38],[36,65]]:[p.params,p.params]);
+     s.a=int(...first);s.b=int(...second);s.seed=int(0,999999);
+   }
    return s;
  }
  // A compact common selector. The live artwork itself is the authoritative preview.

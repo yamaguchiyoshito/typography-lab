@@ -1,6 +1,6 @@
 # Typography Lab
 
-1316種類の文字表現を選択し、入力文字、配色、2つのパラメータをリアルタイムに調整する実験室。
+1319種類の文字表現を選択し、入力文字、配色、2つのパラメータをリアルタイムに調整する実験室。
 
 - トップページ: https://yamaguchiyoshito.github.io/typography-lab/
 - 実験室: https://yamaguchiyoshito.github.io/typography-lab/lab.html — パラメータ調整・全画面・PNG/GIF保存。旧 `index.html?tech=...` リンクは引き継ぎます。
@@ -68,14 +68,14 @@ npm run check
 
 1. 対応する `docs/js/techniques/NN-category.js` を編集します。
 2. `registerTechniques` の配列末尾へ ID・名前・カテゴリ・説明・パラメータ名2つ・詳細の計7要素を登録します。
-3. 同ファイルの描画関数の switch に同じIDの case を追加します。IDは0始まり、画面番号はID + 1。次のIDは1316。既存IDを変更・再利用しません。
+3. 同ファイルの描画関数の switch に同じIDの case を追加します。IDは0始まり、画面番号はID + 1。次のIDは1319。既存IDを変更・再利用しません。
 4. 新カテゴリの場合はファイルを作成し、`docs/lab.html` の `registry.js` と `app.js` の間に script を追加してください。
 5. `npm run catalog:sync` 、`npm run check` とブラウザ試験を実行します。
 
 ```js
-[1316,"文字の新表現","形態","説明","強度","密度","描画の仕組み"]
+[1319,"文字の新表現","形態","説明","強度","密度","描画の仕組み"]
 // 同じファイルの switch 内
-case 1316: {
+case 1319: {
   for (const p of pts) {
     ctx.globalAlpha = .2 + b * .8;
     dot(p.x + Math.sin(t + p.y * .03) * a * 20, p.y, step * .6);
@@ -282,6 +282,10 @@ https://yamaguchiyoshito.github.io/typography-lab/composition-gallery.html
 
 LabとTheaterの **Art Direction** は、作品の美的方向性を選ぶ上位の生成軸。単なる技法の寄せ集めではなく、候補を制約付きで組み合わせる。自由（従来どおり）、指定（同じ方向性で変奏）、ランダム（作品ごとに方向性を変更）から選択できる。Labでは変奏ボタン・全画面ランダム送り、Theaterでは変奏ボタン・通常の作品送りに対応。指定時の初回適用は全対象軸を生成し、その後は選択されたランダム対象だけを変える。方向性自体をランダムにする場合は全対象軸を生成する。人物・媒体は元の設定または個別のランダム設定に従う。
 
+[10方向・22点の参考画像を開く](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images)。作品名・作家名・収蔵先・着眼点も検索できる。資料は造形上の比較のために選定しており、各作家を特定の様式に分類する意図はない。リンクと着眼点は `docs/js/art-references.js` で管理する。比較用の縮小図版は `docs/assets/references/{方向性ID}-{連番}.webp` に長辺360px以内で保存する。各図版から出典を開ける。各作品の権利は原作者・権利者に帰属する。
+
+旧版を含む方向性の一覧
+
 - 構成・秩序：Swiss Modernism / Bauhaus / Art Deco / Constructivism / Editorial
 - 色彩・刺激：Pop Art / Op Art / Psychedelic / Vaporwave / Neo Pop
 - 余白・静寂：Japanese Minimalism / Minimalism / Quiet Luxury / Monastic / Nordic
@@ -291,7 +295,19 @@ LabとTheaterの **Art Direction** は、作品の美的方向性を選ぶ上位
 
 プロファイルを追加する場合は `docs/js/art-direction.js` のデータを追加。各行に安定ID、説明、技法ID候補、文字組み、レイアウト、背景、フォント系統、限定配色、文字の太さ/サイズ、技法パラメータ範囲、背景強度上限を定義する。前景/背景のコントラスト3:1以上、密度の高い組み合わせでは背景の強度上限を下げる。高速再生時は既存の明度差制限を維持。Apple Musicのジャケット配色・音響背景・歌詞などを明示的に有効にした場合はそれらの演出を重ねるので、実際の配色・配置がプロファイル候補と異なることがある。
 
-URLには `artMode`（固定IDまたはrandom）と `artDirection`（作品の方向性）と作品パラメータを保存し、具体的な作品を再現する。新規の技法IDは追加しない。テストは `npm run test:art-direction`。
+URLには `artMode`（固定IDまたはrandom）と `artDirection`（作品の方向性）と作品パラメータを保存し、具体的な作品を再現する。テストは `npm run test:art-direction`。
+
+### Swiss Modernism
+
+[専用の3技法](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=effect&category=Swiss+Modernism) は主題と副題をまとめて計測する。現行の1〜1316を維持し、旧Pop Artで廃止済みだった1317〜1319に割り当てた。
+
+| 番号 | 構図 | 主題と副題の関係 |
+| --- | --- | --- |
+| 1317 | 左端揃え | 行頭の字面を揃え、下方に副題を置く。書影・雑誌表紙に適用。 |
+| 1318 | 共通基線 | 右の副題の基線を主題の一行目に合わせる。アルバム・正方形に適用。 |
+| 1319 | 行末折り返し | 上段の終端から下段を始める。下段の左端を副題と共有する。スマホ壁紙に適用。 |
+
+副題を空にすると主題だけを再配置する。分割できない一語や副題が小さくなりすぎる場合は左端揃えを使う。実験室では同じ書体と配色で構図を比較できる。文字組み3種、レイアウト3種、配色5組を個別に選べる。検証は `npm run test:swiss`。
 
 ### ジャケット色調背景
 
@@ -303,7 +319,7 @@ Theater の Space／再生・一時停止は作品送りだけを制御する。
 
 ## Pop Art — Graphic editions
 
-旧装飾系の10文字表現、8文字組み、8レイアウト、8背景、12配色を削除し、6文字表現・4文字組み・6レイアウト・3背景・8配色へ再構成した。1311〜1316は意図的な置換、1317〜1320は廃止。1〜1310は変更しない。旧Pop Artの共有URLは同一作品を再現しない。
+旧装飾系の10文字表現、8文字組み、8レイアウト、8背景、12配色を削除し、6文字表現・4文字組み・6レイアウト・3背景・8配色へ再構成した。1311〜1316は意図的な置換、旧1317〜1320はこの時点で廃止。1〜1310は変更しない。旧Pop Artの共有URLは同一作品を再現しない。
 
 - Monumental Pop / Serial Pop / Color Field Pop / Screenprint Pop / Cropped Pop / Negative Pop
 - 特色印刷の造形原理を、文字の尺度・反復・面・裁ち落とし・正負反転で表す。

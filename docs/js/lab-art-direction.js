@@ -18,7 +18,13 @@ function labArtApply(modeChoice,recipeIndex){
  if(gifExporting){labArtSync();return}
  labArtMode=ArtDirection.validMode(modeChoice);
  if(labArtMode==='free'){labArtCurrent=null;labArtSync();syncShareUrl();resetFullShuffle();return}
- const next=labArtConstrain(shuffleSnapshot(),ArtDirection.allAxes,Number.isInteger(recipeIndex)?{recipeIndex}:{});next.time=.8;
+ if(labArtMode==='swiss'&&labArtCurrent!=='swiss'&&!Number.isInteger(recipeIndex)){
+  recipeIndex=swissFormatIndex[currentFormat.id]??2;
+ }
+ const options=Number.isInteger(recipeIndex)?{recipeIndex,...(labArtMode==='swiss'?{random:()=>.41}:{})}:{};
+ // Compare compositions using the current font and colours. Variation stays random.
+ const axes=labArtMode==='swiss'&&labArtCurrent==='swiss'&&Number.isInteger(recipeIndex)?['tech','typography','layout','params']:ArtDirection.allAxes;
+ const next=labArtConstrain(shuffleSnapshot(),axes,options);next.time=.8;
  applyShuffleSnapshot(next);resetFullShuffle();labArtSync();syncShareUrl();
 }
 function initLabArtDirection(){

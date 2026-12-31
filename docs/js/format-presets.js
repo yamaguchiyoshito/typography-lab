@@ -1,4 +1,5 @@
 // Medium and arrangement are independent. Ratios are width / height.
+const swissFormatIndex={book:0,magazine:0,album:1,square:1,'mat-square':1,phone:2};
 const formatRows=[
  ['screen','フルスクリーン',0,'画面比率','screen',[[1,.5,.50,.84,.28,'center'],[1,.10,.81,.72,.12,'left'],[2,.5,.50,.92,.44,'center']]],
  ['book','書影',2/3,'2:3','book',[[2,.10,.28,.81,.30,'left'],[3,.50,.47,.77,.23,'center'],[1,.87,.75,.80,.14,'right']]],
