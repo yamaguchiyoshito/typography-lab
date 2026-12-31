@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>HIP HOP MV — Art Direction Library</title>
-  <meta name="description" content="HIP HOPのMVを中心に、監督と美術・衣装・撮影チームが作る世界を24方向、49作品、72枚の図版で見比べる。">
+  <meta name="description" content="HIP HOPのMVを中心に、監督と美術・衣装・撮影チームが作る世界を36方向、73作品、96枚の図版で見比べる。">
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="collection.js?v=2"></script>
-  <script defer src="app.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="collection.js?v=3"></script>
+  <script defer src="app.js?v=3"></script>
 </head>
 <body>
   <header>
@@ -28,7 +28,7 @@
         <div class="wrap feature">
           <div id="cover"></div>
           <div class="intro">
-            <p class="micro">FILM STUDIES <span></span> 1997 – 2026</p>
+            <p class="micro">FILM STUDIES <span></span> 1995 – 2026</p>
             <h1>HIP HOP <em>MV</em></h1>
             <p>美術、衣装、光、人物の配置。<br>監督たちが描く世界を、作品から読み解く。</p>
             <p class="stats"></p>
@@ -59,7 +59,9 @@
         <div class="filters">
           <div id="groups" role="group" aria-label="収録範囲とテーマで絞り込む">
             <button data-group="">すべて</button>
-            <button data-edition="2" aria-pressed="false">追加12方向</button>
+            <button data-edition="3" aria-pressed="false">新着 95–106</button>
+            <button data-edition="2" aria-pressed="false">83–94</button>
+            <button data-edition="1" aria-pressed="false">71–82</button>
             <select id="theme" aria-label="テーマで絞り込む"><option value="">テーマを選択</option></select>
           </div>
           <div class="result"><output id="count" aria-live="polite"></output><button id="reset" hidden>条件を解除 ×</button></div>
@@ -78,11 +80,20 @@
     <form method="dialog"><button aria-label="閉じる">×</button></form>
     <p class="micro">ABOUT THIS COLLECTION</p>
     <h2 id="info-title">収録について</h2>
-    <p>ヒップホップのMVを中心に、監督や制作チームが美術、衣装、光、人物の動きをどう組み合わせたかを見比べるライブラリです。24の見出しは比較のために付けた仮称です。番号は元の調査資料に合わせました。</p>
-    <p>初回の71〜82に続き、83〜94では2作品ずつを比較し、最も近い初回の演出との違いも紹介します。作品ごとに、映像賞、監督への評価、批評や反響のいずれかと、確認できた制作クレジットを掲載しています。</p>
+    <p>ヒップホップのMVを中心に、監督や制作チームが美術、衣装、光、人物の動きをどう組み合わせたかを見比べるライブラリです。36の見出しは比較のために付けた仮称です。番号は元の調査資料に合わせました。</p>
+    <p>初回の71〜82、第2回の83〜94に続き、95〜106では身体の輪郭、部屋と展示、時間の見せ方、人物の立場に注目しました。各方向に2作品を並べ、関連する既存の演出との違いも紹介します。</p>
+    <p>作品ごとに、映像賞、監督への評価、批評や反響のいずれかと、確認できた制作クレジットを掲載しています。101のように作り手の証言がある場合を除き、作品の組み合わせはこのライブラリでの比較のために選びました。</p>
     <p>比較のため、74と85にはR&amp;B作品、82にはラッパーが出演するテクノ作品も含めました。85の『The Story of O.J.』には人種差別の歴史を描くために引用された戯画があります。</p>
     <p>図版は撮影スチル、公式サムネイル、制作スタジオの比較資料などを含みます。権利は各権利者に帰属します。画像を選ぶと全体と掲載元を確認できます。5色の帯は各作品の先頭画像から抽出した参考色です。</p>
     <p class="date">調査日　2026年12月31日</p>
+  </dialog>
+  <dialog id="comparison" aria-labelledby="comparison-title">
+    <div class="viewer-bar">
+      <h2 id="comparison-title"></h2>
+      <form method="dialog"><button aria-label="比較を閉じる">×</button></form>
+    </div>
+    <div id="comparison-images"></div>
+    <p id="comparison-note"></p>
   </dialog>
   <dialog id="viewer" aria-labelledby="photo-title">
     <div class="viewer-bar">

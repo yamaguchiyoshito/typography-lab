@@ -1884,5 +1884,857 @@ const filmDirections = [
         ]
       }
     ]
+  },
+  {
+    "id": 95,
+    "title": "編み髪で人の通り道を描く",
+    "group": "身体の輪郭",
+    "edition": 3,
+    "short": "ミッシーの髪を別の人が跳び越える。リゾの髪が、さっきまで本人のいた段に届く。髪の先を追うと、人が動いた跡が見える。",
+    "principle": "編み髪を足もとよりずっと先へ延ばす。路上で弧を描けば、人が跳ぶ位置を示す。階段に垂らせば、歩いてきた道筋が残る。",
+    "compare": "縄跳びの一回は、髪が一周する時間。階段の一段は、髪が床に残す距離。前者では次の跳躍を待ち、後者では歩いてきた道を目で戻る。",
+    "ask": "髪の先端だけを追うと、次に誰がどこを動くかわかるか。",
+    "near": 73,
+    "difference": "73では大勢の身体を組んで空間に形を与える。ここでは、一人の髪を端まで目で追うと、別の人が跳ぶ範囲や、本人が歩いた距離がわかる。",
+    "works": [
+      {
+        "title": "Throw It Back",
+        "artist": "Missy Elliott",
+        "year": 2019,
+        "directors": [
+          "Daniel Russell"
+        ],
+        "video": "https://www.youtube.com/watch?v=9rOKdATrV4g",
+        "look": "夜の路上で両側に延びた編み髪を縄にして、ダンサーが跳ぶ。中央のミッシーがほとんど動かないので、髪の描く弧がよく見える。",
+        "focus": "縄跳び・髪型・ダンス",
+        "proof": "The FADERは監督への取材記事で、2019年を代表するMVの一つに挙げた。",
+        "proofLink": "https://www.thefader.com/2019/09/06/daniel-russell-normani-missy-cardi-b-director-interview",
+        "colors": [
+          "#0a1519",
+          "#1a3035",
+          "#234b61",
+          "#795347",
+          "#3b6f8d"
+        ],
+        "frames": [
+          {
+            "file": "95-0-0.webp",
+            "caption": "夜の路上で両側に延びた編み髪を縄にして、ダンサーが跳ぶ。中央のミッシーがほとんど動かないので、髪の描く弧がよく見える。",
+            "source": "https://www.dazeddigital.com/beauty/article/45725/1/jump-rope-hair-and-other-fire-beauty-looks-in-missy-elliott-throw-it-back-video"
+          }
+        ]
+      },
+      {
+        "title": "Rumors",
+        "artist": "Lizzo feat. Cardi B",
+        "year": 2021,
+        "directors": [
+          "Tanu Muino"
+        ],
+        "video": "https://www.youtube.com/watch?v=4P9XUrniiK4",
+        "look": "空中に浮かぶ階段を降りるリゾの背後に、約13メートルの編み髪が続く。足が通り過ぎた段を黒い線がなぞり、画面の外まで伸びる。",
+        "focus": "階段・髪型・動線",
+        "crew": "ヘア　Shelby Swain",
+        "crewLink": "https://www.allure.com/story/lizzo-cardi-b-rumors-music-video-beauty-moments",
+        "proof": "NYLONが2021年8月のベストMV10選に選出。CGや美術とともに、43.5フィートの編み髪を評価した。",
+        "proofLink": "https://www.nylon.com/entertainment/best-music-videos-august-2021",
+        "source": "https://www.allure.com/story/lizzo-cardi-b-rumors-music-video-beauty-moments",
+        "colors": [
+          "#231c25",
+          "#35343d",
+          "#43474e",
+          "#565e63",
+          "#9c735e"
+        ],
+        "frames": [
+          {
+            "file": "95-1-0.webp",
+            "caption": "空中に浮かぶ階段を降りるリゾの背後に、約13メートルの編み髪が続く。足が通り過ぎた段を黒い線がなぞり、画面の外まで伸びる。",
+            "source": "https://www.independent.co.uk/life-style/fashion/lizzo-braids-43-feet-long-rumors-video-b1903219.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 96,
+    "title": "服で肘と腰の位置を隠す",
+    "group": "身体の輪郭",
+    "edition": 3,
+    "short": "風船のように丸い服と、箱のように四角い服。どちらも膝や肘が見えにくく、布のしわや鎖の揺れから動きを読む。",
+    "principle": "首から下を風船や箱に近づける。肘や腰の曲がり方が読めなくなると、わずかな首の傾きだけで、大きな塊が踊って見える。",
+    "compare": "丸い服には光沢の筋が走り、四角い服の前では鎖が振れる。輪郭をほとんど変えずに、動いた量を別のものに伝えている。",
+    "ask": "服から光沢と鎖を取り去ると、踊りのどこが読めなくなるか。",
+    "near": 79,
+    "difference": "79は部屋と人物を並べて、寸法のずれに気づかせる。こちらは背景を隠しても、顔と服の動きだけで違和感が残る。",
+    "works": [
+      {
+        "title": "The Rain (Supa Dupa Fly)",
+        "artist": "Missy Elliott",
+        "year": 1997,
+        "directors": [
+          "Hype Williams"
+        ],
+        "video": "https://www.youtube.com/watch?v=hHcyJPTTn9w",
+        "look": "空気を入れた黒い衣装が魚眼レンズの円に沿って膨らむ。胸と腕が一塊になり、肩をすくめた動きが光沢のしわに表れる。",
+        "focus": "魚眼レンズ・空気・光沢",
+        "proof": "Rolling StoneのヒップホップMV150選に入り、体型をめぐる業界の規範に挑んだ衣装が評価された。",
+        "proofLink": "https://au.rollingstone.com/music/music-lists/150-greatest-hip-hop-videos-all-time-list-49286/missy-elliott-the-rain-supa-dupa-fly-2-49436",
+        "credit": "https://models.com/work/video-missy-elliott---the-rain-supa-dupa-fly",
+        "colors": [
+          "#211e23",
+          "#464249",
+          "#6f6d78",
+          "#9a9ca6",
+          "#dbdfe1"
+        ],
+        "frames": [
+          {
+            "file": "96-0-0.webp",
+            "caption": "空気を入れた黒い衣装が魚眼レンズの円に沿って膨らむ。胸と腕が一塊になり、肩をすくめた動きが光沢のしわに表れる。",
+            "source": "https://i.ytimg.com/vi/hHcyJPTTn9w/maxresdefault.jpg"
+          }
+        ]
+      },
+      {
+        "title": "I Love It",
+        "artist": "Kanye West & Lil Pump feat. Adele Givens",
+        "year": 2018,
+        "directors": [
+          "Kanye West",
+          "Amanda Adelson"
+        ],
+        "video": "https://www.youtube.com/watch?v=cwQgjq0mCdE",
+        "look": "二人の肩から袖までが直角に折れ、箱の上に顔が乗る。手を隠すと、首から下げた鎖の揺れが歩幅を伝える。",
+        "focus": "箱・衣装・ネックレス",
+        "proof": "箱形の衣装がファンの間で再現され、HypebeastがTabasko Sweetによる自作の手順を紹介した。",
+        "proofLink": "https://hypebeast.com/2018/9/kanye-west-lil-pump-diy-i-love-it-outfit",
+        "credit": "https://pitchfork.com/news/kanye-and-lil-pump-drop-new-song-i-love-it-with-spike-jonze-directed-video-watch/",
+        "colors": [
+          "#5e3d36",
+          "#7d7068",
+          "#a69082",
+          "#caac9b",
+          "#f4d7bd"
+        ],
+        "frames": [
+          {
+            "file": "96-1-0.webp",
+            "caption": "二人の肩から袖までが直角に折れ、箱の上に顔が乗る。手を隠すと、首から下げた鎖の揺れが歩幅を伝える。",
+            "source": "https://i.ytimg.com/vi/cwQgjq0mCdE/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 97,
+    "title": "目と口だけ明暗を裏返す",
+    "group": "身体の輪郭",
+    "edition": 3,
+    "short": "光る顔に目と口が黒く抜ける。次は暗がりから赤い目と白い歯が浮く。明暗が入れ替わっても、視線を感じるのは同じだ。",
+    "principle": "顔の表面と、目や口の明暗を大きく離す。光る顔に穴が三つ開くか、暗がりに目と歯が浮くか。表情をつくる最小限の形が見えてくる。",
+    "compare": "バスタの顔では口が黒い穴になる。ドージャの顔では歯が白い線になる。口を開けた瞬間、顔の中に増えるのが暗い面か、明るい面かを比べたい。",
+    "ask": "額と頬を隠しても、こちらを向いた瞬間がわかるか。",
+    "near": 77,
+    "difference": "77は表情が動いた瞬間に宝飾が光る。ここでは、肌と目や口に設けた明暗差が、顔全体を仮面のように見せる。",
+    "works": [
+      {
+        "title": "Put Your Hands Where My Eyes Could See",
+        "artist": "Busta Rhymes",
+        "year": 1997,
+        "directors": [
+          "Hype Williams",
+          "Busta Rhymes"
+        ],
+        "video": "https://www.youtube.com/watch?v=GSoQDaXh144",
+        "look": "ブラックライトの下で額と頬が黄色く浮き上がり、両目と開いた口が黒く抜ける。口を開く幅が、そのまま顔の模様を変える。",
+        "focus": "ブラックライト・蛍光塗料・顔",
+        "proof": "Rolling StoneのヒップホップMV150選に入り、ブラックライトと羽飾りを使ったダンスが紹介された。",
+        "proofLink": "https://au.rollingstone.com/music/music-lists/150-greatest-hip-hop-videos-all-time-list-49286",
+        "credit": "https://www.youtube.com/watch?v=Qw8dRrInTk8",
+        "colors": [
+          "#0a1036",
+          "#335757",
+          "#8b4623",
+          "#27b04c",
+          "#e59825"
+        ],
+        "frames": [
+          {
+            "file": "97-0-0.webp",
+            "caption": "ブラックライトの下で額と頬が黄色く浮き上がり、両目と開いた口が黒く抜ける。口を開く幅が、そのまま顔の模様を変える。",
+            "source": "https://i.ytimg.com/vi/GSoQDaXh144/hq2.jpg"
+          }
+        ]
+      },
+      {
+        "title": "Demons",
+        "artist": "Doja Cat",
+        "year": 2023,
+        "directors": [
+          "Christian Breslauer",
+          "Doja Cat"
+        ],
+        "video": "https://www.youtube.com/watch?v=qwtyEKTGGQ8",
+        "look": "屋根裏にうずくまる三人のうち、正面を向いた一人の赤い目と白い歯が闇を破る。角の形を追う前に、視線がこちらと合う。",
+        "focus": "特殊メイク・角・ホラー",
+        "proof": "Pitchforkは、このMVが短いホラー映画として恐怖と楽しさを両立した点を高く評価した。",
+        "proofLink": "https://pitchfork.com/reviews/tracks/doja-cat-demons/",
+        "colors": [
+          "#151a19",
+          "#242d27",
+          "#384b44",
+          "#647367",
+          "#979a89"
+        ],
+        "frames": [
+          {
+            "file": "97-1-0.webp",
+            "caption": "屋根裏にうずくまる三人のうち、正面を向いた一人の赤い目と白い歯が闇を破る。角の形を追う前に、視線がこちらと合う。",
+            "source": "https://www.imdb.com/title/tt28833846/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 98,
+    "title": "展示物の正面に人を立たせる",
+    "group": "部屋と展示",
+    "edition": 3,
+    "short": "絵の前の二人も、骨格標本の真下に並ぶ踊り手も、展示物に背を向けている。見に来た人と、見られる人が入れ替わる。",
+    "principle": "美術館の絵や博物館の標本を画面の中央に置く。鑑賞する人がいるはずの手前に演者が立ち、こちらを向く。視線は展示物と目の前の人とを往復する。",
+    "compare": "ルーヴルでは画中の一人と手前の二人が、同時にこちらを見る。ロンドンでは踊り手の小ささが骨格の大きさを知らせ、動く足に目をやると骨の静止が際立つ。",
+    "ask": "展示物の手前に立つ人は、どの瞬間から鑑賞の対象になるか。",
+    "near": 89,
+    "difference": "89は手の甲から城門へと距離を変えて土地の記憶をたどる。ここでは展示物と人を一画面に収め、誰を見に来たのかを問い直す。",
+    "works": [
+      {
+        "title": "APESHIT",
+        "artist": "THE CARTERS",
+        "year": 2018,
+        "directors": [
+          "Ricky Saiz"
+        ],
+        "video": "https://www.youtube.com/watch?v=kbMqWXnpXcA",
+        "look": "ルーヴル美術館の《モナ・リザ》を二人の顔の間に収める。絵に背を向けた二人と画中の女性。三つの顔が三角形をつくり、展示室の正面を占める。",
+        "focus": "ルーヴル・モナリザ・肖像画",
+        "proof": "2018年のMTV Video Music Awardsで美術賞と撮影賞を受賞。",
+        "proofLink": "https://pitchfork.com/news/mtv-vmas-2018-winners-the-full-list/",
+        "credit": "https://www.filmfrance.net/en/once-upon-a-time/apeshit-the-carters-beyonce-jay-z-2/",
+        "colors": [
+          "#322620",
+          "#5b5038",
+          "#7e6e45",
+          "#80959c",
+          "#c5a661"
+        ],
+        "frames": [
+          {
+            "file": "98-0-0.webp",
+            "caption": "ルーヴル美術館の《モナ・リザ》を二人の顔の間に収める。絵に背を向けた二人と画中の女性。三つの顔が三角形をつくり、展示室の正面を占める。",
+            "source": "https://i.ytimg.com/vi/kbMqWXnpXcA/maxresdefault.jpg"
+          }
+        ]
+      },
+      {
+        "title": "Introvert",
+        "artist": "Little Simz",
+        "year": 2021,
+        "directors": [
+          "Salomon Ligthelm"
+        ],
+        "video": "https://www.youtube.com/watch?v=hxfGQ2AJHGk",
+        "look": "ロンドン自然史博物館の天井にシロナガスクジラの骨格が浮かぶ。その真下に踊り手が間を空けて並ぶ。骨は静止し、人の列だけが動き出す。",
+        "focus": "博物館・骨格・クジラ",
+        "proof": "UK Music Video Awards 2021でElise Buttが編集賞を受賞。振付部門でも最終候補。",
+        "proofLink": "https://awards.ukmva.com/years/2021",
+        "review": "https://www.promonews.tv/videos/2021/04/27/little-simz-introvert-salomon-ligthelm/70595",
+        "credit": "https://ligthelm.work/project/little-simz-introvert",
+        "colors": [
+          "#201f17",
+          "#403e33",
+          "#66665b",
+          "#8a8e84",
+          "#d3d5d4"
+        ],
+        "frames": [
+          {
+            "file": "98-1-0.webp",
+            "caption": "ロンドン自然史博物館の天井にシロナガスクジラの骨格が浮かぶ。その真下に踊り手が間を空けて並ぶ。骨は静止し、人の列だけが動き出す。",
+            "source": "https://www.metalocus.es/en/news/history-politics-art-and-poetry-a-war-cry-introvert-little-simz"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 99,
+    "title": "壁一枚で共演者を隣人にする",
+    "group": "部屋と展示",
+    "edition": 3,
+    "short": "扉を開けて会いに行く。壁に耳をつけて、声だけを聞く。別々の場所で撮った人たちの距離が、仕切り一つで決まる。",
+    "principle": "同じ建物の中に、出演者ごとに違う世界を用意する。仕切りを一枚残すと、向こうの物音を聞くことや扉を開けることが共演のきっかけになる。",
+    "compare": "『WAP』は扉を開けて奥へ招く。『MAZZA』は壁を閉じたまま、口と耳の位置を左右で合わせる。扉を開けなくても、隣に人がいると信じられる。",
+    "ask": "片側の人物しか見えなくても、誰がどこで聞いているか想像できるか。",
+    "near": 84,
+    "difference": "84は席と仕切りで評価する側とされる側を分けた。ここでは壁の両側に対等な主役がいて、互いに相手の部屋を気にしている。",
+    "works": [
+      {
+        "title": "WAP",
+        "artist": "Cardi B feat. Megan Thee Stallion",
+        "year": 2020,
+        "directors": [
+          "Colin Tilley"
+        ],
+        "video": "https://www.youtube.com/watch?v=hsm4poTWjMs",
+        "look": "ジグザグの床と水色の壁が奥まで続く。二人が廊下を進み、扉の先をのぞくたび、別の女性が自分の部屋の主役になる。",
+        "focus": "廊下・邸宅・扉",
+        "proof": "BET Awards 2021でVideo of the Yearを受賞。",
+        "proofLink": "https://www.bet.com/hip-hop-awards/video-clips/xotxw2/bet-awards-2021-cardi-b-and-megan-thee-stallion-earn-video-of-the-year",
+        "credit": "https://www.bet.com/hip-hop-awards/articles/8d2hn8/hip-hop-awards-2022-five-best-hip-hop-video-winners",
+        "colors": [
+          "#4a4f4e",
+          "#4c8289",
+          "#95776d",
+          "#899c9f",
+          "#c4b3a7"
+        ],
+        "frames": [
+          {
+            "file": "99-0-0.webp",
+            "caption": "ジグザグの床と水色の壁が奥まで続く。二人が廊下を進み、扉の先をのぞくたび、別の女性が自分の部屋の主役になる。",
+            "source": "https://www.berkeleyartcenter.org/kimberley-acebo-arteche"
+          }
+        ]
+      },
+      {
+        "title": "MAZZA",
+        "artist": "slowthai ＆ A$AP Rocky",
+        "year": 2021,
+        "directors": [
+          "The Rest"
+        ],
+        "video": "https://www.youtube.com/watch?v=1NhyFEZKq48",
+        "look": "赤と青の客室を壁で区切る。イギリスとアメリカで別々に撮った二人が、壁越しに口と耳を寄せるだけで、互いの声が届く近さに見える。",
+        "focus": "ホテル・隣室・分割撮影",
+        "crew": "The Rest　／　Alex Motlhabane、Lewis Levi",
+        "crewLink": "https://www.promonews.tv/videos/2021/01/08/slowthai-ft-aap-rocky-mazza-rest/68889",
+        "proof": "Promonewsが、離れた撮影現場を一つのホテルに見せたセット美術と視覚効果を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2021/01/08/slowthai-ft-aap-rocky-mazza-rest/68889",
+        "colors": [
+          "#1b1f1e",
+          "#453426",
+          "#75472c",
+          "#b93914",
+          "#ae8466"
+        ],
+        "frames": [
+          {
+            "file": "99-1-0.webp",
+            "caption": "赤と青の客室を壁で区切る。イギリスとアメリカで別々に撮った二人が、壁越しに口と耳を寄せるだけで、互いの声が届く近さに見える。",
+            "source": "https://www.konduitnyc.com/work"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 100,
+    "title": "水の下でも部屋の所作を続ける",
+    "group": "部屋と展示",
+    "edition": 3,
+    "short": "水中でピアノを弾く人と、波打つ天井の下に立つ人。水面をどこに置くかで、家具のある風景に違う緊張が生まれる。",
+    "principle": "ピアノやソファを水の下に置く。水の圧力を感じさせるものを、鍵盤の上を漂う紙幣にするか、天井いっぱいの波にするかで、息苦しさが変わる。",
+    "compare": "紙幣が漂う水中を見たあと、波打つ天井の下の乾いた床に目を移す。片方ではすでに息ができず、もう片方ではいつ水が落ちてくるかを待ってしまう。",
+    "ask": "水面の位置を変えるだけで、事の前と後を入れ替えられるか。",
+    "near": 75,
+    "difference": "75では街の上下が変わるたびに足場を探す。ここでは床や楽器を定位置に保ち、暮らす場所に水がどこまで入り込んだかを見せる。",
+    "works": [
+      {
+        "title": "Drowning",
+        "artist": "A Boogie Wit Da Hoodie",
+        "year": 2017,
+        "directors": [
+          "The RiTE Brothers"
+        ],
+        "video": "https://www.youtube.com/watch?v=fUtlqtdn1Xo",
+        "look": "顔の横を紙幣が流れ、両手の指は画面下で細かく動く。映像では水中に置いたピアノが見え、溺れそうな人の手が演奏する手に見えてくる。",
+        "focus": "水中・ピアノ・紙幣",
+        "proof": "XXLの2017年ベスト・ヒップホップMV50選に選出。水底でピアノを弾く場面も紹介された。",
+        "proofLink": "https://www.xxlmag.com/best-hip-hop-videos-2017/",
+        "credit": "https://www.thefader.com/2017/10/04/a-boogie-wit-da-hoodie-drowning-video",
+        "colors": [
+          "#0c1925",
+          "#354860",
+          "#4d6783",
+          "#6d879e",
+          "#93a4b7"
+        ],
+        "frames": [
+          {
+            "file": "100-0-0.webp",
+            "caption": "顔の横を紙幣が流れ、両手の指は画面下で細かく動く。映像では水中に置いたピアノが見え、溺れそうな人の手が演奏する手に見えてくる。",
+            "source": "https://www.thefader.com/2017/10/04/a-boogie-wit-da-hoodie-drowning-video"
+          }
+        ]
+      },
+      {
+        "title": "Flooded",
+        "artist": "Nafe Smallz × M Huncho",
+        "year": 2020,
+        "directors": [
+          "KC Locke"
+        ],
+        "video": "https://www.youtube.com/watch?v=JNN_Kc_mZ3s",
+        "look": "白いソファも彫像も床に立っている。天井だけが海になり、頭のすぐ上で波打つ。部屋が乾いているぶん、水を何が支えているのか気になる。",
+        "focus": "天井・海・彫像",
+        "crew": "美術　Jenny O’Sullivan",
+        "crewLink": "https://www.promonews.tv/videos/2020/11/18/nafe-smallz-x-m-huncho-flooded-kc-locke/67986",
+        "proof": "PromonewsがJenny O’Sullivanによる美術を高く評価。監督は手で造形した小道具についても語っている。",
+        "proofLink": "https://www.promonews.tv/videos/2020/11/18/nafe-smallz-x-m-huncho-flooded-kc-locke/67986",
+        "colors": [
+          "#298e8b",
+          "#838c87",
+          "#7ba7a2",
+          "#9bb4ae",
+          "#b8c7c3"
+        ],
+        "frames": [
+          {
+            "file": "100-1-0.webp",
+            "caption": "白いソファも彫像も床に立っている。天井だけが海になり、頭のすぐ上で波打つ。部屋が乾いているぶん、水を何が支えているのか気になる。",
+            "source": "https://www.promonews.tv/videos/2020/11/18/nafe-smallz-x-m-huncho-flooded-kc-locke/67986"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 101,
+    "title": "路地を巻き戻してもラップは進む",
+    "group": "時間の見せ方",
+    "edition": 3,
+    "short": "声を追うと曲は進んでいる。背後を見ると、壁に描いた絵が消え、落ちたはずの紙幣が手に戻っていく。",
+    "principle": "進行方向を見分けられるものを路上に置く。自転車、壁の絵、舞い落ちる紙幣。口元を追っていた目がそれらに移ると、街だけ時間の向きが違うと気づく。",
+    "compare": "『Drop』は逆向きに発音する訓練で、巻き戻した街に口の動きを合わせる。『Rose Garden』は前半に残した口元のずれを、折り返しで解く。最後にテレビに映るのは『Drop』だ。",
+    "ask": "口元を隠しても、街の時間がどちらに進んでいるかわかるか。",
+    "near": 75,
+    "difference": "75では街の上下が入れ替わる。ここでは地面を水平に保ち、何かを投げたのか受け取ったのかを見直させる。",
+    "works": [
+      {
+        "title": "Drop",
+        "artist": "The Pharcyde",
+        "year": 1995,
+        "directors": [
+          "Spike Jonze"
+        ],
+        "video": "https://www.youtube.com/watch?v=wqVsfGQ_1SU",
+        "look": "灰色の路地を進む赤いユニフォーム。口元から壁に目を移すと、描いた絵が手の動きに沿って消えていく。メンバーは逆向きの発音を練習した。",
+        "focus": "逆再生・壁画・発音",
+        "proof": "Rolling Stoneが歴代ヒップホップMV150選に選出。The Awlがスパイク・ジョーンズ監督とメンバーによる制作の解説を紹介。",
+        "proofLink": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "source": "https://www.theawl.com/2011/03/spike-jonze-and-the-pharcyde-on-the-making-of-1995s-drop/",
+        "credit": "https://www.abc.net.au/listen/doublej/music-reads/features/the-pharcyde-anniversary-feature-bizarre-ride-ii-the-pharcyde/102483226",
+        "colors": [
+          "#37081a",
+          "#353241",
+          "#53465c",
+          "#695f73",
+          "#8d8495"
+        ],
+        "frames": [
+          {
+            "file": "101-0-0.webp",
+            "caption": "灰色の路地を進む赤いユニフォーム。口元から壁に目を移すと、描いた絵が手の動きに沿って消えていく。メンバーは逆向きの発音を練習した。",
+            "source": "https://i.ytimg.com/vi/wqVsfGQ_1SU/maxres3.jpg"
+          }
+        ]
+      },
+      {
+        "title": "Rose Garden",
+        "artist": "Shad feat. Lisa Lobsinger",
+        "year": 2010,
+        "directors": [
+          "HotDogGarbage"
+        ],
+        "video": "https://www.youtube.com/watch?v=q-mAMH5S6VA",
+        "look": "自転車が横切る路地で、逆再生から順再生へ折り返す。行きには手に集まった賞金が、帰りには降り注ぐ雨になる。同じ紙幣が二度、別の歌詞に合う。",
+        "focus": "逆再生・折り返し・オマージュ",
+        "proof": "ShadはThe Pharcydeへのオマージュを明かしている。Cokemachineglowは、同じ動作に二通りの意味を持たせた構成を高く評価した。",
+        "proofLink": "https://cokemachineglow.com/records/shad-tsol-2010/",
+        "source": "https://www.rapreviews.com/2011/08/shad-interview/",
+        "credit": "https://vimeo.com/16862778",
+        "colors": [
+          "#4b1842",
+          "#7c5277",
+          "#a3a1a1",
+          "#c8d4ca",
+          "#e8f9e6"
+        ],
+        "frames": [
+          {
+            "file": "101-1-0.webp",
+            "caption": "自転車が横切る路地で、逆再生から順再生へ折り返す。行きには手に集まった賞金が、帰りには降り注ぐ雨になる。同じ紙幣が二度、別の歌詞に合う。",
+            "source": "https://i.ytimg.com/vi/q-mAMH5S6VA/maxres2.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 102,
+    "title": "画面の境で二つの日常をつなぐ",
+    "group": "時間の見せ方",
+    "edition": 3,
+    "short": "街角でマイクを握る二人も、仕事中の女性と笑顔の女性も、左右で同じ人。時間の違いは髪型と光の色に出る。",
+    "principle": "同じ人を左右に並べ、一方にだけ別の時代や生活の手がかりを置く。顔が同じとわかった瞬間、髪型や光の温度が二人の距離を教えてくれる。",
+    "compare": "ローリン・ヒルは左右で衣装も時代も違うのに、マイクを持つ姿は一続きに見える。ジョルジャ・スミスは髪型を揃え、光と表情を変える。どこまで同じなら別の生活が読み取れるか。",
+    "ask": "境目をまたぐ動きを一つ外すと、二人の距離はどれほど変わるか。",
+    "near": 92,
+    "difference": "92では一つの声に合わせて別の顔が現れる。ここでは同じ人の二つの時間を左右に残す。104のように同じ場所で分身同士が競うこともない。",
+    "works": [
+      {
+        "title": "Doo Wop (That Thing)",
+        "artist": "Lauryn Hill",
+        "year": 1998,
+        "directors": [
+          "Big TV!（Monty Whitebloom、Andy Delaney）"
+        ],
+        "video": "https://www.youtube.com/watch?v=T6QKqFPRZSA",
+        "look": "左には髪を高く結った1967年の姿、右にはロックスを揺らす1998年の姿。二人の目の高さが揃い、31年離れた街角が一つのステージに見える。",
+        "focus": "画面分割・1967年・1998年",
+        "proof": "1999年のMTV Video Music Awardsで年間最優秀ビデオ賞と美術賞を含む4部門を受賞。",
+        "proofLink": "https://www.cbsnews.com/news/top-mtv-award-for-lauryn-hill-1999/",
+        "credit": "https://rollingstoneindia.com/the-150-greatest-hip-hop-videos-of-all-time/",
+        "colors": [
+          "#192320",
+          "#464f47",
+          "#6e7972",
+          "#9eafab",
+          "#d9eae9"
+        ],
+        "frames": [
+          {
+            "file": "102-0-0.webp",
+            "caption": "左には髪を高く結った1967年の姿、右にはロックスを揺らす1998年の姿。二人の目の高さが揃い、31年離れた街角が一つのステージに見える。",
+            "source": "https://i.ytimg.com/vi/T6QKqFPRZSA/maxres1.jpg"
+          }
+        ]
+      },
+      {
+        "title": "Crush",
+        "artist": "AJ Tracey feat. Jorja Smith",
+        "year": 2025,
+        "directors": [
+          "LateMilk"
+        ],
+        "video": "https://www.youtube.com/watch?v=BouNQ9lREyA",
+        "look": "左の青いカウンターで働くジョルジャと、右の暖かな光の中で笑うジョルジャ。髪の色は同じでも、表情の違いから仕事と恋の時間が見えてくる。",
+        "focus": "画面分割・照明・恋人",
+        "proof": "Promonewsは二人の生活を並走させる画面構成と、出会いに向けて変わる照明の色を評価した。",
+        "proofLink": "https://www.promonews.tv/videos/2025/02/20/aj-tracey-x-jorja-smith-crush-latemilk/90149",
+        "credit": "https://vimeo.com/1059003496",
+        "colors": [
+          "#1c1f22",
+          "#6d4332",
+          "#506971",
+          "#a3998d",
+          "#c1ced3"
+        ],
+        "frames": [
+          {
+            "file": "102-1-0.webp",
+            "caption": "左の青いカウンターで働くジョルジャと、右の暖かな光の中で笑うジョルジャ。髪の色は同じでも、表情の違いから仕事と恋の時間が見えてくる。",
+            "source": "https://i.ytimg.com/vi/BouNQ9lREyA/maxres1.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 103,
+    "title": "過去の一瞬を歩いて見て回る",
+    "group": "時間の見せ方",
+    "edition": 3,
+    "short": "空中で落下をやめた紙幣と、ソファに何人分も残る人影。歩いている人だけが、今の時間を生きている。",
+    "principle": "過ぎた出来事を、今の自分が歩く部屋に置き残す。紙幣が落ちるまでの一瞬や、ソファから立つまでの数秒が、回り込んで眺められる長さになる。",
+    "compare": "ダニーの前には家族の一瞬が立ち止まり、ミーゴスの前には昨夜の動きが幾重にも残る。歩く本人の速さを基準にすると、過去の残り方の差がよく見える。",
+    "ask": "止まっていた人や物がいま動き出したら、誰とぶつかるか。",
+    "near": 81,
+    "difference": "81では同じ位置から部屋の変化を見て年月を読む。ここでは過去の動きだけが部屋に固定され、現在の本人やカメラがその間を通る。",
+    "works": [
+      {
+        "title": "25 Bucks",
+        "artist": "Danny Brown feat. Purity Ring",
+        "year": 2014,
+        "directors": [
+          "NORTON"
+        ],
+        "video": "https://www.youtube.com/watch?v=d0s0XHVUGF0",
+        "look": "青い扉の前で、宙に止まった紙幣の横を大人のダニーが通る。体が動くあいだも紙幣が落ちないので、幼い頃の記憶の中に今の彼が立っているように見える。",
+        "focus": "時間停止・紙幣・記憶",
+        "proof": "Promonewsが実物とCGを組み合わせた演出を紹介。監督によれば、皿は現場で糸で吊り、終盤の紙幣の大半はCGで加えた。",
+        "proofLink": "https://www.promonews.tv/videos/2014/05/09/danny-brown-ft-purity-ring-25-bucks-norton/26091",
+        "credit": "https://directorsnotes.com/2014/05/14/norton_25-bucks/",
+        "colors": [
+          "#1a1a1c",
+          "#033761",
+          "#3d443c",
+          "#67786d",
+          "#929f94"
+        ],
+        "frames": [
+          {
+            "file": "103-0-0.webp",
+            "caption": "青い扉の前で、宙に止まった紙幣の横を大人のダニーが通る。体が動くあいだも紙幣が落ちないので、幼い頃の記憶の中に今の彼が立っているように見える。",
+            "source": "https://directorsnotes.com/2014/05/14/norton_25-bucks/"
+          }
+        ]
+      },
+      {
+        "title": "One Time",
+        "artist": "Migos",
+        "year": 2015,
+        "directors": [
+          "Ninian Doff"
+        ],
+        "video": "https://www.youtube.com/watch?v=RrI-3vt5VnE",
+        "look": "朝の光が差す部屋。赤いソファから身を起こす動作が、白い肌着の連なりになって空間を横切る。前夜の記憶が身体の通った道に残る。",
+        "focus": "残像・パーティー・合成",
+        "crew": "視覚効果　Freefolk",
+        "crewLink": "https://freefolk.com/work/one-time/",
+        "proof": "YouTube Music Awards 2015の委嘱作。視覚効果を手がけたFreefolkは、人物などを切り抜くためのマスクを6日で1,500枚制作した。",
+        "proofLink": "https://www.promonews.tv/videos/2015/03/26/migos-one-time-ninian-doff/32847",
+        "colors": [
+          "#251511",
+          "#51382c",
+          "#76664e",
+          "#aba48f",
+          "#d0deeb"
+        ],
+        "frames": [
+          {
+            "file": "103-1-0.webp",
+            "caption": "朝の光が差す部屋。赤いソファから身を起こす動作が、白い肌着の連なりになって空間を横切る。前夜の記憶が身体の通った道に残る。",
+            "source": "https://freefolk.com/work/one-time/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 104,
+    "title": "本物の居場所を分身が奪う",
+    "group": "人物の立場",
+    "edition": 3,
+    "short": "同じ格好の人が増え続ける。別の時代の自分が一人ずつ消える。画面の中央に誰が残るのかを見届けたくなる。",
+    "principle": "画面の中に本人そっくりの人物を何人も置く。髪や服を揃えるか、時代ごとに着替えさせるかで、本人を見分ける手掛かりが変わる。",
+    "compare": "エミネムの背後には同じ格好の人がいくらでもいる。タイラーの周囲には、服だけでいつの彼かがわかる人がいる。群れが増える怖さと、一人ずつ消えていく怖さが対になる。",
+    "ask": "先頭の人物を隠したとき、誰を本人として追い始めるか。",
+    "near": 92,
+    "difference": "92では声が続く間に顔や年齢が入れ替わる。ここでは同じ画面にいる分身の数が決め手。前列や中央に誰が残るのか、集団の配置で本人の立場を見せる。",
+    "works": [
+      {
+        "title": "The Real Slim Shady",
+        "artist": "Eminem",
+        "year": 2000,
+        "directors": [
+          "Dr. Dre",
+          "Philip G. Atwell"
+        ],
+        "video": "https://www.youtube.com/watch?v=eJO5HU_7_1w",
+        "look": "白いTシャツと短い金髪を揃えた集団が、カメラに向かって身を乗り出す。先頭の顔を隠すと、誰が中心かを示すのは立ち位置だけになる。",
+        "focus": "分身・金髪・そっくりさん",
+        "proof": "2000年のMTV Video Music Awardsで年間最優秀ビデオ賞と最優秀男性ビデオ賞を受賞。",
+        "proofLink": "https://abcnews.com/Entertainment/story?id=115952&page=1",
+        "credit": "https://www.imdb.com/title/tt6668232/awards/",
+        "colors": [
+          "#1c1714",
+          "#472526",
+          "#495672",
+          "#4d86d2",
+          "#ccc5cc"
+        ],
+        "frames": [
+          {
+            "file": "104-0-0.webp",
+            "caption": "白いTシャツと短い金髪を揃えた集団が、カメラに向かって身を乗り出す。先頭の顔を隠すと、誰が中心かを示すのは立ち位置だけになる。",
+            "source": "https://hot1047.com/throwback-thursday-the-real-slim-shady-by-eminem-2000/"
+          }
+        ]
+      },
+      {
+        "title": "SORRY NOT SORRY",
+        "artist": "Tyler, The Creator",
+        "year": 2023,
+        "directors": [
+          "Tyler Okonma"
+        ],
+        "video": "https://www.youtube.com/watch?v=LSIOcCcEVaE",
+        "look": "毛皮の帽子をかぶった男、青いシャツの青年、上半身裸の男。アルバムごとの姿が同じ野原に立ち、一人ずつ画面から消えていく。",
+        "focus": "分身・別人格・衣装",
+        "proof": "Slant Magazineが2023年のベストMVに選出。過去の自分を相手にした自己批判が、最後の表情で切実さを帯びると評した。",
+        "proofLink": "https://www.slantmagazine.com/features/the-best-music-videos-of-2023/",
+        "colors": [
+          "#3e463b",
+          "#8e7847",
+          "#c0b589",
+          "#c3eeec",
+          "#e6f9f3"
+        ],
+        "frames": [
+          {
+            "file": "104-1-0.webp",
+            "caption": "毛皮の帽子をかぶった男、青いシャツの青年、上半身裸の男。アルバムごとの姿が同じ野原に立ち、一人ずつ画面から消えていく。",
+            "source": "https://www.imdb.com/title/tt27374746/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 105,
+    "title": "車の重さで力関係を見せる",
+    "group": "人物の立場",
+    "edition": 3,
+    "short": "肩に担がれた車と、水に沈むパトカー。車体より下に何があるかで、乗っている人と警察の関係が変わる。",
+    "principle": "車輪と地面のあいだを見る。警官の肩に載った車と、洪水に沈むパトカー。誰をどの高さに置くかで、警察と市民の関係を問い直す。",
+    "compare": "『Alright』では警官が車を持ち上げる。『Formation』では人を載せた警察車両が沈む。車体が地面から離れる理由を確かめると、警察の役回りが逆転している。",
+    "ask": "車の下半分を隠したら、この場で誰が誰を支えていると感じるか。",
+    "near": 76,
+    "difference": "76では身体と足元のあいだに目が行く。ここでは車の上下に人を置き、誰が重さを引き受けるかを見せる。100と同じ水も、車体がどこまで沈んだかを測る目盛りになる。",
+    "works": [
+      {
+        "title": "Alright",
+        "artist": "Kendrick Lamar",
+        "year": 2015,
+        "directors": [
+          "Colin Tilley",
+          "The Little Homies"
+        ],
+        "video": "https://www.youtube.com/watch?v=Z-48u_uWMHY",
+        "look": "白黒の路上を進む車を、制服姿の警官たちが担いでいる。車内の仲間が座ったままなのに対し、車外では肩と背中が車体の重さを受け止める。",
+        "focus": "車・警官・モノクロ",
+        "proof": "UK Music Video Awards 2015の年間最優秀ビデオ賞を受賞。監督は警官が車を担ぐ発想から、冒頭の新しいラップが生まれたと説明している。",
+        "proofLink": "https://www.promonews.tv/news/2015/11/08/uk-music-video-awards-2015-colin-tilley-wins-video-year-kendrick-lamars-alright/37923",
+        "source": "https://pitchfork.com/news/60249-kendrick-lamars-alright-video-detailed-by-director-colin-tilley/",
+        "credit": "https://pitchfork.com/news/59766-kendrick-lamars-epically-beautiful-alright-video-just-dropped/",
+        "colors": [
+          "#242326",
+          "#4c4b4d",
+          "#686669",
+          "#888689",
+          "#a2a1a3"
+        ],
+        "frames": [
+          {
+            "file": "105-0-0.webp",
+            "caption": "白黒の路上を進む車を、制服姿の警官たちが担いでいる。車内の仲間が座ったままなのに対し、車外では肩と背中が車体の重さを受け止める。",
+            "source": "https://www.independent.co.uk/arts-entertainment/music/news/kendrick-lamar-s-music-video-for-alright-is-incredible-ties-together-the-whole-to-pimp-a-butterfly-album-10356885.html"
+          }
+        ]
+      },
+      {
+        "title": "Formation",
+        "artist": "Beyoncé",
+        "year": 2016,
+        "directors": [
+          "Melina Matsoukas"
+        ],
+        "video": "https://www.youtube.com/watch?v=WDZJPJV__bQ",
+        "look": "水没した街で、赤い衣装の人物がパトカーの屋根に立つ。水面が車の窓を越え、やがて車も人も沈む。街並みを残した遠景が水の深さを伝える。",
+        "focus": "洪水・パトカー・ニューオーリンズ",
+        "proof": "2016年のMTV Video Music Awardsで年間最優秀ビデオ賞を受賞。Promonewsは水に沈む警察車両と黒人文化の描写を論じた。",
+        "proofLink": "https://pitchfork.com/news/67834-mtv-vma-2016-beyonces-formation-wins-video-of-the-year/",
+        "credit": "https://www.promonews.tv/videos/2016/02/09/beyonc%C3%A9-formation-melina-matsoukas/39488",
+        "colors": [
+          "#363937",
+          "#464b4b",
+          "#716963",
+          "#919393",
+          "#a8a8a5"
+        ],
+        "frames": [
+          {
+            "file": "105-1-0.webp",
+            "caption": "水没した街で、赤い衣装の人物がパトカーの屋根に立つ。水面が車の窓を越え、やがて車も人も沈む。街並みを残した遠景が水の深さを伝える。",
+            "source": "https://www.ibtimes.co.uk/beyonce-politically-charged-performance-formation-super-bowl-50-sparks-protest-1543093"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 106,
+    "title": "肩書きが効かなくなるまで組み合う",
+    "group": "人物の立場",
+    "edition": 3,
+    "short": "制服姿の警官も、スーツ姿の代表者も、誰かにしがみついた途端に立場が揺らぐ。倒れてからの手足に注目したい。",
+    "principle": "制服やスーツを着た人が、相手の体重を受け止めきれず床に倒れる。つかむ手や踏ん張る足に必死さが表れ、普段の役職からは想像しにくい姿が見えてくる。",
+    "compare": "交差点では二人とも立ち上がれない。会議場では手を出す人数が増え続ける。制服やスーツが着崩れていくにつれ、疲れ切った身体と、興奮が広がる群れの差が開く。",
+    "ask": "制服やスーツを着た人が、職務を忘れたと感じる瞬間はどこか。",
+    "near": 82,
+    "difference": "82は隊列が乱れる直前に緊張が宿る。ここでは秩序が壊れたあとも見続ける。疲労で動けなくなるか、周囲まで乱闘に加わるかで、対立の行方が分かれる。",
+    "works": [
+      {
+        "title": "Close Your Eyes (And Count to F**k)",
+        "artist": "Run The Jewels feat. Zack de la Rocha",
+        "year": 2015,
+        "directors": [
+          "A.G. Rojas"
+        ],
+        "video": "https://www.youtube.com/watch?v=PkGwI7nGehA",
+        "look": "人通りのない交差点に黒人の男性と白人警官が並んで倒れる。アスファルトから同じ高さにある二つの顔と、消えずに残る制服の差に注目したい。",
+        "focus": "交差点・警官・疲労",
+        "proof": "UK Music Video Awards 2015のBest Urban Video – Internationalにノミネート。Promonewsは俳優の身体的な負荷が画面の意味を変えると評した。",
+        "proofLink": "https://www.promonews.tv/news/2015/09/30/uk-music-video-awards-2015-here-are-nominations/37126",
+        "credit": "https://www.promonews.tv/videos/2015/03/30/run-jewels-ft-zack-de-la-rocha-close-your-eyes-and-count-fk-ag-rojas/32869",
+        "colors": [
+          "#2d2d2d",
+          "#6b6b6b",
+          "#9f9f9f",
+          "#b8b8b8",
+          "#e3e2e3"
+        ],
+        "frames": [
+          {
+            "file": "106-0-0.webp",
+            "caption": "人通りのない交差点に黒人の男性と白人警官が並んで倒れる。アスファルトから同じ高さにある二つの顔と、消えずに残る制服の差に注目したい。",
+            "source": "https://pitchfork.com/news/58851-run-the-jewels-and-zack-de-la-rochas-close-your-eyes-and-count-to-fuck-video-is-a-battle-between-cop-and-unarmed-black-man/"
+          }
+        ]
+      },
+      {
+        "title": "Nobody Speak",
+        "artist": "DJ Shadow feat. Run The Jewels",
+        "year": 2016,
+        "directors": [
+          "Sam Pilling"
+        ],
+        "video": "https://www.youtube.com/watch?v=NUC2EQvdzmY",
+        "look": "国際会議の席で、スーツ姿の男たちが手足をつかみ合う。机は仕切りとして機能しなくなり、書類や国旗までが争いに巻き込まれていく。",
+        "focus": "国際会議・乱闘・国旗",
+        "crew": "美術　Sergey Vinnichuk　／　小道具　Dominika Elfimona",
+        "crewLink": "https://www.sampilling.com/music-video/djshadow-ft-rtj-nobody-speak",
+        "proof": "2017年のAICPでMusic Video部門を受賞。IndieWireの2010年代ベストMV25選で第4位。",
+        "proofLink": "https://www.sampilling.com/music-video/djshadow-ft-rtj-nobody-speak",
+        "colors": [
+          "#1f1e23",
+          "#3c3a3f",
+          "#615e62",
+          "#8b8587",
+          "#afacae"
+        ],
+        "frames": [
+          {
+            "file": "106-1-0.webp",
+            "caption": "国際会議の席で、スーツ姿の男たちが手足をつかみ合う。机は仕切りとして機能しなくなり、書類や国旗までが争いに巻き込まれていく。",
+            "source": "https://vimeo.com/181607320"
+          }
+        ]
+      }
+    ]
   }
 ];

@@ -17,12 +17,50 @@ const library=new URL('./art-direction/index.html',home).href;
   await page.goto(home);
   await page.locator('a[href="./art-direction/"]').first().waitFor();
   await page.goto(library);
-  await cards(24);await fits();
+  await cards(36);await fits();
+  assert.match(await page.innerText('.stats'),/36 方向.*73 作品.*96 図版/);
+  await page.click('[data-edition="1"]');await cards(12);
+  assert.equal(new URL(page.url()).hash,'#71-82');
+  await page.click('[data-mode="works"]');await cards(25);
+  assert.equal(new URL(page.url()).hash,'#works-71-82');
+  await page.click('[data-mode="directions"]');
+  await page.click('[data-group=""]');await cards(36);
   const additions=page.locator('button[data-edition="2"]');
+  const latest=page.locator('button[data-edition="3"]');
+  const directionLinks=()=>page.locator('#grid a.card').evaluateAll(list=>list.map(a=>a.hash).sort());
+  const latestLinks=Array.from({length:12},(_,i)=>'#'+(95+i));
+  await page.selectOption('#theme',{label:'時間の見せ方'});await cards(3);
+  assert.deepEqual(await directionLinks(),['#101','#102','#103']);
+  await latest.click();await cards(12);
+  assert.equal(await page.inputValue('#theme'),'');
+  assert.equal(await latest.getAttribute('aria-pressed'),'true');
+  assert.equal(new URL(page.url()).hash,'#95-106');
+  assert.deepEqual(await directionLinks(),latestLinks.slice().sort());
+  await page.click('[data-mode="works"]');await cards(24);
+  assert.equal(new URL(page.url()).hash,'#works-95-106');
+  await page.reload();await cards(24);
+  const latestWorks=await page.locator('#grid a.card').evaluateAll(list=>Object.fromEntries(
+   list.map(a=>[a.hash,{title:a.querySelector('h2').textContent,image:a.querySelector('img').src}])
+  ));
+  assert.deepEqual(Object.keys(latestWorks).sort(),latestLinks.flatMap(hash=>[hash+'/1',hash+'/2']).sort());
+  await page.click('#grid .card[href="#103/2"]');
+  await page.waitForSelector('#work-2.selected');
+  assert.equal(await page.innerText('#work-2 h2'),'One Time');
+  await page.click('#compare');
+  const compared=page.locator('#comparison-images img');
+  assert.deepEqual(await compared.evaluateAll(list=>list.map(i=>i.src)),['#103/1','#103/2'].map(k=>latestWorks[k].image));
+  assert.equal(await page.innerText('#comparison-note'),await page.innerText('.reading div:last-child p'));
+  await page.keyboard.press('Escape');
+  await page.click('#detail .back');await cards(24);
+  assert.equal(new URL(page.url()).hash,'#works-95-106');
+  await page.click('[data-mode="directions"]');await cards(12);
+  await latest.click();await cards(36);
+  assert.equal(await latest.getAttribute('aria-pressed'),'false');
+
+  // Older edition links should still point to the same collection after a new release.
   await additions.click();await cards(12);
   assert.equal(await additions.getAttribute('aria-pressed'),'true');
   assert.equal(new URL(page.url()).hash,'#new');
-  const directionLinks=()=>page.locator('#grid a.card').evaluateAll(list=>list.map(a=>a.hash).sort());
   assert.deepEqual(await directionLinks(),Array.from({length:12},(_,i)=>'#'+(83+i)));
   await page.click('[data-mode="works"]');await cards(24);
   assert.equal(new URL(page.url()).hash,'#works-new');
@@ -38,21 +76,21 @@ const library=new URL('./art-direction/index.html',home).href;
 
   await page.goto('about:blank');
   await page.goto(library+'#new');await cards(12);
-  await additions.click();await cards(24);
+  await additions.click();await cards(36);
   assert.equal(await additions.getAttribute('aria-pressed'),'false');
-  await page.click('[data-group="記録とフィクション"]');await cards(3);
+  await page.selectOption('#theme',{label:'記録とフィクション'});await cards(3);
   assert.deepEqual(await directionLinks(),['#92','#93','#94']);
   await page.fill('#search','Creepy Nuts');await cards(1);
   assert.deepEqual(await directionLinks(),['#93']);
-  await page.click('#reset');await cards(24);
-  await page.locator('[data-group="人の集まり方"]').click();await cards(3);
+  await page.click('#reset');await cards(36);
+  await page.selectOption('#theme',{label:'人の集まり方'});await cards(3);
   await page.fill('#search','zzz-none');await cards(0);assert(await page.isVisible('#none'));
-  await page.click('#reset');await cards(24);
+  await page.click('#reset');await cards(36);
   await page.selectOption('#director',{label:'Hiro Murai'});
   await cards(1);
   assert.equal(await page.locator('#grid .card').getAttribute('href'),'#71');
-  await page.click('#reset');await cards(24);
-  await page.click('[data-mode="works"]');await cards(49);
+  await page.click('#reset');await cards(36);
+  await page.click('[data-mode="works"]');await cards(73);
   await page.fill('#search','Doechii');await cards(2);
   await page.click('[data-mode="directions"]');await cards(1);
   await page.locator('#grid .card[href="#81"]').click();
@@ -80,16 +118,37 @@ const library=new URL('./art-direction/index.html',home).href;
   assert.equal(await page.inputValue('#search'),'Doechii');
   await fits();
 
+  await page.goto('about:blank');
+  await page.goto(library+'#95-106');await cards(12);await fits();
+  assert.deepEqual(await directionLinks(),latestLinks.slice().sort());
+  await page.click('[data-group=""]');await cards(36);
+  await page.selectOption('#theme',{label:'身体の輪郭'});await cards(3);
+  assert.deepEqual(await directionLinks(),['#95','#96','#97']);
+  await page.goto('about:blank');
+  await page.goto(library+'#103/2');await page.waitForSelector('#work-2.selected');
+  assert.equal(await page.innerText('#work-2 h2'),'One Time');
+  assert.equal(await page.getAttribute('#work-2 a.mv','href'),'https://www.youtube.com/watch?v=RrI-3vt5VnE');
+  await fits();
+
   const images=new Set(),videos=new Set();
   const imageRoot=new URL('images/',library).href;
-  for(let id=71;id<=94;id++){
+  for(let id=71;id<=106;id++){
    // Force a fresh document, exercising bookmarked URLs independently of hash changes.
    await page.goto('about:blank');
    await page.goto(library+'#'+id);
    await page.waitForSelector('#detail .work');
    const works=page.locator('#detail .work');
    assert.equal(await works.count(),id===82?3:2);
-   if(id>=83)assert.match(await page.locator('#detail .related a').first().getAttribute('href'),/^#(?:7[1-9]|8[0-2])$/);
+   if(id===82 || id===95){
+    await page.click('#compare');
+    assert.equal(await compared.count(),await works.count());
+    await fits();
+    await page.click('#comparison form button');
+   }
+   if(id>=83){
+    const related=await page.locator('#detail .related a').first().getAttribute('href');
+    assert.match(related,id<95?/^#(?:7[1-9]|8[0-2])$/:/^#(?:7[1-9]|8\d|9[0-4])$/);
+   }
    for(const [index,work] of (await works.all()).entries()){
     const video=await work.locator('a.mv').getAttribute('href');
     if(id===87&&index===1)assert.equal(video,'https://vimeo.com/1113239221');
@@ -101,6 +160,14 @@ const library=new URL('./art-direction/index.html',home).href;
     });
     assert(urls.length>0,'Missing image in #'+id);
     if(id>=83)assert.equal(urls.length,1);
+    if(id>=95){
+     const hash='#'+id+'/'+(index+1);
+     assert.equal(await work.locator('h2 a').getAttribute('href'),hash);
+     assert.deepEqual(latestWorks[hash],{title:await work.locator('h2').textContent(),image:urls[0]});
+     assert.equal(urls[0],imageRoot+id+'-'+index+'-0.webp');
+     assert.match(await work.locator('.proof a').getAttribute('href'),/^https:\/\//);
+     assert.match(await work.locator('.links span a').getAttribute('href'),/^https:\/\//);
+    }
     for(const url of urls){
      assert(url.startsWith(imageRoot),'Non-local image in #'+id);
      assert(!images.has(url),'Duplicate image in #'+id);
@@ -118,10 +185,10 @@ const library=new URL('./art-direction/index.html',home).href;
    await page.keyboard.press('Escape');
    await fits();
   }
-  assert.equal(images.size,72);
-  assert.equal(videos.size,49);
+  assert.equal(images.size,96);
+  assert.equal(videos.size,73);
   assert.deepEqual(requests,[]);
   assert.deepEqual(errors,[]);
-  console.log('film library: 24 directions, 49 works, 72 images, new releases, offline search, deep links and viewer passed');
+  console.log('film library: 36 directions, 73 works, 96 images, edition filters, offline search, deep links and viewer passed');
  }finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exit(1)});

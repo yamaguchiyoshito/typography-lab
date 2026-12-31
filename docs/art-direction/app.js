@@ -11,12 +11,19 @@ const link = (url, label, style = '') =>
   `<a href="${esc(url)}" class="${style}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
 const works = filmDirections.flatMap(d => d.works);
 const directors = unique(works.flatMap(w => w.directors)).sort((a,b) => a.localeCompare(b, 'en'));
-const groups = unique(filmDirections.map(d => d.group));
+// Keep the original shared links for the second edition.
+const editions = [
+  {id:3, range:'95-106'},
+  {id:2, range:'83-94', alias:'new'},
+  {id:1, range:'71-82'}
+];
+const editionOf = d => d.edition ?? 1;
 const totalFrames = works.reduce((sum,w) => sum + w.frames.length, 0);
 const viewer = $('#viewer');
+const comparison = $('#comparison');
 const info = $('#info');
 const collectionTitle = document.title;
-const initialFilters = {mode:'directions', latest:false, group:'', director:'', search:''};
+const initialFilters = {mode:'directions', edition:0, group:'', director:'', search:''};
 let filters = {...initialFilters};
 let activeImages = [];
 let frameIndex = 0;
@@ -34,7 +41,7 @@ for (const d of filmDirections) {
   }
 }
 
-const features = [[86,0],[89,0],[87,1],[94,0],[76,0],[73,0],[81,0],[82,1],[72,0],[71,0]];
+const features = [[95,1],[99,0],[98,0],[103,1],[86,0],[89,0],[87,1],[94,0],[76,0],[73,0],[81,0],[82,1],[72,0],[71,0]];
 let featured = 0;
 function showFeature(step) {
   featured = (featured + step + features.length) % features.length;
@@ -69,11 +76,11 @@ function card(d, selected) {
 }
 
 function renderGrid() {
-  const {mode, director, group, search, latest} = filters;
+  const {mode, director, group, search, edition} = filters;
   const terms = search.trim().split(/\s+/).map(normalize).filter(Boolean);
   const cards = [];
   for (const d of filmDirections) {
-    if (latest && d.edition !== 2) continue;
+    if (edition && editionOf(d) !== edition) continue;
     if (group && group !== d.group) continue;
     const matches = d.works.filter(w => (!director || w.directors.includes(director))
       && terms.every(term => index.get(w).includes(term)));
@@ -83,18 +90,20 @@ function renderGrid() {
     } else cards.push(card(d,matches));
   }
   for (const button of all('[data-mode]')) button.setAttribute('aria-pressed',button.dataset.mode === mode);
-  for (const button of all('[data-group]')) button.setAttribute('aria-pressed',!latest && button.dataset.group === group);
-  $('[data-edition="2"]').setAttribute('aria-pressed',latest);
+  $('[data-group=""]').setAttribute('aria-pressed',!edition && !group);
+  for (const button of all('[data-edition]')) button.setAttribute('aria-pressed',Number(button.dataset.edition) === edition);
   $('#theme').value = group;
   $('#grid').innerHTML = cards.join('');
   $('#none').hidden = !!cards.length;
   $('#count').textContent = cards.length + (mode === 'works' ? ' 作品' : ' 方向');
-  $('#reset').hidden = !(group || search || director || latest);
+  $('#reset').hidden = !(group || search || director || edition);
 }
 
 function listHash() {
-  if (filters.mode === 'works') return filters.latest ? '#works-new' : '#works';
-  return filters.latest ? '#new' : '#index';
+  const edition = editions.find(e => e.id === filters.edition);
+  const showWorks = filters.mode === 'works';
+  if (!edition) return showWorks ? '#works' : '#index';
+  return (showWorks ? '#works-' : '#') + (edition.alias || edition.range);
 }
 
 function setFilters(values) {
@@ -153,6 +162,7 @@ function renderDetail(d, work) {
   $('#detail').innerHTML = `<div class="wrap">
     <div class="path">
       <a class="back" href="${listHash()}">← 一覧へ</a>
+      <button id="compare" aria-haspopup="dialog" aria-controls="comparison">図版を比較</button>
       <div class="steps"><a href="#${prev.id}" aria-label="前の方向　${esc(prev.title)}">←</a>
       <span>${pad(idx+1)} / ${filmDirections.length}</span>
       <a href="#${next.id}" aria-label="次の方向　${esc(next.title)}">→</a></div>
@@ -171,6 +181,17 @@ function renderDetail(d, work) {
     <nav class="end"><a href="#${prev.id}">← ${prev.id}　${esc(prev.title)}</a>
     <a href="#${next.id}">${next.id}　${esc(next.title)} →</a></nav>
   </div>`;
+  $('#compare').onclick = () => {
+    $('#comparison-title').textContent = d.id + '　' + d.title;
+    $('#comparison-images').innerHTML = d.works.map(w => {
+      const frame = w.frames[0];
+      return `<figure><img src="images/${frame.file}" alt="${esc(frame.caption)}">
+        <figcaption>${link(frame.source,w.title)}　${esc(w.artist)}</figcaption></figure>`;
+    }).join('');
+    $('#comparison-note').textContent = d.compare;
+    comparison.showModal();
+    comparison.scrollTop = 0;
+  };
   $('#detail h1').focus({preventScroll:true});
   if (work) {
     const panel = $('#work-'+(d.works.indexOf(work)+1));
@@ -205,7 +226,7 @@ viewer.onkeydown = e => {
   }
 };
 $('#about').onclick = () => info.showModal();
-for (const dialog of [info,viewer]) {
+for (const dialog of [info,viewer,comparison]) {
   dialog.onclick = e => {
     if (e.target !== dialog) return;
     const r = dialog.getBoundingClientRect();
@@ -215,6 +236,7 @@ for (const dialog of [info,viewer]) {
 
 function route() {
   viewer.close();
+  comparison.close();
   info.close();
   const [key,part] = location.hash.slice(1).split('/');
   const d = filmDirections.find(item => String(item.id) === key);
@@ -225,10 +247,12 @@ function route() {
     renderDetail(d,d.works[Number(part)-1]);
     return;
   }
-  const choice = directors.find(name => encodeURIComponent(name) === part);
+  const choice = key === 'works' && directors.find(name => encodeURIComponent(name) === part);
   const state = history.state?.filters || (lastCard ? filters : initialFilters);
-  const latest = key === 'new' || key === 'works-new';
-  filters = {...state,latest,mode:key==='works' || key==='works-new' ? 'works' : 'directions'};
+  const scope = key.replace(/^works-/, '');
+  const edition = editions.find(e => e.range === scope || e.alias === scope)?.id || 0;
+  const mode = key === 'works' || key.startsWith('works-') ? 'works' : 'directions';
+  filters = {...state,edition,mode};
   if (choice) filters = {...initialFilters,mode:'works',director:choice};
   document.title = collectionTitle;
   $('#detail').replaceChildren();
@@ -242,7 +266,7 @@ function route() {
       card.focus({preventScroll:true});
       window.scrollTo(0,card.getBoundingClientRect().top-lastCard.offset);
     }
-  } else if (choice || latest) $('#catalog').scrollIntoView();
+  } else if (choice || edition) $('#catalog').scrollIntoView();
   lastCard = null;
 }
 
@@ -255,17 +279,18 @@ $('.stats').textContent = filmDirections.length+' 方向　 /　 '+works.length+
 $('[data-mode="directions"] span').textContent = filmDirections.length;
 $('[data-mode="works"] span').textContent = works.length;
 for (const name of directors) $('#director').add(new Option(name,name));
-for (const group of groups) {
-  const button = document.createElement('button');
-  button.dataset.group = group;
-  button.textContent = group;
-  $('#groups').append(button);
-  $('#theme').add(new Option(group,group));
+for (const {id,range} of editions) {
+  const section = document.createElement('optgroup');
+  section.label = range.replace('-', '〜');
+  const themes = unique(filmDirections.filter(d => editionOf(d) === id).map(d => d.group));
+  for (const theme of themes) section.append(new Option(theme,theme));
+  $('#theme').append(section);
+  const button = $('#groups [data-edition="'+id+'"]');
+  button.onclick = () => setFilters({edition:filters.edition === id ? 0 : id,group:''});
 }
 for (const button of all('[data-mode]')) button.onclick = () => setFilters({mode:button.dataset.mode});
-for (const button of all('[data-group]')) button.onclick = () => setFilters({group:button.dataset.group,latest:false});
-$('#theme').onchange = e => setFilters({group:e.target.value,latest:false});
-$('[data-edition="2"]').onclick = () => setFilters({latest:!filters.latest,group:''});
+$('[data-group=""]').onclick = () => setFilters({group:'',edition:0});
+$('#theme').onchange = e => setFilters({group:e.target.value,edition:0});
 $('#reset').onclick = () => setFilters({...initialFilters,mode:filters.mode});
 $('#search').oninput = e => setFilters({search:e.target.value});
 $('#director').onchange = e => setFilters({director:e.target.value});
