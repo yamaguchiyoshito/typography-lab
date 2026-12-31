@@ -16,7 +16,7 @@ const totalFrames = works.reduce((sum,w) => sum + w.frames.length, 0);
 const viewer = $('#viewer');
 const info = $('#info');
 const collectionTitle = document.title;
-const initialFilters = {mode:'directions', group:'', director:'', search:''};
+const initialFilters = {mode:'directions', latest:false, group:'', director:'', search:''};
 let filters = {...initialFilters};
 let activeImages = [];
 let frameIndex = 0;
@@ -34,7 +34,7 @@ for (const d of filmDirections) {
   }
 }
 
-const features = [[76,0],[73,0],[81,0],[82,1],[72,0],[71,0]];
+const features = [[86,0],[89,0],[87,1],[94,0],[76,0],[73,0],[81,0],[82,1],[72,0],[71,0]];
 let featured = 0;
 function showFeature(step) {
   featured = (featured + step + features.length) % features.length;
@@ -42,10 +42,10 @@ function showFeature(step) {
   const d = filmDirections.find(x => x.id === id);
   const w = d.works[which];
   const f = w.frames[0];
-  $('#cover').innerHTML = `<img src="images/${f.file}" alt="${esc(f.caption)}" fetchpriority="high">`;
+  $('#cover').innerHTML = `<img data-id="${id}" src="images/${f.file}" alt="${esc(f.caption)}" fetchpriority="high">`;
   const a = $('#feature-link');
   a.href = '#' + d.id;
-  a.innerHTML = `<span>${esc(w.artist)}　/　${esc(w.title)}</span><strong>${d.id}　${esc(d.title)} ↗</strong>`;
+  a.innerHTML = `<span>${esc(w.artist)}　/　${esc(w.title)}</span><strong>${d.id}　${esc(d.title)}&nbsp;↗</strong>`;
 }
 
 function card(d, selected) {
@@ -69,10 +69,11 @@ function card(d, selected) {
 }
 
 function renderGrid() {
-  const {mode, director, group, search} = filters;
+  const {mode, director, group, search, latest} = filters;
   const terms = search.trim().split(/\s+/).map(normalize).filter(Boolean);
   const cards = [];
   for (const d of filmDirections) {
+    if (latest && d.edition !== 2) continue;
     if (group && group !== d.group) continue;
     const matches = d.works.filter(w => (!director || w.directors.includes(director))
       && terms.every(term => index.get(w).includes(term)));
@@ -82,11 +83,18 @@ function renderGrid() {
     } else cards.push(card(d,matches));
   }
   for (const button of all('[data-mode]')) button.setAttribute('aria-pressed',button.dataset.mode === mode);
-  for (const button of all('[data-group]')) button.setAttribute('aria-pressed',button.dataset.group === group);
+  for (const button of all('[data-group]')) button.setAttribute('aria-pressed',!latest && button.dataset.group === group);
+  $('[data-edition="2"]').setAttribute('aria-pressed',latest);
+  $('#theme').value = group;
   $('#grid').innerHTML = cards.join('');
   $('#none').hidden = !!cards.length;
   $('#count').textContent = cards.length + (mode === 'works' ? ' 作品' : ' 方向');
-  $('#reset').hidden = !(group || search || director);
+  $('#reset').hidden = !(group || search || director || latest);
+}
+
+function listHash() {
+  if (filters.mode === 'works') return filters.latest ? '#works-new' : '#works';
+  return filters.latest ? '#new' : '#index';
 }
 
 function setFilters(values) {
@@ -94,12 +102,13 @@ function setFilters(values) {
   $('#director').value = filters.director;
   if ($('#search').value !== filters.search) $('#search').value = filters.search;
   renderGrid();
-  history.replaceState({filters}, '', filters.mode === 'works' ? '#works' : '#index');
+  history.replaceState({filters}, '', listHash());
 }
 
 function workPanel(d,w,i) {
   const sources = new Map();
-  if (![w.video,w.crewLink,w.noteLink,w.proofLink].includes(w.source)) sources.set(w.source,'制作資料');
+  if (w.source && ![w.video,w.crewLink,w.noteLink,w.proofLink].includes(w.source)) sources.set(w.source,'制作資料');
+  if (w.review) sources.set(w.review,'批評・解説');
   if (w.credit) sources.set(w.credit,'監督表記');
   const credits = w.directors.map(name =>
     `<a class="name" href="#works/${encodeURIComponent(name)}" title="この監督の作品を探す">${esc(name)}</a>`).join(' / ');
@@ -118,11 +127,21 @@ function workPanel(d,w,i) {
     <p class="observation">${esc(w.look)}</p>
     ${w.note ? `<p class="note">${link(w.noteLink,'制作の背景')}　${esc(w.note)}</p>` : ''}
     <p class="proof">${esc(w.proof)} ${w.proofLink !== w.video ? link(w.proofLink,'出典') : ''}</p>
-    <div class="links">${link(w.video,'公式MV','mv')}
+    <div class="links">${link(w.video,w.video.includes('vimeo.com/') ? '監督版MV' : '公式MV','mv')}
       ${[...sources].map(([url,label]) => link(url,label)).join('')}
       <span>図版　${w.frames.map((f,k) => link(f.source,k+1)).join('　')}</span>
     </div>
   </article>`;
+}
+
+function relatedPanel(d) {
+  const other = filmDirections.find(item => item.id === d.near);
+  if (!other) return '';
+  return `<section class="related">
+    <a href="#${other.id}"><img src="images/${other.works[0].frames[0].file}" alt="" loading="lazy">
+      <span><small>関連する方向　 /　${other.id}</small>${esc(other.title)} →</span></a>
+    <p>${esc(d.difference)}</p>
+  </section>`;
 }
 
 function renderDetail(d, work) {
@@ -133,7 +152,7 @@ function renderDetail(d, work) {
   document.title = [work?.title, d.title, 'Art Direction Library'].filter(Boolean).join(' — ');
   $('#detail').innerHTML = `<div class="wrap">
     <div class="path">
-      <a class="back" href="${filters.mode === 'works' ? '#works' : '#index'}">← 一覧へ</a>
+      <a class="back" href="${listHash()}">← 一覧へ</a>
       <div class="steps"><a href="#${prev.id}" aria-label="前の方向　${esc(prev.title)}">←</a>
       <span>${pad(idx+1)} / ${filmDirections.length}</span>
       <a href="#${next.id}" aria-label="次の方向　${esc(next.title)}">→</a></div>
@@ -147,6 +166,7 @@ function renderDetail(d, work) {
       <div><h2>画面をつくるもの</h2><p>${esc(d.principle)}</p></div>
       <div><h2>見比べるところ</h2><p>${esc(d.compare)}</p></div>
     </section>
+    ${relatedPanel(d)}
     <p class="question">${esc(d.ask)}</p>
     <nav class="end"><a href="#${prev.id}">← ${prev.id}　${esc(prev.title)}</a>
     <a href="#${next.id}">${next.id}　${esc(next.title)} →</a></nav>
@@ -207,7 +227,8 @@ function route() {
   }
   const choice = directors.find(name => encodeURIComponent(name) === part);
   const state = history.state?.filters || (lastCard ? filters : initialFilters);
-  filters = {...state,mode:key==='works' ? 'works' : 'directions'};
+  const latest = key === 'new' || key === 'works-new';
+  filters = {...state,latest,mode:key==='works' || key==='works-new' ? 'works' : 'directions'};
   if (choice) filters = {...initialFilters,mode:'works',director:choice};
   document.title = collectionTitle;
   $('#detail').replaceChildren();
@@ -221,7 +242,7 @@ function route() {
       card.focus({preventScroll:true});
       window.scrollTo(0,card.getBoundingClientRect().top-lastCard.offset);
     }
-  } else if (choice) $('#catalog').scrollIntoView();
+  } else if (choice || latest) $('#catalog').scrollIntoView();
   lastCard = null;
 }
 
@@ -234,10 +255,17 @@ $('.stats').textContent = filmDirections.length+' 方向　 /　 '+works.length+
 $('[data-mode="directions"] span').textContent = filmDirections.length;
 $('[data-mode="works"] span').textContent = works.length;
 for (const name of directors) $('#director').add(new Option(name,name));
-$('#groups').innerHTML = ['',...groups].map(group =>
-  `<button data-group="${esc(group)}">${esc(group || 'すべて')}</button>`).join('');
+for (const group of groups) {
+  const button = document.createElement('button');
+  button.dataset.group = group;
+  button.textContent = group;
+  $('#groups').append(button);
+  $('#theme').add(new Option(group,group));
+}
 for (const button of all('[data-mode]')) button.onclick = () => setFilters({mode:button.dataset.mode});
-for (const button of all('[data-group]')) button.onclick = () => setFilters({group:button.dataset.group});
+for (const button of all('[data-group]')) button.onclick = () => setFilters({group:button.dataset.group,latest:false});
+$('#theme').onchange = e => setFilters({group:e.target.value,latest:false});
+$('[data-edition="2"]').onclick = () => setFilters({latest:!filters.latest,group:''});
 $('#reset').onclick = () => setFilters({...initialFilters,mode:filters.mode});
 $('#search').oninput = e => setFilters({search:e.target.value});
 $('#director').onchange = e => setFilters({director:e.target.value});

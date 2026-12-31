@@ -1024,5 +1024,865 @@ const filmDirections = [
         ]
       }
     ]
+  },
+  {
+    "id": 83,
+    "title": "街を見ていた観客が最後に現れる",
+    "group": "誰が見ているか",
+    "edition": 2,
+    "short": "街を自由に見て回っていたはずが、最後のカットで自分も街を見物していた一人だと気づく。",
+    "principle": "視線だけが住宅街に入り込む。終盤でガラスの端やパソコンの外側を見せると、観客が借りていた視点の持ち主がわかる。",
+    "compare": "ガラスの向こうにいる家族は、見物のためにそこまで来た。地図を閉じる少年は自室から一歩も出ていない。見る側の安全がどこまで広がったかが、二つの窓の差に出る。",
+    "ask": "いま自分が立っているのは路上か、それとも窓の向こうか。",
+    "near": 71,
+    "difference": "71では手前と奥の出来事が同時進行する。ここでは、終盤に画面の外側を見せたとき、ショットの持ち主が入れ替わる。",
+    "works": [
+      {
+        "title": "Señorita",
+        "artist": "Vince Staples",
+        "year": 2015,
+        "directors": [
+          "Ian Pons Jewell"
+        ],
+        "video": "https://www.youtube.com/watch?v=5OAYMMod9Wo",
+        "look": "右手のひらをこちらに向ける人物。手が届くほど近いと思った距離が、最後にガラス越しに街を眺める白人の家族が映ることで覆る。",
+        "focus": "ガラス・住宅街・モノクロ",
+        "proof": "SXSW 2016のMVプログラムに選出。DJBoothは後年、同じ主題を扱う『FUN!』と比較して論じた。",
+        "proofLink": "https://schedule.sxsw.com/2016/events/event_FS20243",
+        "source": "https://www.promonews.tv/videos/2015/05/27/vince-staples-ft-future-snoh-aalegra-se%C3%B1orita-ian-pons-jewell/34449",
+        "review": "https://djbooth.net/features/2018-11-05-vince-staples-knows-youre-having-fun/",
+        "colors": [
+          "#252625",
+          "#4b4b4b",
+          "#717272",
+          "#9c9e9d",
+          "#c4c7c6"
+        ],
+        "frames": [
+          {
+            "file": "83-0-0.webp",
+            "caption": "右手のひらをこちらに向ける人物。手が届くほど近いと思った距離が、最後にガラス越しに街を眺める白人の家族が映ることで覆る。",
+            "source": "https://www.youtube.com/watch?v=5OAYMMod9Wo"
+          }
+        ]
+      },
+      {
+        "title": "FUN!",
+        "artist": "Vince Staples",
+        "year": 2018,
+        "directors": [
+          "Calmatic"
+        ],
+        "video": "https://www.youtube.com/watch?v=vz9-pXuvFEU",
+        "look": "左下の小地図と、路上からカメラを見返す人たち。道を選べる便利さが、他人の暮らしを好きな距離で見物できる気まずさに変わる。",
+        "focus": "地図・ストリートビュー・監視",
+        "proof": "DJBoothの2018年ベストMVに選出。Rolling StoneのヒップホップMV特集でも、地図を通した監視と覗き見が論じられた。",
+        "proofLink": "https://djbooth.net/features/2018-12-05-best-music-videos-2018/",
+        "source": "https://djbooth.net/features/2018-11-05-vince-staples-knows-youre-having-fun/",
+        "review": "https://au.rollingstone.com/music/music-lists/-49286/wu-tang-clan-triumph-49302/",
+        "colors": [
+          "#262d28",
+          "#48504f",
+          "#6a6d5c",
+          "#8f9079",
+          "#c8cac3"
+        ],
+        "frames": [
+          {
+            "file": "83-1-0.webp",
+            "caption": "左下の小地図と、路上からカメラを見返す人たち。道を選べる便利さが、他人の暮らしを好きな距離で見物できる気まずさに変わる。",
+            "source": "https://www.promonews.tv/videos/2018/11/05/vince-staples-fun-calmatic/55835"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 84,
+    "title": "人を値踏みする部屋",
+    "group": "誰が見ているか",
+    "edition": 2,
+    "short": "女帝の座とオフィスの机。誰かに評価される緊張を、席の高さや部屋の仕切りから感じさせる。",
+    "principle": "座の高低や机の仕切りに、誰が評価を下し、誰が審査されるかを語らせる。見られる側の身体が、定められた場所をはみ出すときに力関係が動く。",
+    "compare": "『美人』では奥の一人に視線が集中する。『NG』では同じ区画が反復し、どこからでも人を監視できそうに見える。評価する側の姿がはっきり見えるか、部屋じゅうに溶けているか。",
+    "ask": "女帝の席を取り去っても、誰かに見られている感覚は残るだろうか。",
+    "near": 81,
+    "difference": "81では家具と人の変化が経過した時間や気持ちを表す。この二作では一枚の静止画からでも、席の高さや机の配置で誰が誰を裁くかを想像できる。",
+    "works": [
+      {
+        "title": "美人",
+        "artist": "ちゃんみな",
+        "year": 2021,
+        "directors": [
+          "辻本祐希"
+        ],
+        "video": "https://www.youtube.com/watch?v=r2bHEcxB5kY",
+        "look": "虎を描いた屏風を背に、女帝だけがこちらを向く。手前の二人の横顔で、見る側の視線まで座の奥に導かれる。",
+        "focus": "屏風・女帝・鑑定",
+        "proof": "公式MVは1,600万回超再生。ぴあが、女帝と美の鑑定人のいる世界を紹介。ワーナーミュージックは国内外での反響に言及した。",
+        "proofLink": "https://lp.p.pia.jp/article/news/176355/index.html",
+        "source": "https://lp.p.pia.jp/article/news/176355/index.html",
+        "credit": "https://wmg.jp/chanmina/news/88217",
+        "colors": [
+          "#1d1524",
+          "#412c34",
+          "#5d4446",
+          "#7f655f",
+          "#b09b8b"
+        ],
+        "frames": [
+          {
+            "file": "84-0-0.webp",
+            "caption": "虎を描いた屏風を背に、女帝だけがこちらを向く。手前の二人の横顔で、見る側の視線まで座の奥に導かれる。",
+            "source": "https://www.youtube.com/watch?v=r2bHEcxB5kY"
+          }
+        ]
+      },
+      {
+        "title": "NG",
+        "artist": "ちゃんみな",
+        "year": 2024,
+        "directors": [
+          "NAIVE（Kim Youngio、Yoo Seungwoo）"
+        ],
+        "video": "https://www.youtube.com/watch?v=SCNlEuz9-eg",
+        "look": "白い間仕切りと天井照明が、同じ四角形を何度も繰り返す。赤い髪と電話の受話器を持つ腕が、各人に割り当てられた枠を越える。",
+        "focus": "電話・パーティション・審査",
+        "proof": "公式MVは3,400万回超再生。『No No Girls』のテーマ曲。公開時の企画では他の公式動画のサムネイルにも赤いバツ印を付けた。",
+        "proofLink": "https://realsound.jp/2024/08/post-1761182.html",
+        "source": "https://realsound.jp/2024/08/post-1761182.html",
+        "credit": "https://lime-tokyo.co.jp/works/visual/page/3",
+        "colors": [
+          "#262226",
+          "#585c61",
+          "#7b858e",
+          "#9aa1a9",
+          "#bdc4cb"
+        ],
+        "frames": [
+          {
+            "file": "84-1-0.webp",
+            "caption": "白い間仕切りと天井照明が、同じ四角形を何度も繰り返す。赤い髪と電話の受話器を持つ腕が、各人に割り当てられた枠を越える。",
+            "source": "https://www.thefirsttimes.jp/news/0000474929/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 85,
+    "title": "似顔絵に見る側の先入観を描く",
+    "group": "誰が見ているか",
+    "edition": 2,
+    "short": "ひと目で誰だかわかる絵から、その人にどんな役回りを期待していたかまで見えてくる。",
+    "principle": "見覚えのある漫画の型や遊びに、実在の人物を当てはめる。人物を見分けたあとで、なぜその絵だけで役柄や関係まで分かったのかを考えさせる。",
+    "compare": "「The Story of O.J.」が引用するのは米国のアニメに残る人種的な偏見。「Feels Like Summer」は音楽業界の人間関係を知っている観客に、積み木の崩し方だけで因縁を連想させる。",
+    "ask": "その人物に役を振ったのは、作画した人か、見ている自分か。",
+    "near": 78,
+    "difference": "78では素材が替わっても本人を見分けられる。ここで気になるのは、顔を見分けるより先に、観客がその人の性格や役割まで決めてしまうことだ。",
+    "works": [
+      {
+        "title": "The Story of O.J.",
+        "artist": "JAY-Z",
+        "year": 2017,
+        "directors": [
+          "Mark Romanek",
+          "JAY-Z"
+        ],
+        "video": "https://www.youtube.com/watch?v=RM7lw0Ovzq0",
+        "look": "白手袋のJayboの頭上を、ボールにぶら下がった同じ姿の選手たちが埋める。米国の古いアニメにあった黒人の差別的な戯画を引用し、一人ひとりの違いを奪う視線を描く。",
+        "focus": "戯画・白手袋・アニメーション",
+        "proof": "2018年のD&AD AwardsでGraphite PencilとWood Pencilを受賞。",
+        "proofLink": "https://www.dandad.org/work/d-ad-awards-archive/the-story-of-oj",
+        "source": "https://www.dandad.org/work/d-ad-awards-archive/the-story-of-oj",
+        "colors": [
+          "#353637",
+          "#575959",
+          "#7d8081",
+          "#9a9d9d",
+          "#c1c3c3"
+        ],
+        "frames": [
+          {
+            "file": "85-0-0.webp",
+            "caption": "白手袋のJayboの頭上を、ボールにぶら下がった同じ姿の選手たちが埋める。米国の古いアニメにあった黒人の差別的な戯画を引用し、一人ひとりの違いを奪う視線を描く。",
+            "source": "https://www.dandad.org/work/d-ad-awards-archive/the-story-of-oj"
+          }
+        ]
+      },
+      {
+        "title": "Feels Like Summer",
+        "artist": "Childish Gambino",
+        "year": 2018,
+        "directors": [
+          "Donald Glover",
+          "Ivan Dixon",
+          "Greg Sharp"
+        ],
+        "video": "https://www.youtube.com/watch?v=F1B9Fk_SgI0",
+        "look": "ピンクの服のNicki Minajと、チェーンを着けたTravis Scottが路上で積み木を囲む。スター同士の競争を、どちらが積み、どちらが崩すかという子どもの遊びに置き換える。",
+        "focus": "積み木・競争・アニメーション",
+        "proof": "2019年のMTV VMAでBest R&Bにノミネート。ラッパー同士の競争を描いた、R&Bとの境界にある作品。",
+        "proofLink": "https://www.vogue.com/article/taylor-swift-ariana-grande-2019-mtv-vma-nominations",
+        "source": "https://rollingstoneindia.com/childish-gambino-packs-animated-feels-like-summer-video-hip-hop-cameos/",
+        "colors": [
+          "#251110",
+          "#750e0c",
+          "#8b4049",
+          "#c76343",
+          "#e7a67c"
+        ],
+        "frames": [
+          {
+            "file": "85-1-0.webp",
+            "caption": "ピンクの服のNicki Minajと、チェーンを着けたTravis Scottが路上で積み木を囲む。スター同士の競争を、どちらが積み、どちらが崩すかという子どもの遊びに置き換える。",
+            "source": "https://www.studioshowoff.com/gambino"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 86,
+    "title": "機体の外側に居場所をつくる",
+    "group": "身体が語るもの",
+    "edition": 2,
+    "short": "足を投げ出す、腕を開く。地上で見慣れた姿勢が、空の上では大胆な振る舞いに変わる。",
+    "principle": "空の高さは翼やドアの縁から測れる。そこに立つ、腰掛けるといった日常の姿勢を置くと、見る側だけが足元の危うさを意識する。",
+    "compare": "AntsLiveは機体の上に出て、腕を広げて山並みを背負う。Meekzは落書きに囲まれたドアに座り、ロンドンの上空に地元の居場所を持ち込む。",
+    "ask": "空を隠したら、街角でくつろぐ人の姿にも見えるか。",
+    "near": 76,
+    "difference": "76では支点の有無が浮遊感を決める。この二作は塗装やドアの縁まで見せ、危険な場所を普段の居場所のように使う。",
+    "works": [
+      {
+        "title": "Captain Ants",
+        "artist": "AntsLive",
+        "year": 2023,
+        "directors": [
+          "Tom Emmerson"
+        ],
+        "video": "https://www.youtube.com/watch?v=7-EtN4vyFMY",
+        "look": "ピンクの複葉機の上翼に立ち、片膝を曲げて腕を開く。緑の斜面と白い山の境目に、黒い服の輪郭が浮かぶ。",
+        "focus": "複葉機・山並み・上翼",
+        "proof": "UK Music Video Awards 2024で英国ヒップホップ／グライム／ラップ部門と最優秀パフォーマンス賞の2冠。",
+        "proofLink": "https://www.promonews.tv/news/2024/10/25/uk-music-video-awards-2024-aidan-zamiri-wins-video-year-charli-xcx%E2%80%99s-360-aube-perrie/88702",
+        "source": "https://www.dandad.org/work/d-ad-awards-archive/antslive-captain-ants",
+        "colors": [
+          "#0c343c",
+          "#3f514f",
+          "#8a6169",
+          "#b2949d",
+          "#cdd2be"
+        ],
+        "frames": [
+          {
+            "file": "86-0-0.webp",
+            "caption": "ピンクの複葉機の上翼に立ち、片膝を曲げて腕を開く。緑の斜面と白い山の境目に、黒い服の輪郭が浮かぶ。",
+            "source": "https://www.promonews.tv/videos/2023/10/05/antslive-captain-ants-tom-emmerson/83739"
+          }
+        ]
+      },
+      {
+        "title": "Respect The Come Up",
+        "artist": "Meekz",
+        "year": 2021,
+        "directors": [
+          "KC Locke"
+        ],
+        "video": "https://www.youtube.com/watch?v=j6-2l1o_6Iw",
+        "look": "黒い機体に人物画と手描きの線が走る。開いたドアから白い靴を投げ出す姿が、空中の機体を街角のベンチのように見せる。",
+        "focus": "ヘリコプター・機体のペイント・搭乗口",
+        "proof": "Promonewsはアクションの強い映像が瞬時に目を引くと評価。監督は夕方にヘリ2機を飛ばして撮影したと説明。",
+        "proofLink": "https://www.promonews.tv/videos/2021/06/03/meekz-respect-come-kc-locke/71250",
+        "source": "https://www.promonews.tv/videos/2021/06/03/meekz-respect-come-kc-locke/71250",
+        "colors": [
+          "#262a24",
+          "#504f40",
+          "#7e6e53",
+          "#9c8b66",
+          "#b1a57b"
+        ],
+        "frames": [
+          {
+            "file": "86-1-0.webp",
+            "caption": "黒い機体に人物画と手描きの線が走る。開いたドアから白い靴を投げ出す姿が、空中の機体を街角のベンチのように見せる。",
+            "source": "https://www.promonews.tv/videos/2021/06/03/meekz-respect-come-kc-locke/71250"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 87,
+    "title": "矢を受けても英雄の姿勢を崩さない",
+    "group": "身体が語るもの",
+    "edition": 2,
+    "short": "矢が刺さったあと、人物はどう立つか。傷の痛みと、肖像としての威厳が一つの身体に宿る。",
+    "principle": "身体に向かう矢の角度と、崩れない胸や背中を同時に見せる。負傷した人が、一枚の肖像の中で被害者にも英雄にも見えてくる。",
+    "compare": "白い肌着で胸を張るStormzy。赤い空に背中から矢が突き出すLa Fève。顔まで見せるか、輪郭だけを残すかで、実在の人物の引用と神話の距離が変わる。",
+    "ask": "刺さった矢を隠すと、胸や背中の張り方はどう見えるか。",
+    "near": 82,
+    "difference": "82では隊列が乱れる直前を見守る。ここでは危険がすでに身体に届いている。矢の方向に逆らって姿勢を保つことが、肖像の力になる。",
+    "works": [
+      {
+        "title": "Toxic Trait",
+        "artist": "Stormzy feat. Fredo",
+        "year": 2023,
+        "directors": [
+          "Femi Ladi"
+        ],
+        "video": "https://www.youtube.com/watch?v=zXZIU7rvdYE",
+        "look": "白いタンクトップと矢羽根が暗い背景に浮く。胸を張った構図は、1968年にモハメド・アリが登場した『Esquire』の表紙を引用している。",
+        "focus": "肖像・モハメドアリ・矢羽根",
+        "proof": "UK Music Video Awards 2023の最優秀視覚効果部門にノミネート。",
+        "proofLink": "https://awards.ukmva.com/years/2023",
+        "source": "https://www.universalmusic.ca/2023/06/22/stormzy-returns-with-toxic-trait-feat-fredo/",
+        "review": "https://www.universalmusic.ca/2023/06/22/stormzy-returns-with-toxic-trait-feat-fredo/",
+        "colors": [
+          "#15110f",
+          "#231a12",
+          "#564432",
+          "#8f7661",
+          "#c5bfbb"
+        ],
+        "frames": [
+          {
+            "file": "87-0-0.webp",
+            "caption": "白いタンクトップと矢羽根が暗い背景に浮く。胸を張った構図は、1968年にモハメド・アリが登場した『Esquire』の表紙を引用している。",
+            "source": "https://www.promonews.tv/videos/2023/07/05/stormzy-ft-fredo-toxic-trait-femi-ladi/82314"
+          }
+        ]
+      },
+      {
+        "title": "NAVRÉ (Director’s Cut)",
+        "artist": "La Fève",
+        "year": 2025,
+        "directors": [
+          "Services Généraux"
+        ],
+        "video": "https://vimeo.com/1113239221",
+        "look": "赤い空を背景に、後ろから何本もの矢が突き出す。騎手と前脚を上げた馬を一つの黒い輪郭にして、黙示録の騎士に重ねる。",
+        "focus": "騎馬像・赤い空・シルエット",
+        "proof": "仏国立映画映像センター（CNC）の支援作。Promonewsは映画の迫力とグラフィックの明快さをつなぐ画面設計を評価。",
+        "proofLink": "https://www.promonews.tv/videos/2025/09/02/la-f%C3%A8ve-navr%C3%A9-services-g%C3%A9n%C3%A9raux/92367",
+        "source": "https://generaux.services/projects/la-feve",
+        "colors": [
+          "#1b0603",
+          "#5b0c03",
+          "#961201",
+          "#a71402",
+          "#ad1404"
+        ],
+        "frames": [
+          {
+            "file": "87-1-0.webp",
+            "caption": "赤い空を背景に、後ろから何本もの矢が突き出す。騎手と前脚を上げた馬を一つの黒い輪郭にして、黙示録の騎士に重ねる。",
+            "source": "https://www.promonews.tv/videos/2025/09/02/la-f%C3%A8ve-navr%C3%A9-services-g%C3%A9n%C3%A9raux/92367"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 88,
+    "title": "子を抱く父親を記念像にする",
+    "group": "身体が語るもの",
+    "edition": 2,
+    "short": "同じラッパーが子どもを抱いて立つ。体育館の白線と草地を比べると、父親の姿から見えてくるものが違う。",
+    "principle": "赤ん坊を支える腕と足の位置が、そのまま父親の肖像を組み立てる。同じラッパーを二組の監督がどう立たせたかを比べる。",
+    "compare": "体育館の父たちは自分たちを社会に向かって見せる。草地の父は一人で土に根を下ろす。6年を隔てた2作で、子を支える同じ姿勢が仲間の宣言から個人の来歴へと移る。",
+    "ask": "子を支える腕から足元まで、何が誰を支えているかをたどれるか。",
+    "near": 72,
+    "difference": "72の集合写真では、横にいる仲間との親しさが見える。ここでは両腕の中の子から、親、その人が立つ土地まで、縦に世代をつなぐ。",
+    "works": [
+      {
+        "title": "The Isle of Arran",
+        "artist": "Loyle Carner",
+        "year": 2016,
+        "directors": [
+          "Georgia Hudson"
+        ],
+        "video": "https://www.youtube.com/watch?v=GSkqM5Cd8zw",
+        "look": "体育館の壁の前に写真館の青い背景布を張る。布の両端から建物がのぞく。床の白線をまたいで、子を抱く父親たちが立ったり椅子に座ったりして並ぶ。",
+        "focus": "体育館・家族写真・背景布",
+        "proof": "公式MVはYouTubeで410万回以上再生。本人は育児に向き合う父親たちを称える意図を語った。",
+        "proofLink": "https://www.youtube.com/watch?v=GSkqM5Cd8zw",
+        "source": "https://www.promonews.tv/videos/2016/12/01/loyle-carner-isle-arran-georgia-hudson/45005",
+        "colors": [
+          "#2a272b",
+          "#446275",
+          "#6e685e",
+          "#368a85",
+          "#52a6a3"
+        ],
+        "frames": [
+          {
+            "file": "88-0-0.webp",
+            "caption": "体育館の壁の前に写真館の青い背景布を張る。布の両端から建物がのぞく。床の白線をまたいで、子を抱く父親たちが立ったり椅子に座ったりして並ぶ。",
+            "source": "https://www.promonews.tv/videos/2016/12/01/loyle-carner-isle-arran-georgia-hudson/45005"
+          }
+        ]
+      },
+      {
+        "title": "Nobody Knows (Ladas Road)",
+        "artist": "Loyle Carner",
+        "year": 2022,
+        "directors": [
+          "Uncanny"
+        ],
+        "video": "https://www.youtube.com/watch?v=kaDgT7w4dEg",
+        "look": "モノクロの正方形の中央に、抱っこひもを支える両腕を置く。顔から引いていく一続きの撮影で、最後に足から地中へ伸びる根が見える。",
+        "focus": "抱っこひも・草原・根",
+        "proof": "UK Music Video Awards 2023の英国ヒップホップ／グライム／ラップ部門にノミネート。",
+        "proofLink": "https://awards.ukmva.com/years/2023",
+        "source": "https://www.promonews.tv/videos/2022/09/15/loyle-carner-nobody-knows-ladas-road-uncanny/78356",
+        "colors": [
+          "#2c2a2c",
+          "#535253",
+          "#717172",
+          "#8a898a",
+          "#a5a5a5"
+        ],
+        "frames": [
+          {
+            "file": "88-1-0.webp",
+            "caption": "モノクロの正方形の中央に、抱っこひもを支える両腕を置く。顔から引いていく一続きの撮影で、最後に足から地中へ伸びる根が見える。",
+            "source": "https://www.promonews.tv/videos/2022/09/15/loyle-carner-nobody-knows-ladas-road-uncanny/78356"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 89,
+    "title": "島の記憶を手の甲から城門まで写す",
+    "group": "場所と持ち物",
+    "edition": 2,
+    "short": "手に刻まれた印と、4人が並ぶ門。人に触れる距離から建物を見上げる距離まで、沖縄の記憶を追う。",
+    "principle": "土地の歴史を身体と建物の両方に残す。同じ監督が、指先を追うほどの近さと、階段の下から門を見上げる距離を使い分けた。人物の輪郭と、それを縁取る土地固有の形に注目したい。",
+    "compare": "親しい人に触れる手に刻まれる印と、街の人々が見上げる門。小さな身振りと公共の建築が、ともに沖縄で生きることを語る。",
+    "ask": "人の大きさが変わっても、沖縄にいると伝わるのはどこか。",
+    "near": 72,
+    "difference": "72は同じ場所に集う仲間の距離で地元を伝える。ここでは手の印や建物の形が、一人でも持ち続けられる土地との結びつきを伝える。",
+    "works": [
+      {
+        "title": "THE UNION",
+        "artist": "Awich",
+        "year": 2023,
+        "directors": [
+          "堀田英仁"
+        ],
+        "video": "https://www.youtube.com/watch?v=K8jKNH7TCEs",
+        "look": "二人の顔の間に、手の甲に並ぶ黒い円と指に沿う筋が入る。ハジチを見せる一瞬が、相手の頬を包む動作と重なる。",
+        "focus": "沖縄・ハジチ・琉球舞踊",
+        "crew": "ハジチ　Hajichi_project ／ 撮影　Hyogo Mitsuoka",
+        "crewLink": "https://www.youtube.com/watch?v=K8jKNH7TCEs",
+        "proof": "Billboard JAPANが琉球舞踊と沖縄の女性の刺青文化「ハジチ」を取り入れた美術を紹介。公式MVは260万回超再生。",
+        "proofLink": "https://www.billboard-japan.com/d_news/detail/131336/2",
+        "source": "https://www.billboard-japan.com/d_news/detail/131336/2",
+        "colors": [
+          "#171717",
+          "#272727",
+          "#3b3b3b",
+          "#585758",
+          "#898989"
+        ],
+        "frames": [
+          {
+            "file": "89-0-0.webp",
+            "caption": "二人の顔の間に、手の甲に並ぶ黒い円と指に沿う筋が入る。ハジチを見せる一瞬が、相手の頬を包む動作と重なる。",
+            "source": "https://qetic.jp/music/awich-231031/456684/"
+          }
+        ]
+      },
+      {
+        "title": "RASEN in OKINAWA",
+        "artist": "Awich、唾奇、OZworld、CHICO CARLITO",
+        "year": 2023,
+        "directors": [
+          "堀田英仁"
+        ],
+        "video": "https://www.youtube.com/watch?v=p6vM08MGoQ8",
+        "look": "石段から見上げると、首里城の奉神門の朱の格子と暗い開口部が4人の輪郭を縁取る。細かな衣装の模様と木組みを見比べたい。",
+        "focus": "沖縄・首里城・奉神門",
+        "proof": "公式MVは2,700万回超再生。KAI-YOUは奉神門、古民家、商店街を行き来する映像を紹介した。",
+        "proofLink": "https://spincoaster.com/news/awich-tsubaki-ozworld-chico-carlito-rasen-in-okinawa-mv",
+        "source": "https://spincoaster.com/news/awich-tsubaki-ozworld-chico-carlito-rasen-in-okinawa-mv",
+        "review": "https://kai-you.net/article/88920",
+        "colors": [
+          "#181d1e",
+          "#49261f",
+          "#7b3124",
+          "#3a464e",
+          "#75736f"
+        ],
+        "frames": [
+          {
+            "file": "89-1-0.webp",
+            "caption": "石段から見上げると、首里城の奉神門の朱の格子と暗い開口部が4人の輪郭を縁取る。細かな衣装の模様と木組みを見比べたい。",
+            "source": "https://www.youtube.com/watch?v=p6vM08MGoQ8"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 90,
+    "title": "子どもに成功の道具を選ばせる",
+    "group": "場所と持ち物",
+    "edition": 2,
+    "short": "スターの座に子どもが就くと、スーツや車のどこに憧れていたかが見えてくる。",
+    "principle": "成功者を囲むスーツ、車、取り巻きまで子どもの世界に移す。どこまで大人をまねて、どこから遊びに変えるかに、富や権力への態度が出る。",
+    "compare": "片方は子どもが大人の成功の型を完璧になぞる。もう片方はおもちゃでできたような街が、成功の中身まで作り替える。27年離れた先例と発展例を並べた。",
+    "ask": "子どもにとって自慢できるのは、車の値段か、タイヤの大きさか。",
+    "near": 78,
+    "difference": "78では人形の衣装や動きに本人の癖を探す。ここでは成功を象徴する道具や取り巻きまで子どもの論理に従い、何が格好いいかの基準も動く。",
+    "works": [
+      {
+        "title": "Sky’s the Limit",
+        "artist": "The Notorious B.I.G. feat. 112",
+        "year": 1997,
+        "directors": [
+          "Spike Jonze"
+        ],
+        "video": "https://www.youtube.com/watch?v=d3vOeCkeCNA",
+        "look": "細いストライプのスーツ、黒い眼鏡、金色の背景。主演からパパラッチまでを子どもが担うことで、大人が夢見る成功の儀式が際立つ。",
+        "focus": "スーツ・金色・子役",
+        "proof": "Rolling StoneのヒップホップMV特集に選出。出演者の振る舞いが若い頃の自分たちに重なったとSean Combsが回想した。",
+        "proofLink": "https://au.rollingstone.com/music/music-lists/-49286/wu-tang-clan-triumph-49302/",
+        "source": "https://au.rollingstone.com/music/music-lists/-49286/wu-tang-clan-triumph-49302/",
+        "colors": [
+          "#221b0c",
+          "#513e14",
+          "#8f6639",
+          "#dfa83f",
+          "#e5cf89"
+        ],
+        "frames": [
+          {
+            "file": "90-0-0.webp",
+            "caption": "細いストライプのスーツ、黒い眼鏡、金色の背景。主演からパパラッチまでを子どもが担うことで、大人が夢見る成功の儀式が際立つ。",
+            "source": "https://www.youtube.com/watch?v=d3vOeCkeCNA"
+          }
+        ]
+      },
+      {
+        "title": "Gangsta",
+        "artist": "Free Nationals, A$AP Rocky, Anderson .Paak",
+        "year": 2024,
+        "directors": [
+          "François Rousselet"
+        ],
+        "video": "https://www.youtube.com/watch?v=0Lb20UOpzv0",
+        "look": "玩具の街を走る炎模様の車。背後にオレンジのループが立ち上がる。街そのものが子どものためのコースになり、車を自慢する理由まで変わる。",
+        "focus": "玩具・車・コース",
+        "proof": "D&AD 2024でYellow Pencilなどを受賞。子どもの想像力でギャングスタラップの定番を作り替える発想が紹介された。",
+        "proofLink": "https://www.dandad.org/work/d-ad-awards-archive/free-nationals-anderson-paak-aap-rocky-gangsta",
+        "source": "https://www.promonews.tv/videos/2024/04/30/free-nationals-ft-aap-rocky-anderson-paak-gangsta-fran%C3%A7ois-rousselet/86328",
+        "colors": [
+          "#302c1d",
+          "#3c5059",
+          "#826c40",
+          "#6994a4",
+          "#bfc89f"
+        ],
+        "frames": [
+          {
+            "file": "90-1-0.webp",
+            "caption": "玩具の街を走る炎模様の車。背後にオレンジのループが立ち上がる。街そのものが子どものためのコースになり、車を自慢する理由まで変わる。",
+            "source": "https://www.promonews.tv/videos/2024/04/30/free-nationals-ft-aap-rocky-anderson-paak-gangsta-fran%C3%A7ois-rousselet/86328"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 91,
+    "title": "ネットで拡散した一瞬に前後を作る",
+    "group": "場所と持ち物",
+    "edition": 2,
+    "short": "ネットで繰り返し見た画像に、舞台や登場人物を足していく。たった一瞬の冗談から、世界が広がり始める。",
+    "principle": "一枚で伝わる妙な光景に、現実の場所、家具、見物人を与える。画像の外に何が起きているかまで作ると、ネット上の冗談が街の出来事に変わる。",
+    "compare": "『Shittin’ Me』は本人が拡散された一瞬から、その後の運命を空想する。『Tailor Swif』では、街中のどこでも次の奇妙な一枚が撮れそうだ。",
+    "ask": "この瞬間だけがネットに流れたら、どんな前後を想像するか。",
+    "near": 79,
+    "difference": "79では顔や家具が大きさの物差しになる。ここで物差しになるのは、流れてきた一枚を見たことがある、という観客の記憶だ。",
+    "works": [
+      {
+        "title": "Shittin’ Me",
+        "artist": "A$AP Rocky",
+        "year": 2022,
+        "directors": [
+          "Dan Streit",
+          "Cole Kush"
+        ],
+        "video": "https://www.youtube.com/watch?v=Oh8b_P7_AuA",
+        "look": "画面上に同じ顔が何枚も開かれている。ネットで複製された顔を誰かがさらに加工できる状況を、作業机のモニターに持ち込む。",
+        "focus": "モッシュピット・ミーム・モニター",
+        "proof": "D&AD 2023でWood Pencilを3本獲得。本人がモッシュピットで撮られた画像の拡散を物語の起点にした。",
+        "proofLink": "https://www.dandad.org/work/d-ad-awards-archive/shittin-me",
+        "source": "https://www.sebgallen.com/aap-rocky-shittin-me",
+        "colors": [
+          "#0a1b32",
+          "#164764",
+          "#3d7994",
+          "#7e97b4",
+          "#a6d0ea"
+        ],
+        "frames": [
+          {
+            "file": "91-0-0.webp",
+            "caption": "画面上に同じ顔が何枚も開かれている。ネットで複製された顔を誰かがさらに加工できる状況を、作業机のモニターに持ち込む。",
+            "source": "https://www.blinkink.co.uk/projects/shittin-me"
+          }
+        ]
+      },
+      {
+        "title": "Tailor Swif",
+        "artist": "A$AP Rocky",
+        "year": 2024,
+        "directors": [
+          "Vania Heymann",
+          "Gal Muggia"
+        ],
+        "video": "https://www.youtube.com/watch?v=5URefVYaJrA",
+        "look": "飾り棚からのぞく顔の両脇に、灰色のズボンをはいた脚と靴が収まる。左右の扉や棚上の置物が整然と並び、中央の異様さが際立つ。",
+        "focus": "ミーム・飾り棚・キーウ",
+        "proof": "D&AD 2025でBlack Pencilを受賞。キーウの街と、ネットで流通する画像から着想した場面の組み合わせが評価された。",
+        "proofLink": "https://www.dandad.org/work/d-ad-awards-archive/aap-rocky-tailor-swif",
+        "source": "https://www.dandad.org/work/d-ad-awards-archive/aap-rocky-tailor-swif",
+        "colors": [
+          "#1e1617",
+          "#382c29",
+          "#534035",
+          "#68605c",
+          "#9ea99f"
+        ],
+        "frames": [
+          {
+            "file": "91-1-0.webp",
+            "caption": "飾り棚からのぞく顔の両脇に、灰色のズボンをはいた脚と靴が収まる。左右の扉や棚上の置物が整然と並び、中央の異様さが際立つ。",
+            "source": "https://www.promonews.tv/videos/2024/09/11/aap-rocky-tailor-swif-vania-heymann-gal-muggia/88099"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 92,
+    "title": "ひとつの声に複数の顔を与える",
+    "group": "記録とフィクション",
+    "edition": 2,
+    "short": "声が続くうちに顔が替わる。他人の人生や過去の自分が、同じ語りの中に入り込む。",
+    "principle": "ラップの声は途切れさせず、顔だけを他人や過去の自分に替える。顔が替わった瞬間に、同じ「私」が誰を指すのかを観客に問い直させる。",
+    "compare": "Kendrickは同じ背景と身体を保ち、顔だけを交代させる。Eminemは過去の自分を対立役として同じ時代に呼び戻す。他人との境界、自分の人生の境界がそれぞれ揺れる。",
+    "ask": "顔が替わった直後に、同じ「私」が別の誰かを指し始めるか。",
+    "near": 78,
+    "difference": "78では人形に替わっても本人らしさが残る。ここでは声が同じまま、発言を誰のものとして受け止めるかが変わる。",
+    "works": [
+      {
+        "title": "The Heart Part 5",
+        "artist": "Kendrick Lamar",
+        "year": 2022,
+        "directors": [
+          "Dave Free",
+          "Kendrick Lamar"
+        ],
+        "video": "https://www.youtube.com/watch?v=uAPUkgeiFVY",
+        "look": "Pitchforkが複数の瞬間を並べた比較図。暗赤色の背景、白いシャツ、黒いバンダナを残し、顔だけが別人になる。終盤はNipsey Hussleの顔で遺族に語りかける。",
+        "focus": "顔の合成・バンダナ・ディープフェイク",
+        "proof": "第65回グラミー賞で最優秀ミュージックビデオにノミネート。",
+        "proofLink": "https://www.grammy.com/songs/the-heart-part-5/",
+        "source": "https://www.grammy.com/songs/the-heart-part-5/",
+        "colors": [
+          "#120f15",
+          "#2b1f21",
+          "#534744",
+          "#7e7f7e",
+          "#a4adaf"
+        ],
+        "frames": [
+          {
+            "file": "92-0-0.webp",
+            "caption": "Pitchforkが複数の瞬間を並べた比較図。暗赤色の背景、白いシャツ、黒いバンダナを残し、顔だけが別人になる。終盤はNipsey Hussleの顔で遺族に語りかける。",
+            "source": "https://pitchfork.com/thepitch/kendrick-lamar-the-heart-part-5-video-deepfake-technology/"
+          }
+        ]
+      },
+      {
+        "title": "Houdini",
+        "artist": "Eminem",
+        "year": 2024,
+        "directors": [
+          "Rich Lee"
+        ],
+        "video": "https://www.youtube.com/watch?v=22tVWwmTie8",
+        "look": "公式サムネイルの赤い側には若いSlim Shady、青い側にはマスク姿の現在のEminem。斜めに割った漫画のコマが、二つの時代を対戦相手にする。",
+        "focus": "分身・過去・Slim Shady",
+        "proof": "2024年のMTV VMAで最優秀視覚効果賞を受賞。",
+        "proofLink": "https://www.mtv.com/info-page/sxsu6s/mtv-video-music-awards-2024-winners",
+        "source": "https://www.bromptontech.com/case-study/eminems-grammy-nominated-houdini-music-video-pushes-boundaries-with-brompton-technology/",
+        "colors": [
+          "#1d1b2e",
+          "#9f2636",
+          "#3b456f",
+          "#90818e",
+          "#e3cfd7"
+        ],
+        "frames": [
+          {
+            "file": "92-1-0.webp",
+            "caption": "公式サムネイルの赤い側には若いSlim Shady、青い側にはマスク姿の現在のEminem。斜めに割った漫画のコマが、二つの時代を対戦相手にする。",
+            "source": "https://i.ytimg.com/vi/22tVWwmTie8/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 93,
+    "title": "まだ起きていない芸能史を撮る",
+    "group": "記録とフィクション",
+    "edition": 2,
+    "short": "二代目の登場も、50年後の同窓会も、すでに起きた出来事のように見せる。Creepy Nutsが未来に置いた二つの風景。",
+    "principle": "架空の出来事を、街頭インタビューや同窓会の余興のように撮る。本人の成功や引退を周囲がすでに知っている光景を先に見せると、観客がそこに至る年月を補い始める。",
+    "compare": "『助演男優賞』は世間に騒がれるスターを、架空の報道から逆算させる。『かいこ』では未来の同級生たちが、本人の新曲を懐かしの一曲として聴く。",
+    "ask": "本人の顔を隠しても、この先何年の人生があったと思えるか。",
+    "near": 81,
+    "difference": "81で時間を実感させるのは室内の変化。ここでは街頭取材や同窓会を支える小物と周囲の反応が、架空の経歴を目撃証言のように見せる。",
+    "works": [
+      {
+        "title": "助演男優賞",
+        "artist": "Creepy Nuts",
+        "year": 2016,
+        "directors": [
+          "N2B（中嶋駿介、永田しゅん、山本広司）"
+        ],
+        "video": "https://www.youtube.com/watch?v=JEUOTHxL8Xw",
+        "look": "画面の隅の時刻と天気、路上のマイク、通行人の表情。朝の情報番組の細部が、二代目Creepy Nutsをめぐる架空の騒動に信憑性を与える。",
+        "focus": "街頭取材・情報番組・二代目",
+        "proof": "公式MVは2,800万回超再生。WOWOWは2026年に本人たちの映画の舞台挨拶を告知し、10年前にMVで描いた場面とのつながりを明記した。",
+        "proofLink": "https://news.wowow.co.jp/5823.html",
+        "source": "https://news.wowow.co.jp/5823.html",
+        "review": "https://skream.jp/news/2016/12/creepynuts_best-supporting-actor_mv.php",
+        "credit": "https://arsm12sh.hatenablog.jp/entry/2017/01/21/233855",
+        "colors": [
+          "#42404d",
+          "#78727e",
+          "#aaa4ac",
+          "#ced7e2",
+          "#efefee"
+        ],
+        "frames": [
+          {
+            "file": "93-0-0.webp",
+            "caption": "画面の隅の時刻と天気、路上のマイク、通行人の表情。朝の情報番組の細部が、二代目Creepy Nutsをめぐる架空の騒動に信憑性を与える。",
+            "source": "https://www.youtube.com/watch?v=JEUOTHxL8Xw"
+          }
+        ]
+      },
+      {
+        "title": "かいこ",
+        "artist": "Creepy Nuts",
+        "year": 2017,
+        "directors": [
+          "永田俊（NAGATA SHUN）"
+        ],
+        "video": "https://www.youtube.com/watch?v=YnX1ou3hwjU",
+        "look": "白髪と皺を作ったR-指定が、ごく普通のカラオケマイクで歌う。未来の年月を最も感じさせるのは、顔だけが古び、道具は見慣れたままという落差だ。",
+        "focus": "カラオケ・特殊メイク・老年",
+        "crew": "特殊メイク　IIDA FUMIE ／ 美術監督　TANIGAWA EIICHI",
+        "crewLink": "https://www.youtube.com/watch?v=YnX1ou3hwjU",
+        "proof": "公式MVは370万回超再生。ロッテの発売20周年企画。rockin’on.comが50年後のスナックと特殊メイクを取り上げた。",
+        "proofLink": "https://prtimes.jp/main/html/rd/p/000000034.000007664.html",
+        "source": "https://prtimes.jp/main/html/rd/p/000000034.000007664.html",
+        "review": "https://rockinon.com/news/detail/170827",
+        "colors": [
+          "#0f1416",
+          "#352a2a",
+          "#58433b",
+          "#7c6353",
+          "#a27a63"
+        ],
+        "frames": [
+          {
+            "file": "93-1-0.webp",
+            "caption": "白髪と皺を作ったR-指定が、ごく普通のカラオケマイクで歌う。未来の年月を最も感じさせるのは、顔だけが古び、道具は見慣れたままという落差だ。",
+            "source": "https://prtimes.jp/main/html/rd/p/000000034.000007664.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 94,
+    "title": "生前の記録の先を絵で続ける",
+    "group": "記録とフィクション",
+    "edition": 2,
+    "short": "生前の映像が途切れたところから、描かれた旅が始まる。顔を残すか、背中を描くかに、別れの表し方が出る。",
+    "principle": "本人のいるスタジオやステージの記録から、実際には撮れなかった旅へ移る。写真の切り抜きや手描きの輪郭を見せて、どこからが残された人の想像かを画面で伝える。",
+    "compare": "Mac Millerは写真のまま花に乗って旅を始める。Juice WRLDは絵になり、こちらに背を向けて荒野に立つ。顔の面影を残すか、本人と同じ景色を見せるかに、送り方の違いが出る。",
+    "ask": "最後にカメラが捉えた姿と、最初に誰かが描いた姿の間には何が残るか。",
+    "near": 80,
+    "difference": "80では場面に色が戻ることで出来事が転じる。ここで切り替わるのは、撮影できた生前の記録と、残された人たちが描いたその先の時間だ。",
+    "works": [
+      {
+        "title": "Good News",
+        "artist": "Mac Miller",
+        "year": 2020,
+        "directors": [
+          "Anthony Gaddis",
+          "Eric Tilford"
+        ],
+        "video": "https://www.youtube.com/watch?v=aIHF7u9Wwiw",
+        "look": "スタジオの扉の先で、切り抜いた本人の姿が大きなピンクの花に乗る。砂地の写真と描いた雲の境目を残し、生前の面影を空想の風景に連れ出す。",
+        "focus": "コラージュ・花・追悼",
+        "proof": "公式MVはYouTubeで1.6億回以上再生。PremiumBeatが実写からコラージュへ移る編集と合成を解説。",
+        "proofLink": "https://www.premiumbeat.com/blog/mac-millers-posthumous-good-news-video/",
+        "source": "https://www.premiumbeat.com/blog/mac-millers-posthumous-good-news-video/",
+        "colors": [
+          "#695a53",
+          "#4275f1",
+          "#9e807a",
+          "#838af1",
+          "#e8b5b7"
+        ],
+        "frames": [
+          {
+            "file": "94-0-0.webp",
+            "caption": "スタジオの扉の先で、切り抜いた本人の姿が大きなピンクの花に乗る。砂地の写真と描いた雲の境目を残し、生前の面影を空想の風景に連れ出す。",
+            "source": "https://i.ytimg.com/vi/aIHF7u9Wwiw/maxresdefault.jpg"
+          }
+        ]
+      },
+      {
+        "title": "Righteous",
+        "artist": "Juice WRLD",
+        "year": 2020,
+        "directors": [
+          "Steve Cannon"
+        ],
+        "video": "https://www.youtube.com/watch?v=ZengOKCUBHo",
+        "look": "ライブの記録から、荒野に立つ手描きの後ろ姿へ。顔を見せず、白い上着の背中と地平線を重ね、観客にも本人と同じ方向を見せる。",
+        "focus": "アニメーション・荒野・追悼",
+        "proof": "公式MVはYouTubeで2.8億回以上再生。Steve Cannonが監督・撮影・編集を担当し、Tristan Zammitらがアニメを制作。",
+        "proofLink": "https://www.youtube.com/watch?v=ZengOKCUBHo",
+        "source": "https://pitchfork.com/news/listen-to-juice-wrlds-posthumous-song-righteous/",
+        "colors": [
+          "#5f3221",
+          "#ae7e5b",
+          "#88c5ed",
+          "#d0c6c0",
+          "#b5e1f3"
+        ],
+        "frames": [
+          {
+            "file": "94-1-0.webp",
+            "caption": "ライブの記録から、荒野に立つ手描きの後ろ姿へ。顔を見せず、白い上着の背中と地平線を重ね、観客にも本人と同じ方向を見せる。",
+            "source": "https://i.ytimg.com/vi/ZengOKCUBHo/maxresdefault.jpg"
+          }
+        ]
+      }
+    ]
   }
 ];

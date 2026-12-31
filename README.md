@@ -3,7 +3,7 @@
 1524種類の文字表現を選択し、入力文字、配色、2つのパラメータをリアルタイムに調整する実験室。
 
 - トップページ: https://yamaguchiyoshito.github.io/typography-lab/
-- [Art Direction Library](https://yamaguchiyoshito.github.io/typography-lab/art-direction/) — HIP HOP MV の演出12方向と参考25作品、図版48枚を収録。監督や作品から探せる独立した映像資料集です。
+- [Art Direction Library](https://yamaguchiyoshito.github.io/typography-lab/art-direction/) — HIP HOP MV の演出24方向と参考49作品、図版72枚を収録。監督や作品から探せる独立した映像資料集です。[追加12方向（83〜94）](https://yamaguchiyoshito.github.io/typography-lab/art-direction/#new)と[追加24作品](https://yamaguchiyoshito.github.io/typography-lab/art-direction/#works-new)を直接開けます。
 - 実験室: https://yamaguchiyoshito.github.io/typography-lab/lab.html — パラメータ調整・全画面・PNG/GIF保存。旧 `index.html?tech=...` リンクは引き継ぎます。
 - 技法索引: https://yamaguchiyoshito.github.io/typography-lab/catalog.html — 別タブで全技法を全幅の実描画サムネイル・件数付きカテゴリ選択・横断タグ・キーワード・並び順で検索し、番号指定で実験室へ移動。
 - URL共有: 実験室の「URL コピー」（全画面時は下部リンクアイコン）で現在の技法・文字・2パラメータ・配色・書体・サイズ・太さ・速度・乱数シード・変換先・再生状態・時刻を共有。操作直後はアドレスバーも更新（ページ再読み込みなし）。

@@ -30,6 +30,7 @@ header nav a:hover,header nav button:hover {color:var(--accent)}
 .feature {position:relative;isolation:isolate;min-height:clamp(320px,26vw,414px);display:flex;align-items:center}
 #cover {position:absolute;inset:0 max(calc(-1 * var(--edge)),-72px) 0 33%;z-index:-1}
 #cover img,#cover::after {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%}
+#cover img[data-id="86"] {object-position:50% 9%}
 #cover::after {content:'';background:linear-gradient(90deg,var(--film),transparent 42%),linear-gradient(0deg,#080a09c7,transparent 35%)}
 .intro {padding:36px 0;color:white}
 .micro,.stats,.category,.artist,#photo-credit,.steps span,.date {font-size:13px;font-weight:600;line-height:1.5}
@@ -69,6 +70,17 @@ select {width:180px;padding:0 10px}
 #groups button {padding:7px 15px;line-height:1.45;font-size:13px;border:1px solid var(--rule);border-radius:24px}
 #groups button:hover {border-color:var(--ink)}
 #groups button[aria-pressed=true] {background:var(--ink);border-color:var(--ink);color:white}
+#groups [data-edition] {font-weight:700;border-color:#acba82;background:#e7f6bc}
+#groups [data-edition][aria-pressed=true] {color:var(--ink);background:var(--accent)}
+#theme {display:none}
+@media(min-width:1081px) {
+  #groups button {padding:7px clamp(9px,1vw,15px)}
+}
+@media(max-width:1080px) {
+  #groups button[data-group]:not([data-group=""]) {display:none}
+  #theme {display:block;max-width:190px;flex:1;height:38px;padding:0 6px;font-size:14px}
+  #groups {flex:1;min-width:min(100%,400px)}
+}
 .result {font-size:13px;gap:16px}
 #count {color:var(--muted)}
 #reset {text-decoration:underline;text-underline-offset:4px}
@@ -128,6 +140,12 @@ footer p {font:11px var(--mono);margin-top:5px}
 .mv:hover {color:var(--accent)}
 .reading {border-top:1px solid var(--rule);margin:42px 0 0;padding:30px 0}
 .reading h2 {font-size:18px;margin:0 0 10px}
+.related {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,2.8vw,50px);align-items:center;border-top:1px solid var(--rule);padding:24px 0}
+.related a {display:flex;align-items:center;gap:18px;font-weight:700;text-decoration:none}
+.related a:hover span {text-decoration:underline}
+.related img {width:min(35%,185px);aspect-ratio:1.78;object-fit:cover}
+.related small {display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+.related p {font-size:15px}
 .question {font-size:clamp(17px,1.4vw,23px);background:var(--ink);border-left:10px solid var(--accent);color:var(--paper);font-weight:700;padding:22px 28px}
 .end {align-items:flex-start;gap:30px;margin:26px 0;font-size:14px}
 .end a:last-child {text-align:right}
@@ -207,7 +225,9 @@ dialog form button {width:44px;height:44px;font:32px/1 Arial,sans-serif}
   .card h2 {font-size:17px}
   .card p,.card .director {font-size:13px}
   .card .category {margin-top:10px}
-  .title-block,.reading,.works {grid-template-columns:1fr;gap:21px}
+  .title-block,.reading,.works,.related {grid-template-columns:1fr;gap:21px}
+  .related {gap:14px;padding:18px 0}
+  .related a {gap:12px}
   .title-block {padding:22px 0;gap:14px}
   .title-block h1 {font-size:27px}
   .title-block>p {font-size:16px}
@@ -229,6 +249,11 @@ dialog form button {width:44px;height:44px;font:32px/1 Arial,sans-serif}
   #photo-title {font-size:18px}
   #caption {font-size:14px}
 }
+@media(min-width:581px) and (max-width:760px) {
+  .intro h1 {font-size:10vw}
+  #cover img[data-id="86"] {left:32%;width:68%;object-position:42% top}
+  #cover:has(img[data-id="86"])::after {background:linear-gradient(90deg,var(--film) 32%,transparent 66%),linear-gradient(0deg,#0f100ee8,transparent 40%)}
+}
 @media(max-width:580px) {
   .feature {display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;min-height:clamp(330px,89vw,422px)}
   .intro {padding:20px 0 0;display:flex;flex-direction:column}
@@ -238,6 +263,8 @@ dialog form button {width:44px;height:44px;font:32px/1 Arial,sans-serif}
   .stats {margin:0;order:-1}
   #cover {top:0}
   #cover img {object-position:50% 57%}
+  #cover img[data-id="86"] {top:auto;height:72%;object-position:50% top}
+  #cover:has(img[data-id="86"])::after {background:linear-gradient(180deg,var(--film) 28%,transparent 38%,transparent 65%,#0f100efa)}
   #cover::after {background:linear-gradient(180deg,#0f100eef 0%,#0f100e80 33%,transparent 54%,transparent 66%,#0f100ef0 100%)}
   #grid {grid-template-columns:1fr;gap:29px}
   .card h2 {font-size:20px;margin:3px 0}
