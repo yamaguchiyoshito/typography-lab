@@ -136,6 +136,17 @@ el('viewStage').onchange=()=>setView(Number(el('viewStage').value));el('showFina
 el('playPause').onclick=()=>{setPlaying(!compPlaying);if(!compPlaying&&!seeking)present()};el('rewind').onclick=()=>{setPlaying(false);seek(0)};el('scrub').oninput=()=>{setPlaying(false);seek(Number(el('scrub').value))};
 el('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await el('previewBox').requestFullscreen()}catch(e){notify('全画面を利用できません')}};
 function loadRecipe(r){recipe=normalize(r);selected=0;view=-1;syncFields();renderStack();invalidate(true)}
+// Following a second shared composition in this tab changes only the hash.
+// Apply the same recipe validation and frame reset as when opening a preset.
+window.addEventListener('hashchange',()=>{
+ const raw=new URLSearchParams(location.hash.slice(1)).get('recipe');
+ if(!raw)return;
+ if(exporting){notify('書き出し後にリンクを開き直してください');return}
+ try{
+  loadRecipe(JSON.parse(raw));
+  beforeRandom=null;el('randomUndo').disabled=true;
+ }catch{notify('共有レシピを読み込めませんでした')}
+});
 el('loadPreset').onclick=()=>loadRecipe(presets[Number(el('presets').value)]);
 function saveBlob(blob,ext){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(recipe.name||'Composition').replace(/[\\/:*?"<>|]/g,'_')+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)}
 el('saveRecipe').onclick=()=>saveBlob(new Blob([JSON.stringify(recipe,null,2)],{type:'application/json'}),'json');
