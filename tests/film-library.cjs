@@ -17,14 +17,14 @@ const library=new URL('./art-direction/index.html',home).href;
   await page.goto(home);
   await page.locator('a[href="./art-direction/"]').first().waitFor();
   await page.goto(library);
-  await cards(148);await fits();
-  assert.match(await page.innerText('.stats'),/148 方向.*197 作品.*220 図版/);
+  await cards(248);await fits();
+  assert.match(await page.innerText('.stats'),/248 方向.*297 作品.*320 図版/);
   await page.click('[data-edition="1"]');await cards(12);
   assert.equal(new URL(page.url()).hash,'#71-82');
   await page.click('[data-mode="works"]');await cards(25);
   assert.equal(new URL(page.url()).hash,'#works-71-82');
   await page.click('[data-mode="directions"]');
-  await page.click('[data-group=""]');await cards(148);
+  await page.click('[data-group=""]');await cards(248);
   const additions=page.locator('button[data-edition="2"]');
   const directionLinks=()=>page.locator('#grid a.card').evaluateAll(list=>list.map(a=>a.hash).sort());
   const directionRange=(first,n=12)=>Array.from({length:n},(_,i)=>'#'+(first+i)).sort();
@@ -64,10 +64,10 @@ const library=new URL('./art-direction/index.html',home).href;
    await page.click('#detail .back');await cards(24);
    assert.equal(new URL(page.url()).hash,'#works-'+range);
    await page.click('[data-mode="directions"]');await cards(12);
-   await button.click();await cards(148);
+   await button.click();await cards(248);
    assert.equal(await button.getAttribute('aria-pressed'),'false');
   }
-  // Edition 5 compares different directions. Each work still has exactly one owner.
+  // Editions 5 and 6 compare different directions. Each work still has exactly one owner.
   const partners=new Map();
   for(const [theme,pairs] of [
    ['街と群れ',[[119,216],[153,213],[169,157],[194,205],[144,183]]],
@@ -79,18 +79,28 @@ const library=new URL('./art-direction/index.html',home).href;
    ['身体の分け方',[[128,178],[139,202],[140,192],[125,215],[164,217]]],
    ['放送と舞台裏',[[120,168],[129,161],[135,209],[163,212],[177,207]]],
    ['物語を置く場所',[[133,149],[137,181],[143,206],[170,184],[166,211]]],
-   ['見立てと接続',[[131,198],[173,180],[160,210],[148,175],[193,146]]]
+   ['見立てと接続',[[131,198],[173,180],[160,210],[148,175],[193,146]]],
+   ['群れの動き',[[229,230],[268,286],[235,272],[306,316],[315,299]]],
+   ['乗り物と重力',[[219,308],[236,307],[233,258],[275,318],[261,309]]],
+   ['顔の境界',[[241,278],[242,281],[243,294],[234,285],[231,252]]],
+   ['役を交換する',[[226,280],[271,297],[262,232],[264,296],[298,220]]],
+   ['距離の測り方',[[221,293],[257,282],[302,225],[305,292],[270,317]]],
+   ['画面の向こう',[[223,239],[227,288],[303,254],[311,313],[312,295]]],
+   ['家族と記憶',[[224,276],[249,301],[251,240],[247,290],[253,260]]],
+   ['街と色',[[246,277],[263,300],[267,269],[238,279],[255,248]]],
+   ['価値と見立て',[[250,259],[265,287],[289,222],[283,245],[237,304]]],
+   ['見せ場を待つ',[[228,256],[244,284],[273,274],[266,314],[291,310]]]
   ]){
    await page.selectOption('#theme',{label:theme});await cards(10);
    assert.deepEqual(await directionLinks(),pairs.flat().map(id=>'#'+id).sort());
    for(const [a,b] of pairs){partners.set(a,b);partners.set(b,a)}
   }
-  assert.equal(partners.size,100);
-  const latest=page.locator('button[data-edition="5"]');
-  await latest.click();await cards(100);
+  assert.equal(partners.size,200);
+  const fifth=page.locator('button[data-edition="5"]');
+  await fifth.click();await cards(100);
   assert.equal(new URL(page.url()).hash,'#119-218');
   await page.reload();await cards(100);
-  assert.equal(await latest.getAttribute('aria-pressed'),'true');
+  assert.equal(await fifth.getAttribute('aria-pressed'),'true');
   assert.deepEqual(await directionLinks(),directionRange(119,100));
   await page.click('[data-mode="works"]');await cards(100);
   assert.equal(new URL(page.url()).hash,'#works-119-218');
@@ -109,7 +119,7 @@ const library=new URL('./art-direction/index.html',home).href;
   await page.click('#detail .back');await cards(1);
   assert.equal(new URL(page.url()).hash,'#works-119-218');
   assert.equal(await page.inputValue('#search'),'Jeshi 3210');
-  await page.click('#reset');await cards(197);
+  await page.click('#reset');await cards(297);
   await page.fill('#search','１５０');await cards(1);
   assert.deepEqual(await directionLinks(),['#150/1']);
   await page.fill('#search','#212');await cards(1);
@@ -119,10 +129,43 @@ const library=new URL('./art-direction/index.html',home).href;
   assert.equal(new URL(page.url()).hash,'#pairs');
   await page.reload();
   const pairs=page.locator('#grid .pair');
-  assert.equal(await pairs.count(),50);
+  assert.equal(await pairs.count(),100);
   const grouped=await pairs.evaluateAll(list=>list.map(p=>[...p.querySelectorAll('a')].map(a=>Number(a.hash.slice(1)))));
-  assert.equal(new Set(grouped.flat()).size,100);
+  assert.equal(new Set(grouped.flat()).size,200);
   for(const [a,b] of grouped)assert.equal(partners.get(a),b);
+  // Range links retain the comparison scope across tabs, refresh and detail pages.
+  for(const [edition,range] of [[5,'119-218'],[6,'219-318']]){
+   await page.click('button[data-edition="'+edition+'"]');
+   assert.equal(new URL(page.url()).hash,'#pairs-'+range);
+   await page.reload();
+   assert.equal(await pairs.count(),50);
+   assert.equal(await page.isVisible('button[data-edition="4"]'),false);
+  }
+  await page.click('[data-mode="directions"]');await cards(100);
+  assert.deepEqual(await directionLinks(),directionRange(219,100));
+  assert.equal(new URL(page.url()).hash,'#219-318');
+  await page.click('[data-mode="works"]');await cards(100);
+  assert.equal(new URL(page.url()).hash,'#works-219-318');
+  await page.reload();await cards(100);
+  const newest=await workEntries();
+  assert.deepEqual(newest.map(([key])=>key).sort(),directionRange(219,100).map(hash=>hash+'/1'));
+  Object.assign(editionWorks,Object.fromEntries(newest));
+  await page.click('[data-mode="pairs"]');
+  assert.equal(new URL(page.url()).hash,'#pairs-219-318');
+  await page.selectOption('#theme',{label:'乗り物と重力'});
+  assert.equal(await pairs.count(),5);
+  await page.fill('#search','Protein');
+  assert.equal(await pairs.count(),1);
+  await page.click('[data-pair="59"]');
+  assert.deepEqual(await compared.evaluateAll(list=>list.map(i=>i.src)),[275,318].map(n=>editionWorks['#'+n+'/1'].image));
+  await page.click('#comparison a[href="#318"]');
+  await page.waitForSelector('#work-1 h2 a[href="#318/1"]');
+  assert.equal(await page.getAttribute('.related a','href'),'#210');
+  await page.click('#detail .back');await pairs.first().waitFor();
+  assert.equal(new URL(page.url()).hash,'#pairs-219-318');
+  assert.equal(await pairs.count(),1);
+  assert.equal(await page.inputValue('#theme'),'乗り物と重力');
+  await page.click('#reset');
   await page.selectOption('#theme',{label:'時間と記憶'});
   assert.equal(await pairs.count(),5);
   await page.fill('#search','Francois Jeshi');
@@ -135,7 +178,7 @@ const library=new URL('./art-direction/index.html',home).href;
   assert.equal(await pairs.count(),1);
   assert.equal(await page.inputValue('#theme'),'時間と記憶');
   await page.click('#reset');
-  await page.click('[data-mode="directions"]');await cards(148);
+  await page.click('[data-mode="directions"]');await cards(248);
   await page.click('[data-edition="4"]');
   await page.click('[data-mode="works"]');await cards(24);
   await page.fill('#search','After The Storm');await cards(1);
@@ -146,8 +189,8 @@ const library=new URL('./art-direction/index.html',home).href;
   assert.equal(await page.inputValue('#director'),'Nadia Lee Cohen');
   assert.equal(await page.inputValue('#search'),'');
   assert.deepEqual(await directionLinks(),['#108/2','#179/1']);
-  await page.click('#reset');await cards(197);
-  await page.click('[data-mode="directions"]');await cards(148);
+  await page.click('#reset');await cards(297);
+  await page.click('[data-mode="directions"]');await cards(248);
 
   // Older edition links should still point to the same collection after a new release.
   await additions.click();await cards(12);
@@ -168,21 +211,21 @@ const library=new URL('./art-direction/index.html',home).href;
 
   await page.goto('about:blank');
   await page.goto(library+'#new');await cards(12);
-  await additions.click();await cards(148);
+  await additions.click();await cards(248);
   assert.equal(await additions.getAttribute('aria-pressed'),'false');
   await page.selectOption('#theme',{label:'記録とフィクション'});await cards(3);
   assert.deepEqual(await directionLinks(),['#92','#93','#94']);
   await page.fill('#search','Creepy Nuts');await cards(1);
   assert.deepEqual(await directionLinks(),['#93']);
-  await page.click('#reset');await cards(148);
+  await page.click('#reset');await cards(248);
   await page.selectOption('#theme',{label:'人の集まり方'});await cards(3);
   await page.fill('#search','zzz-none');await cards(0);assert(await page.isVisible('#none'));
-  await page.click('#reset');await cards(148);
+  await page.click('#reset');await cards(248);
   await page.selectOption('#director',{label:'Hiro Murai'});
-  await cards(2);
-  assert.deepEqual(await directionLinks(),['#156','#71']);
-  await page.click('#reset');await cards(148);
-  await page.click('[data-mode="works"]');await cards(197);
+  await cards(5);
+  assert.deepEqual(await directionLinks(),['#156','#252','#254','#273','#71']);
+  await page.click('#reset');await cards(248);
+  await page.click('[data-mode="works"]');await cards(297);
   await page.fill('#search','Doechii');await cards(2);
   await page.click('[data-mode="directions"]');await cards(1);
   await page.locator('#grid .card[href="#81"]').click();
@@ -213,7 +256,7 @@ const library=new URL('./art-direction/index.html',home).href;
   await page.goto('about:blank');
   await page.goto(library+'#95-106');await cards(12);await fits();
   assert.deepEqual(await directionLinks(),directionRange(95));
-  await page.click('[data-group=""]');await cards(148);
+  await page.click('[data-group=""]');await cards(248);
   await page.selectOption('#theme',{label:'身体の輪郭'});await cards(3);
   assert.deepEqual(await directionLinks(),['#95','#96','#97']);
   await page.goto('about:blank');
@@ -234,9 +277,10 @@ const library=new URL('./art-direction/index.html',home).href;
   const imageRoot=new URL('images/',library).href;
   await page.goto('about:blank');
   await page.goto(library+'#119-218');await cards(100);await fits();
-  for(let id=71;id<=218;id++){
+  await page.goto(library+'#219-318');await cards(100);await fits();
+  for(let id=71;id<=318;id++){
    // Exercise fresh bookmarks and also navigate between studies without a reload.
-   if(id<=119 || id===218)await page.goto('about:blank');
+   if(id<=119 || id===218 || id===219 || id===318)await page.goto('about:blank');
    await page.goto(library+'#'+id);
    await page.waitForSelector('#work-1 h2 a[href="#'+id+'/1"]');
    const works=page.locator('#detail .work');
@@ -264,7 +308,7 @@ const library=new URL('./art-direction/index.html',home).href;
    }
    if(id>=83){
     const related=await page.locator('#detail .related a').first().getAttribute('href');
-    const firstInEdition=id>=119?119:71+12*Math.floor((id-71)/12);
+    const firstInEdition=id>=219?219:id>=119?119:71+12*Math.floor((id-71)/12);
     assert(directionRange(71,firstInEdition-71).includes(related),'Invalid related direction in #'+id);
    }
    for(const [index,work] of (await works.all()).entries()){
@@ -283,7 +327,8 @@ const library=new URL('./art-direction/index.html',home).href;
      assert.equal(await work.locator('h2 a').getAttribute('href'),hash);
      assert.deepEqual(editionWorks[hash],{title:await work.locator('h2').textContent(),image:urls[0]});
      assert.equal(urls[0],imageRoot+id+'-'+index+'-0.webp');
-     assert.match(await work.locator('.proof a').getAttribute('href'),/^https:\/\//);
+     if(id===300)assert.match(await work.locator('.proof').textContent(),/公式MVの説明欄/);
+     else assert.match(await work.locator('.proof a').getAttribute('href'),/^https:\/\//);
      assert.match(await work.locator('.links span a').getAttribute('href'),/^https:\/\//);
     }
     for(const url of urls){
@@ -305,10 +350,10 @@ const library=new URL('./art-direction/index.html',home).href;
    await page.keyboard.press('Escape');
    await fits();
   }
-  assert.equal(images.size,220);
-  assert.equal(videos.size,197);
+  assert.equal(images.size,320);
+  assert.equal(videos.size,297);
   assert.deepEqual(requests,[]);
   assert.deepEqual(errors,[]);
-  console.log('film library: 148 directions, 197 works, 220 images, 50 cross-direction pairs, edition filters, offline search, deep links and viewer passed');
+  console.log('film library: 248 directions, 297 works, 320 images, 100 cross-direction pairs, edition filters, offline search, deep links and viewer passed');
  }finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exit(1)});

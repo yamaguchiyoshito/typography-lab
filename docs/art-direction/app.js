@@ -19,6 +19,7 @@ const pairById = new Map(pairs.flatMap(pair => pair.directions.map(d => [d.id,pa
 const pairedDirectors = new Set(pairs.flatMap(p => p.directions.flatMap(d => d.works[0].directors)));
 // Keep the original shared links for the second edition.
 const editions = [
+  {id:6, range:'219-318'},
   {id:5, range:'119-218'},
   {id:4, range:'107-118'},
   {id:3, range:'95-106'},
@@ -26,6 +27,7 @@ const editions = [
   {id:1, range:'71-82'}
 ];
 const editionOf = d => d.edition ?? 1;
+const pairedEditions = new Set(pairs.map(p => editionOf(p.directions[0])));
 const totalFrames = works.reduce((sum,w) => sum + w.frames.length, 0);
 const viewer = $('#viewer');
 const comparison = $('#comparison');
@@ -51,6 +53,7 @@ for (const d of filmDirections) {
 }
 
 const features = [
+  [234,0],[294,0],[282,0],[311,0],[317,0],[303,0],[297,0],[281,0],[308,0],[318,0],
   [172,0],[132,0],[197,0],[198,0],[214,0],[176,0],[142,0],[165,0],
   [108,1],[114,1],[118,1],[110,0],[95,1],[99,0],[98,0],[103,1],
   [86,0],[89,0],[87,1],[94,0],[76,0],[73,0],[81,0],[82,1],[72,0],[71,0]
@@ -118,6 +121,7 @@ function renderGrid() {
   const paired = mode === 'pairs';
   if (paired) {
     for (const pair of pairs) {
+      if (edition && editionOf(pair.directions[0]) !== edition) continue;
       if (!pair.directions.some(matchesNumber)) continue;
       if (group && group !== pair.directions[0].group) continue;
       const videos = pair.directions.map(d => d.works[0]);
@@ -139,15 +143,19 @@ function renderGrid() {
       } else cards.push(card(d,matches));
     }
   }
-  for (const button of all('[data-mode]')) button.setAttribute('aria-pressed',button.dataset.mode === mode);
-  if ($('#pair-scope').hidden === paired) {
-    $('#pair-scope').hidden = !paired;
-    for (const button of all('#groups button')) button.hidden = paired;
-    for (const section of all('#theme optgroup')) section.disabled = section.hidden = paired && section.dataset.edition !== '5';
+  if ($('[data-mode="pairs"]').getAttribute('aria-pressed') !== String(paired)) {
+    for (const section of all('#theme optgroup')) {
+      section.disabled = section.hidden = paired && !pairedEditions.has(Number(section.dataset.edition));
+    }
     for (const opt of $('#director').options) opt.disabled = opt.hidden = paired && !!opt.value && !pairedDirectors.has(opt.value);
   }
+  for (const button of all('[data-mode]')) button.setAttribute('aria-pressed',button.dataset.mode === mode);
   $('[data-group=""]').setAttribute('aria-pressed',!edition && !group);
-  for (const button of all('[data-edition]')) button.setAttribute('aria-pressed',Number(button.dataset.edition) === edition);
+  for (const button of all('button[data-edition]')) {
+    const id = Number(button.dataset.edition);
+    button.hidden = paired && !pairedEditions.has(id);
+    button.setAttribute('aria-pressed',id === edition);
+  }
   $('#theme').value = group;
   $('#grid').innerHTML = cards.join('');
   $('#none').hidden = !!cards.length;
@@ -156,11 +164,10 @@ function renderGrid() {
 }
 
 function listHash() {
-  if (filters.mode === 'pairs') return '#pairs';
   const edition = editions.find(e => e.id === filters.edition);
-  const showWorks = filters.mode === 'works';
-  if (!edition) return showWorks ? '#works' : '#index';
-  return (showWorks ? '#works-' : '#') + (edition.alias || edition.range);
+  const prefix = filters.mode === 'directions' ? '' : filters.mode;
+  if (!edition) return '#' + (prefix || 'index');
+  return '#' + (prefix ? prefix + '-' : '') + (edition.alias || edition.range);
 }
 
 function setFilters(values) {
@@ -340,9 +347,10 @@ function route() {
   }
   const choice = key === 'works' && directors.find(name => encodeURIComponent(name) === part);
   const state = history.state?.filters || (lastCard ? filters : initialFilters);
-  const scope = key.replace(/^works-/, '');
-  const edition = editions.find(e => e.range === scope || e.alias === scope)?.id || 0;
-  const mode = key === 'pairs' ? 'pairs' : key === 'works' || key.startsWith('works-') ? 'works' : 'directions';
+  const mode = key.match(/^(works|pairs)(?:-|$)/)?.[1] || 'directions';
+  const scope = key.replace(/^(works|pairs)-/, '');
+  const requested = editions.find(e => e.range === scope || e.alias === scope)?.id || 0;
+  const edition = mode === 'pairs' && !pairedEditions.has(requested) ? 0 : requested;
   filters = {...state,edition,mode};
   if (choice) filters = {...initialFilters,mode:'works',director:choice};
   document.title = collectionTitle;
@@ -392,10 +400,15 @@ for (const button of all('[data-mode]')) button.onclick = () => {
   if (mode !== 'pairs') return setFilters({mode});
   const group = pairs.some(p => p.directions[0].group === filters.group) ? filters.group : '';
   const director = pairedDirectors.has(filters.director) ? filters.director : '';
-  setFilters({mode,group,director,edition:0});
+  const edition = pairedEditions.has(filters.edition) ? filters.edition : 0;
+  setFilters({mode,group,director,edition});
 };
 $('[data-group=""]').onclick = () => setFilters({group:'',edition:0});
-$('#theme').onchange = e => setFilters({group:e.target.value,edition:0});
+$('#theme').onchange = e => {
+  const group = e.target.value;
+  const source = Number(e.target.selectedOptions[0].parentElement.dataset.edition);
+  setFilters({group,edition:!group || source === filters.edition ? filters.edition : 0});
+};
 $('#reset').onclick = () => setFilters({...initialFilters,mode:filters.mode});
 $('#search').oninput = e => setFilters({search:e.target.value});
 $('#director').onchange = e => setFilters({director:e.target.value});
