@@ -73,13 +73,13 @@ assert(!readFileSync(resolve(docs,'js/home.js'),'utf8').includes('createElement'
 console.log('Homepage thumbnail assets valid: nine inline WebP previews');
 
 
-// Every active direction must have a source and an associated local thumbnail.
+// Check the ten illustrated sources for each active direction.
 const refSet=vm.runInNewContext(readFileSync(resolve(docs,'js/art-references.js'),'utf8')+'\nartReferences');
 const active=vm.runInNewContext(readFileSync(resolve(docs,'js/art-direction.js'),'utf8')+'\nArtDirection.activeProfiles.map(p=>p.id)',{window:{}});
 const images=[],sources=new Set();
 for(const key of active){
  const refs=refSet[key];
- assert(refs?.length,'Missing reference for '+key);
+ assert.equal(refs?.length,10,'Expected ten references for '+key);
  for(const [i,ref] of refs.entries()){
   assert(ref.title&&ref.note&&ref.credit&&new URL(ref.url).protocol==='https:',key);
   const file=key+'-'+i+'.webp';

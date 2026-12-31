@@ -293,7 +293,7 @@ https://yamaguchiyoshito.github.io/typography-lab/composition-gallery.html
 
 LabとTheaterの **Art Direction** は、作品の美的方向性を選ぶ上位の生成軸。単なる技法の寄せ集めではなく、候補を制約付きで組み合わせる。自由（従来どおり）、指定（同じ方向性で変奏）、ランダム（作品ごとに方向性を変更）から選択できる。Labでは変奏ボタン・全画面ランダム送り、Theaterでは変奏ボタン・通常の作品送りに対応。指定時の初回適用は全対象軸を生成し、その後は選択されたランダム対象だけを変える。方向性自体をランダムにする場合は全対象軸を生成する。人物・媒体は元の設定または個別のランダム設定に従う。
 
-[34方向・256点の参考画像を開く](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images)。既存22方向に各10点、新着12方向に各3点を掲載。作品名・作家名・収蔵先・着眼点を入力すると、該当する作品を表示する。「全方向」から方向性を選ぶと、絞り込んだ状態のURLを共有できる。資料は造形上の比較のために選定しており、各作家を特定の様式に分類する意図はない。リンクと着眼点は `docs/js/art-references.js` で管理する。比較用の縮小図版は `docs/assets/references/{方向性ID}-{連番}.webp` に長辺360px以内で保存する。各図版から出典を開ける。各作品の権利は原作者・権利者に帰属する。
+[34方向・340点の参考画像を開く](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images)。全34方向に10点ずつを掲載。作品名・作家名・収蔵先・着眼点を入力すると、該当する作品を表示する。「全方向」から方向性を選ぶと、絞り込んだ状態のURLを共有できる。資料は造形上の比較のために選定しており、各作家を特定の様式に分類する意図はない。リンクと着眼点は `docs/js/art-references.js` で管理する。比較用の縮小図版は `docs/assets/references/{方向性ID}-{連番}.webp` に長辺360px以内で保存する。各図版から出典を開ける。各作品の権利は原作者・権利者に帰属する。
 
 [デザイン規則](design/ART_DIRECTION.md) に沿い、34方向に固有の106構図を使用する。各カードの「構図を比較する」から同じ主題の作例を一覧できる。実験室の方向性パネルでは入力した主題をそのまま比較する。
 
@@ -334,7 +334,7 @@ LabとTheaterの **Art Direction** は、作品の美的方向性を選ぶ上位
 | Specimen Plates | 1411–1413 | 解剖図、環状標本、標本帯 |
 | Fluxus Event Cards | 1414–1416 | 一つの指示、段落の階段、向かい合う行 |
 
-[新着12方向の作例](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&direction=folios) · [参考作品36点](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images&direction=folios)
+[新着12方向の作例](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&direction=folios) · [参考作品120点](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images&direction=folios)
 
 [第2弾の12方向を比較する](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&direction=editions) · [参考作品120点を画像で見る](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images&direction=editions) · [設計と出典](design/ART_DIRECTION_CANDIDATES.md)
 
