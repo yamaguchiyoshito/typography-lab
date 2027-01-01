@@ -96,8 +96,25 @@ for(const d of directions)for(const id of d.compositions){
  const c=compositions.find(c=>c.id===id);
  assert(Number.isInteger(c.tech)&&c.tech>=1&&c.tech<=count,id+' names a registered technique');
  assert(c.params.length===2&&c.params.every(([a,b])=>0<=a&&a<=b&&b<=100),id+' has two slider ranges');
- assert(!c.preview||c.preview.length===2&&c.preview.every(v=>0<=v&&v<=100),id+' has two starting values');
+ assert(!c.preview||c.preview.length===2&&c.preview.every((v,i)=>c.params[i][0]<=v&&v<=c.params[i][1]),id+' starts inside its ranges');
  assert(!c.palettes||c.palettes.every(i=>looks[d.look].colors[i]),id+' names colours of '+d.look);
+}
+// The wording must agree with what is generated.
+const techniqueNames=JSON.parse(vm.runInContext('JSON.stringify(modes.map(m=>m[0]))',scope)),kanjiNumber=n=>'零一二三四五六七八九'[n];
+const ruleFields=['intent','composition','type','color','surface','avoid'],steering=/ドラッグ|キーで|つまみ|共有URL|副題が空|区切る(?:と|か)/;
+for(const d of directions){
+ for(const key of ruleFields)assert(/。$/.test(d[key]),d.id+'.'+key+' is a complete rule');
+ assert(!d.input||/。$/.test(d.input),d.id+'.input');
+ for(const id of d.compositions){
+  const name=techniqueNames[compositions.find(c=>c.id===id).tech-1];
+  assert(d.composition.includes('「'+name+'」'),d.id+' describes its composition '+name);
+ }
+ const sets=looks[d.look].colors;
+ assert(d.color.startsWith(kanjiNumber(sets.length)+'組。'),d.id+' counts its colour sets');
+ // Controls and disclaimers belong to input, not to the look of the page.
+ for(const key of ['type','color','surface','avoid'])assert(!steering.test(d[key]),d.id+'.'+key+' explains a control');
+ const works=refSet[d.id].map(r=>r.title).join('\n');
+ for(const [,title] of d.composition.matchAll(/《(.+?)》/g))assert(works.includes(title),d.id+' cites '+title+' without a source');
 }
 console.log('Art Direction valid:',directions.length,'directions,',compositions.length,'compositions,',Object.keys(looks).length,'looks');
 assert.equal(active.length,70);

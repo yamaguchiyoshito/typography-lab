@@ -45,7 +45,7 @@ function labRenderChoices(){
  const key=JSON.stringify([labPanel,profile?.id,mode,typographyMode,layoutMode,$('font').value,$('weight').value,$('size').value,ink(),bg(),word(),subtitleText()]);
  if(labGridKey===key)return;labGridKey=key;labPreviewQueue=[];
  if(labPanel==='direction'){
-  const root=labGrid('labDirectionChoices');const rule=$('labDirectionRule');rule.replaceChildren();if(profile?.rule){for(const [key,label] of [['intent','意図'],['composition','構成'],['type','文字'],['color','配色'],['surface','質感'],['avoid','避ける表現']]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=profile.rule[key];rule.append(dt,dd)}}
+  const root=labGrid('labDirectionChoices');const rule=$('labDirectionRule');rule.replaceChildren();if(profile?.rule){for(const [key,label] of [['intent','意図'],['composition','構成'],['type','文字'],['color','配色'],['surface','質感'],['avoid','避ける表現'],['input','入力と操作']]){if(!profile.rule[key])continue;const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=profile.rule[key];rule.append(dt,dd)}}
   for(const [id,gridId] of [['swiss','labSwissStyles'],['pop-art','labPopStyles'],[colors?profile.id:null,'labStudyStyles']]){
    const styles=labGrid(gridId);styles.hidden=!id||profile?.id!==id;$(gridId+'Heading').hidden=styles.hidden;
    if(styles.hidden)continue;
