@@ -56,6 +56,8 @@ function artFit(d,text,x,y,w,h,o={}){
 let artSpots='';
 // The character a composition enlarges, or 0 for its own choice. See art-compositions.js.
 let artLead=0;
+// The length of the song in seconds while t is where it stands, or 0.
+let artClock=0;
 function artPainterData(direction,index,a,b){
  const h=typeof typographyMode==='undefined'?H:fullH;
  const d={ctx,w:W,h,u:Math.min(W,h),title:word().trim(),sub:typeof typographyMode==='undefined'?'':subtitleText(),

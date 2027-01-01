@@ -10,7 +10,7 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
  const ready=()=>page.waitForFunction(()=>!seeking&&frameIndex>=0);
  assert.equal(await page.locator('#stackCount').innerText(),'3 / 8');
  assert(await page.locator('#techPicker').isHidden());
- await page.getByRole('button',{name:'段1の技法を変更',exact:true}).click();assert(await page.locator('#techPicker').isVisible());assert.equal(await page.locator('#techList .tech').count(),1524);await page.locator('#searchTech').fill('zzzzzzzzzzz');assert.equal(await page.locator('#techList .tech').count(),0);await page.locator('#clearTech').click();assert.equal(await page.locator('#techList .tech').count(),1524);await page.locator('#closePicker').click();
+ await page.getByRole('button',{name:'段1の技法を変更',exact:true}).click();assert(await page.locator('#techPicker').isVisible());assert.equal(await page.locator('#techList .tech').count(),1536);await page.locator('#searchTech').fill('zzzzzzzzzzz');assert.equal(await page.locator('#techList .tech').count(),0);await page.locator('#clearTech').click();assert.equal(await page.locator('#techList .tech').count(),1536);await page.locator('#closePicker').click();
  // The first preset uses temporal decay. On frame zero there is no previous
  // frame, so swapping it with the spatial filter can give identical pixels.
  await page.evaluate(()=>seek(3));await ready();

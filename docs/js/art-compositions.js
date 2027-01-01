@@ -19,10 +19,11 @@ function artAccepts(tech,key,value){
 }
 // Consecutive page techniques which share their ranges.
 // IDs are numbered from 1: bauhaus-1, bauhaus-2, bauhaus-3.
-function addArtPageSeries(name,tech,count,params,preview){
+// first: how many compositions the direction has already.
+function addArtPageSeries(name,tech,count,params,preview,first=0){
  for(let i=0;i<count;i++){
   artPageTechs.add(tech+i);
-  addArtComposition({id:name+'-'+(i+1),tech:tech+i,params,...(preview?{preview}:{})});
+  addArtComposition({id:name+'-'+(first+i+1),tech:tech+i,params,...(preview?{preview}:{})});
  }
 }
 addArtComposition({id:"swiss-1",tech:1317,layout:"swiss-left",typography:"swiss-type-close",
@@ -51,6 +52,7 @@ addArtPageSeries("brutalism",1333,3,[[29,74],[30,66]]);
 addArtPageSeries("cinematic",1336,3,[[41,79],[25,69]]);
 addArtPageSeries("organic",1339,3,[[35,71],[31,66]]);
 addArtPageSeries("glitch",1342,3,[[24,57],[24,64]]);
+addArtPageSeries("glitch",1525,12,[[28,78],[26,80]],[58,55],3);
 addArtPageSeries("wayfinding",1345,3,[[25,65],[32,68]]);
 addArtPageSeries("concrete-poetry",1348,3,[[26,58],[35,72]]);
 addArtPageSeries("art-deco",1351,3,[[26,73],[36,80]]);

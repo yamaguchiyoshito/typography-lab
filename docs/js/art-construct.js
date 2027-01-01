@@ -139,7 +139,7 @@ function paintBrutalism(d){
   const cut=.44+.20*b;let cw=stacked?w:w*cut,ch=stacked?h*cut:h;
   const glyph=d.lead||d.chars(title).find(c=>/[\p{L}\p{N}]/u.test(c))||d.chars(title)[0]||' ';
   // Beside a jacket the panel gives way to a kanji rather than draw it out.
-  if(wholeWords&&/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(glyph)){if(stacked)ch=Math.min(ch,cw/aspect(glyph)*1.25);else cw=Math.min(cw,ch*aspect(glyph)*1.25)}
+  if(wholeWords&&/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}\p{Script=Hangul}]/u.test(glyph)){if(stacked)ch=Math.min(ch,cw/aspect(glyph)*1.25);else cw=Math.min(cw,ch*aspect(glyph)*1.25)}
   ctx.save();ctx.beginPath();ctx.rect(0,0,cw,ch);ctx.clip();
   const reach=1.075+.28*a;
   press(glyph,-cw*.074,-ch*.063,cw*reach,ch*reach,ink);ctx.restore();

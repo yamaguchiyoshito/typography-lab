@@ -113,8 +113,9 @@ const {paintTempo,paintCaptions,paintGesture,paintSyntax}=(()=>{
  }
  function paintSyntax(d){
   const {ctx:c,w,h,u,title,sub,ink,accent,accent2,index,a,b,t}=d;
-  const period=10+Math.round(170*a),remain=period-t%period,fraction=remain/period;
-  const digitsNow=stamp(Math.ceil(remain));
+  // With a song the numbers run up to its length; otherwise down from a time of their own.
+  const song=artClock,period=song||10+Math.round(170*a),at=song?Math.min(song,t):t%period,remain=period-at,fraction=remain/period,part=song?1-fraction:fraction;
+  const digitsNow=stamp(song?Math.floor(at):Math.ceil(remain));
   d.fit(title,w*.06,h*.065,w*.88,h*.145,{maxEm:u*.14*d.size,align:'left'});
   rect(c,ink,w*.06,h*.25,w*.88,u*.002);
   function bounded(s,cx,cy,span,height){
@@ -142,14 +143,15 @@ const {paintTempo,paintCaptions,paintGesture,paintSyntax}=(()=>{
    const cols=20,rows=5,dx=.88*w/cols,dy=.275*h/rows;
    for(let i=0;i<cols*rows;i++){
     const x=w*.06+i%cols*dx,y=h*.31+Math.floor(i/cols)*dy;
-    c.save();c.globalAlpha=i<Math.ceil(fraction*100)?1:.18;
+    c.save();c.globalAlpha=i<Math.ceil(part*100)?1:.18;
     rect(c,accent2,x,y,dx*(.52+.44*b),dy*.75);c.restore();
    }
    bounded(digitsNow,w*.5,h*.697,w*.7,h*.126);
   }
   rect(c,accent2,w*.06,h*.84,w*.88,u*.003);
-  rect(c,accent,w*.06,h*.84,w*.88*fraction,u*.012);
-  d.fit(sub||stamp(period),w*.06,h*.882,w*.88,h*.063,{font:mono,color:ink,align:'right',tracking:.06});
+  rect(c,accent,w*.06,h*.84,w*.88*part,u*.012);
+  if(song&&sub)d.fit(sub,w*.06,h*.882,w*.66,h*.063,{font:mono,color:ink,align:'left',tracking:.06});
+  d.fit(song?stamp(period):sub||stamp(period),w*.06,h*.882,w*.88,h*.063,{font:mono,color:ink,align:'right',tracking:.06});
  }
  return {paintTempo,paintCaptions,paintGesture,paintSyntax};
 })();

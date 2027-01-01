@@ -154,9 +154,9 @@ async function renderStudies(p){
   return {ids,groups,issues,unique:images.size};
  });
  assert.deepEqual(proof.issues,[]);
- assert.deepEqual(proof.ids.sort((a,b)=>a-b),Array.from({length:214},(_,i)=>1311+i));
+ assert.deepEqual(proof.ids.sort((a,b)=>a-b),Array.from({length:226},(_,i)=>1311+i));
  assert.equal(proof.groups.length,68);
- assert.equal(proof.unique,205);
+ assert.equal(proof.unique,217);
  return proof.groups;
 }
 

@@ -37,6 +37,8 @@
      says:()=>'棚に映画か本を置いてください',lost:'棚を開けません',failed:'棚の操作に失敗しました。',noTime:''}
  };
  let source=sources.apple;
+ // Where the song stands now, between two answers of the player.
+ musicClock=()=>selected&&validTime(latest)?Math.min(latest.duration,latest.position+(latest.state==='playing'?(performance.now()-latestAt)/1000:0)):null;
  let selected=false,session=0,timer=0,controller=null,artController=null,trackKey=null,updateVersion=0;
  let transportState='unknown',transportCompatible=false,commandBusy=false,commandController=null;
  let lent=false,seen={},preset='track',textSource='track',paletteStyle='dominant',envelope='cinematic';
@@ -45,7 +47,7 @@
  // the picture keeps the composition and the field.
  const placements=['image',...jacketLayoutIds.map(id=>'image-'+id)],placed=mode=>placements.includes(mode);
  let albumBgMode=[...placements,...albumBackgroundIds,'random'].includes(initial.get('albumBgMode'))?initial.get('albumBgMode'):/^image-/.test(initial.get('albumBgMode')||'')?'image':'off';
- let latest=null,profile=null,artKey=null,artAttempt=null,artUrl=null,visualBase=null,dirty=true,lastTime=-1,artRevision=0,jacketId=0,jacketSide=0,jacketRatio=1,jacketThumb=null;
+ let latest=null,latestAt=0,profile=null,artKey=null,artAttempt=null,artUrl=null,visualBase=null,dirty=true,lastTime=-1,artRevision=0,jacketId=0,jacketSide=0,jacketRatio=1,jacketThumb=null;
  const wantsPalette=()=>selected&&['album','fusion'].includes(preset);
  const wantsAlbumBg=()=>selected&&albumBgMode!=='off';
  const wantsArt=()=>wantsPalette()||wantsAlbumBg();
@@ -72,12 +74,12 @@
  function updateAlbumPreviews(){
    const token=profile?.albumTone||albumPreviewTone;
    const look=token+jacketSide+'x'+jacketRatio;if(look===previewTone)return;previewTone=look;
-   const palette=profile?TheaterMusicVisuals.backgroundPalette(profile):{ink:'#fff8df',bg:'#374057'};
+   const palette=profile?TheaterMusicVisuals.tonePage(profile,.5):{ink:'#fff8df',bg:'#374057'};
    for(const card of document.querySelectorAll('.album-cards [data-album-bg]')){
      card.hidden=card.dataset.albumBg==='image-sleeve'&&jacketRatio!==1;
      const canvas=card.querySelector('canvas');if(!canvas)continue;
      if(placed(card.dataset.albumBg)){paintPlacement(canvas,card.dataset.albumBg);continue}
-     paintAlbumBackground(card.dataset.albumBg,{c:canvas.getContext('2d'),W:canvas.width,H:canvas.height,a:1,s:1,seed:321,fg:palette.ink,bg:palette.bg},token);
+     paintAlbumBackground(card.dataset.albumBg,{c:canvas.getContext('2d'),W:canvas.width,H:canvas.height,a:1,s:1,seed:321,fg:palette.ink,bg:palette.bg},palette.tone||token);
    }
  }
  // The plan itself is the picture of the choice: jacket, slip, and bars of type.
@@ -157,12 +159,14 @@
      const past=seen[kind]??=[],left=list.filter(v=>!past.includes(v)),one=(left.length?left:list)[Math.floor(Math.random()*(left.length||list.length))];
      past.push(one);if(past.length>span)past.shift();return one;
    };
+   const timed=()=>source!==sources.shelf&&settings.motion&&validTime(latest);
    const composed=(s,id)=>{
      const axes=['tech','typography','layout','params'].filter(k=>settings.axes.has(k));
      if(artMode!=='free'||!['random','curated'].includes(settings.mode)||!axes.includes('tech'))return s;
      let next=s;
      // A Japanese title takes a face which has its signs, or one the user added.
      if(settings.axes.has('font')&&jacketJapanese(s.text)){const own=theaterFontPool().filter(f=>japaneseFonts.has(f)||localFontName(f));if(own.length)s={...s,font:fresh('font',own,Math.min(5,own.length-1))};next=s}
+     if(!jacketOverLayouts.has(id)&&timed()&&Math.random()<.12){const {lead,artDirection,...rest}=s;return {...rest,tech:fresh('clock',jacketClocks,1),layout:'original',typography:'original'}}
      // Half of the works come from the rest of the Lab, in a setting of their own.
      if(Math.random()<.5){
        const figure=!jacketOverLayouts.has(id)&&Math.random()<.35,tech=fresh('tech',jacketTechsFor(s.text,figure).filter(t=>jacketSuits(id,t)));
@@ -173,7 +177,7 @@
        return next;
      }
      const made=ArtDirection.activeProfiles.filter(p=>p.compositions);
-     let fit=null;for(let i=0;i<32;i++){const p=made[Math.floor(Math.random()*made.length)];next=ArtDirection.generate(s,registry,p.id,{axes});if(!jacketSuits(id,next.tech)||!jacketReads(s.text,next.tech))continue;fit=next;if(!seen.tech?.includes(next.tech))break}
+     let fit=null;for(let i=0;i<96;i++){const p=made[Math.floor(Math.random()*made.length)];next=ArtDirection.generate(s,registry,p.id,{axes});if(!jacketSuits(id,next.tech)||!jacketReads(s.text,next.tech))continue;fit=next;if(!seen.tech?.includes(next.tech))break}
      next=fit||next;
      fresh('tech',[next.tech]);
      delete next.artDirection;return next;
@@ -189,15 +193,17 @@
      return {...s,format,...(own?{layout:'format-auto'}:{})};
    };
    musicArtworkPrepare=(s,renew=false)=>{
-     if(!wantsAlbumBg()||albumBackgroundIds.has(albumBgMode)){const {_albumBg,...rest}=s;return rest}
+     // Colours without the picture lie under the letters, as a picture would.
+     if(!wantsAlbumBg()||albumBackgroundIds.has(albumBgMode)){const {_albumBg,...rest}=s;return renew&&wantsAlbumBg()?composed(rest,'cross'):rest}
      const kept=jacketLayoutParse(s._albumBg),valid=kept?albumBgMode==='image-'+kept.id||['random','image'].includes(albumBgMode)&&jacketFits(kept.id,jacketSide,jacketRatio):albumBgMode==='random'&&albumBackgroundIds.has(s._albumBg);
      if(!renew&&valid)return kept?unmatted(s):s;
      const draw=list=>list[Math.floor(Math.random()*list.length)];
      // The jacket itself comes up more often than its colours alone.
-     if(albumBgMode==='random'&&Math.random()<.3)return {...(renew?composed(s):s),_albumBg:draw([...albumBackgroundIds].filter(id=>id!==(s._albumBg||current?.state.background)))};
+     if(albumBgMode==='random'&&Math.random()<.3)return {...(renew?composed(s,'cross'):s),_albumBg:draw([...albumBackgroundIds].filter(id=>id!==(s._albumBg||current?.state.background)))};
      const last=jacketLayoutParse(s._albumBg||current?.state.jacketLayout)?.id,fixed=placed(albumBgMode)&&albumBgMode!=='image';
      let id=fixed?albumBgMode.slice(6):draw(jacketLayoutIds.filter(id=>id!==last&&jacketFits(id,jacketSide,jacketRatio)));
-     if(renew)s=composed(s,id);
+     // A work from before the jacket came may not be one for its side.
+     if(renew||!kept&&artMode==='free'&&!jacketReads(s.text,s.tech))s=composed(s,id);
      // Art Direction has already chosen the type. Where it can carry a picture,
      // it often does, or those two plans would hardly ever be seen.
      if(!fixed&&artMode!=='free'&&jacketOverTechs.has(s.tech)&&Math.random()<.35)id=draw([...jacketOverLayouts].filter(id=>id!==last&&jacketFits(id,jacketSide,jacketRatio)))||id;
@@ -208,18 +214,19 @@
      return {...unmatted(s),_albumBg:id+'.'+Math.floor(Math.random()*1000)+paper};
    };
    musicArtworkTransform=s=>{
-     const {_albumBg,jacket,jacketBack,jacketLayout,...raw}=s;s=raw;
+     const {_albumBg,jacket,jacketBack,jacketLayout,clock,...raw}=s;s=raw;
      if(!wantsArt()||!profile)return s;
      let spots;
      let result={...s,...(wantsPalette()?TheaterMusicVisuals.palette(profile,paletteStyle):{})};
      if(wantsAlbumBg()){
        const ids=[...albumBackgroundIds],place=jacketLayoutParse(_albumBg);
-       const palette=place?TheaterMusicVisuals.pagePalette(profile,place.seed*.618034%1,jacketOverLayouts.has(place.id),place.id==='veil'):TheaterMusicVisuals.backgroundPalette(profile,result.ink);
+       const palette=place?TheaterMusicVisuals.pagePalette(profile,place.seed*.618034%1,jacketOverLayouts.has(place.id),place.id==='veil'):TheaterMusicVisuals.tonePage(profile,(Number(s.seed)||0)*.618034%1,jacketGlows.has(s.tech));
        result.bg=palette.bg;result.ink=palette.ink;spots=palette.spots;
        result.background=place?'album-field':albumBackgroundIds.has(albumBgMode)?albumBgMode:albumBackgroundIds.has(_albumBg)?_albumBg:ids[(Number(s.seed)||0)%ids.length];
        if(place){const [head,paper]=_albumBg.split('~');result.jacketBack=jacketId;result.jacketLayout=head+'.'+(jacketRatio===1?jacketSide:jacketRatio>1?jacketSide+'x'+Math.round(jacketSide/jacketRatio):Math.round(jacketSide*jacketRatio)+'x'+jacketSide)+(paper?'~'+paper:'')}
-       result.bgTone=profile.albumTone;result.bgStrength=100;result.bgScale=105;result.bgMotion=!place&&albumMovingIds.has(result.background)?50:0;delete result.bgSignal;
+       result.bgTone=palette.tone||profile.albumTone;result.bgStrength=100;result.bgScale=105;result.bgMotion=!place&&albumMovingIds.has(result.background)?50:0;delete result.bgSignal;
      }
+     if(jacketClocks.includes(s.tech)&&timed()){result.clock=Math.round(latest.duration);result.time=musicClock()}
      result=ArtDirection.withSpots(result,spots||ArtDirection.recolour(s,result.ink,result.bg).spots);
      if(byId('musicJacketInk').checked&&jacketId)result.jacket=jacketId;
      if(wantsPalette()&&byId('musicComposition').checked&&(!s.artDirection||ArtDirection.accepts(s.tech,'layout',profile.layout))&&registry?.layouts.some(r=>r[0]===profile.layout))result.layout=profile.layout;
@@ -358,7 +365,7 @@
      if(!commandBusy)readTransport(data);
      if(data.state==='playing'||data.state==='paused'){
        if(typeof data.title!=='string'||typeof data.artist!=='string')throw Error('track metadata');
-       latest=data;if(source!==sources.shelf)lyricsObserve(data);
+       latest=data;latestAt=performance.now();if(source!==sources.shelf)lyricsObserve(data);
        setStatus(data.state==='playing'?'接続済み · 再生中':'接続済み · 一時停止中',true);
        const label=[data.title,data.artist].filter(Boolean).join(' — ');
        if(trackLabel.textContent!==label)trackLabel.textContent=label;
