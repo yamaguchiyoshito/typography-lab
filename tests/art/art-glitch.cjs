@@ -17,7 +17,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   return {techs,out,near,upright};
  });
  console.log(r.out.map(o=>Object.values(o).map(v=>+v.toFixed(2)).join(' ')).join('\n'),r.near);
- assert.deepEqual(r.techs,[1342,1343,1344,...Array.from({length:12},(_,i)=>1525+i)]);
+ assert.deepEqual(r.techs,[1342,1343,1344,...Array.from({length:12},(_,i)=>1525+i),1538,1539,1540]);
  for(const o of r.out){assert(o.ink>1,JSON.stringify(o));assert.equal(o.same,0);for(const k of ['a','b','moved'])assert(o[k]>.05,k+JSON.stringify(o));assert(o.flash<4,JSON.stringify(o));if(o.tech>1524)assert(o.seed>.2,JSON.stringify(o))}
- assert(r.near>1,String(r.near));assert(r.upright.every(v=>v>.5),JSON.stringify(r.upright));assert.deepEqual(errors,[]);console.log('Fifteen glitches valid');
+ assert(r.near>1,String(r.near));assert(r.upright.every(v=>v>.5),JSON.stringify(r.upright));assert.deepEqual(errors,[]);console.log('Eighteen glitches valid');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

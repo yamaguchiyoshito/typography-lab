@@ -53,6 +53,7 @@ addArtPageSeries("cinematic",1336,3,[[41,79],[25,69]]);
 addArtPageSeries("organic",1339,3,[[35,71],[31,66]]);
 addArtPageSeries("glitch",1342,3,[[24,57],[24,64]]);
 addArtPageSeries("glitch",1525,12,[[28,78],[26,80]],[58,55],3);
+addArtPageSeries("glitch",1538,3,[[30,76],[30,78]],[58,55],15);
 addArtPageSeries("wayfinding",1345,3,[[25,65],[32,68]]);
 addArtPageSeries("concrete-poetry",1348,3,[[26,58],[35,72]]);
 addArtPageSeries("art-deco",1351,3,[[26,73],[36,80]]);

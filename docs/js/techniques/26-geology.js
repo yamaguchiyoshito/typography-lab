@@ -87,3 +87,30 @@ case 659:{let shift=H*(.05+b*.26),dx=Math.sin(t*(.5+a*3))*W*.13;for(let p of pts
 
  }
 });
+
+// 1541 and 1544 redraw 635 and 633 with whole letters in place of dots.
+registerTechniques([[1540,'ずれた断層','地質・地殻','斜めの断層に沿って、題字の片側が滑り落ちる。','落差','断層の傾き','題字を平行な断層で分け、断層の向きにだけ滑らせる。地質解析ではない。']],function(a,b,CX,CY){
+ const dip=.75+.6*b,ux=Math.cos(dip),uy=Math.sin(dip),far=Math.hypot(W,H),slide=fs*(.08+.5*a)*(.86+.14*Math.sin(t*.6));
+ const span=Math.min(W*.9,glyphs.length*fs*.9),faults=(glyphs.length>6?[-.26,.03,.3]:[.04]).map(v=>CX+v*span),share=faults.length>1?[.5,1,.4]:[1];
+ const total=share.reduce((n,v)=>n+v,0);let moved=-slide*total/2;
+ // Every block slides along the fault only, so no gap opens between them.
+ const edge=x=>[[x-ux*far,CY-uy*far],[x+ux*far,CY+uy*far]];
+ for(let i=0;i<=faults.length;i++){
+  const l=i?edge(faults[i-1]):[[-far*2,-far],[-far*2,far*2]],r=i<faults.length?edge(faults[i]):[[far*3,-far],[far*3,far*2]];
+  ctx.save();ctx.beginPath();ctx.moveTo(...l[0]);ctx.lineTo(...r[0]);ctx.lineTo(...r[1]);ctx.lineTo(...l[1]);ctx.closePath();ctx.clip();
+  whole(CX+ux*moved,CY+uy*moved);ctx.restore();moved+=slide*(share[i]||0);
+ }
+ ctx.save();ctx.globalAlpha=.55;ctx.lineWidth=Math.max(.7,fs*.008);
+ faults.forEach((x,i)=>{const k=fs*(.62+.25*share[i])/uy;line(x-ux*k,CY-uy*k,x+ux*k,CY+uy*k)});ctx.restore();
+});
+registerTechniques([[1543,'持ち上がる地層','地質・地殻','地層のたわみに合わせて、題字が一続きに持ち上がる。','隆起量','たわみの幅','題字の輪郭と上下の地層線を、同じ曲線で持ち上げる。地質解析ではない。']],function(a,b,CX,CY){
+ const wide=W*(.12+.2*b),up=Math.min(H*.3,fs*(.25+1.1*a))*(.88+.12*Math.sin(t*.5)),crest=CX+W*.05*Math.sin(t*.23),fold=x=>-up*Math.exp(-(((x-crest)/wide)**2))+up*.42;
+ ctx.fillStyle=ink();bentWord((x,y)=>[CX+x,CY+y+fold(CX+x)]);
+ ctx.save();ctx.lineWidth=Math.max(.7,fs*.009);
+ for(const side of [-1,1])for(let j=0;j<4;j++){
+  ctx.globalAlpha=.6-.13*j;ctx.beginPath();
+  for(let x=W*.05;x<=W*.95;x+=3){const y=CY+side*fs*(.66+.13*j*(1+.25*j))+fold(x)*(1-.06*j);x===W*.05?ctx.moveTo(x,y):ctx.lineTo(x,y)}
+  ctx.stroke();
+ }
+ ctx.restore();
+});

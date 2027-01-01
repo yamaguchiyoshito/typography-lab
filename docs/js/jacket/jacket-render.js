@@ -6,6 +6,8 @@
 // The same picture can also stand on the page, with or without this.
 const jacketImages=new Map(),jacketBoxes=new Map();
 let jacketPass=null,jacketPicture=null,jacketBack=null,jacketBackKey='';
+// The picture on the page, for a composition which fills a part of its letters with it.
+let jacketMaterial=null;
 const jacketSheets=Array.from({length:3},()=>document.createElement('canvas').getContext('2d'));
 const jacketProbe=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
 
@@ -170,7 +172,7 @@ function beginJacketPage(state){
  canvas.width=area.w;canvas.height=area.h;ctx.setTransform(DPR,0,0,DPR,0,0);dirty=true;
  // Type on patterned paper lets it through, as type on a picture does.
  const over=!!plan.over||!!chosen.paper&&!plan.slip;
- wholeWords=true;
+ wholeWords=true;jacketMaterial=jacketImages.has(state.jacket)?null:image;
  if(over)jacketBack={area,printed:jacketImages.has(state.jacket),key:key+state.jacket,paper:!plan.over};
  else currentBackground={...currentBackground,id:'plain'};
  return {
@@ -184,10 +186,21 @@ function beginJacketPage(state){
    return quality;
   },
   restore(){
-   wholeWords=false;jacketBack=null;({W,H,fullH,DPR}=prior);$('subtitle').value=prior.caption;currentBackground=prior.background;
+   wholeWords=false;jacketBack=jacketMaterial=null;({W,H,fullH,DPR}=prior);$('subtitle').value=prior.caption;currentBackground=prior.background;
    if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph;ctx.setTransform(DPR,0,0,DPR,0,0)}dirty=true;
   }
  };
+}
+// How light a picture is at a place, from 0 to 1, read from a small copy.
+const jacketLightMaps=new WeakMap();
+function jacketLights(image){
+ if(!jacketLightMaps.has(image)){
+  const n=24;jacketProbe.canvas.width=jacketProbe.canvas.height=n;jacketProbe.drawImage(image,0,0,n,n);
+  const d=jacketProbe.getImageData(0,0,n,n).data,hex=i=>'#'+[0,1,2].map(k=>d[i*4+k].toString(16).padStart(2,'0')).join('');
+  const map=Array.from({length:n*n},(_,i)=>Math.cbrt(jacketLight(hex(i))));
+  jacketLightMaps.set(image,(x,y)=>map[Math.min(n-1,Math.floor(y*n))*n+Math.min(n-1,Math.floor(x*n))]);
+ }
+ return jacketLightMaps.get(image);
 }
 function jacketQuality(plan,area){
  const sw=96,sh=Math.max(1,Math.round(sw*area.h/area.w)),source=jacketBack?backgroundShape:canvas,ground=bgRGB(bg());

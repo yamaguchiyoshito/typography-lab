@@ -45,28 +45,6 @@ registerTechniques(specs.map((s,i)=>[1116+i,'文字の'+s[0],'知覚・認識の
 // 1537 redraws 1119, whose lines joined only neighbouring points and left the page
 // almost empty. Slanted gaps cut the word, and where an outline crosses a gap a few
 // straight lines guess the way it took.
-// The outlines of the word as closed loops, half way between inside and outside.
-function outlines(){
- if(analysisCache.outlines)return analysisCache.outlines;
- const w=mask.width,h=mask.height,alpha=mc.getImageData(0,0,w,h).data,at=(x,y)=>alpha[(y*w+x)*4+3]-127.5,next=new Map();
- const key=(x,y,down)=>(y*w+x)*2+down,place=k=>{const down=k%2,n=(k-down)/2,x=n%w,y=(n-x)/w,p=at(x,y),q=down?at(x,y+1):at(x+1,y),u=p/(p-q);return {x:x+.5+(down?0:u),y:y+.5+(down?u:0)}};
- for(let y=0;y<h-1;y++)for(let x=0;x<w-1;x++){
-  const c=(at(x,y)>0?1:0)|(at(x+1,y)>0?2:0)|(at(x+1,y+1)>0?4:0)|(at(x,y+1)>0?8:0);
-  if(c===0||c===15)continue;
-  const N=key(x,y,0),S=key(x,y+1,0),L=key(x,y,1),R=key(x+1,y,1);
-  // Ink always lies on the right.
-  const join={1:[L,N],2:[N,R],3:[L,R],4:[R,S],5:[L,N,R,S],6:[N,S],7:[L,S],8:[S,L],9:[S,N],10:[N,R,S,L],11:[S,R],12:[R,L],13:[R,N],14:[N,L]}[c];
-  for(let i=0;i<join.length;i+=2)next.set(join[i],join[i+1]);
- }
- const loops=[];
- for(const start of [...next.keys()]){
-  if(!next.has(start))continue;
-  const loop=[];
-  for(let k=start;next.has(k);){loop.push(place(k));const n=next.get(k);next.delete(k);k=n}
-  if(loop.length>5)loops.push(loop);
- }
- return analysisCache.outlines=loops;
-}
 // Keeps only the points which stray from the straight way by more than a tolerance.
 function straighten(path,tolerance){
  const p=path[0],q=path[path.length-1],length=Math.hypot(q.x-p.x,q.y-p.y);let far=0,index=0;
@@ -85,8 +63,9 @@ registerTechniques([[1536,'欠損の推測線','知覚・認識の変容','斜�
   }
  };
  ctx.save();bands(gap,pitch-gap);ctx.clip();whole(CX,CY);ctx.restore();
+ const outlines=analysisCache.outlines??=traceOutlines(mc.getImageData(0,0,mask.width,mask.height));
  const guesses=[],shapes=[];
- for(const loop of outlines()){
+ for(const loop of outlines){
   const turn=loop.findIndex((p,i)=>!lost(p)&&lost(loop[(i+1)%loop.length]));
   if(turn<0){
    if(!lost(loop[0])){shapes.push(loop);continue}

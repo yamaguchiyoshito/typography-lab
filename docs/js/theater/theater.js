@@ -111,7 +111,7 @@ if (initial.has('axes')) {
 }
 const color = (k, f) => (/^#[0-9a-f]{6}$/i.test(initial.get(k) || '') ? initial.get(k) : f);
 const base = {
- tech: Math.round(num('tech', 1285, 1, 1537)),
+ tech: Math.round(num('tech', 1285, 1, 1544)),
  text: initial.get('text') ?? 'More For Me, More For You',
  subtitle: initial.get('subtitle') ?? '',
  target: initial.get('target') ?? '世界のかたち',
@@ -1769,5 +1769,5 @@ $('notice').classList.add('visible');
 setTimeout(() => {
  if (!ready) notify('描画エンジンを準備できませんでした。ページを再読み込みしてください。', 10000);
 }, 15000);
-renderer.src = './lab.html?thumbnail=1&theater=1&v=72bf54a8';
+renderer.src = './lab.html?thumbnail=1&theater=1&v=f772fd05';
 wake();

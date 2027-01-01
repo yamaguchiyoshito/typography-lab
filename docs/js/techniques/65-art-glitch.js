@@ -1,4 +1,4 @@
-// Public IDs 1525–1536. Twelve more compositions of Glitch, see art-glitch.js.
+// Public IDs 1525–1536 and 1538–1540. Fifteen more compositions of Glitch, see art-glitch.js.
 registerArtStudies(1524,[
  ["glitch","Glitch","破損の範囲","ずれ幅",[
   ["画素の整列","しきい値より下の画素が、列ごとに同じ色を引いて流れ落ちる。"],
@@ -15,3 +15,10 @@ registerArtStudies(1524,[
   ["読み幅のずれ","一行の長さを取り違え、行が進むごとに始まりが遅れる。"]
  ]]
 ],{first:3});
+registerArtStudies(1537,[
+ ["glitch","Glitch","破損の範囲","ずれ幅",[
+  ["音飛び","一瞬だけの切れ端が何度も刻まれ、残りの題字が後ろへ押される。"],
+  ["磁石","一点を中心に字が回り、三つの色の線が別々に曲がる。"],
+  ["参照違い","失われた区画が、別の絵から写した画素で埋まる。"]
+ ]]
+],{first:15});
