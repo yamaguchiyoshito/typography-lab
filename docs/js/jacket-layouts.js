@@ -37,8 +37,8 @@ const jacketLeftOut=new Set([1313,1314,1315,1432,1433,1434,1435,1436,1437,1516,1
 // carry it besides the compositions of the Art Directions. A line of type stands
 // small in the middle by itself, so it takes one of the settings. Letters which
 // reach beyond their own place would be cut by a narrow one; a figure is whole.
-const jacketCloseTechs=[27,38,39,98,247,440,447,468,471,504,1011,1032,1044,1048,1056,1121,1126];
-const jacketReachTechs=[4,13,14,74,76,82,93,151,192,200,232,256,261,282,283,286,328,350,438,474,581,586,1004,1005,1018,1019,1021,1023,1024,1058,1064,1065,1066,1069,1075,1078,1079,1084,1085,1086,1095,1133,1136,1137,1149,1151,1154,1158,1162,1179,1180,1184,1186,1188,1197,1200,1206,1208,1220,1235,1251,1253,1282];
+const jacketCloseTechs=[27,39,98,247,440,468,471,504,1032,1044,1048,1121,1126];
+const jacketReachTechs=[4,13,14,38,74,76,82,93,151,192,200,232,256,261,282,283,286,328,350,438,447,474,581,586,1004,1005,1011,1018,1019,1021,1023,1024,1056,1058,1064,1065,1066,1069,1075,1078,1079,1084,1085,1086,1095,1133,1136,1137,1149,1151,1154,1158,1162,1179,1180,1184,1186,1188,1197,1200,1206,1208,1220,1235,1251,1253,1282];
 const jacketFigureTechs=[28,46,47,50,84,95,101,124,125,127,139,152,189,190,195,231,233,248,254,255,392,425,451,472,478,480,494,496,500,508,517,526,595,614,616,664,667,668,690,692,957,1026,1027,1028,1050,1141,1143,1146,1169,1192,1232,1234,1238,1277,1279,1284,1289,1292,1294,1297,1299,1300,1301];
 // Divided into lines, such letters would be cut where the lines part.
 const jacketReachSettings=['original','editorial-dual-scale','editorial-echo'];
@@ -66,7 +66,10 @@ function jacketSettingsFor(text,tech){
 // These set sign after sign on a grid, which parts the words of a longer title.
 const jacketGrids=new Set([46,84,478,1332,1427,1471,1473,1516]);
 const jacketParts=(text,tech)=>jacketGrids.has(tech)&&Array.from(text||'').length>8;
-const jacketReads=(text,tech)=>!jacketParts(text,tech)&&!(jacketJapanese(text)&&jacketClosed.has(tech));
+// These add words or signs of their own to a title: a key of pictograms, the
+// ranks of a sumo sheet. Beside a jacket they say nothing about the song.
+const jacketForeign=new Set([1410,1430]);
+const jacketReads=(text,tech)=>!jacketForeign.has(tech)&&!jacketParts(text,tech)&&!(jacketJapanese(text)&&jacketClosed.has(tech));
 // The grounds of a page: see jacket-grounds.js, where they are drawn.
 const jacketGroundRows=[
  ['grain','紙肌','細かな紙の粒だけ。'],

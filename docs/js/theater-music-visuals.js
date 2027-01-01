@@ -96,6 +96,11 @@ const TheaterMusicVisuals=(()=>{
    // though nothing in the picture is black. Its faint tints make the paper
    // instead: every hue it holds, however little of it, and seldom a deep shade.
    const pale=mean[0]>.6;
+   // A full colour may be the whole page only if it is a good part of the
+   // picture: lips on white or a red spark in the dark are an accent, and stay one.
+   const apart=(p,q)=>{const [s,t]=[p,q].map(c=>{const [,a,b]=toLab(c);return Math.atan2(b,a)});return Math.abs(Math.atan2(Math.sin(s-t),Math.cos(s-t)))};
+   const part=c=>entries.reduce((n,e)=>n+(C(e.color)>.05&&apart(e.color,c)<.5?e.weight:0),0);
+   for(let i=grounds.length-1;i>2;i--)if(C(grounds[i][0])>.06&&part(grounds[i][0])<.15)grounds.splice(i,1);
    if(pale){
      const turn=c=>{const [,a,b]=toLab(c);return Math.atan2(b,a)},far=(p,q)=>Math.abs(Math.atan2(Math.sin(turn(p)-turn(q)),Math.cos(turn(p)-turn(q))));
      const of=(c,L,share)=>{const [,a,b]=toLab(c),n=Math.hypot(a,b)||1e-6,k=Math.min(share,n*2.2,held*3)/n;return fromLab([L,a*k,b*k])};
