@@ -80,7 +80,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    if(plan.slip&&!inside(plan.slip,w,h))bad('slip outside');
    // Fields of colour stay on the page, and the type and its caption off them.
    const c0=plan.caption,words=[...types,{x:c0.align==='right'?c0.x-c0.max:c0.x,y:c0.y-c0.size,w:c0.max,h:c0.size*1.2}];
-   for(const f of [...plan.fields||[],...plan.chips||[]]){if(!inside(f,w,h))bad('field outside');if(words.some(t=>!apart(t,f)))bad('type on field')}
+   for(const f of [...plan.fields||[],...plan.chips||[],...[plan.curtain,plan.initial].filter(Boolean)]){if(!inside(f,w,h))bad('field outside');if(words.some(t=>!apart(t,f)))bad('type on field')}
    if(plan.chips?.some(f=>plan.pictures.some(q=>!apart(f,q))))bad('chip on picture');
    for(const t of types){
     if(!inside(t,w,h))bad('type outside');if(t.w<w*.24||t.h<h*.1)bad('type small');
@@ -125,7 +125,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   token:jacketLayoutParse('plate.137.600'),wide:jacketLayoutParse('plate.137.1600x900'),high:jacketLayoutParse('plate.137.800x1200'),slim:jacketLayoutParse('plate.137.300x900'),old:jacketLayoutParse('plate.137'),paper:jacketLayoutParse('plate.137.600x900~optic-film').paper,wrong:jacketLayoutParse('plate.137.600.1'),
   scaled:jacketLayoutIds.every(id=>{const a=jacketPlan(id,137,800,500,600),b=jacketPlan(id,137,2400,1500,600);return a.pictures.every((q,i)=>Math.abs(q.w*3-b.pictures[i].w)<1e-6&&Math.abs(q.x*3-b.pictures[i].x)<1e-6)})
  }));
- assert.deepEqual(sizes,{few:['half','cross','slip','split','chips','rules'],none:['stamp','row','column','corners','veil','type'],all:true,token:{id:'plate',seed:137,side:600,ratio:1,paper:'',ornament:null},wide:{id:'plate',seed:137,side:1600,ratio:1600/900,paper:'',ornament:null},high:{id:'plate',seed:137,side:1200,ratio:800/1200,paper:'',ornament:null},slim:{id:'plate',seed:137,side:900,ratio:1,paper:'',ornament:null},old:{id:'plate',seed:137,side:0,ratio:1,paper:'',ornament:null},paper:'optic-film',wrong:null,scaled:true});
+ assert.deepEqual(sizes,{few:['half','cross','slip','split','chips','rules','initial'],none:['stamp','row','column','corners','veil','type','curtain'],all:true,token:{id:'plate',seed:137,side:600,ratio:1,paper:'',ornament:null},wide:{id:'plate',seed:137,side:1600,ratio:1600/900,paper:'',ornament:null},high:{id:'plate',seed:137,side:1200,ratio:800/1200,paper:'',ornament:null},slim:{id:'plate',seed:137,side:900,ratio:1,paper:'',ornament:null},old:{id:'plate',seed:137,side:0,ratio:1,paper:'',ornament:null},paper:'optic-film',wrong:null,scaled:true});
 
  // Type across the jacket: untouched away from the type, legible around it, with
  // or without the picture in the letters.
@@ -253,5 +253,5 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await viewer.goto(url);await viewer.waitForFunction(()=>typeof current!=='undefined'&&current!==null);
  assert.equal(await viewer.locator('#musicJacketInk').isChecked(),true);assert.equal(calls,0);assert.deepEqual(await viewer.evaluate(()=>['jacket' in current.state||'jacketBack' in current.state,current.state.background,!!current.state.bgTone,current.state.jacketLayout]),[false,'album-field',true,new URLSearchParams(new URL(url).hash.slice(1)).get('jacketLayout')]);
  assert.deepEqual(outside,[]);assert.deepEqual(errors,[]);
- console.log('Theater jacket: opt-in, legible picture in the type on three grounds and formats, clean background, 18 placements of the whole jacket, steady quality, Phototone, PNG/GIF, album change and private links passed');
+ console.log('Theater jacket: opt-in, legible picture in the type on three grounds and formats, clean background, 20 placements of the whole jacket, steady quality, Phototone, PNG/GIF, album change and private links passed');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

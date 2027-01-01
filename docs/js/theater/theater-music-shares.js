@@ -9,20 +9,23 @@ const musicShares = {
   front: 23, // one jacket, the first thing seen
   several: 8, // the same, several times
   small: 10, // small, beside the type
-  backdrop: 20, // no square: the jacket out of focus, as the background
-  print: 12, // no square: the title printed with the jacket
-  colours: 6, // no square: its colours alone, as a soft background
+  backdrop: 16, // no square: the jacket out of focus, as the background
+  print: 10, // no square: the title printed with the jacket
+  curtain: 7, // no square: one line of the picture, drawn out to the edge
+  initial: 5, // no square: one large sign of the title, the picture in it
+  colours: 5, // no square: its colours alone, as a soft background
   type: 'rest' // no square: type on paper in a colour of the jacket
  },
- // The paper of the pages which are not a backdrop, a print or colours already.
+ // The paper of the pages which are not made of the jacket already.
  paper: {
-  lit: 21, // light, shadow and folds
+  lit: 19, // light, shadow and folds
   jacket: 5, // the jacket out of focus, behind itself
   plain: 'rest'
  },
  // The title once more in another technique. The first three set the letters themselves.
  ornament: {wrap: 7, mirror: 6, turn: 4, field: 6, orbit: 3, crest: 5, none: 'rest'},
- // Where the technique comes from, if the title is neither printed nor in such an ornament.
+ // Where the technique comes from, if the title is not printed, beside
+ // a large sign of its own, or in such an ornament.
  letters: {
   lab: 18, // a line from the whole Lab; the other three ornaments need one
   figure: 9, // a figure from the Lab
@@ -31,6 +34,7 @@ const musicShares = {
   art: 'rest' // a composition of the Art Directions
  }
 };
+const musicMadePages = ['backdrop', 'print', 'curtain', 'initial', 'colours'];
 const musicLetterOrnaments = ['wrap', 'mirror', 'turn'];
 // The same with the rest worked out. What one table has settled is not for the next.
 function musicShareGoals(shares = musicShares) {
@@ -38,9 +42,9 @@ function musicShareGoals(shares = musicShares) {
   {page, ornament} = shares,
   settled = {
    page: 0,
-   paper: sum([page.backdrop, page.print, page.colours]),
+   paper: sum(musicMadePages.map(k => page[k])),
    ornament: 0,
-   letters: sum([page.print, ...musicLetterOrnaments.map(k => ornament[k])])
+   letters: sum([page.print, page.initial, ...musicLetterOrnaments.map(k => ornament[k])])
   };
  return Object.fromEntries(
   Object.entries(shares).map(([name, table]) => {
@@ -59,7 +63,7 @@ function musicWorkKinds(s) {
    : place.paper === 'print'
      ? 'print'
      : presence === 'none'
-       ? place.id === 'veil' ? 'backdrop' : 'type'
+       ? {veil: 'backdrop', curtain: 'curtain', initial: 'initial'}[place.id] || 'type'
        : presence === 'small'
          ? 'small'
          : jacketMany.has(place.id) ? 'several' : 'front';
@@ -70,12 +74,12 @@ function musicWorkKinds(s) {
  });
  return {
   page,
-  paper: ['backdrop', 'print', 'colours'].includes(page)
+  paper: musicMadePages.includes(page)
    ? null
    : /^drop-/.test(place.paper) ? 'jacket' : place.paper ? 'lit' : 'plain',
   ornament,
   letters:
-   page === 'print' || musicLetterOrnaments.includes(ornament)
+   ['print', 'initial'].includes(page) || musicLetterOrnaments.includes(ornament)
     ? null
     : jacketClocks.includes(s.tech)
       ? 'clock'

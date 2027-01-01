@@ -64,7 +64,15 @@ function theaterMusicWorks(now) {
    next = s;
   }
   const onPicture = jacketOverLayouts.has(id),
-   lines = jacketTechsFor(s.text, false).filter(t => shines(t) && jacketSuits(id, t) && (!line || jacketLines.has(t))),
+   // In the column beside a large sign a long title takes two lines.
+   stacked = id === 'initial' && Array.from(s.text).length > (jacketJapanese(s.text) ? 8 : 12),
+   lines = jacketTechsFor(s.text, false).filter(
+    t =>
+     shines(t) &&
+     jacketSuits(id, t) &&
+     (!line || jacketLines.has(t)) &&
+     (!stacked || jacketSettingsFor(s.text, t).includes('editorial-block'))
+   ),
    figures = onPicture ? [] : jacketTechsFor(s.text, true).filter(t => shines(t) && jacketSuits(id, t)),
    clocks = onPicture || !now.timed() ? [] : jacketClocks.filter(t => jacketSuits(id, t) && !jacketParts(s.text, t));
   // On a picture few of them hold, and those few must not come round too often.
@@ -88,8 +96,8 @@ function theaterMusicWorks(now) {
    const {lead, artDirection, ...rest} = s;
    next = {...rest, tech};
    if (axes.includes('layout'))
-    next.layout = figure
-     ? 'original'
+    next.layout = figure || id === 'initial'
+     ? stacked ? 'editorial-block' : 'original'
      : fresh(
         'layout',
         jacketSettingsFor(s.text, tech).filter(
@@ -146,7 +154,7 @@ function theaterMusicWorks(now) {
     k !== seen.ornament &&
     (k !== 'orbit' || !tired()) &&
     (k !== 'turn' || jacketTurns(s.text)) &&
-    (!fixed || (jacketOrnamentPlans[k] ? jacketOrnamentPlans[k].includes(fixed) : fixed !== 'cross'));
+    (!fixed || (jacketOrnamentPlans[k] ? jacketOrnamentPlans[k].includes(fixed) : fixed !== 'cross' && !jacketWindows.has(fixed)));
   const own = shares.pick('ornament', ['none', ...kinds.filter(able)]);
   return own !== 'none' ? {kind: own, tech: +fresh(own, Object.keys(jacketOrnaments[own].techs), 1)} : null;
  };
@@ -203,7 +211,7 @@ function theaterMusicWorks(now) {
   // The places of each kind of page, for this jacket, this ornament and this technique.
   const places = suits => {
    const all = plans.filter(
-     id => jacketFits(id, now.side, now.ratio) && !(about && id === 'cross') && (!suits || suits(id))
+     id => jacketFits(id, now.side, now.ratio) && !(about && (id === 'cross' || jacketWindows.has(id))) && (!suits || suits(id))
     ),
     front = tired() ? [] : all.filter(id => !jacketBare.has(id) && !jacketSmall.has(id));
    return {
@@ -211,6 +219,8 @@ function theaterMusicWorks(now) {
     several: front.filter(id => jacketMany.has(id)),
     small: jacketSmall.has(last) ? [] : all.filter(id => jacketSmall.has(id) && !(about && id === 'veil')),
     backdrop: about || !free ? [] : all.filter(id => id === 'veil'),
+    curtain: free && last !== 'curtain' ? all.filter(id => id === 'curtain') : [],
+    initial: free && last !== 'initial' && artMode === 'free' && jacketInitialsOf(s.text).length ? all.filter(id => id === 'initial') : [],
     type: all.filter(id => id === 'type')
    };
   };
@@ -239,7 +249,7 @@ function theaterMusicWorks(now) {
   // A work from before the jacket came may not be one for its side.
   if (page === 'print') s = printed(s);
   else if (worn) s = lettered(s, about);
-  else if (renew || (!kept && artMode === 'free' && !jacketReads(s.text, s.tech))) s = composed(s, id, !!about);
+  else if (renew || (!kept && artMode === 'free' && !jacketReads(s.text, s.tech))) s = composed(s, id, !!about || id === 'initial');
   if (renew && !worn && jacketOpens.has(s.tech) && settings.axes.has('params')) {
    const signs = jacketOpened(s.text);
    if (signs.length) s = {...s, a: draw(signs)};
@@ -255,7 +265,7 @@ function theaterMusicWorks(now) {
   // lie on a picture out of focus as well.
   const drops = jacketDropsOf(id, s.tech),
    sheet =
-    page === 'print' || id === 'veil' || !free
+    page === 'print' || id === 'veil' || jacketWindows.has(id) || !free
      ? null
      : shares.pick('paper', ['plain', 'lit', ...(!about && drops.length ? ['jacket'] : [])]);
   const paper =

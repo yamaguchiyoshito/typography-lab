@@ -45,11 +45,11 @@ function jacketBox(key){
  return box;
 }
 const jacketLight=hex=>[1,3,5].reduce((sum,at,i)=>{const v=parseInt(hex.slice(at,at+2),16)/255;return sum+[.2126,.7152,.0722][i]*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4)},0);
-const jacketLimit=(light,up)=>Math.max(.012,Math.min(.86,up?3.2*(light+.05)-.05:(light+.05)/3.2-.05));
+const jacketLimit=(light,up,far=3.2)=>Math.max(.012,Math.min(.86,up?far*(light+.05)-.05:(light+.05)/far-.05));
 // Move only the lightness, up or down from one tone. Hue remains. Without
 // compress, tones which are already on the right side stay as they are.
-function jacketTone(c,tone,light,up,compress=true){
- const limit=jacketLimit(light,up),{width:w,height:h}=c.canvas;
+function jacketTone(c,tone,light,up,compress=true,far=3.2){
+ const limit=jacketLimit(light,up,far),{width:w,height:h}=c.canvas;
  const level=Math.round(255*(limit<=.0031308?limit*12.92:1.055*limit**(1/2.4)-.055));
  tone.globalCompositeOperation='source-over';tone.drawImage(c.canvas,0,0);
  tone.globalCompositeOperation='saturation';tone.fillStyle='#808080';tone.fillRect(0,0,w,h);
@@ -120,6 +120,8 @@ function paintJacketPage(page,plan,image,caption,family,accent,pw,ph,chosen,tone
  const veil=jacketVeilIds.has(chosen.paper),drop=jacketDropIds.has(chosen.paper);
  if(drop)paintJacketDrop(page,chosen.paper,plan,image,{seed:chosen.seed,tone,ink:ink(),ground,w:pw,h:ph});
  else if(veil)paintJacketVeil(page,chosen.paper,plan=jacketVeilRoom(plan,image,pw,ph),image,{seed:chosen.seed,tone,ink:ink(),ground,w:pw,h:ph});
+ else if(plan.curtain)paintJacketCurtain(page,plan,image,{seed:chosen.seed,ground,ink:ink()});
+ else if(plan.initial)paintJacketInitial(page,plan,image,{seed:chosen.seed,ground,ink:ink(),text:$('word').value,family});
  else if(chosen.paper&&!plan.veil&&chosen.paper!=='print')paintJacketPaper(page,plan,ground,chosen,tone,accent,caption,pw,ph);
  // On a dark ground the record is a shade of it, on a light one it is ink.
  const dark=jacketLight(bg())<.18;
@@ -157,12 +159,14 @@ function paintJacketPage(page,plan,image,caption,family,accent,pw,ph,chosen,tone
  return plan;
 }
 function beginJacketPage(state){
- const chosen=jacketLayoutParse(state.jacketLayout);
+ let chosen=jacketLayoutParse(state.jacketLayout);
+ // Another title may have no sign for it.
+ if(chosen?.id==='initial'&&!jacketInitialsOf($('word').value).length)chosen={...chosen,id:'type'};
  if(!chosen||!albumBackgroundIds.has(currentBackground.id))return null;
  const pw=canvas.width,ph=canvas.height,page=jacketPageSheet,caption=subtitleText(),family=$('font').value,accent=(validArtSpots(state.spots)||ink()).split(',');
  const image=jacketImages.get(state.jacketBack)||(albumToneDecode(state.bgTone)?jacketToneField(state,chosen.ratio):null);if(!image)return null;
  const found=jacketOrnamentOf(state),about=found&&!jacketOrnaments[found.kind].letters?found:null;
- const key=JSON.stringify([state.jacketLayout,state.jacketBack,state.bgTone,caption,family,document.fonts.check('500 20px '+family,caption||' '),pw,ph,ink(),bg(),accent,...about?['tech','text','weight','size','typography','layout','a','b','seed'].map(k=>state[k]):[]]);
+ const key=JSON.stringify([state.jacketLayout,state.jacketBack,state.bgTone,caption,family,document.fonts.check('500 20px '+family,caption||' '),pw,ph,ink(),bg(),accent,...chosen.id==='initial'?[$('word').value]:[],...about?['tech','text','weight','size','typography','layout','a','b','seed'].map(k=>state[k]):[]]);
  // While a work moves, only its type is drawn anew.
  if(key!==jacketPageKey){jacketPagePlan=paintJacketPage(page,jacketPlan(chosen.id,chosen.seed,pw,ph,chosen.side,chosen.ratio),image,caption,family,accent,pw,ph,chosen,state.bgTone);jacketPageKey=key;jacketOrnament=null;if(about&&!jacketPagePlan.slip)beginJacketOrnament(about,jacketPagePlan,pw,ph)}
  const plan=jacketPagePlan;
