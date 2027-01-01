@@ -103,9 +103,9 @@ function jacketToneField(state,ratio=1){
 }
 let jacketPageKey='',jacketPagePlan=null;
 const jacketHex=(...c)=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('');
-// The paper takes one of the Lab's backgrounds, quiet enough for small type: in
-// the ink, in a tone of the jacket, or in all its tones.
-function paintJacketPaper(page,ground,chosen,tone,accent,pw,ph){
+// The ground is built for this page. Links from before carry a wallpaper.
+function paintJacketPaper(page,plan,ground,chosen,tone,accent,caption,pw,ph){
+ if(jacketGroundIds.has(chosen.paper)){paintJacketGround(page,chosen.paper,plan,{seed:chosen.seed,tone,caption,ink:ink(),ground,w:pw,h:ph});return}
  const n=chosen.seed,album=albumBackgroundIds.has(chosen.paper),state=backgroundState({id:chosen.paper,strength:(album?32:[30,40,50][n%3])+(jacketLight(ground)<.18?14:0),scale:[70,100,140][n%7%3],motion:0,tone});
  paintBackground(page,pw,ph,state,!album&&n%5<2?accent[0]:ink(),ground,0,n+1);
 }
@@ -113,7 +113,7 @@ function paintJacketPage(page,plan,image,caption,family,accent,pw,ph,chosen,tone
  page.canvas.width=pw;page.canvas.height=ph;
  // A slip is a second sheet, so the page under it takes a shade of its own.
  const ground=plan.slip?jacketHex(...bgRGB(bg()).map((v,i)=>Math.round(v+(bgRGB(ink())[i]-v)*.13))):bg();page.fillStyle=ground;page.fillRect(0,0,pw,ph);
- if(chosen.paper&&!plan.veil)paintJacketPaper(page,ground,chosen,tone,accent,pw,ph);
+ if(chosen.paper&&!plan.veil)paintJacketPaper(page,plan,ground,chosen,tone,accent,caption,pw,ph);
  // On a dark ground the record is a shade of it, on a light one it is ink.
  const dark=jacketLight(bg())<.18;
  drawJacketPictures(page,plan,image,{ink:dark?bgTint(bgRGB(bg()),bgRGB(ink()),.17):ink(),bg:dark?ink():bg(),accent:accent[0],tones:[...accent,ink()],line:ink()});
