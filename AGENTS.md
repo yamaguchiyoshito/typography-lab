@@ -1,6 +1,6 @@
 # Typography Lab の改修ルール
 
-文字表現を描く静的サイト（`docs/`）と、それを包むMacアプリ（`mac/`）。ビルドなし・実行時の依存なし。
+文字表現を描く静的サイト（`docs/`）と、それを包むMacアプリ（`mac/`）とiPad・iPhoneアプリ（`ios/`）。ビルドなし・実行時の依存なし。
 
 ## 守ること
 
@@ -42,7 +42,7 @@
 
 - `?v=` と、HTMLの `BEGIN SCRIPTS` 〜 `END SCRIPTS` は手で書かない。競合したら、どちらか一方を採って `npm run sync`。
 - JSファイルを足す・消すときは、`scripts/pages.mjs` の読み込み順に名前を書く（フォルダは自動で見つかる）。`techniques/` は書かなくても入る。
-- 画面の日本語を変えたら `mac/words.json`（英・韓・繁体字）。新しい言葉の訳し忘れは `tests/mac/mac-shell.cjs` が見つける。
+- 画面の日本語を変えたら `mac/words.json`（英・韓・繁体字）。新しい言葉の訳し忘れは `tests/mac/mac-shell.cjs` が見つける。`mac/` の `shell.js`・`words.json`・`Site.swift`・`Words.swift` は `ios/` も使う。
 - 仕様が変わったら `design/` の該当する文書。見た目の新しい判断は `design/TASTE.md`。
 
 ## 確かめ方

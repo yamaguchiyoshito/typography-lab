@@ -1,0 +1,34 @@
+# Builds the trial app for iPad and iPhone and lets it play two made-up songs in
+# the simulator. The simulator has no Music app: reading songs needs a real device.
+name: iPad and iPhone app
+on:
+  pull_request:
+    paths: ['ios/**', 'mac/shell.js', 'mac/words.json', 'mac/Sources/Site.swift', 'mac/Sources/Words.swift', '.github/workflows/ios.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [iPad, iPhone]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          xcodebuild -version
+          xcodebuild -project ios/Theater.xcodeproj -scheme Theater -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet build
+          xcodebuild -project ios/Theater.xcodeproj -scheme Theater -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet build
+          du -sh build/Build/Products/Release-iphoneos/Theater.app
+      - name: Play
+        run: ios/check.sh build/Build/Products/Release-iphonesimulator/Theater.app check ${{ matrix.device }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.device }}
+          path: check

@@ -24,6 +24,7 @@
 | 技法の群ごとの約束 | [design/TECHNIQUES.md](design/TECHNIQUES.md) |
 | 表現合成 | [design/COMPOSITION.md](design/COMPOSITION.md) |
 | Macアプリ | [mac/README.md](mac/README.md) |
+| iPad・iPhoneアプリ | [ios/README.md](ios/README.md) |
 
 ## 構成
 
@@ -78,6 +79,10 @@ npm run check   # 直し忘れを点検する
 ## Macアプリ（試作）
 
 `mac/` に、TheaterをApple Music・Spotifyと連動するMacアプリにする外側だけを置く。中身は `docs/` をそのまま使う。入手・使い方・作りは [mac/README.md](mac/README.md)。`.github/workflows/mac.yml` が、`mac/` を変えたPRでMac上の組み立てと再生を確かめる。
+
+## iPad・iPhoneアプリ（試作）
+
+`ios/` に、「ミュージック」で再生中の曲を画面いっぱいの絵にするアプリの外側だけを置く。中身は `docs/` と `mac/shell.js` をそのまま使う。入れ方・使い方・作りは [ios/README.md](ios/README.md)。
 
 ## 技法の追加
 
