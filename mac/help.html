@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>Theaterの使い方</title>
+<style>
+:root{color-scheme:light dark;--paper:#f7f4e8;--ink:#1b211e;--soft:#5d665f;--line:#d9d4bf;--key:#fffdf5;--mark:#b93b25}
+@media (prefers-color-scheme:dark){:root{--paper:#161b19;--ink:#efe8c9;--soft:#a5ab9c;--line:#343c38;--key:#222926;--mark:#f0795f}}
+*{box-sizing:border-box}
+body{margin:0;padding:34px 40px 44px;background:var(--paper);color:var(--ink);font:14px/1.85 "Hiragino Sans",-apple-system,sans-serif}
+h1{margin:0;font:600 25px/1.4 "Hiragino Mincho ProN",serif;letter-spacing:.04em}
+h1+p{margin:6px 0 0;color:var(--soft)}
+h2{margin:34px 0 10px;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+p{margin:0 0 10px}
+ol{margin:0;padding-left:1.6em}li{margin-bottom:4px}
+table{width:100%;border-collapse:collapse}
+td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{width:104px;white-space:nowrap}
+kbd{display:inline-block;min-width:28px;padding:1px 8px;border:1px solid var(--line);border-radius:6px;background:var(--key);font:12px/1.7 ui-monospace,Menlo,monospace;text-align:center}
+dt{margin-top:12px;font-weight:600}dd{margin:2px 0 0}
+strong{color:var(--mark)}
+</style></head><body>
+<h1>いま流れている曲を、一枚の絵に。</h1>
+<p>Theaterは、ミュージックで再生中の曲名・作者・ジャケットを、文字の作品にして画面に飾ります。</p>
+
+<h2>はじめかた</h2>
+<ol>
+<li>ミュージックで曲を再生します。</li>
+<li>「“Theater”が“ミュージック”を制御しようとしています」と出たら、<strong>OK</strong>を押します。</li>
+<li>曲名とジャケットが絵になります。曲が変わると、絵も変わります。</li>
+<li><kbd>F</kbd> で全画面にします。全画面の間は、画面が自動で消えません。</li>
+</ol>
+
+<h2>キー操作</h2>
+<table>
+<tr><td><kbd>→</kbd> <kbd>←</kbd></td><td>次の一枚、前の一枚</td></tr>
+<tr><td><kbd>Space</kbd></td><td>自動で送る、止める</td></tr>
+<tr><td><kbd>F</kbd></td><td>全画面にする、戻す</td></tr>
+<tr><td><kbd>H</kbd></td><td>お気に入りに入れる</td></tr>
+<tr><td><kbd>M</kbd></td><td>音楽の設定。ジャケットの置き方と、曲の操作</td></tr>
+<tr><td><kbd>S</kbd></td><td>再生の設定。送る速さと、変える要素</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>開いている設定を閉じる</td></tr>
+</table>
+
+<h2>残す・渡す</h2>
+<p>画面下のボタンで、いまの一枚をPNGやGIFに保存できます。リンクをコピーすると、同じ作品をWeb版で開けるURLになります。URLには曲名と作者名が入り、ジャケットの画像は入りません。</p>
+
+<h2>うまくいかないとき</h2>
+<dl>
+<dt>「Macのミュージック操作許可を確認してください」と出る</dt>
+<dd>メニューの「ヘルプ → ミュージックの操作を許可する…」を開き、Theaterの下の「ミュージック」をオンにします。</dd>
+<dt>「Musicの再生情報を取得できません」と出る</dt>
+<dd>許可を押した直後なら、数秒で消えます。続くときは、ミュージックとTheaterを一度終了して開き直します。</dd>
+<dt>曲名は出るが、ジャケットが出ない</dt>
+<dd>ミュージックが絵を渡さない曲があります。音楽の設定から、手元の画像を選べます。</dd>
+</dl>
+
+<h2>プライバシー</h2>
+<p>曲の情報とジャケットは、このMacの中だけで使います。外へ送らず、利用の記録も取りません。アプリの記録（~/Library/Logs/Theater.log）に残すのは起動・終了・不具合だけで、曲名は書きません。</p>
+</body></html>

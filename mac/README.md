@@ -2,7 +2,7 @@
 
 再生中のApple Musicの曲を、一枚の絵として飾るアプリ。中身は公開中のTheater（`docs/`）と同じファイルで、`mac/` にあるのは外側だけ。**連携プログラム（music-bridge.py）の起動は要らない。**
 
-試作の範囲は、Theaterの表示とApple Musicとの連動の2つ。Spotify・YouTube・映画と本・歌詞・音響背景は隠してある。
+いま流れている曲を飾ることに絞る。フォーマットは全画面、作品の送り方は標準だけで、人物・再生モード・Art Direction の選択は持たない。Spotify・YouTube・映画と本・歌詞・音響背景も隠してある。どれもWeb版には残る。
 
 ## 手に入れる
 
@@ -47,10 +47,13 @@ typography-lab/mac/dist/Theater.app/Contents/MacOS/Theater --player
 
 | ファイル | 役割 |
 |---|---|
-| `shell.js` | ページより先に動き、連携プログラム宛ての通信をアプリへ渡す |
+| `shell.js` | ページより先に動き、連携プログラム宛ての通信をアプリへ渡す。使わない設定を固定して隠す |
+| `help.html` | 「ヘルプ → Theaterの使い方」の画面 |
+| `description.md` | 配布ページに貼る紹介文 |
+| `icon.svg` | アイコンの原画。`icon.png` はその書き出し、`icon-small.png` は32px以下のために絵を1.34倍にしたもの |
 | `Sources/Site.swift` | ページのファイルをアプリの中から渡す |
 | `Sources/Music.swift` | ミュージックの曲名・ジャケット・操作。スクリプトは組み立て時に `music-bridge.py` から取り出す |
-| `Sources/AppDelegate.swift` | 窓、全画面、保存、リンク |
+| `Sources/AppDelegate.swift` | 窓、メニュー、全画面、保存、リンク |
 | `Sources/Check.swift` | 自動確認。`Theater --check フォルダ 枚数` で架空の2曲を再生し、画像と記録を残す |
 
 `docs/` を直すと、次の組み立てでアプリにも入る。ページ側の動きは `node tests/mac-shell.cjs` で、どの環境でも確かめられる。

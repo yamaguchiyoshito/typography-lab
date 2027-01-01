@@ -3,6 +3,7 @@ import WebKit
 
 final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var window: NSWindow!
+    private var guide: NSWindow?
     private(set) var web: WKWebView!
     private let music = Music()
     private var check: Check?
@@ -102,7 +103,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             item.submenu = list
             bar.addItem(item)
         }
-        add("Theater", [("Theaterについて", #selector(NSApplication.orderFrontStandardAboutPanel(_:)), ""), nil,
+        add("Theater", [("Theaterについて", #selector(about), ""), nil,
                         ("Theaterを隠す", #selector(NSApplication.hide(_:)), "h"), nil,
                         ("Theaterを終了", #selector(NSApplication.terminate(_:)), "q")])
         // Without these, the fields of the page take no shortcuts.
@@ -110,7 +111,54 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                    ("ペースト", #selector(NSText.paste(_:)), "v"), ("すべてを選択", #selector(NSText.selectAll(_:)), "a")])
         add("ウインドウ", [("しまう", #selector(NSWindow.performMiniaturize(_:)), "m"), ("閉じる", #selector(NSWindow.performClose(_:)), "w")])
         NSApp.windowsMenu = bar.items.last?.submenu
+        add("ヘルプ", [("Theaterの使い方", #selector(help), "?"), ("ミュージックの操作を許可する…", #selector(permission), ""), nil,
+                     ("Web版のTheaterを開く", #selector(openWeb), "")])
+        NSApp.helpMenu = bar.items.last?.submenu
         return bar
+    }
+
+    @objc private func about() {
+        let centred = NSMutableParagraphStyle()
+        centred.alignment = .center
+        centred.lineSpacing = 3
+        let text = """
+        いま流れている曲を、一枚の絵に。
+
+        再生中の曲名とジャケットを、文字の作品にして飾ります。
+        曲の情報は、このMacの外へ送りません。
+
+        同梱の書体: Alfa Slab One、Dela Gothic One、UnifrakturMaguntia
+        （SIL Open Font License 1.1）
+        """
+        let credits = NSAttributedString(string: text, attributes: [
+            .font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.labelColor, .paragraphStyle: centred])
+        NSApp.orderFrontStandardAboutPanel(options: [.credits: credits])
+    }
+
+    /// The guide is a page of the app, and holds no script.
+    @objc func help() {
+        if guide == nil, let page = Bundle.main.url(forResource: "help", withExtension: "html") {
+            let setup = WKWebViewConfiguration()
+            setup.defaultWebpagePreferences.allowsContentJavaScript = false
+            let view = WKWebView(frame: .zero, configuration: setup)
+            let made = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 560, height: 700),
+                                styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
+            made.title = "Theaterの使い方"
+            made.isReleasedWhenClosed = false
+            made.contentView = view
+            made.center()
+            view.loadFileURL(page, allowingReadAccessTo: page)
+            guide = made
+        }
+        guide?.makeKeyAndOrderFront(nil)
+    }
+
+    @objc private func permission() {
+        NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation")!)
+    }
+
+    @objc private func openWeb() {
+        if let page = Site.onWeb(Site.home) { NSWorkspace.shared.open(page) }
     }
 }
 

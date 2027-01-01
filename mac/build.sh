@@ -19,14 +19,16 @@ cp ../docs/theater.html ../docs/lab.html ../docs/favicon.svg "$app/Contents/Reso
 cp -R ../docs/js ../docs/css "$app/Contents/Resources/site/"
 cp -R ../docs/assets/fonts "$app/Contents/Resources/site/assets/"
 PYTHONDONTWRITEBYTECODE=1 python3 scripts.py "$app/Contents/Resources/scripts"
-cp shell.js icon.png "$app/Contents/Resources/"
+cp shell.js help.html icon.png "$app/Contents/Resources/"
 cp Info.plist "$app/Contents/"
 
 icons=dist/work/Theater.iconset
 mkdir -p "$icons"
+# Small ones show the picture larger, or its letter is lost.
 for size in 16 32 128 256 512; do
- sips -z $size $size icon.png --out "$icons/icon_${size}x$size.png" >/dev/null
- sips -z $((size*2)) $((size*2)) icon.png --out "$icons/icon_${size}x$size@2x.png" >/dev/null
+ icon=icon.png; [ $size -gt 32 ] || icon=icon-small.png
+ sips -z $size $size $icon --out "$icons/icon_${size}x$size.png" >/dev/null
+ sips -z $((size*2)) $((size*2)) $icon --out "$icons/icon_${size}x$size@2x.png" >/dev/null
 done
 iconutil -c icns "$icons" -o "$app/Contents/Resources/Theater.icns"
 

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- One square picture on a dark wall, under one light; the letter turns at its edge. -->
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3531"/><stop offset=".55" stop-color="#18201d"/><stop offset="1" stop-color="#0e1311"/></linearGradient>
+    <radialGradient id="light" cx=".5" cy=".06" r=".86"><stop offset="0" stop-color="#f4e9c4" stop-opacity=".5"/><stop offset=".42" stop-color="#d9d3ae" stop-opacity=".17"/><stop offset="1" stop-color="#d9d3ae" stop-opacity="0"/></radialGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f2da"/><stop offset="1" stop-color="#e6dcb8"/></linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4553a"/><stop offset="1" stop-color="#c53f28"/></linearGradient>
+    <filter id="low" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="near" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+    <clipPath id="plate"><path id="shape" d="M100 334C100 168 168 100 334 100H690C856 100 924 168 924 334V690C924 856 856 924 690 924H334C168 924 100 856 100 690Z"/></clipPath>
+    <clipPath id="left"><path d="M252 262H512V782H252Z"/></clipPath>
+    <clipPath id="right"><path d="M512 262H772V782H512Z"/></clipPath>
+    <path id="T" d="M322 360H702V458H646V434H565V642H624V692H400V642H459V434H378V458H322Z"/>
+  </defs>
+  <use href="#shape" fill="#000" opacity=".34" transform="translate(0 12)" filter="url(#near)"/>
+  <g clip-path="url(#plate)">
+    <path fill="url(#wall)" d="M0 0H1024V1024H0Z"/>
+    <path fill="url(#light)" d="M0 0H1024V1024H0Z"/>
+    <g id="picture">
+    <path d="M252 296H772V826H252Z" fill="#000" opacity=".62" filter="url(#low)"/>
+    <path d="M252 262H512V782H252Z" fill="url(#paper)"/>
+    <path d="M512 262H772V782H512Z" fill="url(#ink)"/>
+    <use href="#T" fill="#161b19" clip-path="url(#left)"/>
+    <use href="#T" fill="#f8f2da" clip-path="url(#right)"/>
+    <circle cx="706" cy="716" r="25" fill="#161b19"/>
+    <path d="M252 262H772V265H252Z" fill="#fff" opacity=".5"/>
+    </g>
+  </g>
+  <use href="#shape" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="3"/>
+</svg>
