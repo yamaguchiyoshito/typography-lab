@@ -64,8 +64,30 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   const r=await p.evaluate(tech=>read({...current.state,tech,a:60,b:60}),tech);assert(r.hues>0,'technique '+tech);
  }
 
+ // The jacket itself as the background: untouched away from the type, legible
+ // around it, with or without the picture in the letters.
+ await p.click('[data-album-bg=image]');await p.waitForFunction(()=>current.state.jacketBack===1);
+ assert.equal(await p.evaluate(()=>current.state.background),'album-field');
+ for(const ink of [undefined,1]){
+  const r=await p.evaluate(async ink=>{
+   const s={...current.state,tech:1317,typography:'original',layout:'original',format:'album',jacket:ink,ink:'#fbfaf2',bg:'#3a3f5c',spots:undefined};
+   const shot=async s=>{const b=await requestRender(s,900,true),c=imageCanvas(b);b.close();return c.getContext('2d').getImageData(0,0,c.width,c.height)};
+   const m=await shot({...s,jacket:undefined,jacketBack:undefined,background:'plain',ink:'#ffffff',bg:'#000000'}),v=await shot(s),again=await shot(s),{width:w,height:h}=m;
+   const light=i=>[0,1,2].reduce((n,k)=>{const x=v.data[i+k]/255;return n+[.2126,.7152,.0722][k]*(x<=.04045?x/12.92:((x+.055)/1.055)**2.4)},0);
+   // Mean contrast across every horizontal edge of a letter, in each quarter.
+   const q=[0,0,0,0],n=[0,0,0,0];
+   for(let y=0;y<h;y+=3)for(let x=4;x<w-4;x++){const a=(y*w+x-3)*4,b=(y*w+x+3)*4;if(m.data[a]===0&&m.data[b]===255){const A=light(a),B=light(b),k=Math.floor(x/w*4);q[k]+=(Math.max(A,B)+.05)/(Math.min(A,B)+.05);n[k]++}}
+   // The lower right corner is free: near white, as in the source.
+   const free=(Math.round(h*.93)*w+Math.round(w*.95))*4;
+   return {contrast:q.map((v,i)=>n[i]>20?v/n[i]:9),free:[...v.data.slice(free,free+3)],same:v.data.every((x,i)=>x===again.data[i])};
+  },ink);
+  assert(r.contrast.every(v=>v>2.6),'legible over the picture: '+r.contrast);assert.deepEqual(r.free,[251,250,242],'picture is shown as it is');assert(r.same);
+ }
+ await p.click('[data-album-bg=random]');await p.waitForFunction(()=>new URLSearchParams(location.hash.slice(1)).get('albumBgMode')==='random'&&!musicTextPending);
+ await p.click('[data-album-bg=image]');await p.waitForFunction(()=>current.state.jacketBack===1&&!musicTextPending);
+
  // Nothing shared or stored knows the picture; the choice itself is kept.
- const url=await p.evaluate(()=>theaterUrl());assert.match(url,/jacketInk=1/);assert(!/[#&]jacket=/.test(url));
+ const url=await p.evaluate(()=>theaterUrl());assert.match(url,/jacketInk=1/);assert.match(url,/albumBgMode=image/);assert(!/[#&]jacket(Back)?=/.test(url));
  assert(!/jacket/.test(await p.locator('#edit').getAttribute('href')));
  await p.click('#closeMusic');await p.click('#favorite');
  assert.equal(await p.locator('#favorite').getAttribute('aria-pressed'),'true');
@@ -76,18 +98,18 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  }
  // Next work keeps the picture; another album brings its own.
  const font=await p.evaluate(()=>current.state.font);await p.click('#next');await p.waitForFunction(f=>current.state.font!==f,font);
- assert.equal(await p.evaluate(()=>current.state.jacket),1);
+ assert.deepEqual(await p.evaluate(()=>[current.state.jacket,current.state.jacketBack]),[1,1]);
  image=await picture(['#0a7a50','#f0c020']);song={...song,id:'2',title:'Second',album:'Two'};
- await p.waitForFunction(()=>current.state.text==='Second'&&current.state.jacket===2,null,{timeout:15000});
+ await p.waitForFunction(()=>current.state.text==='Second'&&current.state.jacket===2&&current.state.jacketBack===2,null,{timeout:15000});
  // Back to manual input: the next work is drawn with plain ink again.
  await p.click('#musicSettings');await p.click('#sourceManual');await p.click('#closeMusic');
  const last=await p.evaluate(()=>current.state.font);await p.click('#next');await p.waitForFunction(f=>current.state.font!==f,last);
- assert.equal(await p.evaluate(()=>'jacket' in current.state),false);
+ assert.equal(await p.evaluate(()=>'jacket' in current.state||'jacketBack' in current.state),false);
  // A shared link restores the choice without connecting.
  const viewer=await browser.newPage();let calls=0;await viewer.route('http://127.0.0.1:8765/**',r=>{calls++;return r.abort()});
  await viewer.route(prefix+'**',route=>{const file=path.join(docs,decodeURIComponent(new URL(route.request().url()).pathname.slice('/typography-lab/'.length)));return fs.existsSync(file)&&fs.statSync(file).isFile()?route.fulfill({path:file}):route.fulfill({status:404,body:''})});
  await viewer.goto(url);await viewer.waitForFunction(()=>typeof current!=='undefined'&&current!==null);
- assert.equal(await viewer.locator('#musicJacketInk').isChecked(),true);assert.equal(calls,0);assert.equal(await viewer.evaluate(()=>'jacket' in current.state),false);
+ assert.equal(await viewer.locator('#musicJacketInk').isChecked(),true);assert.equal(calls,0);assert.deepEqual(await viewer.evaluate(()=>['jacket' in current.state||'jacketBack' in current.state,current.state.background,!!current.state.bgTone]),[false,'album-field',true]);
  assert.deepEqual(outside,[]);assert.deepEqual(errors,[]);
- console.log('Theater jacket: opt-in, legible picture in the type on three grounds and formats, clean background, Phototone, PNG/GIF, album change and private links passed');
+ console.log('Theater jacket: opt-in, legible picture in the type on three grounds and formats, clean background, the jacket as background, Phototone, PNG/GIF, album change and private links passed');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

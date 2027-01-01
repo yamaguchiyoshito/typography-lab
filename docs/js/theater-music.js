@@ -13,8 +13,11 @@
  let selected=false,session=0,timer=0,controller=null,artController=null,trackKey=null,updateVersion=0;
  let transportState='unknown',transportCompatible=false,commandBusy=false,commandController=null;
  let preset='track',textSource='track',paletteStyle='dominant',envelope='cinematic';
- let albumBgMode=albumBackgroundIds.has(initial.get('albumBgMode'))||initial.get('albumBgMode')==='random'?initial.get('albumBgMode'):'off';
- let latest=null,profile=null,artKey=null,artAttempt=null,artUrl=null,visualBase=null,dirty=true,lastTime=-1,artRevision=0,jacketId=0;
+ // 'image' is the jacket itself. Its state is a tonal field plus the number of
+ // the picture, so that a link without the picture still has the field.
+ const albumBgPool=['image',...albumBackgroundIds];
+ let albumBgMode=[...albumBgPool,'random'].includes(initial.get('albumBgMode'))?initial.get('albumBgMode'):'off';
+ let latest=null,profile=null,artKey=null,artAttempt=null,artUrl=null,visualBase=null,dirty=true,lastTime=-1,artRevision=0,jacketId=0,jacketThumb=null;
  const wantsPalette=()=>selected&&['album','fusion'].includes(preset);
  const wantsAlbumBg=()=>selected&&albumBgMode!=='off';
  const wantsArt=()=>wantsPalette()||wantsAlbumBg();
@@ -29,6 +32,11 @@
  const albumIdentity=d=>d.album?JSON.stringify([d.album,d.artist]):trackIdentity(d);
  const validTime=d=>typeof d?.position==='number'&&typeof d?.duration==='number'&&Number.isFinite(d.position)&&Number.isFinite(d.duration)&&d.duration>0&&d.position>=0;
  const fmt=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
+ function albumBgText(){
+   if(!wantsAlbumBg())return 'ジャケットの画像、または色の面積比・明暗・質感から生成';
+   if(!profile)return 'ジャケットの取得を待っています';
+   return albumBgMode==='image'?'ジャケットの画像をそのまま表示。字の周りだけ明るさを調整':albumToneDecode(profile.albumTone).entries.length+'色 · 面積比・明暗・色の広がりを反映';
+ }
  function setArtStatus(text){byId('musicArtStatus').textContent=text}
  let previewTone;
  function updateAlbumPreviews(){
@@ -37,7 +45,8 @@
    const palette=profile?TheaterMusicVisuals.backgroundPalette(profile):{ink:'#fff8df',bg:'#374057'};
    for(const card of document.querySelectorAll('.album-cards [data-album-bg]')){
      const canvas=card.querySelector('canvas');if(!canvas)continue;
-     paintAlbumBackground(card.dataset.albumBg,{c:canvas.getContext('2d'),W:canvas.width,H:canvas.height,a:1,s:1,seed:321,fg:palette.ink,bg:palette.bg},token);
+     if(card.dataset.albumBg==='image'&&jacketThumb){canvas.getContext('2d').drawImage(jacketThumb,0,0);continue}
+     paintAlbumBackground(card.dataset.albumBg==='image'?'album-field':card.dataset.albumBg,{c:canvas.getContext('2d'),W:canvas.width,H:canvas.height,a:1,s:1,seed:321,fg:palette.ink,bg:palette.bg},token);
    }
  }
  function updateSwatches(){
@@ -89,24 +98,26 @@
    artOptions.hidden=!wantsArt();byId('musicArtSummary').hidden=!wantsArt();byId('musicDisconnected').hidden=selected;timeOptions.hidden=!wantsTime();
    for(const b of document.querySelectorAll('[data-album-bg]'))b.setAttribute('aria-pressed',String(b.dataset.albumBg===albumBgMode));
    document.querySelector('.music-palette-choice').hidden=!wantsPalette();byId('musicComposition').closest('label').hidden=!wantsPalette();
-   byId('albumRandomName').hidden=albumBgMode!=='random';byId('albumBgStatus').textContent=wantsAlbumBg()?(profile?albumToneDecode(profile.albumTone).entries.length+'色 · 面積比・明暗・色の広がりを反映':'ジャケットの取得を待っています'):'色の面積比・位置の偏り・明暗・質感から生成';
+   byId('albumRandomName').hidden=albumBgMode!=='random';byId('albumBgStatus').textContent=albumBgText();
    musicArtworkActive=wantsArt();
    musicTimeDriven=wantsTime();
    musicTimeTransform=s=>wantsTime()&&validTime(latest)?TheaterMusicVisuals.timeState(s,latest.position,latest.duration,envelope,settings.motion):s;
    musicArtworkPrepare=(s,renew=false)=>{
      if(!wantsAlbumBg()||albumBgMode!=='random'){const {_albumBg,...rest}=s;return rest}
-     if(!renew&&albumBackgroundIds.has(s._albumBg))return s;
-     const old=s._albumBg||current?.state.background,ids=[...albumBackgroundIds].filter(id=>id!==old);
+     if(!renew&&albumBgPool.includes(s._albumBg))return s;
+     const old=s._albumBg||current?.state.background,ids=albumBgPool.filter(id=>id!==old);
      return {...s,_albumBg:ids[Math.floor(Math.random()*ids.length)]};
    };
    musicArtworkTransform=s=>{
-     const {_albumBg,jacket,...raw}=s;s=raw;
+     const {_albumBg,jacket,jacketBack,...raw}=s;s=raw;
      if(!wantsArt()||!profile)return s;
      let result={...s,...(wantsPalette()?TheaterMusicVisuals.palette(profile,paletteStyle):{})};
      if(wantsAlbumBg()){
        const palette=TheaterMusicVisuals.backgroundPalette(profile,result.ink);
        result.bg=palette.bg;result.ink=palette.ink;
-       result.background=albumBgMode==='random'?(albumBackgroundIds.has(_albumBg)?_albumBg:[...albumBackgroundIds][(Number(s.seed)||0)%albumBackgroundIds.size]):albumBgMode;result.bgTone=profile.albumTone;result.bgStrength=100;result.bgScale=105;result.bgMotion=0;delete result.bgSignal;
+       const chosen=albumBgMode!=='random'?albumBgMode:albumBgPool.includes(_albumBg)?_albumBg:albumBgPool[(Number(s.seed)||0)%albumBgPool.length];
+       result.background=chosen==='image'?'album-field':chosen;if(chosen==='image')result.jacketBack=jacketId;
+       result.bgTone=profile.albumTone;result.bgStrength=100;result.bgScale=105;result.bgMotion=0;delete result.bgSignal;
      }
      result=ArtDirection.withSpots(result,ArtDirection.recolour(s,result.ink,result.bg).spots);
      if(byId('musicJacketInk').checked&&jacketId)result.jacket=jacketId;
@@ -123,8 +134,8 @@
    session++;clearTimeout(timer);controller?.abort();controller=null;commandController?.abort();commandController=null;commandBusy=false;transportState="unknown";transportCompatible=false;renderTransport();artController?.abort();artController=null;cancelUpdate();
  }
  function clearArtwork(){
-   artController?.abort();artController=null;artRevision++;profile=null;artAttempt=null;
-   if(artUrl)URL.revokeObjectURL(artUrl);artUrl=null;preview.hidden=true;preview.removeAttribute('src');if(wantsAlbumBg())byId('albumBgStatus').textContent='ジャケットの取得を待っています';
+   artController?.abort();artController=null;artRevision++;profile=null;jacketThumb=null;artAttempt=null;
+   if(artUrl)URL.revokeObjectURL(artUrl);artUrl=null;preview.hidden=true;preview.removeAttribute('src');byId('albumBgStatus').textContent=albumBgText();
    byId('musicArtFile').value='';updateSwatches();
  }
  async function acceptArtwork(blob,key,token,revision){
@@ -132,8 +143,10 @@
    const [result,bitmap]=await Promise.all([TheaterMusicVisuals.imageProfile(blob),TheaterMusicVisuals.printBitmap(blob)]);
    if(!selected||token!==session||key!==artKey||revision!==artRevision||!wantsArt()){bitmap.close();return}
    jacketBitmap?.bitmap.close();jacketBitmap={id:++jacketId,bitmap};
+   jacketThumb=document.createElement('canvas');jacketThumb.width=120;jacketThumb.height=75;
+   {const scale=Math.max(120/bitmap.width,75/bitmap.height),w=bitmap.width*scale,h=bitmap.height*scale;jacketThumb.getContext('2d').drawImage(bitmap,(120-w)/2,(75-h)/2,w,h)}
    if(artUrl)URL.revokeObjectURL(artUrl);artUrl=URL.createObjectURL(blob);preview.src=artUrl;preview.hidden=false;
-   profile=result;dirty=true;if(wantsAlbumBg())byId('albumBgStatus').textContent=albumToneDecode(result.albumTone).entries.length+'色 · 面積比・明暗・色の広がりを反映';setArtStatus('ジャケット解析済み');updateSwatches();discardPrefetch();
+   profile=result;dirty=true;byId('albumBgStatus').textContent=albumBgText();setArtStatus('ジャケット解析済み');updateSwatches();discardPrefetch();
  }
  async function fetchArtwork(data,token){
    if(!wantsArt()||!data||!selected||token!==session)return;
