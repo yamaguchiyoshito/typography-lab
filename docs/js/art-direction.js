@@ -21,6 +21,13 @@ const ArtDirection=(()=>{
  const profiles=[...activeProfiles,...retiredArtDirections.map(({look,...p})=>({...p,fonts:artLooks[look].fonts}))];
  const byId=new Map(profiles.map(p=>[p.id,p]));
  const validMode=v=>v==='random'||byId.has(v)?v:'free';
+ const lookOfTech=new Map(artDirections.flatMap(d=>d.compositions.map(id=>[artCompositions.get(id).tech,d.look])).filter(([tech])=>artPageTechs.has(tech)));
+ const spotsOf=s=>validArtSpots(s.spots)||artLookSpots(lookOfTech.get(s.tech),s.ink,s.bg);
+ const withSpots=({spots,...s},value)=>value?{...s,spots:value}:s;
+ // Two ways to change ink and ground: recolour keeps the accents in use,
+ // copyColours takes over every colour of another state.
+ const recolour=(s,ink,bg)=>withSpots({...s,ink,bg},holdArtSpots(lookOfTech.get(s.tech),[s.ink,s.bg,s.spots],ink,bg));
+ const copyColours=(s,from)=>withSpots({...s,ink:from.ink,bg:from.bg},from.spots);
  const {allAxes,contrast,fontChoices}=ArtSelection;
  const generate=(state,reg,mode,options)=>ArtSelection.generate({activeProfiles,byId},state,reg,validMode(mode),options);
  // A compact common selector. The live artwork itself is the authoritative preview.
@@ -36,5 +43,5 @@ const ArtDirection=(()=>{
    root.querySelector('[data-art-generate]').onclick=()=>onGenerate(mode);
    sync();return {sync};
  }
- return {profiles,activeProfiles,groups,byId,validMode,generate,mount,allAxes,contrast,fontChoices};
+ return {profiles,activeProfiles,groups,byId,validMode,generate,mount,allAxes,contrast,fontChoices,accepts:artAccepts,spotsOf,withSpots,recolour,copyColours};
 })();

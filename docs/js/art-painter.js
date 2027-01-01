@@ -51,6 +51,8 @@ function artFit(d,text,x,y,w,h,o={}){
  }
  c.restore();return box;
 }
+// Set while the accents no longer follow from ink and ground. See art-looks.js.
+let artSpots='';
 function artPainterData(direction,index,a,b){
  const h=typeof typographyMode==='undefined'?H:fullH;
  const d={ctx,w:W,h,u:Math.min(W,h),title:word().trim(),sub:typeof typographyMode==='undefined'?'':subtitleText(),
@@ -58,9 +60,7 @@ function artPainterData(direction,index,a,b){
   a,b,t,seed,index,format:typeof currentFormat==='undefined'?'screen':currentFormat.id,
   split:text=>artWrap(text,2),wrap:artWrap,chars:text=>swissBreakData(text).chars.slice()};
  if(direction==='phototone'&&typeof labPhoto!=='undefined')d.photo=labPhoto;
- const colors=artStudyColors[direction];
- const pair=colors.find(p=>p[0]===d.ink&&p[1]===d.bg)||colors[0];
- d.accent=pair[2];d.accent2=pair[3];
+ [d.accent,d.accent2]=(artSpots||artLookSpots(direction,d.ink,d.bg)).split(',');
  d.fit=(...args)=>artFit(d,...args);
  return d;
 }

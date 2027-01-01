@@ -355,7 +355,23 @@ const artLooks={
   weights:["700"],size:[96,106]
  }
 };
-// Painters resolve secondary colours from the selected ink and ground, so the
-// shared URL and exports need no extra state. Swiss and Pop Art keep their own.
+// Four-colour looks. Swiss and Pop Art derive their accents from ink and ground.
 const artStudyColors=Object.fromEntries(Object.entries(artLooks)
  .filter(([,look])=>look.colors[0].length===4).map(([id,look])=>[id,look.colors]));
+// The two spot colours travel as one value, "#accent,#accent2". An artwork stores
+// it only once its ink and ground no longer belong to the look; otherwise the
+// matching set supplies them and old shared URLs stay as they are.
+const validArtSpots=value=>/^#[0-9a-f]{6},#[0-9a-f]{6}$/i.test(value??'')?value.toLowerCase():'';
+function artLookSpots(look,ink,bg){
+ const colors=artStudyColors[look];
+ if(!colors)return '';
+ return (colors.find(c=>c[0]===ink.toLowerCase()&&c[1]===bg.toLowerCase())||colors[0]).slice(2).join(',');
+}
+// Changing ink or ground by hand keeps the accents in use. Choosing one of the
+// look's own sets brings all four of its colours.
+function holdArtSpots(look,[ink,bg,spots],nextInk,nextBg){
+ const colors=artStudyColors[look];
+ if(!colors||colors.some(c=>c[0]===nextInk.toLowerCase()&&c[1]===nextBg.toLowerCase()))return '';
+ const held=validArtSpots(spots)||artLookSpots(look,ink,bg);
+ return held===artLookSpots(look,nextInk,nextBg)?'':held;
+}
