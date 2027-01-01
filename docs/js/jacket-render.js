@@ -109,7 +109,7 @@ function paintJacketPage(page,plan,image,caption,family,accent,pw,ph){
  page.fillStyle=plan.slip?bgTint(bgRGB(bg()),bgRGB(ink()),.13):bg();page.fillRect(0,0,pw,ph);
  // On a dark ground the record is a shade of it, on a light one it is ink.
  const dark=jacketLight(bg())<.18;
- drawJacketPictures(page,plan,image,{ink:dark?bgTint(bgRGB(bg()),bgRGB(ink()),.17):ink(),bg:dark?ink():bg(),accent});
+ drawJacketPictures(page,plan,image,{ink:dark?bgTint(bgRGB(bg()),bgRGB(ink()),.17):ink(),bg:dark?ink():bg(),accent:accent[0],tones:[...accent,ink()],line:ink()});
  if(plan.types){
   const unrest=jacketUnrest(page.canvas),type=jacketLight(ink());
   // Neither busy nor of the same lightness as the letters.
@@ -145,7 +145,7 @@ function paintJacketPage(page,plan,image,caption,family,accent,pw,ph){
 function beginJacketPage(state){
  const chosen=jacketLayoutParse(state.jacketLayout);
  if(!chosen||!albumBackgroundIds.has(currentBackground.id))return null;
- const pw=canvas.width,ph=canvas.height,page=jacketPageSheet,caption=subtitleText(),family=$('font').value,accent=validArtSpots(state.spots)?.split(',')[0]||ink();
+ const pw=canvas.width,ph=canvas.height,page=jacketPageSheet,caption=subtitleText(),family=$('font').value,accent=(validArtSpots(state.spots)||ink()).split(',');
  const image=jacketImages.get(state.jacketBack)||(albumToneDecode(state.bgTone)?jacketToneField(state,chosen.ratio):null);if(!image)return null;
  const key=JSON.stringify([state.jacketLayout,state.jacketBack,state.bgTone,caption,family,document.fonts.check('500 20px '+family,caption||' '),pw,ph,ink(),bg(),accent]);
  // While a work moves, only its type is drawn anew.

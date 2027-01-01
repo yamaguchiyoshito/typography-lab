@@ -1,5 +1,5 @@
 'use strict';
-// User-provided lyric data only. The parser and presentation never access a lyrics service.
+// The parser and presentation never access a lyrics service.
 const TheaterLyrics=(()=>{
  const modes=[
  ['focus','Lyric Focus','現在の一行を主役に'],['timeline','Lyric Timeline','前後の歌詞を時間軸に'],['composition','Lyric Composition','単語を空間的に配置'],['echo','Lyric Echo','過去の行の残響'],['keyword','Keyword Focus','代表語を巨大化'],['texture','Lyric Texture','文字の反復による背景'],['fragment','Lyric Fragment','部分的な出現'],['accumulation','Lyric Accumulation','過去の歌詞の堆積'],['dissolve','Lyric Dissolve','前の行の粒子状の消失'],['contrast','Lyric Contrast','語と残りの文の対比'],['typography','Lyric Typography','文字技法による変奏'],['resonance','Lyric Resonance','音響特徴量への反応'],['silence','Lyric Silence','無歌詞区間の余白'],['memory','Lyric Spatial Memory','過去の行を空間に保持'],['random','Lyric Random','作品ごとに異なる歌詞演出']];
