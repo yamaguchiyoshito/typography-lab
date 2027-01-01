@@ -5,7 +5,7 @@ set -eu
 app=$1 out=$2 id=io.github.yamaguchiyoshito.theater bad=0
 device() { xcrun simctl list devices available | grep -E "$1" | head -1 | grep -oE '[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}'; }
 # A simulator which has only just started may refuse the first time.
-start() { for again in 1 2 3; do xcrun simctl launch "$@" && return; sleep 8; done; return 1; }
+start() { for again in 1 2 3; do xcrun simctl launch "$@" && return; sleep 8; stopped; done; return 1; }
 # Why the app stopped: the reason and the first calls of the newest report.
 stopped() {
  for file in $(ls -t "$HOME"/Library/Logs/DiagnosticReports/Theater-*.ips 2>/dev/null | head -1); do
