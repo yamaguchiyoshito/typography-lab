@@ -1,8 +1,10 @@
+import contextlib
 import importlib.util
+import io
 import json
 import threading
 import unittest
-from http.client import HTTPConnection
+from http.client import HTTPConnection, RemoteDisconnected
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location("bridge", Path(__file__).resolve().parents[1] / "docs/tools/music-bridge.py")
@@ -12,7 +14,7 @@ spec.loader.exec_module(bridge)
 
 class TestBridge(unittest.TestCase):
     def setUp(self):
-        self.server = bridge.ThreadingHTTPServer((bridge.HOST, 0), bridge.Handler)
+        self.server = bridge.Server((bridge.HOST, 0), bridge.Handler)
         self.old_port = bridge.PORT
         bridge.PORT = self.server.server_port
         self.calls = 0
@@ -134,6 +136,33 @@ class TestBridge(unittest.TestCase):
             self.assertEqual(len(ran), 2)
         finally:
             bridge.subprocess.run = original
+
+    def test_page_gone_before_the_answer(self):
+        # A reload closes the connection; the bridge says nothing and goes on.
+        original = bridge.Handler.respond_json
+        def answer(error):
+            def fail(handler, *_):
+                raise error
+            done = threading.Event()
+            finish = self.server.shutdown_request
+            def finished(request):
+                finish(request)
+                done.set()
+            self.server.shutdown_request = finished
+            bridge.Handler.respond_json = fail
+            try:
+                with contextlib.redirect_stderr(io.StringIO()) as said:
+                    with self.assertRaises((RemoteDisconnected, ConnectionError)):
+                        self.request()
+                    self.assertTrue(done.wait(2))
+                return said.getvalue()
+            finally:
+                bridge.Handler.respond_json = original
+                del self.server.shutdown_request
+        self.assertEqual(answer(BrokenPipeError(32, "Broken pipe")), "")
+        self.assertEqual(answer(ConnectionResetError(54, "Reset")), "")
+        self.assertIn("RuntimeError", answer(RuntimeError("a real fault")))
+        self.assertEqual(self.request()[0], 200)
 
     def test_preflight(self):
         code, headers, _ = self.request("OPTIONS", extra={"Access-Control-Request-Method": "GET", "Access-Control-Request-Private-Network": "true"})

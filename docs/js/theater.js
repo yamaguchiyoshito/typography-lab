@@ -238,7 +238,7 @@ function frame(now){
  }
  requestAnimationFrame(frame);
 }
-function init(){if(current)return;base.tech=clamp(base.tech,1,registry.effects.length);const snapshot=base.artDirection&&(artMode==='random'||base.artDirection===artMode),initialState=artMode!=='free'&&!snapshot?directionGenerate(base,ArtDirection.allAxes,false):{...base};requestRender(initialState).then(bitmap=>{const e={state:initialState,rawState:{...initialState},bitmap};anchor={...initialState};history=[e];cursor=0;display(e,false);notify('Space 作品送りの開始・停止 · ← → 手動送り',2200);reveal()}).catch(()=>notify('初期描画に失敗しました',5000))}
+function init(){if(current)return;base.tech=clamp(base.tech,1,registry.effects.length);const snapshot=base.artDirection&&(artMode==='random'||base.artDirection===artMode),initialState=artMode!=='free'&&!snapshot?directionGenerate(base,ArtDirection.allAxes,false):{...base};requestRender(initialState).then(bitmap=>{const e={state:initialState,rawState:{...initialState},bitmap};anchor={...initialState};history=[e];cursor=0;display(e,false);ShareCode.broken?notify('リンクが途中で切れているため、作品を復元できませんでした',6000):notify('Space 作品送りの開始・停止 · ← → 手動送り',2200);reveal()}).catch(()=>notify('初期描画に失敗しました',5000))}
 const modesUi=[
  ['random','完全ランダム','複数の要素を一度に変える'],['variation','連続変奏','近い表現を少しずつ変える'],
  ['single','一要素ずつ','変化の違いを見比べる'],['theme','主題と変奏','基準の作品に時々戻る'],
@@ -285,7 +285,7 @@ for(const kind of ['general','music'])for(const button of document.querySelector
  for(const section of document.querySelectorAll('[data-'+kind+'-section]'))section.hidden=section.dataset[kind+'Section']!==value;
  button.closest('.panel').querySelector('.panel-content').scrollTop=0;
 };$('library').onclick=()=>{const open=$('favoritesPanel').hidden;closePanels();$('favoritesPanel').hidden=!open;listFavorites();reveal()};$('closeFavorites').onclick=closePanels;
-$('share').onclick=async()=>{if(!current)return;const url=theaterUrl(current.state);syncTheaterUrl();try{await navigator.clipboard.writeText(url);notify('作品と再生設定のURLをコピーしました')}catch{const t=document.createElement('textarea');t.value=url;t.style.position='fixed';t.style.opacity=0;stage.append(t);t.select();if(document.execCommand('copy'))notify('作品と再生設定のURLをコピーしました');else prompt('Theater共有URL',url);t.remove()}};
+$('share').onclick=async()=>{if(!current)return;const url=ShareCode.shorten(theaterUrl(current.state));syncTheaterUrl();try{await navigator.clipboard.writeText(url);notify('作品と再生設定のURLをコピーしました')}catch{const t=document.createElement('textarea');t.value=url;t.style.position='fixed';t.style.opacity=0;stage.append(t);t.select();if(document.execCommand('copy'))notify('作品と再生設定のURLをコピーしました');else prompt('Theater共有URL',url);t.remove()}};
 function download(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
 function imageCanvas(bitmap,w=bitmap.width,h=bitmap.height){const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(bitmap,0,0,w,h);return c}
 $('png').onclick=async()=>{if(!current||exporting)return;const state={...current.state};setPlaying(false);exporting=true;try{const bitmap=await requestRender({...state,bgTime:current.flow},1800,true);const c=imageCanvas(bitmap);bitmap.close();c.toBlob(b=>b&&download(b,'Theater-'+state.tech+'-'+state.format+'.png'),'image/png');notify('PNGを保存しました')}catch{notify('PNGの生成に失敗しました')}finally{exporting=false;prefetch()}};
