@@ -9,6 +9,8 @@ const {paintTempo,paintCaptions,paintGesture,paintSyntax}=(()=>{
   const {ctx:c,w,h,u,title,sub,ink,bg,accent,index,a,b,t}=d;
   const letters=d.chars(sub.trim()||title).filter(ch=>ch.trim());
   const time=t*(.45+b*2.75),step=Math.floor(time),beat=time-step;
+  // With a song the time told is that of the song; the letters keep their own pace.
+  const told=stamp(artClock?Math.min(artClock,t):time);
   const active=letters[step%letters.length],next=letters[(step+1)%letters.length];
   const k=.17+.2*a, side=index===0,foot=index===1;
   const left=w*.052,top=h*.053,ww=side?w*(.89-k):w*.896;
@@ -26,14 +28,14 @@ const {paintTempo,paintCaptions,paintGesture,paintSyntax}=(()=>{
   if(side){
    const col=w*k,x=w-col;
    rect(c,accent,x,0,col,h);
-   d.fit(stamp(time),x+col*.09,h*.055,col*.82,h*.093,{font:mono,color:bg});
+   d.fit(told,x+col*.09,h*.055,col*.82,h*.093,{font:mono,color:bg});
    d.fit(active,x+col*.08,h*.205,col*.84,h*.48,{font:'sans-serif',color:bg,weight:700});
    rect(c,bg,x+col*.08,h*.743,col*.84,u*.004);
    rect(c,bg,x+col*.08,h*.743,col*.84*beat,u*.011);
    d.fit(next,x+col*.08,h*.79,col*.84,h*.14,{align:'right',font:'sans-serif',color:bg});
   }else if(foot){
    const y=h*(1-k);
-   box(0,y,w*.28,h*k,stamp(time),mono);
+   box(0,y,w*.28,h*k,told,mono);
    const n=Math.min(10,letters.length),dx=w*.64/n;
    for(let i=0;i<n;i++){
     const x=w*.31+i*dx,on=i===step%n;
@@ -45,7 +47,7 @@ const {paintTempo,paintCaptions,paintGesture,paintSyntax}=(()=>{
    const width=w*(k+.04),rise=.015*h*Math.sin(beat*Math.PI);
    const pos=(step%4)/3;
    box(left+(.896*w-width)*pos,h*.036+rise,width,.18*h,active);
-   box(left+(.896*w-width)*(1-pos),h*.79-rise,width,.17*h,stamp(time),mono);
+   box(left+(.896*w-width)*(1-pos),h*.79-rise,width,.17*h,told,mono);
   }
  }
  function paintCaptions(d){

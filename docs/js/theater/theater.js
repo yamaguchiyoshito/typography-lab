@@ -147,6 +147,7 @@ if (artMode !== 'free' && ArtDirection.byId.has(initial.get('artDirection')))
  base.artDirection = initial.get('artDirection');
 if (jacketClocks.includes(base.tech) && Number(initial.get('clock')) > 0)
  base.clock = Math.min(86400, Math.round(Number(initial.get('clock'))));
+if (jacketFine.has(base.tech) && initial.get('fine') === '1') base.fine = 1;
 if (albumToneDecode(initial.get('bgTone')) && albumBackgroundIds.has(base.background)) {
  base.bgTone = initial.get('bgTone');
  if (jacketLayoutParse(initial.get('jacketLayout'))) base.jacketLayout = initial.get('jacketLayout');
@@ -486,6 +487,7 @@ function randomize(s, axis, soft = false, curated = false) {
    delete s.spots;
    delete s.lead;
    delete s.clock;
+   delete s.fine;
    break;
   }
   case 'font':
@@ -651,6 +653,7 @@ function labUrl(s) {
  s = withoutJacket(lyricsPublicState(s));
  delete s.jacketLayout;
  delete s.clock;
+ delete s.fine;
  const url = new URL('./lab.html', location.href);
  url.searchParams.set('tech', s.tech);
  const p = new URLSearchParams();
@@ -849,7 +852,8 @@ function compatible(a, b) {
   'lead',
   'jacket',
   'jacketBack',
-  'jacketLayout'
+  'jacketLayout',
+  'fine'
  ].every(k => a[k] === b[k]);
 }
 async function morphBetween(a, b) {
@@ -1139,7 +1143,9 @@ const motionPause = () =>
  current.state.clock
   ? 500
   : !(current.still >= 12)
-    ? 150
+    ? current.state.fine && jacketCoarse.has(current.state.tech)
+      ? 400 // letters read on a finer grid take longer to draw
+      : 150
     : current.still >= 30 && !liveMotion()
       ? 4000
       : 1000;
@@ -1769,5 +1775,5 @@ $('notice').classList.add('visible');
 setTimeout(() => {
  if (!ready) notify('描画エンジンを準備できませんでした。ページを再読み込みしてください。', 10000);
 }, 15000);
-renderer.src = './lab.html?thumbnail=1&theater=1&v=010ee2af';
+renderer.src = './lab.html?thumbnail=1&theater=1&v=f9120430';
 wake();

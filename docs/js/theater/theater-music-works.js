@@ -73,7 +73,7 @@ function theaterMusicWorks(now) {
   const glitch = Math.random() < often.glitch;
   if (!glitch && !jacketOverLayouts.has(id) && now.timed() && Math.random() < often.clock) {
    const {lead, artDirection, ...rest} = s;
-   return {...rest, tech: fresh('clock', jacketClocks, 1), layout: 'original', typography: 'original'};
+   return {...rest, tech: fresh('clock', jacketClocks.filter(t => jacketSuits(id, t) && !jacketParts(s.text, t)), 1), layout: 'original', typography: 'original'};
   }
   // Half of the works come from the rest of the Lab, in a setting of their own.
   // On a picture few of them hold, and those few must not come round too often.
@@ -157,6 +157,10 @@ function theaterMusicWorks(now) {
   if (renew && artMode !== 'free') s = directed(s);
   // A work from before the jacket came may not be one for its side.
   if (renew || (!kept && artMode === 'free' && !jacketReads(s.text, s.tech))) s = composed(s, id);
+  if (renew && jacketOpens.has(s.tech) && settings.axes.has('params')) {
+   const signs = jacketOpened(s.text);
+   if (signs.length) s = {...s, a: draw(signs)};
+  }
   // Art Direction has already chosen the type. Where it can carry a picture,
   // it often does, or those two plans would hardly ever be seen.
   if (!fixed && artMode !== 'free' && !alone && jacketOverTechs.has(s.tech) && Math.random() < often.over)
@@ -168,6 +172,7 @@ function theaterMusicWorks(now) {
      id =>
       id !== last &&
       !jacketOverLayouts.has(id) &&
+      jacketSuits(id, s.tech) &&
       jacketFits(id, now.side, now.ratio)
     )
    );

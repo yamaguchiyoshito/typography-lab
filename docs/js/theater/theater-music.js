@@ -402,7 +402,7 @@
     : s;
   musicArtworkPrepare = works.prepare;
   musicArtworkTransform = s => {
-   const {_albumBg, jacket, jacketBack, jacketLayout, clock, ...raw} = s;
+   const {_albumBg, jacket, jacketBack, jacketLayout, clock, fine, ...raw} = s;
    s = raw;
    if (!wantsArt() || !profile) return s;
    let spots;
@@ -441,6 +441,7 @@
          ? jacketSide + 'x' + Math.round(jacketSide / jacketRatio)
          : Math.round(jacketSide * jacketRatio) + 'x' + jacketSide) +
       (paper ? '~' + paper : '');
+     if (jacketFine.has(s.tech)) result.fine = 1;
     }
     result.bgTone = palette.tone || profile.albumTone;
     result.bgStrength = 100;
