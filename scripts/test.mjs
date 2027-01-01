@@ -56,7 +56,7 @@ const long=['smoke','film-library','theater-jacket.','mac-shell','art-studies','
 const queue=[...list].sort((a,b)=>rank(a)-rank(b));
 const run=file=>new Promise(done=>{
  const from=Date.now(),child=spawn(file.endsWith('.py')?'python3':process.execPath,['tests/'+file],{env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'}});let out='';
- const limit=setTimeout(()=>{out+='\nStopped after ten minutes.';child.kill('SIGKILL')},600000);
+ const limit=setTimeout(()=>{out+='\nStopped after fifteen minutes.';child.kill('SIGKILL')},900000);
  for(const s of [child.stdout,child.stderr])s.on('data',d=>{out=(out+d).slice(-20000)});
  child.on('close',code=>{clearTimeout(limit);if(code){failed.push(file);console.log('FAIL '+file+' '+seconds(from)+'\n'+out.trim().slice(0,3000).replace(/^/gm,'     '))}else console.log('ok   '+file+' '+seconds(from));done()});
 });

@@ -21,7 +21,8 @@ const TheaterShelf=(()=>{
  const thumbs=new Map(),thumb=work=>{if(work.picture&&!thumbs.has(work.id))thumbs.set(work.id,URL.createObjectURL(work.picture));return thumbs.get(work.id)};
  const forget=id=>{if(thumbs.has(id))URL.revokeObjectURL(thumbs.get(id));thumbs.delete(id)};
  const element=(name,options={},...children)=>{const e=Object.assign(document.createElement(name),options);e.append(...children);return e};
- const figure=src=>src?element('img',{src,alt:'',loading:'lazy',referrerPolicy:'no-referrer'}):element('i');
+ // The address comes last: a browser may ask for the picture as soon as it has one.
+ const figure=src=>src?element('img',{referrerPolicy:'no-referrer',loading:'lazy',alt:'',src}):element('i');
  function mark(){[...byId('shelfList').children].forEach((row,i)=>row.firstChild.setAttribute('aria-pressed',String(i===at)))}
  function list(){
    byId('shelfList').replaceChildren(...works.map((work,i)=>element('div',{className:'shelf-row'},
