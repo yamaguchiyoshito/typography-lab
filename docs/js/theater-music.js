@@ -13,10 +13,11 @@
  let selected=false,session=0,timer=0,controller=null,artController=null,trackKey=null,updateVersion=0;
  let transportState='unknown',transportCompatible=false,commandBusy=false,commandController=null;
  let preset='track',textSource='track',paletteStyle='dominant',envelope='cinematic';
- // 'image' is the jacket itself. Its state is a tonal field plus the number of
- // the picture, so that a link without the picture still has the field.
- const albumBgPool=['image',...albumBackgroundIds];
- let albumBgMode=[...albumBgPool,'random'].includes(initial.get('albumBgMode'))?initial.get('albumBgMode'):'off';
+ // 'image' places the jacket itself, by any plan or by one of them. The state is
+ // a tonal field, the plan and the number of the picture, so that a link without
+ // the picture keeps the composition and the field.
+ const placements=['image',...jacketLayoutIds.map(id=>'image-'+id)],placed=mode=>placements.includes(mode);
+ let albumBgMode=[...placements,...albumBackgroundIds,'random'].includes(initial.get('albumBgMode'))?initial.get('albumBgMode'):'off';
  let latest=null,profile=null,artKey=null,artAttempt=null,artUrl=null,visualBase=null,dirty=true,lastTime=-1,artRevision=0,jacketId=0,jacketThumb=null;
  const wantsPalette=()=>selected&&['album','fusion'].includes(preset);
  const wantsAlbumBg=()=>selected&&albumBgMode!=='off';
@@ -33,9 +34,11 @@
  const validTime=d=>typeof d?.position==='number'&&typeof d?.duration==='number'&&Number.isFinite(d.position)&&Number.isFinite(d.duration)&&d.duration>0&&d.position>=0;
  const fmt=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
  function albumBgText(){
-   if(!wantsAlbumBg())return 'ジャケットの画像、または色の面積比・明暗・質感から生成';
+   if(!wantsAlbumBg())return 'ジャケットを紙面に置く。または色だけから背景を描く';
    if(!profile)return 'ジャケットの取得を待っています';
-   return albumBgMode==='image'?'ジャケットの画像をそのまま表示。字の周りだけ明るさを調整':albumToneDecode(profile.albumTone).entries.length+'色 · 面積比・明暗・色の広がりを反映';
+   if(albumBgMode==='image')return '置き場・文字・紙の色を一組で選び、作品ごとに変える';
+   if(placed(albumBgMode))return jacketLayoutRows.find(r=>'image-'+r[0]===albumBgMode)[2];
+   return albumToneDecode(profile.albumTone).entries.length+'色 · 面積比・明暗・色の広がりを反映';
  }
  function setArtStatus(text){byId('musicArtStatus').textContent=text}
  let previewTone;
@@ -45,9 +48,25 @@
    const palette=profile?TheaterMusicVisuals.backgroundPalette(profile):{ink:'#fff8df',bg:'#374057'};
    for(const card of document.querySelectorAll('.album-cards [data-album-bg]')){
      const canvas=card.querySelector('canvas');if(!canvas)continue;
-     if(card.dataset.albumBg==='image'&&jacketThumb){canvas.getContext('2d').drawImage(jacketThumb,0,0);continue}
-     paintAlbumBackground(card.dataset.albumBg==='image'?'album-field':card.dataset.albumBg,{c:canvas.getContext('2d'),W:canvas.width,H:canvas.height,a:1,s:1,seed:321,fg:palette.ink,bg:palette.bg},token);
+     if(placed(card.dataset.albumBg)){paintPlacement(canvas,card.dataset.albumBg);continue}
+     paintAlbumBackground(card.dataset.albumBg,{c:canvas.getContext('2d'),W:canvas.width,H:canvas.height,a:1,s:1,seed:321,fg:palette.ink,bg:palette.bg},token);
    }
+ }
+ // The plan itself is the picture of the choice: jacket, slip, and bars of type.
+ const samples={full:[137],half:[3],plate:[3],stamp:[3],band:[111],cross:[3],detail:[3],strips:[3],zoom:[207],disc:[207],slip:[3]};
+ function paintPlacement(canvas,mode){
+   const c=canvas.getContext('2d'),{width:w,height:h}=canvas,colours=profile?TheaterMusicVisuals.pagePalette(profile,.1,mode==='image-full'):{ink:'#26302b',bg:'#efeee8'};
+   c.globalAlpha=1;c.fillStyle=colours.bg;c.fillRect(0,0,w,h);
+   const draw=(id,x,y,pw,ph)=>{
+     const plan=jacketPlan(id,samples[id][0],pw,ph);c.save();c.translate(x,y);c.beginPath();c.rect(0,0,pw,ph);c.clip();
+     drawJacketPictures(c,plan,jacketThumb,null,profile?colours.ink:'#8fa79a');
+     if(plan.slip){c.fillStyle=colours.bg;c.fillRect(plan.slip.x,plan.slip.y,plan.slip.w,plan.slip.h)}
+     const t=plan.type||plan.types[1],bar=Math.min(t.h*.2,t.w*.16,ph*.13);c.fillStyle=colours.ink;
+     for(const [i,part] of [.76,.5].entries())c.fillRect(t.x+t.w*.12,t.y+t.h/2+(i?bar*.35:-bar*1.35),t.w*part,bar);
+     c.restore();
+   };
+   if(mode!=='image'){draw(mode.slice(6),0,0,w,h);return}
+   ['half','plate','disc','band'].forEach((id,i)=>draw(id,(i%2)*(w/2+1),Math.floor(i/2)*(h/2+1),w/2-1,h/2-1));
  }
  function updateSwatches(){
    updateAlbumPreviews();
@@ -98,28 +117,51 @@
    artOptions.hidden=!wantsArt();byId('musicArtSummary').hidden=!wantsArt();byId('musicDisconnected').hidden=selected;timeOptions.hidden=!wantsTime();
    for(const b of document.querySelectorAll('[data-album-bg]'))b.setAttribute('aria-pressed',String(b.dataset.albumBg===albumBgMode));
    document.querySelector('.music-palette-choice').hidden=!wantsPalette();byId('musicComposition').closest('label').hidden=!wantsPalette();
-   byId('albumRandomName').hidden=albumBgMode!=='random';byId('albumBgStatus').textContent=albumBgText();
+   byId('albumRandomName').hidden=!['random','image'].includes(albumBgMode);byId('albumBgStatus').textContent=albumBgText();
    musicArtworkActive=wantsArt();
    musicTimeDriven=wantsTime();
    musicTimeTransform=s=>wantsTime()&&validTime(latest)?TheaterMusicVisuals.timeState(s,latest.position,latest.duration,envelope,settings.motion):s;
+   // Without an Art Direction any technique can come up, most of them made for an
+   // empty page. Beside a picture, a composition of one direction leads instead:
+   // the locked axes stay, the colours follow from the jacket.
+   const composed=(s,id)=>{
+     const axes=['tech','typography','layout','params'].filter(k=>settings.axes.has(k));
+     if(artMode!=='free'||!['random','curated'].includes(settings.mode)||!axes.includes('tech'))return s;
+     const made=ArtDirection.activeProfiles.filter(p=>p.compositions);let next=s;
+     for(let i=0;i<24;i++){const p=made[Math.floor(Math.random()*made.length)];next=ArtDirection.generate(s,registry,p.id,{axes});if(jacketSuits(id,next.tech))break}
+     delete next.artDirection;return next;
+   };
    musicArtworkPrepare=(s,renew=false)=>{
-     if(!wantsAlbumBg()||albumBgMode!=='random'){const {_albumBg,...rest}=s;return rest}
-     if(!renew&&albumBgPool.includes(s._albumBg))return s;
-     const old=s._albumBg||current?.state.background,ids=albumBgPool.filter(id=>id!==old);
-     return {...s,_albumBg:ids[Math.floor(Math.random()*ids.length)]};
+     if(!wantsAlbumBg()||albumBackgroundIds.has(albumBgMode)){const {_albumBg,...rest}=s;return rest}
+     const kept=jacketLayoutParse(s._albumBg),valid=kept?albumBgMode==='random'||albumBgMode==='image'||albumBgMode==='image-'+kept.id:albumBgMode==='random'&&albumBackgroundIds.has(s._albumBg);
+     if(!renew&&valid)return s;
+     const draw=list=>list[Math.floor(Math.random()*list.length)];
+     // The jacket itself comes up more often than its colours alone.
+     if(albumBgMode==='random'&&Math.random()<.3)return {...(renew?composed(s):s),_albumBg:draw([...albumBackgroundIds].filter(id=>id!==(s._albumBg||current?.state.background)))};
+     const last=jacketLayoutParse(s._albumBg||current?.state.jacketLayout)?.id,fixed=placed(albumBgMode)&&albumBgMode!=='image';
+     let id=fixed?albumBgMode.slice(6):draw(jacketLayoutIds.filter(id=>id!==last));
+     if(renew)s=composed(s,id);
+     // Art Direction has already chosen the type. Where it can carry a picture,
+     // it often does, or those two plans would hardly ever be seen.
+     if(!fixed&&artMode!=='free'&&jacketOverTechs.has(s.tech)&&Math.random()<.4)id=draw([...jacketOverLayouts].filter(id=>id!==last));
+     // A work whose type cannot lie on a picture gets a ground of its own.
+     if(!fixed&&!jacketSuits(id,s.tech))id=draw(jacketLayoutIds.filter(id=>id!==last&&!jacketOverLayouts.has(id)));
+     return {...s,_albumBg:id+'.'+Math.floor(Math.random()*1000)};
    };
    musicArtworkTransform=s=>{
-     const {_albumBg,jacket,jacketBack,...raw}=s;s=raw;
+     const {_albumBg,jacket,jacketBack,jacketLayout,...raw}=s;s=raw;
      if(!wantsArt()||!profile)return s;
+     let spots;
      let result={...s,...(wantsPalette()?TheaterMusicVisuals.palette(profile,paletteStyle):{})};
      if(wantsAlbumBg()){
-       const palette=TheaterMusicVisuals.backgroundPalette(profile,result.ink);
-       result.bg=palette.bg;result.ink=palette.ink;
-       const chosen=albumBgMode!=='random'?albumBgMode:albumBgPool.includes(_albumBg)?_albumBg:albumBgPool[(Number(s.seed)||0)%albumBgPool.length];
-       result.background=chosen==='image'?'album-field':chosen;if(chosen==='image')result.jacketBack=jacketId;
+       const ids=[...albumBackgroundIds],place=jacketLayoutParse(_albumBg);
+       const palette=place?TheaterMusicVisuals.pagePalette(profile,place.seed*.618034%1,jacketOverLayouts.has(place.id)):TheaterMusicVisuals.backgroundPalette(profile,result.ink);
+       result.bg=palette.bg;result.ink=palette.ink;spots=palette.spots;
+       result.background=place?'album-field':albumBackgroundIds.has(albumBgMode)?albumBgMode:albumBackgroundIds.has(_albumBg)?_albumBg:ids[(Number(s.seed)||0)%ids.length];
+       if(place){result.jacketBack=jacketId;result.jacketLayout=_albumBg}
        result.bgTone=profile.albumTone;result.bgStrength=100;result.bgScale=105;result.bgMotion=0;delete result.bgSignal;
      }
-     result=ArtDirection.withSpots(result,ArtDirection.recolour(s,result.ink,result.bg).spots);
+     result=ArtDirection.withSpots(result,spots||ArtDirection.recolour(s,result.ink,result.bg).spots);
      if(byId('musicJacketInk').checked&&jacketId)result.jacket=jacketId;
      if(wantsPalette()&&byId('musicComposition').checked&&(!s.artDirection||ArtDirection.accepts(s.tech,'layout',profile.layout))&&registry?.layouts.some(r=>r[0]===profile.layout))result.layout=profile.layout;
      return result;
@@ -143,8 +185,8 @@
    const [result,bitmap]=await Promise.all([TheaterMusicVisuals.imageProfile(blob),TheaterMusicVisuals.printBitmap(blob)]);
    if(!selected||token!==session||key!==artKey||revision!==artRevision||!wantsArt()){bitmap.close();return}
    jacketBitmap?.bitmap.close();jacketBitmap={id:++jacketId,bitmap};
-   jacketThumb=document.createElement('canvas');jacketThumb.width=120;jacketThumb.height=75;
-   {const scale=Math.max(120/bitmap.width,75/bitmap.height),w=bitmap.width*scale,h=bitmap.height*scale;jacketThumb.getContext('2d').drawImage(bitmap,(120-w)/2,(75-h)/2,w,h)}
+   jacketThumb=document.createElement('canvas');jacketThumb.width=240;jacketThumb.height=Math.max(1,Math.round(240*bitmap.height/bitmap.width));
+   {const c=jacketThumb.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(bitmap,0,0,jacketThumb.width,jacketThumb.height)}
    if(artUrl)URL.revokeObjectURL(artUrl);artUrl=URL.createObjectURL(blob);preview.src=artUrl;preview.hidden=false;
    profile=result;dirty=true;byId('albumBgStatus').textContent=albumBgText();setArtStatus('ジャケット解析済み');updateSwatches();discardPrefetch();
  }
@@ -211,13 +253,22 @@
    let rawState={...(current.rawState??current.state),text:title,subtitle:artist};
    if(wantsArt()&&!profile&&visualBase)rawState={...ArtDirection.copyColours(rawState,visualBase),layout:visualBase.layout};
    rawState=musicArtworkPrepare(rawState,newTrack);
-   const state=musicTransform(rawState);
+   let state=musicTransform(rawState);
    if(!newTrack&&!sourceChanged&&JSON.stringify(state)===JSON.stringify(current.state)){dirty=false;lastTime=positionTick;return}
    const version=++updateVersion;
    dirty=false;musicTextPending=true;clearTimeout(textTimer);discardPrefetch();
    try{
-     const bitmap=await requestRender(state,0,true);
-     if(!selected||session!==token||version!==updateVersion){bitmap.close();return}
+     let bitmap=await requestRender(state,0,true);
+     const stale=()=>!selected||session!==token||version!==updateVersion;
+     // The first sheet with a new placement is chosen with the same care.
+     if(state.jacketLayout&&state.jacketLayout!==current.state.jacketLayout)for(let i=0;i<12&&!stale();i++){
+       const suits=jacketSuits(jacketLayoutParse(state.jacketLayout)?.id,state.tech);
+       if(suits&&jacketPageHolds(bitmap.quality))break;
+       const nextRaw=musicArtworkPrepare({...generateRaw(rawState),text:title,subtitle:artist},true),next=musicTransform(nextRaw);
+       if(!jacketSuits(jacketLayoutParse(next.jacketLayout)?.id,next.tech))continue;
+       const drawn=await requestRender(next,0,true);bitmap.close();bitmap=drawn;rawState=nextRaw;state=next;
+     }
+     if(stale()){bitmap.close();return}
      byId('word').value=title;byId('subtitle').value=artist;
      const entry={state,rawState,bitmap};
      if(newTrack||sourceChanged){

@@ -3,9 +3,10 @@
 // The lettering is drawn in white on black, which makes the canvas a map of
 // ink coverage, and the picture is printed through it. The picture stays in
 // memory: states carry only the number of the picture, URLs not even that.
-// The same picture can also be the background, with or without this.
+// The same picture can also stand on the page, with or without this.
 const jacketImages=new Map(),jacketBoxes=new Map();
 let jacketPass=null,jacketPicture=null,jacketBack=null,jacketBackKey='';
+const jacketMaps=new WeakMap();
 const jacketSheets=Array.from({length:3},()=>document.createElement('canvas').getContext('2d'));
 const jacketProbe=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
 
@@ -15,19 +16,13 @@ function storeJacket(id,bitmap){
  for(const old of [...jacketImages.keys()].slice(0,-2)){jacketImages.get(old).close();jacketImages.delete(old)}
 }
 function beginJacket(state){
- const behind=jacketImages.get(state.jacketBack);
- // Audio and other backgrounds chosen on top of it take its place.
- if(behind&&albumBackgroundIds.has(currentBackground.id))jacketBack={image:behind,id:state.jacketBack,printed:jacketImages.has(state.jacket)};
  const image=jacketImages.get(state.jacket);if(!image)return;
  // These compositions already build their strokes from a photograph.
  if(isArtStudy(mode)&&artStudies[mode-artStudyFirst].direction==='phototone'){labPhoto=image;jacketPass={photo:true};return}
  jacketPass={image,id:state.jacket,ink:ink(),bg:bg(),spots:artSpots,
   // The place of the type, not its motion, decides the crop.
-  key:JSON.stringify(['tech','text','subtitle','font','weight','typography','layout','format','matMargin'].map(k=>state[k]))};
+  key:JSON.stringify(['tech','text','subtitle','font','weight','typography','layout','format','matMargin','jacketLayout'].map(k=>state[k]))};
  $('ink').value='#ffffff';$('bg').value='#000000';artSpots='#a6a6a6,#cccccc';
-}
-function endJacket(){
- restoreJacketInk();jacketBack=null;
 }
 function restoreJacketInk(){
  const pass=jacketPass;jacketPass=null;if(!pass)return;
@@ -49,13 +44,14 @@ function jacketBox(key){
 }
 const jacketLight=hex=>[1,3,5].reduce((sum,at,i)=>{const v=parseInt(hex.slice(at,at+2),16)/255;return sum+[.2126,.7152,.0722][i]*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4)},0);
 const jacketLimit=(light,up)=>Math.max(.012,Math.min(.86,up?3.2*(light+.05)-.05:(light+.05)/3.2-.05));
-// Compress only the lightness, up or down from one tone. Hue remains.
-function jacketTone(c,tone,light,up){
+// Move only the lightness, up or down from one tone. Hue remains. Without
+// compress, tones which are already on the right side stay as they are.
+function jacketTone(c,tone,light,up,compress=true){
  const limit=jacketLimit(light,up),{width:w,height:h}=c.canvas;
  const level=Math.round(255*(limit<=.0031308?limit*12.92:1.055*limit**(1/2.4)-.055));
  tone.globalCompositeOperation='source-over';tone.drawImage(c.canvas,0,0);
  tone.globalCompositeOperation='saturation';tone.fillStyle='#808080';tone.fillRect(0,0,w,h);
- tone.globalCompositeOperation=up?'screen':'multiply';tone.fillStyle='rgb('+level+','+level+','+level+')';tone.fillRect(0,0,w,h);
+ tone.globalCompositeOperation=compress?(up?'screen':'multiply'):up?'lighten':'darken';tone.fillStyle='rgb('+level+','+level+','+level+')';tone.fillRect(0,0,w,h);
  c.globalCompositeOperation='luminosity';c.drawImage(tone.canvas,0,0);c.globalCompositeOperation='source-over';
 }
 // The picture as it lies behind the page: cropped to the type, mirrored beyond
@@ -94,20 +90,112 @@ function applyJacket(){
  ctx.restore();return cover;
 }
 
-// The jacket itself as the background. Away from the type it is untouched.
-// Around the letters only its lightness gives way, as far as reading needs.
+// A page on which the jacket stands. The plan gives the type an area of its
+// own; the technique is drawn for that area, as if it were a whole format.
 const jacketBackSheets=Array.from({length:4},()=>document.createElement('canvas').getContext('2d'));
+const jacketPageSheet=document.createElement('canvas').getContext('2d'),jacketTypeSheet=document.createElement('canvas').getContext('2d');
+let jacketField=null,jacketFieldKey='';
+// A link carries no picture, only its tones. They take its place on the page.
+function jacketToneField(state){
+ const key=[state.bgTone,state.ink,state.bg].join();if(jacketFieldKey===key)return jacketField;
+ jacketField=document.createElement('canvas');jacketField.width=jacketField.height=600;
+ paintAlbumBackground('album-field',{c:jacketField.getContext('2d'),W:600,H:600,a:1,s:1,seed:321,fg:'#ffffff',bg:bg()},state.bgTone);
+ jacketFieldKey=key;return jacketField;
+}
+let jacketPageKey='',jacketPagePlan=null;
+const jacketHex=(...c)=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('');
+function paintJacketPage(page,plan,image,caption,family,pw,ph){
+ page.canvas.width=pw;page.canvas.height=ph;
+ // A slip is a second sheet, so the page under it takes a shade of its own.
+ page.fillStyle=plan.slip?bgTint(bgRGB(bg()),bgRGB(ink()),.13):bg();page.fillRect(0,0,pw,ph);
+ if(!jacketMaps.has(image))jacketMaps.set(image,jacketSaliency(image));
+ drawJacketPictures(page,plan,image,jacketMaps.get(image),ink());
+ if(plan.types){
+  const map=jacketSaliency(page.canvas),type=jacketLight(ink());
+  // Neither busy nor of the same lightness as the letters.
+  const calm=b=>{
+   jacketProbe.canvas.width=12;jacketProbe.canvas.height=8;jacketProbe.drawImage(page.canvas,b.x,b.y,b.w,b.h,0,0,12,8);
+   const d=jacketProbe.getImageData(0,0,12,8).data;let lost=0;
+   for(let i=0;i<d.length;i+=4){const v=jacketLight(jacketHex(d[i],d[i+1],d[i+2]));if((Math.max(v,type)+.05)/(Math.min(v,type)+.05)<2.6)lost++}
+   return map.unrest(b.x/pw,b.y/ph,b.w/pw,b.h/ph)+lost/96*.7;
+  };
+  plan.type=plan.types.map(b=>[calm(b),b]).sort((a,b)=>a[0]-b[0])[0][1];
+  // The caption lies on the picture too: the calmer corner, the clearer tone.
+  const n=plan.caption,strip={x:n.x,y:n.y-n.size*1.3,w:n.max*.7,h:n.size*2},other={...strip,x:pw-n.x-strip.w};
+  if(calm(other)<calm(strip)-.02)plan.caption={...n,x:pw-n.x,align:'right'};
+ }
+ if(plan.slip){page.fillStyle=bg();page.fillRect(plan.slip.x,plan.slip.y,plan.slip.w,plan.slip.h)}
+ if(caption){
+  const {x,y,size,align,max}=plan.caption;page.textAlign=align;page.textBaseline='alphabetic';
+  const set=px=>page.font='500 '+px+'px '+family;set(size);
+  let text=caption,px=size*Math.max(.62,Math.min(1,max/page.measureText(text).width));set(px);
+  while(text.length>1&&page.measureText(text).width>max)text=Array.from(text.replace(/…$/,'')).slice(0,-1).join('').trimEnd()+'…';
+  page.fillStyle=ink();
+  if(plan.over){
+   const wide=page.measureText(text).width,at=align==='right'?x-wide:x;
+   jacketProbe.canvas.width=8;jacketProbe.canvas.height=2;jacketProbe.drawImage(page.canvas,at,y-px,wide,px*1.2,0,0,8,2);
+   const d=jacketProbe.getImageData(0,0,8,2).data,c=[0,1,2].map(k=>{let n=0;for(let i=k;i<d.length;i+=4)n+=d[i];return Math.round(n/16)});
+   const under=jacketLight(jacketHex(...c)),clear=v=>(Math.max(v,under)+.05)/(Math.min(v,under)+.05);
+   if(clear(jacketLight(bg()))>clear(jacketLight(ink())))page.fillStyle=bg();
+  }
+  page.fillText(text,x,y);
+ }
+ return plan;
+}
+function beginJacketPage(state){
+ const chosen=jacketLayoutParse(state.jacketLayout);
+ if(!chosen||!albumBackgroundIds.has(currentBackground.id))return null;
+ const pw=canvas.width,ph=canvas.height,page=jacketPageSheet,caption=subtitleText(),family=$('font').value;
+ const image=jacketImages.get(state.jacketBack)||(albumToneDecode(state.bgTone)?jacketToneField(state):null);if(!image)return null;
+ const key=JSON.stringify([state.jacketLayout,state.jacketBack,state.bgTone,caption,family,document.fonts.check('500 20px '+family,caption||' '),pw,ph,ink(),bg()]);
+ // While a work moves, only its type is drawn anew.
+ if(key!==jacketPageKey){jacketPagePlan=paintJacketPage(page,jacketPlan(chosen.id,chosen.seed,pw,ph),image,caption,family,pw,ph);jacketPageKey=key}
+ const plan=jacketPagePlan;
+ const area=Object.fromEntries(Object.entries(plan.type).map(([k,v])=>[k,Math.round(v)]));
+ const prior={W,H,fullH,DPR,caption:$('subtitle').value,background:currentBackground};
+ // Keep the logical area of the page, so that grain and stroke keep their scale.
+ const unit=Math.sqrt(area.w*area.h/(W*fullH));
+ W=area.w/unit;H=fullH=area.h/unit;DPR=unit;$('subtitle').value='';
+ canvas.width=area.w;canvas.height=area.h;ctx.setTransform(DPR,0,0,DPR,0,0);dirty=true;
+ const over=!!plan.over;
+ if(over)jacketBack={area,printed:jacketImages.has(state.jacket),key:key+state.jacket};
+ else currentBackground={...currentBackground,id:'plain'};
+ return {
+  // How well the type holds its area; Theater passes over what fails.
+  finish(){
+   const quality=jacketQuality(plan,area);
+   jacketTypeSheet.canvas.width=area.w;jacketTypeSheet.canvas.height=area.h;jacketTypeSheet.drawImage(canvas,0,0);
+   this.restore();
+   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+   ctx.drawImage(page.canvas,0,0);ctx.drawImage(jacketTypeSheet.canvas,area.x,area.y);ctx.restore();
+   return quality;
+  },
+  restore(){
+   jacketBack=null;({W,H,fullH,DPR}=prior);$('subtitle').value=prior.caption;currentBackground=prior.background;
+   if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph;ctx.setTransform(DPR,0,0,DPR,0,0)}dirty=true;
+  }
+ };
+}
+function jacketQuality(plan,area){
+ const sw=96,sh=Math.max(1,Math.round(sw*area.h/area.w)),source=jacketBack?backgroundShape:canvas,ground=bgRGB(bg());
+ jacketProbe.canvas.width=sw;jacketProbe.canvas.height=sh;jacketProbe.drawImage(source,0,0,sw,sh);
+ const d=jacketProbe.getImageData(0,0,sw,sh).data;let mass=0,left=sw,right=0,top=sh,bottom=0;
+ for(let i=0;i<d.length;i+=4){
+  const a=jacketBack?d[i+3]/255:Math.min(1,(Math.abs(d[i]-ground[0])+Math.abs(d[i+1]-ground[1])+Math.abs(d[i+2]-ground[2]))/240);
+  mass+=a;if(a<.3)continue;const x=i/4%sw,y=Math.floor(i/4/sw);left=Math.min(left,x);right=Math.max(right,x+1);top=Math.min(top,y);bottom=Math.max(bottom,y+1);
+ }
+ return {mass:mass/(sw*sh),width:Math.max(0,right-left)/sw,height:Math.max(0,bottom-top)/sh,over:!!plan.over};
+}
+// Type over a picture. Away from the letters it is untouched; around them only
+// its lightness gives way, as far as reading needs.
 function paintJacketBack(target,w,h,shape){
- const [raw,quiet,tone,veil]=jacketBackSheets,{image,id,printed}=jacketBack;
+ const [raw,quiet,tone,veil]=jacketBackSheets,{area,key,printed}=jacketBack;
  const ground=jacketLight(bg()),type=jacketLight(ink()),light=type>ground;
- const key=JSON.stringify([id,w,h,ink(),bg(),printed]);
  if(key!==jacketBackKey){
   for(const g of [raw,quiet,tone]){g.canvas.width=w;g.canvas.height=h}
-  const scale=Math.max(w/image.width,h/image.height),pw=image.width*scale,ph=image.height*scale;
-  raw.fillStyle=bg();raw.fillRect(0,0,w,h);raw.drawImage(image,(w-pw)/2,(h-ph)/2,pw,ph);
-  quiet.drawImage(raw.canvas,0,0);
+  raw.drawImage(jacketPageSheet.canvas,-area.x,-area.y);quiet.drawImage(raw.canvas,0,0);
   // With the picture in the type too, its tone nearest to the ground counts.
-  jacketTone(quiet,tone,printed?jacketLimit(ground,light):type,!light);
+  jacketTone(quiet,tone,printed?jacketLimit(ground,light):type,!light,false);
   jacketBackKey=key;
  }
  target.globalCompositeOperation='source-over';target.globalAlpha=1;target.drawImage(raw.canvas,0,0);
