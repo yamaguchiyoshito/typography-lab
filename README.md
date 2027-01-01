@@ -292,11 +292,23 @@ https://yamaguchiyoshito.github.io/typography-lab/composition-gallery.html
 
 ### Art Direction（70方向）
 
-技法索引の [Art Direction](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection) タブでは、6カテゴリ・70方向の実描画を比較できる。英語名・日本語名・説明・横断タグで検索し、カードを開くと同じパラメータの作品をLabで再現する。各カードの「生成ルール」から設計意図・構図・文字組み・配色・背景・禁止事項を読める。選択・ランダム・索引から除外した15方向も共有URL用にIDを保持する。新しい方向性はルールと結合レシピを定義してから公開する。[デザイン規則](design/ART_DIRECTION.md) は `npm run art:sync` で共通レジストリから再生成する。
+技法索引の [Art Direction](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection) タブでは、6カテゴリ・70方向の実描画を比較できる。英語名・日本語名・説明・横断タグで検索し、カードを開くと同じパラメータの作品をLabで再現する。各カードの「生成ルール」から設計意図・構図・文字組み・配色・背景・禁止事項を読める。選択・ランダム・索引から除外した15方向も共有URL用にIDを保持する。新しい方向性は意図・構図・「配色と書体」を定義してから公開する。[デザイン規則](design/ART_DIRECTION.md) は `npm run art:sync` で共通レジストリから再生成する。
 
 LabとTheaterの **Art Direction** は、作品の美的方向性を選ぶ上位の生成軸。単なる技法の寄せ集めではなく、候補を制約付きで組み合わせる。自由（従来どおり）、指定（同じ方向性で変奏）、ランダム（作品ごとに方向性を変更）から選択できる。Labでは変奏ボタン・全画面ランダム送り、Theaterでは変奏ボタン・通常の作品送りに対応。指定時の初回適用は全対象軸を生成し、その後は選択されたランダム対象だけを変える。方向性自体をランダムにする場合は全対象軸を生成する。人物・媒体は元の設定または個別のランダム設定に従う。
 
 [70方向・424点の参考作品を開く](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images)。最初の34方向は各10点、第4弾は各3点、第5・6弾は各2点を掲載。作品名・作家名・収蔵先・着眼点を入力すると、該当する作品を表示する。「全方向」から方向性を選ぶと、絞り込んだ状態のURLを共有できる。資料は造形上の比較のために選定しており、各作家を特定の様式に分類する意図はない。リンクと着眼点は `docs/js/art-references.js` と `docs/js/art-field-references.js` で管理する。比較用の縮小図版は `docs/assets/references/{方向性ID}-{連番}.webp` に保存する。第5・6弾の図版は長辺760px以内、従来分は360px以内。各図版から出典を開ける。各作品の権利は原作者・権利者に帰属する。
+
+画面上の選択肢は Art Direction の一つだけ。内部は次の五つに分ける。方向は「配色と書体」と構図をIDで参照し、どちらも所有しない。
+
+| 単位 | 役割 | ファイル（`docs/js/`） |
+| --- | --- | --- |
+| 技法 | 描き方と番号 | `techniques/` |
+| 構図 | 使う技法、レイアウト・文字組み・背景、二つのスライダーの範囲と推奨値 | `art-compositions.js` |
+| 配色と書体 | 色の組、和文・欧文の書体、太さ、大きさ | `art-looks.js` |
+| 方向 | 意図と避ける表現、参照する構図と「配色と書体」 | `art-directions.js` |
+| 選び方 | 固定した項目・変奏・明滅・コントラストを踏まえて一作品を決める | `art-select.js` |
+
+`art-direction.js` が五つを束ね、LabとTheaterに一つの選択肢として渡す。スライダーの範囲は構図ごとに持つため、同じ技法を別の範囲で複数の方向に使える。参照の欠けと未使用は `npm run check` で検出する。
 
 [デザイン規則](design/ART_DIRECTION.md) に沿い、70方向に固有の214構図を使用する。各カードの「構図を比較する」から同じ主題の作例を一覧できる。実験室の方向性パネルでは入力した主題をそのまま比較する。
 
@@ -404,7 +416,7 @@ LabとTheaterの **Art Direction** は、作品の美的方向性を選ぶ上位
 - [方向別の書体候補](design/ART_DIRECTION.md)を和文・欧文別に定義する。通常は主題に漢字か仮名があれば和文を優先。Blackletter は欧文を含む混植でも専用書体を使う。最初の選択では先頭の候補を使い、変奏時は書体変更が有効な場合だけ候補内で切り替える。
 - 和文の Pop Art・Brutalism・Constructivism・近代図案文字 は Dela Gothic One、欧文の Letterpress は Alfa Slab One を優先する。自由モードの無指定ランダムではこの2書体を使わない。手動選択・Fキー・Theater の明示的なローカル書体指定は引き続き使える。
 - メイリオ、Verdana、Copperplate、Brush Script、Comic Sans は標準メニューから除外した。旧URLの指定と保存レシピを復元するときは、その指定を一時的に読み込む。
-- 書体一覧は `docs/js/local-font-family.js`、割り当ては `docs/js/art-direction.js` で管理する。変更時は `npm run art:sync` と `node tests/font-directions.cjs` で検証する。
+- 書体一覧は `docs/js/local-font-family.js`、割り当ては `docs/js/art-looks.js` で管理する。変更時は `npm run art:sync` と `node tests/font-directions.cjs` で検証する。
 - [Dela Gothic One](https://github.com/google/fonts/tree/main/ofl/delagothicone) は全グリフを保持したWOFF2、[Alfa Slab One](https://github.com/google/fonts/tree/main/ofl/alfaslabone) は配布版TTFを収録。ライセンスは各書体と同じディレクトリにある。
 
 旧版を含む方向性の一覧
@@ -416,7 +428,7 @@ LabとTheaterの **Art Direction** は、作品の美的方向性を選ぶ上位
 - 運動・時間：Kinetic / Futurism / Cinematic / Musical / Temporal
 - 抽象・実験：Generative / Organic / Glitch / Dada / Surrealism / Deconstructivism
 
-プロファイルを追加する場合は `docs/js/art-direction.js` のデータを追加。各行に安定ID、説明、技法ID候補、文字組み、レイアウト、背景、フォント系統、限定配色、文字の太さ/サイズ、技法パラメータ範囲、背景強度上限を定義する。前景/背景のコントラスト3:1以上、密度の高い組み合わせでは背景の強度上限を下げる。高速再生時は既存の明度差制限を維持。Apple Musicのジャケット配色・音響背景・歌詞などを明示的に有効にした場合はそれらの演出を重ねるので、実際の配色・配置がプロファイル候補と異なることがある。
+方向を追加する場合は、`art-looks.js` に配色・書体・太さ・大きさ、`art-compositions.js` に技法番号・レイアウト・文字組み・背景・スライダーの範囲・背景強度上限、`art-directions.js` に安定ID・意図・参照先を定義する。既存の方向に構図を足すだけなら、構図を一件定義して方向の `compositions` の末尾に加える。前景/背景のコントラスト3:1以上、密度の高い組み合わせでは背景の強度上限を下げる。高速再生時は既存の明度差制限を維持。Apple Musicのジャケット配色・音響背景・歌詞などを明示的に有効にした場合はそれらの演出を重ねるので、実際の配色・配置がプロファイル候補と異なることがある。
 
 URLには `artMode`（固定IDまたはrandom）と `artDirection`（作品の方向性）と作品パラメータを保存し、具体的な作品を再現する。テストは `npm run test:art-direction`。
 
