@@ -20,7 +20,7 @@ function initializeTheaterBridge(origin){
    if(JSON.stringify(f)!==JSON.stringify(currentFormat)||subtitleBefore!==!!subtitleText())setFormat(f);
    setArrangement(s.typography,s.layout);setBackground(backgroundState({id:s.background,strength:s.bgStrength,scale:s.bgScale,motion:s.bgMotion,signal:s.bgSignal,tone:s.bgTone}));
    setSilhouette({id:s.silhouette,layout:s.silLayout,interaction:s.silInteraction,scale:s.silScale,x:s.silX,y:s.silY,opacity:s.silOpacity});
-   mode=id;artSpots=validArtSpots(s.spots);t=n(s.time,.8,0,10000000);seed=Math.round(n(s.seed,321,0,999999));values[mode]=[n(s.a,defaults[id][0],0,100),n(s.b,defaults[id][1],0,100)];dirty=true;
+   mode=id;artSpots=validArtSpots(s.spots);artLead=validArtLead(id+1,s.lead);t=n(s.time,.8,0,10000000);seed=Math.round(n(s.seed,321,0,999999));values[mode]=[n(s.a,defaults[id][0],0,100),n(s.b,defaults[id][1],0,100)];dirty=true;
    const prior={DPR,w:canvas.width,h:canvas.height};
    if(longSide){DPR=Math.min(8,Math.max(DPR,n(longSide,960,200,2400)/Math.max(W,fullH)));canvas.width=Math.round(W*DPR);canvas.height=Math.round(fullH*DPR);ctx.setTransform(DPR,0,0,DPR,0,0)}
    try{render();const source=formattedOutput(),bitmap=await createImageBitmap(renderLyricFrame(source,s));send({type:'theater-result',requestId,bitmap},[bitmap])}

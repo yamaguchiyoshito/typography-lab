@@ -117,7 +117,7 @@ function popPlan(layout,a,b){
  if(layout==='pop-graphic-field')return fit(popRect(.075,.14,.84,.69),{align:'left',maxLines:4});
  if(layout==='pop-graphic-print')return fit(popRect(.10,.12,.80,.76),{align:'left'});
  if(layout==='pop-graphic-crop'){
-  const first=(typeof swissBreakData==='function'?swissBreakData(text.trim()).chars:Array.from(text.trim()))[0]||' ';
+  const first=(typeof artLead==='number'&&artLeadGlyph(text,artLead))||(typeof swissBreakData==='function'?swissBreakData(text.trim()).chars:Array.from(text.trim()))[0]||' ';
   // crop graphic intentionally extends outside the top-left region; intact
   // text is separately drawn in the bottom strip.
   const em=Math.max(W*.69,H*1.16)*(1.03+a*.62),family=$('font').value,weight=$('weight').value;

@@ -100,7 +100,11 @@ const ArtSelection=(()=>{
    if(axes.has('params')){
      const [first,second]=shown?.params??(s.tech===1285?[[47,60],[90,100]]:[p.params,p.params]);
      [s.a,s.b]=preview||[int(...first),int(...second)];s.seed=int(0,999999);
+     // An explicit composition starts from the first character, like its example.
+     const leads=Number.isInteger(options.recipeIndex)||!artLeadTechs.has(s.tech)?[]:artLeadOptions(s.text||'').filter(r=>r.strong);
+     s.lead=leads.length?draw(leads.map(r=>r.n),s.lead||1):0;
    }
+   if(!validArtLead(s.tech,s.lead)||s.lead===1)delete s.lead;
    return s;
  }
  return {allAxes,contrast,fontChoices,suitsTitle,generate};

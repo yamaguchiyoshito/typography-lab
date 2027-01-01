@@ -53,6 +53,8 @@ function artFit(d,text,x,y,w,h,o={}){
 }
 // Set while the accents no longer follow from ink and ground. See art-looks.js.
 let artSpots='';
+// The character a composition enlarges, or 0 for its own choice. See art-compositions.js.
+let artLead=0;
 function artPainterData(direction,index,a,b){
  const h=typeof typographyMode==='undefined'?H:fullH;
  const d={ctx,w:W,h,u:Math.min(W,h),title:word().trim(),sub:typeof typographyMode==='undefined'?'':subtitleText(),
@@ -62,6 +64,7 @@ function artPainterData(direction,index,a,b){
  if(direction==='phototone'&&typeof labPhoto!=='undefined')d.photo=labPhoto;
  [d.accent,d.accent2]=(artSpots||artLookSpots(direction,d.ink,d.bg)).split(',');
  d.fit=(...args)=>artFit(d,...args);
+ d.lead=artLeadGlyph(d.title,artLead);
  return d;
 }
 

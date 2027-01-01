@@ -22,7 +22,7 @@ function labPreviewImage(el,src){const img=new Image();img.alt='';img.src=src;el
 function labPreviewPump(){
  if(!labPreviewQueue.length||labPreviewJob)return;
  if(!labPreviewFrame){
-  const frame=document.createElement('iframe');frame.title='技法プレビュー生成';frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.style.cssText='position:fixed;left:-10000px;top:0;width:640px;height:400px;visibility:hidden;pointer-events:none';const src=new URL(location.href);src.search='?thumbnail=1&v=spots1';src.hash='';frame.src=src.href;labPreviewFrame=frame;document.body.append(frame);return
+  const frame=document.createElement('iframe');frame.title='技法プレビュー生成';frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.style.cssText='position:fixed;left:-10000px;top:0;width:640px;height:400px;visibility:hidden;pointer-events:none';const src=new URL(location.href);src.search='?thumbnail=1&v=lead1';src.hash='';frame.src=src.href;labPreviewFrame=frame;document.body.append(frame);return
  }
  if(!labPreviewReady)return;
  let job;while(labPreviewQueue.length){job=labPreviewQueue.shift();if(job.el.isConnected)break;job=null}if(!job)return;
@@ -39,10 +39,20 @@ function labPreviewReceive(e){
  labPreviewPump()
 }
 function labGrid(id){const el=$(id);el.replaceChildren();return el}
+// The enlarged character, shown only for the compositions which have one.
+function labRenderLeads(){
+ const root=labGrid('labLeadChoices'),leads=artLeadTechs.has(mode+1)?artLeadOptions(word()):[];
+ root.hidden=$('labLeadHeading').hidden=leads.length<2;if(root.hidden)return;
+ const current=artLeadGlyph(word(),artLead)?artLead:1;
+ for(const {n,glyph} of leads)labChoice(root,n+'字目',n,n===current,{text:glyph,font:$('font').value},()=>{
+  artLead=n===1?0:n;dirty=true;if(!playing)render();syncShareUrl();
+  root.querySelector('[data-value="'+n+'"]')?.focus();
+ },'lead');
+}
 function labRenderChoices(){
  if(!labPanel)return;
  const profile=labProfile(),colors=artStudyColors[profile?.id],sample=word().slice(0,6)||'Aa';
- const key=JSON.stringify([labPanel,profile?.id,mode,typographyMode,layoutMode,$('font').value,$('weight').value,$('size').value,ink(),bg(),word(),subtitleText()]);
+ const key=JSON.stringify([labPanel,profile?.id,mode,typographyMode,layoutMode,$('font').value,$('weight').value,$('size').value,ink(),bg(),word(),subtitleText(),artLead]);
  if(labGridKey===key)return;labGridKey=key;labPreviewQueue=[];
  if(labPanel==='direction'){
   const root=labGrid('labDirectionChoices');const rule=$('labDirectionRule');rule.replaceChildren();if(profile?.rule){for(const [key,label] of [['intent','意図'],['composition','構成'],['type','文字'],['color','配色'],['surface','質感'],['avoid','避ける表現'],['input','入力と操作']]){if(!profile.rule[key])continue;const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=profile.rule[key];rule.append(dt,dd)}}
@@ -56,7 +66,7 @@ function labRenderChoices(){
     const axes=id==='swiss'||colors?['tech','typography','layout','params']:ArtDirection.allAxes;
     const s=active&&(id==='swiss'||colors)?current:ArtDirection.generate(current,registry,id,{axes,random:()=>.41,recipeIndex:i});
     const el=labChoice(styles,modes[tech-1][0],tech,active,{text:sample,ink:s.ink,bg:s.bg},()=>labArtApply(id,i));
-    labPreview(el,{id:s.tech,font:s.font,weight:s.weight,size:s.size,ink:s.ink,bg:s.bg,spots:s.spots,typography:s.typography,layout:s.layout,background:{id:s.background,strength:s.bgStrength,scale:s.bgScale,motion:s.bgMotion},params:[s.a,s.b],seed:s.seed});
+    labPreview(el,{id:s.tech,font:s.font,weight:s.weight,size:s.size,ink:s.ink,bg:s.bg,spots:s.spots,lead:s.lead,typography:s.typography,layout:s.layout,background:{id:s.background,strength:s.bgStrength,scale:s.bgScale,motion:s.bgMotion},params:[s.a,s.b],seed:s.seed});
    });
   }
   const current=labArtState(shuffleSnapshot()),registry=labArtRegistry();
@@ -67,6 +77,7 @@ function labRenderChoices(){
    labPreview(el,{id:s.tech,font:s.font,weight:s.weight,size:s.size,ink:s.ink,bg:s.bg,spots:s.spots,typography:s.typography,layout:s.layout,background:{id:s.background,strength:s.bgStrength,scale:s.bgScale,motion:s.bgMotion},params:[s.a,s.b],seed:s.seed});
   }
  }else if(labPanel==='word'){
+  labRenderLeads();
   const root=labGrid('labFontChoices'),options=[...$('font').options].filter(o=>!o.disabled);
   const available=options.map(o=>o.value),recommended=ArtDirection.fontChoices(profile,word(),available);
   const ids=labUnique([$('font').value,...recommended,...available]).filter(id=>available.includes(id)).slice(0,12);
