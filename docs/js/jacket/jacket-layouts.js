@@ -142,13 +142,18 @@ const jacketDropRows=[
  ['close','寄り','絵の一部に近づき、焦点を外す。'],
  ['full','二色写真','絵を紙面いっぱいに、ジャケットの二色で刷る。'],
  ['fade','溶け込み','絵が紙面の端から紙へ溶ける。'],
- ['pan','流し撮り','カメラを振ったように、色が一方向へ流れる。']
+ ['pan','流し撮り','カメラを振ったように、色が一方向へ流れる。'],
+ ['zoom','ズームの残像','露光の途中で近づいたように、色がジャケットから放射状に流れる。'],
+ ['spin','回転の残像','盤が回るように、色がジャケットを中心に弧を描く。'],
+ ['marble','墨流し','水に浮かべた絵の具のように、絵がゆるく流れて混じる。'],
+ ['stretch','引き伸ばし','絵の途中の一列が、字の側へ端まで引き伸ばされる。'],
+ ['double','二重露光','全体と寄りを、ジャケットの二色で重ねて刷る。']
 ];
 const jacketDropIds=new Set(jacketDropRows.map(r=>'drop-'+r[0]));
 // Mere colour goes behind every plan which has no planes of its own. Where the
 // picture can still be made out, it would stand twice beside a large jacket, and
-// only solid lettering is read on it.
-const jacketDropsOf=(id,tech)=>['split','mat'].includes(id)||id!=='veil'&&jacketPanels.has(tech)?[]:['drop-blur','drop-close','drop-pan',...(jacketOverTechs.has(tech)?{veil:['drop-full','drop-fade'],stamp:['drop-full','drop-fade'],plate:['drop-fade']}[id]||[]:[])];
+// only solid lettering is read on it; drawn out, it is calm under the type.
+const jacketDropsOf=(id,tech)=>['split','mat'].includes(id)||id!=='veil'&&jacketPanels.has(tech)?[]:['drop-blur','drop-close','drop-pan','drop-zoom','drop-spin','drop-marble',...(id==='half'?[]:['drop-stretch']),...(jacketOverTechs.has(tech)?{veil:['drop-full','drop-fade','drop-double'],stamp:['drop-full','drop-fade','drop-double'],plate:['drop-fade','drop-double']}[id]||[]:[])];
 const jacketVeilIds=new Set(jacketVeilRows.map(r=>'veil-'+r[0]));
 // Letters which fade, by themselves or in the echo of a setting, mix with a print,
 // and so does one which takes the hue of the print itself.
