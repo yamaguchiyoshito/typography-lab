@@ -244,6 +244,7 @@ function renderGallery(){
 }
 const sampleCanvas=document.createElement('canvas');sampleCanvas.width=720;sampleCanvas.height=450;const sampleContext=sampleCanvas.getContext('2d');
 async function renderRecipe(r,time,token){
+ await loadDisplayFont(r.font);if(epoch!==token)return null;
  if(!gpuGallery)gpuGallery=new CompositionGPU(720,450);
  const last=Math.min(r.duration*12-1,Math.max(0,Math.round(time*12))),hasHistory=r.stages.some(s=>s.enabled&&compositionOperators.findIndex(o=>o[0]===s.op)>=24);
  gpuGallery.reset();

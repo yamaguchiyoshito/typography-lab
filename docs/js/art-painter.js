@@ -17,6 +17,26 @@ const artFontReady=(()=>{
   }catch{return null}
  }));
 })();
+// New display faces are registered once and loaded only when selected or previewed.
+const displayFontFaces=new Map(),displayFontLoads=new Map();
+if(typeof FontFace!=='undefined'&&document.fonts){
+ for(const [value,,file] of japaneseDisplayFonts){
+  try{
+   const name=value.split(',')[0].replace(/^"|"$/g,'');
+   const face=new FontFace(name,'url("./assets/fonts/'+file+'")',{weight:'400 900'});
+   document.fonts.add(face);displayFontFaces.set(value,face);
+  }catch{}
+ }
+}
+function displayFontPending(value){
+ const face=displayFontFaces.get(value);return !!face&&face.status!=='loaded'&&face.status!=='error';
+}
+function loadDisplayFont(value){
+ const face=displayFontFaces.get(value);
+ if(!face)return Promise.resolve(null);
+ if(!displayFontLoads.has(value))displayFontLoads.set(value,face.load().catch(()=>null));
+ return displayFontLoads.get(value);
+}
 // Measure actual ink at a stable reference size. Every poster uses the export
 // context's existing pixel ratio, including when it draws through a mask.
 const artBreaks=new Map();

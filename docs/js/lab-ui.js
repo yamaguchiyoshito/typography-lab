@@ -80,7 +80,7 @@ function labRenderChoices(){
   labRenderLeads();
   const root=labGrid('labFontChoices'),options=[...$('font').options].filter(o=>!o.disabled);
   const available=options.map(o=>o.value),recommended=ArtDirection.fontChoices(profile,word(),available);
-  const ids=labUnique([$('font').value,...recommended,...available]).filter(id=>available.includes(id)).slice(0,12);
+  const ids=labUnique([$('font').value,...recommended,...japaneseDisplayFonts.map(row=>row[0]),...available]).filter(id=>available.includes(id)).slice(0,12);
   for(const id of ids){const o=options.find(o=>o.value===id);if(o)labChoice(root,o.textContent,id,id===$('font').value,{text:sample,font:id},()=>labSelect('font',id),'font')}
  }else if(labPanel==='effect'){
   const root=labGrid('labEffectChoices'),ids=colors||['pop-art','swiss'].includes(profile?.id)?labUnique([...profile.effects,mode+1]):labUnique([...(profile?.effects||[]),mode+1,1285,13,33,47,62,74,1290,1310]).filter(id=>modes[id-1]).slice(0,Math.max(9,profile?.effects.length||0));

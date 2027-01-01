@@ -12,6 +12,7 @@ function initializeTheaterBridge(origin){
   const {requestId,state:s,longSide,layers,held}=e.data;
   try{
    if(!s||!Number.isInteger(s.tech)||s.tech<1||s.tech>modes.length)throw Error('invalid state');
+   await loadDisplayFont(s.font);
    const id=s.tech-1,subtitleBefore=!!subtitleText();
    $('word').value=Array.from(String(s.text??'認識のかたち')).slice(0,32).join('');
    $('subtitle').value=Array.from(String(s.subtitle??'')).slice(0,64).join('');
