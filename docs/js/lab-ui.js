@@ -13,7 +13,7 @@ function labChoice(root,label,value,active,visual,action,kind=''){
  const l=document.createElement('span');l.className='lab-choice-label';l.textContent=label;b.append(v,l);b.onclick=()=>{if(!gifExporting)action()};root.append(b);return v;
 }
 function labPreview(el,opts){
- const state={type:'typography-preview',text:word(),subtitle:subtitleText(),font:$('font').value,weight:$('weight').value,ink:ink(),bg:bg(),size:Number($('size').value),time:.8,seed:321,typography:'original',layout:'original',background:{id:'plain'},...opts};
+ const state={type:'typography-preview',text:word(),subtitle:subtitleText(),font:$('font').value,weight:$('weight').value,ink:ink(),bg:bg(),spots:artSpots,size:Number($('size').value),time:.8,seed:321,typography:'original',layout:'original',background:{id:'plain'},...opts};
  const key=JSON.stringify(state),cached=labPreviewCache.get(key);
  if(cached){labPreviewImage(el,cached);return}
  labPreviewQueue.push({el,state,key});labPreviewPump()
@@ -22,7 +22,7 @@ function labPreviewImage(el,src){const img=new Image();img.alt='';img.src=src;el
 function labPreviewPump(){
  if(!labPreviewQueue.length||labPreviewJob)return;
  if(!labPreviewFrame){
-  const frame=document.createElement('iframe');frame.title='技法プレビュー生成';frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.style.cssText='position:fixed;left:-10000px;top:0;width:640px;height:400px;visibility:hidden;pointer-events:none';const src=new URL(location.href);src.search='?thumbnail=1&v=conditions1';src.hash='';frame.src=src.href;labPreviewFrame=frame;document.body.append(frame);return
+  const frame=document.createElement('iframe');frame.title='技法プレビュー生成';frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.style.cssText='position:fixed;left:-10000px;top:0;width:640px;height:400px;visibility:hidden;pointer-events:none';const src=new URL(location.href);src.search='?thumbnail=1&v=spots1';src.hash='';frame.src=src.href;labPreviewFrame=frame;document.body.append(frame);return
  }
  if(!labPreviewReady)return;
  let job;while(labPreviewQueue.length){job=labPreviewQueue.shift();if(job.el.isConnected)break;job=null}if(!job)return;
@@ -56,7 +56,7 @@ function labRenderChoices(){
     const axes=id==='swiss'||colors?['tech','typography','layout','params']:ArtDirection.allAxes;
     const s=active&&(id==='swiss'||colors)?current:ArtDirection.generate(current,registry,id,{axes,random:()=>.41,recipeIndex:i});
     const el=labChoice(styles,modes[tech-1][0],tech,active,{text:sample,ink:s.ink,bg:s.bg},()=>labArtApply(id,i));
-    labPreview(el,{id:s.tech,font:s.font,weight:s.weight,size:s.size,ink:s.ink,bg:s.bg,typography:s.typography,layout:s.layout,background:{id:s.background,strength:s.bgStrength,scale:s.bgScale,motion:s.bgMotion},params:[s.a,s.b],seed:s.seed});
+    labPreview(el,{id:s.tech,font:s.font,weight:s.weight,size:s.size,ink:s.ink,bg:s.bg,spots:s.spots,typography:s.typography,layout:s.layout,background:{id:s.background,strength:s.bgStrength,scale:s.bgScale,motion:s.bgMotion},params:[s.a,s.b],seed:s.seed});
    });
   }
   const current=labArtState(shuffleSnapshot()),registry=labArtRegistry();
@@ -64,7 +64,7 @@ function labRenderChoices(){
    const recipeIndex=p.id==='swiss'?swissFormatIndex[currentFormat.id]??2:0;
    const s=ArtDirection.generate(current,registry,p.id,{recipeIndex,random:()=>.41});
    const el=labChoice(root,p.name,p.id,profile?.id===p.id,{text:sample,bg:s.bg,ink:s.ink},()=>labArtApply(p.id),'direction');
-   labPreview(el,{id:s.tech,font:s.font,weight:s.weight,size:s.size,ink:s.ink,bg:s.bg,typography:s.typography,layout:s.layout,background:{id:s.background,strength:s.bgStrength,scale:s.bgScale,motion:s.bgMotion},params:[s.a,s.b],seed:s.seed});
+   labPreview(el,{id:s.tech,font:s.font,weight:s.weight,size:s.size,ink:s.ink,bg:s.bg,spots:s.spots,typography:s.typography,layout:s.layout,background:{id:s.background,strength:s.bgStrength,scale:s.bgScale,motion:s.bgMotion},params:[s.a,s.b],seed:s.seed});
   }
  }else if(labPanel==='word'){
   const root=labGrid('labFontChoices'),options=[...$('font').options].filter(o=>!o.disabled);
@@ -85,7 +85,11 @@ function labRenderChoices(){
  }else if(labPanel==='structure'){
   for(const [rootId,rows,ids,current,selectId,axis] of [['labTypographyChoices',typographyPresets,labUnique([...(profile?.typography||[]),typographyMode,...recommendedTypographyIds]),typographyMode,'typographyPreset','typography'],['labLayoutChoices',layoutPresets,labUnique([...(profile?.layouts||[]),layoutMode,...recommendedLayoutIds]),layoutMode,'layoutPreset','layout']]){
    const root=labGrid(rootId);
+   // Keep every option visible, but only those the page composition accepts usable.
+   for(const option of $(selectId).options)option.disabled=option.value!==current&&!arrangementFits(axis,option.value);
+   $('labStructureNote').hidden=arrangementFits('layout','grid');
    for(const id of ids.slice(0,9)){const row=rows.find(r=>r[0]===id);if(!row)continue;const el=labChoice(root,row[1],id,id===current,{text:sample},()=>labSelect(selectId,id));
+    el.parentElement.disabled=id!==current&&!arrangementFits(axis,id);
     if(id.startsWith('swiss-')){
      const swiss=ArtDirection.byId.get('swiss'),r=swiss.rule.recipes.find(r=>r[1]===(axis==='layout'?id:layoutMode))||swiss.rule.recipes[0];
      labPreview(el,{id:r[0],typography:typographyMode,layout:r[1],[axis]:id});

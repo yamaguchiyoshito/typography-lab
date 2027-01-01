@@ -39,7 +39,9 @@ const ArtSelection=(()=>{
      // For a single unlocked axis, prefer a real change before scoring locked settings.
      const changed=c=>arranged.some(k=>axes.has(k)&&s[k]!==c[k]);
      const alternatives=p.id==='swiss'?usable.filter(changed):[];
-     const eligible=alternatives.length?alternatives:usable;
+     // A locked layout or lettering limits the choice to compositions that accept it.
+     const accepting=axes.has('tech')?usable.filter(c=>['layout','typography'].every(k=>axes.has(k)||artAccepts(c.tech,k,s[k]))):[];
+     const eligible=[alternatives,accepting,usable].find(list=>list.length)||[];
      const highest=Math.max(...eligible.map(match)),matched=eligible.filter(c=>match(c)===highest);
      const different=matched.filter(changed),pool=different.length?different:matched;
      composition=Number.isInteger(options.recipeIndex)?usable[options.recipeIndex]||pool[0]:pool[Math.floor(rand()*pool.length)]||null;
@@ -48,6 +50,9 @@ const ArtSelection=(()=>{
    if(axes.has('tech')){const pool=p.effects.filter(i=>i>0&&i<=reg.effects.length);s.tech=composition?composition.tech:axes.size===1?draw(pool,s.tech):pool[Math.floor(rand()*pool.length)]??s.tech;}
    // Ranges belong to the composition on screen, even when its technique is locked.
    const shown=p.compositions&&(composition?.tech===s.tech?composition:p.compositions.find(c=>c.tech===s.tech)||composition||p.compositions[0]);
+   // Without such a composition, the one which is shown decides.
+   for(const k of ['layout','typography'])if(!axes.has(k)&&!artAccepts(s.tech,k,s[k]))s[k]='original';
+   if(axes.has('palette')||state.artDirection!==p.id)delete s.spots;
    if(axes.has('font')){
      const allowed=options.fonts||reg.fonts.map(r=>r[0]);
      const choices=fontChoices(p,s.text,allowed);

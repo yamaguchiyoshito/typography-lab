@@ -101,13 +101,14 @@
    musicArtworkTransform=s=>{
      const {_albumBg,...raw}=s;s=raw;
      if(!wantsArt()||!profile)return s;
-     const result={...s,...(wantsPalette()?TheaterMusicVisuals.palette(profile,paletteStyle):{})};
+     let result={...s,...(wantsPalette()?TheaterMusicVisuals.palette(profile,paletteStyle):{})};
      if(wantsAlbumBg()){
        const palette=TheaterMusicVisuals.backgroundPalette(profile,result.ink);
        result.bg=palette.bg;result.ink=palette.ink;
        result.background=albumBgMode==='random'?(albumBackgroundIds.has(_albumBg)?_albumBg:[...albumBackgroundIds][(Number(s.seed)||0)%albumBackgroundIds.size]):albumBgMode;result.bgTone=profile.albumTone;result.bgStrength=100;result.bgScale=105;result.bgMotion=0;delete result.bgSignal;
      }
-     if(wantsPalette()&&byId('musicComposition').checked&&registry?.layouts.some(r=>r[0]===profile.layout))result.layout=profile.layout;
+     result=ArtDirection.withSpots(result,ArtDirection.recolour(s,result.ink,result.bg).spots);
+     if(wantsPalette()&&byId('musicComposition').checked&&(!s.artDirection||ArtDirection.accepts(s.tech,'layout',profile.layout))&&registry?.layouts.some(r=>r[0]===profile.layout))result.layout=profile.layout;
      return result;
    };
    updateSwatches();syncState();
@@ -188,12 +189,11 @@
    const timeUpdate=wantsTime()&&data.state==='playing'&&validTime(data)&&positionTick!==lastTime;
    if(!newTrack&&!sourceChanged&&!dirty){if(timeUpdate)await refreshTime(data,token,positionTick);return}
    const underlying=current.rawState??current.state;
-   if(!visualBase||newTrack)visualBase={...underlying,
-     ...(wantsArt()&&visualBase?{ink:visualBase.ink,bg:visualBase.bg,layout:visualBase.layout}:{})};
+   if(!visualBase||newTrack)visualBase=wantsArt()&&visualBase?{...ArtDirection.copyColours(underlying,visualBase),layout:visualBase.layout}:{...underlying};
    // Track mode has exactly the old behavior: no unnecessary render.
    if(preset==='track'&&!wantsAlbumBg()&&newTrack&&!sourceChanged&&trackKey===null){trackKey=key;dirty=false;return}
    let rawState={...(current.rawState??current.state),text:title,subtitle:artist};
-   if(wantsArt()&&!profile&&visualBase)rawState={...rawState,ink:visualBase.ink,bg:visualBase.bg,layout:visualBase.layout};
+   if(wantsArt()&&!profile&&visualBase)rawState={...ArtDirection.copyColours(rawState,visualBase),layout:visualBase.layout};
    rawState=musicArtworkPrepare(rawState,newTrack);
    const state=musicTransform(rawState);
    if(!newTrack&&!sourceChanged&&JSON.stringify(state)===JSON.stringify(current.state)){dirty=false;lastTime=positionTick;return}

@@ -48,6 +48,8 @@
 .lab-choice{min-width:0;display:flex;flex-direction:column;gap:5px;padding:4px;border:1px solid var(--lab-border);border-radius:5px;background:transparent;text-align:left}
 .lab-choice:hover,.lab-choice[aria-pressed=true]{border-color:#466b54;background:#e5e9e0}
 .lab-choice[aria-pressed=true]{box-shadow:inset 0 0 0 1px #466b54}
+.lab-choice:disabled{opacity:.4;cursor:default;border-color:var(--lab-border);background:transparent}
+.lab-structure-note{margin:0;font-size:11px;line-height:1.6}
 .lab-choice-visual{display:grid;place-items:center;overflow:hidden;width:100%;aspect-ratio:8/5;border-radius:3px;font-size:20px;line-height:1;letter-spacing:-.04em;white-space:nowrap}
 .lab-choice-visual img{width:100%;height:100%;object-fit:cover}
 .lab-choice-label{font-size:10px;line-height:1.35;overflow-wrap:anywhere;padding:0 2px 2px}

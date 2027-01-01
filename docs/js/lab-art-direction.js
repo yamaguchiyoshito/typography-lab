@@ -5,14 +5,14 @@ function labArtParams(){return labArtMode==='free'?{}:{artMode:labArtMode,...(la
 function labArtSync(){labArtControl?.sync(labArtMode,labArtCurrent)}
 function labArtRestore(params){labArtMode=ArtDirection.validMode(params.get('artMode'));labArtCurrent=(labArtMode==='random'||labArtMode===params.get('artDirection'))&&ArtDirection.byId.has(params.get('artDirection'))?params.get('artDirection'):null;labArtSync()}
 function labArtState(snapshot){
- return {tech:snapshot.mode+1,text:word(),font:snapshot.font,weight:String(snapshot.weight??$('weight').value),size:Number(snapshot.size??$('size').value),typography:snapshot.typography,layout:snapshot.layout,ink:snapshot.ink,bg:snapshot.bg,background:snapshot.background.id,bgStrength:snapshot.background.strength,bgScale:snapshot.background.scale,bgMotion:snapshot.background.motion,a:snapshot.params[0],b:snapshot.params[1],seed:snapshot.seed,artDirection:snapshot.artDirection??labArtCurrent};
+ return {tech:snapshot.mode+1,text:word(),font:snapshot.font,weight:String(snapshot.weight??$('weight').value),size:Number(snapshot.size??$('size').value),typography:snapshot.typography,layout:snapshot.layout,ink:snapshot.ink,bg:snapshot.bg,...(snapshot.spots?{spots:snapshot.spots}:{}),background:snapshot.background.id,bgStrength:snapshot.background.strength,bgScale:snapshot.background.scale,bgMotion:snapshot.background.motion,a:snapshot.params[0],b:snapshot.params[1],seed:snapshot.seed,artDirection:snapshot.artDirection??labArtCurrent};
 }
 function labArtConstrain(snapshot,axes,options={}){
  if(labArtMode==='free')return snapshot;
  const s=ArtDirection.generate(labArtState(snapshot),labArtRegistry(),labArtMode,{axes,...options});
  if(s.tech!==snapshot.mode+1&&labArtMode!=='random'&&!axes.includes('params'))[s.a,s.b]=values[s.tech-1];
  const background={...snapshot.background,id:s.background,strength:s.bgStrength,scale:s.bgScale,motion:s.bgMotion};if(!musicBackgroundIds.has(background.id))delete background.signal;if(!albumBackgroundIds.has(background.id))delete background.tone;
- return {...snapshot,mode:s.tech-1,typography:s.typography,layout:s.layout,font:s.font,weight:s.weight,size:s.size,ink:s.ink,bg:s.bg,background,params:[s.a,s.b],seed:s.seed,artDirection:s.artDirection};
+ return {...ArtDirection.withSpots(snapshot,s.spots),mode:s.tech-1,typography:s.typography,layout:s.layout,font:s.font,weight:s.weight,size:s.size,ink:s.ink,bg:s.bg,background,params:[s.a,s.b],seed:s.seed,artDirection:s.artDirection};
 }
 function labArtApply(modeChoice,recipeIndex){
  if(gifExporting){labArtSync();return}
