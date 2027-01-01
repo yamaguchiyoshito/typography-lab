@@ -188,7 +188,7 @@ function usesBundledFont(){
  const value=$('font').value;
  return directionOnlyFonts.has(value)||value.includes('UnifrakturMaguntia')||artStudies[mode-artStudyFirst]?.direction==='blackletter';
 }
-$('save').onclick=async()=>{if(usesBundledFont())await artFontReady;if(currentFormat.id!=='screen'){saveFormatPNG();return}render();canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Typography-'+String(mode+1).padStart(2,'0')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)},'image/png')};
+$('save').onclick=async()=>{if(usesBundledFont())await artFontReady;await loadDisplayFont($('font').value);if(currentFormat.id!=='screen'){saveFormatPNG();return}render();canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Typography-'+String(mode+1).padStart(2,'0')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)},'image/png')};
 const backgroundPicker=mountBackgroundPicker($('backgroundPicker'),{inline:!thumbMode,getColors:()=>[ink(),bg()],onChange:s=>{setBackground(s);syncShareUrl();if(!playing)render()}});
 function setBackground(s){currentBackground=backgroundState(s);backgroundPicker.set(currentBackground)}
 function nextBackground(){if(gifExporting)return;const i=backgroundIds.indexOf(currentBackground.id);setBackground({...currentBackground,id:backgroundIds[(i+1)%backgroundIds.length]});if(!playing)render();syncShareUrl();showShareFeedback('背景：'+backgroundRows.find(r=>r.id===currentBackground.id).name)}
@@ -240,9 +240,10 @@ initializeGifExport();
 window.addEventListener('pagehide',disconnectMic);
 if(thumbMode){
  document.body.classList.add('thumbnail-mode');$('word').value='文字表現';playing=false;resize();const previewCanvas=document.createElement('canvas');previewCanvas.width=320;previewCanvas.height=200;const previewContext=previewCanvas.getContext('2d');const origin=location.protocol==='file:'?'*':location.origin;
- window.addEventListener('message',e=>{
+ window.addEventListener('message',async e=>{
   if(e.source!==parent||(location.protocol!=='file:'&&e.origin!==location.origin)||e.data?.type!=='typography-preview'||!Number.isInteger(e.data.id)||e.data.id<1||e.data.id>modes.length)return;
   const id=e.data.id,requestId=e.data.requestId;try{
+  await loadDisplayFont(e.data.font);
   const validColor=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v);
   $('word').value=typeof e.data.text==='string'?e.data.text.slice(0,32):'文字表現';
  $('subtitle').value=typeof e.data.subtitle==='string'?Array.from(e.data.subtitle).slice(0,64).join(''):'';if(!!subtitleText()!==(H!==fullH))resize();

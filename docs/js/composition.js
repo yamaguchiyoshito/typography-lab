@@ -42,7 +42,7 @@ function fail(e){setPlaying(false);el('renderStatus').textContent='描画エラ�
 async function seek(i){
  if(!gpu||exporting)return;
  const token=++seekToken;seeking=true;const target=Math.max(0,Math.min(recipe.duration*FPS-1,i|0));el('renderStatus').textContent='時間を再構成中…';
- try{gpu.reset();frameIndex=-1;for(let j=0;j<=target;j++){if(token!==seekToken||exporting)return;drawFrame(j,false);if(j%4===3)await nextTask()}if(token===seekToken)present()}
+ try{await loadDisplayFont(recipe.font);if(token!==seekToken||exporting)return;gpu.reset();frameIndex=-1;for(let j=0;j<=target;j++){if(token!==seekToken||exporting)return;drawFrame(j,false);if(j%4===3)await nextTask()}if(token===seekToken)present()}
  catch(e){fail(e)}finally{if(token===seekToken)seeking=false}
 }
 function invalidate(reset=false){clearTimeout(timer);seekToken++;seeking=true;const i=reset?0:Math.max(0,frameIndex);timer=setTimeout(()=>seek(i),55)}

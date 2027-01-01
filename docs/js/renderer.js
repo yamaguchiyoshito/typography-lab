@@ -113,7 +113,21 @@ function geoGlyphPath(fn){let n=glyphs.length;let data=glyphs.map((g,i)=>({g,p:f
 function geo4(v,a,b,dist=3.5){let [x,y,z,w]=v,c=Math.cos(a),d=Math.sin(a);[x,w]=[x*c-w*d,x*d+w*c];c=Math.cos(b);d=Math.sin(b);[y,z]=[y*c-z*d,y*d+z*c];let k=dist/(dist-w);return geoProject(x*k*.65,y*k*.65,z*k*.65,.4,1)}
 function paintRenderFrame(renderTarget=null){const displayCtx=ctx,priorRatio=activeRasterRatio;if(renderTarget){ctx=renderTarget.ctx;activeRasterRatio=renderTarget.ratio??1}else if(typeof typographyMode!=='undefined'&&(typographyMode!=='original'||layoutMode!=='original'))activeRasterRatio=DPR;try{ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle=bg();ctx.fillRect(0,0,W,H);ctx.fillStyle=ink();ctx.strokeStyle=ink();ctx.lineWidth=1;const a=values[mode][0]/100,b=values[mode][1]/100,CX=W/2,CY=H/2;
 renderers[mode](a,b,CX,CY);ctx.globalAlpha=1;ctx.lineWidth=1}finally{ctx=displayCtx;activeRasterRatio=priorRatio}}
+const pendingFontRenders=new Set();
 function render(){
+ if(!thumbMode&&!document.body.hasAttribute("data-composition")){
+  const value=$('font').value;
+  if(displayFontPending(value)){
+   if(!pendingFontRenders.has(value)){
+    pendingFontRenders.add(value);
+    loadDisplayFont(value).then(()=>{
+     pendingFontRenders.delete(value);
+     if($('font').value===value){dirty=true;render()}
+    });
+   }
+   return;
+  }
+ }
  if(dirty)rebuild();
  if(typeof typographyMode==='undefined'){paintRenderFrame();drawSubtitle();return}
  const savedType=typographyMode,savedLayout=layoutMode,metaType=metaGlyphById.get(savedType),metaLayout=metaGlyphById.get(savedLayout),metaEffect=isMetaMode(mode)?mode-1285:undefined;

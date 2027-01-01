@@ -1,5 +1,17 @@
 'use strict';
 // A single menu for Lab and both editors. The CSS stack itself is the URL value.
+// Bundled OFL display faces: stable CSS stack, visible label, local file, Kanji coverage.
+const japaneseDisplayFonts=[
+ ['"SoukouMincho", "Hiragino Mincho ProN", "Yu Mincho", serif','装甲明朝（ステンシル）','SoukouMincho-Regular.woff2',true],
+ ['"ZeroGothic", "Hiragino Sans", "Yu Gothic", sans-serif','零ゴシック（亀裂）','ZeroGothic-Regular.woff2',true],
+ ['"Rampart One", "Hiragino Sans", "Yu Gothic", sans-serif','Rampart One（立体）','RampartOne-Regular.woff2',true],
+ ['"Train One", "Hiragino Sans", "Yu Gothic", sans-serif','Train One（二重線）','TrainOne-Regular.woff2',true],
+ ['"Stick", "Hiragino Sans", "Yu Gothic", sans-serif','Stick（棒状）','Stick-Regular.woff2',true],
+ ['"Reggae One", "Hiragino Sans", "Yu Gothic", sans-serif','Reggae One（力強い造形）','ReggaeOne-Regular.woff2',true],
+ ['"RocknRoll One", "Hiragino Sans", "Yu Gothic", sans-serif','RocknRoll One（躍動）','RocknRollOne-Regular.woff2',true],
+ ['"DotGothic16", "Hiragino Sans", "Yu Gothic", sans-serif','DotGothic16（ピクセル）','DotGothic16-Regular.woff2',true],
+ ['"Palette Mosaic", "Hiragino Sans", "Yu Gothic", sans-serif','Palette Mosaic（かな限定・漢字は代替）','PaletteMosaic-Regular.woff2',false]
+];
 const fontPresetGroups=[
  ["基本書体",[
   ["sans-serif", "ゴシック（標準）"],
@@ -49,7 +61,8 @@ const fontPresetGroups=[
   ["\"UnifrakturMaguntia\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif", "UnifrakturMaguntia（ブラックレター）"],
   ['"Dela Gothic One", "Hiragino Sans", "Yu Gothic", sans-serif','Dela Gothic One（極太ゴシック）'],
   ['"Alfa Slab One", Georgia, "Yu Mincho", serif','Alfa Slab One（スラブセリフ）']
- ]]
+ ]],
+ ['和文・デザイン書体（同梱）',japaneseDisplayFonts.map(([value,label])=>[value,label])]
 ];
 const fontPresets=fontPresetGroups.flatMap(([,rows])=>rows);
 // Only manual choices and matching Art Directions introduce these display faces.
@@ -57,7 +70,7 @@ const directionOnlyFonts=new Set(fontPresets.filter(([css])=>/^"(Dela Gothic One
 // Faces which hold the signs of a Japanese title. In the others the browser sets
 // it in one and the same substitute, whichever was chosen. The two of Windows
 // are missing elsewhere.
-const japaneseFonts=new Set([...fontPresetGroups[1][1],...fontPresetGroups[2][1]].map(([css])=>css).filter(css=>!/^"MS /.test(css)).concat('sans-serif','serif'));
+const japaneseFonts=new Set([...fontPresetGroups[1][1],...fontPresetGroups[2][1]].map(([css])=>css).filter(css=>!/^"MS /.test(css)).concat('sans-serif','serif',japaneseDisplayFonts.filter(row=>row[3]).map(row=>row[0])));
 const legacyFontLabels=new Map([
  ["Meiryo, sans-serif", "メイリオ"],
  ["Verdana, sans-serif", "Verdana"],

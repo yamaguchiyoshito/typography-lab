@@ -12,6 +12,7 @@ function initializeTheaterBridge(origin){
   const {requestId,state:s,longSide,layers,held,lang}=e.data;
   try{
    if(!s||!Number.isInteger(s.tech)||s.tech<1||s.tech>modes.length)throw Error('invalid state');
+   await loadDisplayFont(s.font);
    if(lang&&document.documentElement.lang!==lang)document.documentElement.lang=lang;
    typeRegions.use(String(s.text??''),String(s.subtitle??''),lang);
    const id=s.tech-1,subtitleBefore=!!subtitleText();
