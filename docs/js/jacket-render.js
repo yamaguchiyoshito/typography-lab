@@ -6,7 +6,6 @@
 // The same picture can also stand on the page, with or without this.
 const jacketImages=new Map(),jacketBoxes=new Map();
 let jacketPass=null,jacketPicture=null,jacketBack=null,jacketBackKey='';
-const jacketMaps=new WeakMap();
 const jacketSheets=Array.from({length:3},()=>document.createElement('canvas').getContext('2d'));
 const jacketProbe=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
 
@@ -104,20 +103,21 @@ function jacketToneField(state){
 }
 let jacketPageKey='',jacketPagePlan=null;
 const jacketHex=(...c)=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('');
-function paintJacketPage(page,plan,image,caption,family,pw,ph){
+function paintJacketPage(page,plan,image,caption,family,accent,pw,ph){
  page.canvas.width=pw;page.canvas.height=ph;
  // A slip is a second sheet, so the page under it takes a shade of its own.
  page.fillStyle=plan.slip?bgTint(bgRGB(bg()),bgRGB(ink()),.13):bg();page.fillRect(0,0,pw,ph);
- if(!jacketMaps.has(image))jacketMaps.set(image,jacketSaliency(image));
- drawJacketPictures(page,plan,image,jacketMaps.get(image),ink());
+ // On a dark ground the record is a shade of it, on a light one it is ink.
+ const dark=jacketLight(bg())<.18;
+ drawJacketPictures(page,plan,image,{ink:dark?bgTint(bgRGB(bg()),bgRGB(ink()),.17):ink(),bg:dark?ink():bg(),accent});
  if(plan.types){
-  const map=jacketSaliency(page.canvas),type=jacketLight(ink());
+  const unrest=jacketUnrest(page.canvas),type=jacketLight(ink());
   // Neither busy nor of the same lightness as the letters.
   const calm=b=>{
    jacketProbe.canvas.width=12;jacketProbe.canvas.height=8;jacketProbe.drawImage(page.canvas,b.x,b.y,b.w,b.h,0,0,12,8);
    const d=jacketProbe.getImageData(0,0,12,8).data;let lost=0;
    for(let i=0;i<d.length;i+=4){const v=jacketLight(jacketHex(d[i],d[i+1],d[i+2]));if((Math.max(v,type)+.05)/(Math.min(v,type)+.05)<2.6)lost++}
-   return map.unrest(b.x/pw,b.y/ph,b.w/pw,b.h/ph)+lost/96*.7;
+   return unrest(b.x/pw,b.y/ph,b.w/pw,b.h/ph)+lost/96*.7;
   };
   plan.type=plan.types.map(b=>[calm(b),b]).sort((a,b)=>a[0]-b[0])[0][1];
   // The caption lies on the picture too: the calmer corner, the clearer tone.
@@ -145,11 +145,11 @@ function paintJacketPage(page,plan,image,caption,family,pw,ph){
 function beginJacketPage(state){
  const chosen=jacketLayoutParse(state.jacketLayout);
  if(!chosen||!albumBackgroundIds.has(currentBackground.id))return null;
- const pw=canvas.width,ph=canvas.height,page=jacketPageSheet,caption=subtitleText(),family=$('font').value;
+ const pw=canvas.width,ph=canvas.height,page=jacketPageSheet,caption=subtitleText(),family=$('font').value,accent=validArtSpots(state.spots)?.split(',')[0]||ink();
  const image=jacketImages.get(state.jacketBack)||(albumToneDecode(state.bgTone)?jacketToneField(state):null);if(!image)return null;
- const key=JSON.stringify([state.jacketLayout,state.jacketBack,state.bgTone,caption,family,document.fonts.check('500 20px '+family,caption||' '),pw,ph,ink(),bg()]);
+ const key=JSON.stringify([state.jacketLayout,state.jacketBack,state.bgTone,caption,family,document.fonts.check('500 20px '+family,caption||' '),pw,ph,ink(),bg(),accent]);
  // While a work moves, only its type is drawn anew.
- if(key!==jacketPageKey){jacketPagePlan=paintJacketPage(page,jacketPlan(chosen.id,chosen.seed,pw,ph),image,caption,family,pw,ph);jacketPageKey=key}
+ if(key!==jacketPageKey){jacketPagePlan=paintJacketPage(page,jacketPlan(chosen.id,chosen.seed,pw,ph,chosen.side),image,caption,family,accent,pw,ph);jacketPageKey=key}
  const plan=jacketPagePlan;
  const area=Object.fromEntries(Object.entries(plan.type).map(([k,v])=>[k,Math.round(v)]));
  const prior={W,H,fullH,DPR,caption:$('subtitle').value,background:currentBackground};
