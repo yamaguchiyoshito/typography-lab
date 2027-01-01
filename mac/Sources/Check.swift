@@ -1,0 +1,112 @@
+import AppKit
+import WebKit
+
+/// Theater --check FOLDER [works]: plays two made-up songs, saves what is on the
+/// screen and a report, and ends. It reads no player and keeps nothing else.
+final class Check {
+    private let folder: URL, works: Int
+    private var song = 0
+    private var faults: [String] = []
+    private var saves: [String] = []
+    private let songs = [["id": "1", "title": "遠くの街の灯り", "artist": "架空の楽団", "album": "夜の標本"],
+                         ["id": "2", "title": "Paper Moon Station", "artist": "Imaginary Band", "album": "Night Samples"]]
+
+    init?(_ arguments: [String]) {
+        guard let at = arguments.firstIndex(of: "--check"), arguments.count > at + 1 else { return nil }
+        folder = URL(fileURLWithPath: arguments[at + 1], isDirectory: true)
+        works = arguments.count > at + 2 ? Int(arguments[at + 2]) ?? 60 : 60
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    }
+
+    func noted(_ line: String) { if line != "start", line != "end" { faults.append(line) } }
+
+    func saved(_ file: URL, _ name: String) {
+        let place = folder.appendingPathComponent("saved-" + name)
+        try? FileManager.default.removeItem(at: place)
+        try? FileManager.default.moveItem(at: file, to: place)
+        saves.append(name)
+    }
+
+    func answer(_ path: String, _ reply: (Int, String) -> Void) {
+        var body: [String: Any] = ["version": 1, "bridge": 4, "state": "playing", "app": "Music", "position": 12, "duration": 200]
+        body.merge(songs[song]) { _, new in new }
+        if path == "artwork", let url = Bundle.main.url(forResource: "icon", withExtension: "png"), let data = try? Data(contentsOf: url) {
+            body.merge(["available": true, "mime": "image/png", "image": data.base64EncodedString()]) { _, new in new }
+        }
+        reply(200, String(decoding: try! JSONSerialization.data(withJSONObject: body), as: UTF8.self))
+    }
+
+    func begin(_ app: AppDelegate) {
+        Task { @MainActor in
+            var report: [String: Any] = [:]
+            do {
+                try await shown(app)
+                try await picture(app, "first")
+                report["memoryBefore"] = memory()
+                let started = Date()
+                for n in 1...max(1, works) {
+                    if n == works / 2 { song = 1; try await shown(app) }
+                    _ = try await app.web.callAsyncJavaScript("""
+                        const before=current;document.querySelector('#next').click();
+                        for(let i=0;i<600&&current===before;i++)await new Promise(r=>setTimeout(r,25));
+                        if(current===before)throw Error('no next work');
+                        """, arguments: [:], in: nil, contentWorld: .page)
+                    if n <= 12 || n > works - 4 { try await picture(app, String(format: "work-%03d", n)) }
+                }
+                report["secondsPerWork"] = Date().timeIntervalSince(started) / Double(max(1, works))
+                report["memoryAfter"] = memory()
+                report["page"] = try await app.web.callAsyncJavaScript("""
+                    return {agent:navigator.userAgent,secure:isSecureContext,filter:'filter' in CanvasRenderingContext2D.prototype,
+                     source:document.querySelector('#sourceMusic').getAttribute('aria-pressed'),status:document.querySelector('#musicStatus').textContent,
+                     jacket:current.state.jacketBack===1,stored:(()=>{try{localStorage.setItem('t','1');return localStorage.getItem('t')==='1'}catch{return false}})()}
+                    """, arguments: [:], in: nil, contentWorld: .page)
+                _ = try await app.web.evaluateJavaScript("document.querySelector('#share').click();document.querySelector('#png').click()")
+                for _ in 0..<80 where saves.isEmpty { try await Task.sleep(nanoseconds: 250_000_000) }
+                report["link"] = NSPasteboard.general.string(forType: .string)?.hasPrefix(Site.web.absoluteString) ?? false
+            } catch {
+                faults.append("check: \(error)")
+            }
+            report["works"] = works
+            report["saved"] = saves
+            report["faults"] = faults
+            let good = faults.isEmpty && !saves.isEmpty && report["link"] as? Bool == true
+            report["good"] = good
+            let data = try! JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted, .sortedKeys])
+            try? data.write(to: folder.appendingPathComponent("report.json"))
+            print(String(decoding: data, as: UTF8.self))
+            exit(good ? 0 : 1)
+        }
+    }
+
+    /// Waits until the song is on the page together with its cover.
+    @MainActor private func shown(_ app: AppDelegate) async throws {
+        for _ in 0..<240 {
+            try await Task.sleep(nanoseconds: 250_000_000)
+            let there = try? await app.web.callAsyncJavaScript(
+                "return typeof current!=='undefined'&&!!current&&current.state.text===title&&current.state.jacketBack===1&&!musicTextPending",
+                arguments: ["title": songs[song]["title"]!], in: nil, contentWorld: .page) as? Bool
+            if there == true { return }
+        }
+        throw CocoaError(.coderValueNotFound, userInfo: [NSLocalizedDescriptionKey: "the song is not shown"])
+    }
+
+    @MainActor private func picture(_ app: AppDelegate, _ name: String) async throws {
+        try await Task.sleep(nanoseconds: 900_000_000)
+        let image = try await app.web.takeSnapshot(configuration: nil)
+        guard let tiff = image.tiffRepresentation, let map = NSBitmapImageRep(data: tiff),
+              let data = map.representation(using: .jpeg, properties: [.compressionFactor: 0.8]) else { return }
+        try data.write(to: folder.appendingPathComponent(name + ".jpg"))
+    }
+
+    /// Megabytes held by this app and the processes of its page.
+    private func memory() -> Int {
+        let process = Process(), out = Pipe()
+        process.executableURL = URL(fileURLWithPath: "/bin/ps")
+        process.arguments = ["-axo", "rss=,comm="]
+        process.standardOutput = out
+        guard (try? process.run()) != nil else { return 0 }
+        let text = String(decoding: out.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
+        return text.split(separator: "\n").filter { $0.contains("com.apple.WebKit") || $0.hasSuffix("/Theater") }
+            .reduce(0) { $0 + (Int($1.split(separator: " ").first ?? "0") ?? 0) } / 1024
+    }
+}

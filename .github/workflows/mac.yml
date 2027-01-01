@@ -1,0 +1,27 @@
+# Builds the trial app for the Mac and lets it play two made-up songs.
+name: Mac app
+on:
+  pull_request:
+    paths: ['mac/**', '.github/workflows/mac.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: mac/build.sh
+      - name: Play
+        run: mac/dist/Theater.app/Contents/MacOS/Theater --check "$PWD/check" 400
+      - name: Pack
+        if: always()
+        run: ditto -c -k --keepParent mac/dist/Theater.app Theater.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Theater
+          path: |
+            Theater.zip
+            check
