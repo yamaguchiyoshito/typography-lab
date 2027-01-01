@@ -65,9 +65,10 @@ const {paintAspect,paintPhototone,paintCoverage,paintInlay}=(()=>{
    colophon(d);
   }else{
    const count=Math.min(chars.length,Math.ceil(Math.sqrt(chars.length*w/h*1.28)));
-   const rows=Math.ceil(chars.length/count),dy=(sub?.79:.91)*h/rows;
+   const whole=wholeWords?d.wrap(title,Math.ceil(chars.length/count)).map(s=>d.chars(s)):null;
+   const rows=whole?.length??Math.ceil(chars.length/count),dy=(sub?.79:.91)*h/rows;
    for(let j=0;j<rows;j++){
-    const part=chars.slice(j*count,(j+1)*count);
+    const part=whole?.[j]??chars.slice(j*count,(j+1)*count);
     const rates=part.map((_,i)=>ratio*2**(.9*Math.cos(Math.PI*(2*i+1)/part.length+2.5*a+j)));
     const scale=w*.9/rates.reduce((p,r)=>p+r,0);
     let x=w*.05;

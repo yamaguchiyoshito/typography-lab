@@ -128,7 +128,7 @@ function paintBauhaus(d){
 function paintBrutalism(d){
  const {ctx,w,h,u,title,sub,bg,ink,index,a,b,size}=d;
  if(!title){if(sub)d.fit(sub,.04*w,.1*h,.92*w,.8*h);return}
- const {plan,press,caption,block,rect}=constructLettering(d,-.041);
+ const {aspect,plan,press,caption,block,rect}=constructLettering(d,-.041);
  const scale=Math.min(1,.76+.19*size),gap=u*(.008+.018*b);
  const m=u*(.022+.04*(1-a));
  ctx.save();
@@ -140,7 +140,10 @@ function paintBrutalism(d){
   const glyph=d.lead||d.chars(title).find(c=>/[\p{L}\p{N}]/u.test(c))||d.chars(title)[0]||' ';
   ctx.save();ctx.beginPath();ctx.rect(0,0,cw,ch);ctx.clip();
   const reach=1.075+.28*a;
-  press(glyph,-cw*.074,-ch*.063,cw*reach,ch*reach,ink);ctx.restore();
+  let across=cw*reach,down=ch*reach;
+  // Beside a jacket a kanji is cut by the edge rather than drawn out of shape.
+  if(wholeWords&&/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(glyph)){const k=across/down/aspect(glyph);if(k>1.25)down*=k/1.25;else if(k<.8)across*=.8/k}
+  press(glyph,-cw*.074-(across-cw*reach)/2,-ch*.063-(down-ch*reach)/2,across,down,ink);ctx.restore();
   const x=stacked?m:cw+m,y=stacked?ch+m:m;
   const span=w-m-x,depth=h-m-y;
   const foot=sub?Math.min(u*.14,depth*.23):0;

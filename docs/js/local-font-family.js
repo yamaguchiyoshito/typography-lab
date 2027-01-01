@@ -54,6 +54,10 @@ const fontPresetGroups=[
 const fontPresets=fontPresetGroups.flatMap(([,rows])=>rows);
 // Only manual choices and matching Art Directions introduce these display faces.
 const directionOnlyFonts=new Set(fontPresets.filter(([css])=>/^"(Dela Gothic One|Alfa Slab One)"/.test(css)).map(([css])=>css));
+// Faces which hold the signs of a Japanese title. In the others the browser sets
+// it in one and the same substitute, whichever was chosen. The two of Windows
+// are missing elsewhere.
+const japaneseFonts=new Set([...fontPresetGroups[1][1],...fontPresetGroups[2][1]].map(([css])=>css).filter(css=>!/^"MS /.test(css)).concat('sans-serif','serif'));
 const legacyFontLabels=new Map([
  ["Meiryo, sans-serif", "メイリオ"],
  ["Verdana, sans-serif", "Verdana"],

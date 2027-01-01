@@ -21,7 +21,7 @@ const artFontReady=(()=>{
 // context's existing pixel ratio, including when it draws through a mask.
 const artBreaks=new Map();
 function artWrap(text,count){
- const source=text.trim(),key=count+'|'+source;
+ const source=text.trim(),key=(wholeWords?'1':'0')+count+'|'+source;
  if(artBreaks.has(key))return artBreaks.get(key).slice();
  const latin=/^[\p{Script=Latin}\d\s'’.,!?&:‑–—-]+$/u.test(source);
  const limit=latin?source.split(/\s+/).length:swissBreakData(source).chars.length;
@@ -30,6 +30,7 @@ function artWrap(text,count){
   const lines=swissLines(source,n,s=>/^[\x00-\x7f]+$/.test(s)?.56:1);
   if(!lines.length||lines.some((s,i)=>i>0&&(/^[のをはへがにともでや。、]$/u.test(s)||/^[。、，.!?]/.test(s))))continue;
   if(latin&&lines.join(' ').replace(/\s+/g,' ')!==source.replace(/\s+/g,' '))continue;
+  if(wholeWords&&!wordsWhole(source,lines))continue;
   rows=lines;break;
  }
  if(!rows.length)rows=[source];
