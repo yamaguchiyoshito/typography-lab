@@ -21,7 +21,7 @@
  addEventListener('DOMContentLoaded',()=>{
   // Only what this trial holds: the page, and Apple Music.
   const style=document.createElement('style');
-  style.textContent='#sourceSpotify,#sourceYoutube,#sourceShelf,#musicSetup,#youtubeSetup,#musicRetry,#getLocalFonts,.font-pool,[data-music-tab=lyrics],[data-music-tab=audio]{display:none!important}';
+  style.textContent='#musicPanel .panel-tabs,#sourceSpotify,#sourceYoutube,#sourceShelf,#musicSetup,#youtubeSetup,#musicRetry,#getLocalFonts,.font-pool{display:none!important}';
   document.head.append(style);
   // The song that plays is on the wall at once. A choice made later is in the
   // address, which the app keeps.
