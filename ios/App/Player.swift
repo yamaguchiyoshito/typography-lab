@@ -9,7 +9,8 @@ final class Player {
     enum Standing { case asking, refused, silent, paused, playing }
     var standing: (Standing) -> Void = { _ in }
 
-    private let music = MPMusicPlayerController.systemMusicPlayer
+    /// Touched only once there is permission.
+    private lazy var music = MPMusicPlayerController.systemMusicPlayer
     private var asked = false
     private var cover: (id: String, image: String?, at: Date)?
     private let web: URLSession = {
