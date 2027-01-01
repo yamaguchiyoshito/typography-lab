@@ -26,18 +26,20 @@
    if(/^spotify:ad\b/.test(data.id||''))return heard||{...data,state:'stopped'};
    heard=data.state==='playing'||data.state==='paused'?data:null;return data;
  };
- // Three players, one manner: what plays now, its picture, and four commands.
+ // Three players and a shelf, one manner: what is on, its picture, four commands.
  const sources={
    apple:onMac('Apple Music','Music','',{button:byId('sourceMusic')}),
    spotify,
    youtube:{name:'YouTube',item:'動画',button:byId('sourceYoutube'),now:TheaterYoutube.now,artwork:TheaterYoutube.artwork,control:TheaterYoutube.control,
      says:data=>data.state==='stopped'?'接続済み · 動画の再生を待っています':'YouTubeのタブを再読み込みしてください',
-     lost:'未接続 · 拡張機能を追加し、このページを再読み込み',failed:'YouTubeの操作に失敗しました。動画のタブを確認してください。',noTime:'再生位置なし · 生配信など'}
+     lost:'未接続 · 拡張機能を追加し、このページを再読み込み',failed:'YouTubeの操作に失敗しました。動画のタブを確認してください。',noTime:'再生位置なし · 生配信など'},
+   shelf:{name:'作品の棚',item:'作品',button:byId('sourceShelf'),now:TheaterShelf.now,artwork:TheaterShelf.artwork,control:TheaterShelf.control,
+     says:()=>'棚に映画か本を置いてください',lost:'棚を開けません',failed:'棚の操作に失敗しました。',noTime:''}
  };
  let source=sources.apple;
  let selected=false,session=0,timer=0,controller=null,artController=null,trackKey=null,updateVersion=0;
  let transportState='unknown',transportCompatible=false,commandBusy=false,commandController=null;
- let preset='track',textSource='track',paletteStyle='dominant',envelope='cinematic';
+ let lent=false,preset='track',textSource='track',paletteStyle='dominant',envelope='cinematic';
  // 'image' places the jacket itself, by any plan or by one of them. The state is
  // a tonal field, the plan and the number of the picture, so that a link without
  // the picture keeps the composition and the field.
@@ -72,7 +74,7 @@
    const look=token+jacketSide+'x'+jacketRatio;if(look===previewTone)return;previewTone=look;
    const palette=profile?TheaterMusicVisuals.backgroundPalette(profile):{ink:'#fff8df',bg:'#374057'};
    for(const card of document.querySelectorAll('.album-cards [data-album-bg]')){
-     card.hidden=card.dataset.albumBg==='image-sleeve'&&jacketRatio>1;
+     card.hidden=card.dataset.albumBg==='image-sleeve'&&jacketRatio!==1;
      const canvas=card.querySelector('canvas');if(!canvas)continue;
      if(placed(card.dataset.albumBg)){paintPlacement(canvas,card.dataset.albumBg);continue}
      paintAlbumBackground(card.dataset.albumBg,{c:canvas.getContext('2d'),W:canvas.width,H:canvas.height,a:1,s:1,seed:321,fg:palette.ink,bg:palette.bg},token);
@@ -184,7 +186,7 @@
        const palette=place?TheaterMusicVisuals.pagePalette(profile,place.seed*.618034%1,jacketOverLayouts.has(place.id),place.id==='veil'):TheaterMusicVisuals.backgroundPalette(profile,result.ink);
        result.bg=palette.bg;result.ink=palette.ink;spots=palette.spots;
        result.background=place?'album-field':albumBackgroundIds.has(albumBgMode)?albumBgMode:albumBackgroundIds.has(_albumBg)?_albumBg:ids[(Number(s.seed)||0)%ids.length];
-       if(place){result.jacketBack=jacketId;result.jacketLayout=_albumBg+'.'+jacketSide+(jacketRatio>1?'x'+Math.round(jacketSide/jacketRatio):'')}
+       if(place){result.jacketBack=jacketId;result.jacketLayout=_albumBg+'.'+(jacketRatio===1?jacketSide:jacketRatio>1?jacketSide+'x'+Math.round(jacketSide/jacketRatio):Math.round(jacketSide*jacketRatio)+'x'+jacketSide)}
        result.bgTone=profile.albumTone;result.bgStrength=100;result.bgScale=105;result.bgMotion=!place&&albumMovingIds.has(result.background)?50:0;delete result.bgSignal;
      }
      result=ArtDirection.withSpots(result,spots||ArtDirection.recolour(s,result.ink,result.bg).spots);
@@ -325,12 +327,13 @@
      if(!commandBusy)readTransport(data);
      if(data.state==='playing'||data.state==='paused'){
        if(typeof data.title!=='string'||typeof data.artist!=='string')throw Error('track metadata');
-       latest=data;lyricsObserve(data);
+       latest=data;if(source!==sources.shelf)lyricsObserve(data);
        setStatus(data.state==='playing'?'接続済み · 再生中':'接続済み · 一時停止中',true);
        const label=[data.title,data.artist].filter(Boolean).join(' — ');
        if(trackLabel.textContent!==label)trackLabel.textContent=label;
        trackLabel.hidden=!label;updateMetadata(data);
-       if(wantsArt())fetchArtwork(data,token);
+       // The shelf is at hand: a work comes with its picture, not before it.
+       if(wantsArt()){const arriving=fetchArtwork(data,token);if(source===sources.shelf){await arriving;if(!selected||token!==session)return}}
        if(data.title)await applyTrack(data,token);
      }else{
        lyricsObserve(null);setStatus(source.says(data),data.state!=='error');
@@ -344,10 +347,14 @@
    }
  }
  function selectMusic(enabled,next=source){
-   stopPolling();source=next;selected=enabled;lyricsConnection(enabled);if(current&&!lyricsActive)delete current.rawState;trackKey=null;latest=null;visualBase=null;lastTime=-1;dirty=true;clearArtwork();artKey=null;
+   stopPolling();source=next;selected=enabled;lyricsConnection(enabled&&next!==sources.shelf);if(current&&!lyricsActive)delete current.rawState;trackKey=null;latest=null;visualBase=null;lastTime=-1;dirty=true;clearArtwork();artKey=null;
    manual.setAttribute('aria-pressed',String(!enabled));
    for(const s of Object.values(sources))s.button.setAttribute('aria-pressed',String(enabled&&s===source));
-   byId('musicSetup').hidden=enabled&&source===sources.youtube;byId('youtubeSetup').hidden=enabled&&source!==sources.youtube;
+   const shelf=enabled&&source===sources.shelf;byId('shelf').hidden=!shelf;
+   // Posters and covers are what the shelf is for. Music gets its choice back.
+   if(shelf&&albumBgMode==='off'){albumBgMode='image';lent=true}else if(!shelf&&lent){if(albumBgMode==='image')albumBgMode='off';lent=false}
+   byId('musicSetup').hidden=shelf||enabled&&source===sources.youtube;byId('youtubeSetup').hidden=enabled&&source!==sources.youtube;
+   byId('musicRetry').hidden=shelf;document.querySelector('.music-text-choice').hidden=shelf;byId('musicArtFile').closest('label').hidden=shelf;
    info.hidden=!enabled;meta.hidden=true;
    byId('word').readOnly=enabled;byId('subtitle').readOnly=enabled;
    refreshControls();renderTransport();discardPrefetch();resetClock();prefetch();

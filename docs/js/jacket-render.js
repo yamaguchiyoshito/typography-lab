@@ -97,7 +97,7 @@ let jacketField=null,jacketFieldKey='';
 // A link carries no picture, only its tones. They take its place on the page.
 function jacketToneField(state,ratio=1){
  const key=[state.bgTone,state.ink,state.bg,ratio].join();if(jacketFieldKey===key)return jacketField;
- jacketField=document.createElement('canvas');jacketField.width=600*Math.max(1,ratio);jacketField.height=600;
+ jacketField=document.createElement('canvas');jacketField.width=Math.round(600*ratio);jacketField.height=600;
  paintAlbumBackground('album-field',{c:jacketField.getContext('2d'),W:jacketField.width,H:600,a:1,s:1,seed:321,fg:'#ffffff',bg:bg()},state.bgTone);
  jacketFieldKey=key;return jacketField;
 }

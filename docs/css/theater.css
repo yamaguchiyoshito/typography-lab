@@ -89,6 +89,23 @@
 .music-download{display:inline-block;color:#cce8d1;text-decoration:underline;text-underline-offset:3px}
 .subjects input:read-only{opacity:.72;cursor:default}
 
+/* The shelf of films and books. Pictures keep their shape here as well. */
+.shelf input:not([type=file]),.shelf select{min-width:0;width:100%}
+.shelf form,.shelf form>label{display:grid;gap:5px}.shelf form{gap:8px}
+.shelf form button{justify-self:start}
+.shelf-search,.shelf-turn,.shelf-picture,.shelf-row{display:flex;align-items:center;gap:8px}
+.shelf-search button,.shelf-row>.text-button,.shelf-turn{white-space:nowrap}.shelf-turn select{flex:1}
+.shelf-picture label{flex:1;min-width:0}.shelf-picture img{width:44px;height:62px;object-fit:contain}.shelf-picture img[hidden]{display:none}
+.shelf-list{max-height:214px;overflow:auto;scrollbar-width:thin}.shelf-list:empty,.shelf-found:empty{display:none}
+.shelf-row>button:first-child,.shelf-found button{display:flex;align-items:center;gap:9px;flex:1;min-width:0;padding:5px;border:1px solid transparent;border-radius:6px;background:none;color:#e4eae3;font:inherit;font-size:12px;text-align:left;cursor:pointer}
+.shelf-row>button[aria-pressed=true]{background:#24372b;border-color:#83a68b}
+.shelf-row>button:first-child:hover,.shelf-found button:hover{border-color:#9cb7a0}
+.shelf-row img,.shelf-row i,.shelf-found img,.shelf-found i{width:30px;height:42px;object-fit:contain;flex:none}.shelf-row i,.shelf-found i{border:1px dashed #ffffff38;border-radius:3px}
+.shelf-row span,.shelf-found span{min-width:0;overflow-wrap:anywhere}.shelf small{display:block;color:#aeb8af;font-size:11px}
+.shelf-found{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.shelf details summary{cursor:pointer;color:#dce6dc}.shelf details p{margin:8px 0}
+.shelf-credit{display:flex;align-items:center;gap:9px;margin:0;font-size:10px;color:#aeb8af}.shelf-credit svg{width:26px;height:26px;flex:none}
+
 .music-meta{font-size:11px;color:#aeb8af;overflow-wrap:anywhere}
 .music-preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .music-text-choice button{flex:1}
