@@ -83,7 +83,8 @@ const TheaterMusicVisuals=(()=>{
  const readable=(c,ground,least)=>{const up=toLab(ground)[0]<.6;let [L,a,b]=toLab(c),out=c;for(let i=0;i<40&&contrast(out,ground)<least;i++){L=clamp(L+(up?.02:-.02));out=fromLab([L,a,b])}return out};
  // over: the type crosses the picture, so paper and picture must lie on the
  // same side of the ink; otherwise one of them would swallow the letters.
- function pagePalette(profile,r,over=false){
+ // A veil sinks into the paper instead, so there the nearest grounds are best.
+ function pagePalette(profile,r,over=false,veil=false){
    const entries=albumToneDecode(profile.albumTone).entries,C=c=>Math.hypot(...toLab(c).slice(1));
    const mean=toLab(entries.reduce((a,e)=>a.map((v,i)=>v+e.color[i]*e.weight),[0,0,0]));
    const vivid=[...entries].sort((p,q)=>C(q.color)*Math.sqrt(q.weight)-C(p.color)*Math.sqrt(p.weight)),hue=vivid[0].color,main=rgb(profile.dominant);
@@ -95,7 +96,9 @@ const TheaterMusicVisuals=(()=>{
    const away=c=>Math.min(...[mean,toLab(main)].map(from=>Math.hypot(...toLab(c).map((v,i)=>(v-from[i])*(i?1.6:1)))));
    const clearOf=L=>entries.reduce((n,e)=>n+(contrast(e.color,fromLab([L,0,0]))>=3?e.weight:0),0),dim=clearOf(.955)>=clearOf(.2);
    const sided=over?grounds.filter(([c])=>toLab(c)[0]<.6===dim):grounds;
-   const weighed=sided.map(([c,w])=>[c,w*(over?1:.06+Math.min(1,away(c)/.34)**1.5)]);
+   // The square has to show its edge: no paper of the picture's own tone.
+   const framed=veil?sided:sided.filter(([c])=>away(c)>=.14);
+   const weighed=(framed.length?framed:sided).map(([c,w])=>[c,w*(.06+(veil?Math.max(0,1-away(c)/.4):Math.min(1,away(c)/.34)**1.5))]);
    let at=r*weighed.reduce((n,[,w])=>n+w,0);const bg=(weighed.find(([,w])=>(at-=w)<0)||weighed[0])[0],light=toLab(bg)[0]>.6;
    const plain=light?toned(hue,.2,.35,.04):toned(hue,.955,.2,.022),used=[];
    const next=least=>{
