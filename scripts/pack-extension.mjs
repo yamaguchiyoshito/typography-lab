@@ -16,5 +16,5 @@ for(const file of readdirSync(resolve(tools,name)).sort()){
 }
 const list=Buffer.concat(index),end=Buffer.alloc(18);end.writeUInt16LE(index.length,4);end.writeUInt16LE(index.length,6);end.writeUInt32LE(list.length,8);end.writeUInt32LE(offset,12);
 const zip=Buffer.concat([...parts,list,Buffer.from('PK\x05\x06'),end]);
-if(process.argv.includes('--check')){if(!existsSync(target)||!zip.equals(readFileSync(target))){console.error('Run npm run extension:pack');process.exit(1)}console.log('YouTube extension archive valid')}
+if(process.argv.includes('--check')){if(!existsSync(target)||!zip.equals(readFileSync(target))){console.error('Run npm run sync');process.exit(1)}console.log('YouTube extension archive valid')}
 else{writeFileSync(target,zip);console.log('Packed',index.length,'files')}

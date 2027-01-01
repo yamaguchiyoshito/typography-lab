@@ -6,7 +6,7 @@ $('mockup').checked=p.get('mockup')==='1';
 const study=$('formatStudy'),categories=[...new Set(Object.values(formatCategories))];
 for(const group of categories){const optgroup=document.createElement('optgroup');optgroup.label=group;optgroup.append(new Option(group+'を比較','group:'+group));for(const [id,name] of formatRows.filter(r=>formatCategories[r[0]]===group))optgroup.append(new Option(name+'の構図を比較',id));study.append(optgroup)}
 if([...study.options].some(o=>o.value===p.get('formatStudy')))study.value=p.get('formatStudy');
-const frame=document.createElement('iframe');frame.className='format-frame';frame.title='デザインプレビュー';frame.setAttribute('aria-hidden','true');frame.src='./lab.html?thumbnail=1&v=lead1';document.body.append(frame);
+const frame=document.createElement('iframe');frame.className='format-frame';frame.title='デザインプレビュー';frame.setAttribute('aria-hidden','true');frame.src='./lab.html?thumbnail=1&v=7d237163';document.body.append(frame);
 let ready=false,queue=[],busy=null,serial=0,timer;
 function update(){const params=new URLSearchParams(p);params.delete('tech');params.set('text',$('word').value);params.set('subtitle',$('subtitle').value);params.set('ink',$('ink').value);params.set('bg',$('bg').value);params.set('mockup',$('mockup').checked?'1':'0');params.set('formatStudy',study.value);history.replaceState(null,'',location.pathname+location.search+'#'+params.toString());queue=[];$('formats').replaceChildren();
  const selected=study.value,group=selected.startsWith('group:')?selected.slice(6):null,layouts=formatById.has(selected);
