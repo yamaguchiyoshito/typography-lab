@@ -56,7 +56,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  // Time Flow (without cover) retains 0.2-second next/previous and automatic
  // switching despite constantly changing bridge playback positions.
  await p.click('#musicSettings');await p.click('[data-music-preset=time]');await p.waitForFunction(()=>current.state.time===50);
- await p.click('#settings');await p.click('[data-duration="0.2"]');await p.click('#close');
+ await p.click('#settings');await p.locator('#duration').fill('0');await p.click('#close');
  await p.click('#play');const fastStart=await p.evaluate(()=>history.length);song={...song,position:51};
  await p.waitForFunction(n=>history.length>=n+3,fastStart,{timeout:10000});
  await p.waitForFunction(()=>current.state.time===51);
