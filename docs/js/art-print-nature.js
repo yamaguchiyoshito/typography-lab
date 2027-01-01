@@ -21,11 +21,13 @@ function paintJapanese(d) {
   // Keep an entire Roman word as the initial to preserve its shape.
   const lead=latin?title.split(/\s+/)[0]:chars[0]||'';
   const rest=title.slice(lead.length).trim(),large=rest?.47:.82;
-  const em=Math.min(u*(.34+a*.24)*zoom,h*(rest&&sub?.41:.56));
+  // The room left on the page scales with the slider too, so that a full
+  // page still responds to it.
+  const room=.76+.24*a,em=Math.min(u*(.34+a*.24)*zoom,h*(rest&&sub?.41:.56)*room);
   const center=(.50-b*.12)*h,rows=rest?natureRows(d,rest,rest.length>10?2:1):[];
   const lineH=Math.min(u*.085*zoom,w*.105);
   const vertical=w<h*1.08;
-  const measure=d.fit(lead,0,0,w*(vertical?.8:large),em,{measure:true});
+  const measure=d.fit(lead,0,0,w*(vertical?.8:large)*room,em,{measure:true});
   const gap=u*(.04+.05*b);
   const runWidth=Math.min(w*.38,Math.max(0,...rows.map(row=>d.fit(row,0,0,w*.38,lineH*.91,{measure:true,tracking:.09}).w)));
   const x=(w-measure.w-(rest&&!vertical?gap+runWidth:0))*.5;
@@ -40,7 +42,7 @@ function paintJapanese(d) {
  }else if(index===1){
   // Staggered vertical columns read right to left. Latin runs turn as units.
   const rows=natureRows(d,title,chars.length>18&&!latin?3:2);
-  const center=w*(rows.length>1?.59:.47+.12*b),span=Math.min(w*.26,u*(.24+.19*b));
+  const center=w*(rows.length>1?.59:.47+.12*b),span=Math.min(w*(.21+.11*b),u*(.24+.19*b));
   const top=h*.092,range=end*h-top;
   rows.forEach((row,j)=>{
    const f=rows.length===1?0:j/(rows.length-1);
@@ -178,7 +180,9 @@ function paintRiso(d) {
 let natureFieldCache;
 function natureContours(d,draw) {
  const {ctx:c,w,h,u,seed,title,sub,a,b,bg,ink,font,weight,size}=d;
- const scale=Math.min(Math.hypot(c.getTransform().a,c.getTransform().b)||1,2000/Math.max(w,h));
+ // Trace a small page at a finer scale than it is shown, or the finest lines
+ // the grid can hold would decide their distance instead of the slider.
+ const scale=Math.min(Math.max(Math.hypot(c.getTransform().a,c.getTransform().b)||1,420/u),2000/Math.max(w,h));
  const width=Math.max(1,Math.round(w*scale)),height=Math.max(1,Math.round(h*scale));
  const key=JSON.stringify([width,height,w,h,seed,title,sub,a,b,bg,ink,font,weight,size]);
  if(natureFieldCache?.key===key){c.drawImage(natureFieldCache.cv,0,0,w,h);return}

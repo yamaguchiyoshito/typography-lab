@@ -1,4 +1,5 @@
-// The enlarged character is a choice which travels with the work.
+// The enlarged character is a choice which travels with the work, and the
+// sliders of every format keep responding over the whole range.
 const {openLabPanel}=require('./lab-ui-helpers.cjs');
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path');
 const TECHS=[1315,1334,1384,1385,1403,1404,1405,1411,1412,1413];
@@ -68,5 +69,13 @@ const TECHS=[1315,1334,1384,1385,1403,1404,1405,1411,1412,1413];
  await p.goto('about:blank');await p.goto(theater+'?tech=1285#lead=4&play=0');await p.waitForFunction(()=>typeof current!=='undefined'&&current!==null);
  assert(!('lead' in await p.evaluate(()=>current.state)));
 
- assert.deepEqual(errors,[]);console.log('Art Direction lead: 10 compositions draw the chosen character in Lab, links, variations, history and Theater.');
+ // These sliders once stopped where the page ran out of room.
+ await openLab(lab+'?tech=1285#play=0&subtitle=Forms of Perception');
+ const stuck=await p.evaluate(()=>{playing=false;const stuck=[];
+  for(const format of ['screen','phone','album'])for(const text of ['認識のかたち','Night Express'])for(const [tech,k] of [[1320,0],[1327,0],[1328,1],[1339,1],[1381,0],[1504,1]]){
+   const c=[...artCompositions.values()].find(c=>c.tech===tech),[low,high]=c.params[k];$('word').value=text;setFormat(formatState({id:format}));setArrangement('original','original');selectMode(tech-1);t=.8;
+   let last;for(const f of [0,.25,.5,.75,1]){const v=c.params.map(([a,b])=>Math.round((a+b)/2));v[k]=Math.round(low+f*(high-low));values[tech-1]=v;dirty=true;render();const now=canvas.toDataURL();if(now===last)stuck.push([tech,format,text,v[k]].join(' '));last=now}
+  }return stuck});
+ assert.deepEqual(stuck,[]);
+ assert.deepEqual(errors,[]);console.log('Art Direction lead: 10 compositions draw the chosen character in Lab, links, variations, history and Theater; six page sliders respond over their range in three formats.');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

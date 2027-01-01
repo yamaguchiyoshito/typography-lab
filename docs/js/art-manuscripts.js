@@ -61,7 +61,7 @@ const {paintChirashi,paintCartouche,paintZuan,paintSecession}=(()=>{
     const t=n===1?[.25,.84,.52][index]:i/(n-1);
     const offset=index===2?Math.sin(Math.PI*(.025+t*.84)):t;
     const x=x0-i*step+(index===2&&i===n-1?-.15*cell:0);
-    const y=.095*h+drop*offset+(field-cell*run.length)*(index===0&&n>1?t:.16);
+    const y=.095*h+drop*offset+(field-cell*run.length)*(index===0&&n>1?t*(.2+.8*a):.16);
     let pen=y;
     for(const [j,g] of run.entries()){
      const m=/[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(g)?.83:1;

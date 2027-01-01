@@ -104,7 +104,8 @@ const {paintSignal,paintDecline,paintExposure,paintFootnote}=(()=>{
   return n-Math.floor(n);
  }
  function grains(d,w,h,bands){
-  const pitch=Math.max(w/245,h/192,Math.min(w,h)*(.012+.032*d.b));
+  // The finest grain follows the slider as well. Long, low lines reach it.
+  const pitch=Math.max(Math.max(w/245,h/192)*(.85+.6*d.b),Math.min(w,h)*(.012+.032*d.b));
   const nx=Math.ceil(w/pitch),ny=Math.ceil(h/pitch);
   const mask=document.createElement('canvas');
   mask.width=nx*3;mask.height=ny*3;
