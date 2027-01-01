@@ -4,13 +4,15 @@
 // place to change what is seen too often or too seldom. What may go together is told in
 // jacket-layouts.js; the colours come from theater-music-visuals.js.
 // `now` is how things stand in theater-music.js: the choice in the panel (mode), the
-// size and shape of the jacket (side, ratio), and whether the song tells its time.
+// size and shape of the jacket (side, ratio), whether it is a pale one, and whether the song tells its time.
 function theaterMusicWorks(now) {
- // Of ten works about four show the jacket as a print in the paper, five the jacket on
- // calm paper and one its colours alone. `npm run sheet -- --shares` counts them.
+ // A page is two choices: the background, and how the jacket stands on it. Half of
+ // the works have a background made of the jacket, most of the others calm
+ // paper, and a few its colours alone. `npm run sheet -- --shares` counts them.
  const often = {
-  colours: 0.12, // its colours alone
-  print: 0.42, // of the others, the jacket as a print
+  colours: 0.06, // its colours alone
+  alone: 0.26, // of the others, type alone on the background, the jacket small or not at all
+  drop: 0.5, // of those with a jacket, a background made of it
   ground: 0.9, // of the sheets with a jacket, those which are not plain
   over: 0.35, // with an Art Direction whose type can lie on the picture, that it does
   clock: 0.12, // where the song tells its time, a work which shows it
@@ -30,6 +32,8 @@ function theaterMusicWorks(now) {
   if (past.length > span) past.shift();
   return one;
  };
+ // A lamp needs the dark, and a page follows its jacket.
+ const shines = tech => !now.pale || !jacketGlows.has(tech);
  // The work is chosen first, and then whether a display face goes with it.
  const composed = (s, id) => {
   const made = arranged(s, id);
@@ -60,7 +64,7 @@ function theaterMusicWorks(now) {
   // Half of the works come from the rest of the Lab, in a setting of their own.
   // On a picture few of them hold, and those few must not come round too often.
   const figure = !jacketOverLayouts.has(id) && Math.random() < often.figure,
-   techs = jacketTechsFor(s.text, figure).filter(t => jacketSuits(id, t));
+   techs = jacketTechsFor(s.text, figure).filter(t => shines(t) && jacketSuits(id, t));
   if (Math.random() < Math.min(often.lab, techs.length / 60)) {
    const tech = fresh('tech', techs);
    const {lead, artDirection, ...rest} = s;
@@ -86,7 +90,7 @@ function theaterMusicWorks(now) {
   for (let i = 0; i < 96; i++) {
    const p = made[Math.floor(Math.random() * made.length)];
    next = ArtDirection.generate(s, registry, p.id, {axes});
-   if (!jacketSuits(id, next.tech) || !jacketReads(s.text, next.tech)) continue;
+   if (!shines(next.tech) || !jacketSuits(id, next.tech) || !jacketReads(s.text, next.tech)) continue;
    fit = next;
    if (!seen.tech?.includes(next.tech)) break;
   }
@@ -128,10 +132,10 @@ function theaterMusicWorks(now) {
    };
   const last = jacketLayoutParse(s._albumBg || current?.state.jacketLayout)?.id,
    fixed = now.placed(now.mode) && now.mode !== 'image';
-  const printed = !fixed && Math.random() < often.print;
+  const alone = !fixed && Math.random() < often.alone;
   let id = fixed
    ? now.mode.slice(6)
-   : printed
+   : alone
      ? 'veil'
      : draw(
         jacketLayoutIds.filter(id => id !== last && id !== 'veil' && jacketFits(id, now.side, now.ratio))
@@ -140,31 +144,27 @@ function theaterMusicWorks(now) {
   if (renew || (!kept && artMode === 'free' && !jacketReads(s.text, s.tech))) s = composed(s, id);
   // Art Direction has already chosen the type. Where it can carry a picture,
   // it often does, or those two plans would hardly ever be seen.
-  if (!fixed && artMode !== 'free' && !printed && jacketOverTechs.has(s.tech) && Math.random() < often.over)
+  if (!fixed && artMode !== 'free' && !alone && jacketOverTechs.has(s.tech) && Math.random() < often.over)
    id = last !== 'cross' && jacketFits('cross', now.side, now.ratio) ? 'cross' : 'veil';
-  // A work whose type cannot lie on a picture gets a ground of its own. If the
-  // picture was to be a print, it is one without ink.
+  // A work whose type cannot lie on a picture gets a place of its own.
   if (!fixed && !jacketSuits(id, s.tech))
    id = draw(
     jacketLayoutIds.filter(
      id =>
-      (!printed || jacketGroundsOf(id).includes('veil-relief')) &&
       id !== last &&
       !jacketOverLayouts.has(id) &&
       jacketFits(id, now.side, now.ratio)
     )
    );
-  // Some sheets stay plain. The others take a ground which suits the plan.
+  // The background, whatever stands on it. Some sheets stay plain.
+  const drops = jacketDropsOf(id, s.tech),
+   free = settings.axes.has('background');
   const paper =
-   id === 'veil'
-    ? '~' + fresh('veil', [...jacketVeilIds], 3)
-    : !settings.axes.has('background')
-      ? ''
-      : printed
-        ? '~veil-relief'
-        : Math.random() < often.ground
-          ? '~' + fresh('paper', jacketGroundsOf(id), 3)
-          : '';
+   id === 'veil' || (free && drops.length && Math.random() < often.drop)
+    ? '~' + fresh('drop', drops, 2)
+    : free && Math.random() < often.ground
+      ? '~' + fresh('paper', jacketGroundsOf(id), 3)
+      : '';
   return {...unmatted(s), _albumBg: id + '.' + Math.floor(Math.random() * 1000) + paper};
  };
  return {prepare};

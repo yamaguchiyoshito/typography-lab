@@ -18,7 +18,7 @@
 | 見た目の判断の基準と、外したものの理由 | [design/TASTE.md](design/TASTE.md) |
 | Theaterの画面・再生・棚・短いリンク | [design/THEATER.md](design/THEATER.md) |
 | Apple Music・Spotify・YouTube・歌詞との連動 | [design/MUSIC.md](design/MUSIC.md) |
-| ジャケットの配置・地・透かし・配色 | [design/JACKET.md](design/JACKET.md) |
+| ジャケットの配置・背景・配色 | [design/JACKET.md](design/JACKET.md) |
 | Art Directionの仕組み／各方向の規則 | [design/ART_DIRECTION_SYSTEM.md](design/ART_DIRECTION_SYSTEM.md)／[design/ART_DIRECTION.md](design/ART_DIRECTION.md) |
 | 実験室の操作・文字組み・背景・フォーマット・GIF | [design/LAB.md](design/LAB.md) |
 | 技法の群ごとの約束 | [design/TECHNIQUES.md](design/TECHNIQUES.md) |
@@ -46,7 +46,7 @@ docs/                    GitHub Pages (main /docs)
     art/                 Art Direction
     layout/              文字組み・レイアウト・判型
     background/          背景
-    jacket/              ジャケットの配置・地・透かし
+    jacket/              ジャケットの配置と背景
     silhouette/          人物素材
     lyrics/              歌詞の解析・取得・描画
     theater/             Theaterの画面と、音楽・YouTube・棚との連動

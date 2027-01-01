@@ -168,6 +168,10 @@
   get ratio() {
    return jacketRatio;
   },
+  // The side on which the page of this jacket lies.
+  get pale() {
+   return !!profile && parseInt(TheaterMusicVisuals.pagePalette(profile, 0.1, true).bg.slice(3, 5), 16) > 128;
+  },
   wanted: wantsAlbumBg,
   placed,
   timed
@@ -269,11 +273,12 @@
    c.rect(0, 0, pw, ph);
    c.clip();
    if (id === 'veil') {
-    const s = Math.min(pw / jacketRatio, ph);
+    const s = Math.max(pw / jacketRatio, ph);
     c.globalAlpha = 0.34;
     c.fillStyle = colours.ink;
-    if (jacketThumb) c.drawImage(jacketThumb, pw - s * jacketRatio, ph - s, s * jacketRatio, s);
-    else c.fillRect(pw - s * jacketRatio, ph - s, s * jacketRatio, s);
+    if (jacketThumb)
+     c.drawImage(jacketThumb, (pw - s * jacketRatio) / 2, (ph - s) / 2, s * jacketRatio, s);
+    else c.fillRect(0, 0, pw, ph);
     c.globalAlpha = 1;
    }
    drawJacketPictures(
@@ -409,8 +414,8 @@
      ? TheaterMusicVisuals.pagePalette(
         profile,
         (place.seed * 0.618034) % 1,
-        jacketOverLayouts.has(place.id),
-        place.id === 'veil'
+        jacketOverLayouts.has(place.id) || jacketDropIds.has(place.paper),
+        place.id === 'veil' || jacketDropIds.has(place.paper)
        )
      : TheaterMusicVisuals.tonePage(profile, ((Number(s.seed) || 0) * 0.618034) % 1, jacketGlows.has(s.tech));
     result.bg = palette.bg;
