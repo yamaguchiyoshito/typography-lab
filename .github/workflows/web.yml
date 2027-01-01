@@ -9,6 +9,12 @@ jobs:
   test:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    # The pictures are worked out without a graphics card, which is slow: crowded
+    # on one machine, clicks wait longer than a test allows.
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,4 +24,4 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-ipafont-gothic fonts-liberation fonts-freefont-ttf
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
-      - run: npm test
+      - run: npm test -- --part=${{ matrix.part }}/4 --at-once=2

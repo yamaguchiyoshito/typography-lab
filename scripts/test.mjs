@@ -4,6 +4,7 @@
 //   node scripts/test.mjs jacket swiss    those with one of these words in the name
 //   node scripts/test.mjs --changed       those which belong to what differs from main
 //   --since=REF   compare with another commit    --list   only name them
+//   --part=2/4    the second of four parts, for as many machines    --at-once=2
 import {readFileSync,readdirSync,existsSync} from 'node:fs';
 import {spawn,execFileSync} from 'node:child_process';
 import {availableParallelism} from 'node:os';
@@ -48,18 +49,20 @@ function changed(){
 }
 const list=flags.includes('--changed')||flags.some(f=>f.startsWith('--since='))?changed():words.length?all.filter(t=>words.some(w=>t.includes(w))):all;
 if(!list.length){console.log(words.length?'No test is named like that.':'No test belongs to these changes.');process.exit(words.length?1:0)}
-if(flags.includes('--list')){console.log(list.join('\n'));process.exit()}
 
 const failed=[],start=Date.now(),seconds=t=>((Date.now()-t)/1000).toFixed(0)+'s';
 // The longest first, so that none of them is left over at the end.
-const long=['smoke','film-library','theater-jacket.','mac-shell','art-studies','webgl2','theater-lyrics-find','theater-shelf'],rank=t=>{const i=long.findIndex(w=>t.startsWith(w));return i<0?99:i};
-const queue=[...list].sort((a,b)=>rank(a)-rank(b));
+const long=['webgl2','smoke','composition-gallery','theater-jacket.','film-library','art-studies','lab-ui','mac-shell','composition.','catalog','theater-lyrics-find','theater-shelf'],rank=t=>{const i=long.findIndex(w=>t.startsWith(w));return i<0?99:i};
+const value=n=>flags.find(f=>f.startsWith('--'+n+'='))?.split('=')[1],[part,parts]=(value('part')||'1/1').split('/').map(Number);
+if(!(part>=1&&part<=parts))throw Error('--part=1/4 to --part=4/4');
+const queue=[...list].sort((a,b)=>rank(a)-rank(b)).filter((_,i)=>i%parts===part-1),total=queue.length;
+if(flags.includes('--list')){console.log(queue.join('\n'));process.exit()}
 const run=file=>new Promise(done=>{
  const from=Date.now(),child=spawn(file.endsWith('.py')?'python3':process.execPath,['tests/'+file],{env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'}});let out='';
  const limit=setTimeout(()=>{out+='\nStopped after fifteen minutes.';child.kill('SIGKILL')},900000);
  for(const s of [child.stdout,child.stderr])s.on('data',d=>{out=(out+d).slice(-20000)});
  child.on('close',code=>{clearTimeout(limit);if(code){failed.push(file);console.log('FAIL '+file+' '+seconds(from)+'\n'+out.trim().slice(0,3000).replace(/^/gm,'     '))}else console.log('ok   '+file+' '+seconds(from));done()});
 });
-await Promise.all(Array.from({length:Math.min(4,availableParallelism())},async()=>{while(queue.length)await run(queue.shift())}));
-console.log(failed.length?'\n'+failed.length+' of '+list.length+' failed in '+seconds(start)+'. Alone:\n'+failed.map(f=>(f.endsWith('.py')?'python3':'node')+' tests/'+f).join('\n'):'\nAll '+list.length+' passed in '+seconds(start));
+await Promise.all(Array.from({length:Math.min(Number(value('at-once'))||4,availableParallelism())},async()=>{while(queue.length)await run(queue.shift())}));
+console.log(failed.length?'\n'+failed.length+' of '+total+' failed in '+seconds(start)+'. Alone:\n'+failed.map(f=>(f.endsWith('.py')?'python3':'node')+' tests/'+f).join('\n'):'\nAll '+total+' passed in '+seconds(start));
 process.exit(failed.length?1:0);
