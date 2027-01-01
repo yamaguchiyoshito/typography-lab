@@ -1,6 +1,6 @@
 # Typography Lab
 
-1524種類の文字表現を選択し、入力文字、配色、2つのパラメータをリアルタイムに調整する実験室。
+1536種類の文字表現を選択し、入力文字、配色、2つのパラメータをリアルタイムに調整する実験室。
 
 - トップページ: https://yamaguchiyoshito.github.io/typography-lab/
 - [Art Direction Library](https://yamaguchiyoshito.github.io/typography-lab/art-direction/) はHIP HOPのMVを中心に演出748方向・797作品・図版820枚を収録した独立の資料集です。[新着500方向（319〜818）](https://yamaguchiyoshito.github.io/typography-lab/art-direction/#319-818)と[新着500作品](https://yamaguchiyoshito.github.io/typography-lab/art-direction/#works-319-818)を16テーマから探せます。[新着の比較](https://yamaguchiyoshito.github.io/typography-lab/art-direction/#pairs-319-818)では、各方向を既存の代表作と並べます。[全600組の比較](https://yamaguchiyoshito.github.io/typography-lab/art-direction/#pairs)には従来の100組も含みます。既存の収録範囲は [71〜82](https://yamaguchiyoshito.github.io/typography-lab/art-direction/#71-82)、[83〜94](https://yamaguchiyoshito.github.io/typography-lab/art-direction/#new)、[95〜106](https://yamaguchiyoshito.github.io/typography-lab/art-direction/#95-106)、[107〜118](https://yamaguchiyoshito.github.io/typography-lab/art-direction/#107-118)、[119〜218](https://yamaguchiyoshito.github.io/typography-lab/art-direction/#119-218)、[219〜318](https://yamaguchiyoshito.github.io/typography-lab/art-direction/#219-318)です。
@@ -74,14 +74,14 @@ npm run check
 
 1. 対応する `docs/js/techniques/NN-category.js` を編集します。
 2. `registerTechniques` の配列末尾へ ID・名前・カテゴリ・説明・パラメータ名2つ・詳細の計7要素を登録します。
-3. 同ファイルの描画関数の switch に同じIDの case を追加します。IDは0始まり、画面番号はID + 1。次のIDは1524。既存IDを変更・再利用しません。
+3. 同ファイルの描画関数の switch に同じIDの case を追加します。IDは0始まり、画面番号はID + 1。次のIDは1536。既存IDを変更・再利用しません。
 4. 新カテゴリの場合はファイルを作成し、`docs/lab.html` の `registry.js` と `app.js` の間に script を追加してください。
 5. `npm run catalog:sync` 、`npm run check` とブラウザ試験を実行します。
 
 ```js
-[1524,"文字の新表現","形態","説明","強度","密度","描画の仕組み"]
+[1536,"文字の新表現","形態","説明","強度","密度","描画の仕組み"]
 // 同じファイルの switch 内
-case 1524: {
+case 1536: {
   for (const p of pts) {
     ctx.globalAlpha = .2 + b * .8;
     dot(p.x + Math.sin(t + p.y * .03) * a * 20, p.y, step * .6);
@@ -409,6 +409,7 @@ LabとTheaterの **Art Direction** は、作品の美的方向性を選ぶ上位
 | Cinematic | 1336–1338 | 水平線、字形の窓、輪郭の光 |
 | Organic | 1339–1341 | 帯の伸縮、植物の茎、花弁の環 |
 | Glitch | 1342–1344 | 水平走査、画素の欠損、残像 |
+| Glitch（続き） | 1525–1536 | 画素の整列、動きだけの残り、垂直同期、摩耗したテープ、壊れた圧縮、固着した一列、消えない窓、文字化け、標本数、二つのフィールド、復号、読み幅 |
 | Wayfinding | 1345–1347 | 吊り下げ標識、駅入口、誘導柱 |
 | Concrete Poetry | 1348–1350 | 一字の間、飛び石の詩、分かれる語 |
 | Art Deco | 1351–1353 | 夜行線、斜光の走路、扇の舞台 |

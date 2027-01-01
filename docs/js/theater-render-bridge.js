@@ -9,10 +9,12 @@ function initializeTheaterBridge(origin){
   if(e.source!==parent||(location.protocol!=='file:'&&e.origin!==location.origin))return;
   if(e.data?.type==='theater-jacket'){storeJacket(e.data.id,e.data.bitmap);return}
   if(e.data?.type!=='theater-render')return;
-  const {requestId,state:s,longSide,layers,held}=e.data;
+  const {requestId,state:s,longSide,layers,held,lang}=e.data;
   try{
    if(!s||!Number.isInteger(s.tech)||s.tech<1||s.tech>modes.length)throw Error('invalid state');
    await loadDisplayFont(s.font);
+   if(lang&&document.documentElement.lang!==lang)document.documentElement.lang=lang;
+   typeRegions.use(String(s.text??''),String(s.subtitle??''),lang);
    const id=s.tech-1,subtitleBefore=!!subtitleText();
    $('word').value=Array.from(String(s.text??'認識のかたち')).slice(0,32).join('');
    $('subtitle').value=Array.from(String(s.subtitle??'')).slice(0,64).join('');
@@ -23,7 +25,7 @@ function initializeTheaterBridge(origin){
    if(JSON.stringify(f)!==JSON.stringify(currentFormat)||subtitleBefore!==!!subtitleText())setFormat(f);
    setArrangement(s.typography,s.layout);setBackground(backgroundState({id:s.background,strength:s.bgStrength,scale:s.bgScale,motion:s.bgMotion,signal:s.bgSignal,tone:s.bgTone}));
    setSilhouette({id:s.silhouette,layout:s.silLayout,interaction:s.silInteraction,scale:s.silScale,x:s.silX,y:s.silY,opacity:s.silOpacity});
-   mode=id;artSpots=validArtSpots(s.spots);artLead=validArtLead(id+1,s.lead);t=n(s.time,.8,0,10000000);seed=Math.round(n(s.seed,321,0,999999));values[mode]=[n(s.a,defaults[id][0],0,100),n(s.b,defaults[id][1],0,100)];dirty=true;
+   mode=id;artSpots=validArtSpots(s.spots);artLead=validArtLead(id+1,s.lead);artClock=n(s.clock,0,0,86400);t=n(s.time,.8,0,10000000);seed=Math.round(n(s.seed,321,0,999999));values[mode]=[n(s.a,defaults[id][0],0,100),n(s.b,defaults[id][1],0,100)];dirty=true;
    const prior={DPR,w:canvas.width,h:canvas.height};
    if(longSide){DPR=Math.min(8,Math.max(DPR,n(longSide,960,200,2400)/Math.max(W,fullH)));canvas.width=Math.round(W*DPR);canvas.height=Math.round(fullH*DPR);ctx.setTransform(DPR,0,0,DPR,0,0)}
    try{

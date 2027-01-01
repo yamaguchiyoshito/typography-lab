@@ -262,8 +262,8 @@ const opticalArt=(()=>{
   }
   c.restore();
  }
- return {op,cinema,glitch};
+ return {op,cinema,glitch,surface,block,sub,random};
 })();
 function paintOp(d){opticalArt.op(d)}
 function paintCinematic(d){opticalArt.cinema(d)}
-function paintGlitch(d){opticalArt.glitch(d)}
+function paintGlitch(d){d.index<3?opticalArt.glitch(d):paintGlitchFaults(d,d.index-3)}

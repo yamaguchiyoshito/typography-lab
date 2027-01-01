@@ -58,7 +58,7 @@ function stepFullTechnique(direction){
  const text=word();
  if(labArtMode==='free'&&shuffleTargets.has('layout'))next.layout=shuffleOther(recommendedLayoutIds.filter(id=>layoutApplicable(id,text)),current.layout);
  if(labArtMode==='free'&&shuffleTargets.has('typography'))next.typography=shuffleOther(recommendedTypographyIds.filter(id=>typographyApplicable(id,text,next.layout)),current.typography);
- if(labArtMode==='free'&&shuffleTargets.has('font'))next.font=shuffleOther([...new Set([...$('font').options].filter(o=>!o.disabled&&o.id!=='customFontOption'&&!directionOnlyFonts.has(o.value)).map(o=>o.value))],current.font);
+ if(labArtMode==='free'&&shuffleTargets.has('font'))next.font=shuffleOther([...new Set([...$('font').options].filter(o=>!o.disabled&&o.id!=='customFontOption'&&!directionOnlyFonts.has(o.value)&&!handOnlyFonts.has(o.value)).map(o=>o.value))],current.font);
  if(labArtMode==='free'&&shuffleTargets.has('palette'))[next.ink,next.bg]=shuffleOther([...new Set(paletteRows.map(([,fg,bg])=>fg+'|'+bg))],current.ink+'|'+current.bg).split('|');
  if(labArtMode==='free'&&shuffleTargets.has('background'))next.background={...current.background,id:shuffleOther(backgroundIds,current.background.id)};
  if(shuffleTargets.has('format'))next.format={...current.format,id:shuffleOther(formatIds,current.format.id)};

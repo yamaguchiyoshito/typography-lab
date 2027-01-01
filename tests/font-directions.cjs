@@ -39,7 +39,7 @@ const url=name=>pathToFileURL(path.resolve(__dirname,'../docs',name+'.html')).hr
   assert.deepEqual(proof.diff,[true,true]);
   assert.equal(new Set(proof.families).size,44);
   assert.equal(Object.keys(proof.directions).length,140);
-  for(const [font,expected] of [['Dela Gothic One',['pop-art/ja','brutalism/ja','constructivism/ja','zuan/ja','phototone/ja','coverage/ja','inlay/ja']],['Alfa Slab One',['letterpress/latin']]]){
+  for(const [font,expected] of [['Dela Gothic One',['pop-art/ja','brutalism/ja','constructivism/ja','zuan/ja','psychedelic/ja','phototone/ja','coverage/ja','inlay/ja']],['Alfa Slab One',['letterpress/latin']]]){
    const assigned=Object.entries(proof.directions).filter(([,v])=>v.some(f=>f.includes(font)));
    assert.deepEqual(assigned.map(([id])=>id).sort(),expected.sort());
    assert(assigned.every(([,v])=>v[0].includes(font)));

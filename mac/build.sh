@@ -19,7 +19,8 @@ cp ../docs/theater.html ../docs/lab.html ../docs/favicon.svg "$app/Contents/Reso
 cp -R ../docs/js ../docs/css "$app/Contents/Resources/site/"
 cp -R ../docs/assets/fonts "$app/Contents/Resources/site/assets/"
 PYTHONDONTWRITEBYTECODE=1 python3 scripts.py "$app/Contents/Resources/scripts"
-cp shell.js help.html icon.png "$app/Contents/Resources/"
+cp shell.js words.json icon.png languages/help.css "$app/Contents/Resources/"
+cp -R languages/*.lproj "$app/Contents/Resources/"
 cp Info.plist "$app/Contents/"
 
 icons=dist/work/Theater.iconset

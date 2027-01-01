@@ -84,7 +84,10 @@ final class Check {
                 report["asked"] = try await asked()
                 app.help()
                 try await Task.sleep(nanoseconds: 1_500_000_000)
-                report["help"] = NSApp.windows.contains { $0.isVisible && ($0.contentView as? WKWebView)?.title == "Theaterの使い方" }
+                report["help"] = NSApp.windows.contains { $0.isVisible && ($0.contentView as? WKWebView)?.title == Words.say("Theaterの使い方") }
+                report["language"] = Words.language
+                report["menus"] = NSApp.mainMenu!.items.flatMap { $0.submenu!.items.map(\.title) }.filter { !$0.isEmpty }
+                try await words(app)
             } catch {
                 faults.append("check: \(error)")
             }
@@ -97,6 +100,25 @@ final class Check {
             try? data.write(to: folder.appendingPathComponent("report.json"))
             print(String(decoding: data, as: UTF8.self))
             exit(good ? 0 : 1)
+        }
+    }
+
+    /// The open settings and the guide, and what was left in Japanese in another language.
+    @MainActor private func words(_ app: AppDelegate) async throws {
+        for (open, name) in [("#musicSettings", "music"), ("#settings", "settings")] {
+            _ = try await app.web.callAsyncJavaScript("document.querySelector(open).click()", arguments: ["open": open], in: nil, contentWorld: .page)
+            try await picture(app, "words-" + name)
+            guard Words.language != "ja" else { continue }
+            let left = try await app.web.callAsyncJavaScript("""
+                return [...document.querySelectorAll('.panel *')].filter(e=>e.offsetParent&&e.id!=='musicTrack'&&e.id!=='musicMeta')
+                 .flatMap(e=>[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.data.trim())).filter(t=>/[\\u3040-\\u30ff]/.test(t));
+                """, arguments: [:], in: nil, contentWorld: .page) as? [String] ?? []
+            if !left.isEmpty { faults.append("in Japanese: " + left.joined(separator: " | ")) }
+        }
+        if let view = NSApp.windows.first(where: { $0.isVisible && $0.title == Words.say("Theaterの使い方") })?.contentView as? WKWebView,
+           let image = try? await view.takeSnapshot(configuration: nil), let tiff = image.tiffRepresentation,
+           let data = NSBitmapImageRep(data: tiff)?.representation(using: .jpeg, properties: [.compressionFactor: 0.8]) {
+            try data.write(to: folder.appendingPathComponent("words-help.jpg"))
         }
     }
 

@@ -1,7 +1,7 @@
 // Four ways to give an actual piece of type a body: a sign, a vertical
 // name board, a manuscript initial and a wooden printing block.
 const letterforms=(()=>{
- const jp=s=>/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(s);
+ const jp=s=>/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(s);
  const clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
  const scale=d=>clamp(.76+.24*d.size,.76,1.1);
  // A single isolated kanji on a wide line would become several times wider

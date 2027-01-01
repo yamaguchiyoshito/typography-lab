@@ -47,9 +47,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   const run=text=>{let s={...from,text};return Array.from({length:900},()=>s=musicArtworkPrepare({...generateRaw(s),text},true))},made=new Set([...artCompositions.values()].map(c=>c.tech));
   const ja=run(from.text),en=run('Space Exploration Disaster');
   settings.axes=new Set(['tech']);const font=from.font,held=run(from.text).every(s=>s.font===font);settings.axes=keep;
-  return {face:ja.filter(s=>!japaneseFonts.has(s.font)).length,faces:new Set(ja.map(s=>s.font)).size,shut:ja.filter(s=>!jacketReads(s.text,s.tech)||!made.has(s.tech)&&!listed.includes(s.tech)).map(s=>s.tech),techs:new Set(ja.map(s=>s.tech)).size,near:ja.filter((s,i)=>ja.slice(Math.max(0,i-8),i).some(q=>q.tech===s.tech)).length,
-   enFaces:new Set(en.map(s=>s.font)).size,enTechs:new Set(en.map(s=>s.tech)).size,enGrid:en.filter(s=>jacketGrids.has(s.tech)).length,held,foreign:[...ja,...en].filter(s=>jacketForeign.has(s.tech)).length}});
+  return {face:ja.filter(s=>!japaneseFonts.has(s.font)).length,faces:new Set(ja.map(s=>s.font)).size,shut:ja.filter(s=>!jacketClocks.includes(s.tech)).filter(s=>!jacketReads(s.text,s.tech)||!made.has(s.tech)&&!listed.includes(s.tech)).map(s=>s.tech),techs:new Set(ja.map(s=>s.tech)).size,near:ja.filter(s=>!jacketClocks.includes(s.tech)).filter((s,i,ja)=>ja.slice(Math.max(0,i-8),i).some(q=>q.tech===s.tech)).length,
+   enFaces:new Set(en.map(s=>s.font)).size,enTechs:new Set(en.map(s=>s.tech)).size,enGrid:en.filter(s=>jacketGrids.has(s.tech)).length,held,foreign:[...ja,...en].filter(s=>jacketForeign.has(s.tech)&&!jacketClocks.includes(s.tech)).length,clocks:[...ja,...en].filter(s=>jacketClocks.includes(s.tech)).length}});
  assert.equal(drawn.foreign,0,'no words or signs of their own');
+ // The clocks show the time of the song, and are only two: they come now and then.
+ assert(drawn.clocks>60&&drawn.clocks<330,String(drawn.clocks));
  assert(drawn.face===0&&drawn.faces>=6&&drawn.shut.length===0&&drawn.techs>=120&&drawn.near<=16&&drawn.held,JSON.stringify(drawn));
  assert(drawn.enFaces>drawn.faces&&drawn.enTechs>=170&&drawn.enGrid===0,JSON.stringify(drawn));
  // Chosen by hand, every technique still draws.

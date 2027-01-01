@@ -26,15 +26,16 @@ settings.timing=readChoice('timing',['fixed','random'],settings.timing);
 if(initial.has('motion'))settings.motion=initial.get('motion')!=='0';
 if(initial.has('axes')){const selected=initial.get('axes').split(',').filter(k=>Object.hasOwn(axes,k));if(selected.length)settings.axes=new Set(selected)}
 const color=(k,f)=>/^#[0-9a-f]{6}$/i.test(initial.get(k)||'')?initial.get(k):f;
-const base={tech:Math.round(num('tech',1285,1,1524)),text:initial.get('text')??'More For Me, More For You',subtitle:initial.get('subtitle')??'',target:initial.get('target')??'世界のかたち',font:initial.get('font')??'sans-serif',weight:initial.get('weight')??'700',size:num('size',100,40,140),ink:color('ink','#efe8c9'),bg:color('bg','#161b19'),typography:initial.get('typography')??'original',layout:initial.get('layout')??'format-auto',background:initial.get('background')??'plain',bgStrength:num('bgStrength',30,0,100),bgScale:num('bgScale',100,50,200),bgMotion:num('bgMotion',50,0,100),format:initial.get('format')??'screen',matMargin:num('matMargin',20,5,35),a:num('a',50,0,100),b:num('b',100,0,100),seed:Math.round(num('seed',321,0,999999)),time:num('time',.8,0,1e7),silhouette:initial.get('silhouette')??'none',silLayout:initial.get('silLayout')??'center',silInteraction:initial.get('silInteraction')??'behind',silScale:num('silScale',100,20,200),silX:num('silX',50,0,100),silY:num('silY',50,0,100),silOpacity:num('silOpacity',65,0,100),play:'0'};
+const base={tech:Math.round(num('tech',1285,1,1536)),text:initial.get('text')??'More For Me, More For You',subtitle:initial.get('subtitle')??'',target:initial.get('target')??'世界のかたち',font:initial.get('font')??'sans-serif',weight:initial.get('weight')??'700',size:num('size',100,40,140),ink:color('ink','#efe8c9'),bg:color('bg','#161b19'),typography:initial.get('typography')??'original',layout:initial.get('layout')??'format-auto',background:initial.get('background')??'plain',bgStrength:num('bgStrength',30,0,100),bgScale:num('bgScale',100,50,200),bgMotion:num('bgMotion',50,0,100),format:initial.get('format')??'screen',matMargin:num('matMargin',20,5,35),a:num('a',50,0,100),b:num('b',100,0,100),seed:Math.round(num('seed',321,0,999999)),time:num('time',.8,0,1e7),silhouette:initial.get('silhouette')??'none',silLayout:initial.get('silLayout')??'center',silInteraction:initial.get('silInteraction')??'behind',silScale:num('silScale',100,20,200),silX:num('silX',50,0,100),silY:num('silY',50,0,100),silOpacity:num('silOpacity',65,0,100),play:'0'};
 if(validArtSpots(initial.get('spots')))base.spots=validArtSpots(initial.get('spots'));
 if(validArtLead(base.tech,initial.get('lead')))base.lead=validArtLead(base.tech,initial.get('lead'));
 if(artMode!=='free'&&ArtDirection.byId.has(initial.get('artDirection')))base.artDirection=initial.get('artDirection');
+if(jacketClocks.includes(base.tech)&&Number(initial.get('clock'))>0)base.clock=Math.min(86400,Math.round(Number(initial.get('clock'))));
 if(albumToneDecode(initial.get('bgTone'))&&albumBackgroundIds.has(base.background)){base.bgTone=initial.get('bgTone');if(jacketLayoutParse(initial.get('jacketLayout')))base.jacketLayout=initial.get('jacketLayout')}
 // A sound background is chosen anew each time; a link or a reload starts without.
 if(musicBackgroundIds.has(base.background)){base.background='plain';base.bgStrength=30}
 $('word').value=base.text;$('subtitle').value=base.subtitle;
-let registry=null,ready=false,playing=false,history=[],cursor=-1,current=null,anchor={...base},sequence=0,epoch=0,nextJob=null,advanceBusy=false,exporting=false,deadline=0,started=0,hold=2000,lastMotion=0,motionBusy=false,transition=null,serial=0,requests=new Map(),queue=[],workerBusy=false,noticeTimer,quietTimer,fullFallback=false,musicTextPending=false,fontUpdating=false,musicTimeDriven=false,musicArtworkActive=false,lyricsActive=false,lyricsUpdating=false,lyricsTransform=s=>s,lyricsPrepare=s=>s,lyricsTick=()=>false,lyricsDeadline=()=>true,lyricsObserve=()=>{},lyricsConnection=()=>{},lyricsPlayback=()=>{},lyricsPublicState=s=>s,lyricsPublicUrl=u=>u,audioBgModeActive=false,audioBgNormal=()=>{},audioBgUpdating=false,audioBgTransform=s=>s,audioBgPrepare=s=>s,audioBgTick=()=>false,musicArtworkTransform=s=>s,musicArtworkPrepare=s=>s,musicTimeTransform=s=>s,theaterFontPool=()=>registry?.fonts.map(r=>r[0])??[];
+let registry=null,ready=false,playing=false,history=[],cursor=-1,current=null,anchor={...base},sequence=0,epoch=0,nextJob=null,advanceBusy=false,exporting=false,deadline=0,started=0,hold=2000,lastMotion=0,motionBusy=false,transition=null,serial=0,requests=new Map(),queue=[],workerBusy=false,noticeTimer,quietTimer,fullFallback=false,musicTextPending=false,fontUpdating=false,musicTimeDriven=false,musicClock=()=>null,musicArtworkActive=false,lyricsActive=false,lyricsUpdating=false,lyricsTransform=s=>s,lyricsPrepare=s=>s,lyricsTick=()=>false,lyricsDeadline=()=>true,lyricsObserve=()=>{},lyricsConnection=()=>{},lyricsPlayback=()=>{},lyricsPublicState=s=>s,lyricsPublicUrl=u=>u,audioBgModeActive=false,audioBgNormal=()=>{},audioBgUpdating=false,audioBgTransform=s=>s,audioBgPrepare=s=>s,audioBgTick=()=>false,musicArtworkTransform=s=>s,musicArtworkPrepare=s=>s,musicTimeTransform=s=>s,theaterFontPool=()=>registry?.fonts.map(r=>r[0])??[];
 let favorites=[];try{favorites=JSON.parse(localStorage.getItem('typography-theater-favorites-v1')||'[]');if(!Array.isArray(favorites))favorites=[]}catch{}
 function notify(text,ms=1600){$('notice').textContent=text;$('notice').classList.add('visible');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').classList.remove('visible'),ms)}
 function reveal(){stage.classList.remove('quiet');clearTimeout(quietTimer);if((playing||document.fullscreenElement===stage||fullFallback)&&$('panel').hidden&&$('musicPanel').hidden&&$('favoritesPanel').hidden)quietTimer=setTimeout(()=>stage.classList.add('quiet'),1800)}
@@ -74,7 +75,7 @@ function liveTick(now){
  const start=performance.now();paintLive(current);liveAt=now;liveCost=liveCost*.7+(performance.now()-start)*.3;return true;
 }
 function requestRender(state,longSide=0,priority=false,generation=null,held=false){return new Promise((resolve,reject)=>{const item={state:{...state},longSide,resolve,reject,generation,held};priority?queue.unshift(item):queue.push(item);pump()})}
-function pump(){if(!ready||workerBusy)return;while(queue.length&&queue[0].generation!==null&&queue[0].generation!==epoch)queue.shift().reject(Error('stale'));if(!queue.length)return;const job=queue.shift(),requestId=++serial;workerBusy=true;job.timer=setTimeout(()=>{requests.delete(requestId);workerBusy=false;job.reject(Error('描画タイムアウト'));pump()},12000);requests.set(requestId,job);if(jacketBitmap&&[job.state.jacket,job.state.jacketBack].includes(jacketBitmap.id)){renderer.contentWindow.postMessage({type:'theater-jacket',...jacketBitmap},location.protocol==='file:'?'*':location.origin,[jacketBitmap.bitmap]);jacketBitmap=null}renderer.contentWindow.postMessage({type:'theater-render',requestId,state:job.state,longSide:job.longSide,layers:!job.longSide&&layered(job.state),held:job.held},origin)}
+function pump(){if(!ready||workerBusy)return;while(queue.length&&queue[0].generation!==null&&queue[0].generation!==epoch)queue.shift().reject(Error('stale'));if(!queue.length)return;const job=queue.shift(),requestId=++serial;workerBusy=true;job.timer=setTimeout(()=>{requests.delete(requestId);workerBusy=false;job.reject(Error('描画タイムアウト'));pump()},12000);requests.set(requestId,job);if(jacketBitmap&&[job.state.jacket,job.state.jacketBack].includes(jacketBitmap.id)){renderer.contentWindow.postMessage({type:'theater-jacket',...jacketBitmap},location.protocol==='file:'?'*':location.origin,[jacketBitmap.bitmap]);jacketBitmap=null}renderer.contentWindow.postMessage({type:'theater-render',requestId,state:job.state,longSide:job.longSide,layers:!job.longSide&&layered(job.state),held:job.held,lang:document.documentElement.lang},origin)}
 // The letters belong to their picture and go with it.
 function withLetters({bitmap,quality,letters}){
  bitmap.quality=quality;if(!letters)return bitmap;
@@ -85,7 +86,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)],other=(a,v)=>pick(a.filter(x
 function brightness(hex){return .2126*parseInt(hex.slice(1,3),16)+.7152*parseInt(hex.slice(3,5),16)+.0722*parseInt(hex.slice(5,7),16)}
 function colorMix(a,b,t){return '#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('')}
 function randomize(s,axis,soft=false,curated=false){switch(axis){
- case 'tech':{let pool=registry.effects.map((_,i)=>i+1);if(curated)pool=pool.filter(i=>i>=1285||/輪郭|粒子|波|光|線|文字|形/.test(registry.effects[i-1][0]));s.tech=other(pool,s.tech);delete s.spots;delete s.lead;break}
+ case 'tech':{let pool=registry.effects.map((_,i)=>i+1);if(curated)pool=pool.filter(i=>i>=1285||/輪郭|粒子|波|光|線|文字|形/.test(registry.effects[i-1][0]));s.tech=other(pool,s.tech);delete s.spots;delete s.lead;delete s.clock;break}
  case 'font':s.font=other(theaterFontPool(),s.font);break;
  case 'typography':s.typography=other(registry.typography.filter(r=>!curated||r[0]==='original'||!['基準線','サイズ'].includes(r[2])).map(r=>r[0]),s.typography);break;
  case 'layout':{const own=registry.formatLayouts.filter(r=>r[1]===s.format).map(r=>r[0]);const general=registry.layouts.filter(r=>!r[0].startsWith('editorial-format-')).map(r=>r[0]);s.layout=other(curated&&own.length?['format-auto',...own]:[...general,...own],s.layout);break}
@@ -119,7 +120,7 @@ function generateRaw(from){const s={...from,text:$('word').value,subtitle:$('sub
 // The jacket itself lives in this tab only, so nothing kept or shared refers to it.
 let jacketBitmap=null;
 const withoutJacket=({jacket,jacketBack,...state})=>state;
-function labUrl(s){s=withoutJacket(lyricsPublicState(s));delete s.jacketLayout;const url=new URL('./lab.html',location.href);url.searchParams.set('tech',s.tech);const p=new URLSearchParams();for(const [k,v] of Object.entries(s))if(k!=='tech')p.set(k,String(v));if(artMode!=='free')p.set('artMode',artMode);p.set('play','0');url.hash=p.toString();return url.href}
+function labUrl(s){s=withoutJacket(lyricsPublicState(s));delete s.jacketLayout;delete s.clock;const url=new URL('./lab.html',location.href);url.searchParams.set('tech',s.tech);const p=new URLSearchParams();for(const [k,v] of Object.entries(s))if(k!=='tech')p.set(k,String(v));if(artMode!=='free')p.set('artMode',artMode);p.set('play','0');url.hash=p.toString();return url.href}
 function theaterUrl(state=current?.state??base){
  state=withoutJacket(lyricsPublicState(state));
  const url=new URL('./theater.html',location.href);url.searchParams.set('tech',state.tech);
@@ -224,7 +225,7 @@ function setPlaying(v){lyricsPlayback(v);playing=v;if(!v)discardPrefetch();if(!v
 // cancels the next cut but does not freeze time-driven effects in the current work.
 // Most works do not change with time. One which was the same for two seconds is
 // asked for once a second, and later still less, until it moves again.
-const motionPause=()=>!(current.still>=12)?150:current.still>=30&&!liveMotion()?4000:1000;
+const motionPause=()=>current.state.clock?500:!(current.still>=12)?150:current.still>=30&&!liveMotion()?4000:1000;
 // The loop runs while something moves. Otherwise it sleeps until the next work or
 // the next look at this one, and no longer than a quarter of a second.
 let frameJob=0,frameTimer=0;
@@ -247,7 +248,7 @@ function frame(now){
     const dt=Math.min(current.still>=12?5:.35,(now-lastMotion)/1000);lastMotion=now;motionBusy=true;
     // Over a live ground the clock already runs, and letters which did not
     // change for two seconds are asked for less often.
-    const e=current,g=epoch,live=liveMotion(),s=live?{...e.state}:{...e.state,time:e.state.time+dt};
+    const e=current,g=epoch,live=liveMotion(),s=live?{...e.state}:{...e.state,time:(e.state.clock?musicClock():null)??e.state.time+dt};
     requestRender(s,0,false,g,live).then(bitmap=>{
      if(settings.motion&&g===epoch&&current===e&&!exporting){
       const layered=live&&bitmap.letters,mark=layered?hashBitmap(bitmap.letters,160):hashBitmap(bitmap,800);e.still=mark===e.mark?(e.still||0)+1:0;e.mark=mark;
@@ -336,4 +337,4 @@ async function applyArtDirection(value){
  finally{artDirectionUpdating=false;artControl?.sync(artMode,current?.state.artDirection);refreshUI();syncTheaterUrl();prefetch()}
 }
 artControl=ArtDirection.mount($('theaterArtDirection'),artMode,applyArtDirection,applyArtDirection);
-window.addEventListener('hashchange',()=>location.reload());refreshUI();$('notice').classList.add('visible');setTimeout(()=>{if(!ready)notify('描画エンジンを準備できませんでした。ページを再読み込みしてください。',10000)},15000);renderer.src='./lab.html?thumbnail=1&theater=1&v=lead1';wake();
+window.addEventListener('hashchange',()=>location.reload());refreshUI();$('notice').classList.add('visible');setTimeout(()=>{if(!ready)notify('描画エンジンを準備できませんでした。ページを再読み込みしてください。',10000)},15000);renderer.src='./lab.html?thumbnail=1&theater=1&v=round1';wake();

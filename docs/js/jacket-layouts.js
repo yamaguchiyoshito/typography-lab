@@ -28,10 +28,10 @@ const jacketLayoutIds=jacketLayoutRows.map(r=>r[0]);
 // Two set type on the picture or its veil. Only solid lettering carries that, so hairlines,
 // tables and veils are kept for the plans with a ground of their own.
 const jacketOverLayouts=new Set(['cross','veil']);
-const jacketOverTechs=new Set([13,28,74,82,155,192,233,261,1044,1066,1144,1154,1166,1186,1208,1311,1312,1316,1317,1318,1320,1322,1327,1329,1330,1333,1334,1335,1342,1345,1346,1347,1353,1355,1357,1358,1359,1363,1364,1365,1369,1370,1371,1374,1381,1383,1394,1395,1400,1401,1411,1426,1427,1428,1447,1450,1452,1454,1466,1472,1473,1475,1486,1489,1491,1493,1494,1496,1500]);
+const jacketOverTechs=new Set([13,28,74,82,155,192,233,261,1144,1154,1166,1186,1208,1311,1312,1316,1317,1318,1320,1322,1327,1329,1330,1333,1334,1335,1342,1345,1346,1347,1353,1355,1357,1358,1359,1363,1364,1365,1369,1370,1371,1374,1381,1383,1394,1395,1400,1401,1411,1426,1427,1428,1447,1450,1452,1454,1466,1472,1473,1475,1486,1489,1491,1493,1494,1496,1500,1525,1528,1533,1535]);
 // Left out: colours of their own, which no jacket has chosen, and three which
 // print a note when the title has no reading in kana.
-const jacketLeftOut=new Set([1313,1314,1315,1432,1433,1434,1435,1436,1437,1516,1517,1518]);
+const jacketLeftOut=new Set([1313,1314,1315,1432,1433,1434,1435,1436,1437,1516,1517,1518,1527,1529,1530,1532]);
 // Beside a picture a technique needs a title which can be read, no colours but
 // those of the page, and weight. Of all in the Lab, drawn beside six covers, these
 // carry it besides the compositions of the Art Directions. A line of type stands
@@ -45,15 +45,15 @@ const jacketReachSettings=['original','editorial-dual-scale','editorial-echo'];
 const jacketSettings=[...jacketReachSettings,'format-auto','editorial-block','editorial-scale','editorial-overlay','grid','diagonal','arc','editorial-asym','editorial-justify','editorial-center-stack','editorial-right-stack','editorial-baseline'];
 // Kanji have four times the strokes of a letter. Doubled, sheared, smeared or
 // drawn out to a width of their own they close up, and a sign apart from its word
-// is no longer read. For a title in Japanese these stay, seen with two titles: in
+// is no longer read. Hangul is as dense. For a title in either these stay, seen with two titles: in
 // the first list every sign keeps its place, so a line may be divided anywhere.
-const jacketJapanese=text=>/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(text||'');
+const jacketJapanese=text=>/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}\p{Script=Hangul}]/u.test(text||'');
 const jacketOpenClose=[39,98,247,471,504,1126];
 const jacketOpenReach=[13,74,82,93,192,232,282,438,1133,1136,1137,1154,1180,1184,1186,1188,1206,1208,1235];
 const jacketOpenFigures=[47,95,101,124,125,127,231,233,248,254,255,425,451,480,494,496,500,508,517,595,664,690,692,1141,1146,1169,1192];
 const jacketOpenSettings=['format-auto','editorial-block','editorial-dual-scale','editorial-echo','editorial-overlay','editorial-asym','editorial-center-stack','editorial-right-stack','editorial-baseline'];
 // The compositions of the Art Directions which do the same to them.
-const jacketClosed=new Set([45,199,1155,1193,1220,1326,1333,1335,1339,1355,1360,1364,1365,1369,1370,1371,1385,1387,1389,1393,1394,1395,1405,1406,1407,1411,1412,1413,1419,1423,1424,1425,1429,1430,1431,1440,1441,1442,1443,1444,1445,1446,1448,1449,1456,1457,1458,1478,1484,1485,1486,1487,1488,1491,1496,1497,1504,1505,1506,1520,1521,1524]);
+const jacketClosed=new Set([45,199,1155,1193,1220,1326,1333,1335,1339,1355,1360,1364,1365,1369,1370,1371,1385,1387,1389,1393,1394,1395,1405,1406,1407,1411,1412,1413,1419,1423,1424,1425,1429,1430,1431,1440,1441,1442,1443,1444,1445,1446,1448,1449,1456,1457,1458,1478,1484,1485,1486,1487,1488,1491,1496,1497,1503,1504,1505,1506,1520,1521,1524]);
 // What the Lab offers beside a jacket: a line, or a figure, and its settings.
 function jacketTechsFor(text,figure){
  const open=jacketJapanese(text);
@@ -71,6 +71,11 @@ const jacketParts=(text,tech)=>jacketGrids.has(tech)&&Array.from(text||'').lengt
 // shares and frequencies, numbered notes and pages, and two forms of one word. Most
 // await a subtitle written for them. Beside a jacket it is the artist, set apart.
 const jacketForeign=new Set([1408,1409,1410,1429,1430,1431,1438,1439,1440,1444,1445,1446,1450,1451,1452,1453,1454,1455,1474,1475,1476,1490,1495,1496,1497,1501,1504,1505,1506,1510,1511,1512,1513,1514,1515,1519,1520,1521,1522,1523,1524]);
+// These two show a time. With the length of the song and where it stands they tell
+// it truly and come up as well; without it they would show a time of nothing.
+const jacketClocks=[1474,1476];
+// Light itself: on a middle or pale ground it has nothing to shine in.
+const jacketGlows=new Set([1441,1442,1443,1447,1448,1449]);
 const jacketReads=(text,tech)=>!jacketForeign.has(tech)&&!jacketParts(text,tech)&&!(jacketJapanese(text)&&jacketClosed.has(tech));
 // The grounds of a page: see jacket-grounds.js, where they are drawn.
 const jacketGroundRows=[

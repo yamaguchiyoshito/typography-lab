@@ -57,16 +57,6 @@ const TheaterMusicVisuals=(()=>{
    return {ink:hex(ink),bg:hex(bg)};
  }
  // The base is a weighted mixture, not the single most frequent pixel.
- function backgroundPalette(profile,preferred){
-   const entries=albumToneDecode(profile.albumTone).entries;
-   const base=entries.reduce((a,e)=>a.map((v,i)=>v+e.color[i]*e.weight),[0,0,0]);
-   const options=[rgb(profile.dark),rgb(profile.light),[18,18,18],[250,248,244]];
-   if(/^#[0-9a-f]{6}$/i.test(preferred||''))options.unshift(rgb(preferred));
-   const score=c=>entries.reduce((n,e)=>n+e.weight*Math.min(7,contrast(c,e.color)),0);
-   options.sort((a,b)=>score(b)-score(a));
-   const ink=options.find(c=>contrast(c,base)>=3)||options[0];
-   return {bg:hex(base),ink:hex(ink)};
- }
  // Four colours for a page on which the jacket itself stands: paper, ink and
  // two accents, all taken from its hues. Lightness is chosen in OKLab, so that
  // no ground is muddy and the picture never sinks into it. r in 0..1 decides.
@@ -81,6 +71,19 @@ const TheaterMusicVisuals=(()=>{
  }
  const toned=(c,L,share,most)=>{const [,a,b]=toLab(c),C=Math.hypot(a,b)||1e-6,k=Math.min(C*share,most)/C;return fromLab([L,a*k,b*k])};
  const readable=(c,ground,least)=>{const up=toLab(ground)[0]<.6;let [L,a,b]=toLab(c),out=c;for(let i=0;i<40&&contrast(out,ground)<least;i++){L=clamp(L+(up?.02:-.02));out=fromLab([L,a,b])}return out};
+ // The colours of a jacket as the whole page, without the picture. Their mean would
+ // be mud where a picture has both dark and light, so the page decides for night or
+ // day, and every tone moves there in its own hue and order: ink stays clear on all.
+ function tonePage(profile,r,night=false){
+   const source=albumToneDecode(profile.albumTone),labs=source.entries.map(e=>toLab(e.color)),L=labs.map(c=>c[0]),mean=source.entries.reduce((n,e,i)=>n+L[i]*e.weight,0),hued=c=>Math.hypot(...toLab(c).slice(1));
+   const dark=night||r<clamp(1.5-mean*1.7,.15,.85),low=Math.min(...L),span=Math.max(.001,Math.max(...L)-low),from=dark?.13:.965-Math.min(.13,span*.25),to=dark?.13+Math.min(.34,span*.6):.965;
+   // A deep shade holds less colour than a light one before it turns garish.
+   const entries=source.entries.map((e,i)=>{const l=from+(L[i]-low)/span*(to-from);return {...e,color:toned(e.color,l,1.05,dark?l*.27:.1)}});
+   const middle=toLab(entries.reduce((n,e)=>n.map((v,i)=>v+e.color[i]*e.weight),[0,0,0])),worst=fromLab([dark?to:from,middle[1],middle[2]]);
+   const vivid=[...source.entries].sort((p,q)=>hued(q.color)*Math.sqrt(q.weight)-hued(p.color)*Math.sqrt(p.weight)).map(e=>e.color),ink=dark?toned(vivid[0],.965,.2,.02):toned(vivid[0],.19,.35,.04),used=[ink];
+   const next=least=>{const c=vivid.map(v=>readable(v,worst,least)).find(c=>used.every(u=>Math.hypot(...toLab(c).map((v,i)=>v-toLab(u)[i]))>.1))||fromLab([dark?.78:.42,...toLab(ink).slice(1)]);used.push(c);return hex(c)};
+   return {bg:hex(fromLab(middle)),ink:hex(ink),spots:next(3.2)+','+next(2.6),tone:albumToneEncode(entries,source.detail,source.contrast)};
+ }
  // over: the type crosses the picture, so paper and picture must lie on the
  // same side of the ink; otherwise one of them would swallow the letters.
  // A veil sinks into the paper instead, so there the nearest grounds are best.
@@ -169,5 +172,5 @@ const TheaterMusicVisuals=(()=>{
      return await createImageBitmap(canvas);
    }finally{source.close()}
  }
- return {analyze,palette,backgroundPalette,pagePalette,envelope,timeState,imageProfile,printBitmap};
+ return {analyze,palette,pagePalette,tonePage,envelope,timeState,imageProfile,printBitmap};
 })();

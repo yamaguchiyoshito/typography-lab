@@ -1,0 +1,1 @@
+NSAppleEventsUsageDescription = "讀取正在播放的歌名與封面，製作成作品。歌名與歌手不會傳送到此 Mac 以外。";

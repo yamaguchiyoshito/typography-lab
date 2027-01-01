@@ -14,7 +14,15 @@ jobs:
       - uses: actions/checkout@v4
       - run: mac/build.sh
       - name: Play
-        run: mac/dist/Theater.app/Contents/MacOS/Theater --check "$PWD/check" 400
+        run: mac/dist/Theater.app/Contents/MacOS/Theater --check "$PWD/check" 400 -AppleLanguages "(ja-JP)"
+      - name: Other languages
+        run: |
+          set -- en-US en ko-KR ko zh-Hant-TW zh-Hant zh-Hant-HK zh-HK fr-FR en
+          while [ $# -gt 0 ]; do
+            mac/dist/Theater.app/Contents/MacOS/Theater --check "$PWD/check/$1" 4 -AppleLanguages "($1)"
+            grep "\"language\" : \"$2\"" "check/$1/report.json"
+            shift 2
+          done
       - name: Pack
         if: always()
         run: ditto -c -k --keepParent mac/dist/Theater.app Theater.zip

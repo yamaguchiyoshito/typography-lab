@@ -45,16 +45,18 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await p.click('#musicSettings');await p.click('#sourceMusic');await p.waitForFunction(()=>current.state.text==='First');assert.equal(calls,0);
  await p.click('[data-album-bg=album-field]');await p.waitForFunction(()=>current.state.background==='album-field'&&!!albumToneDecode(current.state.bgTone));assert.equal(calls,1);
  await p.screenshot({path:'/tmp/album4-theater-desktop.png'});
+ // A page is light or dark with the technique. Places and amounts are of the picture.
+ const shape=tone=>tone.split('.').map((e,i)=>i>1?e.slice(6):e).join('.');
  const first=await p.evaluate(()=>({tone:current.state.bgTone,profile:albumToneDecode(current.state.bgTone),url:theaterUrl(),link:labUrl(current.state),images:screen.toDataURL()}));assert.equal(first.profile.version,2);assert.equal(first.profile.entries.length,12);assert(first.profile.entries.every(e=>Number.isFinite(e.x)&&Number.isFinite(e.y)&&Number.isFinite(e.spread)));assert(first.profile.entries.every(e=>e.weight>0));assert(first.url.includes('bgTone=')&&!first.url.includes(artData));
- const images=[first.images];for(const id of ['album-pigment','album-atmosphere','album-planes','album-strata','album-veil','album-contours','album-current','album-horizon','album-mosaic','album-radial','album-spectrum','album-flute','album-discs','album-weave']){await p.click('[data-album-bg='+id+']');await p.waitForFunction(id=>current.state.background===id,id);images.push(await p.evaluate(()=>screen.toDataURL()));assert.equal(await p.evaluate(()=>current.state.bgTone),first.tone)}assert.equal(new Set(images).size,15);
+ const images=[first.images];for(const id of ['album-pigment','album-atmosphere','album-planes','album-strata','album-veil','album-contours','album-current','album-horizon','album-mosaic','album-radial','album-spectrum','album-flute','album-discs','album-weave']){await p.click('[data-album-bg='+id+']');await p.waitForFunction(id=>current.state.background===id,id);images.push(await p.evaluate(()=>screen.toDataURL()));assert.equal(shape(await p.evaluate(()=>current.state.bgTone)),shape(first.tone))}assert.equal(new Set(images).size,15);
  await p.click('[data-album-bg=random]');await p.waitForFunction(()=>new URLSearchParams(location.hash.slice(1)).get('albumBgMode')==='random'&&albumBackgroundIds.has(current.state.background));
  await p.waitForFunction(()=>!musicTextPending);const randomFirst=await p.evaluate(()=>current.state.jacketLayout||current.state.background);
  await p.click('#closeMusic');await p.click('#next');await p.waitForFunction(old=>(current.state.jacketLayout||current.state.background)!==old&&albumBackgroundIds.has(current.state.background),randomFirst);
  const randomNext=await p.evaluate(()=>({id:current.state.jacketLayout||current.state.background,url:theaterUrl(),tone:current.state.bgTone}));
- assert.equal(new URLSearchParams(new URL(randomNext.url).hash.slice(1)).get('albumBgMode'),'random');assert.equal(randomNext.tone,first.tone);
+ assert.equal(new URLSearchParams(new URL(randomNext.url).hash.slice(1)).get('albumBgMode'),'random');assert.equal(shape(randomNext.tone),shape(first.tone));
  await p.waitForTimeout(1200);assert.equal(await p.evaluate(()=>current.state.jacketLayout||current.state.background),randomNext.id);
  await p.click('#musicSettings');await p.click('[data-album-bg=album-veil]');await p.waitForFunction(()=>current.state.background==='album-veil');
- await p.click('#closeMusic');await p.click('#next');await p.waitForFunction(()=>!advanceBusy&&history.length>1);assert.equal(await p.evaluate(()=>current.state.bgTone),first.tone);
+ await p.click('#closeMusic');await p.click('#next');await p.waitForFunction(()=>!advanceBusy&&history.length>1);assert.equal(shape(await p.evaluate(()=>current.state.bgTone)),shape(first.tone));
  artData=arts[1];song={...song,id:'2',title:'Second',album:'Second Album'};
  await p.waitForFunction(old=>current.state.text==='Second'&&current.state.bgTone&&current.state.bgTone!==old,first.tone,{timeout:15000});assert(calls>=2);
  const second=await p.evaluate(()=>({tone:current.state.bgTone,url:theaterUrl(),link:labUrl(current.state)}));

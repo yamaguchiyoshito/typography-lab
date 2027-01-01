@@ -2,7 +2,7 @@
 // Measure at a common size, then project the ink into the design's own grid.
 // All lettering is drawn at the destination resolution, including crops.
 const {paintChirashi,paintCartouche,paintZuan,paintSecession}=(()=>{
- const jp=s=>/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(s);
+ const jp=s=>/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(s);
  const clamp=(v,lo,hi)=>Math.max(lo,Math.min(v,hi));
  const scale=d=>clamp(.72+.28*d.size,.76,1.12);
  function rect(c,color,x,y,w,h){c.fillStyle=color;c.fillRect(x,y,w,h)}
