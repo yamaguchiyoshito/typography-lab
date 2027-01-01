@@ -64,17 +64,17 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   const r=await p.evaluate(tech=>read({...current.state,tech,a:60,b:60}),tech);assert(r.hues>0,'technique '+tech);
  }
 
- // The plans: in every format and variation the jacket is a whole square inside
+ // The plans: in every format and variation the picture is whole and inside
  // the page, nothing but crossing type lies on it, and nothing leaves the page.
  const faults=await p.evaluate(()=>{
   const out=[],inside=(b,w,h)=>b.x>=-.5&&b.y>=-.5&&b.x+b.w<=w+.5&&b.y+b.h<=h+.5,apart=(a,b)=>a.x+a.w<=b.x+.5||b.x+b.w<=a.x+.5||a.y+a.h<=b.y+.5||b.y+b.h<=a.y+.5;
-  for(const pixels of [0,100,200,300,600,1000,1600])for(const id of jacketLayoutIds)for(const [w,h] of [[1600,1000],[1000,1000],[900,1000],[1100,1000],[700,1000],[450,1000],[330,1000],[3000,1000]])for(let seed=0;seed<1000;seed+=pixels?7:3){
-   const plan=jacketPlan(id,seed,w,h,pixels),types=plan.types||[plan.type],bad=why=>out.push([id,seed,w,h,pixels,why].join(' '));
+  for(const ratio of [1,16/9,4/3,2.35])for(const pixels of ratio===1||ratio===16/9?[0,100,200,300,600,1000,1600]:[0,480,1280])for(const id of jacketLayoutIds)for(const [w,h] of [[1600,1000],[1000,1000],[900,1000],[1100,1000],[700,1000],[450,1000],[330,1000],[3000,1000]])for(let seed=0;seed<1000;seed+=pixels||ratio!==1?7:3){
+   const plan=jacketPlan(id,seed,w,h,pixels,ratio),types=plan.types||[plan.type],bad=why=>out.push([id,seed,w,h,pixels,ratio.toFixed(2),why].join(' '));
    // A small file is never blown up: one of its pixels stays within a point
    // of the screen, whatever the format. Below 200 pixels it keeps a fifth.
    if(pixels>=200&&plan.pictures.some(p=>p.w/pixels>Math.max(w/1600,h/1000)+1e-6))bad('enlarged');
    for(const p of plan.pictures){
-    if(Math.abs(p.w-p.h)>.01)bad('not square');if(!inside(p,w,h))bad('picture outside');
+    if(Math.abs(p.w-p.h*ratio)>.01)bad('not its shape');if(!inside(p,w,h))bad('picture outside');
     if(plan.pictures.some(q=>q!==p&&!apart(p,q)))bad('pictures overlap');if(plan.slip&&!apart(p,plan.slip))bad('slip on picture');
    }
    if(plan.slip&&!inside(plan.slip,w,h))bad('slip outside');
@@ -95,15 +95,15 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  // from the file to the page. Only the veil runs past the page.
  const scales=await p.evaluate(async()=>{
   const bad=[];
-  for(const [iw,ih] of [[600,600],[600,593],[640,360],[300,900],[3000,3000],[2400,1600]]){
+  for(const [iw,ih] of [[600,600],[600,593],[640,360],[1280,720],[300,900],[3000,3000],[2400,1600]]){
    const source=document.createElement('canvas');source.width=iw;source.height=ih;source.getContext('2d').fillRect(0,0,iw,ih);
    const kept=await TheaterMusicVisuals.printBitmap(await new Promise(r=>source.toBlob(r)));
    if(Math.abs(kept.width/kept.height-iw/ih)>.004)bad.push('stored '+[iw,ih,kept.width,kept.height]);
    for(const id of jacketLayoutIds)for(const [w,h] of [[1600,1000],[1000,1000],[700,1000],[3000,1000]])for(let seed=0;seed<1000;seed+=97){
-    const c=document.createElement('canvas').getContext('2d'),plan=jacketPlan(id,seed,w,h),calls=[];c.canvas.width=w;c.canvas.height=h;c.drawImage=(...a)=>calls.push(a);
+    const c=document.createElement('canvas').getContext('2d'),plan=jacketPlan(id,seed,w,h,0,jacketRatioOf(kept.width,kept.height)),calls=[];c.canvas.width=w;c.canvas.height=h;c.drawImage=(...a)=>calls.push(a);
     drawJacketPictures(c,plan,kept,{ink:'#111111',bg:'#eeeeee'});
     if(calls.length!==plan.pictures.length+(plan.veil?1:0)||calls.some(a=>a.length!==5||Math.abs(a[3]/a[4]-kept.width/kept.height)>1e-6))bad.push([id,seed,w,h,iw,ih].join());
-    plan.pictures.forEach((q,i)=>{const a=calls[i+(plan.veil?1:0)];if(a[1]<q.x-.01||a[2]<q.y-.01||a[1]+a[3]>q.x+q.w+.01||a[2]+a[4]>q.y+q.h+.01)bad.push('past its square '+id)});
+    plan.pictures.forEach((q,i)=>{const a=calls[i+(plan.veil?1:0)];if(a[1]<q.x-.01||a[2]<q.y-.01||a[1]+a[3]>q.x+q.w+.01||a[2]+a[4]>q.y+q.h+.01)bad.push('past its place '+id)});
    }
    kept.close();
   }return bad;
@@ -114,10 +114,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  // size, so a link and an export of any size show the same arrangement.
  const sizes=await p.evaluate(()=>({
   few:jacketLayoutIds.filter(id=>!jacketFits(id,300)),none:jacketLayoutIds.filter(id=>jacketFits(id,90)),all:jacketLayoutIds.every(id=>jacketFits(id,1000)&&jacketFits(id,0)),
-  token:jacketLayoutParse('plate.137.600'),old:jacketLayoutParse('plate.137'),wrong:jacketLayoutParse('plate.137.600.1'),
+  token:jacketLayoutParse('plate.137.600'),wide:jacketLayoutParse('plate.137.1600x900'),old:jacketLayoutParse('plate.137'),wrong:jacketLayoutParse('plate.137.600.1'),
   scaled:jacketLayoutIds.every(id=>{const a=jacketPlan(id,137,800,500,600),b=jacketPlan(id,137,2400,1500,600);return a.pictures.every((q,i)=>Math.abs(q.w*3-b.pictures[i].w)<1e-6&&Math.abs(q.x*3-b.pictures[i].x)<1e-6)})
  }));
- assert.deepEqual(sizes,{few:['half','cross','slip'],none:['stamp','row','veil'],all:true,token:{id:'plate',seed:137,side:600},old:{id:'plate',seed:137,side:0},wrong:null,scaled:true});
+ assert.deepEqual(sizes,{few:['half','cross','slip'],none:['stamp','row','veil'],all:true,token:{id:'plate',seed:137,side:600,ratio:1},wide:{id:'plate',seed:137,side:1600,ratio:1600/900},old:{id:'plate',seed:137,side:0,ratio:1},wrong:null,scaled:true});
 
  // Type across the jacket: untouched away from the type, legible around it, with
  // or without the picture in the letters.

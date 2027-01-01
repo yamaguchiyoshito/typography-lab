@@ -95,10 +95,10 @@ const jacketBackSheets=Array.from({length:4},()=>document.createElement('canvas'
 const jacketPageSheet=document.createElement('canvas').getContext('2d'),jacketTypeSheet=document.createElement('canvas').getContext('2d');
 let jacketField=null,jacketFieldKey='';
 // A link carries no picture, only its tones. They take its place on the page.
-function jacketToneField(state){
- const key=[state.bgTone,state.ink,state.bg].join();if(jacketFieldKey===key)return jacketField;
- jacketField=document.createElement('canvas');jacketField.width=jacketField.height=600;
- paintAlbumBackground('album-field',{c:jacketField.getContext('2d'),W:600,H:600,a:1,s:1,seed:321,fg:'#ffffff',bg:bg()},state.bgTone);
+function jacketToneField(state,ratio=1){
+ const key=[state.bgTone,state.ink,state.bg,ratio].join();if(jacketFieldKey===key)return jacketField;
+ jacketField=document.createElement('canvas');jacketField.width=600*Math.max(1,ratio);jacketField.height=600;
+ paintAlbumBackground('album-field',{c:jacketField.getContext('2d'),W:jacketField.width,H:600,a:1,s:1,seed:321,fg:'#ffffff',bg:bg()},state.bgTone);
  jacketFieldKey=key;return jacketField;
 }
 let jacketPageKey='',jacketPagePlan=null;
@@ -146,10 +146,10 @@ function beginJacketPage(state){
  const chosen=jacketLayoutParse(state.jacketLayout);
  if(!chosen||!albumBackgroundIds.has(currentBackground.id))return null;
  const pw=canvas.width,ph=canvas.height,page=jacketPageSheet,caption=subtitleText(),family=$('font').value,accent=validArtSpots(state.spots)?.split(',')[0]||ink();
- const image=jacketImages.get(state.jacketBack)||(albumToneDecode(state.bgTone)?jacketToneField(state):null);if(!image)return null;
+ const image=jacketImages.get(state.jacketBack)||(albumToneDecode(state.bgTone)?jacketToneField(state,chosen.ratio):null);if(!image)return null;
  const key=JSON.stringify([state.jacketLayout,state.jacketBack,state.bgTone,caption,family,document.fonts.check('500 20px '+family,caption||' '),pw,ph,ink(),bg(),accent]);
  // While a work moves, only its type is drawn anew.
- if(key!==jacketPageKey){jacketPagePlan=paintJacketPage(page,jacketPlan(chosen.id,chosen.seed,pw,ph,chosen.side),image,caption,family,accent,pw,ph);jacketPageKey=key}
+ if(key!==jacketPageKey){jacketPagePlan=paintJacketPage(page,jacketPlan(chosen.id,chosen.seed,pw,ph,chosen.side,chosen.ratio),image,caption,family,accent,pw,ph);jacketPageKey=key}
  const plan=jacketPagePlan;
  const area=Object.fromEntries(Object.entries(plan.type).map(([k,v])=>[k,Math.round(v)]));
  const prior={W,H,fullH,DPR,caption:$('subtitle').value,background:currentBackground};

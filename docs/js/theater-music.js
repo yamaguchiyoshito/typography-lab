@@ -10,15 +10,26 @@
  const status=byId('musicStatus'),trackLabel=byId('musicTrack'),meta=byId('musicMeta');
  const transport=byId('musicTransport'),transportToggle=byId('musicPlayPause'),upgrade=byId('musicControlUpgrade');
  const artOptions=byId('musicArtOptions'),timeOptions=byId('musicTimeOptions'),preview=byId('musicArtPreview');
- const request=(path,options)=>fetch(local+path,{mode:'cors',cache:'no-store',credentials:'omit',redirect:'error',...options});
- // Two players, one manner: what plays now, its picture, and four commands.
+ const request=async(path,options)=>{const res=await fetch(local+path,{mode:'cors',cache:'no-store',credentials:'omit',redirect:'error',...options});if(!res.ok)throw Error('bridge HTTP');return res.json()};
+ // The program on the Mac speaks for both apps, each below an address of its own.
+ const onMac=(name,app,path,more)=>({name,item:'曲',
+   now:signal=>request(path+'now-playing',{method:'GET',signal}),artwork:signal=>request(path+'artwork',{signal}),
+   control:(command,signal)=>request(path+'control',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({command}),signal}),
+   says:data=>data.state==='not-running'?app+'アプリの起動を待っています':data.state==='stopped'?'接続済み · 曲の再生を待っています':data.reason==='permission'?'Macの'+app+'操作許可を確認してください':app+'の再生情報を取得できません',
+   lost:'未接続 · Macの連携プログラムを確認',failed:app+'の操作に失敗しました。連携を確認してください。',noTime:'再生位置なし · 連携v2を確認',...more});
+ const spotify=onMac('Spotify','Spotify','spotify/',{button:byId('sourceSpotify')}),readSpotify=spotify.now;let heard=null;
+ spotify.now=async signal=>{
+   let data;try{data=await readSpotify(signal)}
+   // Programs before v4 refuse Spotify, but still answer for Music.
+   catch(error){if(signal.aborted)throw error;await request('now-playing',{method:'GET',signal});throw Object.assign(Error('old bridge'),{says:'連携プログラムをv4に更新してください'})}
+   // An advertisement is not the song. What was there before it stays.
+   if(/^spotify:ad\b/.test(data.id||''))return heard||{...data,state:'stopped'};
+   heard=data.state==='playing'||data.state==='paused'?data:null;return data;
+ };
+ // Three players, one manner: what plays now, its picture, and four commands.
  const sources={
-   apple:{name:'Apple Music',item:'曲',button:byId('sourceMusic'),
-     async now(signal){const res=await request('now-playing',{method:'GET',signal});if(!res.ok)throw Error('bridge HTTP');return res.json()},
-     async artwork(signal){const res=await request('artwork',{signal});if(!res.ok)throw Error('artwork HTTP');return res.json()},
-     async control(command,signal){const res=await request('control',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({command}),signal}),data=await res.json();if(!res.ok)throw Error('Music command');return data},
-     says:data=>data.state==='not-running'?'Musicアプリの起動を待っています':data.state==='stopped'?'接続済み · 曲の再生を待っています':data.reason==='permission'?'MacのMusic操作許可を確認してください':'Musicの再生情報を取得できません',
-     lost:'未接続 · Macの連携プログラムを確認',failed:'Musicの操作に失敗しました。連携を確認してください。',noTime:'再生位置なし · 連携v2を確認'},
+   apple:onMac('Apple Music','Music','',{button:byId('sourceMusic')}),
+   spotify,
    youtube:{name:'YouTube',item:'動画',button:byId('sourceYoutube'),now:TheaterYoutube.now,artwork:TheaterYoutube.artwork,control:TheaterYoutube.control,
      says:data=>data.state==='stopped'?'接続済み · 動画の再生を待っています':'YouTubeのタブを再読み込みしてください',
      lost:'未接続 · 拡張機能を追加し、このページを再読み込み',failed:'YouTubeの操作に失敗しました。動画のタブを確認してください。',noTime:'再生位置なし · 生配信など'}
@@ -32,7 +43,7 @@
  // the picture keeps the composition and the field.
  const placements=['image',...jacketLayoutIds.map(id=>'image-'+id)],placed=mode=>placements.includes(mode);
  let albumBgMode=[...placements,...albumBackgroundIds,'random'].includes(initial.get('albumBgMode'))?initial.get('albumBgMode'):/^image-/.test(initial.get('albumBgMode')||'')?'image':'off';
- let latest=null,profile=null,artKey=null,artAttempt=null,artUrl=null,visualBase=null,dirty=true,lastTime=-1,artRevision=0,jacketId=0,jacketSide=0,jacketThumb=null;
+ let latest=null,profile=null,artKey=null,artAttempt=null,artUrl=null,visualBase=null,dirty=true,lastTime=-1,artRevision=0,jacketId=0,jacketSide=0,jacketRatio=1,jacketThumb=null;
  const wantsPalette=()=>selected&&['album','fusion'].includes(preset);
  const wantsAlbumBg=()=>selected&&albumBgMode!=='off';
  const wantsArt=()=>wantsPalette()||wantsAlbumBg();
@@ -58,9 +69,10 @@
  let previewTone;
  function updateAlbumPreviews(){
    const token=profile?.albumTone||albumPreviewTone;
-   if(token===previewTone)return;previewTone=token;
+   const look=token+jacketSide+'x'+jacketRatio;if(look===previewTone)return;previewTone=look;
    const palette=profile?TheaterMusicVisuals.backgroundPalette(profile):{ink:'#fff8df',bg:'#374057'};
    for(const card of document.querySelectorAll('.album-cards [data-album-bg]')){
+     card.hidden=card.dataset.albumBg==='image-sleeve'&&jacketRatio>1;
      const canvas=card.querySelector('canvas');if(!canvas)continue;
      if(placed(card.dataset.albumBg)){paintPlacement(canvas,card.dataset.albumBg);continue}
      paintAlbumBackground(card.dataset.albumBg,{c:canvas.getContext('2d'),W:canvas.width,H:canvas.height,a:1,s:1,seed:321,fg:palette.ink,bg:palette.bg},token);
@@ -71,7 +83,7 @@
    const c=canvas.getContext('2d'),{width:w,height:h}=canvas,colours=profile?TheaterMusicVisuals.pagePalette(profile,.1,['image-cross','image-veil'].includes(mode),mode==='image-veil'):{ink:'#26302b',bg:'#efeee8'};
    c.globalAlpha=1;c.fillStyle=colours.bg;c.fillRect(0,0,w,h);
    const draw=(id,x,y,pw,ph)=>{
-     const plan=jacketPlan(id,3,pw,ph,jacketSide);c.save();c.translate(x,y);c.beginPath();c.rect(0,0,pw,ph);c.clip();
+     const plan=jacketPlan(id,3,pw,ph,jacketSide,jacketRatio);c.save();c.translate(x,y);c.beginPath();c.rect(0,0,pw,ph);c.clip();
      drawJacketPictures(c,plan,jacketThumb,profile?{...colours,accent:colours.spots.split(',')[0]}:{ink:'#8fa79a',bg:colours.bg});
      if(plan.slip){c.fillStyle=colours.bg;c.fillRect(plan.slip.x,plan.slip.y,plan.slip.w,plan.slip.h)}
      const t=plan.type||plan.types.at(-1),bar=Math.min(t.h*.2,t.w*.16,ph*.13);c.fillStyle=colours.ink;
@@ -79,7 +91,7 @@
      c.restore();
    };
    if(mode!=='image'){draw(mode.slice(6),0,0,w,h);return}
-   ['half','plate','sleeve','row','stamp','veil'].filter(id=>jacketFits(id,jacketSide)).slice(0,4).forEach((id,i)=>draw(id,(i%2)*(w/2+1),Math.floor(i/2)*(h/2+1),w/2-1,h/2-1));
+   ['half','plate','sleeve','row','stamp','veil'].filter(id=>jacketFits(id,jacketSide,jacketRatio)).slice(0,4).forEach((id,i)=>draw(id,(i%2)*(w/2+1),Math.floor(i/2)*(h/2+1),w/2-1,h/2-1));
  }
  function updateSwatches(){
    updateAlbumPreviews();
@@ -147,19 +159,19 @@
    };
    musicArtworkPrepare=(s,renew=false)=>{
      if(!wantsAlbumBg()||albumBackgroundIds.has(albumBgMode)){const {_albumBg,...rest}=s;return rest}
-     const kept=jacketLayoutParse(s._albumBg),valid=kept?albumBgMode==='image-'+kept.id||['random','image'].includes(albumBgMode)&&jacketFits(kept.id,jacketSide):albumBgMode==='random'&&albumBackgroundIds.has(s._albumBg);
+     const kept=jacketLayoutParse(s._albumBg),valid=kept?albumBgMode==='image-'+kept.id||['random','image'].includes(albumBgMode)&&jacketFits(kept.id,jacketSide,jacketRatio):albumBgMode==='random'&&albumBackgroundIds.has(s._albumBg);
      if(!renew&&valid)return s;
      const draw=list=>list[Math.floor(Math.random()*list.length)];
      // The jacket itself comes up more often than its colours alone.
      if(albumBgMode==='random'&&Math.random()<.3)return {...(renew?composed(s):s),_albumBg:draw([...albumBackgroundIds].filter(id=>id!==(s._albumBg||current?.state.background)))};
      const last=jacketLayoutParse(s._albumBg||current?.state.jacketLayout)?.id,fixed=placed(albumBgMode)&&albumBgMode!=='image';
-     let id=fixed?albumBgMode.slice(6):draw(jacketLayoutIds.filter(id=>id!==last&&jacketFits(id,jacketSide)));
+     let id=fixed?albumBgMode.slice(6):draw(jacketLayoutIds.filter(id=>id!==last&&jacketFits(id,jacketSide,jacketRatio)));
      if(renew)s=composed(s,id);
      // Art Direction has already chosen the type. Where it can carry a picture,
      // it often does, or those two plans would hardly ever be seen.
-     if(!fixed&&artMode!=='free'&&jacketOverTechs.has(s.tech)&&Math.random()<.35)id=draw([...jacketOverLayouts].filter(id=>id!==last&&jacketFits(id,jacketSide)))||id;
+     if(!fixed&&artMode!=='free'&&jacketOverTechs.has(s.tech)&&Math.random()<.35)id=draw([...jacketOverLayouts].filter(id=>id!==last&&jacketFits(id,jacketSide,jacketRatio)))||id;
      // A work whose type cannot lie on a picture gets a ground of its own.
-     if(!fixed&&!jacketSuits(id,s.tech))id=draw(jacketLayoutIds.filter(id=>id!==last&&!jacketOverLayouts.has(id)&&jacketFits(id,jacketSide)));
+     if(!fixed&&!jacketSuits(id,s.tech))id=draw(jacketLayoutIds.filter(id=>id!==last&&!jacketOverLayouts.has(id)&&jacketFits(id,jacketSide,jacketRatio)));
      return {...s,_albumBg:id+'.'+Math.floor(Math.random()*1000)};
    };
    musicArtworkTransform=s=>{
@@ -172,7 +184,7 @@
        const palette=place?TheaterMusicVisuals.pagePalette(profile,place.seed*.618034%1,jacketOverLayouts.has(place.id),place.id==='veil'):TheaterMusicVisuals.backgroundPalette(profile,result.ink);
        result.bg=palette.bg;result.ink=palette.ink;spots=palette.spots;
        result.background=place?'album-field':albumBackgroundIds.has(albumBgMode)?albumBgMode:albumBackgroundIds.has(_albumBg)?_albumBg:ids[(Number(s.seed)||0)%ids.length];
-       if(place){result.jacketBack=jacketId;result.jacketLayout=_albumBg+'.'+jacketSide}
+       if(place){result.jacketBack=jacketId;result.jacketLayout=_albumBg+'.'+jacketSide+(jacketRatio>1?'x'+Math.round(jacketSide/jacketRatio):'')}
        result.bgTone=profile.albumTone;result.bgStrength=100;result.bgScale=105;result.bgMotion=!place&&albumMovingIds.has(result.background)?50:0;delete result.bgSignal;
      }
      result=ArtDirection.withSpots(result,spots||ArtDirection.recolour(s,result.ink,result.bg).spots);
@@ -190,7 +202,7 @@
    session++;clearTimeout(timer);controller?.abort();controller=null;commandController?.abort();commandController=null;commandBusy=false;transportState="unknown";transportCompatible=false;renderTransport();artController?.abort();artController=null;cancelUpdate();
  }
  function clearArtwork(){
-   artController?.abort();artController=null;artRevision++;profile=null;jacketThumb=null;jacketSide=0;artAttempt=null;
+   artController?.abort();artController=null;artRevision++;profile=null;jacketThumb=null;jacketSide=0;jacketRatio=1;artAttempt=null;
    if(artUrl)URL.revokeObjectURL(artUrl);artUrl=null;preview.hidden=true;preview.removeAttribute('src');byId('albumBgStatus').textContent=albumBgText();
    byId('musicArtFile').value='';updateSwatches();
  }
@@ -199,7 +211,7 @@
    const [result,bitmap]=await Promise.all([TheaterMusicVisuals.imageProfile(blob),TheaterMusicVisuals.printBitmap(blob)]);
    if(!selected||token!==session||key!==artKey||revision!==artRevision||!wantsArt()){bitmap.close();return}
    jacketBitmap?.bitmap.close();jacketBitmap={id:++jacketId,bitmap};
-   jacketSide=Math.max(bitmap.width,bitmap.height);jacketThumb=document.createElement('canvas');jacketThumb.width=240;jacketThumb.height=Math.max(1,Math.round(240*bitmap.height/bitmap.width));
+   jacketSide=Math.max(bitmap.width,bitmap.height);jacketRatio=jacketRatioOf(bitmap.width,bitmap.height);jacketThumb=document.createElement('canvas');jacketThumb.width=240;jacketThumb.height=Math.max(1,Math.round(240*bitmap.height/bitmap.width));
    {const c=jacketThumb.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(bitmap,0,0,jacketThumb.width,jacketThumb.height)}
    if(artUrl)URL.revokeObjectURL(artUrl);artUrl=URL.createObjectURL(blob);preview.src=artUrl;preview.hidden=false;
    profile=result;dirty=true;byId('albumBgStatus').textContent=albumBgText();setArtStatus('ジャケット解析済み');updateSwatches();discardPrefetch();
@@ -323,8 +335,8 @@
      }else{
        lyricsObserve(null);setStatus(source.says(data),data.state!=='error');
      }
-   }catch{
-     if(selected&&token===session){lyricsObserve(null);setStatus(source.lost);transportState='unknown';renderTransport()}
+   }catch(error){
+     if(selected&&token===session){lyricsObserve(null);setStatus(error.says||source.lost);transportState='unknown';renderTransport()}
    }finally{
      clearTimeout(timeout);
      if(controller===abort)controller=null;
@@ -335,7 +347,7 @@
    stopPolling();source=next;selected=enabled;lyricsConnection(enabled);if(current&&!lyricsActive)delete current.rawState;trackKey=null;latest=null;visualBase=null;lastTime=-1;dirty=true;clearArtwork();artKey=null;
    manual.setAttribute('aria-pressed',String(!enabled));
    for(const s of Object.values(sources))s.button.setAttribute('aria-pressed',String(enabled&&s===source));
-   byId('musicSetup').hidden=enabled&&source!==sources.apple;byId('youtubeSetup').hidden=enabled&&source!==sources.youtube;
+   byId('musicSetup').hidden=enabled&&source===sources.youtube;byId('youtubeSetup').hidden=enabled&&source!==sources.youtube;
    info.hidden=!enabled;meta.hidden=true;
    byId('word').readOnly=enabled;byId('subtitle').readOnly=enabled;
    refreshControls();renderTransport();discardPrefetch();resetClock();prefetch();

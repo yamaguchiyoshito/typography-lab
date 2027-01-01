@@ -19,18 +19,22 @@ class TestBridge(unittest.TestCase):
         def provider():
             self.calls += 1
             return {"state": "playing", "title": "楽曲", "artist": "作曲家", "id": "1"}
-        self.server.cache = bridge.MusicCache(provider)
         self.art_calls = 0
         def artwork(track):
             self.art_calls += 1
             return {"mime": "image/png", "image": "dummy"}
-        self.server.artwork = bridge.ArtworkCache(artwork)
         self.commands = []
         def control(command):
             self.commands.append(command)
             return {"ok": True, "state": "paused" if command == "pause" else "playing"}
-        self.server.control = control
-        self.server.control_lock = threading.Lock()
+        self.server.music = bridge.Player(provider, artwork, control)
+        self.spotify_commands = []
+        def spotify_control(command):
+            self.spotify_commands.append(command)
+            return {"ok": True, "state": "playing"}
+        self.server.spotify = bridge.Player(
+            lambda: {"state": "paused", "title": "Other", "artist": "Band", "id": "spotify:track:1", "artwork": "https://i.scdn.co/image/x"},
+            lambda track: {"mime": "image/jpeg", "image": track["artwork"][-1]}, spotify_control)
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
 
@@ -98,6 +102,38 @@ class TestBridge(unittest.TestCase):
         self.request()
         self.assertEqual(self.calls, 2)  # The command invalidated cached metadata.
         self.assertEqual(self.commands, ["previous", "next", "pause", "play"])
+
+    def test_spotify_is_apart_from_music(self):
+        code, _, body = self.request(path="/v1/spotify/now-playing")
+        data = json.loads(body)
+        self.assertEqual((code, data["title"], data["bridge"]), (200, "Other", 4))
+        self.assertNotIn("artwork", data)
+        self.assertEqual(self.calls, 0)
+        data = json.loads(self.request(path="/v1/spotify/artwork")[2])
+        self.assertEqual((data["available"], data["image"], data["id"]), (True, "x", "spotify:track:1"))
+        self.assertEqual(self.request(path="/v1/spotify/now-playing", origin="https://example.org")[0], 403)
+        for path in ("/v1/spotify", "/v1/spotify/", "/v1/spotify/other", "/v1/spotify/v1/now-playing"):
+            self.assertEqual(self.request(path=path)[0], 403)
+        headers = {"Content-Type": "application/json"}
+        self.assertEqual(self.request("POST", path="/v1/spotify/control", extra=headers, body='{"command":"next"}')[0], 200)
+        self.assertEqual((self.commands, self.spotify_commands), ([], ["next"]))
+
+    def test_spotify_cover_only_from_its_own_server(self):
+        ran = []
+        original = bridge.subprocess.run
+        class Done:
+            stdout = b"\xff\xd8\xff\xe0rest"
+        bridge.subprocess.run = lambda command, **_: ran.append(command) or Done
+        try:
+            cover = "i.scdn.co/image/ab67616d0000b273abcdef0123456789"
+            self.assertEqual(bridge.read_spotify_artwork({"artwork": "https://" + cover})["mime"], "image/jpeg")
+            bridge.read_spotify_artwork({"artwork": "http://" + cover})
+            self.assertEqual([c[-1] for c in ran], ["https://" + cover] * 2)
+            for url in ("", "-o/tmp/x", "file:///etc/passwd", "https://example.org/image/ab67616d0000b273abcdef", "https://i.scdn.co.example.org/image/ab67616d0000b273abcdef", "https://i.scdn.co/image/ab67616d0000b273?x"):
+                self.assertIsNone(bridge.read_spotify_artwork({"artwork": url}))
+            self.assertEqual(len(ran), 2)
+        finally:
+            bridge.subprocess.run = original
 
     def test_preflight(self):
         code, headers, _ = self.request("OPTIONS", extra={"Access-Control-Request-Method": "GET", "Access-Control-Request-Private-Network": "true"})
