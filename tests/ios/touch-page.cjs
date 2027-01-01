@@ -24,6 +24,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  const fills=()=>p.waitForFunction(()=>current?.bitmap&&Math.abs(current.bitmap.width/current.bitmap.height/(innerWidth/innerHeight)-1)<.02&&!musicTextPending&&!advanceBusy,null,{timeout:30000});
  const work=()=>p.evaluate(()=>{const {tech,seed,jacketLayout,font}=current.state;return JSON.stringify({tech,seed,jacketLayout,font})});
  await fills();const first=await work();await p.setViewportSize({width:820,height:1180});await fills();assert.equal(await work(),first);
+ // As finely upright as on its side.
+ assert.deepEqual(await p.evaluate(()=>[current.bitmap.width,current.bitmap.height].map(n=>Math.round(n/devicePixelRatio/20)*20)),[660,960]);
  await p.evaluate(()=>{window.before=current;document.getElementById('next').click()});await p.waitForFunction(()=>current!==before,null,{timeout:30000});await fills();
  await p.setViewportSize({width:852,height:393});await fills();
  await p.evaluate(()=>{window.before=current;document.getElementById('prev').click()});await p.waitForFunction(()=>current!==before,null,{timeout:30000});await fills();assert.equal(await work(),first);

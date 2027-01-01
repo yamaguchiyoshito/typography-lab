@@ -7,6 +7,14 @@
   const style=document.createElement('style');
   style.textContent='.theater-head,#notice,#controls,#musicDock,.panel{display:none!important}html,body{background:#000;-webkit-user-select:none;user-select:none}';
   document.head.append(style);
+  // Held upright, the page would draw at six tenths of the screen: its limits are
+  // for a wide window. Here the long side has the limit of the width.
+  const fit=fitRenderer;
+  window.fitRenderer=()=>{
+   fit();const {width:w,height:h}=document.querySelector('#theater').getBoundingClientRect();if(h<=w||!w)return;
+   const scale=Math.min(1,960/h,700/w);renderer.style.width=Math.round(w*scale)+'px';renderer.style.height=Math.round(h*scale)+'px';
+  };
+  fitRenderer();
  });
  let told='',title='',since=0,turning=false;
  // A work is drawn for the screen as it is held. Turned, the same work is drawn anew.
