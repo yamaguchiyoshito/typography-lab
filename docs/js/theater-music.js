@@ -268,7 +268,7 @@
      const binary=atob(result.image),bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
      await acceptArtwork(new Blob([bytes],{type:result.mime}),key,token,revision);
    }catch{
-     if(selected&&token===session&&key===artKey&&revision===artRevision&&!profile&&wantsArt())setArtStatus('取得できません · 画像を指定');
+     if(selected&&token===session&&key===artKey&&revision===artRevision&&!profile&&wantsArt())setArtStatus('取得できません'+(byId('musicArtFile').disabled?'':' · 画像を指定'));
    }finally{
      clearTimeout(timeout);if(artController===abort)artController=null;
    }

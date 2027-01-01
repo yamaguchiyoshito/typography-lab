@@ -6,11 +6,12 @@
  const bridge='http://127.0.0.1:8765/v1/',site='https://yamaguchiyoshito.github.io/typography-lab/';
  const home=new URL('.',location.href).href,first=!location.hash,plain=window.fetch.bind(window);
 
- // The app is for the wall: the whole screen, no figures, one way of going on and
- // no Art Direction. The page reads all of this from its address.
+ // The app is for the wall: the whole screen, no figures, one way of going on, no
+ // Art Direction, and a jacket which stays a picture. The page reads all of this
+ // from its address.
  const kept=new URLSearchParams(location.hash.slice(1)),never=['format','silhouette','silLayout','silInteraction'];
  const changing=(kept.get('axes')??'tech,font,typography,layout,palette,background,params').split(',').filter(k=>k&&!never.includes(k));
- for(const k of [...kept.keys()])if(/^(mode|artMode|artDirection|format|matMargin|silhouette|sil[A-Z].*)$/.test(k))kept.delete(k);
+ for(const k of [...kept.keys()])if(/^(mode|artMode|artDirection|format|matMargin|silhouette|sil[A-Z].*|jacketInk)$/.test(k))kept.delete(k);
  kept.set('format','screen');kept.set('axes',changing.join(',')||'tech');history.replaceState(null,'','#'+kept);
 
  const ask=message=>webkit.messageHandlers.theater.postMessage(message);
@@ -29,13 +30,14 @@
  addEventListener('DOMContentLoaded',()=>{
   // Only what the app holds: the page, and Apple Music.
   const style=document.createElement('style');
-  style.textContent='#musicPanel .panel-tabs,#sourceSpotify,#sourceYoutube,#sourceShelf,#musicSetup,#youtubeSetup,#musicRetry,#getLocalFonts,.font-pool,.settings-section:has(>#modeChoices),#theaterArtDirection,.axis-heading>:not(h2),.axis-group:has([data-axis=format]),.axis-group:has([data-axis=silhouette]){display:none!important}';
+  style.textContent='#musicPanel .panel-tabs,.music-source-heading,#musicArtOptions,#musicTimeOptions,[data-music-preset=time],[data-music-preset=fusion],#musicSetup,#youtubeSetup,#musicRetry,#getLocalFonts,.font-pool,.settings-section:has(>#modeChoices),#theaterArtDirection,.axis-heading>:not(h2),.axis-group:has([data-axis=format]),.axis-group:has([data-axis=silhouette]){display:none!important}';
   document.head.append(style);
   // The song that plays is on the wall at once. A choice made later is in the
   // address, which the app keeps.
   const wait=setInterval(()=>{
    if(typeof current==='undefined'||!current)return;clearInterval(wait);
    const [text,rest]=['tech','params'].map(k=>document.querySelector('[data-axis='+k+']').closest('label'));text.parentNode.append(rest);
+   document.querySelector('#musicArtFile').disabled=true;
    document.querySelector('#sourceMusic').click();document.querySelector('[data-music-preset=album]').click();
    if(first)document.querySelector('[data-album-bg=image]').click();
   },50);
