@@ -35,7 +35,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await p.emulateMedia({reducedMotion:'reduce'});await open('radial');assert.equal(await p.evaluate(()=>liveMotion()),false);await p.emulateMedia({reducedMotion:'no-preference'});
 
  // Music sets the time of the letters; the ground neither stops nor leaps.
- await open('radial');await p.click('#musicSettings');await p.click('#sourceMusic');await p.waitForFunction(()=>current.state.text==='First');await p.click('[data-music-preset=time]');await p.waitForFunction(()=>musicTimeDriven&&!musicTextPending&&current.state.time===10);
+ await open('radial');await p.click('#musicSettings');await p.click('#sourceMusic');await p.waitForFunction(()=>current.state.text==='First');await p.click('[data-music-preset=time]');await p.waitForFunction(()=>musicTimeDriven&&!musicTextPending&&current.state.time===10&&Number.isFinite(current.flow));
  if(await p.evaluate(()=>albumMovingIds.has(current.state.background))){
    const flow=p.evaluate(async()=>{const list=[];for(let i=0;i<24;i++){list.push(current.flow);await new Promise(r=>setTimeout(r,100))}return list});await p.waitForTimeout(600);song={...song,position:90};
    const list=await flow,steps=list.slice(1).map((v,i)=>v-list[i]);assert.equal(await p.evaluate(()=>current.state.time),90);assert(steps.every(v=>v>=0&&v<.6),'flow '+steps);assert(list.at(-1)-list[0]>1,'flow goes on');
