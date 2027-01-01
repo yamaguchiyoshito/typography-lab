@@ -166,6 +166,7 @@ function beginJacketPage(state){
  canvas.width=area.w;canvas.height=area.h;ctx.setTransform(DPR,0,0,DPR,0,0);dirty=true;
  // Type on patterned paper lets it through, as type on a picture does.
  const over=!!plan.over||!!chosen.paper&&!plan.slip;
+ wholeWords=true;
  if(over)jacketBack={area,printed:jacketImages.has(state.jacket),key:key+state.jacket,paper:!plan.over};
  else currentBackground={...currentBackground,id:'plain'};
  return {
@@ -179,7 +180,7 @@ function beginJacketPage(state){
    return quality;
   },
   restore(){
-   jacketBack=null;({W,H,fullH,DPR}=prior);$('subtitle').value=prior.caption;currentBackground=prior.background;
+   wholeWords=false;jacketBack=null;({W,H,fullH,DPR}=prior);$('subtitle').value=prior.caption;currentBackground=prior.background;
    if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph;ctx.setTransform(DPR,0,0,DPR,0,0)}dirty=true;
   }
  };

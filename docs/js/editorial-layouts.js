@@ -7,14 +7,22 @@ function editorialBreaks(text){
  if(text!==editorialText){editorialText=text;editorialBoundaries=new Set();if(editorialSegmenter){let count=0;for(const part of editorialSegmenter.segment(text)){count+=Array.from(part.segment).length;editorialBoundaries.add(count)}}}
  return editorialBoundaries
 }
+// Where ids may be divided so that every part begins with a word.
+function editorialWhole(ids){
+ const text=ids.map(i=>glyphs[i].ch).join(''),inside=wordInsides(text),places=[];let at=0;
+ ids.forEach((i,k)=>{if(k&&!inside.has(at)&&glyphs[i].ch.trim())places.push(k);at+=glyphs[i].ch.length});
+ return places;
+}
 function editorialPlan(id){
  let runSerial=0;const result=[],n=glyphs.length,all=Array.from({length:n},(_,i)=>i);
  // Prefer word boundaries when available, but always preserve all input glyphs.
  const boundaries=editorialBreaks(glyphs.map(g=>g.ch).join(''));
  function splitAt(ids,count){
   const parts=[];let start=0;count=Math.min(ids.length,count);
+  // Words stay whole beside a jacket, even if that takes fewer lines.
+  const whole=wholeWords?editorialWhole(ids):null;if(whole)count=Math.min(count,whole.length+1);
   for(let j=0;j<count-1;j++){const target=start+(ids.length-start)/(count-j),limit=ids.length-(count-j-1);let best=-1,score=Infinity;
-   for(let k=start+1;k<=limit;k++){const scoreNow=Math.abs(k-target)+(boundaries.has(ids[k-1]+1)?0:1.05);if(scoreNow<score){best=k;score=scoreNow}}
+   for(let k=start+1;k<=limit;k++){if(whole&&(!whole.includes(k)||whole.filter(v=>v>k).length<count-j-2))continue;const scoreNow=Math.abs(k-target)+(boundaries.has(ids[k-1]+1)?0:1.05);if(scoreNow<score){best=k;score=scoreNow}}
    parts.push(ids.slice(start,best));start=best}
   parts.push(ids.slice(start));return parts
  }

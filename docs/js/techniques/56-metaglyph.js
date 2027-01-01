@@ -30,10 +30,20 @@ const metaGlyphSpecs=[
 const metaGlyphById=new Map(metaGlyphSpecs.map((r,i)=>['meta-'+r[0],i]));
 const isMetaPreset=id=>metaGlyphById.has(id),isMetaMode=id=>id>=1285&&id<1285+metaGlyphSpecs.length;
 registerTechniques(metaGlyphSpecs.map((r,i)=>[1285+i,r[1],'字形構成',r[2],r[3],r[4],'主題の大きな字形を小さな文字の集合で構成する。副題がある場合は小文字の素材に利用する。']),function(a,b){paintMetaGlyph(mode-1285,a,b)});
+// The most even way to part a title into so many rows between its words.
+function metaRows(text,rows){
+ const inside=wordInsides(text),places=[];let i=0;for(const ch of text){if(i&&ch.trim()&&!inside.has(i))places.push(i);i+=ch.length}
+ let best=null;const long=row=>Array.from(row).reduce((n,ch)=>n+(ch.charCodeAt(0)>255?2:1),0);
+ const part=(from,left,done)=>{
+  if(left===1){const out=[...done,text.slice(from).trim()],most=Math.max(...out.map(long));if(!best||most<best.most)best={most,out};return}
+  for(const at of places)if(at>from)part(at,left-1,[...done,text.slice(from,at).trim()]);
+ };
+ if(places.length<=24)part(0,rows,[]);return best?.out||null;
+}
 let metaSurface=null,metaSurfaceCtx=null,metaMaskCache=null;
 function metaMacro(a,b,source=null){
  const mw=Math.max(1,Math.min(720,Math.round(W))),mh=Math.max(1,Math.round(H*mw/W)),rx=mw/W,ry=mh/H;
- const key=source?null:JSON.stringify([W,H,word(),$('font').value,$('weight').value,$('size').value]);
+ const key=source?null:JSON.stringify([W,H,wholeWords,word(),$('font').value,$('weight').value,$('size').value]);
  if(key&&metaMaskCache?.key===key)return metaMaskCache;
  if(!metaSurface){metaSurface=document.createElement('canvas');metaSurfaceCtx=metaSurface.getContext('2d',{willReadFrequently:true})}
  metaSurface.width=mw;metaSurface.height=mh;const c=metaSurfaceCtx,spans=[];
@@ -43,6 +53,7 @@ function metaMacro(a,b,source=null){
   const chars=Array.from(word().trim()||' ');let best=null;
   for(let rows=1;rows<=Math.min(4,chars.length);rows++){
    const count=Math.ceil(chars.length/rows),lines=[];for(let i=0;i<chars.length;i+=count)lines.push(chars.slice(i,i+count).join(''));
+   if(wholeWords&&!wordsWhole(chars.join(''),lines)){const whole=metaRows(chars.join(''),rows);if(!whole)continue;lines.splice(0,lines.length,...whole)}
    c.font=font(100);const max=Math.max(1,...lines.map(x=>c.measureText(x).width));
    const size=Math.min(W*.87/max*100,H*.83/(lines.length*1.03))*Number($('size').value)/100;
    if(!best||size>best.size)best={lines,size};

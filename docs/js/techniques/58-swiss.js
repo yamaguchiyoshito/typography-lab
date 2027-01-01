@@ -29,14 +29,37 @@ registerTechniques(swissEffectSpecs.map(([name,desc],i)=>[swissFirst+i,name,'Swi
 // Keep graphemes intact, prefer punctuation / space / word boundaries, and
 // strongly penalise hanging particles, opening brackets and orphan lines.
 const swissBreakCache=new Map();
+// Beside a jacket a title is read at a glance, so its words stay whole there:
+// see beginJacketPage. Elsewhere a break within a word is only dear.
+let wholeWords=false;
+const wordInsideCache=new Map();
+// The places, as offsets in the text, at which a line must not begin.
+function wordInsides(text){
+ if(wordInsideCache.has(text))return wordInsideCache.get(text);
+ const inside=new Set(),whole=(at,part)=>{let i=at;for(const ch of part){if(i>at)inside.add(i);i+=ch.length}};
+ if(typeof Intl.Segmenter==='function')for(const p of new Intl.Segmenter('ja',{granularity:'word'}).segment(text))if(p.isWordLike)whole(p.index,p.segment);
+ // A dictionary divides loan words which it does not know. A very long one may
+ // be divided where it says so.
+ for(const m of text.matchAll(/[\p{Script=Latin}\d'’]+|[\p{Script=Katakana}ー]+/gu))if(Array.from(m[0]).length<=10)whole(m.index,m[0]);
+ for(const m of text.matchAll(/(?<=[^\s、。,.!！?？・「『（(])(?:[のをはへがにともでや](?![\p{Script=Hiragana}])|[。、，,.!！?？：；…」』）)】〉》・ーゃゅょぁぃぅぇぉっャュョァィゥェォッ])/gu))inside.add(m.index);
+ for(const m of text.matchAll(/[「『（(【〈《“]/gu))inside.add(m.index+1);
+ if(wordInsideCache.size>=32)wordInsideCache.delete(wordInsideCache.keys().next().value);
+ wordInsideCache.set(text,inside);return inside;
+}
+// Whether rows, in their order in the text, all begin at a word.
+function wordsWhole(text,rows){
+ const inside=wordInsides(text);let at=0;
+ return rows.every(row=>{const i=text.indexOf(row,at);if(i<0)return true;at=i+row.length;return !inside.has(i)});
+}
 function swissBreakData(text){
- if(swissBreakCache.has(text))return swissBreakCache.get(text);
+ const key=(wholeWords?'1':'0')+text;if(swissBreakCache.has(key))return swissBreakCache.get(key);
  const chars=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('ja',{granularity:'grapheme'}).segment(text)].map(p=>p.segment):Array.from(text);
  const boundaries=new Set();
  if(typeof Intl.Segmenter==='function')for(const p of new Intl.Segmenter('ja',{granularity:'word'}).segment(text))boundaries.add(p.index);
  let offset=0;const costs=chars.map((ch,i)=>{
   const prev=chars[i-1]||'',pos=offset;offset+=ch.length;
   if(!i)return 0;
+  if(wholeWords&&wordInsides(text).has(pos))return 60;
   if(/[「『（【〈《(“]/u.test(prev)||/^[。、，,.!！?？；：…」』）】〉》ゃゅょぁぃぅぇぉっー]/u.test(ch))return 100;
   if(/\s/u.test(ch))return 20;
   if(/\s/u.test(prev)||/[、。,.!！?？:：／/]/u.test(prev))return 0;
@@ -46,7 +69,7 @@ function swissBreakData(text){
  });
  const info={chars,costs};
  if(swissBreakCache.size>=32)swissBreakCache.delete(swissBreakCache.keys().next().value);
- swissBreakCache.set(text,info);return info;
+ swissBreakCache.set(key,info);return info;
 }
 function swissLines(text,count,widthOf){
  const {chars,costs}=swissBreakData(text),n=chars.length;
@@ -76,7 +99,7 @@ function swissSplit(text){
  const source=text.trim();
  if(!source||/^[a-zA-Z0-9'-]+$/.test(source))return [source];
  const lines=swissLines(source,2,s=>Array.from(s).length);
- return lines.length?lines:[source];
+ return lines.length&&!(wholeWords&&!wordsWhole(source,lines))?lines:[source];
 }
 function swissMeasure(family,weight,tracking){
  // Measure once at a large reference size for stable subpixel alignments.

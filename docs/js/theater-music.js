@@ -161,17 +161,20 @@
      const axes=['tech','typography','layout','params'].filter(k=>settings.axes.has(k));
      if(artMode!=='free'||!['random','curated'].includes(settings.mode)||!axes.includes('tech'))return s;
      let next=s;
+     // A Japanese title takes a face which has its signs, or one the user added.
+     if(settings.axes.has('font')&&jacketJapanese(s.text)){const own=theaterFontPool().filter(f=>japaneseFonts.has(f)||localFontName(f));if(own.length)s={...s,font:fresh('font',own,Math.min(5,own.length-1))};next=s}
      // Half of the works come from the rest of the Lab, in a setting of their own.
      if(Math.random()<.5){
-       const figure=!jacketOverLayouts.has(id)&&Math.random()<.35,tech=fresh('tech',(figure?jacketFigureTechs:[...jacketCloseTechs,...jacketReachTechs]).filter(t=>jacketSuits(id,t)));
+       const figure=!jacketOverLayouts.has(id)&&Math.random()<.35,tech=fresh('tech',jacketTechsFor(s.text,figure).filter(t=>jacketSuits(id,t)));
        const {lead,artDirection,...rest}=s;next={...rest,tech};
-       if(axes.includes('layout'))next.layout=figure?'original':fresh('layout',jacketReachTechs.includes(tech)?jacketReachSettings:jacketSettings,4);
+       if(axes.includes('layout'))next.layout=figure?'original':fresh('layout',jacketSettingsFor(s.text,tech),4);
        if(axes.includes('typography'))next.typography='original';
        if(axes.includes('params')){next.a=35+Math.floor(Math.random()*40);next.b=40+Math.floor(Math.random()*40);next.seed=1+Math.floor(Math.random()*999)}
        return next;
      }
      const made=ArtDirection.activeProfiles.filter(p=>p.compositions);
-     for(let i=0;i<24;i++){const p=made[Math.floor(Math.random()*made.length)];next=ArtDirection.generate(s,registry,p.id,{axes});if(jacketSuits(id,next.tech)&&!seen.tech?.includes(next.tech))break}
+     let fit=null;for(let i=0;i<32;i++){const p=made[Math.floor(Math.random()*made.length)];next=ArtDirection.generate(s,registry,p.id,{axes});if(!jacketSuits(id,next.tech)||!jacketReads(s.text,next.tech))continue;fit=next;if(!seen.tech?.includes(next.tech))break}
+     next=fit||next;
      fresh('tech',[next.tech]);
      delete next.artDirection;return next;
    };

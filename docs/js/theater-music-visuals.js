@@ -92,13 +92,29 @@ const TheaterMusicVisuals=(()=>{
    const grounds=[[toned(hue,.962,.16,.014),3],[toned(hue,.17,.25,.028),2.2],[toned(hue,.27,.5,.06),1.6]];
    if(C(hue)>.035)grounds.push([toned(hue,.885,.45,.05),1.3],[clear(main),1.5],[clear(hue),1.7]);
    if(vivid[1]&&C(vivid[1].color)>.05)grounds.push([clear(vivid[1].color),1]);
+   // Beside a pale jacket black lies farthest and would win nearly every time,
+   // though nothing in the picture is black. Its faint tints make the paper
+   // instead: every hue it holds, however little of it, and seldom a deep shade.
+   const pale=mean[0]>.6;
+   if(pale){
+     const turn=c=>{const [,a,b]=toLab(c);return Math.atan2(b,a)},far=(p,q)=>Math.abs(Math.atan2(Math.sin(turn(p)-turn(q)),Math.cos(turn(p)-turn(q))));
+     const of=(c,L,share)=>{const [,a,b]=toLab(c),n=Math.hypot(a,b)||1e-6,k=Math.min(share,n*2.2,held*3)/n;return fromLab([L,a*k,b*k])};
+     // White, grey and black alone stay so: how much colour the whole picture holds.
+     const held=entries.reduce((n,e)=>n+C(e.color)*e.weight,0),tints=[];for(const e of vivid)if(C(e.color)>.009&&tints.length<3&&tints.every(t=>far(t,e.color)>.6))tints.push(e.color);
+     // On near-white pictures the paper is a step darker, or the edge is lost.
+     const top=Math.max(mean[0],toLab(main)[0]),white=top>.85,L=white?Math.min(.83,top-.1):.93,share=white?.034:.024;
+     grounds.splice(0,3,[toned(hue,.962,.16,.014),2.4],[toned(hue,.27,.5,.035),.35]);
+     if(!tints.length)tints.push(vivid[0].color);
+     for(const g of grounds)if(toLab(g[0])[0]<.6)g[1]*=.5;
+     tints.forEach((t,i)=>grounds.push([of(t,L,share),i?1.5:2.4],[of(t,.37,.03),i?.3:.5]));
+   }
    // Far from the picture as a whole and from its largest tone, often its rim.
    const away=c=>Math.min(...[mean,toLab(main)].map(from=>Math.hypot(...toLab(c).map((v,i)=>(v-from[i])*(i?1.6:1)))));
    const clearOf=L=>entries.reduce((n,e)=>n+(contrast(e.color,fromLab([L,0,0]))>=3?e.weight:0),0),dim=clearOf(.955)>=clearOf(.2);
    const sided=over?grounds.filter(([c])=>toLab(c)[0]<.6===dim):grounds;
    // The square has to show its edge: no paper of the picture's own tone.
-   const framed=veil?sided:sided.filter(([c])=>away(c)>=.14);
-   const weighed=(framed.length?framed:sided).map(([c,w])=>[c,w*(.06+(veil?Math.max(0,1-away(c)/.4):Math.min(1,away(c)/.34)**1.5))]);
+   const framed=veil?sided:sided.filter(([c])=>away(c)>=(pale?.09:.14));
+   const weighed=(framed.length?framed:sided).map(([c,w])=>[c,w*(.06+(veil?Math.max(0,1-away(c)/.4):Math.min(1,away(c)/(pale?.15:.34))**1.5))]);
    let at=r*weighed.reduce((n,[,w])=>n+w,0);const bg=(weighed.find(([,w])=>(at-=w)<0)||weighed[0])[0],light=toLab(bg)[0]>.6;
    const plain=light?toned(hue,.2,.35,.04):toned(hue,.955,.2,.022),used=[];
    const next=least=>{
