@@ -122,10 +122,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  // size, so a link and an export of any size show the same arrangement.
  const sizes=await p.evaluate(()=>({
   few:jacketLayoutIds.filter(id=>!jacketFits(id,300)),none:jacketLayoutIds.filter(id=>jacketFits(id,90)),all:jacketLayoutIds.every(id=>jacketFits(id,1000)&&jacketFits(id,0)),
-  token:jacketLayoutParse('plate.137.600'),wide:jacketLayoutParse('plate.137.1600x900'),high:jacketLayoutParse('plate.137.800x1200'),slim:jacketLayoutParse('plate.137.300x900'),old:jacketLayoutParse('plate.137'),wrong:jacketLayoutParse('plate.137.600.1'),
+  token:jacketLayoutParse('plate.137.600'),wide:jacketLayoutParse('plate.137.1600x900'),high:jacketLayoutParse('plate.137.800x1200'),slim:jacketLayoutParse('plate.137.300x900'),old:jacketLayoutParse('plate.137'),paper:jacketLayoutParse('plate.137.600x900~optic-film').paper,wrong:jacketLayoutParse('plate.137.600.1'),
   scaled:jacketLayoutIds.every(id=>{const a=jacketPlan(id,137,800,500,600),b=jacketPlan(id,137,2400,1500,600);return a.pictures.every((q,i)=>Math.abs(q.w*3-b.pictures[i].w)<1e-6&&Math.abs(q.x*3-b.pictures[i].x)<1e-6)})
  }));
- assert.deepEqual(sizes,{few:['half','cross','slip','split','chips','rules'],none:['stamp','row','column','corners','veil'],all:true,token:{id:'plate',seed:137,side:600,ratio:1},wide:{id:'plate',seed:137,side:1600,ratio:1600/900},high:{id:'plate',seed:137,side:1200,ratio:800/1200},slim:{id:'plate',seed:137,side:900,ratio:1},old:{id:'plate',seed:137,side:0,ratio:1},wrong:null,scaled:true});
+ assert.deepEqual(sizes,{few:['half','cross','slip','split','chips','rules'],none:['stamp','row','column','corners','veil'],all:true,token:{id:'plate',seed:137,side:600,ratio:1,paper:''},wide:{id:'plate',seed:137,side:1600,ratio:1600/900,paper:''},high:{id:'plate',seed:137,side:1200,ratio:800/1200,paper:''},slim:{id:'plate',seed:137,side:900,ratio:1,paper:''},old:{id:'plate',seed:137,side:0,ratio:1,paper:''},paper:'optic-film',wrong:null,scaled:true});
 
  // Type across the jacket: untouched away from the type, legible around it, with
  // or without the picture in the letters.
@@ -167,14 +167,36 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   }return out;
  });
  for(const s of sheets){assert.equal(s.cut,0,'whole jacket on '+s.id+' '+s.format);assert(s.colour>.002||s.id==='veil','picture on '+s.id+' '+s.format+': '+s.colour);assert(s.mass>.01,'type on '+s.id+' '+s.format+': '+s.mass);assert(s.same)}
+ // Every paper: seen, the same each time, whole pictures, and still a ground for
+ // small type, on a light and on a dark page.
+ const papers=await p.evaluate(async()=>{
+  const ids=jacketPapers(registry.backgrounds.map(b=>b.id)),out=[],data=async s=>{const a=await requestRender(s,480,true),d=imageCanvas(a).getContext('2d').getImageData(0,0,a.width,a.height);a.close();return d};
+  for(const [ink,bg,seed] of [['#15202b','#f6efe2',136],['#f3ece0','#1b1016',137]]){
+   const base={...current.state,tech:1317,typography:'original',layout:'original',format:'screen',jacket:undefined,ink,bg,spots:(seed%2?'#e0574a,#4f8fd0':'#a33325,#1f5d96')},plain=await data({...base,jacketLayout:'stamp.'+seed});
+   for(const id of ids){
+    const d=await data({...base,jacketLayout:'stamp.'+seed+'~'+id}),[w,h]=[d.width,d.height],picture=jacketPlan('stamp',seed,w,h).pictures[0],contrast=[];let changed=0,inside=0;
+    for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2){const k=(y*w+x)*4,c=[0,1,2].map(j=>d.data[k+j]),o=[0,1,2].map(j=>plain.data[k+j]),off=Math.max(...c.map((v,j)=>Math.abs(v-o[j])));
+     if(x>picture.x+2&&x<picture.x+picture.w-3&&y>picture.y+2&&y<picture.y+picture.h-3){if(off>3)inside++;continue}
+     if(off>2)changed++;if(o.every((v,j)=>Math.abs(v-parseInt(bg.slice(1+j*2,3+j*2),16))<2))contrast.push(ArtDirection.contrast('#'+c.map(v=>v.toString(16).padStart(2,'0')).join(''),ink))}
+    contrast.sort((a,b)=>a-b);out.push([id,bg,changed/(w*h/4),inside,contrast[Math.floor(contrast.length*.03)]]);
+   }
+  }return out;
+ });
+ assert(papers.length>180);if(process.env.PAPERS)console.log(papers.sort((a,b)=>a[4]-b[4]).slice(0,40).map(v=>v.map(n=>n.toFixed?.(2)??n).join(' ')).join('\n')+'\nfaint '+papers.sort((a,b)=>a[2]-b[2]).slice(0,12).map(v=>v.join(' ')).join('\n'));
+ for(const [id,bg,changed,inside,contrast] of papers){assert(changed>.002,'paper seen: '+id+bg+changed);assert.equal(inside,0,'picture over '+id);assert(contrast>=4,'legible on '+id+' '+bg+': '+contrast)}
+ // What came up lately waits, and a locked background keeps the paper plain.
+ const drawn=await p.evaluate(()=>{const axes=settings.axes,art=current.rawState??current.state,draw=n=>{let s=art;return Array.from({length:n},()=>{s=musicArtworkPrepare(generateRaw(s),true);return {tech:s.tech,layout:s.layout,paper:jacketLayoutParse(s._albumBg).paper}})};const mode=document.querySelector('[data-album-bg=image]');mode.click();
+  settings.axes=new Set(['tech','typography','layout','params','background']);const a=draw(300);settings.axes=new Set(['tech']);const b=draw(20);settings.axes=axes;
+  return {techs:new Set(a.map(s=>s.tech)).size,papers:new Set(a.map(s=>s.paper)).size,near:a.filter((s,i)=>a.slice(Math.max(0,i-8),i).some(q=>q.tech===s.tech)).length,cut:a.filter(s=>jacketReachTechs.includes(s.tech)&&![...artCompositions.values()].some(c=>c.tech===s.tech)&&!jacketReachSettings.includes(s.layout)).length,plain:b.every(s=>!s.paper),kept:new Set(b.map(s=>s.layout)).size}});
+ assert(drawn.techs>=150&&drawn.papers>=75&&drawn.near<=12&&drawn.cut===0&&drawn.plain,JSON.stringify(drawn));
  // Any plan: consecutive works differ, avoid unsuited techniques and hold.
  await p.click('[data-album-bg=image]');await p.click('#closeMusic');
  await p.evaluate(()=>{settings.axes=new Set(['tech','typography','layout','params'])});
  const run=[];for(let i=0;i<10;i++){
   await p.evaluate(()=>{window.before=current});await p.click('#next');await p.waitForFunction(()=>current!==before,null,{timeout:30000});
-  run.push(await p.evaluate(()=>{const s=current.state,plan=jacketLayoutParse(s.jacketLayout);return {id:plan.id,suits:jacketSuits(plan.id,s.tech),holds:jacketPageHolds(current.bitmap.quality),contrast:ArtDirection.contrast(s.ink,s.bg),composed:[...artCompositions.values()].some(c=>c.tech===s.tech)}}));
+  run.push(await p.evaluate(()=>{const s=current.state,plan=jacketLayoutParse(s.jacketLayout);return {id:plan.id,suits:jacketSuits(plan.id,s.tech),holds:jacketPageHolds(current.bitmap.quality),contrast:ArtDirection.contrast(s.ink,s.bg),listed:[...artCompositions.values()].some(c=>c.tech===s.tech)||[...jacketCloseTechs,...jacketReachTechs,...jacketFigureTechs].includes(s.tech)}}));
  }
- run.forEach((s,i)=>{assert(s.suits&&s.composed&&s.contrast>=4.5,JSON.stringify(s));if(i)assert.notEqual(s.id,run[i-1].id)});
+ run.forEach((s,i)=>{assert(s.suits&&s.listed&&s.contrast>=4.5,JSON.stringify(s));if(i)assert.notEqual(s.id,run[i-1].id)});
  assert(run.filter(s=>s.holds).length>=9,'sheets hold: '+JSON.stringify(run));
  await p.evaluate(()=>{settings.axes=new Set(['font'])});await p.click('#musicSettings');
  await p.click('[data-album-bg=random]');await p.waitForFunction(()=>new URLSearchParams(location.hash.slice(1)).get('albumBgMode')==='random'&&!musicTextPending);
