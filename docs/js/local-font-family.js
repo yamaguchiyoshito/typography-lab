@@ -23,6 +23,41 @@ const japaneseMinchoFonts=[
  ['"Hina Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif','ひな明朝','HinaMincho-Regular.woff2',true]
 ];
 const japaneseDisplayFonts=[...japaneseDecorativeFonts,...japaneseMinchoFonts];
+// A bundled face is no general choice. By itself it comes up only in the works it was
+// seen to suit, for a title of such a length, and only so often. The plain Mincho are
+// thin and go with much that is quiet; the stronger the character, the shorter the list.
+// Those which are not here are for a choice by hand: four too loud to share a page with
+// an effect, and three which are hardly told from the two plain ones, one of 10 MB.
+// A title which one of the first stretches over a single line, or into a small frame, is
+// too thin there beyond six signs.
+const quietLines=[13,192,232,438,1126,1133,1136,1137,1154,1180,1206,1208,1235,1396,1397,1398];
+const quietWorks=[...quietLines,1186,1317,1318,1319,1327,1328,1329,1381,1382,1383,1462,1464,1510];
+const displayFontPairs=new Map([
+ ['Shippori Mincho B1',{techs:quietWorks,length:[2,14],share:.3}],
+ ['Zen Old Mincho',{techs:quietWorks,length:[2,14],share:.3}],
+ ['Hina Mincho',{techs:[1186,1327,1328,1329,1351,1352,1353,1381,1382,1383,1396,1397,1398],length:[2,12],share:.5}],
+ ['SoukouMincho',{techs:[1317,1318,1319,1327,1328,1329,1351,1352,1353],length:[2,12],share:.5}],
+ ['Oradano-mincho-GSRR',{techs:[1369,1370,1371,1426,1427],length:[2,9],share:.4,noDash:true}],
+ ['Reggae One',{techs:[1333,1334,1372,1375],length:[4,9],share:.3}],
+ ['Train One',{techs:[1345,1346,1347,1351,1352,1353],length:[2,5],share:.3,plainArtist:true,outline:true}],
+ ['DotGothic16',{techs:[1343,1474,1476,1526,1531,1533],length:[2,9],share:.2}],
+ ['Palette Mosaic',{techs:[1322,1330],length:[4,10],share:.4,kana:true,plainArtist:true}]
+].map(([name,pair])=>[japaneseDisplayFonts.find(([css])=>css.startsWith('"'+name+'"'))[0],pair]));
+// `over` says that the type may lie on a picture, where a mere outline is lost.
+function displayFontSuits(css,tech,text,artist='',over=false){
+ const pair=displayFontPairs.get(css),title=(text||'').replace(/\s/g,''),length=Array.from(title).length;
+ if(!pair||!pair.techs.includes(tech)||length<pair.length[0]||length>(quietLines.includes(tech)?6:pair.length[1]))return false;
+ // One in kanji alone is read by the language of the page: a Chinese one may lack signs here.
+ const kana=/[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(title),kanji=/\p{Script=Han}/u.test(title)&&!/^zh/i.test(document.documentElement.lang);
+ if(!kana&&!kanji||/\p{Script=Hangul}/u.test(title+artist))return false;
+ // Drawn to the height of a sign, a worn dash is a block.
+ if(pair.noDash&&title.includes('ー')||pair.outline&&over)return false;
+ return !(pair.kana&&/[^\p{Script=Hiragana}\p{Script=Katakana}ー・]/u.test(title))&&!(pair.plainArtist&&/\p{Script=Han}/u.test(artist));
+}
+function displayFontFor(tech,text,artist,over){
+ const fit=[...displayFontPairs.keys()].filter(css=>displayFontSuits(css,tech,text,artist,over)),css=fit[Math.floor(Math.random()*fit.length)];
+ return css&&Math.random()<displayFontPairs.get(css).share?css:'';
+}
 const fontPresetGroups=[
  ["基本書体",[
   ["sans-serif", "ゴシック（標準）"],
@@ -82,6 +117,8 @@ const directionOnlyFonts=new Set(fontPresets.filter(([css])=>/^"(Dela Gothic One
 // Rounded Gothic is never taken by itself: only a choice by hand sets it. Of the
 // two, ui-rounded draws Japanese in the very same face.
 const handOnlyFonts=new Set(fontPresets.filter(([css])=>/^("Hiragino Maru Gothic ProN"|ui-rounded)/.test(css)).map(([css])=>css));
+// What a random choice leaves out.
+const pairedOnlyFonts=new Set(japaneseDisplayFonts.map(([css])=>css));
 // Faces which hold the signs of a Japanese title. In the others the browser sets
 // it in one and the same substitute, whichever was chosen. The two of Windows
 // are missing elsewhere.
