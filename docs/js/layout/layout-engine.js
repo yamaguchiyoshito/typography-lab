@@ -179,9 +179,10 @@ function extractArrangement(source,region){
  // Glyphs touch edge to edge. Halfway between two centres would lie inside a wide
  // letter next to a narrow space, and cut its side off. Where ink reaches over the
  // edge, the cut goes around it.
- // Only the rows with ink are looked at; the empty ones above and below are never drawn.
+ // Only the rows with ink are looked at; the empty ones above and below become transparent at once.
  const pixels=new Uint32Array(data.buffer),blank=(255<<24|B<<16|G<<8|R)>>>0,inked=y=>{for(let j=y*sw,end=j+sw;j<end;j++)if(pixels[j]!==blank)return true;return false};
  let top=0,bottom=sh;while(top<bottom&&!inked(top))top++;while(bottom>top&&!inked(bottom-1))bottom--;
+ pixels.fill(0,0,top*sw);pixels.fill(0,bottom*sw);
  const rows={data:data.subarray(top*sw*4),width:sw,height:bottom-top},paper=[R,G,B],ways=letterCuts(),cuts=ways.map(way=>{let past=0;return way.map(({at,left,right})=>{
   const c=Math.max(past,cut(at)),lo=Math.max(past,Math.min(c,Math.floor((left-ox)*rx-1))),hi=Math.min(sw,Math.max(c,Math.ceil((right-ox)*rx+1)));past=hi;
   return lo<hi||ways.length>1?inkSeam(rows,paper,c,lo,hi):null;

@@ -19,7 +19,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
     const draw=(to,i)=>{to.save();to.setTransform(DPR,0,0,DPR,0,0);to.font=font(fs);to.textAlign='center';to.textBaseline='middle';to.fillStyle='#111111';to.translate(at[i],H/2);to.scale(larger,larger);to.fillText(letters[i],0,0);to.restore()};
     const alone=letters.map((_,i)=>{x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);draw(x,i);return x.getImageData(0,0,c.width,c.height).data});
     ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,fullH);letters.forEach((_,i)=>draw(ctx,i));
-    const before=ctx.getImageData(0,0,canvas.width,Math.round(H*DPR)).data,{image,parts,rx}=extractArrangement(canvas,{x:0,y:0,w:W,h:H}),em=(fs*DPR)**2;let foreign=0,which='';
+    const before=ctx.getImageData(0,0,canvas.width,Math.round(H*DPR)).data,{image,parts,rx}=extractArrangement(canvas,{x:0,y:0,w:W,h:H}),em=(fs*DPR)**2;let foreign=0,which='',paper=0;
+    // Between the letters and above and below them the paper is gone, on every row.
+    for(let j=0;j<image.data.length;j+=4)if(image.data[j+3]&&image.data[j]===255)paper++;
     parts.forEach((part,i)=>{const shift=Math.round((part.ox??0)*rx);for(const k of [i-1,i+1])if(alone[k]){let n=0;
      for(let y=0;y<image.height;y++)for(let X=part.left;X<part.right;X++){const j=(y*c.width+X+shift)*4+3;if(image.data[(y*image.width+X)*4+3]&&alone[k][j]>200&&alone[i][j]<40)n++}
      if(n/em>foreign){foreign=n/em;which=`${letters[i]} has a piece of ${letters[k]}`}}});
@@ -27,11 +29,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
     mode=0;typographyMode='original';layoutMode='editorial-cut';refineArrangement=()=>null;currentPlacements=()=>glyphs.map((g,i)=>({i,g,p:{x:g.x,y:H/2,sx:1,sy:1,angle:0}}));
     try{applyTypographyLayout()}finally{currentPlacements=places;refineArrangement=refine;layoutMode='original'}
     const after=ctx.getImageData(0,0,canvas.width,Math.round(H*DPR)).data;let lost=0;for(let j=0;j<before.length;j+=4)if(Math.abs(before[j]-after[j])>90)lost++;
-    out.push({text,weight,larger,whole,foreign,which,lost:lost/em});
+    out.push({text,weight,larger,whole,foreign,which,lost:lost/em,paper});
    }
   dirty=true;return out;
  });
  assert.equal(rows.length,24);
- for(const r of rows){assert(r.foreign<.0003,JSON.stringify(r));assert(r.lost<.001,JSON.stringify(r))}
+ for(const r of rows){assert(r.foreign<.0003,JSON.stringify(r));assert(r.lost<.001,JSON.stringify(r));assert.equal(r.paper,0,JSON.stringify(r))}
  assert.deepEqual(errors,[]);console.log('No letter keeps a piece of its neighbour');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
