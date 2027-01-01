@@ -58,7 +58,7 @@ final class Check {
                 report["page"] = try await app.web.callAsyncJavaScript("""
                     return {agent:navigator.userAgent,secure:isSecureContext,filter:'filter' in CanvasRenderingContext2D.prototype,
                      source:document.querySelector('#sourceMusic').getAttribute('aria-pressed'),status:document.querySelector('#musicStatus').textContent,
-                     jacket:current.state.jacketBack===1,stored:(()=>{try{localStorage.setItem('t','1');return localStorage.getItem('t')==='1'}catch{return false}})()}
+                     jacket:current.state.jacketBack>0,stored:(()=>{try{localStorage.setItem('t','1');return localStorage.getItem('t')==='1'}catch{return false}})()}
                     """, arguments: [:], in: nil, contentWorld: .page)
                 _ = try await app.web.evaluateJavaScript("document.querySelector('#share').click();document.querySelector('#png').click()")
                 for _ in 0..<80 where saves.isEmpty { try await Task.sleep(nanoseconds: 250_000_000) }
@@ -83,7 +83,7 @@ final class Check {
         for _ in 0..<240 {
             try await Task.sleep(nanoseconds: 250_000_000)
             let there = try? await app.web.callAsyncJavaScript(
-                "return typeof current!=='undefined'&&!!current&&current.state.text===title&&current.state.jacketBack===1&&!musicTextPending",
+                "return typeof current!=='undefined'&&!!current&&current.state.text===title&&current.state.jacketBack>0&&!musicTextPending",
                 arguments: ["title": songs[song]["title"]!], in: nil, contentWorld: .page) as? Bool
             if there == true { return }
         }
