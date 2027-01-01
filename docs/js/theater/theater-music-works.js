@@ -6,18 +6,23 @@
 // `now` is how things stand in theater-music.js: the choice in the panel (mode), the
 // size and shape of the jacket (side, ratio), whether it is a pale one, and whether the song tells its time.
 function theaterMusicWorks(now) {
- // A page is two choices: the background, and how the jacket stands on it. Half of
- // the works have a background made of the jacket, most of the others calm
- // paper, and a few its colours alone. `npm run sheet -- --shares` counts them.
+ // A page is two choices: how far the jacket comes forward, and the background. Where
+ // the jacket stands as a picture the paper is mostly plain, so that it is the only
+ // photograph there; as a backdrop it mostly goes without the picture.
+ // `npm run sheet -- --shares` counts them.
  const often = {
   colours: 0.06, // its colours alone
-  alone: 0.26, // of the others, type alone on the background, the jacket small or not at all
-  drop: 0.6, // of those with a jacket, a background made of it
-  ground: 0.9, // of the sheets with a jacket, those which are not plain
+  front: 0.36, // of the others, the jacket as the first thing seen, never three times in a row
+  small: 0.16, // the jacket small beside the type, never twice in a row; all the rest go without the picture
+  many: 0.25, // of those in front, the jacket several times
+  veil: 0.5, // of those small or without the picture, a background made of the jacket
+  print: 0.7, // of those with nothing but type, the title printed with the jacket
+  drop: 0.15, // the same behind a jacket in front
+  ground: 0.35, // of the sheets left, those on lit or folded paper; the others are plain
   over: 0.35, // with an Art Direction whose type can lie on the picture, that it does
   glitch: 0.08, // a work of Glitch; no other draw brings one
   clock: 0.12, // where the song tells its time, a work which shows it
-  lab: 0.5, // a technique from the whole Lab, not from the Art Directions
+  lab: 0.35, // a technique from the whole Lab, not from the Art Directions
   figure: 0.35, // of those, a figure in place of a line
   // The title once more as an ornament, of all works with a jacket. Beside the letters:
   wrap: 0.07,
@@ -137,6 +142,8 @@ function theaterMusicWorks(now) {
    settings.axes.has('layout') && registry.formatLayouts.some(r => r[0] === s.layout && r[1] === s.format);
   return {...s, format, ...(own ? {layout: 'format-auto'} : {})};
  };
+ // The jacket stood in front of the last two works.
+ const tired = () => seen.front?.length > 1 && seen.front.every(Boolean);
  // Which ornament, if any: never the same twice in a row. It is chosen first, and the
  // place and the type after it, for few of them would suit one by chance.
  const adorned = (s, fixed) => {
@@ -145,12 +152,28 @@ function theaterMusicWorks(now) {
   const kinds = Object.keys(jacketOrnaments),
    able = k =>
     k !== seen.ornament &&
+    (k !== 'orbit' || !tired()) &&
     (k !== 'turn' || jacketTurns(s.text)) &&
     (!fixed || (jacketOrnamentPlans[k] ? jacketOrnamentPlans[k].includes(fixed) : fixed !== 'cross'));
   let at = Math.random();
   const kind = kinds.find(k => (at -= often[k]) < 0),
    own = able(kind) ? kind : kind && kinds.find(able);
   return own ? {kind: own, tech: +fresh(own, Object.keys(jacketOrnaments[own].techs), 1)} : null;
+ };
+ // The title printed with the jacket: large, and in no other setting.
+ const printed = s => {
+  const techs = [...jacketPrints].filter(t => jacketReads(s.text, t));
+  if (artMode !== 'free' || !techs.length || !['random', 'curated'].includes(settings.mode)) return null;
+  if (!['tech', 'typography', 'layout', 'background'].every(k => settings.axes.has(k))) return null;
+  const {lead, artDirection, ...rest} = s,
+   own = theaterFontPool().filter(f => !jacketJapanese(s.text) || japaneseFonts.has(f) || localFontName(f));
+  return {
+   ...rest,
+   tech: fresh('print', techs, 6),
+   layout: 'original',
+   typography: 'original',
+   ...(settings.axes.has('font') && own.length ? {font: fresh('font', own, Math.min(5, own.length - 1))} : {})
+  };
  };
  // The title set plain, with the technique about it.
  const lettered = (s, {kind, tech}) => {
@@ -182,23 +205,42 @@ function theaterMusicWorks(now) {
    };
   const last = jacketLayoutParse(s._albumBg || current?.state.jacketLayout)?.id,
    fixed = now.placed(now.mode) && now.mode !== 'image';
-  const alone = !fixed && Math.random() < often.alone;
   const about = renew ? adorned(s, fixed && now.mode.slice(6)) : null,
    worn = !!about && jacketOrnaments[about.kind].letters,
    plans = jacketOrnamentPlans[about?.kind] || jacketLayoutIds;
-  let id = fixed
-   ? now.mode.slice(6)
-   : alone && plans.includes('veil')
-     ? 'veil'
-     : draw(
-        (plans.length > 1
-          ? plans.filter(id => id !== last && id !== 'veil' && !(about && id === 'cross'))
-          : plans
-        ).filter(id => jacketFits(id, now.side, now.ratio))
-       ) || 'plate';
+  // First how far the jacket comes forward, then the plan which does that.
+  const free = settings.axes.has('background');
+  let share = Math.random();
+  const presence =
+    about?.kind === 'orbit' || ((share -= often.front) < 0 && !tired())
+     ? 'front'
+     : share >= 0 && share < often.small && !jacketSmall.has(last)
+       ? 'small'
+       : 'none';
+  const places = suits => {
+   const all = plans.filter(
+     id => jacketFits(id, now.side, now.ratio) && !(about && id === 'cross') && (!suits || suits(id))
+    ),
+    front = all.filter(id => !jacketBare.has(id) && !jacketSmall.has(id)),
+    many = Math.random() < often.many,
+    left =
+     presence === 'front'
+      ? front.filter(id => jacketMany.has(id) === many)
+      : all.filter(id => (presence === 'small' ? jacketSmall : jacketBare).has(id));
+   if (presence !== 'front' && left.length > 1)
+    return free && !about && Math.random() < often.veil ? 'veil' : left.find(id => id !== 'veil');
+   return (
+    draw(left.filter(id => id !== last)) ||
+    draw(presence === 'front' ? front.filter(id => id !== last) : left) ||
+    draw(presence === 'front' && front.length ? front : all)
+   );
+  };
+  let id = fixed ? now.mode.slice(6) : places() || 'type';
   if (renew && artMode !== 'free') s = directed(s);
+  const print = renew && id === 'type' && !about && !fixed && Math.random() < often.print ? printed(s) : null;
   // A work from before the jacket came may not be one for its side.
-  if (worn) s = lettered(s, about);
+  if (print) s = print;
+  else if (worn) s = lettered(s, about);
   else if (renew || (!kept && artMode === 'free' && !jacketReads(s.text, s.tech))) s = composed(s, id, !!about);
   if (renew && !worn && jacketOpens.has(s.tech) && settings.axes.has('params')) {
    const signs = jacketOpened(s.text);
@@ -206,31 +248,31 @@ function theaterMusicWorks(now) {
   }
   // Art Direction has already chosen the type. Where it can carry a picture,
   // it often does, or those two plans would hardly ever be seen.
-  if (!fixed && artMode !== 'free' && !alone && jacketOverTechs.has(s.tech) && Math.random() < often.over)
-   id = last !== 'cross' && jacketFits('cross', now.side, now.ratio) ? 'cross' : 'veil';
+  if (!fixed && artMode !== 'free' && presence === 'front' && jacketOverTechs.has(s.tech) && Math.random() < often.over && last !== 'cross' && jacketFits('cross', now.side, now.ratio))
+   id = 'cross';
   // A work whose type cannot lie on a picture gets a place of its own.
   if (!fixed && !worn && (!jacketSuits(id, s.tech) || (jacketOverLayouts.has(id) && !shines(s.tech))))
-   id = draw(
-    jacketLayoutIds.filter(
-     id =>
-      id !== last &&
-      !jacketOverLayouts.has(id) &&
-      jacketSuits(id, s.tech) &&
-      jacketFits(id, now.side, now.ratio)
-    )
-   );
-  // The background, whatever stands on it. Some sheets stay plain.
-  const drops = jacketDropsOf(id, s.tech),
-   free = settings.axes.has('background');
-  const paper =
-   id === 'veil' || (free && drops.length && Math.random() < often.drop)
+   id = places(id => !jacketOverLayouts.has(id) && jacketSuits(id, s.tech)) || 'type';
+  // The background, whatever stands on it. Most sheets stay plain, and one thing
+  // is enough: an ornament does not lie on a picture out of focus as well.
+  const drops = jacketDropsOf(id, s.tech);
+  const paper = print
+   ? '~print'
+   : id === 'veil' || (free && !about && drops.length && Math.random() < often.drop)
     ? '~' + fresh('drop', drops, 4)
     : free && Math.random() < often.ground
       ? '~' + fresh('paper', jacketGroundsOf(id), 3)
       : '';
   const lies = about && (worn || (jacketLines.has(s.tech) && plans.includes(id) && !/full|fade|double/.test(paper)));
-  if (renew) seen.ornament = lies ? about.kind : '';
-  return {...unmatted(s), _albumBg: id + '.' + Math.floor(Math.random() * 1000) + paper + (lies ? '~' + about.kind + '.' + about.tech : '')};
+  // The number decides, among other things, whether a backdrop has the picture too.
+  let seed = Math.floor(Math.random() * 1000);
+  for (let i = 0; i < 40 && id === 'veil' && !fixed && jacketPresence(id, seed) !== presence; i++)
+   seed = Math.floor(Math.random() * 1000);
+  if (renew) {
+   seen.ornament = lies ? about.kind : '';
+   seen.front = [...(seen.front ?? []), jacketPresence(id, seed) === 'front'].slice(-2);
+  }
+  return {...unmatted(s), _albumBg: id + '.' + seed + paper + (lies ? '~' + about.kind + '.' + about.tech : '')};
  };
  return {prepare};
 }

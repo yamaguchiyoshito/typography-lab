@@ -22,9 +22,14 @@ const jacketLayoutRows=[
  ['stair','階段','ジャケットが対角に下り、空いた角に文字が入る。'],
  ['corners','四隅','四隅の小さなジャケットが、大きな文字を囲む。'],
  ['rules','罫','ジャケットの辺を延ばした線が、紙面を割る。'],
- ['veil','背景素材','ジャケットを背景の素材にして、その上に文字を組む。']
+ ['veil','背景素材','ジャケットを背景の素材にして、その上に文字を組む。'],
+ ['type','文字だけ','ジャケットから採った色の紙に、文字だけを組む。']
 ];
 const jacketLayoutIds=jacketLayoutRows.map(r=>r[0]);
+// How far the jacket itself comes forward: not at all, small beside the type, or as the
+// first thing seen, and then once or several times. A backdrop has both of the first two.
+const jacketBare=new Set(['type','veil']),jacketSmall=new Set(['stamp','veil']),jacketMany=new Set(['row','steps','column','stair','corners']);
+const jacketPresence=(id,seed)=>!jacketPlan(id,seed,1600,1000).pictures.length?'none':jacketSmall.has(id)?'small':'front';
 // Two set type on the picture or its veil. Only solid lettering carries that, so hairlines,
 // tables and veils are kept for the plans with a ground of their own.
 const jacketOverLayouts=new Set(['cross','veil']);
@@ -153,7 +158,11 @@ const jacketDropIds=new Set(jacketDropRows.map(r=>'drop-'+r[0]));
 // Mere colour goes behind every plan which has no planes of its own. Where the
 // picture can still be made out, it would stand twice beside a large jacket, and
 // only solid lettering is read on it; drawn out, it is calm under the type.
-const jacketDropsOf=(id,tech)=>['split','mat'].includes(id)||id!=='veil'&&jacketPanels.has(tech)?[]:['drop-blur','drop-close','drop-pan','drop-zoom','drop-spin','drop-marble',...(id==='half'?[]:['drop-stretch']),...(jacketOverTechs.has(tech)?{veil:['drop-full','drop-fade','drop-double'],stamp:['drop-full','drop-fade','drop-double'],plate:['drop-fade','drop-double']}[id]||[]:[])];
+const jacketDropsOf=(id,tech)=>['type','split','mat'].includes(id)||id!=='veil'&&jacketPanels.has(tech)?[]:['drop-blur','drop-close','drop-pan','drop-zoom','drop-spin','drop-marble',...(id==='half'?[]:['drop-stretch']),...(jacketOverTechs.has(tech)?{veil:['drop-full','drop-fade','drop-double'],stamp:['drop-full','drop-fade','drop-double'],plate:['drop-fade','drop-double']}[id]||[]:[])];
+// The title printed with the jacket, 'type.137.600~print': its letters are the only place where
+// the picture is seen. They have to be wide and close, or too little of it is left.
+const jacketPrints=new Set([1311,1316,1317,1333,1334,1335,1359,1363,1369,1370,1371,1394,1395,1426,1427,1428,1489,1545]);
+const jacketPrinted=state=>jacketLayoutParse(state?.jacketLayout)?.paper==='print';
 const jacketVeilIds=new Set(jacketVeilRows.map(r=>'veil-'+r[0]));
 // Letters which fade, by themselves or in the echo of a setting, mix with a print,
 // and so does one which takes the hue of the print itself.
@@ -181,7 +190,7 @@ const jacketOrnaments={
 // An ornament for the page goes with a quiet line of type, clear letters without a trail or a
 // halo of their own, not with a figure or a composition, and not with a setting which says the title over and over by itself. It needs a place free of planes.
 const jacketLines=new Set([13,14,39,82,90,98,147,192,232,282,286,298,438,504,1064,1065,1126,1133,1136,1137,1138,1154,1180,1206,1208,1235]);
-const jacketOrnamentPlans={field:['plate','center','stamp','sleeve','column','stair','corners','rules','veil'],orbit:['center'],crest:['plate','center','stamp','sleeve','half','mat','stair','veil']};
+const jacketOrnamentPlans={field:['type','plate','center','stamp','sleeve','column','stair','corners','rules','veil'],orbit:['center'],crest:['type','plate','center','stamp','sleeve','half','mat','stair','veil']};
 const jacketOrnamentSettings=new Set(['editorial-echo','editorial-overlay']);
 // A title which comes apart halfway has to be short enough to be guessed.
 const jacketTurns=text=>Array.from(text||'').length>=3&&Array.from(text).length<=(jacketJapanese(text)?9:18);
@@ -201,7 +210,7 @@ const jacketNeeds={half:850,cross:560,slip:400,plate:240,center:240,sleeve:240,s
 // same names. They fill a page in another way, and no record has such a shape.
 const jacketShapedNeeds={half:900,cross:900,slip:700,plate:480,center:480,steps:480,split:700,mat:480,chips:640,stair:480,rules:640};
 // These are drawn by one rule for both shapes.
-const jacketAnyShape=new Set(['split','mat','chips','column','stair','corners','rules']);
+const jacketAnyShape=new Set(['type','split','mat','chips','column','stair','corners','rules']);
 const jacketFits=(id,side,ratio=1)=>!(ratio!==1&&id==='sleeve')&&(!side||side>=((ratio!==1?jacketShapedNeeds:jacketNeeds)[id]||0));
 const jacketRatioOf=(w,h)=>w/h>=1.25&&w/h<=2.6||w/h>=.5&&w/h<=.84?w/h:1;
 // 'plate.137.600': the plan, the number from which its variation is drawn, and
@@ -298,6 +307,9 @@ function jacketPlan(id,seed,w,h,pixels=0,ratio=1){
   const s=fit(u*pick(2,0,.2,.24)),x=m,y=h-m-s;
   plan={over:true,veil:true,pictures:s?[side(pic(x,y,s))]:[],types:[box(m*.3,m*.4,w-m*.6,h-Math.max(s,cap*1.6)-m*1.9)],caption:s?sideNote(note(x+s+m*.45,h-m,{max:w*.5})):note(m,h-m*.8,{max:w*.6})};
   break}
+ case 'type':
+  plan={pictures:[],type:box(m*.7,m*.7,w-m*1.4,h-m*2.2-cap*1.6),caption:sideNote(note(m,h-m*.9,{max:w*.6}))};
+  break;
  case 'steps':{
   const gap=m*.35,s=fit(Math.min((w-m*2-gap*2)/2,h*(tall?.5:.46))),sizes=[s,s*.618,s*.382],foot=h-m-cap*2.1;let x=m;
   plan={pictures:sizes.map(v=>{const p=pic(x,foot-v,v);x+=v+gap;return side(p)}),type:box(m*.3,m*.3,w-m*.6,foot-s-m*.7),caption:sideNote(note(m,foot+cap*1.9,{max:w*.6}))};

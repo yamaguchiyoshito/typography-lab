@@ -17,10 +17,11 @@ function storeJacket(id,bitmap){
  for(const old of [...jacketImages.keys()].slice(0,-2)){jacketImages.get(old).close();jacketImages.delete(old)}
 }
 function beginJacket(state){
- const image=jacketImages.get(state.jacket);if(!image)return;
+ // Printed letters keep the tones of the jacket in a link, which has no picture.
+ const own=jacketImages.get(state.jacket),image=own||(jacketPrinted(state)?jacketToneField(state):null);if(!image)return;
  // These compositions already build their strokes from a photograph.
  if(isArtStudy(mode)&&artStudies[mode-artStudyFirst].direction==='phototone'){labPhoto=image;jacketPass={photo:true};return}
- jacketPass={image,id:state.jacket,ink:ink(),bg:bg(),spots:artSpots,
+ jacketPass={image,id:own?state.jacket:state.bgTone,ink:ink(),bg:bg(),spots:artSpots,
   // The place of the type, not its motion, decides the crop.
   key:JSON.stringify(['tech','text','subtitle','font','weight','typography','layout','format','matMargin','jacketLayout'].map(k=>state[k]))};
  $('ink').value='#ffffff';$('bg').value='#000000';artSpots='#a6a6a6,#cccccc';
@@ -119,7 +120,7 @@ function paintJacketPage(page,plan,image,caption,family,accent,pw,ph,chosen,tone
  const veil=jacketVeilIds.has(chosen.paper),drop=jacketDropIds.has(chosen.paper);
  if(drop)paintJacketDrop(page,chosen.paper,plan,image,{seed:chosen.seed,tone,ink:ink(),ground,w:pw,h:ph});
  else if(veil)paintJacketVeil(page,chosen.paper,plan=jacketVeilRoom(plan,image,pw,ph),image,{seed:chosen.seed,tone,ink:ink(),ground,w:pw,h:ph});
- else if(chosen.paper&&!plan.veil)paintJacketPaper(page,plan,ground,chosen,tone,accent,caption,pw,ph);
+ else if(chosen.paper&&!plan.veil&&chosen.paper!=='print')paintJacketPaper(page,plan,ground,chosen,tone,accent,caption,pw,ph);
  // On a dark ground the record is a shade of it, on a light one it is ink.
  const dark=jacketLight(bg())<.18;
  drawJacketPictures(page,veil||drop?{...plan,veil:false}:plan,image,{ink:dark?bgTint(bgRGB(bg()),bgRGB(ink()),.17):ink(),bg:dark?ink():bg(),accent:accent[0],tones:[...accent,ink()],line:ink()});
