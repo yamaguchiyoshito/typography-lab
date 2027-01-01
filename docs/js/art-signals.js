@@ -65,36 +65,117 @@ const {paintLight,paintMail,paintNeon}=(()=>{
   }
   return {tile:g.canvas,radius};
  }
+ // Light which leaves the lamps: the trail of the moving text, then a soft
+ // spread. Everything is added from shifted copies, so no canvas filter is
+ // needed. move places the copy made k steps ago, turns are the offsets at
+ // which an endless strip repeats.
+ function halo(width,height,source,cell,move,turns=[[0,0]]){
+  const trail=layer(width,height);trail.globalCompositeOperation='lighter';
+  for(let k=0;k<16;k++){trail.save();trail.globalAlpha=.15*.87**k;move(trail,k);source(trail);trail.restore()}
+  const g=layer(width,height);g.globalCompositeOperation='lighter';
+  g.globalAlpha=.16;g.drawImage(trail.canvas,0,0);
+  for(const [r,n,alpha] of [[1.6,8,.065],[3.8,10,.034],[7,12,.014]]){
+   g.globalAlpha=alpha;
+   for(let q=0;q<n;q++)for(const [x,y] of turns)g.drawImage(trail.canvas,x+cell*r*Math.cos(tau*q/n),y+cell*r*Math.sin(tau*q/n));
+  }
+  return g.canvas;
+ }
+ const spread=14; // cells of light beyond either edge of a 36-cell strip
+ function tinted(tile,color){
+  const g=layer(tile.width,tile.height);g.drawImage(tile,0,0);
+  g.globalCompositeOperation='source-in';rect(g,color,0,0,tile.width,tile.height);return g.canvas;
+ }
+ function stripHalo({len,mask},color,vertical){
+  const q=Math.min(2,8192/len),run=len*q,w=vertical?36*q+2*spread*q:run,h=vertical?run:36*q+2*spread*q;
+  const lit=tinted(mask,color);
+  return halo(w,h,g=>{
+   // The text leaves one end and enters at the other, and so does its light.
+   for(const turn of [-run,0])g.drawImage(lit,vertical?spread*q:turn,vertical?turn:spread*q,mask.width*q,mask.height*q);
+  },q,(g,k)=>g.translate(vertical?0:k*2*q,vertical?k*2*q:0),[-run,0,run].map(v=>vertical?[0,v]:[v,0]));
+ }
+ const bloom=1.14;
+ function ringHalo({tile,radius},depth,direction){
+  const size=420,r=size/2/bloom,unit=depth/36,angle=2*unit/(radius-depth/2);
+  return halo(size,size,g=>g.drawImage(tile,-r,-r,2*r,2*r),unit*r/radius,(g,k)=>{g.translate(size/2,size/2);g.rotate(-direction*k*angle)});
+ }
+ // One crest of light after another moves in the direction of reading.
+ const crest=phase=>.1+.9*(.5+.5*Math.cos(tau*phase))**2;
+ const shine=(gradient,at)=>{for(let i=0;i<=24;i++)gradient.addColorStop(i/24,'rgba(0,0,0,'+crest(at(i/24)).toFixed(3)+')');return gradient};
+ // The crest around a ring keeps its shape, so it is drawn once and turned.
+ function crestRing(){
+  const g=layer(256,256);if(!g.createConicGradient)return null;
+  g.fillStyle=shine(g.createConicGradient(0,128,128),v=>v);g.fillRect(0,0,256,256);return g.canvas;
+ }
  function paintLight(d){
   const {ctx:c,w,h,u,ink,accent,title,sub,index,t,a,b}=d;
   const vertical=index===1,span=vertical?w:h,run=vertical?h:w;
   const lanes=Math.min(9,Math.max(3,Math.round(4*span/(zoom(d)*u))));
   const pitch=span/lanes,mid=Math.floor(lanes/2);
-  const tiles=cached(d,'led',()=>{
-   const run1=matrix(d,title,vertical),run2=sub?matrix(d,sub,vertical):run1;
+  const [red,green,blue]=[1,3,5].map(i=>parseInt(d.bg.slice(i,i+2),16)),dark=.2126*red+.7152*green+.0722*blue<128;
+  const {tiles,work,mask}=cached(d,'led',()=>{
+   // An exposed lamp turns paler, never white. On paper it turns deeper.
+   const hot=color=>'#'+[1,3,5].map(i=>Math.round(parseInt(color.slice(i,i+2),16)*.5+(dark?127:0)).toString(16).padStart(2,'0')).join('');
+   const run1=matrix(d,title,vertical),run2=sub?matrix(d,sub,vertical):run1,work=layer(1,1);
    if(index===2){
     const depth=zoom(d)*u*.147;
-    return [ledRing(d,run1,ink,.478*u,depth),ledRing(d,run2,accent,.478*u-depth,depth)];
+    return {work,mask:crestRing(),tiles:[[run1,ink,.478*u,1],[run2,accent,.478*u-depth,-1]].map(([data,color,radius,direction])=>{
+     const ring=ledRing(d,data,color,radius,depth);
+     return {tile:ring.tile,radius,direction,hot:tinted(ring.tile,hot(color)),halo:ringHalo(ring,depth,direction)};
+    })};
    }
-   return [ledStrip(run1,ink,pitch*ratio(c)/36,vertical),ledStrip(run2,accent,pitch*ratio(c)/36,vertical)];
+   const size=pitch*ratio(c)/36;
+   return {work,tiles:[[run1,ink],[run2,accent]].map(([data,color])=>{
+    const tile=ledStrip(data,color,size,vertical);
+    return {tile,hot:tinted(tile,hot(color)),halo:stripHalo(data,color,vertical)};
+   })};
   });
+  // Exposure first lifts the lamps, then their cores, then the spilled light.
+  const lamp=.5+.4*a,core=.2+.75*a,spill=.06+.94*a**1.3,scale=Math.min(2,ratio(c));
+  // Draw on a sheet of its own, keep the part which the crest reaches.
+  function exposed(x,y,width,height,draw,keep){
+   const g=work,pw=Math.ceil(width*scale),ph=Math.ceil(height*scale);
+   if(g.canvas.width<pw||g.canvas.height<ph){g.canvas.width=Math.max(pw,g.canvas.width);g.canvas.height=Math.max(ph,g.canvas.height)}
+   g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,pw,ph);
+   g.setTransform(pw/width,0,0,ph/height,0,0);draw(g);
+   g.globalAlpha=1;g.globalCompositeOperation='destination-in';keep(g);
+   c.save();if(dark)c.globalCompositeOperation='lighter';
+   c.drawImage(g.canvas,0,0,pw,ph,x,y,width,height);c.restore();
+  }
   if(index===2){
    c.save();c.translate(w/2,h/2);
-   tiles.forEach(({tile,radius},i)=>{
-    c.save();c.rotate(tau*(a*.9-b*i*.27+t*(i?-.039:.03)));
-    c.drawImage(tile,-radius,-radius,radius*2,radius*2);c.restore();
+   tiles.forEach(({tile,hot,halo,radius},i)=>{
+    const angle=tau*(.12-b*i*.27+t*(i?-.039:.03)),r=radius*bloom;
+    c.save();c.globalAlpha*=lamp;c.rotate(angle);c.drawImage(tile,-radius,-radius,radius*2,radius*2);c.restore();
+    exposed(-r,-r,2*r,2*r,g=>{
+     g.translate(r,r);g.rotate(angle);
+     g.globalAlpha=spill;g.drawImage(halo,-r,-r,2*r,2*r);
+     g.globalAlpha=core;g.drawImage(hot,-radius,-radius,2*radius,2*radius);
+     g.rotate(-angle);g.translate(-r,-r);
+    },g=>{
+     const turn=t/7+b*i*.5;
+     if(!mask){g.globalAlpha=crest(turn);g.fillRect(0,0,2*r,2*r);return}
+     // Larger than the sheet, as its corners leave the turned square.
+     g.translate(r,r);g.rotate(tau*turn);g.drawImage(mask,-1.5*r,-1.5*r,3*r,3*r);
+    });
    });
    const center=u*(.478-.294*zoom(d));
    d.fit(title,-center*.9,-center*.39,center*1.8,center*.78,{tracking:.02});c.restore();return;
   }
-  for(let j=0;j<lanes;j++){
-   const tile=tiles[j===mid?1:0],period=pitch*(vertical?tile.height/tile.width:tile.width/tile.height);
-   const start=-mod(pitch*(4.4*a-j*b*1.9+t*.65),period);
-   for(let pos=start;pos<run;pos+=period){
-    if(vertical)c.drawImage(tile,pitch*j,pos,pitch,period);
-    else c.drawImage(tile,pos,pitch*j,period,pitch);
-   }
-  }
+  const edge=pitch*spread/36,lanesAt=Array.from({length:lanes},(_,j)=>{
+   const light=tiles[j===mid?1:0],period=pitch*(vertical?light.tile.height/light.tile.width:light.tile.width/light.tile.height);
+   return {light,period,start:-mod(pitch*(.57-j*b*1.9+t*.65),period)};
+  });
+  const along=({period,start},draw)=>{for(let pos=start;pos<run;pos+=period)draw(pos,period)};
+  const place=(g,tile,pos,period,across,size)=>vertical?g.drawImage(tile,across,pos,size,period):g.drawImage(tile,pos,across,period,size);
+  c.save();c.globalAlpha*=lamp;
+  lanesAt.forEach((lane,j)=>along(lane,(pos,period)=>place(c,lane.light.tile,pos,period,pitch*j,pitch)));c.restore();
+  lanesAt.forEach((lane,j)=>{
+   const size=pitch+2*edge,at=v=>v*.9-t/6-b*j*.45;
+   exposed(vertical?pitch*j-edge:0,vertical?0:pitch*j-edge,vertical?size:run,vertical?run:size,g=>along(lane,(pos,period)=>{
+    g.globalAlpha=spill;place(g,lane.light.halo,pos,period,0,size);
+    g.globalAlpha=core;place(g,lane.light.hot,pos,period,edge,pitch);
+   }),g=>{g.fillStyle=shine(vertical?g.createLinearGradient(0,0,0,run):g.createLinearGradient(0,0,run,0),at);g.fillRect(0,0,vertical?size:run,vertical?run:size)});
+  });
  }
 
  function paintMail(d){
