@@ -112,6 +112,13 @@
          <button type="button" data-album-bg="image-sleeve" aria-pressed="false"><canvas width="240" height="150" aria-hidden="true"></canvas><span>盤</span></button>
          <button type="button" data-album-bg="image-row" aria-pressed="false"><canvas width="240" height="150" aria-hidden="true"></canvas><span>連続</span></button>
          <button type="button" data-album-bg="image-steps" aria-pressed="false"><canvas width="240" height="150" aria-hidden="true"></canvas><span>大中小</span></button>
+         <button type="button" data-album-bg="image-split" aria-pressed="false"><canvas width="240" height="150" aria-hidden="true"></canvas><span>色面</span></button>
+         <button type="button" data-album-bg="image-mat" aria-pressed="false"><canvas width="240" height="150" aria-hidden="true"></canvas><span>額装</span></button>
+         <button type="button" data-album-bg="image-chips" aria-pressed="false"><canvas width="240" height="150" aria-hidden="true"></canvas><span>色票</span></button>
+         <button type="button" data-album-bg="image-column" aria-pressed="false"><canvas width="240" height="150" aria-hidden="true"></canvas><span>縦列</span></button>
+         <button type="button" data-album-bg="image-stair" aria-pressed="false"><canvas width="240" height="150" aria-hidden="true"></canvas><span>階段</span></button>
+         <button type="button" data-album-bg="image-corners" aria-pressed="false"><canvas width="240" height="150" aria-hidden="true"></canvas><span>四隅</span></button>
+         <button type="button" data-album-bg="image-rules" aria-pressed="false"><canvas width="240" height="150" aria-hidden="true"></canvas><span>罫</span></button>
          <button type="button" data-album-bg="image-veil" aria-pressed="false"><canvas width="240" height="150" aria-hidden="true"></canvas><span>透かし</span></button>
        </div>
        <h3>色だけで描く</h3>
@@ -154,6 +161,7 @@
  </section>
  <section class="settings-section lyrics-settings" data-music-section="lyrics" hidden>
    <div class="section-heading"><h2>歌詞連動</h2><label class="check"><input type="checkbox" id="lyricsEnabled">ON</label></div>
+   <label class="check"><input type="checkbox" id="lyricsSeek">曲の歌詞を自動で探す</label><p class="detail">連動中の曲名・アーティスト名・長さを歌詞データベース LRCLIB（lrclib.net）へ送り、時刻付きの歌詞を読み込みます。入力した文字は送りません。</p>
    <div class="lyrics-source-row"><label class="music-upload">LRC / TXTを読み込む<input id="lyricsFile" type="file" accept=".lrc,.txt,text/plain"></label><button id="lyricsClear" type="button" class="text-button">解除</button></div>
    <details id="lyricsEditor"><summary>歌詞を入力・編集する</summary><textarea id="lyricsInput" rows="5" placeholder="[00:00.00] 新しい光&#10;[00:04.00] 静けさの先へ" aria-label="歌詞入力"></textarea><div class="lyrics-options-row"><label>行の間隔<select id="lyricsStep"><option value="2">2秒</option><option value="3" selected>3秒</option><option value="4">4秒</option><option value="5">5秒</option><option value="8">8秒</option></select></label><button id="lyricsApply" type="button" class="text-button">適用</button></div></details>
    <p class="detail" id="lyricsStatus" role="status">LRCまたは歌詞を指定してください。</p>
@@ -161,7 +169,7 @@
    <div class="lyrics-options-row"><label>主題<select id="lyricsSubject"><option value="lyric">歌詞</option><option value="word">代表語</option><option value="track">曲名</option></select></label><label>副題<select id="lyricsSubtitle"><option value="artist">アーティスト / 副題</option><option value="track">曲名 / 主題</option><option value="none">なし</option></select></label></div>
    <div class="segmented" role="group" aria-label="歌詞切り替えタイミング"><button type="button" data-lyrics-sync="line">歌詞切替</button><button type="button" data-lyrics-sync="time">滞在時間</button><button type="button" data-lyrics-sync="both">両方</button></div>
    <div id="lyricsModes" class="lyrics-modes" role="group" aria-label="歌詞表現"></div>
-   <p class="detail">Apple Music・Spotify・YouTubeの再生位置に同期します。未接続時はTheaterの再生時間でプレビューします。歌詞は外部送信せず、このタブ内だけで保持します。</p>
+   <p class="detail">Apple Music・Spotify・YouTubeの再生位置に同期します。未接続時はTheaterの再生時間でプレビューします。歌詞はこのタブ内だけで保持し、共有URLにも入りません。</p>
  </section>
  <section class="settings-section audio-background" data-music-section="audio" hidden>
    <div class="section-heading"><h2>音響背景</h2><span id="audioBgStatus" class="axis-count" role="status">未接続</span></div>
@@ -174,4 +182,4 @@
 </aside>
 <aside id="favoritesPanel" class="panel" hidden aria-label="お気に入り一覧"><div class="panel-head"><h1>お気に入り</h1><button id="closeFavorites" aria-label="お気に入りを閉じる"></button></div><div id="favoriteList" class="panel-content"></div></aside>
 </main><iframe id="renderer" title="文字表現描画エンジン" aria-hidden="true" tabindex="-1"></iframe>
-<script defer src="./js/gif.js?v=motion1"></script><script defer src="./js/local-font-family.js?v=fonts2"></script><script defer src="./js/music-backgrounds.js?v=motion1"></script><script defer src="./js/lyrics-core.js?v=1"></script><script defer src="./js/art-looks.js?v=spots1"></script><script defer src="./js/art-compositions.js?v=light1"></script><script defer src="./js/art-directions.js?v=light1"></script><script defer src="./js/art-select.js?v=lead1"></script><script defer src="./js/art-direction.js?v=mix1"></script><script defer src="./js/jacket-layouts.js?v=wide1"></script><script defer src="./js/theater.js?v=youtube1"></script><script defer src="./js/theater-fonts.js?v=fonts2"></script><script defer src="./js/theater-music-visuals.js?v=edge1"></script><script defer src="./js/theater-youtube.js?v=youtube1"></script><script defer src="./js/theater-music.js?v=wide1"></script><script defer src="./js/theater-audio-background.js?v=motion2"></script><script defer src="./js/theater-lyrics.js?v=art1"></script></body></html>
+<script defer src="./js/gif.js?v=motion1"></script><script defer src="./js/local-font-family.js?v=fonts2"></script><script defer src="./js/music-backgrounds.js?v=motion1"></script><script defer src="./js/lyrics-core.js?v=2"></script><script defer src="./js/lyrics-find.js?v=1"></script><script defer src="./js/art-looks.js?v=spots1"></script><script defer src="./js/art-compositions.js?v=light1"></script><script defer src="./js/art-directions.js?v=light1"></script><script defer src="./js/art-select.js?v=lead1"></script><script defer src="./js/art-direction.js?v=mix1"></script><script defer src="./js/jacket-layouts.js?v=more1"></script><script defer src="./js/theater.js?v=youtube1"></script><script defer src="./js/theater-fonts.js?v=fonts2"></script><script defer src="./js/theater-music-visuals.js?v=edge1"></script><script defer src="./js/theater-youtube.js?v=youtube1"></script><script defer src="./js/theater-music.js?v=wide1"></script><script defer src="./js/theater-audio-background.js?v=motion2"></script><script defer src="./js/theater-lyrics.js?v=find1"></script></body></html>

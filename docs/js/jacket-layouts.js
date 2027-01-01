@@ -15,6 +15,13 @@ const jacketLayoutRows=[
  ['sleeve','盤','ジャケットの後ろから、レコードが半分のぞく。'],
  ['row','連続','同じジャケットを、等しい大きさで並べる。'],
  ['steps','大中小','三つの大きさのジャケットが、下端を揃えて並ぶ。'],
+ ['split','色面','紙面を二つの色に割り、境目にジャケットを据える。'],
+ ['mat','額装','色の台紙にジャケットを収め、その外に文字を組む。'],
+ ['chips','色票','ジャケットの隣に、そこから採った色の帯を並べる。'],
+ ['column','縦列','同じジャケットを、縦に等しく連ねる。'],
+ ['stair','階段','ジャケットが対角に下り、空いた角に文字が入る。'],
+ ['corners','四隅','四隅の小さなジャケットが、大きな文字を囲む。'],
+ ['rules','罫','ジャケットの辺を延ばした線が、紙面を割る。'],
  ['veil','透かし','ジャケットを紙に淡く透かし、その上に文字を組む。']
 ];
 const jacketLayoutIds=jacketLayoutRows.map(r=>r[0]);
@@ -28,10 +35,12 @@ const jacketLeftOut=new Set([1313,1314,1315,1432,1433,1434,1435,1436,1437,1516,1
 const jacketSuits=(id,tech)=>!id||!jacketLeftOut.has(tech)&&(!jacketOverLayouts.has(id)||jacketOverTechs.has(tech));
 // Jackets are often small files. These plans live from a large picture and come
 // up by themselves only when the file, in pixels along its longer side, has it.
-const jacketNeeds={half:850,cross:560,slip:400,plate:240,center:240,sleeve:240,steps:240};
+const jacketNeeds={half:850,cross:560,slip:400,plate:240,center:240,sleeve:240,steps:240,split:400,mat:240,chips:400,stair:240,rules:400};
 // A still of 16:9 has plans of its own under the same names. It fills a page more
 // readily, and no record has this shape.
-const jacketWideNeeds={half:900,cross:900,slip:700,plate:480,center:480,steps:480};
+const jacketWideNeeds={half:900,cross:900,slip:700,plate:480,center:480,steps:480,split:700,mat:480,chips:640,stair:480,rules:640};
+// These are drawn by one rule for both shapes.
+const jacketAnyShape=new Set(['split','mat','chips','column','stair','corners','rules']);
 const jacketFits=(id,side,ratio=1)=>!(ratio>1&&id==='sleeve')&&(!side||side>=((ratio>1?jacketWideNeeds:jacketNeeds)[id]||0));
 const jacketRatioOf=(w,h)=>w/h>=1.25&&w/h<=2.6?w/h:1;
 // 'plate.137.600': the plan, the number from which its variation is drawn, and
@@ -61,7 +70,7 @@ function jacketPlan(id,seed,w,h,pixels=0,ratio=1){
  const beside=(y,s,air)=>{const size=Math.max(s+air*2,h*.5);return [Math.max(m*.4,Math.min(h-m*.4-size,y+s/2-size/2)),size]};
  const flat=w>h*1.12;
  let plan;
- switch(ratio>1?'wide-'+(id==='sleeve'?'plate':id):id){
+ switch(ratio>1&&!jacketAnyShape.has(id)?'wide-'+(id==='sleeve'?'plate':id):id){
  case 'half':
   if(w>h*1.25){
    const s=fit(w>h*1.5?h:w*.58),top=r(2)<.5;
@@ -130,6 +139,60 @@ function jacketPlan(id,seed,w,h,pixels=0,ratio=1){
   const gap=m*.35,s=fit(Math.min((w-m*2-gap*2)/2,h*(tall?.5:.46))),sizes=[s,s*.618,s*.382],foot=h-m-cap*2.1;let x=m;
   plan={pictures:sizes.map(v=>{const p=pic(x,foot-v,v);x+=v+gap;return side(p)}),type:box(m*.3,m*.3,w-m*.6,foot-s-m*.7),caption:sideNote(note(m,foot+cap*1.9,{max:w*.6}))};
   break}
+ // Here a picture is s wide and p high, whatever its shape.
+ case 'split':
+  if(flat){
+   const s=fit(Math.min(h*pick(2,.5,.58,.64)*ratio,w*(ratio>1?.44:.4))),p=s/ratio,x=Math.max(m*.9,w*.17-s*.1),y=pick(3,(h-p)/2,(h-p)/2,m*1.3,h-p-m*1.3),b=x+s*pick(4,.5,.62),left=x+s+m*.4;
+   plan={fields:[side(box(0,0,b,h))],pictures:[side(pic(x,y,s))],type:side(box(left,m*.6,w-left-m*.5,h-m*1.9-cap*1.6)),caption:sideNote(note(left+m*.3,h-m*.9,{max:w-left-m}))};
+  }else{
+   const s=fit(Math.min(w*(ratio>1?.84:pick(2,.58,.66)),h*.48*ratio)),p=s/ratio,x=pick(3,(w-s)/2,m*1.1,w-s-m*1.1),y=m*1.2,b=y+p*pick(4,.5,.62),low=y+p+m*.3,over=r(5)<.35;
+   plan={fields:[box(0,0,w,b)],pictures:[pic(x,y,s)],type:box(m*.4,low,w-m*.8,h-low-m*.9-cap*1.9),caption:note(m,h-m*.9,{max:w*.8})};
+   // Upside down: the coloured half below, the type above it.
+   if(over){const turn=b=>({...b,y:h-b.y-b.h});plan={fields:plan.fields.map(turn),pictures:plan.pictures.map(turn),type:turn(plan.type),caption:{...plan.caption,y:m*.9+cap*.8}}}
+  }
+  break;
+ case 'mat':{
+  const f=u*pick(2,.05,.08,.11);
+  if(flat){
+   const s=fit(Math.min((h*.84-f*2)*ratio*pick(3,.86,1),w*.5-f*2)),p=s/ratio,mw=s+f*2,mh=p+f*2.3,x=m,y=(h-mh)/2-cap*.9,left=x+mw+m*.5,[ty,th]=beside(y,mh,m*.2);
+   plan={fields:[side(box(x,y,mw,mh))],pictures:[side(pic(x+f,y+f,s))],type:side(box(left,ty,w-left-m*.6,th)),caption:sideNote(note(x,y+mh+cap*1.8,{max:mw}))};
+  }else{
+   const s=fit(Math.min(w-m*2-f*2,h*(tall?.44:.4)*ratio)),p=s/ratio,mw=w-m*2,mh=p+f*2.3,y=m,top=y+mh+cap*2.8;
+   plan={fields:[box(m,y,mw,mh)],pictures:[pic((w-s)/2,y+f,s)],type:box(m*.5,top,w-m,h-top-m*.4),caption:note(m,y+mh+cap*1.8,{max:mw})};
+  }
+  break}
+ case 'chips':{
+  // The colours run from the picture to the far edge, the most frequent first.
+  const s=fit(Math.min(h*pick(2,.4,.46)*ratio,w*(ratio>1?.66:.6))),p=s/ratio,low=r(3)<.5,y=low?h-p:0,rest=w-s;let x=s;
+  plan={pictures:[side(pic(0,y,s))],chips:[.38,.26,.17,.12,.07].map(q=>{const c=box(x,y,rest*q,p);x+=c.w;return side(c)}),
+   type:low?box(m*.4,m*.4,w-m*.8,y-m*.5-cap*2.6):box(m*.4,p+cap*2.9,w-m*.8,h-p-cap*2.9-m*.5),caption:sideNote(note(m,low?y-cap*1.1:p+cap*1.9,{max:w*.7}))};
+  break}
+ case 'column':{
+  const gap=m*pick(2,.25,.45,.7),room=h-m*2+gap,aim=Math.min(h*.29,w*(ratio>1?.4:.3)/ratio,limit/ratio);
+  let n=Math.max(2,Math.min(9,Math.round(room/(aim+gap))));while((room/n-gap)*ratio>Math.min(w*.46,limit)&&n<14)n++;
+  const p=room/n-gap,s=p*ratio,left=m+s+m*.5;
+  plan={pictures:Array.from({length:n},(_,i)=>side(pic(m,m+i*(p+gap),s))),type:side(box(left,m*.6,w-left-m*.5,h-m*1.7-cap*1.8)),caption:sideNote(note(left+m*.2,h-m,{max:w-left-m}))};
+  break}
+ case 'stair':{
+  const n=3,s=fit(tall?(w-m*2)/n:Math.min((h-m*2)/n*ratio,w*(flat?.24:.22))),p=s/ratio,y=h-m-p*n,left=m+s*2;
+  plan={pictures:Array.from({length:n},(_,i)=>side(pic(m+i*s,y+i*p,s))),
+   type:tall?box(m*.4,m*.5,w-m*.8,y-m*.8):side(box(left+m*.2,m*.5,w-left-m*.7,h-p-m*1.8)),caption:sideNote(note(m,h-m,{max:s*2-m*.3}))};
+  break}
+ case 'corners':{
+  const s=fit(u*(ratio>1?h>w*2?.22:pick(2,.24,.3):pick(2,.15,.19))),p=s/ratio,x=w-m-s,y=h-m-p;
+  plan={pictures:[pic(m,m,s),pic(x,m,s),pic(m,y,s),pic(x,y,s)],type:box(m*.4,m*1.4+p,w-m*.8,h-p*2-m*2.8),caption:note(m*1.4+s,h-m,{max:w-s*2-m*2.8})};
+  break}
+ case 'rules':
+  if(flat){
+   const s=fit(Math.min(h*pick(2,.5,.58,.66)*ratio,w*(ratio>1?.52:.44))),p=s/ratio,x=m*pick(4,1,1.8),low=p<h*.36,top=!low&&r(3)<.35,y=top?m*1.9:h-m*1.4-p;
+   plan={pictures:[side(pic(x,y,s))],lines:[[0,y,w,y],[0,y+p,w,y+p],...[x,x+s].map(v=>flip?w-v:v).map(v=>[v,0,v,h])],
+    type:side(low?box(x+s+m*.3,m*.5,w-x-s-m*.7,y-m*.6-cap*2.4):box(x+s+m*.3,y+m*.15,w-x-s-m*.7,p-m*.3)),caption:sideNote(note(x+s+m*.45,top?y+p+cap*1.7:y-cap*.9,{max:w-x-s-m}))};
+  }else{
+   const s=fit(Math.min(w*(ratio>1?.84:pick(2,.56,.68)),h*.46*ratio)),p=s/ratio,x=pick(3,m,w-m-s),y=m*1.5,foot=y+p;
+   plan={pictures:[pic(x,y,s)],lines:[[0,y,w,y],[0,foot,w,foot],[x,0,x,foot],[x+s,0,x+s,foot],[0,h-m*.9-cap*1.9,w,h-m*.9-cap*1.9]],
+    type:box(m*.4,foot+m*.2,w-m*.8,h-m*1.3-cap*1.9-foot),caption:note(m,h-m*.8,{max:w*.8})};
+  }
+  break;
  // The same decisions for a wide still. On an upright page it runs from edge to
  // edge; on a wide one the type has the strip under or over it, or its side.
  case 'wide-half':{
@@ -214,9 +277,38 @@ function jacketUnrest(page){
   return sum/count;
  };
 }
+// The colours of a picture by their share, each clearly another than the ones
+// before. A picture of few colours repeats them in other lightness.
+function jacketOwnColours(image,count=5){
+ const n=24,c=document.createElement('canvas').getContext('2d',{willReadFrequently:true});c.canvas.width=c.canvas.height=n;c.imageSmoothingQuality='high';c.drawImage(image,0,0,n,n);
+ const d=c.getImageData(0,0,n,n).data,bins=new Map();
+ for(let i=0;i<d.length;i+=4){const k=(d[i]>>5)*64+(d[i+1]>>5)*8+(d[i+2]>>5),b=bins.get(k)||[0,0,0,0];b[0]++;for(let j=0;j<3;j++)b[j+1]+=d[i+j];bins.set(k,b)}
+ const all=[...bins.values()].sort((a,b)=>b[0]-a[0]).map(b=>[1,2,3].map(j=>b[j]/b[0])),found=[];
+ for(const far of [90,55,30])for(const v of all)if(found.length<count&&found.every(f=>Math.hypot(...f.map((x,j)=>x-v[j]))>=far))found.push(v);
+ for(let i=0;found.length<count;i++){const v=found[i%found.length],to=i%2?0:255;found.push(v.map(x=>x+(to-x)*.3))}
+ return found.map(v=>'rgb('+v.map(Math.round).join()+')');
+}
+// Of some tones the first on which the edge of the picture shows, else the best.
+// sides: where they meet, of 'lrtb'.
+function jacketEdgeTone(image,tones,sides='lrtb'){
+ if(!image)return tones[0];
+ const n=20,c=document.createElement('canvas').getContext('2d',{willReadFrequently:true});c.canvas.width=c.canvas.height=n;c.drawImage(image,0,0,n,n);
+ const d=c.getImageData(0,0,n,n).data,at={l:i=>i*n,r:i=>i*n+n-1,t:i=>i,b:i=>(n-1)*n+i},edge=[...sides].flatMap(k=>Array.from({length:n},(_,i)=>at[k](i)*4));
+ const shown=tones.map(tone=>{const t=tone[0]==='#'?[1,3,5].map(i=>parseInt(tone.slice(i,i+2),16)):tone.match(/\d+/g).map(Number);return edge.filter(k=>Math.hypot(d[k]-t[0],d[k+1]-t[1],d[k+2]-t[2])>70).length/edge.length});
+ const first=shown.findIndex(v=>v>=.85);return tones[first<0?shown.indexOf(Math.max(...shown)):first];
+}
 // image: any canvas source, or null for a plain block. It is shown as a whole:
 // one of another shape stands inside the place which the plan gives it.
-function drawJacketPictures(c,plan,image,{ink='#777777',bg='#eeeeee',accent=ink}={}){
+function drawJacketPictures(c,plan,image,{ink='#777777',bg='#eeeeee',accent=ink,tones=[accent,ink],line=ink}={}){
+ if(plan.fields){c.fillStyle=jacketEdgeTone(image,tones);for(const f of plan.fields)c.fillRect(f.x,f.y,f.w,f.h)}
+ // Whole pixels, so that no seam shows between two colours. The one beside the
+ // picture is clearly not a part of it.
+ if(plan.chips){
+  let own=plan.chips.map((_,i)=>i%2?accent:ink);
+  if(image){own=jacketOwnColours(image,plan.chips.length);const near=jacketEdgeTone(image,own,plan.chips[0].x<plan.pictures[0].x?'l':'r');own=[near,...own.filter(v=>v!==near)]}
+  plan.chips.forEach((f,i)=>{const x=Math.floor(f.x),y=Math.floor(f.y);c.fillStyle=own[i];c.fillRect(x,y,Math.ceil(f.x+f.w)-x,Math.ceil(f.y+f.h)-y)});
+ }
+ if(plan.lines){c.save();c.strokeStyle=line;c.lineWidth=Math.max(.6,Math.min(c.canvas.width,c.canvas.height)*.0018);c.globalAlpha=.7;c.beginPath();for(const [x,y,u,v] of plan.lines){c.moveTo(x,y);c.lineTo(u,v)}c.stroke();c.restore()}
  if(plan.disc){
   const {x,y,r}=plan.disc,ring=(q,fill)=>{c.beginPath();c.arc(x,y,r*q,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill()}else c.stroke()};
   c.save();ring(1,ink);c.strokeStyle=bg;c.lineWidth=Math.max(.5,r*.004);
