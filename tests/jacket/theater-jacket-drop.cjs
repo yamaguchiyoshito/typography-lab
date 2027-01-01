@@ -1,7 +1,7 @@
 // The jacket as the material of a background: to every edge of the page, steady,
 // legible, and chosen apart from the place of the jacket itself.
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),assert=require('assert/strict');
-(async()=>{const browser=await chromium.launch();try{
+(async()=>{const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});try{
  const docs=path.resolve(__dirname,'../../docs'),site='https://app.test/',errors=[],shares=3;
  // The kinds are shared out among a few pages, which draw at the same time.
  const parts=await Promise.all(Array.from({length:shares},async(_,part)=>{
