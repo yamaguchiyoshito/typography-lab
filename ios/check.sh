@@ -44,5 +44,12 @@ for kind in ${3:-iPad iPhone}; do
   stopped
  done
  xcrun simctl shutdown "$at"
+ # Small ones in the log as well: `ios/check.sh` of GitHub is read where its files
+ # cannot be fetched. One line each: PICTURE name data.
+ for picture in "$out/$kind"/*.jpg "$out/$kind"/*.png; do
+  sips -Z 480 -s format jpeg -s formatOptions 50 "$picture" --out "$out/small.jpg" >/dev/null 2>&1 || continue
+  echo "PICTURE $kind-$(basename "$picture") $(base64 -i "$out/small.jpg" | tr -d '\n')"
+ done
+ rm -f "$out/small.jpg"
 done
 exit $bad

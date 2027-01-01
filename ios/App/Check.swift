@@ -27,14 +27,14 @@ final class Check {
             do {
                 try await Task.sleep(nanoseconds: 1_000_000_000)
                 let pad = wall.traitCollection.userInterfaceIdiom == .pad
-                if pad { turn(wall, .landscapeRight) }
                 try await shown(wall)
                 try await picture(wall, "work-0")
                 let started = Date()
                 for n in 1...8 {
                     if n == 5 {
                         song = 1
-                        turn(wall, pad ? .portrait : .landscapeRight)
+                        // An iPad lets no app turn its window. The page is turned in tests/ios.
+                        if !pad { turn(wall) }
                         try await shown(wall)
                         try await Task.sleep(nanoseconds: 1_500_000_000)
                     }
@@ -51,9 +51,10 @@ final class Check {
                 report["page"] = try await script(wall, """
                     const c=document.createElement('canvas').getContext('2d'),wide=f=>{c.font='40px '+f;return c.measureText('Theater mwiQ 遠くの街').width};
                     const has=n=>['monospace','serif'].some(f=>Math.abs(wide('"'+n+'",'+f)-wide(f))>.01);
-                    const names=fontPresetGroups.flatMap(g=>g[1].map(r=>r[0])).filter(v=>v.includes('"'));
+                    const own=new Set([...document.fonts].map(f=>f.family.replace(/"/g,''))),general=/^(sans-serif|serif|monospace|cursive|fantasy|system-ui|ui-.*)$/;
+                    const lists=fontPresetGroups.flatMap(g=>g[1].map(r=>r[0].split(',').map(n=>n.trim().replace(/"/g,'')).filter(n=>!general.test(n)))).filter(l=>l.length);
                     return {agent:navigator.userAgent,ratio:devicePixelRatio,drawn:[current.bitmap.width,current.bitmap.height],page:[innerWidth,innerHeight],
-                     missing:names.filter(v=>!v.match(/"[^"]+"/g).some(n=>has(n.slice(1,-1)))).map(v=>v.split(',')[0]),
+                     missing:lists.filter(l=>!l.some(n=>own.has(n)||has(n))).map(l=>l[0]),
                      seen:[...document.querySelectorAll('header,button,aside')].filter(e=>e.checkVisibility()).length}
                     """)
                 if (report["page"] as? [String: Any])?["seen"] as? Int != 0 { faults.append("controls are seen") }
@@ -68,8 +69,8 @@ final class Check {
         }
     }
 
-    @MainActor private func turn(_ wall: Wall, _ way: UIInterfaceOrientationMask) {
-        wall.view.window?.windowScene?.requestGeometryUpdate(.iOS(interfaceOrientations: way)) { self.faults.append("turn: \($0.localizedDescription)") }
+    @MainActor private func turn(_ wall: Wall) {
+        wall.view.window?.windowScene?.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeRight)) { self.faults.append("turn: \($0.localizedDescription)") }
     }
 
     @MainActor @discardableResult private func script(_ wall: Wall, _ text: String) async throws -> Any? {
