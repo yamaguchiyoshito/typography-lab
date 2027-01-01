@@ -87,7 +87,8 @@ const TheaterMusicVisuals=(()=>{
  // over: the type crosses the picture, so paper and picture must lie on the
  // same side of the ink; otherwise one of them would swallow the letters.
  // A veil sinks into the paper instead, so there the nearest grounds are best.
- function pagePalette(profile,r,over=false,veil=false){
+ // night: the type is a light, which needs the dark whatever the picture is.
+ function pagePalette(profile,r,over=false,veil=false,night=false){
    const entries=albumToneDecode(profile.albumTone).entries,C=c=>Math.hypot(...toLab(c).slice(1));
    const mean=toLab(entries.reduce((a,e)=>a.map((v,i)=>v+e.color[i]*e.weight),[0,0,0]));
    const vivid=[...entries].sort((p,q)=>C(q.color)*Math.sqrt(q.weight)-C(p.color)*Math.sqrt(p.weight)),main=rgb(profile.dominant);
@@ -126,7 +127,7 @@ const TheaterMusicVisuals=(()=>{
    // Far from the picture as a whole and from its largest tone, often its rim.
    const away=c=>Math.min(...[mean,toLab(main)].map(from=>Math.hypot(...toLab(c).map((v,i)=>(v-from[i])*(i?1.6:1)))));
    const clearOf=L=>entries.reduce((n,e)=>n+(contrast(e.color,fromLab([L,0,0]))>=3?e.weight:0),0),dim=clearOf(.955)>=clearOf(.2);
-   const sided=over?grounds.filter(([c])=>toLab(c)[0]<.6===dim):grounds;
+   const sided=night?grounds.filter(([c])=>toLab(c)[0]<.3):over?grounds.filter(([c])=>toLab(c)[0]<.6===dim):grounds;
    // The square has to show its edge: no paper of the picture's own tone.
    const framed=veil?sided:sided.filter(([c])=>away(c)>=(pale?.09:.14));
    // A print needs room between paper and type: pale or deep paper leaves it.

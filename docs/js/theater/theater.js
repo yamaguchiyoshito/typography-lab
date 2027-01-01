@@ -1769,5 +1769,5 @@ $('notice').classList.add('visible');
 setTimeout(() => {
  if (!ready) notify('描画エンジンを準備できませんでした。ページを再読み込みしてください。', 10000);
 }, 15000);
-renderer.src = './lab.html?thumbnail=1&theater=1&v=f772fd05';
+renderer.src = './lab.html?thumbnail=1&theater=1&v=4702ddd6';
 wake();

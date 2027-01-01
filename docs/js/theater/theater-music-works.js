@@ -35,6 +35,18 @@ function theaterMusicWorks(now) {
  };
  // A lamp needs the dark, and a page follows its jacket.
  const shines = tech => !now.pale || !jacketGlows.has(tech);
+ // With Art Direction a work which is not for the side of a jacket makes way for
+ // another. One direction alone has few, and was asked for with its own words, its
+ // calendar or its clock: there only those go which nobody can read.
+ const directed = s => {
+  if (!['random', 'curated'].includes(settings.mode) || !settings.axes.has('tech')) return s;
+  const good = tech =>
+   !jacketLeftOut.has(tech) &&
+   (artMode === 'random' ? shines(tech) && jacketReads(s.text, tech) : !jacketParts(s.text, tech));
+  let next = s;
+  for (let i = 0; i < 24 && !good(next.tech); i++) next = directionGenerate(s, [...settings.axes]);
+  return good(next.tech) ? next : s;
+ };
  // The work is chosen first, and then whether a display face goes with it.
  const composed = (s, id) => {
   const made = arranged(s, id);
@@ -142,6 +154,7 @@ function theaterMusicWorks(now) {
      : draw(
         jacketLayoutIds.filter(id => id !== last && id !== 'veil' && jacketFits(id, now.side, now.ratio))
        );
+  if (renew && artMode !== 'free') s = directed(s);
   // A work from before the jacket came may not be one for its side.
   if (renew || (!kept && artMode === 'free' && !jacketReads(s.text, s.tech))) s = composed(s, id);
   // Art Direction has already chosen the type. Where it can carry a picture,
@@ -149,7 +162,7 @@ function theaterMusicWorks(now) {
   if (!fixed && artMode !== 'free' && !alone && jacketOverTechs.has(s.tech) && Math.random() < often.over)
    id = last !== 'cross' && jacketFits('cross', now.side, now.ratio) ? 'cross' : 'veil';
   // A work whose type cannot lie on a picture gets a place of its own.
-  if (!fixed && !jacketSuits(id, s.tech))
+  if (!fixed && (!jacketSuits(id, s.tech) || (jacketOverLayouts.has(id) && !shines(s.tech))))
    id = draw(
     jacketLayoutIds.filter(
      id =>

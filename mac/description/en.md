@@ -18,6 +18,7 @@ Theater takes the title and cover of the song that is playing, chooses lettering
 
 - **Show** In full screen, the display stays awake and the pictures go on.
 - **Move on** Press an arrow key for the next picture, or let them change by themselves.
+- **Choose** Keep to one of 70 styles, from Swiss to neon to ukiyo-e, or change the style with each picture.
 - **Keep** Save a picture you like as a PNG or GIF. Share it as a link and it opens in any browser.
 
 Song details and covers are not sent from your Mac. Only Spotify covers are fetched, from Spotify's image server. Theater needs no account.
