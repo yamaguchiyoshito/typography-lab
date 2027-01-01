@@ -1,7 +1,7 @@
 'use strict';
 // A single menu for Lab and both editors. The CSS stack itself is the URL value.
 // Bundled OFL display faces: stable CSS stack, visible label, local file, Kanji coverage.
-const japaneseDisplayFonts=[
+const japaneseDecorativeFonts=[
  ['"SoukouMincho", "Hiragino Mincho ProN", "Yu Mincho", serif','装甲明朝（ステンシル）','SoukouMincho-Regular.woff2',true],
  ['"ZeroGothic", "Hiragino Sans", "Yu Gothic", sans-serif','零ゴシック（亀裂）','ZeroGothic-Regular.woff2',true],
  ['"Rampart One", "Hiragino Sans", "Yu Gothic", sans-serif','Rampart One（立体）','RampartOne-Regular.woff2',true],
@@ -12,6 +12,17 @@ const japaneseDisplayFonts=[
  ['"DotGothic16", "Hiragino Sans", "Yu Gothic", sans-serif','DotGothic16（ピクセル）','DotGothic16-Regular.woff2',true],
  ['"Palette Mosaic", "Hiragino Sans", "Yu Gothic", sans-serif','Palette Mosaic（かな限定・漢字は代替）','PaletteMosaic-Regular.woff2',false]
 ];
+// Independent Mincho category: the original Japanese display faces retain their order and values.
+const japaneseMinchoFonts=[
+ ['"Sawarabi Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif','さわらび明朝','SawarabiMincho-Regular.woff2',true],
+ ['"GenYoMin2 JP R", "Hiragino Mincho ProN", "Yu Mincho", serif','源様明朝','GenYoMin2JP-Regular.woff2',true],
+ ['"Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif','ZENオールド明朝','ZenOldMincho-Regular.woff2',true],
+ ['"Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif','しっぽり明朝 B1','ShipporiMinchoB1-Regular.woff2',true],
+ ['"Oradano-mincho-GSRR", "Hiragino Mincho ProN", "Yu Mincho", serif','Oradano明朝（GSRR）','OradanoGSRR-Regular.woff2',true],
+ ['"GenRyuMin2 JP R", "Hiragino Mincho ProN", "Yu Mincho", serif','源流明朝','GenRyuMin2JP-Regular.woff2',true],
+ ['"Hina Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif','ひな明朝','HinaMincho-Regular.woff2',true]
+];
+const japaneseDisplayFonts=[...japaneseDecorativeFonts,...japaneseMinchoFonts];
 const fontPresetGroups=[
  ["基本書体",[
   ["sans-serif", "ゴシック（標準）"],
@@ -62,7 +73,8 @@ const fontPresetGroups=[
   ['"Dela Gothic One", "Hiragino Sans", "Yu Gothic", sans-serif','Dela Gothic One（極太ゴシック）'],
   ['"Alfa Slab One", Georgia, "Yu Mincho", serif','Alfa Slab One（スラブセリフ）']
  ]],
- ['和文・デザイン書体（同梱）',japaneseDisplayFonts.map(([value,label])=>[value,label])]
+ ['和文・デザイン書体（同梱）',japaneseDecorativeFonts.map(([value,label])=>[value,label])],
+ ['和文・明朝系（同梱）',japaneseMinchoFonts.map(([value,label])=>[value,label])]
 ];
 const fontPresets=fontPresetGroups.flatMap(([,rows])=>rows);
 // Only manual choices and matching Art Directions introduce these display faces.

@@ -17,3 +17,19 @@ The following nine Japanese display faces are bundled under SIL Open Font Licens
 Other proposed faces were not bundled: Dela Gothic One already exists; 廻募、源界明朝、瞬きノ明朝、網走明朝、鉄瓶ゴシック、幻ノにじみ明朝、瀞ノグリッチ明朝、源暎ラテゴ could not be retrieved/verified as usable distributable files during this update. 金畫字、廻想体、図電ピッピ、ピグモ00、マキナス4、トガリテ、ユムール and たぬき油性マジック were held back because public redistribution of their font files through this repository had not been established. Webfont permission alone is not treated as authorization for repository redistribution.
 
 The existing three bundled faces and existing font presets are unchanged.
+
+## Additional Japanese Mincho faces
+
+The following seven Regular cuts are bundled in the separate **和文・明朝系（同梱）** menu category. All were obtained from the official distributions listed below and converted to WOFF2 without subsetting; cmap and original names were verified. These are self-hosted, lazy-loaded faces. The OFL texts (or original Oradano README with explicit redistribution terms) are included unchanged.
+
+| Face | Distribution / license | Encoded CJK unified ideographs (U+4E00–9FFF, actual cmap) |
+| --- | --- | ---: |
+| さわらび明朝 | [Google Fonts source / OFL](https://github.com/google/fonts/tree/main/ofl/sawarabimincho) | 3292 |
+| 源様明朝 | [GenYoMin2 JP v2.100 release / OFL](https://github.com/ButTaiwan/genyo-font/releases/tag/v2.100) | 20992 |
+| ZENオールド明朝 | [Google Fonts source / OFL](https://github.com/google/fonts/tree/main/ofl/zenoldmincho) | 6682 |
+| しっぽり明朝 B1 | [Google Fonts source / OFL](https://github.com/google/fonts/tree/main/ofl/shipporiminchob1) | 13591 |
+| Oradano明朝 GSRR | [Author's GSRR 2018 distribution / original redistribution terms](https://www.asahi-net.or.jp/~sd5a-ucd/freefonts/Oradano-Mincho/) | 9044 |
+| 源流明朝 | [GenRyuMin2 JP v2.100 release / OFL](https://github.com/ButTaiwan/genryu-font/releases/tag/v2.100) | 20992 |
+| ひな明朝 | [Google Fonts source / OFL](https://github.com/google/fonts/tree/main/ofl/hinamincho) | 6685 |
+
+GenYo and GenRyu use the Japanese JP editions, not TW/TC editions. Oradano is the author's GSRR edition. Counts are mapped codepoints in the basic CJK block, not counts of distinct glyphs or total coverage. Some entries may use fallback for characters outside their coverage. Conversion preserves every source cmap mapping.

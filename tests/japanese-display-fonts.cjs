@@ -25,14 +25,14 @@ const url=name=>pathToFileURL(path.resolve(__dirname,'../docs',name+'.html')).hr
    }
    return {faces,unloaded,count:new Set(options).size};
   });
-  assert.equal(proof.count,44);
-  assert.equal(proof.faces.length,9);
+  assert.equal(proof.count,51);
+  assert.equal(proof.faces.length,16);
   assert(proof.unloaded>0,'display faces should not all load with the default page');
   for(const f of proof.faces){
    assert(f.loaded&&f.different&&f.listed===1,JSON.stringify(f));
    assert.equal(f.kanjiPool,f.kanji,f.label);
   }
-  const selected=proof.faces[0].value;
+  const selected=proof.faces.find(f=>f.label==="ひな明朝").value;
   await p.goto(url('lab')+'?tech=1285#'+new URLSearchParams({font:selected,text:'認識のかたち',play:0}));
   await p.waitForFunction(value=>$('font').value===value&&!displayFontPending(value)&&!dirty,selected);
   assert.equal(await p.evaluate(()=>new URLSearchParams(new URL(makeShareUrl()).hash.slice(1)).get('font')),selected);
@@ -48,6 +48,6 @@ const url=name=>pathToFileURL(path.resolve(__dirname,'../docs',name+'.html')).hr
   await p.goto(url('theater')+'?tech=1285#'+new URLSearchParams({font:selected,text:'認識のかたち',play:0}));
   await p.waitForFunction(value=>typeof registry!=='undefined'&&registry?.fonts.some(([v])=>v===value)&&current?.state.font===value,selected,{timeout:30000});
   assert.deepEqual(errors,[]);
-  console.log('9 additional faces loaded, 44 unique presets; 9 distinct real glyph renderings; populated Japanese-only pool, URL restore, composition, composition gallery and Theater passed');
+  console.log('16 display faces loaded, 51 unique presets; 16 distinct real glyph renderings; populated Japanese-only pool, URL restore, composition, composition gallery and Theater passed');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
