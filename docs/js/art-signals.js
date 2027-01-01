@@ -106,12 +106,27 @@ const {paintLight,paintMail,paintNeon}=(()=>{
   const g=layer(256,256);if(!g.createConicGradient)return null;
   g.fillStyle=shine(g.createConicGradient(0,128,128),v=>v);g.fillRect(0,0,256,256);return g.canvas;
  }
+ function darkGround(d){
+  const [red,green,blue]=[1,3,5].map(i=>parseInt(d.bg.slice(i,i+2),16));
+  return .2126*red+.7152*green+.0722*blue<128;
+ }
+ // Draw on a sheet of its own, keep the part which the moving light reaches,
+ // and add it to the page.
+ function expose(c,g,dark,x,y,width,height,draw,keep){
+  const scale=Math.min(2,ratio(c)),pw=Math.ceil(width*scale),ph=Math.ceil(height*scale);
+  if(g.canvas.width<pw||g.canvas.height<ph){g.canvas.width=Math.max(pw,g.canvas.width);g.canvas.height=Math.max(ph,g.canvas.height)}
+  g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,pw,ph);
+  g.setTransform(pw/width,0,0,ph/height,0,0);draw(g);
+  g.globalAlpha=1;g.globalCompositeOperation='destination-in';keep(g);
+  c.save();if(dark)c.globalCompositeOperation='lighter';
+  c.drawImage(g.canvas,0,0,pw,ph,x,y,width,height);c.restore();
+ }
  function paintLight(d){
   const {ctx:c,w,h,u,ink,accent,title,sub,index,t,a,b}=d;
   const vertical=index===1,span=vertical?w:h,run=vertical?h:w;
   const lanes=Math.min(9,Math.max(3,Math.round(4*span/(zoom(d)*u))));
   const pitch=span/lanes,mid=Math.floor(lanes/2);
-  const [red,green,blue]=[1,3,5].map(i=>parseInt(d.bg.slice(i,i+2),16)),dark=.2126*red+.7152*green+.0722*blue<128;
+  const dark=darkGround(d);
   const {tiles,work,mask}=cached(d,'led',()=>{
    // An exposed lamp turns paler, never white. On paper it turns deeper.
    const hot=color=>'#'+[1,3,5].map(i=>Math.round(parseInt(color.slice(i,i+2),16)*.5+(dark?127:0)).toString(16).padStart(2,'0')).join('');
@@ -130,17 +145,8 @@ const {paintLight,paintMail,paintNeon}=(()=>{
    })};
   });
   // Exposure first lifts the lamps, then their cores, then the spilled light.
-  const lamp=.5+.4*a,core=.2+.75*a,spill=.06+.94*a**1.3,scale=Math.min(2,ratio(c));
-  // Draw on a sheet of its own, keep the part which the crest reaches.
-  function exposed(x,y,width,height,draw,keep){
-   const g=work,pw=Math.ceil(width*scale),ph=Math.ceil(height*scale);
-   if(g.canvas.width<pw||g.canvas.height<ph){g.canvas.width=Math.max(pw,g.canvas.width);g.canvas.height=Math.max(ph,g.canvas.height)}
-   g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,pw,ph);
-   g.setTransform(pw/width,0,0,ph/height,0,0);draw(g);
-   g.globalAlpha=1;g.globalCompositeOperation='destination-in';keep(g);
-   c.save();if(dark)c.globalCompositeOperation='lighter';
-   c.drawImage(g.canvas,0,0,pw,ph,x,y,width,height);c.restore();
-  }
+  const lamp=.5+.4*a,core=.2+.75*a,spill=.06+.94*a**1.3;
+  const exposed=(...args)=>expose(c,work,dark,...args);
   if(index===2){
    c.save();c.translate(w/2,h/2);
    tiles.forEach(({tile,hot,halo,radius},i)=>{
@@ -271,16 +277,20 @@ const {paintLight,paintMail,paintNeon}=(()=>{
  const kana=Object.fromEntries(Object.entries(bends).map(([k,p])=>[k,new Path2D(p)]));
  function neonPlate(d){
   const {title,sub,ink,accent,accent2,w,h,u,index}=d,scale=ratio(d.ctx),z=zoom(d);
-  // Build the entire glowing sign only when its typography changes.
-  const g=layer(w*scale,h*scale),angle=index===0?-.077:index===1?-.025:0;
-  g.scale(scale,scale);g.translate(w*.5,h*(sub?.455:.49));g.rotate(angle);
-  g.lineJoin='round';g.lineCap='round';g.textAlign='left';g.textBaseline='alphabetic';
+  // Build the entire glowing sign only when its typography changes. The pale
+  // core belongs to the glass; only the coloured gas lights the surroundings.
+  const angle=index===0?-.077:index===1?-.025:0;
+  const sheet=scale=>{
+   const g=layer(w*scale,h*scale);
+   g.scale(scale,scale);g.translate(w*.5,h*(sub?.455:.49));g.rotate(angle);
+   g.lineJoin='round';g.lineCap='round';g.textAlign='left';g.textBaseline='alphabetic';return g;
+  };
   const lines=d.wrap(title,index===1?2:Math.min(3,Math.ceil(d.chars(title).length*u*.105/w)));
   const tracks=index===1&&lines.length===1?[title,title]:lines;
   const height=Math.min((sub?.67:.8)*h,u*.295*z*(tracks.length+.35));
   const row=height/(tracks.length+.35),span=row*tracks.length;
   const available=Math.min(w*.87*z,w*.925-2*Math.abs(Math.sin(angle))*height);
-  function script(str,y,otherSide=false){
+  function script(g,core,str,y,otherSide=false){
    const chars=d.chars(str);g.font=d.weight+' 192px '+d.font;
    const widths=chars.map(ch=>kana[ch]?168:Math.max(12,g.measureText(ch).width));
    const full=widths.reduce((sum,v)=>sum+v,0);
@@ -296,48 +306,65 @@ const {paintLight,paintMail,paintNeon}=(()=>{
     if(path){g.translate(0,-156);g.scale(1.66,1.66)}
     g.strokeStyle=neon;g.lineWidth=path?5.6:4.6;
     if(path)g.stroke(path);else g.strokeText(ch,0,0);
-    g.strokeStyle=ink;g.lineWidth=path?2.25:1.9;
-    if(path)g.stroke(path);else g.strokeText(ch,0,0);
+    if(core){
+     g.strokeStyle=ink;g.lineWidth=path?2.25:1.9;
+     if(path)g.stroke(path);else g.strokeText(ch,0,0);
+    }
     g.restore();g.translate(l,0);
    }
    g.restore();return full*advance;
   }
-  const spans=tracks.map((line,j)=>script(line,-span/2+row*(j+.5),index===1&&j%2===1));
-  const rail=new Path2D(),left=-Math.max(...spans)/2,right=-left;
-  const bottom=span*.5+row*.075;
-  if(index===0){
-   rail.moveTo(right,bottom-.04*row);rail.quadraticCurveTo(right+.13*row,bottom+.1*row,right-.25*row,bottom+.09*row);
-   rail.bezierCurveTo(-right*.07,bottom+.07*row,left-.28*row,bottom+.32*row,left,bottom+.15*row);
-   rail.quadraticCurveTo(left+.15*row,bottom+.08*row,right*.84,bottom+.14*row);
-  }else if(index===1){
-   const edge=right+.075*row;
-   rail.moveTo(-edge,-.93*row);rail.lineTo(-edge,-.29*row);rail.quadraticCurveTo(-edge,0,-edge+.29*row,0);
-   rail.lineTo(edge-.29*row,0);rail.quadraticCurveTo(edge,0,edge,.29*row);rail.lineTo(edge,.93*row);
-  }else{
-   rail.moveTo(left,bottom);rail.lineTo(right,bottom);
-   d.fit(title,left,bottom+.096*row,right-left,.18*row,{ctx:g,color:ink,weight:'500',tracking:.13});
+  function sign(g,core){
+   const spans=tracks.map((line,j)=>script(g,core,line,-span/2+row*(j+.5),index===1&&j%2===1));
+   const rail=new Path2D(),left=-Math.max(...spans)/2,right=-left;
+   const bottom=span*.5+row*.075;
+   if(index===0){
+    rail.moveTo(right,bottom-.04*row);rail.quadraticCurveTo(right+.13*row,bottom+.1*row,right-.25*row,bottom+.09*row);
+    rail.bezierCurveTo(-right*.07,bottom+.07*row,left-.28*row,bottom+.32*row,left,bottom+.15*row);
+    rail.quadraticCurveTo(left+.15*row,bottom+.08*row,right*.84,bottom+.14*row);
+   }else if(index===1){
+    const edge=right+.075*row;
+    rail.moveTo(-edge,-.93*row);rail.lineTo(-edge,-.29*row);rail.quadraticCurveTo(-edge,0,-edge+.29*row,0);
+    rail.lineTo(edge-.29*row,0);rail.quadraticCurveTo(edge,0,edge,.29*row);rail.lineTo(edge,.93*row);
+   }else{
+    rail.moveTo(left,bottom);rail.lineTo(right,bottom);
+    if(core)d.fit(title,left,bottom+.096*row,right-left,.18*row,{ctx:g,color:ink,weight:'500',tracking:.13});
+   }
+   segment(g,accent2,.036*row,rail);if(core)segment(g,ink,.010*row,rail);
+   return right;
   }
-  segment(g,accent2,.036*row,rail);segment(g,ink,.010*row,rail);
-  // A low-resolution copy supplies only scattered light. The tube itself
+  // Low-resolution copies supply only scattered light, close to the glass and
+  // on the wall behind it, each tube in its own colour. The tube itself
   // remains at the full resolution of the destination canvas.
-  const glow=layer(g.canvas.width/3,g.canvas.height/3);
-  glow.shadowColor=accent;glow.shadowBlur=Math.max(1,scale*u*(.009+.041*d.b)/3);
-  glow.drawImage(g.canvas,0,0,glow.canvas.width,glow.canvas.height);
-  return [g.canvas,glow.canvas,right];
+  const glass=sheet(scale),half=sign(glass,true),gas=sheet(scale/3);sign(gas,false);
+  const gw=gas.canvas.width,gh=gas.canvas.height,still=()=>{};
+  const near=halo(gw,gh,g=>g.drawImage(gas.canvas,0,0),u*scale*.0011,still);
+  const wall=halo(gw,gh,g=>g.drawImage(near,0,0),u*scale*.0036,still);
+  return {tube:glass.canvas,near,wall,half,work:layer(1,1)};
  }
+ // The gas lights up at once and fades slowly. phase counts the passages.
+ const afterglow=phase=>{const f=mod(phase,1);return f<.08?f/.08:Math.exp(-3.1*(f-.08))};
  function paintNeon(d){
-  const {ctx:c,sub,w,h,u,ink,a,b,t}=d;
-  const [tube,glow,half]=cached(d,'neon'+b,()=>neonPlate(d));
-  const period=4.6;
-  const head=w/2+(2*a-1)*Math.min(w/2,half+.055*u),traceW=Math.min(w*.13,half*.62);
+  const {ctx:c,sub,w,h,u,ink,a,b,t}=d,dark=darkGround(d);
+  const {tube,near,wall,half,work}=cached(d,'neon',()=>neonPlate(d));
+  const head=w/2+(2*a-1)*Math.min(w/2,half+.055*u),start=Math.max(0,w/2-half),soft=.012*w;
+  const lit=x=>Math.max(0,Math.min(1,(head-x)/soft+.5));
+  const mask=level=>g=>{
+   const fade=g.createLinearGradient(0,0,w,0);
+   // Closer stops at the end of the lit tubes than along them.
+   for(const x of [...Array(49).keys()].map(i=>i*w/48).concat(head-soft/2,head+soft/2).filter(x=>x>=0&&x<=w).sort((p,q)=>p-q))
+    fade.addColorStop(x/w,'rgba(0,0,0,'+(lit(x)*level(x)).toFixed(3)+')');
+   g.fillStyle=fade;g.fillRect(0,0,w,h);
+  };
+  const light=(glass,close,far)=>g=>{
+   for(const [plate,alpha] of [[wall,far],[near,close],[tube,glass]]){g.globalAlpha=alpha;g.drawImage(plate,0,0,w,h)}
+  };
   // Keep a faint outline of the unlit side so a partial sign still reads.
-  c.save();c.globalAlpha=.29;c.drawImage(tube,0,0,w,h);
-  c.beginPath();c.rect(0,0,head,h);c.clip();
-  c.globalAlpha=.18+b*.58;c.drawImage(glow,0,0,w,h);
-  c.globalAlpha=.84+.09*Math.sin(t*1.65);c.drawImage(tube,0,0,w,h);
-  const p=mod(t/period,1)*(head+traceW*2)-traceW;
-  c.beginPath();c.rect(p-traceW/2,0,traceW,h);c.clip();
-  c.globalAlpha=.5;c.drawImage(glow,0,0,w,h);c.restore();
+  c.save();c.globalAlpha*=.29;c.drawImage(tube,0,0,w,h);c.restore();
+  // Exposure first lifts the glass, then the light around it, then the wall.
+  const far=b**1.3;
+  expose(c,work,dark,0,0,w,h,light(.34+.2*b,.08+.34*b,.25*far),mask(()=>1));
+  expose(c,work,dark,0,0,w,h,light(.14+.26*b,.16+.72*b,.95*far),mask(x=>afterglow(t/5.5-(x-start)/(2.5*half)+.9)));
   if(sub)d.fit(sub,w*.085,h*.864,w*.83,h*.065,{tracking:.044,maxEm:u*.055,color:ink,weight:'400'});
  }
  return {paintLight,paintMail,paintNeon};
