@@ -1,6 +1,6 @@
 // The jacket as a print in the paper: whole, in proportion, steady, legible.
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),assert=require('assert/strict');
-(async()=>{const browser=await chromium.launch();try{
+(async()=>{const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});try{
  const p=await browser.newPage({viewport:{width:1000,height:700}}),docs=path.resolve(__dirname,'../../docs'),site='https://app.test/',errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.route(site+'**',r=>{const f=path.join(docs,decodeURIComponent(new URL(r.request().url()).pathname));return fs.existsSync(f)&&fs.statSync(f).isFile()?r.fulfill({path:f}):r.fulfill({status:204,body:''})});
  await p.goto(site+'lab.html');await p.waitForFunction(()=>document.readyState==='complete'&&typeof paintJacketVeil==='function'&&typeof jacketLight==='function');
