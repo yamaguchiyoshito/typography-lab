@@ -33,13 +33,21 @@ const jacketOverTechs=new Set([13,28,74,82,155,192,233,261,1144,1154,1166,1186,1
 // print a note when the title has no reading in kana. Of Glitch: a title cut in two,
 // one behind a box of bands, and one in signs which are not its own.
 const jacketLeftOut=new Set([1313,1314,1315,1432,1433,1434,1435,1436,1437,1516,1517,1518,1527,1529,1532]);
+// Taken up again. The Lab reads the letters of these on a grid of three points, and
+// enlarged beside a jacket their edges were steps: here they are read on a finer one.
+// The second have colours of their own, which give way to those of the page. Both are
+// told in the work, as fine=1, so that a link from before opens as it was. See jacket-retouch.js.
+const jacketFineClose=[147,298],jacketFineReach=[146,203,641,1255,90,154,373,374,1083];
+const jacketTinted=new Set([90,147,154,298,373,374,1083]);
+const jacketFine=new Set([...jacketFineClose,...jacketFineReach]);
+const jacketCoarse=new Set([...jacketFine].filter(t=>t!==1083));
 // Beside a picture a technique needs a title which can be read, no colours but
 // those of the page, and weight. Of all in the Lab, drawn beside six covers, these
 // carry it besides the compositions of the Art Directions. A line of type stands
 // small in the middle by itself, so it takes one of the settings. Letters which
 // reach beyond their own place would be cut by a narrow one; a figure is whole.
-const jacketCloseTechs=[27,39,98,247,440,468,471,504,1032,1044,1048,1121,1126];
-const jacketReachTechs=[4,13,14,38,74,76,82,93,151,192,200,232,256,261,282,283,286,328,350,438,447,474,581,586,1004,1005,1011,1018,1019,1021,1023,1024,1056,1058,1064,1065,1066,1069,1075,1078,1079,1084,1085,1086,1095,1133,1136,1137,1149,1151,1154,1158,1162,1179,1180,1184,1186,1188,1197,1200,1206,1208,1220,1235,1251,1253,1282];
+const jacketCloseTechs=[27,39,98,247,440,468,471,504,1032,1044,1048,1121,1126,...jacketFineClose];
+const jacketReachTechs=[1138,...jacketFineReach,4,13,14,38,74,76,82,93,151,192,200,232,256,261,282,283,286,328,350,438,447,474,581,586,1004,1005,1011,1018,1019,1021,1023,1024,1056,1058,1064,1065,1066,1069,1075,1078,1079,1084,1085,1086,1095,1133,1136,1137,1149,1151,1154,1158,1162,1179,1180,1184,1186,1188,1197,1200,1206,1208,1220,1235,1251,1253,1282];
 const jacketFigureTechs=[28,46,47,50,84,95,101,124,125,127,139,152,189,190,195,231,233,248,254,255,392,425,451,472,478,480,494,496,500,508,517,526,595,614,616,664,667,668,690,692,957,1026,1027,1028,1050,1141,1143,1146,1169,1192,1232,1234,1238,1277,1279,1284,1289,1292,1294,1297,1299,1300,1301,7,15,92,196,658,1060,1150,1176,1537,1541,1542,1543,1544];
 // Divided into lines, such letters would be cut where the lines part.
 const jacketReachSettings=['original','editorial-dual-scale','editorial-echo'];
@@ -50,35 +58,51 @@ const jacketSettings=[...jacketReachSettings,'format-auto','editorial-block','ed
 // the first list every sign keeps its place, so a line may be divided anywhere.
 const jacketJapanese=text=>/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}\p{Script=Hangul}]/u.test(text||'');
 const jacketOpenClose=[39,98,247,471,504,1126];
-const jacketOpenReach=[13,74,82,93,192,232,282,438,1133,1136,1137,1154,1180,1184,1186,1188,1206,1208,1235];
+const jacketOpenReach=[11,1138,...jacketFine,13,74,82,93,192,232,282,438,1133,1136,1137,1154,1180,1184,1186,1188,1206,1208,1235];
 const jacketOpenFigures=[47,95,101,124,125,127,231,233,248,254,255,425,451,480,494,496,500,508,517,595,664,690,692,1141,1146,1169,1192,7,15,92,196,658,1060,1176,1537,1541,1543,1544];
+// Trails and letters on a slope are read in one line only.
+const jacketOwnSettings={11:['original'],1083:['original']};
 const jacketOpenSettings=['format-auto','editorial-block','editorial-dual-scale','editorial-echo','editorial-overlay','editorial-asym','editorial-center-stack','editorial-right-stack','editorial-baseline'];
 // The compositions of the Art Directions which do the same to them.
 const jacketClosed=new Set([45,199,1155,1193,1220,1326,1333,1335,1339,1355,1360,1364,1365,1369,1370,1371,1385,1387,1389,1393,1394,1395,1405,1406,1407,1411,1412,1413,1419,1423,1424,1425,1429,1430,1431,1440,1441,1442,1443,1444,1445,1446,1448,1449,1456,1457,1458,1478,1484,1485,1486,1487,1488,1491,1496,1497,1503,1504,1505,1506,1520,1521,1524]);
 // What the Lab offers beside a jacket: a line, or a figure, and its settings.
 function jacketTechsFor(text,figure){
  const open=jacketJapanese(text);
- return figure?(open?jacketOpenFigures:jacketFigureTechs).filter(t=>!jacketParts(text,t)):open?[...jacketOpenClose,...jacketOpenReach]:[...jacketCloseTechs,...jacketReachTechs];
+ return (figure?(open?jacketOpenFigures:jacketFigureTechs):open?[...jacketOpenClose,...jacketOpenReach]:[...jacketCloseTechs,...jacketReachTechs]).filter(t=>!jacketParts(text,t));
 }
 function jacketSettingsFor(text,tech){
  const japanese=jacketJapanese(text),divides=japanese?jacketOpenClose:jacketCloseTechs;
- return !divides.includes(tech)?jacketReachSettings:japanese?jacketOpenSettings:jacketSettings;
+ return jacketOwnSettings[tech]||(!divides.includes(tech)?jacketReachSettings:japanese?jacketOpenSettings:jacketSettings);
 }
 // These set sign after sign on a grid, which parts the words of a longer title. The
-// afterimages of 15 run into one another in a line of more than twelve.
+// afterimages of 15 run into one another in a line of more than twelve, the slope of 11 and
+// the trails of 1083 sooner, and the strip of 1454 has room for ten signs.
 const jacketGrids=new Set([46,84,478,1332,1427,1471,1473,1516]);
-const jacketParts=(text,tech)=>Array.from(text||'').length>(tech===15?12:jacketGrids.has(tech)?8:Infinity);
+const jacketLongest={11:6,15:12,1083:text=>jacketJapanese(text)?6:12,1454:10};
+const jacketParts=(text,tech)=>{const most=jacketLongest[tech]??(jacketGrids.has(tech)?8:Infinity);return Array.from(text||'').length>(typeof most==='function'?most(text):most)};
 // These print words or figures of their own, or change the title: a key of
 // pictograms, the ranks of a sumo sheet, a calendar, a postcard, a rebus, clocks,
-// shares and frequencies, numbered notes and pages, and two forms of one word. Most
+// shares and frequencies, a numbered note, and two forms of one word. Most
 // await a subtitle written for them. Beside a jacket it is the artist, set apart.
-const jacketForeign=new Set([1408,1409,1410,1429,1430,1431,1438,1439,1440,1444,1445,1446,1450,1451,1452,1453,1454,1455,1474,1475,1476,1490,1495,1496,1497,1501,1504,1505,1506,1510,1511,1512,1513,1514,1515,1519,1520,1521,1522,1523,1524]);
-// These two show a time. With the length of the song and where it stands they tell
+const jacketForeign=new Set([1408,1409,1410,1429,1430,1431,1438,1439,1440,1444,1445,1446,1450,1451,1452,1453,1454,1455,1474,1475,1476,1490,1495,1496,1497,1501,1504,1505,1506,1510,1519,1520,1521,1522,1523,1524]);
+// These show a time. With the length of the song and where it stands they tell
 // it truly and come up as well; without it they would show a time of nothing.
-const jacketClocks=[1474,1476];
+const jacketClocks=[1453,1454,1455,1474,1476];
+// These open one sign of the title as large as the page. A kanji carries that; a kana, or the r
+// of a word, says nothing, so such titles stay away. The sign is chosen with a, in percent.
+const jacketOpens=new Set([1511,1512,1513,1514,1515]);
+function jacketOpened(text){
+ const signs=Array.from(text||'').filter(v=>v.trim()),n=signs.length;
+ return n<2||n>8?[]:signs.flatMap((v,i)=>/\p{Script=Han}/u.test(v)&&v!=='々'?[Math.round((i+.5)/n*100)]:[]);
+}
+// Labels and leaves in flat colour, with words in the colour of the page, which are holes to what lies
+// under them: no picture goes there. In a strip over or under a
+// row of pictures those with one large sign are too flat, and the trails of 1083 are cut off.
+const jacketPanels=new Set([1453,1454,1455,...jacketOpens]);
+const jacketStrips=new Set(['center','slip','row','steps','chips','stair','corners']);
 // Light itself: on a middle or pale ground it has nothing to shine in.
 const jacketGlows=new Set([1441,1442,1443,1447,1448,1449,1552,1555]);
-const jacketReads=(text,tech)=>!jacketForeign.has(tech)&&!jacketParts(text,tech)&&!(jacketJapanese(text)&&jacketClosed.has(tech));
+const jacketReads=(text,tech)=>!jacketForeign.has(tech)&&!jacketParts(text,tech)&&!(jacketJapanese(text)&&jacketClosed.has(tech))&&!(jacketOpens.has(tech)&&!jacketOpened(text).length);
 // The grounds of a page: see jacket-grounds.js, where they are drawn.
 const jacketGroundRows=[
  ['grain','紙肌','細かな紙の粒だけ。'],
@@ -124,7 +148,7 @@ const jacketDropIds=new Set(jacketDropRows.map(r=>'drop-'+r[0]));
 // Mere colour goes behind every plan which has no planes of its own. Where the
 // picture can still be made out, it would stand twice beside a large jacket, and
 // only solid lettering is read on it.
-const jacketDropsOf=(id,tech)=>['split','mat'].includes(id)?[]:['drop-blur','drop-close','drop-pan',...(jacketOverTechs.has(tech)?{veil:['drop-full','drop-fade'],stamp:['drop-full','drop-fade'],plate:['drop-fade']}[id]||[]:[])];
+const jacketDropsOf=(id,tech)=>['split','mat'].includes(id)||id!=='veil'&&jacketPanels.has(tech)?[]:['drop-blur','drop-close','drop-pan',...(jacketOverTechs.has(tech)?{veil:['drop-full','drop-fade'],stamp:['drop-full','drop-fade'],plate:['drop-fade']}[id]||[]:[])];
 const jacketVeilIds=new Set(jacketVeilRows.map(r=>'veil-'+r[0]));
 // Letters which fade, by themselves or in the echo of a setting, mix with a print,
 // and so does one which takes the hue of the print itself.
@@ -137,7 +161,7 @@ const jacketGroundsOf=id=>{
  return more.map(v=>'ground-'+v);
 };
 const jacketGroundIds=new Set(jacketGroundRows.map(r=>'ground-'+r[0]));
-const jacketSuits=(id,tech)=>!id||!jacketLeftOut.has(tech)&&(!jacketOverLayouts.has(id)||jacketOverTechs.has(tech))&&!(id==='veil'&&jacketVeilFades.has(tech));
+const jacketSuits=(id,tech)=>!id||!jacketLeftOut.has(tech)&&(!jacketOverLayouts.has(id)||jacketOverTechs.has(tech))&&!(id==='veil'&&jacketVeilFades.has(tech))&&!(jacketStrips.has(id)&&(tech===1083||tech===1453||jacketOpens.has(tech)));
 // Jackets are often small files. These plans live from a large picture and come
 // up by themselves only when the file, in pixels along its longer side, has it.
 const jacketNeeds={half:850,cross:560,slip:400,plate:240,center:240,sleeve:240,steps:240,split:400,mat:240,chips:400,stair:240,rules:400};
