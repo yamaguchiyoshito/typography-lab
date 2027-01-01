@@ -36,22 +36,22 @@ const jacketSuits=(id,tech)=>!id||!jacketLeftOut.has(tech)&&(!jacketOverLayouts.
 // Jackets are often small files. These plans live from a large picture and come
 // up by themselves only when the file, in pixels along its longer side, has it.
 const jacketNeeds={half:850,cross:560,slip:400,plate:240,center:240,sleeve:240,steps:240,split:400,mat:240,chips:400,stair:240,rules:400};
-// A still of 16:9 has plans of its own under the same names. It fills a page more
-// readily, and no record has this shape.
-const jacketWideNeeds={half:900,cross:900,slip:700,plate:480,center:480,steps:480,split:700,mat:480,chips:640,stair:480,rules:640};
+// A still of 16:9 and an upright poster or book have plans of their own under the
+// same names. They fill a page in another way, and no record has such a shape.
+const jacketShapedNeeds={half:900,cross:900,slip:700,plate:480,center:480,steps:480,split:700,mat:480,chips:640,stair:480,rules:640};
 // These are drawn by one rule for both shapes.
 const jacketAnyShape=new Set(['split','mat','chips','column','stair','corners','rules']);
-const jacketFits=(id,side,ratio=1)=>!(ratio>1&&id==='sleeve')&&(!side||side>=((ratio>1?jacketWideNeeds:jacketNeeds)[id]||0));
-const jacketRatioOf=(w,h)=>w/h>=1.25&&w/h<=2.6?w/h:1;
+const jacketFits=(id,side,ratio=1)=>!(ratio!==1&&id==='sleeve')&&(!side||side>=((ratio!==1?jacketShapedNeeds:jacketNeeds)[id]||0));
+const jacketRatioOf=(w,h)=>w/h>=1.25&&w/h<=2.6||w/h>=.5&&w/h<=.84?w/h:1;
 // 'plate.137.600': the plan, the number from which its variation is drawn, and
-// the pixels of the file, 'plate.137.1280x720' when it is not a square. With
-// them a link repeats the page without the picture.
+// the pixels of the file, 'plate.137.1280x720', width first, when it is not a
+// square. With them a link repeats the page without the picture.
 function jacketLayoutParse(token){
- const [,id,n,side,short]=/^([a-z]+)\.(\d{1,3})(?:\.(\d{1,4})(?:x(\d{1,4}))?)?$/.exec(token||'')||[];
- return jacketLayoutIds.includes(id)?{id,seed:+n,side:+side||0,ratio:+short?jacketRatioOf(+side,+short):1}:null;
+ const [,id,n,side,high]=/^([a-z]+)\.(\d{1,3})(?:\.(\d{1,4})(?:x(\d{1,4}))?)?$/.exec(token||'')||[];
+ return jacketLayoutIds.includes(id)?{id,seed:+n,side:Math.max(+side||0,+high||0),ratio:+high?jacketRatioOf(+side,+high):1}:null;
 }
 // Coordinates are in pixels of a page w × h; pictures have the given ratio of
-// width to height, 1 or that of a wide still. over: type
+// width to height, 1 or that of a still or a poster. over: type
 // may touch a picture, and types are the places it can take; the calmest part
 // of the picture wins. pixels: longer side of the file, 0 for any size.
 function jacketPlan(id,seed,w,h,pixels=0,ratio=1){
@@ -60,7 +60,7 @@ function jacketPlan(id,seed,w,h,pixels=0,ratio=1){
  const wide=w>h*1.12,tall=h>w*1.12,u=Math.min(w,h),m=u*.075,cap=Math.max(u*.03,Math.sqrt(w*h)*.021),flip=r(1)<.5;
  // No pixel of the file grows beyond one point of a 1600 × 1000 screen showing
  // the page. This is a share of the page, so an export keeps the arrangement.
- const limit=pixels?Math.max(u*.2,pixels*Math.max(w/1600,h/1000)):Infinity,fit=s=>Math.min(s,limit);
+ const limit=pixels?Math.max(u*.2,pixels*Math.max(w/1600,h/1000))*Math.min(1,ratio):Infinity,fit=s=>Math.min(s,limit);
  const box=(x,y,bw,bh)=>({x,y,w:bw,h:bh}),pic=(x,y,size)=>({x,y,w:size,h:size/ratio});
  const mirror=b=>({...b,x:w-b.x-b.w}),side=b=>flip?mirror(b):b;
  const note=(x,y,o={})=>({x,y,size:cap,align:'left',max:w*.4,...o});
@@ -68,9 +68,9 @@ function jacketPlan(id,seed,w,h,pixels=0,ratio=1){
  const sideNote=n=>flip?{...n,x:w-n.x,align:n.align==='left'?'right':'left'}:n;
  // Type beside a small picture takes half the height of the page all the same.
  const beside=(y,s,air)=>{const size=Math.max(s+air*2,h*.5);return [Math.max(m*.4,Math.min(h-m*.4-size,y+s/2-size/2)),size]};
- const flat=w>h*1.12;
+ const flat=w>h*1.12,up=ratio<1;
  let plan;
- switch(ratio>1&&!jacketAnyShape.has(id)?'wide-'+(id==='sleeve'?'plate':id):id){
+ switch(ratio!==1&&!jacketAnyShape.has(id)?'shaped-'+(id==='sleeve'?'plate':id):id){
  case 'half':
   if(w>h*1.25){
    const s=fit(w>h*1.5?h:w*.58),top=r(2)<.5;
@@ -142,7 +142,7 @@ function jacketPlan(id,seed,w,h,pixels=0,ratio=1){
  // Here a picture is s wide and p high, whatever its shape.
  case 'split':
   if(flat){
-   const s=fit(Math.min(h*pick(2,.5,.58,.64)*ratio,w*(ratio>1?.44:.4))),p=s/ratio,x=Math.max(m*.9,w*.17-s*.1),y=pick(3,(h-p)/2,(h-p)/2,m*1.3,h-p-m*1.3),b=x+s*pick(4,.5,.62),left=x+s+m*.4;
+   const s=fit(Math.min(h*(up?pick(2,.68,.76):pick(2,.5,.58,.64))*ratio,w*(ratio>1?.44:.4))),p=s/ratio,x=Math.max(m*.9,w*.17-s*.1),y=pick(3,(h-p)/2,(h-p)/2,m*1.3,h-p-m*1.3),b=x+s*pick(4,.5,.62),left=x+s+m*.4;
    plan={fields:[side(box(0,0,b,h))],pictures:[side(pic(x,y,s))],type:side(box(left,m*.6,w-left-m*.5,h-m*1.9-cap*1.6)),caption:sideNote(note(left+m*.3,h-m*.9,{max:w-left-m}))};
   }else{
    const s=fit(Math.min(w*(ratio>1?.84:pick(2,.58,.66)),h*.48*ratio)),p=s/ratio,x=pick(3,(w-s)/2,m*1.1,w-s-m*1.1),y=m*1.2,b=y+p*pick(4,.5,.62),low=y+p+m*.3,over=r(5)<.35;
@@ -163,7 +163,7 @@ function jacketPlan(id,seed,w,h,pixels=0,ratio=1){
   break}
  case 'chips':{
   // The colours run from the picture to the far edge, the most frequent first.
-  const s=fit(Math.min(h*pick(2,.4,.46)*ratio,w*(ratio>1?.66:.6))),p=s/ratio,low=r(3)<.5,y=low?h-p:0,rest=w-s;let x=s;
+  const s=fit(Math.min(h*(up?pick(2,.5,.56):pick(2,.4,.46))*ratio,w*(ratio>1?.66:.6))),p=s/ratio,low=r(3)<.5,y=low?h-p:0,rest=w-s;let x=s;
   plan={pictures:[side(pic(0,y,s))],chips:[.38,.26,.17,.12,.07].map(q=>{const c=box(x,y,rest*q,p);x+=c.w;return side(c)}),
    type:low?box(m*.4,m*.4,w-m*.8,y-m*.5-cap*2.6):box(m*.4,p+cap*2.9,w-m*.8,h-p-cap*2.9-m*.5),caption:sideNote(note(m,low?y-cap*1.1:p+cap*1.9,{max:w*.7}))};
   break}
@@ -174,17 +174,17 @@ function jacketPlan(id,seed,w,h,pixels=0,ratio=1){
   plan={pictures:Array.from({length:n},(_,i)=>side(pic(m,m+i*(p+gap),s))),type:side(box(left,m*.6,w-left-m*.5,h-m*1.7-cap*1.8)),caption:sideNote(note(left+m*.2,h-m,{max:w-left-m}))};
   break}
  case 'stair':{
-  const n=3,s=fit(tall?(w-m*2)/n:Math.min((h-m*2)/n*ratio,w*(flat?.24:.22))),p=s/ratio,y=h-m-p*n,left=m+s*2;
+  const n=3,s=fit(tall?Math.min((w-m*2)/n,h*.56/n*ratio):Math.min((h-m*2)/n*ratio,w*(flat?.24:.22))),p=s/ratio,y=h-m-p*n,left=m+s*2;
   plan={pictures:Array.from({length:n},(_,i)=>side(pic(m+i*s,y+i*p,s))),
    type:tall?box(m*.4,m*.5,w-m*.8,y-m*.8):side(box(left+m*.2,m*.5,w-left-m*.7,h-p-m*1.8)),caption:sideNote(note(m,h-m,{max:s*2-m*.3}))};
   break}
  case 'corners':{
-  const s=fit(u*(ratio>1?h>w*2?.22:pick(2,.24,.3):pick(2,.15,.19))),p=s/ratio,x=w-m-s,y=h-m-p;
+  const s=fit(u*(up?pick(2,.13,.16):ratio>1?h>w*2?.22:pick(2,.24,.3):pick(2,.15,.19))),p=s/ratio,x=w-m-s,y=h-m-p;
   plan={pictures:[pic(m,m,s),pic(x,m,s),pic(m,y,s),pic(x,y,s)],type:box(m*.4,m*1.4+p,w-m*.8,h-p*2-m*2.8),caption:note(m*1.4+s,h-m,{max:w-s*2-m*2.8})};
   break}
  case 'rules':
   if(flat){
-   const s=fit(Math.min(h*pick(2,.5,.58,.66)*ratio,w*(ratio>1?.52:.44))),p=s/ratio,x=m*pick(4,1,1.8),low=p<h*.36,top=!low&&r(3)<.35,y=top?m*1.9:h-m*1.4-p;
+   const s=fit(Math.min(h*(up?pick(2,.66,.74):pick(2,.5,.58,.66))*ratio,w*(ratio>1?.52:.44))),p=s/ratio,x=m*pick(4,1,1.8),low=p<h*.36,top=!low&&r(3)<.35,y=top?m*1.9:h-m*1.4-p;
    plan={pictures:[side(pic(x,y,s))],lines:[[0,y,w,y],[0,y+p,w,y+p],...[x,x+s].map(v=>flip?w-v:v).map(v=>[v,0,v,h])],
     type:side(low?box(x+s+m*.3,m*.5,w-x-s-m*.7,y-m*.6-cap*2.4):box(x+s+m*.3,y+m*.15,w-x-s-m*.7,p-m*.3)),caption:sideNote(note(x+s+m*.45,top?y+p+cap*1.7:y-cap*.9,{max:w-x-s-m}))};
   }else{
@@ -193,36 +193,37 @@ function jacketPlan(id,seed,w,h,pixels=0,ratio=1){
     type:box(m*.4,foot+m*.2,w-m*.8,h-m*1.3-cap*1.9-foot),caption:note(m,h-m*.8,{max:w*.8})};
   }
   break;
- // The same decisions for a wide still. On an upright page it runs from edge to
+ // The same decisions for a wide still and for an upright poster (up), which
+ // stands beside the type as high as the page allows. A still on an upright page it runs from edge to
  // edge; on a wide one the type has the strip under or over it, or its side.
- case 'wide-half':{
-  const s=fit(flat?Math.min(w*pick(2,.6,.68),h*.6*ratio):Math.min(w,h*.7*ratio)),p=s/ratio,top=r(3)<.5,picture=side(pic(0,top?0:h-p,s));
+ case 'shaped-half':{
+  const s=fit(up?Math.min(w*(flat?.6:.72),h*(flat?1:tall?.64:.62)*ratio):flat?Math.min(w*pick(2,.6,.68),h*.6*ratio):Math.min(w,h*.7*ratio)),p=s/ratio,top=r(3)<.5,picture=side(pic(0,top?0:h-p,s));
   if(flat&&w-s>w*.45)plan={pictures:[picture],type:side(box(s,0,w-s,h-m-cap*1.6)),caption:sideNote(note(w-m*.8,h-m*.8,{align:'right',max:w-s-m*1.6}))};
-  else plan={pictures:[picture],type:box(0,top?p:0,w,h-p),caption:flat?sideNote(note(s+m*.4,top?p-m*.1:h-m*.6,{max:w-s-m})):note(m*.8,top?h-m*.7:m*.7+cap,{max:w*.84})};
+  else plan={pictures:[picture],type:box(0,top?p:0,w,h-p),caption:flat||up&&w-s>w*.34?sideNote(note(s+m*.4,top?p-m*.1:h-m*.6,{max:w-s-m})):note(m*.8,top?h-m*.7:m*.7+cap,{max:w*.84})};
   break}
- case 'wide-plate':
+ case 'shaped-plate':
   if(flat){
-   const s=fit(Math.min(w*pick(2,.46,.5,.54),h*.66*ratio)),p=s/ratio,x=m*1.3,y=pick(3,(h-p)/2-cap,(h-p)/2-cap,h-p-m*1.3-cap*1.8),[ty,th]=beside(y,p,m*.4);
-   plan={pictures:[side(pic(x,y,s))],type:side(box(x+s+m*.5,ty,w-x-s-m*1.1,th)),caption:sideNote(note(x,y+p+cap*1.9,{max:s}))};
+   const s=fit(Math.min(w*pick(2,.46,.5,.54),h*(up?pick(4,.7,.78):.66)*ratio)),p=s/ratio,x=m*1.3,y=pick(3,(h-p)/2-cap,(h-p)/2-cap,h-p-m*1.3-cap*1.8),[ty,th]=beside(y,p,m*.4);
+   plan={pictures:[side(pic(x,y,s))],type:side(box(x+s+m*.5,ty,w-x-s-m*1.1,th)),caption:sideNote(note(x,y+p+cap*1.9,{max:Math.max(s,cap*8)}))};
   }else{
    const s=fit(Math.min(w*pick(2,.7,.78,.84),h*.56*ratio)),p=s/ratio,x=pick(3,m*1.1,w-s-m*1.1,(w-s)/2),y=m*1.3;
-   plan={pictures:[pic(x,y,s)],type:box(m*.5,y+p+cap*3,w-m,h-y-p-cap*3-m*.8),caption:note(x,y+p+cap*1.9,{max:s})};
+   plan={pictures:[pic(x,y,s)],type:box(m*.5,y+p+cap*3,w-m,h-y-p-cap*3-m*.8),caption:note(x,y+p+cap*1.9,{max:Math.max(s,cap*8)})};
   }
   break;
- case 'wide-center':{
+ case 'shaped-center':{
   const s=fit(Math.min(w*(flat?pick(2,.5,.56):.8),h*pick(4,.44,.5)*ratio)),p=s/ratio,x=(w-s)/2,low=flip,y=low?h-m*1.1-cap*2-p:m;
-  plan={pictures:[pic(x,y,s)],type:low?box(m*.5,m*.4,w-m,y-m*.8):box(m*.5,y+p+cap*3,w-m,h-y-p-cap*3-m*.5),caption:note(x,y+p+cap*1.9,{max:s})};
+  plan={pictures:[pic(x,y,s)],type:low?box(m*.5,m*.4,w-m,y-m*.8):box(m*.5,y+p+cap*3,w-m,h-y-p-cap*3-m*.5),caption:note(x,y+p+cap*1.9,{max:Math.max(s,cap*8)})};
   break}
- case 'wide-stamp':{
-  const s=fit(u*pick(2,.28,.34,.4)),p=s/ratio,low=r(3)<.7,x=m,y=low?h-m-p:m;
+ case 'shaped-stamp':{
+  const s=fit(u*(up?pick(2,.15,.18,.22):pick(2,.28,.34,.4))),p=s/ratio,low=r(3)<.7,x=m,y=low?h-m-p:m;
   plan={pictures:[side(pic(x,y,s))],type:box(m*.3,low?m*.4:y+p+m*.3,w-m*.6,h-p-m*1.9),caption:sideNote(note(x+s+m*.45,low?h-m:y+cap*.8,{max:w*.5}))};
   break}
- case 'wide-cross':{
+ case 'shaped-cross':{
   const share=pick(2,.74,.86,1),whole=Math.min(w,h*ratio),s=fit(whole*share),p=s/ratio,full=s>whole*.99,room=(w-s)/2,x=full?room:pick(3,room,Math.min(m,room),w-s-Math.min(m,room)),y=tall?(full?pick(5,0,(h-p)*.4):h*.12):(h-p)*(full?.5:.36);
   plan={over:true,pictures:[pic(x,y,s)],caption:note(m,h-m*(tall?1:.7),{max:w*.45}),
    types:tall?[-.2,.2,.55,.8].map(at=>box(0,Math.min(h*.6,Math.max(m*.3,y+p*at-m*.3)),w,h*.34)):[.03,.2,.38].map(at=>box(m*.3,h*at,w-m*.6,h*.5))};
   break}
- case 'wide-slip':
+ case 'shaped-slip':
   if(flat){
    const s=fit(Math.min(w*pick(2,.54,.6),h*.76*ratio)),p=s/ratio,x=Math.max(m*1.1,(w*.5-s)/2),y=(h-p)/2,px=x+s,pw=Math.min(w-m-px,w*.5),ph=h*pick(4,.34,.44),py=pick(5,Math.max(m,y+p-ph),y);
    plan={pictures:[side(pic(x,y,s))],slip:side(box(px,py,pw,ph)),type:side(box(px,py,pw,ph-cap*2)),caption:sideNote(note(px+m*.5,py+ph-cap*1.1,{max:pw-m}))};
@@ -231,16 +232,16 @@ function jacketPlan(id,seed,w,h,pixels=0,ratio=1){
    plan={pictures:[pic(x,y,s)],slip:box(px,py,pw,ph),type:box(px,py,pw,ph-cap*2),caption:note(px+m*.5,py+ph-cap*1.1,{max:pw-m})};
   }
   break;
- case 'wide-row':{
-  const gap=m*pick(2,.2,.35,.5),n=Math.max(2,Math.min(6,Math.round(w/h*1.8)),Math.ceil((w-m*2+gap)/(limit+gap))),s=(w-m*2-gap*(n-1))/n,p=s/ratio,low=r(3)<.5,y=low?h-m-cap*2.1-p:m;
+ case 'shaped-row':{
+  const gap=m*pick(2,.2,.35,.5),n=Math.max(up?3:2,Math.min(up?10:6,Math.round(w/h*(up?pick(4,3,3.6):1.8))),up?Math.ceil((w-m*2+gap)/(h*.44*ratio+gap)):0,Math.ceil((w-m*2+gap)/(limit+gap))),s=(w-m*2-gap*(n-1))/n,p=s/ratio,low=r(3)<.5,y=low?h-m-cap*2.1-p:m;
   plan={pictures:Array.from({length:n},(_,i)=>pic(m+i*(s+gap),y,s)),
    type:low?box(m*.3,m*.2,w-m*.6,y-m*.5):box(m*.3,y+p+cap*2.6,w-m*.6,h-y-p-cap*2.6-m*.3),caption:note(m,y+p+cap*1.9,{max:w*.6})};
   break}
- case 'wide-veil':{
-  const s=fit(u*pick(2,0,.3,.38)),x=m,y=h-m-s/ratio;
+ case 'shaped-veil':{
+  const s=fit(u*(up?pick(2,0,.15,.18):pick(2,0,.3,.38))),x=m,y=h-m-s/ratio;
   plan={over:true,veil:true,pictures:s?[side(pic(x,y,s))]:[],types:[box(m*.3,m*.4,w-m*.6,h-Math.max(s/ratio,cap*1.6)-m*1.9)],caption:s?sideNote(note(x+s+m*.45,h-m,{max:w*.5})):note(m,h-m*.8,{max:w*.6})};
   break}
- case 'wide-steps':{
+ case 'shaped-steps':{
   const gap=m*.35,s=fit(Math.min((w-m*2-gap*2)/2,h*.46*ratio)),sizes=[s,s*.618,s*.382],foot=h-m-cap*2.1;let x=m;
   plan={pictures:sizes.map(v=>{const p=pic(x,foot-v/ratio,v);x+=v+gap;return side(p)}),type:box(m*.3,m*.3,w-m*.6,foot-s/ratio-m*.7),caption:sideNote(note(m,foot+cap*1.9,{max:w*.6}))};
   break}
