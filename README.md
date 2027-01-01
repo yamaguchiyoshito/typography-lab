@@ -153,6 +153,13 @@ Theaterと実験室の共有ボタンは、設定をすべてリンクの中に�
 - `docs/js/share-code.js` の学習用の文字列と計算式は**形式の一部**です。変えると配布済みのリンクが読めなくなるため、変更時は `z` とは別の名前で追加します。`tests/share-code-links.json` が既存リンクを守ります。
 - リンクを貼ったときのカードは、全ページ共通の静止画 `docs/assets/card.png`（1200×630）です。作品ごとの画像ではありません。
 
+## Safariでのぼかし
+
+SafariのCanvasには `filter` がなく、窓明かり・影・字の下・ピント技法・「ぼかし」転換が硬いまま描かれます。`docs/js/canvas-blur.js` が、ない場合だけ同じ見た目のぼかしを計算して補います。ChromeやEdgeなど、あるブラウザでは何もしません。
+
+- 描画側はこれまでどおり `filter='blur(…px)'` と書きます。対応するのは `blur` と、`drawImage`・`fill`・`fillRect`・`fillText` だけです。線（`stroke`）や他の効果を使うときは、ここに足します。
+- `tests/canvas-blur.cjs` が、ブラウザ本来のぼかしとの差を測ります。
+
 ## 実験室の共有URL
 
 `lab.html?tech=16#v=1&text=Typography&a=24&b=80&ink=%23efe8c9&bg=%23161b19&font=serif&weight=700&size=100&speed=100&seed=321&target=World&play=0&time=1.5`
