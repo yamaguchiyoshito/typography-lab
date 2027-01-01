@@ -21,7 +21,7 @@ function theaterMusicWorks(now) {
   ground: 0.35, // of the sheets left, those on lit or folded paper; the others are plain
   over: 0.35, // with an Art Direction whose type can lie on the picture, that it does
   glitch: 0.08, // a work of Glitch; no other draw brings one
-  clock: 0.12, // where the song tells its time, a work which shows it
+  clock: 0.03, // where the song tells its time, a work which shows it: once in a while
   lab: 0.35, // a technique from the whole Lab, not from the Art Directions
   figure: 0.35, // of those, a figure in place of a line
   // The title once more as an ornament, of all works with a jacket. Beside the letters:
@@ -87,7 +87,7 @@ function theaterMusicWorks(now) {
   const glitch = !line && Math.random() < often.glitch;
   if (!glitch && !line && !jacketOverLayouts.has(id) && now.timed() && Math.random() < often.clock) {
    const {lead, artDirection, ...rest} = s;
-   return {...rest, tech: fresh('clock', jacketClocks.filter(t => jacketSuits(id, t) && !jacketParts(s.text, t)), 1), layout: 'original', typography: 'original'};
+   return {...rest, tech: fresh('clock', jacketClocks.filter(t => jacketSuits(id, t) && !jacketParts(s.text, t)), 3), layout: 'original', typography: 'original'};
   }
   // Half of the works come from the rest of the Lab, in a setting of their own.
   // On a picture few of them hold, and those few must not come round too often.
@@ -166,10 +166,13 @@ function theaterMusicWorks(now) {
   if (artMode !== 'free' || !techs.length || !['random', 'curated'].includes(settings.mode)) return null;
   if (!['tech', 'typography', 'layout', 'background'].every(k => settings.axes.has(k))) return null;
   const {lead, artDirection, ...rest} = s,
-   own = theaterFontPool().filter(f => !jacketJapanese(s.text) || japaneseFonts.has(f) || localFontName(f));
+   own = theaterFontPool().filter(f => !jacketJapanese(s.text) || japaneseFonts.has(f) || localFontName(f)),
+   late = seen.tech?.slice(-10) ?? [],
+   tech = fresh('print', techs.some(t => !late.includes(t)) ? techs.filter(t => !late.includes(t)) : techs, 6);
+  fresh('tech', [tech]);
   return {
    ...rest,
-   tech: fresh('print', techs, 6),
+   tech,
    layout: 'original',
    typography: 'original',
    ...(settings.axes.has('font') && own.length ? {font: fresh('font', own, Math.min(5, own.length - 1))} : {})
