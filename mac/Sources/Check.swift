@@ -11,6 +11,23 @@ final class Check {
     private let songs = [["id": "1", "title": "遠くの街の灯り", "artist": "架空の楽団", "album": "夜の標本"],
                          ["id": "2", "title": "Paper Moon Station", "artist": "Imaginary Band", "album": "Night Samples"]]
 
+    /// Theater --player: what the music app says, once, and without the window.
+    static func player() -> Never {
+        let music = Music()
+        music.answer("now-playing", command: nil) { status, now in
+            print(status, now)
+            music.answer("artwork", command: nil) { status, art in
+                print(status, art.prefix(200), art.count)
+                music.answer("control", command: "pause") { status, done in
+                    print(status, done)
+                    exit(0)
+                }
+            }
+        }
+        RunLoop.main.run()
+        exit(1)
+    }
+
     init?(_ arguments: [String]) {
         guard let at = arguments.firstIndex(of: "--check"), arguments.count > at + 1 else { return nil }
         folder = URL(fileURLWithPath: arguments[at + 1], isDirectory: true)
@@ -42,7 +59,7 @@ final class Check {
             do {
                 try await shown(app)
                 try await picture(app, "first")
-                report["memoryBefore"] = memory()
+                var memories = [memory()]
                 let started = Date()
                 for n in 1...max(1, works) {
                     if n == works / 2 { song = 1; try await shown(app) }
@@ -51,10 +68,11 @@ final class Check {
                         for(let i=0;i<600&&current===before;i++)await new Promise(r=>setTimeout(r,25));
                         if(current===before)throw Error('no next work');
                         """, arguments: [:], in: nil, contentWorld: .page)
+                    if n % max(1, works / 10) == 0 { memories.append(memory()) }
                     if n <= 12 || n > works - 4 { try await picture(app, String(format: "work-%03d", n)) }
                 }
                 report["secondsPerWork"] = Date().timeIntervalSince(started) / Double(max(1, works))
-                report["memoryAfter"] = memory()
+                report["memory"] = memories
                 report["page"] = try await app.web.callAsyncJavaScript("""
                     return {agent:navigator.userAgent,secure:isSecureContext,filter:'filter' in CanvasRenderingContext2D.prototype,
                      source:document.querySelector('#sourceMusic').getAttribute('aria-pressed'),status:document.querySelector('#musicStatus').textContent,

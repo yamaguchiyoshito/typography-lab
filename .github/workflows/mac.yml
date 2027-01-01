@@ -14,7 +14,30 @@ jobs:
       - uses: actions/checkout@v4
       - run: mac/build.sh
       - name: Play
-        run: mac/dist/Theater.app/Contents/MacOS/Theater --check "$PWD/check" 400
+        run: mac/dist/Theater.app/Contents/MacOS/Theater --check "$PWD/check" 1200
+      - name: Real player
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          app=$PWD/mac/dist/Theater.app/Contents/MacOS/Theater
+          "$app" --player
+          say -o song.aiff "a song for the theater, made for this check only, and long enough to be read while it plays"
+          afconvert -f m4af -d aac song.aiff "Paper Moon Station.m4a"
+          open -a Music; sleep 15
+          osascript - "$PWD/Paper Moon Station.m4a" "$PWD/mac/icon.png" <<'S' &
+          on run argv
+            set pic to read (POSIX file (item 2 of argv)) as picture
+            tell application "Music"
+              set t to add (POSIX file (item 1 of argv))
+              set artist of t to "架空の楽団"
+              set data of artwork 1 of t to pic
+              play t
+            end tell
+          end run
+          S
+          sleep 12
+          "$app" --player
       - name: Pack
         if: always()
         run: ditto -c -k --keepParent mac/dist/Theater.app Theater.zip
