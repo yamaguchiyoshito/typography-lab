@@ -3,8 +3,8 @@
 // plan is one decision: picture, type and caption share edges and margins.
 // Used by the renderer and by the choices in Theater; knows nothing of either.
 // The jacket is always shown whole: never cropped, cut, enlarged or covered
-// by another sheet. Only letters may cross it, in one plan. The exception is a
-// veil: the same picture, faint, as the ground of a page.
+// by another sheet. Only letters may cross it, in one plan. That is the jacket as
+// the cover. As the material of a background it is another thing: jacket-drops.js.
 const jacketLayoutRows=[
  ['half','角いっぱい','ジャケットを紙面の角まで広げ、残りを文字に渡す。'],
  ['plate','図版','一枚の図版と文字が、上下の端を揃えて並ぶ。'],
@@ -22,7 +22,7 @@ const jacketLayoutRows=[
  ['stair','階段','ジャケットが対角に下り、空いた角に文字が入る。'],
  ['corners','四隅','四隅の小さなジャケットが、大きな文字を囲む。'],
  ['rules','罫','ジャケットの辺を延ばした線が、紙面を割る。'],
- ['veil','透かし','ジャケット全体を紙に刷り込み、その上に文字を組む。']
+ ['veil','背景素材','ジャケットを背景の素材にして、その上に文字を組む。']
 ];
 const jacketLayoutIds=jacketLayoutRows.map(r=>r[0]);
 // Two set type on the picture or its veil. Only solid lettering carries that, so hairlines,
@@ -100,6 +100,8 @@ const jacketGroundRows=[
  ['shelf','卓上','絵が立つ面と、足元の影。']
 ];
 // The jacket as a print in the paper: see jacket-veils.js, where they are drawn.
+// None comes up any more: embossed, in coarse dots or lines, cut off where the
+// square ends, they were ugly. They stay for the links which carry them.
 const jacketVeilRows=[
  ['mono','単色刷り','ジャケットの色ひとつで、絵の濃淡を刷る。'],
  ['dots','網点','大きな点の大小で絵を描く。'],
@@ -108,17 +110,29 @@ const jacketVeilRows=[
  ['relief','すき入れ','色を使わず、紙の厚みだけで絵を見せる。'],
  ['sheet','並べ刷り','絵全体を二列か三列に並べて刷る。']
 ];
+// The jacket as the material of a background: see jacket-drops.js.
+const jacketDropRows=[
+ ['blur','大きなぼけ','絵の色だけが、大きくにじむ。'],
+ ['close','寄り','絵の一部に近づき、焦点を外す。'],
+ ['full','二色写真','絵を紙面いっぱいに、ジャケットの二色で刷る。'],
+ ['fade','溶け込み','絵が紙面の端から紙へ溶ける。'],
+ ['pan','流し撮り','カメラを振ったように、色が一方向へ流れる。']
+];
+const jacketDropIds=new Set(jacketDropRows.map(r=>'drop-'+r[0]));
+// Mere colour goes behind every plan which has no planes of its own. Where the
+// picture can still be made out, it would stand twice beside a large jacket, and
+// only solid lettering is read on it.
+const jacketDropsOf=(id,tech)=>['split','mat'].includes(id)?[]:['drop-blur','drop-close','drop-pan',...(jacketOverTechs.has(tech)?{veil:['drop-full','drop-fade'],stamp:['drop-full','drop-fade'],plate:['drop-fade']}[id]||[]:[])];
 const jacketVeilIds=new Set(jacketVeilRows.map(r=>'veil-'+r[0]));
 // Letters which fade, by themselves or in the echo of a setting, mix with a print,
 // and so does one which takes the hue of the print itself.
 const jacketVeilFades=new Set([1186,1357,1466,'editorial-echo']);
 // What comes up by itself beside a jacket is light, paper and shadow. Planes,
 // stripes, lines and dots have nothing to do with the picture and cross the type;
-// they stay for the links which carry them. Behind a large jacket only the veil
-// without ink is quiet enough: in the others the same picture would stand twice.
+// they stay for the links which carry them.
 const jacketGroundsOf=id=>{
  const quiet=['grain','fold','window','glow','dusk'],more={chips:['grain','fold','window'],plate:[...quiet,'cast','shelf'],center:[...quiet,'cast','shelf'],stamp:[...quiet,'cast'],steps:[...quiet,'shelf']}[id]||quiet;
- return [...more.map(v=>'ground-'+v),...(['plate','center','half','sleeve','stamp'].includes(id)?['veil-relief']:[])];
+ return more.map(v=>'ground-'+v);
 };
 const jacketGroundIds=new Set(jacketGroundRows.map(r=>'ground-'+r[0]));
 const jacketSuits=(id,tech)=>!id||!jacketLeftOut.has(tech)&&(!jacketOverLayouts.has(id)||jacketOverTechs.has(tech))&&!(id==='veil'&&jacketVeilFades.has(tech));

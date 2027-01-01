@@ -17,7 +17,7 @@ try{
  const page=await openTheater(browser,url?'theater.html'+url.search+url.hash:'theater.html#play=0&duration=60&text='+encodeURIComponent(o.title)+mode);
  if(!url&&o.jacket!=='none')await playSong(page,o);
  if(o.shares){
-  const kinds=await page.evaluate(()=>{const k={};let s=current.rawState??current.state;for(let i=0;i<1000;i++){s=musicArtworkPrepare(generateRaw(s),true);const z=musicTransform(s),[place,paper='']=(z.jacketLayout||'').split('~'),id=place.split('.')[0];for(const v of [id?'jacket '+id+(paper?' ~'+paper:''):'background '+z.background,id?'all '+(paper.startsWith('veil')||id==='veil'?'watermark':'jacket'):'all without the jacket'])k[v]=(k[v]||0)+1}return k});
+  const kinds=await page.evaluate(()=>{const k={};let s=current.rawState??current.state;for(let i=0;i<1000;i++){s=musicArtworkPrepare(generateRaw(s),true);const z=musicTransform(s),[place,paper='']=(z.jacketLayout||'').split('~'),id=place.split('.')[0];for(const v of [id?'jacket '+id+(paper?' ~'+paper:''):'background '+z.background,id?'all '+(paper.startsWith('drop')?'on a background made of the jacket':'on paper'):'all without the jacket'])k[v]=(k[v]||0)+1}return k});
   console.log(Object.entries(kinds).sort((a,b)=>b[0].startsWith('all')-a[0].startsWith('all')||b[1]-a[1]).map(([k,n])=>(n/10).toFixed(1).padStart(5)+'%  '+k).join('\n'));await browser.close();process.exit();
  }
  const {image,rows}=await page.evaluate(async({count,only,single})=>{
