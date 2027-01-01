@@ -83,7 +83,7 @@ addArtPageSeries("banzuke",1429,3,[[16,76],[21,78]],[38,67]);
 addArtPageSeries("spine",1432,3,[[26,82],[8,81]],[62,15]);
 addArtPageSeries("woven",1435,3,[[12,94],[50,96]],[35,82]);
 addArtPageSeries("calendar",1438,3,[[0,97],[46,99]],[41,87]);
-addArtPageSeries("light",1441,3,[[5,84],[11,77]],[13,26]);
+addArtPageSeries("light",1441,3,[[32,82],[11,77]],[58,26]);
 addArtPageSeries("mail",1444,3,[[13,84],[0,89]],[53,25]);
 addArtPageSeries("neon",1447,3,[[42,100],[21,81]],[100,65]);
 addArtPageSeries("rebus",1450,3,[[0,100],[22,78]],[20,53]);

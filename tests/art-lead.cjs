@@ -77,5 +77,15 @@ const TECHS=[1315,1334,1384,1385,1403,1404,1405,1411,1412,1413];
    let last;for(const f of [0,.25,.5,.75,1]){const v=c.params.map(([a,b])=>Math.round((a+b)/2));v[k]=Math.round(low+f*(high-low));values[tech-1]=v;dirty=true;render();const now=canvas.toDataURL();if(now===last)stuck.push([tech,format,text,v[k]].join(' '));last=now}
   }return stuck});
  assert.deepEqual(stuck,[]);
- assert.deepEqual(errors,[]);console.log('Art Direction lead: 10 compositions draw the chosen character in Lab, links, variations, history and Theater; six page sliders respond over their range in three formats.');
+ // The electric display: exposure adds light without washing it out, and the
+ // crest moves on its own while the text keeps its place in the lane.
+ const light=await p.evaluate(()=>{const look=ArtDirection.byId.get('light').palettes,out=[];$('word').value='認識のかたち';setFormat(formatState({id:'screen'}));
+  for(const [i,tech] of [1441,1442,1443].entries()){
+   applyPalette(...look[i]);selectMode(tech-1);
+   const shot=(a,time)=>{values[tech-1]=[a,26];t=time;dirty=true;render();const d=ctx.getImageData(0,0,canvas.width,canvas.height).data;let sum=0,white=0;for(let k=0;k<d.length;k+=4){sum+=d[k]+d[k+1]+d[k+2];if(Math.min(d[k],d[k+1],d[k+2])>250)white++}return {sum,white:white/d.length*4,data:canvas.toDataURL()}};
+   const rows=[0,35,70,100].map(a=>shot(a,1));
+   out.push([tech,rows.every((r,k)=>!k||r.sum>rows[k-1].sum*1.03),rows[3].white<.02,shot(60,1).data===shot(60,1).data,shot(60,1).data!==shot(60,2).data]);
+  }return out});
+ for(const row of light)assert.deepEqual(row.slice(1),[true,true,true,true],'technique '+row[0]);
+ assert.deepEqual(errors,[]);console.log('Art Direction lead: 10 compositions draw the chosen character in Lab, links, variations, history and Theater; six page sliders respond over their range in three formats; the electric display is exposed without washing out.');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});
