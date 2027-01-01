@@ -20,7 +20,7 @@
 | `techniques/` | 技法の説明と描画（一緒に置く。既存カテゴリを優先） | `NN-*.js` |
 | `art/` | Art Direction | `art-directions.js`（意図）→ `art-compositions.js`（技法と範囲）、`art-looks.js`（色と書体）、`art-select.js`（選択）。描画は `art-painter.js` がほかの `art-*.js` を呼ぶ |
 | `jacket/` | ジャケットの配置・地・透かし | `jacket-layouts.js`（一覧と置き場）、`jacket-grounds.js`、`jacket-veils.js`、`jacket-render.js`（全体の描画） |
-| `theater/` | Theaterの画面と、音楽・YouTube・棚との連動 | `theater-music.js` の `musicArtworkPrepare`（音楽連動で何をどの頻度で出すか）、`theater-music-visuals.js`（ジャケットから作る配色）、`theater.js`（画面） |
+| `theater/` | Theaterの画面と、音楽・YouTube・棚との連動 | `theater-music-works.js`（音楽連動で何をどの頻度で出すか。割合は先頭の `often`）、`theater-music.js`（曲の受け取りと画面）、`theater-music-visuals.js`（ジャケットから作る配色）、`theater.js`（画面） |
 | `layout/` | 文字組み・レイアウト・判型 | `layout-presets.js`（一覧）、`editorial-layouts.js`、`layout-engine.js`（描画） |
 | `background/` | 背景 | `background-presets.js`、`music-backgrounds.js`（音楽・ジャケットの色） |
 | `core/` | 全体の土台 | `renderer.js`（共有の描画処理）、`local-font-family.js`（書体の一覧）、`share-code.js`（共有リンク） |
@@ -30,7 +30,8 @@
 
 - **Theaterは自分では描かない。** 見えない枠で `lab.html` を開き、`theater-render-bridge.js` を通して描かせる。
 - 全スクリプトは一つのグローバルスコープを共有する。トップレベルの名前は重複させない。
-- 仕様の詳細は `README.md`。見出しで探す。
+- **見た目を変える前に `design/TASTE.md` を読む。** 何を良しとし、何をなぜ外したかが書いてある。
+- 仕様の詳細は `design/`：`JACKET.md` `MUSIC.md` `THEATER.md` `ART_DIRECTION_SYSTEM.md` `LAB.md` `TECHNIQUES.md` `COMPOSITION.md`。`ART_DIRECTION.md` は自動生成なので手で直さない。
 
 ## 一緒に直すもの
 
@@ -42,7 +43,7 @@
 - `?v=` と、HTMLの `BEGIN SCRIPTS` 〜 `END SCRIPTS` は手で書かない。競合したら、どちらか一方を採って `npm run sync`。
 - JSファイルを足す・消すときは、`scripts/pages.mjs` の読み込み順に名前を書く（フォルダは自動で見つかる）。`techniques/` は書かなくても入る。
 - 画面の日本語を変えたら `mac/words.json`（英・韓・繁体字）。新しい言葉の訳し忘れは `tests/mac/mac-shell.cjs` が見つける。
-- 仕様が変わったら `README.md` の該当する節。
+- 仕様が変わったら `design/` の該当する文書。見た目の新しい判断は `design/TASTE.md`。
 
 ## 確かめ方
 
