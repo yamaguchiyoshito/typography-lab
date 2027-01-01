@@ -19,7 +19,7 @@
 |---|---|---|
 | `techniques/` | 技法の説明と描画（一緒に置く。既存カテゴリを優先） | `NN-*.js` |
 | `art/` | Art Direction | `art-directions.js`（意図）→ `art-compositions.js`（技法と範囲）、`art-looks.js`（色と書体）、`art-select.js`（選択）。描画は `art-painter.js` がほかの `art-*.js` を呼ぶ |
-| `jacket/` | ジャケットの配置と背景 | `jacket-layouts.js`（一覧と置き場）、`jacket-drops.js`（ジャケットを素材にした背景）、`jacket-grounds.js`（紙と光の背景）、`jacket-retouch.js`（Labの技法の縁と色を、ジャケットの隣で直す）、`jacket-veils.js`（以前のリンク用）、`jacket-render.js`（全体の描画） |
+| `jacket/` | ジャケットの配置と背景 | `jacket-layouts.js`（一覧と置き場）、`jacket-drops.js`（ジャケットを素材にした背景）、`jacket-grounds.js`（紙と光の背景）、`jacket-retouch.js`（Labの技法の縁と色を、ジャケットの隣で直す）、`jacket-ornaments.js`（題名を別の技法でもう一度描く装飾）、`jacket-veils.js`（以前のリンク用）、`jacket-render.js`（全体の描画） |
 | `theater/` | Theaterの画面と、音楽・YouTube・棚との連動 | `theater-music-works.js`（音楽連動で何をどの頻度で出すか。割合は先頭の `often`）、`theater-music.js`（曲の受け取りと画面）、`theater-music-visuals.js`（ジャケットから作る配色）、`theater.js`（画面） |
 | `layout/` | 文字組み・レイアウト・判型 | `layout-presets.js`（一覧）、`editorial-layouts.js`、`layout-engine.js`（描画） |
 | `background/` | 背景 | `background-presets.js`、`music-backgrounds.js`（音楽・ジャケットの色） |

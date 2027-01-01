@@ -18,7 +18,15 @@ function theaterMusicWorks(now) {
   glitch: 0.08, // a work of Glitch; no other draw brings one
   clock: 0.12, // where the song tells its time, a work which shows it
   lab: 0.5, // a technique from the whole Lab, not from the Art Directions
-  figure: 0.35 // of those, a figure in place of a line
+  figure: 0.35, // of those, a figure in place of a line
+  // The title once more as an ornament, of all works with a jacket. Beside the letters:
+  wrap: 0.07,
+  mirror: 0.06,
+  turn: 0.04,
+  // and on the page:
+  field: 0.07,
+  orbit: 0.03,
+  crest: 0.05
  };
  const seen = {};
  // Without an Art Direction any technique can come up, most of them made for an
@@ -48,8 +56,8 @@ function theaterMusicWorks(now) {
   return good(next.tech) ? next : s;
  };
  // The work is chosen first, and then whether a display face goes with it.
- const composed = (s, id) => {
-  const made = arranged(s, id);
+ const composed = (s, id, line) => {
+  const made = arranged(s, id, line);
   if (
    made === s ||
    localFontName(made.font) ||
@@ -59,7 +67,8 @@ function theaterMusicWorks(now) {
   const font = displayFontFor(made.tech, made.text, made.subtitle, jacketOverLayouts.has(id));
   return font ? {...made, font} : made;
  };
- const arranged = (s, id) => {
+ // line: a line of type from the Lab, in a setting which leaves room for an ornament.
+ const arranged = (s, id, line) => {
   const axes = ['tech', 'typography', 'layout', 'params'].filter(k => settings.axes.has(k));
   if (artMode !== 'free' || !['random', 'curated'].includes(settings.mode) || !axes.includes('tech'))
    return s;
@@ -70,16 +79,16 @@ function theaterMusicWorks(now) {
    if (own.length) s = {...s, font: fresh('font', own, Math.min(5, own.length - 1))};
    next = s;
   }
-  const glitch = Math.random() < often.glitch;
-  if (!glitch && !jacketOverLayouts.has(id) && now.timed() && Math.random() < often.clock) {
+  const glitch = !line && Math.random() < often.glitch;
+  if (!glitch && !line && !jacketOverLayouts.has(id) && now.timed() && Math.random() < often.clock) {
    const {lead, artDirection, ...rest} = s;
    return {...rest, tech: fresh('clock', jacketClocks.filter(t => jacketSuits(id, t) && !jacketParts(s.text, t)), 1), layout: 'original', typography: 'original'};
   }
   // Half of the works come from the rest of the Lab, in a setting of their own.
   // On a picture few of them hold, and those few must not come round too often.
-  const figure = !jacketOverLayouts.has(id) && Math.random() < often.figure,
-   techs = jacketTechsFor(s.text, figure).filter(t => shines(t) && jacketSuits(id, t));
-  if (!glitch && Math.random() < Math.min(often.lab, techs.length / 60)) {
+  const figure = !line && !jacketOverLayouts.has(id) && Math.random() < often.figure,
+   techs = jacketTechsFor(s.text, figure).filter(t => shines(t) && jacketSuits(id, t) && (!line || jacketLines.has(t)));
+  if (techs.length && !glitch && (line || Math.random() < Math.min(often.lab, techs.length / 60))) {
    const tech = fresh('tech', techs);
    const {lead, artDirection, ...rest} = s;
    next = {...rest, tech};
@@ -88,7 +97,9 @@ function theaterMusicWorks(now) {
      ? 'original'
      : fresh(
         'layout',
-        jacketSettingsFor(s.text, tech).filter(v => id !== 'veil' || !jacketVeilFades.has(v)),
+        jacketSettingsFor(s.text, tech).filter(
+         v => (id !== 'veil' || !jacketVeilFades.has(v)) && !(line && jacketOrnamentSettings.has(v))
+        ),
         4
        );
    if (axes.includes('typography')) next.typography = 'original';
@@ -126,6 +137,31 @@ function theaterMusicWorks(now) {
    settings.axes.has('layout') && registry.formatLayouts.some(r => r[0] === s.layout && r[1] === s.format);
   return {...s, format, ...(own ? {layout: 'format-auto'} : {})};
  };
+ // Which ornament, if any: never the same twice in a row. It is chosen first, and the
+ // place and the type after it, for few of them would suit one by chance.
+ const adorned = (s, fixed) => {
+  if (artMode !== 'free' || !['random', 'curated'].includes(settings.mode)) return null;
+  if (!['tech', 'typography', 'layout', 'background'].every(k => settings.axes.has(k))) return null;
+  const kinds = Object.keys(jacketOrnaments),
+   able = k =>
+    k !== seen.ornament &&
+    (k !== 'turn' || jacketTurns(s.text)) &&
+    (!fixed || (jacketOrnamentPlans[k] ? jacketOrnamentPlans[k].includes(fixed) : fixed !== 'cross'));
+  let at = Math.random();
+  const kind = kinds.find(k => (at -= often[k]) < 0),
+   own = able(kind) ? kind : kind && kinds.find(able);
+  return own ? {kind: own, tech: +fresh(own, Object.keys(jacketOrnaments[own].techs), 1)} : null;
+ };
+ // The title set plain, with the technique about it.
+ const lettered = (s, {kind, tech}) => {
+  const within = ([a, b]) => a + Math.floor(Math.random() * (b - a + 1)),
+   {lead, artDirection, ...rest} = s,
+   next = {...rest, tech, layout: 'original', typography: 'original'};
+  if (settings.axes.has('params')) [next.a, next.b] = jacketOrnaments[kind].techs[tech].map(within);
+  const own = theaterFontPool().filter(f => !jacketJapanese(s.text) || japaneseFonts.has(f) || localFontName(f));
+  if (settings.axes.has('font') && own.length) next.font = fresh('font', own, Math.min(5, own.length - 1));
+  return next;
+ };
  const prepare = (s, renew = false) => {
   // Colours without the picture lie under the letters, as a picture would.
   if (!now.wanted() || albumBackgroundIds.has(now.mode)) {
@@ -147,17 +183,24 @@ function theaterMusicWorks(now) {
   const last = jacketLayoutParse(s._albumBg || current?.state.jacketLayout)?.id,
    fixed = now.placed(now.mode) && now.mode !== 'image';
   const alone = !fixed && Math.random() < often.alone;
+  const about = renew ? adorned(s, fixed && now.mode.slice(6)) : null,
+   worn = !!about && jacketOrnaments[about.kind].letters,
+   plans = jacketOrnamentPlans[about?.kind] || jacketLayoutIds;
   let id = fixed
    ? now.mode.slice(6)
-   : alone
+   : alone && plans.includes('veil')
      ? 'veil'
      : draw(
-        jacketLayoutIds.filter(id => id !== last && id !== 'veil' && jacketFits(id, now.side, now.ratio))
-       );
+        (plans.length > 1
+          ? plans.filter(id => id !== last && id !== 'veil' && !(about && id === 'cross'))
+          : plans
+        ).filter(id => jacketFits(id, now.side, now.ratio))
+       ) || 'plate';
   if (renew && artMode !== 'free') s = directed(s);
   // A work from before the jacket came may not be one for its side.
-  if (renew || (!kept && artMode === 'free' && !jacketReads(s.text, s.tech))) s = composed(s, id);
-  if (renew && jacketOpens.has(s.tech) && settings.axes.has('params')) {
+  if (worn) s = lettered(s, about);
+  else if (renew || (!kept && artMode === 'free' && !jacketReads(s.text, s.tech))) s = composed(s, id, !!about);
+  if (renew && !worn && jacketOpens.has(s.tech) && settings.axes.has('params')) {
    const signs = jacketOpened(s.text);
    if (signs.length) s = {...s, a: draw(signs)};
   }
@@ -166,7 +209,7 @@ function theaterMusicWorks(now) {
   if (!fixed && artMode !== 'free' && !alone && jacketOverTechs.has(s.tech) && Math.random() < often.over)
    id = last !== 'cross' && jacketFits('cross', now.side, now.ratio) ? 'cross' : 'veil';
   // A work whose type cannot lie on a picture gets a place of its own.
-  if (!fixed && (!jacketSuits(id, s.tech) || (jacketOverLayouts.has(id) && !shines(s.tech))))
+  if (!fixed && !worn && (!jacketSuits(id, s.tech) || (jacketOverLayouts.has(id) && !shines(s.tech))))
    id = draw(
     jacketLayoutIds.filter(
      id =>
@@ -185,7 +228,9 @@ function theaterMusicWorks(now) {
     : free && Math.random() < often.ground
       ? '~' + fresh('paper', jacketGroundsOf(id), 3)
       : '';
-  return {...unmatted(s), _albumBg: id + '.' + Math.floor(Math.random() * 1000) + paper};
+  const lies = about && (worn || (jacketLines.has(s.tech) && plans.includes(id) && !/full|fade/.test(paper)));
+  if (renew) seen.ornament = lies ? about.kind : '';
+  return {...unmatted(s), _albumBg: id + '.' + Math.floor(Math.random() * 1000) + paper + (lies ? '~' + about.kind + '.' + about.tech : '')};
  };
  return {prepare};
 }

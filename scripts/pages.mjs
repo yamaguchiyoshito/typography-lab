@@ -24,7 +24,7 @@ export const pages={
  'lab.html':[...base,...js('palettes gif local-font-family'),...artDrawing,
   ...js(`renderer format-presets layout-presets editorial-layouts editorial-typography advanced-typography layout-engine fullscreen-shuffle
    background-expansion music-backgrounds background-presets background-engine format-engine lyrics-core lyrics-render
-   jacket-layouts jacket-grounds jacket-veils jacket-drops jacket-retouch jacket-render type-regions theater-render-bridge
+   jacket-layouts jacket-grounds jacket-veils jacket-drops jacket-retouch jacket-ornaments jacket-render type-regions theater-render-bridge
    silhouette-assets silhouette-presets silhouette-composition silhouette-engine`),
   ...artDirection,...js('lab-art-direction lab-ui app')],
  'theater.html':[...js('share-code canvas-blur gif local-font-family music-backgrounds lyrics-core lyrics-find'),...artDirection,

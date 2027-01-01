@@ -21,6 +21,7 @@ try{
   for(const {id} of registry.backgrounds)all['background '+id]={...base,tech:1317,background:id,bgTone:tone,bgStrength:100};
   for(const [n,jacketLayout] of [...[...jacketLayoutIds].map(id=>id+'.7.600'),...[...jacketGroundIds].map(id=>'plate.3.600~'+id),...[...jacketVeilIds].map(id=>'veil.4.600~'+id)].entries())all['jacket '+jacketLayout]={...base,tech:1317,background:'album-field',bgStrength:100,bgTone:tone,jacketLayout,...n%2&&{ink:'#f3ece0',bg:'#1b1016'}};
   for(const tech of [11,146,374,1083,1453,1513])all['beside a jacket '+tech]={...base,tech,background:'album-field',bgStrength:100,bgTone:tone,jacketLayout:'plate.7.600'};
+  if(typeof jacketOrnaments!=='undefined')for(const [kind,{techs,letters}] of Object.entries(jacketOrnaments))for(const tech of Object.keys(techs))all['ornament '+kind+' '+tech]={...base,tech:letters?+tech:504,background:'album-field',bgStrength:100,bgTone:tone,jacketLayout:(kind==='orbit'?'center':'plate')+'.7.600~'+kind+'.'+tech};
   return all;
  },+step);
  const draw=page=>page.evaluate(async works=>{const out={};for(const [name,s] of Object.entries(works))try{const b=await requestRender(s,360,true),c=document.createElement('canvas');c.width=b.width;c.height=b.height;c.getContext('2d').drawImage(b,0,0);b.close();out[name]=c.toDataURL()}catch(e){out[name]='failed: '+e.message}return out},works);
