@@ -11,7 +11,9 @@ spec.loader.exec_module(bridge)
 
 folder = Path(sys.argv[1])
 folder.mkdir(parents=True, exist_ok=True)
-scripts = {"now": bridge.SCRIPT, "control": "var APPS = " + json.dumps(("Music", "iTunes")) + ";" + bridge.CONTROL_SCRIPT}
+scripts = {"now": bridge.SCRIPT, "now-Spotify": bridge.SPOTIFY_SCRIPT}
+for name, apps in (("control", ("Music", "iTunes")), ("control-Spotify", ("com.spotify.client",))):
+    scripts[name] = "var APPS = " + json.dumps(apps) + ";" + bridge.CONTROL_SCRIPT
 for app in ("Music", "iTunes"):
     scripts["artwork-" + app] = bridge.ART_SCRIPT.replace("APP_NAME", app)
 for name, text in scripts.items():

@@ -10,7 +10,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   const icon=fs.readFileSync(path.join(mac,'icon.png')).toString('base64');
   await p.addInitScript(icon=>{window.asked=[];window.song={id:'1',title:'遠くの街の灯り',artist:'架空の楽団',album:'夜の標本'};
    window.webkit={messageHandlers:{theater:{postMessage:async m=>{asked.push(m);if(!('ask' in m))return true;const all={version:1,bridge:4,state:'playing',position:3,duration:90,...song};
-    return [m.command==='next'?409:200,JSON.stringify(m.ask==='artwork'?{...all,available:true,mime:'image/png',image:icon}:m.command?{...all,ok:m.command!=='next'}:all)]}}}}},icon);
+    return [m.command==='next'?409:200,JSON.stringify(m.ask.endsWith('artwork')?{...all,available:true,mime:'image/png',image:icon}:m.command?{...all,ok:m.command!=='next'}:all)]}}}}},icon);
   // The app gives it to the outer page alone.
   await p.addInitScript({content:'if(window===top){'+fs.readFileSync(path.join(mac,'shell.js'),'utf8')+'}'});await p.goto(address);return p;
  };
@@ -18,8 +18,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await p.waitForFunction(()=>typeof current!=='undefined'&&current?.state.text===song.title&&current.state.jacketBack&&!musicTextPending,null,{timeout:30000});
  assert.equal(await p.locator('#musicStatus').textContent(),'接続済み · 再生中');
  await p.click('#musicSettings');
- for(const id of ['[data-album-bg=image]','[data-album-bg=album-field]','#musicStatus'])assert(await p.locator(id).isVisible(),id);
- for(const id of ['#sourceMusic','#sourceManual','.music-palette-choice','#musicJacketInk','#musicComposition','#musicArtFile','#musicArtOptions .detail','#musicTimeStatus','[data-music-envelope=breath]','[data-music-preset=time]','[data-music-preset=fusion]','#sourceSpotify','#sourceYoutube','#sourceShelf','#musicSetup','#youtubeSetup','[data-music-tab=lyrics]'])assert.equal(await p.locator(id).isVisible(),false,id);
+ for(const id of ['#sourceMusic','#sourceSpotify','[data-album-bg=image]','[data-album-bg=album-field]','#musicStatus'])assert(await p.locator(id).isVisible(),id);
+ for(const id of ['#sourceManual','.music-palette-choice','#musicJacketInk','#musicComposition','#musicArtFile','#musicArtOptions .detail','#musicTimeStatus','[data-music-envelope=breath]','[data-music-preset=time]','[data-music-preset=fusion]','#sourceYoutube','#sourceShelf','#musicSetup','#youtubeSetup','[data-music-tab=lyrics]'])assert.equal(await p.locator(id).isVisible(),false,id);
  await p.evaluate(()=>{song={...song,id:'2',title:'Paper Moon Station'}});await p.waitForFunction(()=>current.state.text===song.title&&!musicTextPending);
  await p.click('#musicPlayPause');await p.waitForFunction(()=>asked.some(m=>m.ask==='control'&&m.command==='pause'));
  await p.click('#share');const link=await p.evaluate(()=>asked.findLast(m=>m.copy)?.copy);assert.match(link,/^https:\/\/yamaguchiyoshito\.github\.io\/typography-lab\/theater\.html/);
@@ -43,12 +43,17 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  const old=await open(home+'theater.html#format=poster&mode=media&artMode=random&silhouette=walk&jacketInk=1&axes=format,silhouette,tech');
  await old.waitForFunction(()=>typeof current!=='undefined'&&current);
  assert.deepEqual(await old.evaluate(()=>[base.format,base.silhouette,settings.mode,artMode,[...settings.axes].join(),document.querySelector('#musicJacketInk').checked]),['screen','none','random','free','tech',false]);
+ // The other player answers for itself, and is the one of next time.
+ await p.evaluate(()=>{asked.length=0;song={...song,id:'spotify:track:3',title:'朝の階段'}});await p.click('#sourceSpotify');await p.waitForFunction(()=>current.state.text===song.title&&!musicTextPending);
+ assert(await p.evaluate(()=>asked.filter(m=>m.ask).slice(1).every(m=>m.ask.startsWith('spotify/'))));assert.equal(await p.locator('.music-source-heading h2').textContent(),'再生アプリ');
+ await p.click('[data-album-bg=image]');await p.waitForFunction(()=>current.state.jacketBack>0&&!musicTextPending);
+ await p.reload();await p.waitForFunction(()=>typeof current!=='undefined'&&current?.state.text==='遠くの街の灯り');assert.equal(await p.locator('#sourceSpotify').getAttribute('aria-pressed'),'true');
  assert.deepEqual(outside,[]);assert.deepEqual(errors,[]);assert.deepEqual(await p.evaluate(()=>asked.filter(m=>m.fault)),[]);
 
  // The scripts are those of the bridge, and the app copies what the page loads.
  const folder=fs.mkdtempSync(path.join(os.tmpdir(),'theater-'));try{
-  execFileSync('python3',['-B',path.join(mac,'scripts.py'),folder]);const names=fs.readdirSync(folder).sort();assert.deepEqual(names,['artwork-Music.txt','artwork-iTunes.txt','control.txt','now.txt']);
-  for(const n of ['now.txt','control.txt'])new Function(fs.readFileSync(path.join(folder,n),'utf8'));
+  execFileSync('python3',['-B',path.join(mac,'scripts.py'),folder]);const names=fs.readdirSync(folder).sort();assert.deepEqual(names,['artwork-Music.txt','artwork-iTunes.txt','control-Spotify.txt','control.txt','now-Spotify.txt','now.txt']);
+  for(const n of ['now.txt','control.txt','now-Spotify.txt','control-Spotify.txt'])new Function(fs.readFileSync(path.join(folder,n),'utf8'));
   assert(!fs.readFileSync(path.join(folder,'artwork-Music.txt'),'utf8').includes('APP_NAME'));
  }finally{fs.rmSync(folder,{recursive:true})}
  console.log('Mac app page: music from the app, no address called, web links and kept choices valid');
