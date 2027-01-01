@@ -1,6 +1,7 @@
 'use strict';
 // Explicitly opt-in local metadata and artwork. Shared URLs contain only the
 // rendered ordinary Lab parameters, never artwork or a live local connection.
+// With the jacket in the type, exported PNG and GIF show the picture as seen.
 (()=>{
  const local='http://127.0.0.1:8765/v1/';
  const pollInterval=1000;
@@ -13,11 +14,11 @@
  let transportState='unknown',transportCompatible=false,commandBusy=false,commandController=null;
  let preset='track',textSource='track',paletteStyle='dominant',envelope='cinematic';
  let albumBgMode=albumBackgroundIds.has(initial.get('albumBgMode'))||initial.get('albumBgMode')==='random'?initial.get('albumBgMode'):'off';
- let latest=null,profile=null,artKey=null,artAttempt=null,artUrl=null,visualBase=null,dirty=true,lastTime=-1,artRevision=0;
+ let latest=null,profile=null,artKey=null,artAttempt=null,artUrl=null,visualBase=null,dirty=true,lastTime=-1,artRevision=0,jacketId=0;
  const wantsPalette=()=>selected&&['album','fusion'].includes(preset);
  const wantsAlbumBg=()=>selected&&albumBgMode!=='off';
  const wantsArt=()=>wantsPalette()||wantsAlbumBg();
- const originalUrl=theaterUrl;theaterUrl=function(state=current?.state??base){const u=new URL(originalUrl(state)),p=new URLSearchParams(u.hash.slice(1));if(albumBgMode!=='off')p.set('albumBgMode',albumBgMode);u.hash=p.toString();return u.href};
+ const originalUrl=theaterUrl;theaterUrl=function(state=current?.state??base){const u=new URL(originalUrl(state)),p=new URLSearchParams(u.hash.slice(1));if(albumBgMode!=='off')p.set('albumBgMode',albumBgMode);if(byId('musicJacketInk').checked)p.set('jacketInk','1');u.hash=p.toString();return u.href};
  const wantsTime=()=>selected&&['time','fusion'].includes(preset);
  const setStatus=(message,connected=false)=>{
    if(status.textContent!==message)status.textContent=message;
@@ -99,7 +100,7 @@
      return {...s,_albumBg:ids[Math.floor(Math.random()*ids.length)]};
    };
    musicArtworkTransform=s=>{
-     const {_albumBg,...raw}=s;s=raw;
+     const {_albumBg,jacket,...raw}=s;s=raw;
      if(!wantsArt()||!profile)return s;
      let result={...s,...(wantsPalette()?TheaterMusicVisuals.palette(profile,paletteStyle):{})};
      if(wantsAlbumBg()){
@@ -108,6 +109,7 @@
        result.background=albumBgMode==='random'?(albumBackgroundIds.has(_albumBg)?_albumBg:[...albumBackgroundIds][(Number(s.seed)||0)%albumBackgroundIds.size]):albumBgMode;result.bgTone=profile.albumTone;result.bgStrength=100;result.bgScale=105;result.bgMotion=0;delete result.bgSignal;
      }
      result=ArtDirection.withSpots(result,ArtDirection.recolour(s,result.ink,result.bg).spots);
+     if(byId('musicJacketInk').checked&&jacketId)result.jacket=jacketId;
      if(wantsPalette()&&byId('musicComposition').checked&&(!s.artDirection||ArtDirection.accepts(s.tech,'layout',profile.layout))&&registry?.layouts.some(r=>r[0]===profile.layout))result.layout=profile.layout;
      return result;
    };
@@ -127,8 +129,9 @@
  }
  async function acceptArtwork(blob,key,token,revision){
    if(blob.size>8*1024*1024)throw Error('image too large');
-   const result=await TheaterMusicVisuals.imageProfile(blob);
-   if(!selected||token!==session||key!==artKey||revision!==artRevision||!wantsArt())return;
+   const [result,bitmap]=await Promise.all([TheaterMusicVisuals.imageProfile(blob),TheaterMusicVisuals.printBitmap(blob)]);
+   if(!selected||token!==session||key!==artKey||revision!==artRevision||!wantsArt()){bitmap.close();return}
+   jacketBitmap?.bitmap.close();jacketBitmap={id:++jacketId,bitmap};
    if(artUrl)URL.revokeObjectURL(artUrl);artUrl=URL.createObjectURL(blob);preview.src=artUrl;preview.hidden=false;
    profile=result;dirty=true;if(wantsAlbumBg())byId('albumBgStatus').textContent=albumToneDecode(result.albumTone).entries.length+'色 · 面積比・明暗・色の広がりを反映';setArtStatus('ジャケット解析済み');updateSwatches();discardPrefetch();
  }
@@ -281,6 +284,8 @@
  for(const b of document.querySelectorAll('[data-music-palette]'))b.onclick=()=>{paletteStyle=b.dataset.musicPalette;changeVisual()};
  for(const b of document.querySelectorAll('[data-music-envelope]'))b.onclick=()=>{envelope=b.dataset.musicEnvelope;changeVisual()};
  byId('musicComposition').onchange=changeVisual;
+ byId('musicJacketInk').checked=initial.get('jacketInk')==='1';
+ byId('musicJacketInk').onchange=changeVisual;
  byId('musicArtFile').onchange=async e=>{
    const file=e.target.files?.[0];if(!file||!wantsArt()||!latest)return;
    artController?.abort();artController=null;artKey=albumIdentity(latest);artAttempt=artKey;

@@ -87,5 +87,16 @@ const TheaterMusicVisuals=(()=>{
      return analyze(ctx.getImageData(0,0,64,64).data,64,64);
    }finally{bitmap.close()}
  }
- return {analyze,palette,backgroundPalette,envelope,timeState,imageProfile};
+ // Large enough for a PNG, opaque, and the only copy which leaves this page
+ // for the renderer frame in the same tab.
+ async function printBitmap(blob){
+   const source=await createImageBitmap(blob);
+   try{
+     const scale=Math.min(1,1600/Math.max(source.width,source.height)),canvas=document.createElement('canvas');
+     canvas.width=Math.max(1,Math.round(source.width*scale));canvas.height=Math.max(1,Math.round(source.height*scale));
+     const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(source,0,0,canvas.width,canvas.height);
+     return await createImageBitmap(canvas);
+   }finally{source.close()}
+ }
+ return {analyze,palette,backgroundPalette,envelope,timeState,imageProfile,printBitmap};
 })();

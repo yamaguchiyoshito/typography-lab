@@ -10,7 +10,8 @@ function backgroundCoverage(r,g,b,R,F,den){
  const residual=Math.abs(dr-a*(F[0]-R[0]))+Math.abs(dg-a*(F[1]-R[1]))+Math.abs(db-a*(F[2]-R[2]));
  return residual>7?1:a;
 }
-function applyBackground(){
+// cover: known ink coverage in the red channel, when the ink is a picture.
+function applyBackground(cover){
  const state=currentBackground;if(state.id==='plain'||state.strength===0)return;
  const w=canvas.width,h=canvas.height,R=bgRGB(bg()),F=bgRGB(ink()),den=R.reduce((sum,x,i)=>sum+(F[i]-x)**2,0);
  const frame=ctx.getImageData(0,0,w,h),d=frame.data,respond=backgroundResponsive.has(state.id),quiet=expandedBackgroundIds.has(state.id);
@@ -31,8 +32,8 @@ function applyBackground(){
  const qx=q?Int32Array.from({length:w},(_,x)=>Math.min(q.w-1,Math.floor(x*q.w/w))):null,qy=q?Int32Array.from({length:h},(_,y)=>Math.min(q.h-1,Math.floor(y*q.h/h))*q.w):null,levels=q?Float32Array.from(q.distance,d=>.48+.52*Math.min(1,d/14)):null;
  for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i+=4){
   const f=q?levels[qy[y]+qx[x]]:1;
-  if(d[i]===R[0]&&d[i+1]===R[1]&&d[i+2]===R[2]){for(let k=0;k<3;k++)d[i+k]=R[k]+(layer[i+k]-R[k])*f;continue}
-  const a=backgroundCoverage(d[i],d[i+1],d[i+2],R,F,den);if(a>=1)continue;
+  if(!cover&&d[i]===R[0]&&d[i+1]===R[1]&&d[i+2]===R[2]){for(let k=0;k<3;k++)d[i+k]=R[k]+(layer[i+k]-R[k])*f;continue}
+  const a=cover?cover[i]/255:backgroundCoverage(d[i],d[i+1],d[i+2],R,F,den);if(a>=1)continue;
   for(let k=0;k<3;k++)d[i+k]+=(layer[i+k]-R[k])*(1-a)*f;
  }
  ctx.putImageData(frame,0,0);
