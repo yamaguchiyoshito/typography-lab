@@ -21,9 +21,11 @@ jobs:
         run: |
           xcodebuild -version
           xcodebuild -project ios/Theater.xcodeproj -scheme Theater -configuration Release -sdk iphonesimulator \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet build
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGN_IDENTITY=- -quiet build
           xcodebuild -project ios/Theater.xcodeproj -scheme Theater -configuration Release -sdk iphoneos \
             -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet build
+          codesign -dv build/Build/Products/Release-iphonesimulator/Theater.app
+          plutil -p build/Build/Products/Release-iphonesimulator/Theater.app/Info.plist
           du -sh build/Build/Products/Release-iphoneos/Theater.app
       - name: Play
         run: ios/check.sh build/Build/Products/Release-iphonesimulator/Theater.app check ${{ matrix.device }}
