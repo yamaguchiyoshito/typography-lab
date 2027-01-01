@@ -17,8 +17,12 @@ try{
  const page=await openTheater(browser,url?'theater.html'+url.search+url.hash:'theater.html#play=0&duration=60&text='+encodeURIComponent(o.title)+mode);
  if(!url&&o.jacket!=='none')await playSong(page,o);
  if(o.shares){
-  const kinds=await page.evaluate(()=>{const k={};let s=current.rawState??current.state;for(let i=0;i<1000;i++){s=musicArtworkPrepare(generateRaw(s),true);const z=musicTransform(s),[place,...papers]=(z.jacketLayout||'').split('~'),ornament=papers.find(v=>v.includes('.')),paper=papers.find(v=>!v.includes('.'))||'',id=place.split('.')[0];for(const v of [id?'jacket '+id+(paper?' ~'+paper:''):'background '+z.background,id?'all '+(paper.startsWith('drop')?'on a background made of the jacket':'on paper'):'all without the jacket',...ornament?['all with an ornament','ornament '+ornament.split('.')[0]]:[]])k[v]=(k[v]||0)+1}return k});
-  console.log(Object.entries(kinds).sort((a,b)=>b[0].startsWith('all')-a[0].startsWith('all')||b[1]-a[1]).map(([k,n])=>(n/10).toFixed(1).padStart(5)+'%  '+k).join('\n'));await browser.close();process.exit();
+  const {goals,seen,more}=await page.evaluate(()=>{const seen={},more={},add=(o,k)=>o[k]=(o[k]||0)+1;let s=current.rawState??current.state;
+   for(let i=0;i<1000;i++){s=musicArtworkPrepare(generateRaw(s),true);for(const [name,kind] of Object.entries(musicWorkKinds(s)))if(kind)add(seen[name]??={},kind);const place=jacketLayoutParse(s._albumBg);add(more,place?'plan '+place.id:'colours '+s._albumBg);if(place?.paper)add(more,'paper '+place.paper)}
+   return {goals:musicShareGoals(),seen,more}});
+  // What docs/js/theater/theater-music-shares.js asks for, beside what came up.
+  for(const [name,table] of Object.entries(goals))console.log('\n'+name.padEnd(12)+' asked   came up\n'+Object.entries(table).map(([k,v])=>'  '+k.padEnd(10)+String(v).padStart(5)+'%'+((seen[name]?.[k]||0)/10).toFixed(1).padStart(8)+'%').join('\n'));
+  console.log('\n'+Object.entries(more).sort((a,b)=>a[0].split(' ')[0].localeCompare(b[0].split(' ')[0])||b[1]-a[1]).map(([k,n])=>(n/10).toFixed(1).padStart(5)+'%  '+k).join('\n'));await browser.close();process.exit();
  }
  const {image,rows}=await page.evaluate(async({count,only,single})=>{
   const name=(list,id)=>{const r=registry[list]?.find(r=>(r.id??r[0])===id);return r?.name??r?.[1]??id},rows=[],works=[];

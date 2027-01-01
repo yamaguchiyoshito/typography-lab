@@ -20,7 +20,7 @@
 | `techniques/` | 技法の説明と描画（一緒に置く。既存カテゴリを優先） | `NN-*.js` |
 | `art/` | Art Direction | `art-directions.js`（意図）→ `art-compositions.js`（技法と範囲）、`art-looks.js`（色と書体）、`art-select.js`（選択）。描画は `art-painter.js` がほかの `art-*.js` を呼ぶ |
 | `jacket/` | ジャケットの配置と背景 | `jacket-layouts.js`（一覧と置き場）、`jacket-drops.js`（ジャケットを素材にした背景）、`jacket-grounds.js`（紙と光の背景）、`jacket-retouch.js`（Labの技法の縁と色を、ジャケットの隣で直す）、`jacket-ornaments.js`（題名を別の技法でもう一度描く装飾）、`jacket-veils.js`（以前のリンク用）、`jacket-render.js`（全体の描画） |
-| `theater/` | Theaterの画面と、音楽・YouTube・棚との連動 | `theater-music-works.js`（音楽連動で何をどの頻度で出すか。割合は先頭の `often`）、`theater-music.js`（曲の受け取りと画面）、`theater-music-visuals.js`（ジャケットから作る配色）、`theater.js`（画面） |
+| `theater/` | Theaterの画面と、音楽・YouTube・棚との連動 | `theater-music-shares.js`（**音楽連動で何がどれだけ出るか。** 全体に対する%をそのまま書く。1行変えれば、`'rest'` の行が残りを受け持つ）、`theater-music-works.js`（何と何を組み合わせて選ぶか）、`theater-music.js`（曲の受け取りと画面）、`theater-music-visuals.js`（ジャケットから作る配色）、`theater.js`（画面） |
 | `layout/` | 文字組み・レイアウト・判型 | `layout-presets.js`（一覧）、`editorial-layouts.js`、`layout-engine.js`（描画） |
 | `background/` | 背景 | `background-presets.js`、`music-backgrounds.js`（音楽・ジャケットの色） |
 | `core/` | 全体の土台 | `renderer.js`（共有の描画処理）、`local-font-family.js`（書体の一覧）、`share-code.js`（共有リンク） |
@@ -56,7 +56,7 @@
 | 全部（約4分） | `npm test`。PRではGitHubが同じものを走らせる |
 | 出てくる作品を並べて見る | `npm run sheet -- --title 月光 --jacket 絵のファイル` → `dist/sheet.jpg`、各作品のリンクは `dist/sheet.txt` |
 | 一部の作品だけ見る | 上に `--only veil`（配置・地・背景・技法番号）、`--direction glitch`、`--jacket none` |
-| 出る割合 | `npm run sheet -- --shares` |
+| 出る割合（書いた数字と、実際に出た数字を並べる） | `npm run sheet -- --shares` |
 | 「この作品を直して」とリンクを渡された | `npm run sheet -- --link 'リンク'` → 絵と、技法・配置・書体の名前 |
 | 以前のリンクの見た目が変わっていないか | `npm run compare` → 違うものだけ `dist/compare.jpg` |
 
