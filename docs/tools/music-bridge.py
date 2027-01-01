@@ -7,6 +7,7 @@ from pathlib import Path
 import platform
 import re
 import subprocess
+import sys
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -361,11 +362,18 @@ class Handler(BaseHTTPRequestHandler):
         pass  # Never log listening data or request details.
 
 
+class Server(ThreadingHTTPServer):
+    def handle_error(self, request, client_address):
+        # The page was reloaded or closed before its answer: nothing to report.
+        if not isinstance(sys.exc_info()[1], ConnectionError):
+            super().handle_error(request, client_address)
+
+
 def main():
     if platform.system() != "Darwin":
         raise SystemExit("This bridge requires macOS, with Music, iTunes or Spotify.")
     try:
-        with ThreadingHTTPServer((HOST, PORT), Handler) as server:
+        with Server((HOST, PORT), Handler) as server:
             server.music = Player(read_music, read_artwork, control_music)
             server.spotify = Player(read_spotify, read_spotify_artwork, control_spotify)
             print("Typography Theater — Apple Music / Spotify bridge")

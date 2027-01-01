@@ -259,7 +259,7 @@ if(thumbMode){
  artFontReady.then(()=>{
   if(!gifExporting&&usesBundledFont()){dirty=true;render()}
  });
- shareReady=true;initLabArtDirection();if(labArtMode!=='free'&&!labArtCurrent)labArtApply(labArtMode);initLabUI();
+ shareReady=true;initLabArtDirection();if(labArtMode!=='free'&&!labArtCurrent)labArtApply(labArtMode);initLabUI();if(ShareCode.broken)showShareFeedback('リンクが途中で切れているため、作品を復元できませんでした');
  for(const link of document.querySelectorAll('a[href="./formats.html"],a[href="./theater.html"]'))link.addEventListener('click',()=>{const source=new URL(makeShareUrl()),dest=new URL(link.getAttribute('href').includes('theater.html')?'./theater.html':'./formats.html',location.href);dest.search=source.search;dest.hash=source.hash;link.href=dest.href});
  // Keep the address bar current without navigation or an entry per slider movement.
  const shareFields=new Set(['word','subtitle','target','font','weight','size','speed','p0','p1','ink','bg','palette']);
@@ -331,7 +331,7 @@ function showShareFeedback(message){
  if(isStageFull())hideFontNotice();el.textContent=message;el.classList.add('visible');clearTimeout(shareFeedbackTimer);shareFeedbackTimer=setTimeout(()=>el.classList.remove('visible'),isStageFull()?1400:3200);
 }
 async function copyShareUrl(){
- const url=syncShareUrl();if(!url)return;
+ const full=syncShareUrl();if(!full)return;const url=ShareCode.shorten(full);
  const warning=$('font').selectedOptions[0]?.id==='customFontOption'?'（ローカルフォントは共有先で標準書体になります）':mic?'（マイク入力は共有されません）':'';
  try{if(!navigator.clipboard?.writeText)throw new Error('clipboard unavailable');await navigator.clipboard.writeText(url);showShareFeedback('URLをコピーしました'+warning)}
  catch{const field=document.createElement('textarea');field.value=url;field.style.position='fixed';field.style.opacity='0';(isStageFull()?stage:document.body).append(field);field.select();let copied=false;try{copied=document.execCommand('copy')}catch{}field.remove();if(copied)showShareFeedback('URLをコピーしました'+warning);else window.prompt('共有URLをコピーしてください'+warning,url)}
