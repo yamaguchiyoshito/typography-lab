@@ -159,9 +159,9 @@ assert.equal(images.size,506);
 assert.deepEqual([...images].sort(),readdirSync(resolve(docs,'assets/references')).filter(name=>name.endsWith('.webp')).sort());
 console.log('Art Direction references:',sources.size,'direction sources,',selection.length,'Tokyo selections,',images.size,'local images');
 
-// The Mac app names everything it shows in four languages, by the Japanese words
+// The apps name everything it shows in four languages, by the Japanese words
 // on the page. Words changed there leave their translation behind without a use.
-const words=JSON.parse(readFileSync(resolve(docs,'../mac/words.json'),'utf8')),mac=readdirSync(resolve(docs,'../mac/Sources')).map(f=>'../mac/Sources/'+f);
+const words=JSON.parse(readFileSync(resolve(docs,'../mac/words.json'),'utf8')),mac=['mac/Sources','ios/App'].flatMap(d=>readdirSync(resolve(docs,'..',d)).filter(f=>f.endsWith('.swift')).map(f=>'../'+d+'/'+f));
 const said=[...files,...pages['theater.html'],'theater.html','lab.html','tools/music-bridge.py','../mac/shell.js',...mac].map(f=>readFileSync(resolve(docs,f),'utf8')).join('\n').normalize('NFKC');
 const unused=Object.keys(words).filter(w=>!w.split(/\{\d\}|Music|Spotify/).every(part=>said.includes(part.trim().normalize('NFKC'))));
 assert.deepEqual(unused,[],'mac/words.json translates words which no page says any more: correct the Japanese and its translations there');

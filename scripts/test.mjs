@@ -23,7 +23,7 @@ function belonging(file,text){
  const stem=file.replace(/.*\//,'').replace(/\.\w+$/,''),has=(...w)=>all.filter(t=>w.some(x=>t.includes(x))),folder=file.split('/')[2]+'/';
  if(file.startsWith('tests/'))return file.startsWith('tests/lib/')?all.filter(t=>source.get(t).includes(stem)):all.filter(t=>'tests/'+t===file);
  if(/\.md$|^scripts\/|^\.github\/|^package\.json$|^\.gitignore$/.test(file))return [];
- if(file.startsWith('mac/'))return has('mac-shell');
+ if(/^(mac|ios)\//.test(file))return has('mac-shell','touch-page');
  if(file.startsWith('docs/tools/'))return file.includes('youtube')?has('theater-youtube'):has('music-bridge','theater-spotify');
  if(file.startsWith('docs/art-direction/'))return has('pages/film-');
  if(file.startsWith('docs/js/techniques/'))return has('techniques/','pages/catalog','pages/home',...text.includes('swiss')?['swiss']:[]);
