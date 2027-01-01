@@ -1,7 +1,7 @@
 // Techniques taken up again beside a jacket: letters without steps, the colours of the
 // page alone, the time of the song, one kanji opened; and links from before as they were.
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),assert=require('assert/strict');
-(async()=>{const browser=await chromium.launch();try{
+(async()=>{const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});try{
  const p=await browser.newPage({viewport:{width:1000,height:700}}),docs=path.resolve(__dirname,'../../docs'),site='https://app.test/',errors=[];p.on('pageerror',e=>errors.push(e.message));
  const serve=q=>q.route(site+'**',r=>{const f=path.join(docs,decodeURIComponent(new URL(r.request().url()).pathname));return fs.existsSync(f)&&fs.statSync(f).isFile()?r.fulfill({path:f}):r.fulfill({status:404,body:''})});await serve(p);
  const song={version:1,bridge:4,state:'playing',id:'1',title:'月の裏の鏡',artist:'Imaginary Band',album:'x',position:97,duration:251};let image='';
@@ -25,14 +25,15 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),ass
  assert(!drawn.techs['遠視のコントラルト'].includes(11)&&!drawn.techs['Space Exploration Disaster'].some(t=>[11,1083,1454].includes(t)));
  // As drawn: a technique in its own colours has those of the page, and only when it says so.
  const look=await p.evaluate(async()=>{
-  const base={...current.state,text:'月の裏の鏡',subtitle:'',typography:'original',layout:'original',format:'album',font:'sans-serif',weight:'700',size:100,a:50,b:50,time:2,ink:'#101010',bg:'#f0f0f0',spots:'#505050,#707070',background:'album-field',bgTone:'a2.5d37.80808070807070.f0f0f070807060.10101030807050',jacketLayout:'plate.137.600',jacketBack:undefined,jacket:undefined,clock:undefined};
+  // Nothing is taken from the work on the screen: it came up by chance, with its own seed and perhaps fine.
+  const base={seed:321,text:'月の裏の鏡',subtitle:'',typography:'original',layout:'original',format:'album',font:'sans-serif',weight:'700',size:100,a:50,b:50,time:2,ink:'#101010',bg:'#f0f0f0',spots:'#505050,#707070',background:'album-field',bgTone:'a2.5d37.80808070807070.f0f0f070807060.10101030807050',jacketLayout:'plate.137.600'};
   const read=async s=>{const b=await requestRender({...base,...s},1400,true),c=document.createElement('canvas').getContext('2d');c.canvas.width=b.width;c.canvas.height=b.height;c.drawImage(b,0,0);const t=jacketPlan('plate',137,b.width,b.height,600).type;return c.getImageData(Math.ceil(t.x),Math.ceil(t.y),Math.floor(t.w),Math.floor(t.h))};
   const hue=d=>{let most=0;for(let i=0;i<d.data.length;i+=4)most=Math.max(most,Math.max(d.data[i],d.data[i+1],d.data[i+2])-Math.min(d.data[i],d.data[i+1],d.data[i+2]));return most};
-  // The widest run of rows in which the left edge of the letters does not move: a step.
-  const steps=d=>{let best=0,run=0,last=-9;const from=Math.round(d.width*.3),to=Math.round(d.width*.42);for(let y=0;y<d.height;y++){let at=-1;for(let x=from;x<to;x++)if(d.data[(y*d.width+x)*4]<128){at=x;break}if(at<0){run=0;last=-9;continue}run=at===last?run+1:1;last=at;best+=run===1?1:0}return best};
+  // How many places the left edge of one letter stands at, row by row: on a coarse grid, few.
+  const edges=d=>{const at=new Set(),from=Math.round(d.width*.3),to=Math.round(d.width*.42);for(let y=0;y<d.height;y++)for(let x=from;x<to;x++)if(d.data[(y*d.width+x)*4]<128){at.add(x);break}return at.size};
   const out={};for(const tech of [90,147,154,298,373,374,1083])out[tech]=[hue(await read({tech,fine:1})),hue(await read({tech}))];
   const same=async(a,b)=>{const [x,y]=[await read(a),await read(b)];return x.data.every((v,i)=>v===y.data[i])};
-  return {out,plain:await same({tech:1317},{tech:1317,fine:1}),steady:await same({tech:146,fine:1},{tech:146,fine:1}),finer:[steps(await read({tech:146,fine:1})),steps(await read({tech:146}))]}});
+  return {out,plain:await same({tech:1317},{tech:1317,fine:1}),steady:await same({tech:146,fine:1},{tech:146,fine:1}),/* b:0, for the threads which run down from the letters fall by the seed and are no edge of theirs */finer:[edges(await read({tech:146,b:0,fine:1})),edges(await read({tech:146,b:0}))]}});
  for(const [tech,[fine,before]] of Object.entries(look.out)){assert(fine<=6,'own colour left in '+tech+': '+fine);/* the colours of 1083 come with its trail, after some frames */if(tech!=='1083')assert(before>40,tech+' had its own: '+before)}
  assert(look.plain&&look.steady);assert(look.finer[0]>look.finer[1]*1.4,'edges '+look.finer);
  // The time is that of the song, and the link keeps all of it.
