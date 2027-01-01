@@ -120,6 +120,7 @@ function paintJacketPage(page,plan,image,caption,family,accent,pw,ph,chosen,tone
  const veil=jacketVeilIds.has(chosen.paper),drop=jacketDropIds.has(chosen.paper);
  if(drop)paintJacketDrop(page,chosen.paper,plan,image,{seed:chosen.seed,tone,ink:ink(),ground,w:pw,h:ph});
  else if(veil)paintJacketVeil(page,chosen.paper,plan=jacketVeilRoom(plan,image,pw,ph),image,{seed:chosen.seed,tone,ink:ink(),ground,w:pw,h:ph});
+ else if(plan.curtain&&chosen.paper==='lines')paintJacketLines(page,plan,{seed:chosen.seed,ground,tone});
  else if(plan.curtain)paintJacketCurtain(page,plan,image,{seed:chosen.seed,ground,ink:ink()});
  else if(plan.initial)paintJacketInitial(page,plan,image,{seed:chosen.seed,ground,ink:ink(),text:$('word').value,family});
  else if(chosen.paper&&!plan.veil&&chosen.paper!=='print')paintJacketPaper(page,plan,ground,chosen,tone,accent,caption,pw,ph);

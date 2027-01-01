@@ -11,7 +11,7 @@ const musicShares = {
   small: 10, // small, beside the type
   backdrop: 16, // no square: the jacket out of focus, as the background
   print: 10, // no square: the title printed with the jacket
-  curtain: 7, // no square: one line of the picture, drawn out to the edge
+  curtain: 7, // no square: straight lines in its hues, from edge to edge
   initial: 5, // no square: one large sign of the title, the picture in it
   colours: 5, // no square: its colours alone, as a soft background
   type: 'rest' // no square: type on paper in a colour of the jacket

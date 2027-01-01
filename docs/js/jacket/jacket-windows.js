@@ -1,10 +1,11 @@
 'use strict';
 // The jacket cut for the page, beside type on plain paper: two plans which show no
-// square. A curtain is one line of the picture, drawn out to the edge of the page: its
-// colours in their order and their widths, without its figures and its lettering. An
+// square. A curtain is straight lines in its hues, from edge to edge of the page. An
 // initial is one sign of the title, as high as the page, and the picture is seen in it.
 // Where they stand is told in jacket-layouts.js. Nothing else is put on such a page.
 const jacketWindowSheets=Array.from({length:3},()=>document.createElement('canvas').getContext('2d',{willReadFrequently:true}));
+// For links from before, 'curtain.7.600' without '~lines': one line of the picture, drawn
+// out to the edge. It looked like a photograph worked over, and does not come up any more.
 // Which line to draw out, level or upright in the picture: one which passes many
 // colours, none of them for long. The border of a cover, or its empty ground, has one.
 function jacketLine(image,r){
@@ -29,6 +30,34 @@ function paintJacketCurtain(page,plan,image,{seed,ground,ink:fore}){
  const row=g.createImageData(b.falls?n:1,b.falls?1:n);soft.forEach((v,i)=>{const c=jacketUnlab([Math.max(.1,Math.min(.96,v[0]+away)),v[1]*1.06,v[2]*1.06]);row.data.set([c[0],c[1],c[2],255],i*4)});
  g.canvas.width=row.width;g.canvas.height=row.height;g.putImageData(row,0,0);
  page.save();page.beginPath();page.rect(b.x,b.y,b.w,b.h);page.clip();page.imageSmoothingEnabled=true;page.imageSmoothingQuality='high';page.drawImage(g.canvas,b.x,b.y,b.w,b.h);jacketGrain(page,page.canvas.width,page.canvas.height,.05,true);page.restore();
+}
+// Straight lines in the hues of the jacket, flat and with hard edges: nothing of the picture
+// is left in them, so it does not look worked over. Only the tones are needed, which a link
+// has too. They lie in the order in which the colours lie in the picture.
+function paintJacketLines(page,plan,{seed,ground,tone}){
+ const b=plan.curtain,r=k=>{const x=Math.sin(seed*5.137+k*31.7+1)*19341.3;return x-Math.floor(x)},paper=jacketLab(bgRGB(ground)),far=(a,b)=>Math.hypot(a[0]-b[0],(a[1]-b[1])*1.6,(a[2]-b[2])*1.6);
+ const all=(albumToneDecode(tone)?.entries||[]).map(e=>{const v=jacketLab(e.color),C=Math.hypot(v[1],v[2]),q=C<.02?1:Math.min(1.2,Math.max(1,.19/C));return {lab:[v[0],v[1]*q,v[2]*q],weight:e.weight,at:b.falls?e.x??.5:e.y??.5,force:(C+.03)*Math.sqrt(e.weight)}}).sort((a,b)=>b.force-a.force);
+ // Each clearly another, and none which would be lost on the paper.
+ const found=[];for(const least of [.16,.1,.06])for(const e of all)if(found.length<6&&!found.includes(e)&&far(e.lab,paper)>.12&&found.every(f=>far(f.lab,e.lab)>least))found.push(e);
+ if(!found.length)found.push({lab:jacketLab(bgRGB(ink())),weight:1,at:.5,force:1});
+ const long=b.falls?b.w:b.h,lines=[],add=(at,size,e)=>lines.push([at,size,e]),kind=Math.floor(r(1)*4),[one,two=one,three=two]=found,turned=r(2)<.5;
+ const row=found.slice().sort((a,b)=>a.at-b.at);
+ if(kind===0){
+  // Side by side, as wide as their share of the picture.
+  const share=row.map(e=>Math.max(.05,e.weight)**.8),sum=share.reduce((a,b)=>a+b);let at=0;row.forEach((e,i)=>{add(at,share[i]/sum,e);at+=share[i]/sum});
+ }else if(kind===1){
+  // On the paper, each further from the last and thinner.
+  let at=0,size=.15,gap=.012;for(let i=0;at<1&&i<16;i++){add(at,Math.min(size,1-at),found[i%found.length]);at+=size+gap;size=Math.max(.006,size*.74);gap=gap*1.34}
+ }else if(kind===2){
+  // A field of one colour, and a few thin lines of the others.
+  add(0,1,one);const n=Math.min(4,found.length-1);for(let i=0;i<n;i++)add([.58,.72,.17,.88][i]+(r(5+i)-.5)*.14,[.045,.012,.02,.008][i],found[i+1]);
+ }else{
+  // Equal lines in turns, one colour giving way to the next.
+  const n=28;for(let i=0;i<n;i++){const q=i/(n-1)*(row.length-1),k=Math.floor(q),e=(q-k)>((i*7)%5+.5)/5?row[Math.min(row.length-1,k+1)]:row[k];add(i/n,1/n,e)}
+ }
+ page.save();page.beginPath();page.rect(b.x,b.y,b.w,b.h);page.clip();
+ for(let [at,size,e] of lines){if(turned)at=1-at-size;const from=Math.round(at*long),to=Math.max(from+1,Math.round((at+size)*long));page.fillStyle=jacketHex(...jacketUnlab(e.lab));page.fillRect(Math.round(b.x)+(b.falls?from:0),Math.round(b.y)+(b.falls?0:from),b.falls?to-from:Math.ceil(b.w),b.falls?Math.ceil(b.h):to-from)}
+ page.restore();
 }
 function paintJacketInitial(page,plan,image,{seed,ground,ink:fore,text,family}){
  const b=plan.initial,sign=jacketInitialOf(text,seed),[shape,plate,tone]=jacketWindowSheets,w=Math.ceil(b.w),h=Math.ceil(b.h);
