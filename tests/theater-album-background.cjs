@@ -19,6 +19,26 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    return {sameColors:JSON.stringify(a.entries.map(({color,weight})=>({color,weight})))===JSON.stringify(b.entries.map(({color,weight})=>({color,weight}))),differentTone:samples[0].albumTone!==samples[1].albumTone,differentFrame:frames[0]!==frames[1],legacy:albumToneDecode(legacy).version,invalid:albumToneDecode('a2.0000.ff')};
  });
  assert.deepEqual(spatial,{sameColors:true,differentTone:true,differentFrame:true,legacy:1,invalid:null});
+ // Drawn for the page it is on: an edge as sharp as the screen at any size, the
+ // same design small and large, and each colour with its share of the page.
+ const drawn=await p.evaluate(()=>{
+   const shot=(id,w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.scale(w/240,h/150);paintAlbumBackground(id,{c:x,W:240,H:150,a:1,s:1,seed:321,fg:'#fff8df',bg:'#374057'},albumPreviewTone);return c};
+   return ['planes','strata','contours','mosaic','radial','spectrum','veil'].flatMap(name=>[[2880,1800],[1400,2450]].map(([w,h])=>{
+     const big=shot('album-'+name,w,h),small=shot('album-'+name,w/5,h/5),d=big.getContext('2d').getImageData(0,0,w,h).data;let edges=0,soft=0;
+     const at=(x,y,k)=>d[(y*w+x)*4+k],step=(x,y,X,Y)=>Math.abs(at(x,y,0)-at(X,Y,0))+Math.abs(at(x,y,1)-at(X,Y,1))+Math.abs(at(x,y,2)-at(X,Y,2));
+     for(const turn of [0,1])for(let line=40;line<(turn?w:h)-40;line+=37)for(let q=8;q<(turn?h:w)-8;q++){
+       const s=(a,b)=>turn?step(line,a,line,b):step(a,line,b,line);
+       // Most of a change over eight pixels has to happen within two.
+       const all=s(q-4,q+4);if(all<70)continue;edges++;if(Math.max(...[-4,-3,-2,-1,0,1,2].map(k=>s(q+k,q+k+2)))>=all*.55)continue;
+       // A line which hardly slopes is judged across, not along.
+       const r=(a,b)=>turn?step(a,q,b,q):step(q,a,q,b),over=r(line-4,line+4);if(over<70||Math.max(...[-4,-3,-2,-1,0,1,2].map(k=>r(line+k,line+k+2)))<over*.55)soft++;
+     }
+     const c=document.createElement('canvas');c.width=48;c.height=48;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(big,0,0,48,48);const A=x.getImageData(0,0,48,48).data;x.drawImage(small,0,0,48,48);const B=x.getImageData(0,0,48,48).data;
+     let off=0;for(let i=0;i<A.length;i++)off+=Math.abs(A[i]-B[i])/A.length;return {name,w,edges,soft:soft/edges,off};
+   }));
+ });
+ if(process.env.SHOW)console.log(drawn);
+ for(const r of drawn){assert(r.edges>40,'edges '+JSON.stringify(r));assert(r.soft<.12,'sharp '+JSON.stringify(r));assert(r.off<4,'same design '+JSON.stringify(r))}
  // The two settings controllers are mutually exclusive and do not start music.
  await p.click('#settings');assert(await p.locator('#panel').isVisible());assert(!await p.locator('#musicPanel').isVisible());assert(!await p.locator('#sourceMusic').isVisible());await p.click('[data-general-tab=design]');assert(await p.locator('#word').isVisible());assert(!await p.locator('#durations').isVisible());await p.click('#musicSettings');assert(!await p.locator('#panel').isVisible());assert(await p.locator('#musicPanel').isVisible());await p.click('[data-music-tab=lyrics]');assert(await p.locator('#lyricsEnabled').isVisible());assert(!await p.locator('#sourceMusic').isVisible());await p.click('[data-music-tab=audio]');assert(await p.locator('#audioSystem').isVisible());await p.click('[data-music-tab=apple]');assert(await p.locator('#sourceMusic').isVisible());await p.click('#closeMusic');assert.equal(calls,0);
  const arts=await p.evaluate(()=>[0,1].map(variant=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');for(let y=0;y<8;y++)for(let n=0;n<8;n++){x.fillStyle='hsl('+((variant*137+n*35+y*11)%360)+' '+(48+y*6)+'% '+(15+n*8)+'%)';x.fillRect(n*8,y*8,8,8)}return c.toDataURL('image/png').split(',')[1]}));artData=arts[0];
