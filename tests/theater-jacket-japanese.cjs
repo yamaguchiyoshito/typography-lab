@@ -28,6 +28,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  assert.deepEqual([full(grounds.lips),full(grounds.spark)],[[],[]]);assert(full(grounds.red).length>0,JSON.stringify(grounds.red.seen));
  for(const g of Object.values(grounds))assert(g.least>=4.5,JSON.stringify(g));
 
+ // A few strong dots on a dark green picture do not colour its page: the green
+ // leads, and the dots come second.
+ const led=await p.evaluate(()=>{const q=TheaterMusicVisuals.pagePalette({albumTone:'a2.5d37.080c097d887a6a.b2bf911e95923d.263224178d9e62.84946e167ba239.3a4a5b155d876f.2554cc09196726.e235bc07732e69.a76e1f05333f6e',dominant:'#080c09'},.2);return q.spots.split(',').map(c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)))});
+ assert(led[0][1]>led[0][2]&&Math.max(...led[0])-Math.min(...led[0])<70&&led[1][0]>led[1][1]+90,JSON.stringify(led));
+
  // Lines begin at words beside a jacket, and only there.
  const broken=await p.frames().find(f=>f.url().includes('lab.html')).evaluate(()=>{const out={};wholeWords=true;for(const t of ['遠視のコントラルト','群青と薔薇の憂鬱','丸ノ内サディスティック','夜に駆ける','Space Exploration Disaster','ラブ・ストーリーは突然に'])out[t]=[swissSplit(t),metaRows(t,2)].map(v=>v?.map(s=>s.trim()).join('|'));wholeWords=false;return out});
  assert.deepEqual(broken['遠視のコントラルト'],['遠視の|コントラルト','遠視の|コントラルト']);
@@ -43,7 +48,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   const ja=run(from.text),en=run('Space Exploration Disaster');
   settings.axes=new Set(['tech']);const font=from.font,held=run(from.text).every(s=>s.font===font);settings.axes=keep;
   return {face:ja.filter(s=>!japaneseFonts.has(s.font)).length,faces:new Set(ja.map(s=>s.font)).size,shut:ja.filter(s=>!jacketReads(s.text,s.tech)||!made.has(s.tech)&&!listed.includes(s.tech)).map(s=>s.tech),techs:new Set(ja.map(s=>s.tech)).size,near:ja.filter((s,i)=>ja.slice(Math.max(0,i-8),i).some(q=>q.tech===s.tech)).length,
-   enFaces:new Set(en.map(s=>s.font)).size,enTechs:new Set(en.map(s=>s.tech)).size,enGrid:en.filter(s=>jacketGrids.has(s.tech)).length,held,foreign:[...ja,...en].filter(s=>s.tech===1410||s.tech===1430).length}});
+   enFaces:new Set(en.map(s=>s.font)).size,enTechs:new Set(en.map(s=>s.tech)).size,enGrid:en.filter(s=>jacketGrids.has(s.tech)).length,held,foreign:[...ja,...en].filter(s=>jacketForeign.has(s.tech)).length}});
  assert.equal(drawn.foreign,0,'no words or signs of their own');
  assert(drawn.face===0&&drawn.faces>=6&&drawn.shut.length===0&&drawn.techs>=120&&drawn.near<=16&&drawn.held,JSON.stringify(drawn));
  assert(drawn.enFaces>drawn.faces&&drawn.enTechs>=170&&drawn.enGrid===0,JSON.stringify(drawn));
