@@ -5,88 +5,167 @@
 // jacket-layouts.js; the colours come from theater-music-visuals.js.
 // `now` is how things stand in theater-music.js: the choice in the panel (mode), the
 // size and shape of the jacket (side, ratio), and whether the song tells its time.
-function theaterMusicWorks(now){
+function theaterMusicWorks(now) {
  // Of ten works about four show the jacket as a print in the paper, five the jacket on
  // calm paper and one its colours alone. `npm run sheet -- --shares` counts them.
- const often={
-  colours:.12, // its colours alone
-  print:.42,   // of the others, the jacket as a print
-  ground:.9,   // of the sheets with a jacket, those which are not plain
-  over:.35,    // with an Art Direction whose type can lie on the picture, that it does
-  clock:.12,   // where the song tells its time, a work which shows it
-  lab:.5,      // a technique from the whole Lab, not from the Art Directions
-  figure:.35   // of those, a figure in place of a line
+ const often = {
+  colours: 0.12, // its colours alone
+  print: 0.42, // of the others, the jacket as a print
+  ground: 0.9, // of the sheets with a jacket, those which are not plain
+  over: 0.35, // with an Art Direction whose type can lie on the picture, that it does
+  clock: 0.12, // where the song tells its time, a work which shows it
+  lab: 0.5, // a technique from the whole Lab, not from the Art Directions
+  figure: 0.35 // of those, a figure in place of a line
  };
- const seen={};
+ const seen = {};
  // Without an Art Direction any technique can come up, most of them made for an
  // empty page. Beside a picture, a composition of one direction leads instead:
  // the locked axes stay, the colours follow from the jacket.
  // What came up lately waits its turn.
- const fresh=(kind,list,span=36)=>{
-   const past=seen[kind]??=[],left=list.filter(v=>!past.includes(v)),one=(left.length?left:list)[Math.floor(Math.random()*(left.length||list.length))];
-   past.push(one);if(past.length>span)past.shift();return one;
+ const fresh = (kind, list, span = 36) => {
+  const past = (seen[kind] ??= []),
+   left = list.filter(v => !past.includes(v)),
+   one = (left.length ? left : list)[Math.floor(Math.random() * (left.length || list.length))];
+  past.push(one);
+  if (past.length > span) past.shift();
+  return one;
  };
  // The work is chosen first, and then whether a display face goes with it.
- const composed=(s,id)=>{
-   const made=arranged(s,id);
-   if(made===s||localFontName(made.font)||!['font','layout','typography'].every(k=>settings.axes.has(k)))return made;
-   const font=displayFontFor(made.tech,made.text,made.subtitle,jacketOverLayouts.has(id));return font?{...made,font}:made;
+ const composed = (s, id) => {
+  const made = arranged(s, id);
+  if (
+   made === s ||
+   localFontName(made.font) ||
+   !['font', 'layout', 'typography'].every(k => settings.axes.has(k))
+  )
+   return made;
+  const font = displayFontFor(made.tech, made.text, made.subtitle, jacketOverLayouts.has(id));
+  return font ? {...made, font} : made;
  };
- const arranged=(s,id)=>{
-   const axes=['tech','typography','layout','params'].filter(k=>settings.axes.has(k));
-   if(artMode!=='free'||!['random','curated'].includes(settings.mode)||!axes.includes('tech'))return s;
-   let next=s;
-   // A Japanese title takes a face which has its signs, or one the user added.
-   if(settings.axes.has('font')&&jacketJapanese(s.text)){const own=theaterFontPool().filter(f=>japaneseFonts.has(f)||localFontName(f));if(own.length)s={...s,font:fresh('font',own,Math.min(5,own.length-1))};next=s}
-   if(!jacketOverLayouts.has(id)&&now.timed()&&Math.random()<often.clock){const {lead,artDirection,...rest}=s;return {...rest,tech:fresh('clock',jacketClocks,1),layout:'original',typography:'original'}}
-   // Half of the works come from the rest of the Lab, in a setting of their own.
-   // On a picture few of them hold, and those few must not come round too often.
-   const figure=!jacketOverLayouts.has(id)&&Math.random()<often.figure,techs=jacketTechsFor(s.text,figure).filter(t=>jacketSuits(id,t));
-   if(Math.random()<Math.min(often.lab,techs.length/60)){
-     const tech=fresh('tech',techs);
-     const {lead,artDirection,...rest}=s;next={...rest,tech};
-     if(axes.includes('layout'))next.layout=figure?'original':fresh('layout',jacketSettingsFor(s.text,tech).filter(v=>id!=='veil'||!jacketVeilFades.has(v)),4);
-     if(axes.includes('typography'))next.typography='original';
-     if(axes.includes('params')){next.a=35+Math.floor(Math.random()*40);next.b=40+Math.floor(Math.random()*40);next.seed=1+Math.floor(Math.random()*999)}
-     return next;
+ const arranged = (s, id) => {
+  const axes = ['tech', 'typography', 'layout', 'params'].filter(k => settings.axes.has(k));
+  if (artMode !== 'free' || !['random', 'curated'].includes(settings.mode) || !axes.includes('tech'))
+   return s;
+  let next = s;
+  // A Japanese title takes a face which has its signs, or one the user added.
+  if (settings.axes.has('font') && jacketJapanese(s.text)) {
+   const own = theaterFontPool().filter(f => japaneseFonts.has(f) || localFontName(f));
+   if (own.length) s = {...s, font: fresh('font', own, Math.min(5, own.length - 1))};
+   next = s;
+  }
+  if (!jacketOverLayouts.has(id) && now.timed() && Math.random() < often.clock) {
+   const {lead, artDirection, ...rest} = s;
+   return {...rest, tech: fresh('clock', jacketClocks, 1), layout: 'original', typography: 'original'};
+  }
+  // Half of the works come from the rest of the Lab, in a setting of their own.
+  // On a picture few of them hold, and those few must not come round too often.
+  const figure = !jacketOverLayouts.has(id) && Math.random() < often.figure,
+   techs = jacketTechsFor(s.text, figure).filter(t => jacketSuits(id, t));
+  if (Math.random() < Math.min(often.lab, techs.length / 60)) {
+   const tech = fresh('tech', techs);
+   const {lead, artDirection, ...rest} = s;
+   next = {...rest, tech};
+   if (axes.includes('layout'))
+    next.layout = figure
+     ? 'original'
+     : fresh(
+        'layout',
+        jacketSettingsFor(s.text, tech).filter(v => id !== 'veil' || !jacketVeilFades.has(v)),
+        4
+       );
+   if (axes.includes('typography')) next.typography = 'original';
+   if (axes.includes('params')) {
+    next.a = 35 + Math.floor(Math.random() * 40);
+    next.b = 40 + Math.floor(Math.random() * 40);
+    next.seed = 1 + Math.floor(Math.random() * 999);
    }
-   const made=ArtDirection.activeProfiles.filter(p=>p.compositions);
-   let fit=null;for(let i=0;i<96;i++){const p=made[Math.floor(Math.random()*made.length)];next=ArtDirection.generate(s,registry,p.id,{axes});if(!jacketSuits(id,next.tech)||!jacketReads(s.text,next.tech))continue;fit=next;if(!seen.tech?.includes(next.tech))break}
-   next=fit||next;
-   fresh('tech',[next.tech]);
-   delete next.artDirection;return next;
+   return next;
+  }
+  const made = ArtDirection.activeProfiles.filter(p => p.compositions);
+  let fit = null;
+  for (let i = 0; i < 96; i++) {
+   const p = made[Math.floor(Math.random() * made.length)];
+   next = ArtDirection.generate(s, registry, p.id, {axes});
+   if (!jacketSuits(id, next.tech) || !jacketReads(s.text, next.tech)) continue;
+   fit = next;
+   if (!seen.tech?.includes(next.tech)) break;
+  }
+  next = fit || next;
+  fresh('tech', [next.tech]);
+  delete next.artDirection;
+  return next;
  };
  // A white mat around a page with a jacket leaves both too small to be seen. The
  // round of the formats goes on to the next one; a locked format stays.
- const unmatted=s=>{
-   const all=registry.formats,at=all.findIndex(r=>r[0]===s.format);
-   if(all[at]?.[4]!=='mat'||!settings.axes.has('format'))return s;
-   const whole=[...all.slice(at),...all.slice(0,at)].filter(r=>r[4]!=='mat').map(r=>r[0]),shown=(current?.rawState??current?.state)?.format;
-   const format=settings.mode==='media'?whole[0]:other(whole,shown);
-   const own=settings.axes.has('layout')&&registry.formatLayouts.some(r=>r[0]===s.layout&&r[1]===s.format);
-   return {...s,format,...(own?{layout:'format-auto'}:{})};
+ const unmatted = s => {
+  const all = registry.formats,
+   at = all.findIndex(r => r[0] === s.format);
+  if (all[at]?.[4] !== 'mat' || !settings.axes.has('format')) return s;
+  const whole = [...all.slice(at), ...all.slice(0, at)].filter(r => r[4] !== 'mat').map(r => r[0]),
+   shown = (current?.rawState ?? current?.state)?.format;
+  const format = settings.mode === 'media' ? whole[0] : other(whole, shown);
+  const own =
+   settings.axes.has('layout') && registry.formatLayouts.some(r => r[0] === s.layout && r[1] === s.format);
+  return {...s, format, ...(own ? {layout: 'format-auto'} : {})};
  };
- const prepare=(s,renew=false)=>{
-   // Colours without the picture lie under the letters, as a picture would.
-   if(!now.wanted()||albumBackgroundIds.has(now.mode)){const {_albumBg,...rest}=s;return renew&&now.wanted()?composed(rest,'cross'):rest}
-   const kept=jacketLayoutParse(s._albumBg),valid=kept?now.mode==='image-'+kept.id||['random','image'].includes(now.mode)&&jacketFits(kept.id,now.side,now.ratio):now.mode==='random'&&albumBackgroundIds.has(s._albumBg);
-   if(!renew&&valid)return kept?unmatted(s):s;
-   const draw=list=>list[Math.floor(Math.random()*list.length)];
-   if(now.mode==='random'&&Math.random()<often.colours)return {...(renew?composed(s,'cross'):s),_albumBg:draw(albumDrawnIds.filter(id=>id!==(s._albumBg||current?.state.background)))};
-   const last=jacketLayoutParse(s._albumBg||current?.state.jacketLayout)?.id,fixed=now.placed(now.mode)&&now.mode!=='image';
-   const printed=!fixed&&Math.random()<often.print;
-   let id=fixed?now.mode.slice(6):printed?'veil':draw(jacketLayoutIds.filter(id=>id!==last&&id!=='veil'&&jacketFits(id,now.side,now.ratio)));
-   // A work from before the jacket came may not be one for its side.
-   if(renew||!kept&&artMode==='free'&&!jacketReads(s.text,s.tech))s=composed(s,id);
-   // Art Direction has already chosen the type. Where it can carry a picture,
-   // it often does, or those two plans would hardly ever be seen.
-   if(!fixed&&artMode!=='free'&&!printed&&jacketOverTechs.has(s.tech)&&Math.random()<often.over)id=last!=='cross'&&jacketFits('cross',now.side,now.ratio)?'cross':'veil';
-   // A work whose type cannot lie on a picture gets a ground of its own. If the
-   // picture was to be a print, it is one without ink.
-   if(!fixed&&!jacketSuits(id,s.tech))id=draw(jacketLayoutIds.filter(id=>(!printed||jacketGroundsOf(id).includes('veil-relief'))&&id!==last&&!jacketOverLayouts.has(id)&&jacketFits(id,now.side,now.ratio)));
-   // Some sheets stay plain. The others take a ground which suits the plan.
-   const paper=id==='veil'?'~'+fresh('veil',[...jacketVeilIds],3):!settings.axes.has('background')?'':printed?'~veil-relief':Math.random()<often.ground?'~'+fresh('paper',jacketGroundsOf(id),3):'';
-   return {...unmatted(s),_albumBg:id+'.'+Math.floor(Math.random()*1000)+paper};
+ const prepare = (s, renew = false) => {
+  // Colours without the picture lie under the letters, as a picture would.
+  if (!now.wanted() || albumBackgroundIds.has(now.mode)) {
+   const {_albumBg, ...rest} = s;
+   return renew && now.wanted() ? composed(rest, 'cross') : rest;
+  }
+  const kept = jacketLayoutParse(s._albumBg),
+   valid = kept
+    ? now.mode === 'image-' + kept.id ||
+      (['random', 'image'].includes(now.mode) && jacketFits(kept.id, now.side, now.ratio))
+    : now.mode === 'random' && albumBackgroundIds.has(s._albumBg);
+  if (!renew && valid) return kept ? unmatted(s) : s;
+  const draw = list => list[Math.floor(Math.random() * list.length)];
+  if (now.mode === 'random' && Math.random() < often.colours)
+   return {
+    ...(renew ? composed(s, 'cross') : s),
+    _albumBg: draw(albumDrawnIds.filter(id => id !== (s._albumBg || current?.state.background)))
+   };
+  const last = jacketLayoutParse(s._albumBg || current?.state.jacketLayout)?.id,
+   fixed = now.placed(now.mode) && now.mode !== 'image';
+  const printed = !fixed && Math.random() < often.print;
+  let id = fixed
+   ? now.mode.slice(6)
+   : printed
+     ? 'veil'
+     : draw(
+        jacketLayoutIds.filter(id => id !== last && id !== 'veil' && jacketFits(id, now.side, now.ratio))
+       );
+  // A work from before the jacket came may not be one for its side.
+  if (renew || (!kept && artMode === 'free' && !jacketReads(s.text, s.tech))) s = composed(s, id);
+  // Art Direction has already chosen the type. Where it can carry a picture,
+  // it often does, or those two plans would hardly ever be seen.
+  if (!fixed && artMode !== 'free' && !printed && jacketOverTechs.has(s.tech) && Math.random() < often.over)
+   id = last !== 'cross' && jacketFits('cross', now.side, now.ratio) ? 'cross' : 'veil';
+  // A work whose type cannot lie on a picture gets a ground of its own. If the
+  // picture was to be a print, it is one without ink.
+  if (!fixed && !jacketSuits(id, s.tech))
+   id = draw(
+    jacketLayoutIds.filter(
+     id =>
+      (!printed || jacketGroundsOf(id).includes('veil-relief')) &&
+      id !== last &&
+      !jacketOverLayouts.has(id) &&
+      jacketFits(id, now.side, now.ratio)
+    )
+   );
+  // Some sheets stay plain. The others take a ground which suits the plan.
+  const paper =
+   id === 'veil'
+    ? '~' + fresh('veil', [...jacketVeilIds], 3)
+    : !settings.axes.has('background')
+      ? ''
+      : printed
+        ? '~veil-relief'
+        : Math.random() < often.ground
+          ? '~' + fresh('paper', jacketGroundsOf(id), 3)
+          : '';
+  return {...unmatted(s), _albumBg: id + '.' + Math.floor(Math.random() * 1000) + paper};
  };
  return {prepare};
 }
