@@ -10,7 +10,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  const lrc='[00:00.00] 窓をひらく\n[00:40.00] 遠い坂道\n[01:20.00] 青い合図',row=(trackName,artistName,duration,more)=>({id:1,trackName,artistName,albumName:'',duration,instrumental:false,plainLyrics:null,syncedLyrics:lrc,...more});
  const shelf=[row('架空の朝','架空の四人',214,{syncedLyrics:'[00:00.00] 別の版'}),row('架空の朝','架空の四人',201),row('架空の朝 (Live)','架空の四人',200,{syncedLyrics:'[00:00.00] 公演'}),row('架空の朝','別の人',200,{syncedLyrics:'[00:00.00] 別人'}),
   row('夜の回廊','架空の四人',190,{syncedLyrics:null,plainLyrics:'時刻のない歌詞'}),row('静かな間奏','架空の四人',100,{syncedLyrics:null,instrumental:true}),row('長い坂','Kaku Band',250)];
- await p.route('https://lrclib.net/**',route=>{const u=new URL(route.request().url()),q=Object.fromEntries(u.searchParams);asked.push({at:u.pathname,q,headers:route.request().headers()});
+ let release;const answer=new Promise(r=>{release=r});await p.route('https://lrclib.net/**',async route=>{const u=new URL(route.request().url()),q=Object.fromEntries(u.searchParams);asked.push({at:u.pathname,q,headers:route.request().headers()});await answer;
   if(down)return route.abort();const hit=shelf.filter(v=>v.trackName.startsWith(q.track_name));
   if(u.pathname==='/api/get'){const one=hit.find(v=>v.trackName===q.track_name&&v.artistName===q.artist_name&&Math.abs(v.duration-q.duration)<=2);return one?route.fulfill({json:one,headers}):route.fulfill({status:404,json:{statusCode:404},headers})}
   return route.fulfill({json:hit,headers})});
@@ -19,7 +19,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  // Lyrics on and a song playing: still nothing is asked.
  await p.click('#musicSettings');await p.click('#sourceMusic');await p.waitForFunction(()=>current.state.text.startsWith('架空の朝'));await p.click('[data-music-tab=lyrics]');
  assert.equal(await p.locator('#lyricsSeek').isChecked(),false);await p.waitForTimeout(3200);assert.deepEqual(asked,[]);
- await p.locator('#lyricsSeek').check();assert(await p.locator('#lyricsStatus').textContent().then(t=>t.includes('探しています')));
+ await p.locator('#lyricsSeek').check();await p.waitForFunction(()=>document.querySelector('#lyricsStatus').textContent.includes('探しています'));release();
  await p.waitForFunction(()=>current.state.lyricVisual?.line==='窓をひらく',null,{timeout:12000});assert((await p.locator('#lyricsStatus').textContent()).includes('3行 · 時間同期 · LRCLIB'));
  assert.deepEqual(asked.map(a=>[a.at,a.q]),[['/api/get',{track_name:'架空の朝 - 2011 Remaster',artist_name:'架空の四人',duration:'200'}],['/api/search',{track_name:'架空の朝',artist_name:'架空の四人'}]]);
  assert(asked.every(a=>!a.headers.referer&&!a.headers.cookie));
