@@ -1,12 +1,14 @@
 // Local, permission-gated audio analysis. Never route, record or upload samples.
 (()=>{
- const ids=[...musicBackgroundIds],defaultMode=musicBackgroundIds.has(base.background)?base.background:'normal';
- let mode=initial.get('audioBgMode')==='random'?'random':defaultMode,stream=null,audio=null,analyser=null,source=null,token=0,timer=0;
- let signal=musicSignalDecode(base.bgSignal)?base.bgSignal:musicPreviewSignal,previous=Array(8).fill(0),memory=0,smooth=0,phaseStart=0,lastPaint=0;
+ const ids=[...musicBackgroundIds];
+ let mode='normal',stream=null,audio=null,analyser=null,source=null,token=0,timer=0;
+ let signal=musicPreviewSignal,previous=Array(8).fill(0),memory=0,smooth=0,phaseStart=0,lastPaint=0;
  const detail=$('audioBgDetail'),status=$('audioBgStatus'),buttons=$('audioPatterns'),meter=$('audioMeter');
  function updateUI(){audioBgModeActive=mode!=='normal';buttons.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.audioPattern===mode)));$('audioStop').disabled=!stream&&!audio}
  function setStatus(label,message){status.textContent=label;detail.textContent=message}
  function choosePattern(from){return other(ids,from)}
+ // A sound background covers every other one, so a choice made there ends it.
+ audioBgNormal=()=>{mode='normal';updateUI()};
  audioBgPrepare=s=>({...s,...(mode==='random'?{audioPattern:choosePattern(current?.state.background)}:{})});
  audioBgTransform=s=>{
    const result={...s};delete result.audioPattern;
@@ -14,9 +16,9 @@
    result.background=mode==='random'?(musicBackgroundIds.has(s.audioPattern)?s.audioPattern:musicBackgroundIds.has(current?.state.background)?current.state.background:ids[0]):mode;
    delete result.bgTone;result.bgSignal=signal;return result;
  };
- // Background mode is a playback preference; the visible snapshot remains in artwork state.
+ // It belongs to this visit only, so the address does not carry it.
  const originalUrl=theaterUrl;
- theaterUrl=function(state=current?.state??base){const url=new URL(originalUrl(state)),p=new URLSearchParams(url.hash.slice(1));if(mode!=='normal')p.set('audioBgMode',mode);url.hash=p.toString();return url.href};
+ theaterUrl=function(state=current?.state??base){const url=new URL(originalUrl(state)),p=new URLSearchParams(url.hash.slice(1));if(musicBackgroundIds.has(p.get('background')))p.set('background','plain');p.delete('bgSignal');url.hash=p.toString();return url.href};
  async function refresh(){
    if(!current||exporting||artDirectionUpdating||musicTextPending||artDirectionUpdating||fontUpdating||lyricsUpdating||audioBgUpdating)return;
    audioBgUpdating=true;discardPrefetch();const g=epoch,entry=current,raw=audioBgPrepare({...entry.rawState??entry.state});

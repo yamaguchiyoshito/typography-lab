@@ -203,6 +203,13 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   return {mat:mat.size,any:held(any),kinds:new Set(any.map(s=>s.format)).size,all:registry.formats.length,round:[held(round),new Set(round.map(s=>s.format)).size],locked:held(locked),line:[mat.has(line.format),line.layout,line._albumBg],placed:held(placed),colour:held(colour)}});
  assert.equal(mats.mat,3);assert.equal(mats.any,0);assert(mats.kinds>=mats.all-6,JSON.stringify(mats));assert.deepEqual(mats.round,[0,mats.all-3]);assert.equal(mats.locked,5);assert.deepEqual(mats.line,[false,'format-auto','plate.3']);assert.equal(mats.placed,0);assert(mats.colour>0,JSON.stringify(mats));
  await p.waitForFunction(()=>current.state.jacketBack===1&&!musicTextPending);
+ // A sound background covers the jacket until a placement is chosen again. Off
+ // leaves it alone.
+ const pattern=id=>p.evaluate(id=>document.querySelector('[data-audio-pattern='+id+']').click(),id),sound=()=>p.evaluate(()=>[document.querySelector('[data-audio-pattern][aria-pressed=true]').dataset.audioPattern,new URLSearchParams(location.hash.slice(1)).get('audioBgMode')]);
+ await pattern('music-flow');await p.waitForFunction(()=>current.state.background==='music-flow'&&!audioBgUpdating);
+ await p.click('[data-album-bg=off]');await p.waitForFunction(()=>!musicTextPending&&current.state.bgStrength!==100);assert.deepEqual(await sound(),['music-flow',null]);
+ await p.click('[data-album-bg=image]');await p.waitForFunction(()=>current.state.jacketBack===1&&current.state.background==='album-field'&&!current.state.bgSignal&&!musicTextPending);
+ assert.deepEqual(await sound(),['normal',null]);
  // Any plan: consecutive works differ, avoid unsuited techniques and hold.
  await p.click('[data-album-bg=image]');await p.click('#closeMusic');
  await p.evaluate(()=>{settings.axes=new Set(['tech','typography','layout','params'])});

@@ -401,7 +401,7 @@
    cancelUpdate();dirty=true;refreshControls();discardPrefetch();
    if(latest)applyTrack(latest,session);syncTheaterUrl();
  }
- for(const b of document.querySelectorAll('[data-album-bg]'))b.onclick=()=>{albumBgMode=b.dataset.albumBg;if(current?.rawState)delete current.rawState._albumBg;changeVisual();if(latest&&wantsArt())fetchArtwork(latest,session)};
+ for(const b of document.querySelectorAll('[data-album-bg]'))b.onclick=()=>{albumBgMode=b.dataset.albumBg;if(albumBgMode!=='off')audioBgNormal();if(current?.rawState)delete current.rawState._albumBg;changeVisual();if(latest&&wantsArt())fetchArtwork(latest,session)};
  for(const b of document.querySelectorAll('[data-music-preset]'))b.onclick=()=>choosePreset(b.dataset.musicPreset);
  for(const b of document.querySelectorAll('[data-music-text]'))b.onclick=()=>{textSource=b.dataset.musicText;changeVisual()};
  for(const b of document.querySelectorAll('[data-music-palette]'))b.onclick=()=>{paletteStyle=b.dataset.musicPalette;changeVisual()};
