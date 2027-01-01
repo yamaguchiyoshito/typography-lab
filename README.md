@@ -48,8 +48,9 @@ docs/                    GitHub Pages (main /docs)
     gif.js               GIFエンコーダとループ出力
     techniques/          カテゴリ別の描画・メタデータ（63ファイル）
 scripts/
-  check.mjs              レジストリ・索引のスクリプト構成チェック
-  sync-catalog.mjs       索引スクリプト参照を実験室から同期
+  pages.mjs              各ページが読み込むスクリプトと、その順番（ここだけに書く）
+  version.mjs            scriptタグと、中身から計算した版番号 ?v= を全ページへ書く
+  check.mjs              台帳・参照・訳語の点検
   build-standalone.mjs   任意: オフライン単一HTMLへ変換
 tests/
   smoke.cjs              全技法・PNG/GIF・モバイル表示の実ブラウザ試験
@@ -62,8 +63,8 @@ tests/
 ```sh
 python3 -m http.server 8000 --directory docs
 # http://localhost:8000/
-npm run catalog:sync
-npm run check
+npm run sync    # 生成物をそろえる
+npm run check   # 直し忘れを点検する
 ```
 
 ## Macアプリ（試作）
@@ -75,8 +76,8 @@ npm run check
 1. 対応する `docs/js/techniques/NN-category.js` を編集します。
 2. `registerTechniques` の配列末尾へ ID・名前・カテゴリ・説明・パラメータ名2つ・詳細の計7要素を登録します。
 3. 同ファイルの描画関数の switch に同じIDの case を追加します。IDは0始まり、画面番号はID + 1。次のIDは1536。既存IDを変更・再利用しません。
-4. 新カテゴリの場合はファイルを作成し、`docs/lab.html` の `registry.js` と `app.js` の間に script を追加してください。
-5. `npm run catalog:sync` 、`npm run check` とブラウザ試験を実行します。
+4. 新カテゴリの場合は `docs/js/techniques/` にファイルを作成します。読み込みは自動で入ります。
+5. `npm run sync`、`npm run check` とブラウザ試験を実行します。
 
 ```js
 [1536,"文字の新表現","形態","説明","強度","密度","描画の仕組み"]
@@ -109,7 +110,7 @@ npm run build:standalone
 - 書き出し中の画面操作は一時停止され、終了・中止時に元の時刻と設定に戻ります。
 - 音声はGIFに含まれません。音声依存・操作依存の表現は現在の入力状態で生成します。
 
-技法のタグは索引でメタデータ中のキーワードをルール分類して生成する。技法を追加したら `npm run catalog:sync` と `npm run check` を実行する。
+技法のタグは索引でメタデータ中のキーワードをルール分類して生成する。技法を追加したら `npm run sync` と `npm run check` を実行する。
 
 
 ## 表現合成実験室 / Composition Lab
@@ -289,7 +290,7 @@ SafariのCanvasには `filter` がなく、窓明かり・影・字の下・ピ�
 - 題名から「【MV】」「(Official Video)」などの札を外し、チャンネル名が一致するか札があるときだけ歌手と曲名に分ける。判断できない題名はそのまま使う。広告の間は直前の作品を保つ。終わりのない生配信では時間の連動だけが止まる。
 - サムネイルは最も大きいものを、縦横比を保って全体を使う。上下に付いた黒帯だけを外し、アルバムから作られた動画（チャンネル名が「- Topic」）では中央の正方形のジャケットだけを使う。
 - 拡張機能は Theater から尋ねられたときだけ答え、保存も記録もしない。通信はYouTubeの画像サーバーからサムネイルを読む一度だけ。Theater のページ自体は外部と通信しない。動画のアドレスと画像は共有URLに含めない。
-- 拡張機能を直したら `npm run extension:pack` で配布用のzipを作り直す（`npm run check` が一致を確かめる）。`npm run test:theater-youtube` は、実際の拡張機能をChromiumに組み込み、手元の模擬サーバーで検証する。本物のYouTubeは未検証。
+- 拡張機能を直したら `npm run sync` で配布用のzipを作り直す（`npm run check` が一致を確かめる）。`npm run test:theater-youtube` は、実際の拡張機能をChromiumに組み込み、手元の模擬サーバーで検証する。本物のYouTubeは未検証。
 
 ### TheaterのMacローカルフォント
 - 再生設定→フォント→Macのフォント一覧を取得。対応ブラウザのLocal Font Access APIを明示的なクリックで呼び、インストール済みファミリーを取得して重複を除く。文字列検索、チェックによるランダム対象設定、書体名クリックによる現在作品への適用に対応。標準／Mac／両方のプールを切り替える。空のMacプールは標準にフォールバックする。
@@ -334,7 +335,7 @@ SafariのCanvasには `filter` がなく、窓明かり・影・字の下・ピ�
 
 ### Art Direction（70方向）
 
-技法索引の [Art Direction](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection) タブでは、6カテゴリ・70方向の実描画を比較できる。英語名・日本語名・説明・横断タグで検索し、カードを開くと同じパラメータの作品をLabで再現する。各カードの「生成ルール」から設計意図・構図・文字組み・配色・背景・禁止事項を読める。選択・ランダム・索引から除外した15方向も共有URL用にIDを保持する。新しい方向性は意図・構図・「配色と書体」を定義してから公開する。[デザイン規則](design/ART_DIRECTION.md) は `npm run art:sync` で共通レジストリから再生成する。
+技法索引の [Art Direction](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection) タブでは、6カテゴリ・70方向の実描画を比較できる。英語名・日本語名・説明・横断タグで検索し、カードを開くと同じパラメータの作品をLabで再現する。各カードの「生成ルール」から設計意図・構図・文字組み・配色・背景・禁止事項を読める。選択・ランダム・索引から除外した15方向も共有URL用にIDを保持する。新しい方向性は意図・構図・「配色と書体」を定義してから公開する。[デザイン規則](design/ART_DIRECTION.md) は `npm run sync` で共通レジストリから再生成する。
 
 LabとTheaterの **Art Direction** は、作品の美的方向性を選ぶ上位の生成軸。単なる技法の寄せ集めではなく、候補を制約付きで組み合わせる。自由（従来どおり）、指定（同じ方向性で変奏）、ランダム（作品ごとに方向性を変更）から選択できる。Labでは変奏ボタン・全画面ランダム送り、Theaterでは変奏ボタン・通常の作品送りに対応。指定時の初回適用は全対象軸を生成し、その後は選択されたランダム対象だけを変える。方向性自体をランダムにする場合は全対象軸を生成する。人物・媒体は元の設定または個別のランダム設定に従う。
 
@@ -502,7 +503,7 @@ LabとTheaterの **Art Direction** は、作品の美的方向性を選ぶ上位
 - [方向別の書体候補](design/ART_DIRECTION.md)を和文・欧文別に定義する。通常は主題に漢字か仮名があれば和文を優先。Blackletter は欧文を含む混植でも専用書体を使う。最初の選択では先頭の候補を使い、変奏時は書体変更が有効な場合だけ候補内で切り替える。
 - 和文の Pop Art・Brutalism・Constructivism・近代図案文字 は Dela Gothic One、欧文の Letterpress は Alfa Slab One を優先する。自由モードの無指定ランダムではこの2書体を使わない。手動選択・Fキー・Theater の明示的なローカル書体指定は引き続き使える。
 - メイリオ、Verdana、Copperplate、Brush Script、Comic Sans は標準メニューから除外した。旧URLの指定と保存レシピを復元するときは、その指定を一時的に読み込む。
-- 書体一覧は `docs/js/local-font-family.js`、割り当ては `docs/js/art-looks.js` で管理する。変更時は `npm run art:sync` と `node tests/font-directions.cjs` で検証する。
+- 書体一覧は `docs/js/local-font-family.js`、割り当ては `docs/js/art-looks.js` で管理する。変更時は `npm run sync` と `node tests/font-directions.cjs` で検証する。
 - [Dela Gothic One](https://github.com/google/fonts/tree/main/ofl/delagothicone) は全グリフを保持したWOFF2、[Alfa Slab One](https://github.com/google/fonts/tree/main/ofl/alfaslabone) は配布版TTFを収録。ライセンスは各書体と同じディレクトリにある。
 
 旧版を含む方向性の一覧

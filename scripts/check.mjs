@@ -3,21 +3,12 @@ import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
+import {artDirection,pages,techniques} from './pages.mjs';
 const docs=resolve(dirname(fileURLToPath(import.meta.url)),'../docs');
-const html=readFileSync(resolve(docs,'lab.html'),'utf8');
-const files=[...html.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
-assert(files[0]==='js/registry.js'&&files.at(-1)==='js/app.js');
-const techniques=files.filter(f=>f.startsWith('js/techniques/'));
-assert.deepEqual([...techniques].sort(),readdirSync(resolve(docs,'js/techniques')).filter(f=>f.endsWith('.js')).map(f=>'js/techniques/'+f).sort());
-const catalog=readFileSync(resolve(docs,"catalog.html"),"utf8");
-const catalogFiles=[...catalog.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
-assert.deepEqual(catalogFiles,["js/registry.js",...techniques,"js/palettes.js","js/format-presets.js","js/layout-presets.js","js/background-expansion.js","js/music-backgrounds.js","js/background-presets.js","js/silhouette-assets.js","js/silhouette-presets.js","js/local-font-family.js","js/art-looks.js","js/art-compositions.js","js/art-directions.js","js/art-select.js","js/art-direction.js","js/art-field-references.js","js/art-references.js","js/catalog.js"],"Run npm run catalog:sync after adding techniques");
-const explorer=readFileSync(resolve(docs,"explore.html"),"utf8");
-const explorerFiles=[...explorer.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
-assert.deepEqual(explorerFiles,["js/registry.js",...techniques,"js/palettes.js","js/format-presets.js","js/layout-presets.js","js/background-expansion.js","js/music-backgrounds.js","js/background-presets.js","js/silhouette-assets.js","js/silhouette-presets.js","js/explore.js"],"Run npm run catalog:sync after adding techniques");
-const home=readFileSync(resolve(docs,"index.html"),"utf8");
-const homeFiles=[...home.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
-assert.deepEqual(homeFiles,["js/registry.js",...techniques,"js/home.js"],"Run npm run catalog:sync after adding techniques");
+const files=pages['lab.html'],home=readFileSync(resolve(docs,'index.html'),'utf8');
+// A new script does nothing until a page loads it.
+const loaded=new Set(Object.keys(pages).flatMap(f=>[...readFileSync(resolve(docs,f),'utf8').matchAll(/<script(?: defer)? src="\.\/([^"?]+)/g)].map(m=>m[1])));
+for(const f of readdirSync(resolve(docs,'js')).filter(f=>f.endsWith('.js')))assert(loaded.has('js/'+f),'docs/js/'+f+' is loaded by no page: list it in scripts/pages.mjs and run npm run sync');
 const scope=vm.createContext({});
 for(const f of files){const source=readFileSync(resolve(docs,f),'utf8');const script=new vm.Script(source,{filename:f});if(f==='js/registry.js'||f.startsWith('js/techniques/'))script.runInContext(scope)}
 const count=vm.runInContext('validateRegistry(); modes.length',scope);
@@ -28,20 +19,8 @@ assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(Object.values(modes.
 assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(Object.values(modes.slice(1260,1284).reduce((a,m)=>(a[m[1]]=(a[m[1]]||0)+1,a),{})))",scope)),[8,8,8]);
 console.log('Registry valid:',count,'techniques in',techniques.length,'files');
 
-const fieldPainters=['js/art-field-time.js','js/art-field-material.js','js/art-field-print.js',
- 'js/art-conditions-glyphs.js','js/art-conditions-paper.js','js/art-conditions-reading.js'];
-const painterIndex=files.indexOf('js/art-painter.js');
-assert(painterIndex>=fieldPainters.length);
-assert.deepEqual(files.slice(painterIndex-fieldPainters.length,painterIndex),fieldPainters);
-const composition=readFileSync(resolve(docs,'composition.html'),'utf8');
-const compositionFiles=[...composition.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
-assert.deepEqual(compositionFiles,["js/registry.js",...techniques,"js/palettes.js","js/gif.js","js/local-font-family.js","js/art-looks.js","js/art-compositions.js","js/art-directions.js","js/art-select.js","js/art-direction.js","js/art-construct.js","js/art-optical.js","js/art-glitch.js","js/art-print-nature.js","js/art-letterforms.js","js/art-poster.js","js/art-poetry.js","js/art-manuscripts.js","js/art-sleeves.js","js/art-atlas.js","js/art-readings.js","js/art-impressions.js","js/art-series.js","js/art-signals.js",...fieldPainters,"js/art-painter.js","js/renderer.js","js/composition-engine.js","js/composition-recipes.js","js/composition-source.js","js/composition.js"]);
-assert(files.includes('js/renderer.js'));assert(files.includes('js/layout-engine.js'));assert(files.includes('js/editorial-layouts.js'));assert(files.includes('js/editorial-typography.js'));assert(files.includes('js/advanced-typography.js'));assert(files.includes('js/layout-presets.js'));assert(files.indexOf('js/fullscreen-shuffle.js')>=0&&files.indexOf('js/fullscreen-shuffle.js')<files.indexOf('js/app.js'));
 // Classic scripts share a single global lexical scope in the browser.
-const gallery=readFileSync(resolve(docs,"composition-gallery.html"),"utf8");
-const galleryFiles=[...gallery.matchAll(/<script defer src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1].split("?")[0]);
-assert.deepEqual(galleryFiles,["js/registry.js",...techniques,"js/palettes.js","js/local-font-family.js","js/art-looks.js","js/art-compositions.js","js/art-directions.js","js/art-select.js","js/art-direction.js","js/art-construct.js","js/art-optical.js","js/art-glitch.js","js/art-print-nature.js","js/art-letterforms.js","js/art-poster.js","js/art-poetry.js","js/art-manuscripts.js","js/art-sleeves.js","js/art-atlas.js","js/art-readings.js","js/art-impressions.js","js/art-series.js","js/art-signals.js",...fieldPainters,"js/art-painter.js","js/renderer.js","js/composition-engine.js","js/composition-recipes.js","js/composition-source.js","js/composition-gallery.js"]);
-for(const group of [files,catalogFiles,compositionFiles,galleryFiles])new vm.Script(group.map(f=>readFileSync(resolve(docs,f),'utf8')).join('\n;\n'));
+for(const [page,list] of Object.entries(pages))new vm.Script(list.map(f=>readFileSync(resolve(docs,f),'utf8')).join('\n;\n'),{filename:page});
 
 // Every public page shares the brand and borderless navigation. Home exposes only the core three destinations.
 const publicPages=['index.html','lab.html','catalog.html','explore.html','composition.html','composition-gallery.html'];
@@ -50,7 +29,7 @@ for(const [i,file] of publicPages.entries()){
  const page=readFileSync(resolve(docs,file),'utf8');
  const header=page.match(/<header class="site-header">([\s\S]*?)<\/header>/)?.[1];
  assert(header,file+' has shared header');
- assert(page.includes('href="./css/site-header.css?v=2"'));
+ assert(page.includes('href="./css/site-header.css?v='));
  if(file==='catalog.html'){
   assert.equal(header,'<a class="site-brand" href="./index.html">Typography Lab.</a>','Catalog header should contain only the brand link to the homepage');
   continue;
@@ -81,12 +60,7 @@ console.log('Homepage thumbnail assets valid: nine inline WebP previews');
 // Check the illustrated sources for each active direction.
 const refData=['art-field-references.js','art-references.js'].map(f=>readFileSync(resolve(docs,'js',f),'utf8')).join('\n;\n');
 const [refSet,selection]=vm.runInNewContext(refData+'\n;[artReferences,tokyoSelection]');
-const artFiles=['js/art-looks.js','js/art-compositions.js','js/art-directions.js','js/art-select.js','js/art-direction.js'];
-for(const page of ['lab.html','theater.html','catalog.html','composition.html','composition-gallery.html']){
- const scripts=[...readFileSync(resolve(docs,page),'utf8').matchAll(/<script defer src="\.\/([^"?]+)/g)].map(m=>m[1]),at=scripts.indexOf(artFiles[0]);
- assert.deepEqual(scripts.slice(at,at+artFiles.length),artFiles,page+' loads the Art Direction parts in order');
-}
-const [active,looks,compositions,directions]=vm.runInNewContext(artFiles.map(f=>readFileSync(resolve(docs,f),'utf8')).join('\n;\n')
+const [active,looks,compositions,directions]=vm.runInNewContext(artDirection.map(f=>readFileSync(resolve(docs,f),'utf8')).join('\n;\n')
  +'\n;[ArtDirection.activeProfiles,artLooks,[...artCompositions.values()],artDirections]',{window:{}});
 const techniqueNames=JSON.parse(vm.runInContext('JSON.stringify(modes.map(m=>m[0]))',scope));
 // Directions only refer to looks and compositions. Nothing may dangle or be orphaned.
@@ -184,3 +158,11 @@ assert.equal(fieldImages.size,130);
 assert.equal(images.size,506);
 assert.deepEqual([...images].sort(),readdirSync(resolve(docs,'assets/references')).filter(name=>name.endsWith('.webp')).sort());
 console.log('Art Direction references:',sources.size,'direction sources,',selection.length,'Tokyo selections,',images.size,'local images');
+
+// The Mac app names everything it shows in four languages, by the Japanese words
+// on the page. Words changed there leave their translation behind without a use.
+const words=JSON.parse(readFileSync(resolve(docs,'../mac/words.json'),'utf8')),mac=readdirSync(resolve(docs,'../mac/Sources')).map(f=>'../mac/Sources/'+f);
+const said=[...files,...pages['theater.html'],'theater.html','lab.html','tools/music-bridge.py','../mac/shell.js',...mac].map(f=>readFileSync(resolve(docs,f),'utf8')).join('\n').normalize('NFKC');
+const unused=Object.keys(words).filter(w=>!w.split(/\{\d\}|Music|Spotify/).every(part=>said.includes(part.trim().normalize('NFKC'))));
+assert.deepEqual(unused,[],'mac/words.json translates words which no page says any more: correct the Japanese and its translations there');
+console.log('Mac app words valid:',Object.keys(words).length);
