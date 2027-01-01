@@ -20,7 +20,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         setup.preferences.isElementFullscreenEnabled = true
         setup.userContentController.addScriptMessageHandler(self, contentWorld: .page, name: "theater")
         let shell = try! String(contentsOf: Bundle.main.url(forResource: "shell", withExtension: "js")!, encoding: .utf8)
-        setup.userContentController.addUserScript(WKUserScript(source: shell, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        setup.userContentController.addUserScript(WKUserScript(source: Words.script + "\n" + shell, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         if check != nil { setup.websiteDataStore = .nonPersistent() }
 
         web = WKWebView(frame: .zero, configuration: setup)
@@ -96,9 +96,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private func menu() -> NSMenu {
         let bar = NSMenu()
         func add(_ title: String, _ items: [(String, Selector, String)?]) {
-            let item = NSMenuItem(), list = NSMenu(title: title)
+            let item = NSMenuItem(), list = NSMenu(title: Words.say(title))
             for entry in items {
-                if let (name, action, key) = entry { list.addItem(withTitle: name, action: action, keyEquivalent: key) } else { list.addItem(.separator()) }
+                if let (name, action, key) = entry { list.addItem(withTitle: Words.say(name), action: action, keyEquivalent: key) } else { list.addItem(.separator()) }
             }
             item.submenu = list
             bar.addItem(item)
@@ -107,9 +107,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                         ("Theaterを隠す", #selector(NSApplication.hide(_:)), "h"), nil,
                         ("Theaterを終了", #selector(NSApplication.terminate(_:)), "q")])
         // Without these, the fields of the page take no shortcuts.
-        add("編集", [("取り消す", Selector(("undo:")), "z"), nil, ("カット", #selector(NSText.cut(_:)), "x"), ("コピー", #selector(NSText.copy(_:)), "c"),
-                   ("ペースト", #selector(NSText.paste(_:)), "v"), ("すべてを選択", #selector(NSText.selectAll(_:)), "a")])
-        add("ウインドウ", [("しまう", #selector(NSWindow.performMiniaturize(_:)), "m"), ("閉じる", #selector(NSWindow.performClose(_:)), "w")])
+        add("編集", [("編集/取り消す", Selector(("undo:")), "z"), nil, ("編集/カット", #selector(NSText.cut(_:)), "x"), ("編集/コピー", #selector(NSText.copy(_:)), "c"),
+                   ("編集/ペースト", #selector(NSText.paste(_:)), "v"), ("編集/すべてを選択", #selector(NSText.selectAll(_:)), "a")])
+        add("ウインドウ", [("ウインドウ/しまう", #selector(NSWindow.performMiniaturize(_:)), "m"), ("ウインドウ/閉じる", #selector(NSWindow.performClose(_:)), "w")])
         NSApp.windowsMenu = bar.items.last?.submenu
         add("ヘルプ", [("Theaterの使い方", #selector(help), "?"), ("曲の操作を許可する…", #selector(permission), ""), nil,
                      ("Web版のTheaterを開く", #selector(openWeb), "")])
@@ -121,16 +121,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let centred = NSMutableParagraphStyle()
         centred.alignment = .center
         centred.lineSpacing = 3
-        let text = """
-        いま流れている曲を、一枚の絵に。
-
-        再生中の曲名とジャケットを、文字の作品にして飾ります。
-        曲の情報は、このMacの外へ送りません。
-        Spotifyのジャケットだけ、Spotifyから受け取ります。
-
-        同梱の書体: Alfa Slab One、Dela Gothic One、UnifrakturMaguntia
-        （SIL Open Font License 1.1）
-        """
+        let text = [Words.say("いま流れている曲を、一枚の絵に。"), "",
+                    Words.say("再生中の曲名とジャケットを、文字の作品にして飾ります。"),
+                    Words.say("曲の情報は、このMacの外へ送りません。"),
+                    Words.say("Spotifyのジャケットだけ、Spotifyから受け取ります。"), "",
+                    Words.say("同梱の書体") + ": Alfa Slab One, Dela Gothic One, UnifrakturMaguntia",
+                    "(SIL Open Font License 1.1)"].joined(separator: "\n")
         let credits = NSAttributedString(string: text, attributes: [
             .font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.labelColor, .paragraphStyle: centred])
         NSApp.orderFrontStandardAboutPanel(options: [.credits: credits])
@@ -144,11 +140,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             let view = WKWebView(frame: .zero, configuration: setup)
             let made = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 560, height: 700),
                                 styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
-            made.title = "Theaterの使い方"
+            made.title = Words.say("Theaterの使い方")
             made.isReleasedWhenClosed = false
             made.contentView = view
             made.center()
-            view.loadFileURL(page, allowingReadAccessTo: page)
+            view.loadFileURL(page, allowingReadAccessTo: Bundle.main.resourceURL!)
             guide = made
         }
         guide?.makeKeyAndOrderFront(nil)

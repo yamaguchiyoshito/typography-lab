@@ -8,12 +8,12 @@
  <key>CFBundleExecutable</key><string>Theater</string>
  <key>CFBundleIconFile</key><string>Theater</string>
  <key>CFBundlePackageType</key><string>APPL</string>
- <key>CFBundleShortVersionString</key><string>0.4</string>
- <key>CFBundleVersion</key><string>4</string>
- <key>CFBundleDevelopmentRegion</key><string>ja</string>
+ <key>CFBundleShortVersionString</key><string>0.5</string>
+ <key>CFBundleVersion</key><string>5</string>
+ <key>CFBundleDevelopmentRegion</key><string>en</string>
  <key>LSMinimumSystemVersion</key><string>13.0</string>
  <key>LSApplicationCategoryType</key><string>public.app-category.music</string>
  <key>NSHighResolutionCapable</key><true/>
- <key>NSAppleEventsUsageDescription</key><string>再生中の曲名とジャケットを読み取り、作品にします。曲名や作者名はこのMacの外へ送りません。</string>
+ <key>NSAppleEventsUsageDescription</key><string>Theater reads the title and cover of the current song to make its artwork. Titles and artists never leave this Mac.</string>
 </dict>
 </plist>
