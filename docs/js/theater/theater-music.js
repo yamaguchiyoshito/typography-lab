@@ -415,7 +415,8 @@
         profile,
         (place.seed * 0.618034) % 1,
         jacketOverLayouts.has(place.id) || jacketDropIds.has(place.paper),
-        place.id === 'veil' || jacketDropIds.has(place.paper)
+        place.id === 'veil' || jacketDropIds.has(place.paper),
+        jacketGlows.has(s.tech)
        )
      : TheaterMusicVisuals.tonePage(profile, ((Number(s.seed) || 0) * 0.618034) % 1, jacketGlows.has(s.tech));
     result.bg = palette.bg;

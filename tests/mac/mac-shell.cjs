@@ -25,13 +25,26 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await p.evaluate(()=>{song={...song,id:'2',title:'Paper Moon Station'}});await p.waitForFunction(()=>current.state.text===song.title&&!musicTextPending);
  await p.click('#musicPlayPause');await p.waitForFunction(()=>asked.some(m=>m.ask==='control'&&m.command==='pause'));
  await p.click('#share');const link=await p.evaluate(()=>asked.findLast(m=>m.copy)?.copy);assert.match(link,/^https:\/\/yamaguchiyoshito\.github\.io\/typography-lab\/theater\.html/);
- // The whole screen, no figures, one way of going on, no Art Direction.
+ // The whole screen, no figures, one way of going on, and no Art Direction at first.
  const fixed=await p.evaluate(()=>({format:current.state.format,figure:current.state.silhouette,mode:settings.mode,art:artMode,timed:musicTimeDriven,axes:[...settings.axes].sort().join()}));
  assert.deepEqual(fixed,{format:'screen',figure:'none',mode:'random',art:'free',timed:false,axes:'background,font,layout,palette,params,tech,typography'});
  await p.click('#closeMusic');await p.click('#settings');
  assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('#axes label')].filter(e=>e.offsetParent).map(e=>e.textContent)),['文字表現','フォント','文字組み','レイアウト','パラメータ','配色','背景']);
  for(const id of ['#modeChoices','#allAxes'])assert.equal(await p.locator(id).isVisible(),false,id);
- await p.click('[data-general-tab=design]');assert(await p.locator('#word').isVisible());assert.equal(await p.locator('#theaterArtDirection').isVisible(),false);
+ await p.click('[data-general-tab=design]');assert(await p.locator('#word').isVisible());assert(await p.locator('#theaterArtDirection').isVisible());
+ // One direction, and the works after it stay in it. Or another with every work.
+ await p.click('[data-art-mode=fixed]');await p.waitForFunction(()=>!artDirectionUpdating&&artMode!=='free');await p.selectOption('#theaterArtDirection select','swiss');await p.waitForFunction(()=>!artDirectionUpdating&&artMode==='swiss');
+ const turn=async n=>{const seen=[];for(let i=0;i<n;i++){await p.evaluate(()=>{window.was=current;return advance(1,true)});await p.waitForFunction(()=>current!==was,null,{timeout:45000});seen.push(await p.evaluate(()=>[current.state.artDirection,current.state.jacketBack>0]))}return seen};
+ assert.deepEqual(await turn(3),Array(3).fill(['swiss',true]));
+ await p.evaluate(()=>syncTheaterUrl());const swiss=await open(await p.evaluate(()=>location.href));await swiss.waitForFunction(()=>typeof current!=='undefined'&&current?.state.artDirection==='swiss'&&artMode==='swiss',null,{timeout:30000});await swiss.close();
+ await p.click('[data-art-mode=random]');await p.waitForFunction(()=>!artDirectionUpdating&&artMode==='random');assert(new Set((await turn(5)).map(v=>v[0])).size>1);
+ assert(await p.evaluate(()=>jacketReads(current.state.text,current.state.tech)));
+ const shown=await p.evaluate(()=>[current.state.artDirection,document.querySelector('#theaterArtDirection select').value]);assert.equal(shown[0],shown[1]);
+ await p.click('[data-art-mode=fixed]');await p.waitForFunction(id=>!artDirectionUpdating&&artMode===id&&current.state.artDirection===id,shown[0]);
+ // A lamp is on a dark page, whatever the jacket.
+ await p.selectOption('#theaterArtDirection select','neon');await p.waitForFunction(()=>!artDirectionUpdating&&artMode==='neon');
+ for(let i=0;i<4;i++){await turn(1);assert(await p.evaluate(()=>parseInt(current.state.bg.slice(3,5),16)<90&&current.state.artDirection==='neon'),'neon ground')}
+ await p.click('[data-art-mode=free]');await p.waitForFunction(()=>!artDirectionUpdating&&artMode==='free');
  if(process.env.SHOT){await p.click('[data-general-tab=playback]');await p.screenshot({path:process.env.SHOT})}
  await p.click('#close');await p.click('#musicSettings');if(process.env.SHOT)await p.screenshot({path:process.env.SHOT.replace('.png','-music.png')});
  // A request which is given up ends at once, as it does for the real fetch.
@@ -44,7 +57,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  // An address from before, or from the web, is brought to the same.
  const old=await open(home+'theater.html#format=poster&mode=media&artMode=random&silhouette=walk&jacketInk=1&axes=format,silhouette,tech');
  await old.waitForFunction(()=>typeof current!=='undefined'&&current);
- assert.deepEqual(await old.evaluate(()=>[base.format,base.silhouette,settings.mode,artMode,[...settings.axes].join(),document.querySelector('#musicJacketInk').checked]),['screen','none','random','free','tech',false]);
+ assert.deepEqual(await old.evaluate(()=>[base.format,base.silhouette,settings.mode,artMode,[...settings.axes].join(),document.querySelector('#musicJacketInk').checked]),['screen','none','random','random','tech',false]);
  // The other player answers for itself, and is the one of next time.
  await p.evaluate(()=>{asked.length=0;song={...song,id:'spotify:track:3',title:'朝の階段'}});await p.click('#sourceSpotify');await p.waitForFunction(()=>current.state.text===song.title&&!musicTextPending);
  assert(await p.evaluate(()=>asked.filter(m=>m.ask).slice(1).every(m=>m.ask.startsWith('spotify/'))));assert.equal(await p.locator('.music-source-heading h2').textContent(),'再生アプリ');
@@ -64,6 +77,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  // The name of any font can come up, the one in use is told in the settings.
  const fontNames=require('node:vm').runInNewContext(fs.readFileSync(path.join(docs,'js/core/local-font-family.js'),'utf8')+';fontPresetGroups.flatMap(g=>g[1].map(r=>r[1]))');
  assert.deepEqual([...fontNames].filter(t=>/[\u3040-\u30ff\u4e00-\u9fff]/.test(t)&&!Object.hasOwn(words,t)),[]);
+ const directions=require('node:vm').runInNewContext(fs.readFileSync(path.join(docs,'js/art/art-directions.js'),'utf8')+';[...artDirectionGroups,...artDirections.map(d=>d.name)]');
+ assert.deepEqual([...directions].filter(t=>/[\u3040-\u30ff\u4e00-\u9fff]/.test(t)&&!Object.hasOwn(words,t)),[]);
  await Promise.all(columns.map(async language=>{
   const q=await open(home+'theater.html',language),clean=async where=>{assert.deepEqual(fits(await left(q),language),[],language+' '+where);assert.deepEqual(await wide(q),[],language+' too wide '+where)};
   await q.waitForFunction(()=>typeof current!=='undefined'&&current?.state.text===song.title&&current.state.jacketBack&&!musicTextPending,null,{timeout:45000});
@@ -74,7 +89,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   for(const refuse of [[200,'{"version":1,"bridge":4,"state":"stopped"}'],[200,'{"version":1,"bridge":4,"state":"not-running"}'],[403,'{}'],[503,'{}']]){await q.evaluate(r=>{window.refuse=r},refuse);await q.waitForTimeout(2300);await clean('answer '+refuse)}
   await q.evaluate(()=>{window.refuse=null});await q.click('#closeMusic');
   await q.click('#settings');await clean('playback');await shot('playback');await q.evaluate(()=>{for(const r of document.querySelectorAll('#panel input[type=range]')){r.value=r.min;r.dispatchEvent(new Event('input',{bubbles:true}))}});await clean('fastest');
-  await q.click('[data-general-tab=design]');await clean('design');await shot('design');await q.click('#close');
+  await q.click('[data-general-tab=design]');await clean('design');await q.click('[data-art-mode=random]');await q.waitForFunction(()=>!artDirectionUpdating&&artMode==='random',null,{timeout:45000});await clean('random');await shot('design');await q.click('[data-general-tab=playback]');await clean('random playback');await q.click('[data-general-tab=design]');await q.click('#close');
   await q.click('#library');await clean('no favourites');await q.keyboard.press('Escape');await q.click('#favorite');await q.click('#library');await clean('favourites');await shot('favourites');await q.keyboard.press('Escape');
   await q.click('#share');await clean('copied');
   // The help speaks of the menu, and of what the page says, in the same words.

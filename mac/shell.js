@@ -6,12 +6,11 @@
  const bridge='http://127.0.0.1:8765/v1/',site='https://yamaguchiyoshito.github.io/typography-lab/';
  const home=new URL('.',location.href).href,first=!location.hash,plain=window.fetch.bind(window);
 
- // The app is for the wall: the whole screen, no figures, one way of going on, no
- // Art Direction, and a jacket which stays a picture. The page reads all of this
- // from its address.
+ // The app is for the wall: the whole screen, no figures, one way of going on, and
+ // a jacket which stays a picture. The page reads all of this from its address.
  const kept=new URLSearchParams(location.hash.slice(1)),never=['format','silhouette','silLayout','silInteraction'];
  const changing=(kept.get('axes')??'tech,font,typography,layout,palette,background,params').split(',').filter(k=>k&&!never.includes(k));
- for(const k of [...kept.keys()])if(/^(mode|artMode|artDirection|format|matMargin|silhouette|sil[A-Z].*|jacketInk)$/.test(k))kept.delete(k);
+ for(const k of [...kept.keys()])if(/^(mode|format|matMargin|silhouette|sil[A-Z].*|jacketInk)$/.test(k))kept.delete(k);
  const {language='ja',words={}}=window.theaterWords??{},translated=language!=='ja';
  if(translated&&/^(世界のかたち)?$/.test(kept.get('target')??''))kept.set('target',words['世界のかたち']);
  kept.set('format','screen');kept.set('axes',changing.join(',')||'tech');history.replaceState(null,'','#'+kept);
@@ -33,9 +32,10 @@
   if(translated)translate();
   // Only what the app holds: the page, Apple Music and Spotify.
   const style=document.createElement('style');
-  style.textContent='#musicPanel .panel-tabs,#sourceManual,#sourceYoutube,#sourceShelf,#musicArtOptions,#musicTimeOptions,[data-music-preset=time],[data-music-preset=fusion],#musicSetup,#youtubeSetup,#musicRetry,#getLocalFonts,.font-pool,.settings-section:has(>#modeChoices),#theaterArtDirection,.axis-heading>:not(h2),.axis-group:has([data-axis=format]),.axis-group:has([data-axis=silhouette]){display:none!important}';
-  // A favourite is told by its song. The name of its technique is in Japanese.
-  if(translated)style.textContent+='#favoriteList small{display:none}';
+  style.textContent='#musicPanel .panel-tabs,#sourceManual,#sourceYoutube,#sourceShelf,#musicArtOptions,#musicTimeOptions,[data-music-preset=time],[data-music-preset=fusion],#musicSetup,#youtubeSetup,#musicRetry,#getLocalFonts,.font-pool,.settings-section:has(>#modeChoices),.axis-heading>:not(h2),.axis-group:has([data-axis=format]),.axis-group:has([data-axis=silhouette]){display:none!important}';
+  // A favourite is told by its song. The name of its technique is in Japanese, and so
+  // is what an Art Direction is about: its name is enough.
+  if(translated)style.textContent+='#favoriteList small,.art-description{display:none}';
   document.head.append(style);
   // The song that plays is on the wall at once, from the player of last time. A
   // choice made later is in the address, which the app keeps.
