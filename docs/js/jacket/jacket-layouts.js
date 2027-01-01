@@ -171,9 +171,10 @@ const jacketDropRows=[
 const jacketDropIds=new Set(jacketDropRows.map(r=>'drop-'+r[0]));
 // Mere colour goes behind every plan which has no planes of its own. Where the
 // picture can still be made out, it would stand twice beside a large jacket, and
-// only solid lettering is read on it. Drawn out or bent, a picture looks worked over:
-// 'stretch' and 'marble' stay for the links which carry them.
-const jacketDropsOf=(id,tech)=>['type','split','mat'].includes(id)||jacketWindows.has(id)||id!=='veil'&&jacketPanels.has(tech)?[]:['drop-blur','drop-close','drop-pan','drop-zoom','drop-spin',...(jacketOverTechs.has(tech)?{veil:['drop-full','drop-fade','drop-double'],stamp:['drop-full','drop-fade','drop-double'],plate:['drop-fade','drop-double']}[id]||[]:[])];
+// only solid lettering is read on it. Drawn out, bent or made to stream, a picture looks
+// worked over: 'stretch', 'marble', 'pan', 'zoom' and 'spin' stay for the links which
+// carry them.
+const jacketDropsOf=(id,tech)=>['type','split','mat'].includes(id)||jacketWindows.has(id)||id!=='veil'&&jacketPanels.has(tech)?[]:['drop-blur','drop-close',...(jacketOverTechs.has(tech)?{veil:['drop-full','drop-fade','drop-double'],stamp:['drop-full','drop-fade','drop-double'],plate:['drop-fade','drop-double']}[id]||[]:[])];
 // The title printed with the jacket, 'type.137.600~print': its letters are the only place where
 // the picture is seen. They have to be wide and close, or too little of it is left.
 const jacketPrints=new Set([1311,1316,1317,1333,1334,1335,1359,1363,1369,1370,1371,1394,1395,1426,1427,1428,1489,1545]);

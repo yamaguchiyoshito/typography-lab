@@ -274,7 +274,7 @@ function theaterMusicWorks(now) {
     : id === 'curtain'
      ? '~lines'
     : id === 'veil' || sheet === 'jacket'
-      ? '~' + fresh('drop', drops, 4)
+      ? '~' + fresh('drop', drops, 2)
       : sheet === 'lit'
         ? '~' + fresh('paper', jacketGroundsOf(id), 3)
         : '';

@@ -21,9 +21,9 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),ass
   }
   return {out,kinds:jacketDropIds.size,parse:jacketLayoutParse('plate.7.600~drop-close').paper,none:['split','mat'].flatMap(id=>jacketDropsOf(id,1317)),large:jacketDropsOf('half',1317),alone:jacketDropsOf('veil',1317),thin:jacketDropsOf('veil',92)};
  },[part,shares])}));
- // All are drawn, for links; what bends the picture or draws it out does not come up.
+ // All are drawn, for links; what bends the picture, draws it out or makes it stream does not come up.
  const seen={...parts[0],out:parts.flatMap(q=>q.out)};assert.equal(seen.out.length,seen.kinds*36);
  for(const s of seen.out){assert(s.same,'steady '+s.at);assert.equal(s.bare,0,'every edge '+s.at);assert(s.least>=4.5,'legible '+s.at+' '+s.least);assert(s.spread>1.12,'seen '+s.at+' '+s.spread);assert(s.step<9,'no edge within the page '+s.at+' '+s.step)}
- assert.equal(seen.kinds,10);assert.equal(seen.parse,'drop-close');assert.deepEqual(seen.none,[]);assert.deepEqual(seen.large,['drop-blur','drop-close','drop-pan','drop-zoom','drop-spin']);assert.equal(seen.alone.length,8);assert.equal(seen.thin.length,5);assert.deepEqual(errors,[]);
+ assert.equal(seen.kinds,10);assert.equal(seen.parse,'drop-close');assert.deepEqual(seen.none,[]);assert.deepEqual(seen.large,['drop-blur','drop-close']);assert.equal(seen.alone.length,5);assert.equal(seen.thin.length,2);assert.deepEqual(errors,[]);
  console.log('Jacket backgrounds: ten kinds fill light and dark pages of three shapes, steady, legible and without an edge passed');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});
