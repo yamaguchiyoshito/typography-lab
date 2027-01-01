@@ -67,6 +67,46 @@ const TheaterMusicVisuals=(()=>{
    const ink=options.find(c=>contrast(c,base)>=3)||options[0];
    return {bg:hex(base),ink:hex(ink)};
  }
+ // Four colours for a page on which the jacket itself stands: paper, ink and
+ // two accents, all taken from its hues. Lightness is chosen in OKLab, so that
+ // no ground is muddy and the picture never sinks into it. r in 0..1 decides.
+ const linear=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4};
+ function toLab(c){
+   const [r,g,b]=c.map(linear),l=Math.cbrt(.4122*r+.5363*g+.0515*b),m=Math.cbrt(.2119*r+.6807*g+.1074*b),s=Math.cbrt(.0883*r+.2817*g+.63*b);
+   return [.2105*l+.7936*m-.0041*s,1.978*l-2.4286*m+.4506*s,.0259*l+.7828*m-.8087*s];
+ }
+ function fromLab([L,a,b]){
+   const l=(L+.3963*a+.2158*b)**3,m=(L-.1056*a-.0639*b)**3,s=(L-.0895*a-1.2915*b)**3;
+   return [4.0767*l-3.3077*m+.231*s,-1.2685*l+2.6098*m-.3413*s,-.0042*l-.7034*m+1.7076*s].map(v=>clamp(255*(v<=.0031308?12.92*Math.max(0,v):1.055*v**(1/2.4)-.055),0,255));
+ }
+ const toned=(c,L,share,most)=>{const [,a,b]=toLab(c),C=Math.hypot(a,b)||1e-6,k=Math.min(C*share,most)/C;return fromLab([L,a*k,b*k])};
+ const readable=(c,ground,least)=>{const up=toLab(ground)[0]<.6;let [L,a,b]=toLab(c),out=c;for(let i=0;i<40&&contrast(out,ground)<least;i++){L=clamp(L+(up?.02:-.02));out=fromLab([L,a,b])}return out};
+ // over: the type crosses the picture, so paper and picture must lie on the
+ // same side of the ink; otherwise one of them would swallow the letters.
+ function pagePalette(profile,r,over=false){
+   const entries=albumToneDecode(profile.albumTone).entries,C=c=>Math.hypot(...toLab(c).slice(1));
+   const mean=toLab(entries.reduce((a,e)=>a.map((v,i)=>v+e.color[i]*e.weight),[0,0,0]));
+   const vivid=[...entries].sort((p,q)=>C(q.color)*Math.sqrt(q.weight)-C(p.color)*Math.sqrt(p.weight)),hue=vivid[0].color,main=rgb(profile.dominant);
+   const clear=c=>{const [L,a,b]=toLab(c);return fromLab([L<.6?Math.min(L,.4):Math.max(L,.79),a,b])};
+   const grounds=[[toned(hue,.962,.16,.014),3],[toned(hue,.17,.25,.028),2.2],[toned(hue,.27,.5,.06),1.6]];
+   if(C(hue)>.035)grounds.push([toned(hue,.885,.45,.05),1.3],[clear(main),1.5],[clear(hue),1.7]);
+   if(vivid[1]&&C(vivid[1].color)>.05)grounds.push([clear(vivid[1].color),1]);
+   // Far from the picture as a whole and from its largest tone, often its rim.
+   const away=c=>Math.min(...[mean,toLab(main)].map(from=>Math.hypot(...toLab(c).map((v,i)=>(v-from[i])*(i?1.6:1)))));
+   const clearOf=L=>entries.reduce((n,e)=>n+(contrast(e.color,fromLab([L,0,0]))>=3?e.weight:0),0),dim=clearOf(.955)>=clearOf(.2);
+   const sided=over?grounds.filter(([c])=>toLab(c)[0]<.6===dim):grounds;
+   const weighed=sided.map(([c,w])=>[c,w*(over?1:.06+Math.min(1,away(c)/.34)**1.5)]);
+   let at=r*weighed.reduce((n,[,w])=>n+w,0);const bg=(weighed.find(([,w])=>(at-=w)<0)||weighed[0])[0],light=toLab(bg)[0]>.6;
+   const plain=light?toned(hue,.2,.35,.04):toned(hue,.955,.2,.022),used=[];
+   const next=least=>{
+     const rest=vivid.map(e=>readable(e.color,bg,least)).filter(c=>used.every(u=>Math.hypot(...toLab(c).map((v,i)=>v-toLab(u)[i]))>.12));
+     const c=rest[0]||fromLab([light?.45:.72,...toLab(plain).slice(1)]);used.push(c);return c;
+   };
+   used.push(plain);const accent=next(3.2),second=next(2.6);
+   // Now and then the title itself takes the colour, where it stays clear.
+   const tinted=!over&&r*37%1<.3&&contrast(accent,bg)>=4.5&&C(accent)>.07;
+   return {ink:hex(tinted?accent:plain),bg:hex(bg),spots:hex(tinted?plain:accent)+','+hex(second)};
+ }
  function envelope(position,duration,kind='cinematic'){
    const q=clamp(position/duration),smooth=t=>t*t*(3-2*t);
    const nodes=kind==='breath'?[.18,.7,.25,.82,.18]:kind==='dynamic'?[.08,.7,.42,1,.1]:[.15,.42,.64,.9,.18];
@@ -98,5 +138,5 @@ const TheaterMusicVisuals=(()=>{
      return await createImageBitmap(canvas);
    }finally{source.close()}
  }
- return {analyze,palette,backgroundPalette,envelope,timeState,imageProfile,printBitmap};
+ return {analyze,palette,backgroundPalette,pagePalette,envelope,timeState,imageProfile,printBitmap};
 })();

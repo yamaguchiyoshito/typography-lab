@@ -64,15 +64,39 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   const r=await p.evaluate(tech=>read({...current.state,tech,a:60,b:60}),tech);assert(r.hues>0,'technique '+tech);
  }
 
- // The jacket itself as the background: untouched away from the type, legible
- // around it, with or without the picture in the letters.
- await p.click('[data-album-bg=image]');await p.waitForFunction(()=>current.state.jacketBack===1);
+ // The plans: in every format and variation the type keeps clear of the picture
+ // unless it is meant to cross it, and nothing leaves the page.
+ const faults=await p.evaluate(()=>{
+  const out=[],inside=(b,w,h)=>b.x>=-.5&&b.y>=-.5&&b.x+b.w<=w+.5&&b.y+b.h<=h+.5,apart=(a,b)=>a.x+a.w<=b.x+.5||b.x+b.w<=a.x+.5||a.y+a.h<=b.y+.5||b.y+b.h<=a.y+.5;
+  for(const id of jacketLayoutIds)for(const [w,h] of [[1600,1000],[1000,1000],[900,1000],[1100,1000],[700,1000],[450,1000],[330,1000],[3000,1000]])for(let seed=0;seed<1000;seed+=3){
+   const plan=jacketPlan(id,seed,w,h),types=plan.types||[plan.type],bad=why=>out.push([id,seed,w,h,why].join(' '));
+   for(const t of types){
+    if(!inside(t,w,h))bad('type outside');if(t.w<w*.24||t.h<h*.1)bad('type small');
+    if(!plan.over&&!plan.slip&&plan.pictures.some(p=>!apart(p,t)))bad('type on picture');
+    if(plan.slip&&!(t.x>=plan.slip.x-.5&&t.y>=plan.slip.y-.5&&t.x+t.w<=plan.slip.x+plan.slip.w+.5&&t.y+t.h<=plan.slip.y+plan.slip.h+.5))bad('type off the slip');
+   }
+   const c=plan.caption,left=c.align==='right'?c.x-c.max:c.x,line={x:left,y:c.y-c.size,w:c.max,h:c.size*1.2};
+   if(!inside(line,w,h))bad('caption outside');if(!plan.over&&!plan.slip&&plan.pictures.some(p=>!apart(p,line)))bad('caption on picture');
+   if(!plan.over&&types.some(t=>!apart(t,line)))bad('caption on type');
+  }
+  return out;
+ });
+ assert.deepEqual([faults.length,...faults.slice(0,12)],[0]);
+
+ // Full page: untouched away from the type, legible around it, with or without
+ // the picture in the letters.
+ await p.click('[data-album-bg=image-full]');await p.waitForFunction(()=>current.state.jacketBack===1&&/^full\./.test(current.state.jacketLayout));
  assert.equal(await p.evaluate(()=>current.state.background),'album-field');
  for(const ink of [undefined,1]){
   const r=await p.evaluate(async ink=>{
-   const s={...current.state,tech:1317,typography:'original',layout:'original',format:'album',jacket:ink,ink:'#fbfaf2',bg:'#3a3f5c',spots:undefined};
+   const s={...current.state,tech:1317,typography:'original',layout:'original',format:'album',subtitle:'',jacketLayout:'full.137',jacket:ink,ink:'#fbfaf2',bg:'#3a3f5c',spots:undefined};
+   const blank=TheaterMusicVisuals.analyze(new Uint8ClampedArray(64*64*4).fill(0).map((v,i)=>i%4===3?255:0),64,64).albumTone;
    const shot=async s=>{const b=await requestRender(s,900,true),c=imageCanvas(b);b.close();return c.getContext('2d').getImageData(0,0,c.width,c.height)};
-   const m=await shot({...s,jacket:undefined,jacketBack:undefined,background:'plain',ink:'#ffffff',bg:'#000000'}),v=await shot(s),again=await shot(s),{width:w,height:h}=m;
+   const v=await shot(s),again=await shot(s);
+   // The same place for the type, on black: a map of the letters alone.
+   const page=renderer.contentWindow;page.eval("planned=jacketPlan;place=jacketPagePlan.type;jacketPlan=(...a)=>({...planned(...a),types:undefined,type:{...place}})");
+   const m=await shot({...s,jacket:undefined,jacketBack:undefined,bgTone:blank,ink:'#ffffff',bg:'#000000'});page.eval('jacketPlan=planned;jacketPageKey=""');
+   const {width:w,height:h}=m;
    const light=i=>[0,1,2].reduce((n,k)=>{const x=v.data[i+k]/255;return n+[.2126,.7152,.0722][k]*(x<=.04045?x/12.92:((x+.055)/1.055)**2.4)},0);
    // Mean contrast across every horizontal edge of a letter, in each quarter.
    const q=[0,0,0,0],n=[0,0,0,0];
@@ -83,15 +107,35 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   },ink);
   assert(r.contrast.every(v=>v>2.6),'legible over the picture: '+r.contrast);assert.deepEqual(r.free,[251,250,242],'picture is shown as it is');assert(r.same);
  }
+ // Every plan shows the picture and the type, and one state gives one image.
+ const sheets=await p.evaluate(async()=>{
+  const out=[];for(const id of jacketLayoutIds)for(const format of ['album','phone','ticket']){
+   const s={...current.state,tech:1317,typography:'original',layout:'original',format,jacket:undefined,jacketLayout:id+'.137',ink:'#101010',bg:'#f0f0f0',spots:undefined};
+   const a=await requestRender(s,600,true),b=await requestRender(s,600,true),d=imageCanvas(a).getContext('2d').getImageData(0,0,a.width,a.height).data,e=imageCanvas(b).getContext('2d').getImageData(0,0,b.width,b.height).data;
+   let red=0,blue=0;for(let i=0;i<d.length;i+=4){if(d[i]>170&&d[i+1]<70&&d[i+2]<80)red++;if(d[i+2]>160&&d[i]<70)blue++}
+   out.push({id,format,colour:Math.min(red,blue)/(d.length/4),mass:a.quality.mass,same:d.every((v,i)=>v===e[i])});a.close();b.close();
+  }return out;
+ });
+ for(const s of sheets){assert(s.colour>.002||s.id==='detail'||s.id==='band','picture on '+s.id+' '+s.format+': '+s.colour);assert(s.mass>.01,'type on '+s.id+' '+s.format+': '+s.mass);assert(s.same)}
+ // Any plan: consecutive works differ, avoid unsuited techniques and hold.
+ await p.click('[data-album-bg=image]');await p.click('#closeMusic');
+ await p.evaluate(()=>{settings.axes=new Set(['tech','typography','layout','params'])});
+ const run=[];for(let i=0;i<10;i++){
+  await p.evaluate(()=>{window.before=current});await p.click('#next');await p.waitForFunction(()=>current!==before,null,{timeout:30000});
+  run.push(await p.evaluate(()=>{const s=current.state,plan=jacketLayoutParse(s.jacketLayout);return {id:plan.id,suits:jacketSuits(plan.id,s.tech),holds:jacketPageHolds(current.bitmap.quality),contrast:ArtDirection.contrast(s.ink,s.bg),composed:[...artCompositions.values()].some(c=>c.tech===s.tech)}}));
+ }
+ run.forEach((s,i)=>{assert(s.suits&&s.composed&&s.contrast>=4.5,JSON.stringify(s));if(i)assert.notEqual(s.id,run[i-1].id)});
+ assert(run.filter(s=>s.holds).length>=9,'sheets hold: '+JSON.stringify(run));
+ await p.evaluate(()=>{settings.axes=new Set(['font'])});await p.click('#musicSettings');
  await p.click('[data-album-bg=random]');await p.waitForFunction(()=>new URLSearchParams(location.hash.slice(1)).get('albumBgMode')==='random'&&!musicTextPending);
  await p.click('[data-album-bg=image]');await p.waitForFunction(()=>current.state.jacketBack===1&&!musicTextPending);
 
  // Nothing shared or stored knows the picture; the choice itself is kept.
- const url=await p.evaluate(()=>theaterUrl());assert.match(url,/jacketInk=1/);assert.match(url,/albumBgMode=image/);assert(!/[#&]jacket(Back)?=/.test(url));
+ const url=await p.evaluate(()=>theaterUrl());assert.match(url,/jacketInk=1/);assert.match(url,/albumBgMode=image/);assert(!/[#&]jacket(Back)?=/.test(url));assert.match(url,/jacketLayout=[a-z]+\.\d+/);
  assert(!/jacket/.test(await p.locator('#edit').getAttribute('href')));
  await p.click('#closeMusic');await p.click('#favorite');
  assert.equal(await p.locator('#favorite').getAttribute('aria-pressed'),'true');
- assert(!/jacket/.test(await p.evaluate(()=>localStorage.getItem('typography-theater-favorites-v1'))));
+ assert(!/jacket(Back)?"/.test(await p.evaluate(()=>localStorage.getItem('typography-theater-favorites-v1'))));
  for(const id of ['png','gif']){
   const [file]=await Promise.all([p.waitForEvent('download',{timeout:60000}),p.click('#'+id)]);
   assert(fs.statSync(await file.path()).size>2000);
@@ -109,7 +153,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  const viewer=await browser.newPage();let calls=0;await viewer.route('http://127.0.0.1:8765/**',r=>{calls++;return r.abort()});
  await viewer.route(prefix+'**',route=>{const file=path.join(docs,decodeURIComponent(new URL(route.request().url()).pathname.slice('/typography-lab/'.length)));return fs.existsSync(file)&&fs.statSync(file).isFile()?route.fulfill({path:file}):route.fulfill({status:404,body:''})});
  await viewer.goto(url);await viewer.waitForFunction(()=>typeof current!=='undefined'&&current!==null);
- assert.equal(await viewer.locator('#musicJacketInk').isChecked(),true);assert.equal(calls,0);assert.deepEqual(await viewer.evaluate(()=>['jacket' in current.state||'jacketBack' in current.state,current.state.background,!!current.state.bgTone]),[false,'album-field',true]);
+ assert.equal(await viewer.locator('#musicJacketInk').isChecked(),true);assert.equal(calls,0);assert.deepEqual(await viewer.evaluate(()=>['jacket' in current.state||'jacketBack' in current.state,current.state.background,!!current.state.bgTone,current.state.jacketLayout]),[false,'album-field',true,new URLSearchParams(new URL(url).hash.slice(1)).get('jacketLayout')]);
  assert.deepEqual(outside,[]);assert.deepEqual(errors,[]);
- console.log('Theater jacket: opt-in, legible picture in the type on three grounds and formats, clean background, the jacket as background, Phototone, PNG/GIF, album change and private links passed');
+ console.log('Theater jacket: opt-in, legible picture in the type on three grounds and formats, clean background, 11 placements, steady quality, Phototone, PNG/GIF, album change and private links passed');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

@@ -28,11 +28,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  const first=await p.evaluate(()=>({tone:current.state.bgTone,profile:albumToneDecode(current.state.bgTone),url:theaterUrl(),link:labUrl(current.state),images:screen.toDataURL()}));assert.equal(first.profile.version,2);assert.equal(first.profile.entries.length,12);assert(first.profile.entries.every(e=>Number.isFinite(e.x)&&Number.isFinite(e.y)&&Number.isFinite(e.spread)));assert(first.profile.entries.every(e=>e.weight>0));assert(first.url.includes('bgTone=')&&!first.url.includes(artData));
  const images=[first.images];for(const id of ['album-pigment','album-atmosphere','album-planes','album-strata','album-veil','album-contours','album-current','album-horizon','album-mosaic','album-radial','album-spectrum']){await p.click('[data-album-bg='+id+']');await p.waitForFunction(id=>current.state.background===id,id);images.push(await p.evaluate(()=>screen.toDataURL()));assert.equal(await p.evaluate(()=>current.state.bgTone),first.tone)}assert.equal(new Set(images).size,12);
  await p.click('[data-album-bg=random]');await p.waitForFunction(()=>new URLSearchParams(location.hash.slice(1)).get('albumBgMode')==='random'&&albumBackgroundIds.has(current.state.background));
- await p.waitForFunction(()=>!musicTextPending);const randomFirst=await p.evaluate(()=>current.state.background);
- await p.click('#closeMusic');await p.click('#next');await p.waitForFunction(old=>current.state.background!==old&&albumBackgroundIds.has(current.state.background),randomFirst);
- const randomNext=await p.evaluate(()=>({id:current.state.background,url:theaterUrl(),tone:current.state.bgTone}));
+ await p.waitForFunction(()=>!musicTextPending);const randomFirst=await p.evaluate(()=>current.state.jacketLayout||current.state.background);
+ await p.click('#closeMusic');await p.click('#next');await p.waitForFunction(old=>(current.state.jacketLayout||current.state.background)!==old&&albumBackgroundIds.has(current.state.background),randomFirst);
+ const randomNext=await p.evaluate(()=>({id:current.state.jacketLayout||current.state.background,url:theaterUrl(),tone:current.state.bgTone}));
  assert.equal(new URLSearchParams(new URL(randomNext.url).hash.slice(1)).get('albumBgMode'),'random');assert.equal(randomNext.tone,first.tone);
- await p.waitForTimeout(1200);assert.equal(await p.evaluate(()=>current.state.background),randomNext.id);
+ await p.waitForTimeout(1200);assert.equal(await p.evaluate(()=>current.state.jacketLayout||current.state.background),randomNext.id);
  await p.click('#musicSettings');await p.click('[data-album-bg=album-veil]');await p.waitForFunction(()=>current.state.background==='album-veil');
  await p.click('#closeMusic');await p.click('#next');await p.waitForFunction(()=>!advanceBusy&&history.length>1);assert.equal(await p.evaluate(()=>current.state.bgTone),first.tone);
  artData=arts[1];song={...song,id:'2',title:'Second',album:'Second Album'};
