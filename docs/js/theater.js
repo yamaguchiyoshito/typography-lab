@@ -15,7 +15,12 @@ const readNumberChoice=(key,list,fallback)=>initial.has(key)&&list.includes(Numb
 settings.duration=readNumberChoice('duration',durations,settings.duration);
 settings.transition=readChoice('transition',['cut','fade','black','white','blur','morph','random'],settings.transition);
 settings.transitionTime=readNumberChoice('transitionTime',transitions,settings.transitionTime);
-if(settings.transition==='cut'||settings.transitionTime>=settings.duration)settings.transitionTime=0;
+// The requested transition length survives a shorter dwell time; only the
+// effective length is limited, so passing through 0.2s never loses it.
+let wantedTransition=settings.transitionTime;
+const fitTransition=v=>transitions.filter(n=>n<=v&&n<settings.duration).at(-1)??0;
+settings.transitionTime=settings.transition==='cut'?0:fitTransition(wantedTransition);
+if(!settings.transitionTime)settings.transition='cut'; // A zero-length transition is a cut.
 settings.mode=readChoice('mode',['random','variation','single','theme','media','curated'],settings.mode);
 settings.timing=readChoice('timing',['fixed','random'],settings.timing);
 if(initial.has('motion'))settings.motion=initial.get('motion')!=='0';
@@ -131,14 +136,41 @@ async function advance(dir=1,manual=false){if(!ready||advanceBusy||exporting||mu
  const frames=await morphBetween(current.state,e.state);if(g!==epoch){e.bitmap.close();frames.forEach(b=>b.close());return}history.push(e);cursor=history.length-1;display(e,true,frames);trim();
  }catch(e){if(attempt===epoch){discardPrefetch();resetClock();if(e.message!=='rapid luminance change')notify('描画を再試行します');prefetch()}}finally{advanceBusy=false}}
 function changeSettings(refresh=false){syncTheaterUrl();discardPrefetch();if(current){anchor={...((musicTimeDriven||musicArtworkActive||audioBgModeActive||lyricsActive)?(current.rawState??current.state):current.state)};sequence=0;if(refresh){history.splice(cursor+1).forEach(e=>e.bitmap?.close());const raw={...(current.rawState??current.state),text:$('word').value,subtitle:$('subtitle').value};const s=lyricsActive?musicTransform(raw):{...current.state,text:raw.text,subtitle:raw.subtitle};const g=epoch;requestRender(s,0,true).then(bitmap=>{if(g!==epoch){bitmap.close();return}const entry={state:s,rawState:raw,bitmap};history.push(entry);cursor=history.length-1;display(entry,false);trim()}).catch(()=>notify('文字の更新に失敗しました'))}else{resetClock();prefetch()}}}
+// Axes the next work will really read, mirroring generateRaw/directionGenerate.
+function effectiveAxes(){
+ const soft=['params','palette','background'];let used=Object.keys(axes);
+ if(settings.mode==='media')used=['format'];
+ else if(settings.mode==='variation'&&soft.some(k=>settings.axes.has(k)))used=soft;
+ return new Set(artMode==='random'?used.filter(k=>!ArtDirection.allAxes.includes(k)):used);
+}
+function axisMessage(used){
+ if(artMode==='random')return 'Art Directionがランダムのため、薄い項目の指定は使いません';
+ if(settings.mode==='media')return settings.axes.has('format')?'媒体巡回で変わるのはフォーマットだけです':'フォーマットがオフのため、作品は変わりません';
+ if(used.size<Object.keys(axes).length)return '連続変奏で変わるのは配色・背景・パラメータだけです';
+ return 'オンの要素だけが次の作品で変わります';
+}
+const sliderPosition=(i,last)=>'calc(var(--thumb)/2 + (100% - var(--thumb))*'+(last?i/last:0)+')';
+const seconds=n=>n+'秒';
 function refreshUI(){
- document.querySelectorAll('[data-duration]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.duration===settings.duration)));
- document.querySelectorAll('[data-transition-time]').forEach(b=>{const v=+b.dataset.transitionTime;b.disabled=v>=settings.duration;b.setAttribute('aria-pressed',String(v===settings.transitionTime))});
- document.querySelectorAll('[data-mode-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.modeChoice===settings.mode)));
- document.querySelectorAll('[data-timing-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.timingChoice===settings.timing)));
- document.querySelectorAll('[data-transition-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.transitionChoice===settings.transition)));
- $('transitionDuration').hidden=settings.transition==='cut';$('axisCount').textContent=settings.axes.size+' / '+Object.keys(axes).length;
- $('mode').value=settings.mode;$('timing').value=settings.timing;$('motion').checked=settings.motion;document.querySelectorAll('[data-axis]').forEach(e=>e.checked=settings.axes.has(e.dataset.axis));$('transition').value=settings.transition;$('speedNote').textContent=settings.duration<=.75?'高速送り中は作品内の動き・暗転・白転を抑制。作品送りの停止中はモーションを継続します。':'描画に時間がかかる技法では、次の作品が準備できるまで表示を維持します。';
+ const pressed=(key,value)=>document.querySelectorAll('[data-'+key+']').forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute('data-'+key)===value)));
+ pressed('mode-choice',settings.mode);pressed('timing-choice',settings.timing);pressed('transition-choice',settings.transition);
+ const rapid=settings.duration<=.75,cut=settings.transition==='cut';
+ const index=durations.indexOf(settings.duration),range=settings.timing==='random'?+Math.max(.2,settings.duration*.5).toFixed(2)+'〜'+seconds(+(settings.duration*1.5).toFixed(2)):seconds(settings.duration);
+ $('duration').value=index;$('duration').style.setProperty('--pos',sliderPosition(index,durations.length-1));$('duration').setAttribute('aria-valuetext',range);$('durationValue').textContent=range;
+ document.querySelectorAll('.duration-zones span').forEach(e=>e.dataset.active=String(index>=+e.dataset.from&&index<=+e.dataset.to));
+ // Without a transition the slider keeps showing the length it will return to.
+ const shown=cut?fitTransition(wantedTransition||.3):settings.transitionTime,at=transitionStops.indexOf(shown),limit=transitionStops.filter(n=>n<settings.duration).length-1,slider=$('transitionTime');
+ slider.disabled=cut;slider.value=at;slider.style.setProperty('--pos',sliderPosition(at,transitionStops.length-1));slider.style.setProperty('--limit',limit===transitionStops.length-1?'100%':sliderPosition(limit,transitionStops.length-1));
+ slider.setAttribute('aria-valuetext',cut?'なし':seconds(shown));$('transitionValue').textContent=cut?'なし':seconds(shown);$('transitionDuration').dataset.inactive=String(cut);
+ slider.nextElementSibling.querySelectorAll('i').forEach((e,i)=>e.classList.toggle('out',i>limit));
+ for(const kind of ['black','white'])document.querySelector('[data-transition-choice='+kind+']').dataset.inactive=String(rapid);
+ $('transitionNote').textContent=rapid&&['black','white'].includes(settings.transition)?'高速送り中はフェードで再生':'';
+ $('modeNote').textContent=modesUi.find(r=>r[0]===settings.mode)[2];
+ const used=effectiveAxes();$('axisCount').textContent=settings.axes.size+' / '+Object.keys(axes).length;$('axisNote').textContent=axisMessage(used);
+ document.querySelectorAll('[data-axis]').forEach(e=>{e.checked=settings.axes.has(e.dataset.axis);e.closest('.check').dataset.inactive=String(!used.has(e.dataset.axis))});
+ for(const [id,keys] of axisPresets)$(id).setAttribute('aria-pressed',String(keys.length===settings.axes.size&&keys.every(k=>settings.axes.has(k))));
+ $('mode').value=settings.mode;$('timing').value=settings.timing;$('transition').value=settings.transition;$('motion').checked=settings.motion;
+ $('speedNote').textContent=rapid?'高速送り中は停止':'送りの停止中も継続';
 }
 function setPlaying(v){lyricsPlayback(v);playing=v;if(!v)discardPrefetch();if(!v&&transition){disposeTransition();paint(performance.now())}icon('play',v?'pause':'play');$('play').setAttribute('aria-label',v?'作品送りを一時停止':'作品送りを開始');$('play').title=(v?'作品送りを一時停止':'作品送りを開始')+' (Space)';if(v){resetClock();prefetch()}else syncTheaterUrl();reveal()}
 // The sequence clock and the artwork motion clock are independent. Pausing
@@ -169,25 +201,33 @@ const modesUi=[
  ['media','媒体巡回','フォーマットを順に切り替える'],['curated','キュレーション','読みやすい候補を優先する']
 ];
 const choose=(key,value)=>{$(key).value=value;$(key).dispatchEvent(new Event('change'))};
-for(const [key,name,description] of modesUi){const b=document.createElement('button'),title=document.createElement('strong'),caption=document.createElement('small');b.type='button';b.className='mode-card';b.dataset.modeChoice=key;title.textContent=name;caption.textContent=description;b.append(title,caption);b.onclick=()=>choose('mode',key);$('modeChoices').append(b)}
+for(const [key,name,description] of modesUi){const b=document.createElement('button'),title=document.createElement('strong');b.type='button';b.className='mode-card';b.dataset.modeChoice=key;title.textContent=name;b.title=description;b.append(title);b.onclick=()=>choose('mode',key);$('modeChoices').append(b)}
 for(const [key,name] of [['fixed','一定'],['random','ゆらぎ']]){const b=document.createElement('button');b.type='button';b.dataset.timingChoice=key;b.textContent=name;b.title=key==='random'?'選択時間の0.5〜1.5倍':'選択した秒数で固定';b.onclick=()=>choose('timing',key);$('timingChoices').append(b)}
 for(const [key,name] of [['cut','カット'],['fade','フェード'],['black','暗転'],['white','白転'],['blur','ぼかし'],['morph','補間'],['random','ランダム']]){
  const b=document.createElement('button'),preview=document.createElement('span'),label=document.createElement('span');b.type='button';b.className='transition-card';b.dataset.transitionChoice=key;preview.className='transition-preview';preview.dataset.kind=key;preview.setAttribute('aria-hidden','true');label.textContent=name;b.append(preview,label);b.onclick=()=>choose('transition',key);$('transitionChoices').append(b);
 }
-for(const [label,values] of [['瞬間',durations.filter(n=>n<1)],['短め',durations.filter(n=>n>=1&&n<=5)],['余韻',durations.filter(n=>n>5)]]){
- const row=document.createElement('div'),name=document.createElement('span'),group=document.createElement('div');row.className='duration-group';name.textContent=label;group.className='choices';group.style.setProperty('--n',values.length);
- for(const n of values){const b=document.createElement('button');b.type='button';b.dataset.duration=n;b.textContent=n+'s';b.onclick=()=>{settings.duration=n;if(settings.transitionTime>=n)settings.transitionTime=0;refreshUI();changeSettings()};group.append(b)}
- row.append(name,group);$('durations').append(row);
+const transitionStops=transitions.filter(n=>n>0);
+function buildSlider(id,stops,apply){
+ const input=$(id);input.max=stops.length-1;input.nextElementSibling.replaceChildren(...stops.map(()=>document.createElement('i')));
+ // Each stop applies immediately, exactly as the former buttons did.
+ input.oninput=()=>{const changed=apply(stops[+input.value]);refreshUI();if(changed)changeSettings()};
 }
-for(const n of transitions){const b=document.createElement('button');b.type='button';b.dataset.transitionTime=n;b.textContent=n?n+'s':'なし';b.onclick=()=>{settings.transitionTime=n;if(n&&settings.transition==='cut')settings.transition='fade';refreshUI();changeSettings()};$('transitions').append(b)}
+buildSlider('duration',durations,n=>{if(n===settings.duration)return false;settings.duration=n;if(settings.transition!=='cut')settings.transitionTime=fitTransition(wantedTransition);return true});
+buildSlider('transitionTime',transitionStops,n=>{const next=fitTransition(n);if(next===settings.transitionTime)return false;settings.transitionTime=wantedTransition=next;return true});
+{let from=0;const zones=document.querySelector('.duration-zones'),counts=[];
+ for(const [label,test] of [['瞬間',n=>n<1],['短め',n=>n>=1&&n<=5],['余韻',n=>n>5]]){const values=durations.filter(test),e=document.createElement('span');e.textContent=label+' '+values[0]+'〜'+values.at(-1)+'秒';e.dataset.from=from;from+=values.length;e.dataset.to=from-1;counts.push(values.length);zones.append(e)}
+ // Interior zones own half a step beyond each end stop, so borders fall between ticks.
+ zones.style.gridTemplateColumns=counts.map((n,i)=>'minmax(0,'+(n-(i===0||i===counts.length-1?.5:0))+'fr)').join(' ');
+}
 for(const [name,keys] of [['文字',['tech','font','typography','layout']],['色・背景',['palette','background']],['媒体',['format','params']],['人物',['silhouette','silLayout','silInteraction']]]){
  const group=document.createElement('div'),title=document.createElement('span'),chips=document.createElement('div');group.className='axis-group';title.textContent=name;chips.className='axis-chips';
  for(const key of keys){const label=document.createElement('label'),input=document.createElement('input');label.className='check';input.type='checkbox';input.checked=settings.axes.has(key);input.dataset.axis=key;input.onchange=()=>{input.checked?settings.axes.add(key):settings.axes.delete(key);if(!settings.axes.size){settings.axes.add(key);input.checked=true}refreshUI();changeSettings()};label.append(input,document.createTextNode(axes[key]));chips.append(label)}
  group.append(title,chips);$('axes').append(group)
 }
 function selectAxes(keys){settings.axes=new Set(keys);refreshUI();changeSettings()}
-$('defaultAxes').onclick=()=>selectAxes(defaultAxes);$('textAxis').onclick=()=>selectAxes(['tech']);$('allAxes').onclick=()=>selectAxes(Object.keys(axes));
-for(const key of ['mode','timing','transition'])$(key).onchange=()=>{settings[key]=$(key).value;if(key==='transition'&&settings.transition==='cut')settings.transitionTime=0;if(key==='transition'&&settings.transition!=='cut'&&settings.transitionTime===0)settings.transitionTime=settings.duration>.5?.3:.1;refreshUI();changeSettings()};
+const axisPresets=[['defaultAxes',defaultAxes],['textAxis',['tech']],['allAxes',Object.keys(axes)]];
+for(const [id,keys] of axisPresets)$(id).onclick=()=>selectAxes(keys);
+for(const key of ['mode','timing','transition'])$(key).onchange=()=>{settings[key]=$(key).value;if(key==='transition'){if(settings.transition==='cut')settings.transitionTime=0;else{wantedTransition||=settings.duration>.5?.3:.1;settings.transitionTime=fitTransition(wantedTransition)}}refreshUI();changeSettings()};
 $('motion').onchange=()=>{settings.motion=$('motion').checked;changeSettings()};let textTimer;for(const id of ['word','subtitle'])$(id).oninput=()=>{syncTheaterUrl();clearTimeout(textTimer);textTimer=setTimeout(()=>changeSettings(true),180)};
 $('prev').onclick=()=>{advance(-1,true);reveal()};$('next').onclick=()=>{advance(1,true);reveal()};$('play').onclick=()=>setPlaying(!playing);
 function saveFavorites(){try{localStorage.setItem('typography-theater-favorites-v1',JSON.stringify(favorites))}catch{notify('お気に入りはこのタブ内に保持されます')}}
@@ -214,7 +254,7 @@ $('gif').onclick=async()=>{if(!current||exporting)return;const state={...current
 $('full').onclick=async()=>{try{if(document.fullscreenElement===stage)await document.exitFullscreen();else if(fullFallback)fullFallback=false;else if(stage.requestFullscreen)await stage.requestFullscreen();else fullFallback=true}catch{fullFallback=!fullFallback}icon('full',document.fullscreenElement===stage||fullFallback?'exit':'full');reveal()};
 document.addEventListener('fullscreenchange',()=>{icon('full',document.fullscreenElement===stage?'exit':'full');fitRenderer();reveal()});
 for(const event of ['pointermove','pointerdown','touchstart','focusin'])stage.addEventListener(event,reveal,{passive:true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePanels();return}if(e.target.matches('input,select,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key===' '){if(e.target.matches('button'))return;e.preventDefault();setPlaying(!playing)}else if(e.key==='ArrowLeft'){e.preventDefault();advance(-1,true)}else if(e.key==='ArrowRight'){e.preventDefault();advance(1,true)}else if(e.key.toLowerCase()==='h')$('favorite').click();else if(e.key.toLowerCase()==='f')$('full').click();else if(e.key.toLowerCase()==='s')$('settings').click();else if(e.key.toLowerCase()==='m')$('musicSettings').click()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePanels();return}const slider=e.target.matches('.step-slider');if((slider?/^(Arrow|Page|Home|End)/.test(e.key):e.target.matches('input,select,textarea'))||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key===' '){if(e.target.matches('button'))return;e.preventDefault();setPlaying(!playing)}else if(e.key==='ArrowLeft'){e.preventDefault();advance(-1,true)}else if(e.key==='ArrowRight'){e.preventDefault();advance(1,true)}else if(e.key.toLowerCase()==='h')$('favorite').click();else if(e.key.toLowerCase()==='f')$('full').click();else if(e.key.toLowerCase()==='s')$('settings').click();else if(e.key.toLowerCase()==='m')$('musicSettings').click()});
 async function applyArtDirection(value){
  if(!ready||!current||exporting||artDirectionUpdating||musicTextPending||fontUpdating||audioBgUpdating||lyricsUpdating){artControl?.sync(artMode,current?.state.artDirection);return}
  const previous=current,oldMode=artMode;artMode=ArtDirection.validMode(value);artDirectionUpdating=true;discardPrefetch();const g=epoch;
@@ -226,7 +266,7 @@ async function applyArtDirection(value){
   const entry={state,rawState:raw,bitmap},oldEntries=new Set(history);if(transition?.from)oldEntries.add(transition.from);
   history=[entry];cursor=0;anchor={...raw};sequence=0;display(entry,false);oldEntries.forEach(e=>e.bitmap?.close());
  }catch{artMode=oldMode;notify('Art Directionを適用できませんでした')}
- finally{artDirectionUpdating=false;artControl?.sync(artMode,current?.state.artDirection);syncTheaterUrl();prefetch()}
+ finally{artDirectionUpdating=false;artControl?.sync(artMode,current?.state.artDirection);refreshUI();syncTheaterUrl();prefetch()}
 }
 artControl=ArtDirection.mount($('theaterArtDirection'),artMode,applyArtDirection,applyArtDirection);
 window.addEventListener('hashchange',()=>location.reload());refreshUI();$('notice').classList.add('visible');setTimeout(()=>{if(!ready)notify('描画エンジンを準備できませんでした。ページを再読み込みしてください。',10000)},15000);renderer.src='./lab.html?thumbnail=1&theater=1&v=conditions1';requestAnimationFrame(frame);
