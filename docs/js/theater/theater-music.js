@@ -289,6 +289,30 @@
     jacketThumb,
     profile ? {...colours, accent: colours.spots.split(',')[0]} : {ink: '#8fa79a', bg: colours.bg}
    );
+   const {curtain: b, initial: sign} = plan;
+   if (b) {
+    const {width: iw, height: ih} = jacketThumb ?? {};
+    c.fillStyle = colours.ink;
+    if (!jacketThumb) c.fillRect(b.x, b.y, b.w, b.h);
+    else if (b.falls) c.drawImage(jacketThumb, 0, ih * 0.5, iw, 2, b.x, b.y, b.w, b.h);
+    else c.drawImage(jacketThumb, iw * 0.5, 0, 2, ih, b.x, b.y, b.w, b.h);
+   }
+   if (sign) {
+    const g = document.createElement('canvas').getContext('2d');
+    g.canvas.width = sign.w;
+    g.canvas.height = sign.h;
+    g.font = '900 ' + sign.h * 1.1 + 'px sans-serif';
+    g.textAlign = 'center';
+    g.fillText('字', sign.w / 2, sign.h * 0.94);
+    g.globalCompositeOperation = 'source-in';
+    if (jacketThumb) g.drawImage(jacketThumb, 0, 0, sign.w, sign.h);
+    // A shade keeps the sign clear of paper in the colour of the jacket.
+    g.globalCompositeOperation = 'source-atop';
+    g.globalAlpha = 0.28;
+    g.fillStyle = colours.ink;
+    g.fillRect(0, 0, sign.w, sign.h);
+    c.drawImage(g.canvas, sign.x, sign.y);
+   }
    if (plan.slip) {
     c.fillStyle = colours.bg;
     c.fillRect(plan.slip.x, plan.slip.y, plan.slip.w, plan.slip.h);
@@ -419,7 +443,7 @@
         jacketOverLayouts.has(place.id) || jacketDropIds.has(place.paper),
         place.id === 'veil' || jacketDropIds.has(place.paper),
         // Printed on a deep ground the picture keeps its light colours.
-        jacketGlows.has(s.tech) || (place.paper === 'print' && !pale() && place.seed % 4 > 0)
+        jacketGlows.has(s.tech) || ((place.paper === 'print' || place.id === 'initial') && !pale() && place.seed % 4 > 0)
        )
      : TheaterMusicVisuals.tonePage(profile, ((Number(s.seed) || 0) * 0.618034) % 1, jacketGlows.has(s.tech));
     result.bg = palette.bg;
