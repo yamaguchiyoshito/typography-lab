@@ -83,14 +83,14 @@ npm run check   # 直し忘れを点検する
 
 1. 対応する `docs/js/techniques/NN-category.js` を編集します。
 2. `registerTechniques` の配列末尾へ ID・名前・カテゴリ・説明・パラメータ名2つ・詳細の計7要素を登録します。
-3. 同ファイルの描画関数の switch に同じIDの case を追加します。IDは0始まり、画面番号はID + 1。次のIDは1536。既存IDを変更・再利用しません。
+3. 同ファイルの描画関数の switch に同じIDの case を追加します。IDは0始まり、画面番号はID + 1。次のIDは1537。既存IDを変更・再利用しません。
 4. 新カテゴリの場合は `docs/js/techniques/` にファイルを作成します。読み込みは自動で入ります。
 5. `npm run sync`、`npm run check` とブラウザ試験を実行します。
 
 ```js
-[1536,"文字の新表現","形態","説明","強度","密度","描画の仕組み"]
+[1537,"文字の新表現","形態","説明","強度","密度","描画の仕組み"]
 // 同じファイルの switch 内
-case 1536: {
+case 1537: {
   for (const p of pts) {
     ctx.globalAlpha = .2 + b * .8;
     dot(p.x + Math.sin(t + p.y * .03) * a * 20, p.y, step * .6);

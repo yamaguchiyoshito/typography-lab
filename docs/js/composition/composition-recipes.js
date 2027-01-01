@@ -45,7 +45,7 @@ function randomizeComposition(input,config,seed,index=0){
  if(!pool.length)throw Error('演算カテゴリが見つかりません');
  if(kind==='all'){
   if(config.base==='curated')r.stages[0].tech=pick(compositionCuratedBases.filter(i=>i<modes.length));
-  else if(config.base==='all')r.stages[0].tech=int(0,modes.length-1);
+  else if(config.base==='all')do r.stages[0].tech=int(0,modes.length-1);while(retiredTechniques.has(r.stages[0].tech));
   r.seed=int(0,999999);
   if(config.colors==='random'&&Array.isArray(config.palettes)&&config.palettes.length){const p=pick(config.palettes);r.ink=p[1];r.bg=p[2]}
  }

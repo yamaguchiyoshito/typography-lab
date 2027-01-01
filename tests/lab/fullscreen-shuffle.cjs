@@ -3,7 +3,7 @@ const {chromium}=require('playwright');const assert=require('node:assert/strict'
 try{
  const p=await browser.newPage({viewport:{width:900,height:650}}),errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.goto('file://'+path.resolve(__dirname,'../../docs/lab.html')+'?tech=1261#play=0&text=認識のかたち');
- await p.waitForFunction(()=>document.querySelector('#count').textContent==='1261 / 1536');const current=()=>p.evaluate(()=>mode);
+ await p.waitForFunction(()=>document.querySelector('#count').textContent==='1261 / 1537');const current=()=>p.evaluate(()=>mode);
  await p.click('#fullscreenToggle');await p.waitForFunction(()=>isStageFull());
  await p.keyboard.press('ArrowRight');assert.equal(await current(),1261);
  await p.click('#fsShuffle');assert.equal(await p.locator('#fsShuffle').getAttribute('aria-pressed'),'true');

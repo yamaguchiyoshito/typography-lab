@@ -42,4 +42,73 @@ registerTechniques(specs.map((s,i)=>[1116+i,'文字の'+s[0],'知覚・認識の
  }
  ctx.restore()
 });
+// 1537 redraws 1119, whose lines joined only neighbouring points and left the page
+// almost empty. Slanted gaps cut the word, and where an outline crosses a gap a few
+// straight lines guess the way it took.
+// The outlines of the word as closed loops, half way between inside and outside.
+function outlines(){
+ if(analysisCache.outlines)return analysisCache.outlines;
+ const w=mask.width,h=mask.height,alpha=mc.getImageData(0,0,w,h).data,at=(x,y)=>alpha[(y*w+x)*4+3]-127.5,next=new Map();
+ const key=(x,y,down)=>(y*w+x)*2+down,place=k=>{const down=k%2,n=(k-down)/2,x=n%w,y=(n-x)/w,p=at(x,y),q=down?at(x,y+1):at(x+1,y),u=p/(p-q);return {x:x+.5+(down?0:u),y:y+.5+(down?u:0)}};
+ for(let y=0;y<h-1;y++)for(let x=0;x<w-1;x++){
+  const c=(at(x,y)>0?1:0)|(at(x+1,y)>0?2:0)|(at(x+1,y+1)>0?4:0)|(at(x,y+1)>0?8:0);
+  if(c===0||c===15)continue;
+  const N=key(x,y,0),S=key(x,y+1,0),L=key(x,y,1),R=key(x+1,y,1);
+  // Ink always lies on the right.
+  const join={1:[L,N],2:[N,R],3:[L,R],4:[R,S],5:[L,N,R,S],6:[N,S],7:[L,S],8:[S,L],9:[S,N],10:[N,R,S,L],11:[S,R],12:[R,L],13:[R,N],14:[N,L]}[c];
+  for(let i=0;i<join.length;i+=2)next.set(join[i],join[i+1]);
+ }
+ const loops=[];
+ for(const start of [...next.keys()]){
+  if(!next.has(start))continue;
+  const loop=[];
+  for(let k=start;next.has(k);){loop.push(place(k));const n=next.get(k);next.delete(k);k=n}
+  if(loop.length>5)loops.push(loop);
+ }
+ return analysisCache.outlines=loops;
+}
+// Keeps only the points which stray from the straight way by more than a tolerance.
+function straighten(path,tolerance){
+ const p=path[0],q=path[path.length-1],length=Math.hypot(q.x-p.x,q.y-p.y);let far=0,index=0;
+ for(let i=1;i<path.length-1;i++){const o=path[i],d=length<.01?Math.hypot(o.x-p.x,o.y-p.y):Math.abs((q.x-p.x)*(p.y-o.y)-(p.x-o.x)*(q.y-p.y))/length;if(d>far){far=d;index=i}}
+ return far>tolerance?[...straighten(path.slice(0,index+1),tolerance).slice(0,-1),...straighten(path.slice(index),tolerance)]:[p,q];
+}
+registerTechniques([[1536,'欠損の推測線','知覚・認識の変容','斜めに欠けた文字の輪郭を、数本の直線で推測して補う。','欠けの幅','推測の強さ','文字の輪郭をたどり、欠けを横切る部分だけを少ない直線に置き換える。欠けは時間とともにゆっくり移る。']],function(a,b,CX,CY){
+ const angle=-.5,ux=Math.cos(angle),uy=Math.sin(angle),pitch=fs*.82,gap=pitch*(.18+.52*a),drift=Math.sin(t*.45)*pitch*.5-gap/2;
+ const across=p=>(p.y-CY)*ux-(p.x-CX)*uy-drift,lost=p=>{const v=across(p);return v-Math.floor(v/pitch)*pitch<gap};
+ const reach=Math.hypot(W,H)/2,rows=Math.ceil(reach/pitch)+1;
+ const bands=(from,height)=>{
+  ctx.beginPath();
+  for(let k=-rows;k<=rows;k++){
+   const v=k*pitch+drift+from,x=CX-uy*v,y=CY+ux*v,X=-uy*height,Y=ux*height;
+   ctx.moveTo(x-ux*reach,y-uy*reach);ctx.lineTo(x+ux*reach,y+uy*reach);ctx.lineTo(x+ux*reach+X,y+uy*reach+Y);ctx.lineTo(x-ux*reach+X,y-uy*reach+Y);ctx.closePath();
+  }
+ };
+ ctx.save();bands(gap,pitch-gap);ctx.clip();whole(CX,CY);ctx.restore();
+ const guesses=[],shapes=[];
+ for(const loop of outlines()){
+  const turn=loop.findIndex((p,i)=>!lost(p)&&lost(loop[(i+1)%loop.length]));
+  if(turn<0){
+   if(!lost(loop[0])){shapes.push(loop);continue}
+   const half=loop.length>>1,path=[...straighten(loop.slice(0,half+1),fs*.045),...straighten([...loop.slice(half),loop[0]],fs*.045).slice(1)];
+   guesses.push(path);shapes.push(path);continue;
+  }
+  const shape=[];
+  for(let i=0;i<loop.length;){
+   const p=loop[(turn+1+i)%loop.length];
+   if(!lost(p)){shape.push(p);i++;continue}
+   const path=[];
+   while(i<loop.length&&lost(loop[(turn+1+i)%loop.length]))path.push(loop[(turn+1+i++)%loop.length]);
+   if(path.length<2){shape.push(...path);continue}
+   const guess=straighten(path,fs*.045);guesses.push(guess);shape.push(...guess);
+  }
+  shapes.push(shape);
+ }
+ const trace=path=>path.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
+ ctx.save();ctx.fillStyle=ctx.strokeStyle=ink();ctx.lineJoin=ctx.lineCap='round';
+ bands(0,gap);ctx.save();ctx.clip();ctx.globalAlpha=.03+.22*b;ctx.beginPath();for(const shape of shapes){trace(shape);ctx.closePath()}ctx.fill('evenodd');ctx.restore();
+ ctx.globalAlpha=.35+.65*b;ctx.lineWidth=Math.max(.7,fs*(.005+.013*b));ctx.beginPath();guesses.forEach(trace);ctx.stroke();
+ for(const path of guesses)for(const p of path)dot(p.x,p.y,ctx.lineWidth*1.1);
+ ctx.restore();
+});
 })();
