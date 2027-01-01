@@ -22,7 +22,7 @@ function labPreviewImage(el,src){const img=new Image();img.alt='';img.src=src;el
 function labPreviewPump(){
  if(!labPreviewQueue.length||labPreviewJob)return;
  if(!labPreviewFrame){
-  const frame=document.createElement('iframe');frame.title='技法プレビュー生成';frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.style.cssText='position:fixed;left:-10000px;top:0;width:640px;height:400px;visibility:hidden;pointer-events:none';const src=new URL(location.href);src.search='?thumbnail=1&v=4702ddd6';src.hash='';frame.src=src.href;labPreviewFrame=frame;document.body.append(frame);return
+  const frame=document.createElement('iframe');frame.title='技法プレビュー生成';frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.style.cssText='position:fixed;left:-10000px;top:0;width:640px;height:400px;visibility:hidden;pointer-events:none';const src=new URL(location.href);src.search='?thumbnail=1&v=010ee2af';src.hash='';frame.src=src.href;labPreviewFrame=frame;document.body.append(frame);return
  }
  if(!labPreviewReady)return;
  let job;while(labPreviewQueue.length){job=labPreviewQueue.shift();if(job.el.isConnected)break;job=null}if(!job)return;
@@ -87,11 +87,13 @@ function labRenderChoices(){
   for(const id of ids){
    const swiss=ArtDirection.byId.get('swiss').rule.recipes.find(r=>r[0]===id);
    const layout=swiss&&layoutMode.startsWith('swiss-')?swiss[1]:layoutMode;
+   // The one which draws the whole page takes no lettering of the other three.
+   const type=swiss&&artPageTechs.has(id)&&typographyMode.startsWith('swiss-')?swiss[2]:typographyMode;
    const el=labChoice(root,modes[id-1][0],id,mode+1===id,{text:sample},()=>{
-    if(layout!==layoutMode)setArrangement(typographyMode,layout);
+    if(layout!==layoutMode||type!==typographyMode)setArrangement(type,layout);
     selectMode(id-1)
    });
-   labPreview(el,{id,typography:typographyMode,layout})
+   labPreview(el,{id,typography:type,layout})
   }
  }else if(labPanel==='structure'){
   for(const [rootId,rows,ids,current,selectId,axis] of [['labTypographyChoices',typographyPresets,labUnique([...(profile?.typography||[]),typographyMode,...recommendedTypographyIds]),typographyMode,'typographyPreset','typography'],['labLayoutChoices',layoutPresets,labUnique([...(profile?.layouts||[]),layoutMode,...recommendedLayoutIds]),layoutMode,'layoutPreset','layout']]){

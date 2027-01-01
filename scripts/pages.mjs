@@ -15,7 +15,7 @@ export const artDirection=js('art-looks art-compositions art-directions art-sele
 // How they are drawn. The painter comes last, for it calls all the others.
 const artDrawing=js(`art-construct art-optical art-glitch art-print-nature art-letterforms art-poster art-poetry
  art-manuscripts art-sleeves art-atlas art-readings art-impressions art-series art-signals
- art-field-time art-field-material art-field-print art-conditions-glyphs art-conditions-paper art-conditions-reading art-painter`);
+ art-field-time art-field-material art-field-print art-conditions-glyphs art-conditions-paper art-conditions-reading art-figures art-painter`);
 const presets=js('format-presets layout-presets background-expansion music-backgrounds background-presets silhouette-assets silhouette-presets');
 const composition=[...artDirection,...artDrawing,...js('renderer composition-engine composition-recipes composition-source')];
 const base=[...js('registry'),...techniques];

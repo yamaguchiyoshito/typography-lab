@@ -1,6 +1,6 @@
 # Typography Lab
 
-1539種類の文字表現を選択し、入力文字、配色、2つのパラメータをリアルタイムに調整する実験室。
+1550種類の文字表現を選択し、入力文字、配色、2つのパラメータをリアルタイムに調整する実験室。
 
 - トップページ: https://yamaguchiyoshito.github.io/typography-lab/
 - [Art Direction Library](https://yamaguchiyoshito.github.io/typography-lab/art-direction/) はHIP HOPのMVを中心に演出748方向・797作品・図版820枚を収録した独立の資料集です。[新着500方向（319〜818）](https://yamaguchiyoshito.github.io/typography-lab/art-direction/#319-818)と[新着500作品](https://yamaguchiyoshito.github.io/typography-lab/art-direction/#works-319-818)を16テーマから探せます。[新着の比較](https://yamaguchiyoshito.github.io/typography-lab/art-direction/#pairs-319-818)では、各方向を既存の代表作と並べます。[全600組の比較](https://yamaguchiyoshito.github.io/typography-lab/art-direction/#pairs)には従来の100組も含みます。既存の収録範囲は [71〜82](https://yamaguchiyoshito.github.io/typography-lab/art-direction/#71-82)、[83〜94](https://yamaguchiyoshito.github.io/typography-lab/art-direction/#new)、[95〜106](https://yamaguchiyoshito.github.io/typography-lab/art-direction/#95-106)、[107〜118](https://yamaguchiyoshito.github.io/typography-lab/art-direction/#107-118)、[119〜218](https://yamaguchiyoshito.github.io/typography-lab/art-direction/#119-218)、[219〜318](https://yamaguchiyoshito.github.io/typography-lab/art-direction/#219-318)です。
@@ -88,14 +88,14 @@ npm run check   # 直し忘れを点検する
 
 1. 対応する `docs/js/techniques/NN-category.js` を編集します。
 2. `registerTechniques` の配列末尾へ ID・名前・カテゴリ・説明・パラメータ名2つ・詳細の計7要素を登録します。
-3. 同ファイルの描画関数の switch に同じIDの case を追加します。IDは0始まり、画面番号はID + 1。次のIDは1544。既存IDを変更・再利用しません。
+3. 同ファイルの描画関数の switch に同じIDの case を追加します。IDは0始まり、画面番号はID + 1。次のIDは1555。既存IDを変更・再利用しません。
 4. 新カテゴリの場合は `docs/js/techniques/` にファイルを作成します。読み込みは自動で入ります。
 5. `npm run sync`、`npm run check` とブラウザ試験を実行します。
 
 ```js
-[1544,"文字の新表現","形態","説明","強度","密度","描画の仕組み"]
+[1555,"文字の新表現","形態","説明","強度","密度","描画の仕組み"]
 // 同じファイルの switch 内
-case 1544: {
+case 1555: {
   for (const p of pts) {
     ctx.globalAlpha = .2 + b * .8;
     dot(p.x + Math.sin(t + p.y * .03) * a * 20, p.y, step * .6);

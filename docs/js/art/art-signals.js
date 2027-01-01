@@ -279,22 +279,24 @@ const {paintLight,paintMail,paintNeon}=(()=>{
   const {title,sub,ink,accent,accent2,w,h,u,index}=d,scale=ratio(d.ctx),z=zoom(d);
   // Build the entire glowing sign only when its typography changes. The pale
   // core belongs to the glass; only the coloured gas lights the surroundings.
-  const angle=index===0?-.077:index===1?-.025:0;
+  // The fourth is a ring of tube. Its lines keep to the chord of the circle.
+  const angle=index===0?-.077:index===1?-.025:0,ring=index===3&&Math.min(w*.47,h*(sub?.385:.45))*Math.min(1.04,.6+.4*z+.06);
   const sheet=scale=>{
    const g=layer(w*scale,h*scale);
    g.scale(scale,scale);g.translate(w*.5,h*(sub?.455:.49));g.rotate(angle);
    g.lineJoin='round';g.lineCap='round';g.textAlign='left';g.textBaseline='alphabetic';return g;
   };
-  const lines=d.wrap(title,index===1?2:Math.min(3,Math.ceil(d.chars(title).length*u*.105/w)));
+  const lines=d.wrap(title,ring?(d.chars(title).length>16?4:d.chars(title).length>8?3:2):index===1?2:Math.min(3,Math.ceil(d.chars(title).length*u*.105/w)));
   const tracks=index===1&&lines.length===1?[title,title]:lines;
-  const height=Math.min((sub?.67:.8)*h,u*.295*z*(tracks.length+.35));
+  const height=ring?ring*[0,1.05,1.6,1.72,1.72][tracks.length]:Math.min((sub?.67:.8)*h,u*.295*z*(tracks.length+.35));
   const row=height/(tracks.length+.35),span=row*tracks.length;
   const available=Math.min(w*.87*z,w*.925-2*Math.abs(Math.sin(angle))*height);
   function script(g,core,str,y,otherSide=false){
    const chars=d.chars(str);g.font=d.weight+' 192px '+d.font;
    const widths=chars.map(ch=>kana[ch]?168:Math.max(12,g.measureText(ch).width));
    const full=widths.reduce((sum,v)=>sum+v,0);
-   const em=Math.min(available*192/full,row*.85);
+   const room=ring?2*Math.sqrt(Math.max(0,(ring*.84)**2-(Math.abs(y)+row*.36)**2)):available;
+   const em=Math.min(room*192/full,row*.85);
    const advance=em/192,base=y+.33*em;
    g.save();g.translate(-full*advance/2,base);g.scale(advance,advance);
    const neon=otherSide?accent2:accent;
@@ -326,6 +328,13 @@ const {paintLight,paintMail,paintNeon}=(()=>{
     const edge=right+.075*row;
     rail.moveTo(-edge,-.93*row);rail.lineTo(-edge,-.29*row);rail.quadraticCurveTo(-edge,0,-edge+.29*row,0);
     rail.lineTo(edge-.29*row,0);rail.quadraticCurveTo(edge,0,edge,.29*row);rail.lineTo(edge,.93*row);
+   }else if(ring){
+    // Glass is bent from one end to the other, so a ring never closes.
+    rail.arc(0,0,ring,-1.47,Math.PI*2-1.67);
+    const inner=new Path2D();inner.arc(0,0,ring*.9,-1.44,Math.PI*2-1.7);
+    segment(g,accent,.011*ring,inner);if(core)segment(g,ink,.004*ring,inner);
+    segment(g,accent2,.034*ring,rail);if(core)segment(g,ink,.011*ring,rail);
+    return ring;
    }else{
     rail.moveTo(left,bottom);rail.lineTo(right,bottom);
     if(core)d.fit(title,left,bottom+.096*row,right-left,.18*row,{ctx:g,color:ink,weight:'500',tracking:.13});
@@ -344,6 +353,12 @@ const {paintLight,paintMail,paintNeon}=(()=>{
  }
  // The gas lights up at once and fades slowly. phase counts the passages.
  const afterglow=phase=>{const f=mod(phase,1);return f<.08?f/.08:Math.exp(-3.1*(f-.08))};
+ // A wall for the ring to hang on, close to the ground of the page.
+ function bricks({ctx:c,w,h,u,ink,bg},dark){
+  const bw=u*.14,bh=bw*.47,joint=u*.005;c.save();c.fillStyle=ink;
+  for(let j=0;j*bh<h;j++)for(let i=-1;i*bw<w;i++){c.globalAlpha=(dark?.03:.035)+.022*((i*7+j*3)%5===0)+.01*((i*5+j*11)%3);c.fillRect(i*bw+(j%2)*bw/2+joint/2,j*bh+joint/2,bw-joint,bh-joint)}
+  c.restore();
+ }
  function paintNeon(d){
   const {ctx:c,sub,w,h,u,ink,a,b,t}=d,dark=darkGround(d);
   const {tube,near,wall,half,work}=cached(d,'neon',()=>neonPlate(d));
@@ -359,6 +374,8 @@ const {paintLight,paintMail,paintNeon}=(()=>{
   const light=(glass,close,far)=>g=>{
    for(const [plate,alpha] of [[wall,far],[near,close],[tube,glass]]){g.globalAlpha=alpha;g.drawImage(plate,0,0,w,h)}
   };
+  // In a field beside a jacket a wall would end where the field does.
+  if(d.index===3&&!wholeWords)bricks(d,dark);
   // Keep a faint outline of the unlit side so a partial sign still reads.
   c.save();c.globalAlpha*=.29;c.drawImage(tube,0,0,w,h);c.restore();
   // Exposure first lifts the glass, then the light around it, then the wall.
