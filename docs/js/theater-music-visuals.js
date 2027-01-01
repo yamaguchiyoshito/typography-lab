@@ -129,7 +129,9 @@ const TheaterMusicVisuals=(()=>{
    const sided=over?grounds.filter(([c])=>toLab(c)[0]<.6===dim):grounds;
    // The square has to show its edge: no paper of the picture's own tone.
    const framed=veil?sided:sided.filter(([c])=>away(c)>=(pale?.09:.14));
-   const weighed=(framed.length?framed:sided).map(([c,w])=>[c,w*(.06+(veil?Math.max(0,1-away(c)/.4):Math.min(1,away(c)/(pale?.15:.34))**1.5))]);
+   // A print needs room between paper and type: pale or deep paper leaves it.
+   const room=c=>{const L=toLab(c)[0];return !veil?1:L<.32||L>.86?1:.1};
+   const weighed=(framed.length?framed:sided).map(([c,w])=>[c,room(c)*w*(.06+(veil?Math.max(0,1-away(c)/.4):Math.min(1,away(c)/(pale?.15:.34))**1.5))]);
    let at=r*weighed.reduce((n,[,w])=>n+w,0);const bg=(weighed.find(([,w])=>(at-=w)<0)||weighed[0])[0],light=toLab(bg)[0]>.6;
    const plain=light?toned(hue,.2,.35,.04):toned(hue,.955,.2,.022),used=[];
    const next=least=>{

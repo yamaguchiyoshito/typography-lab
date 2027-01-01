@@ -22,7 +22,7 @@ const jacketLayoutRows=[
  ['stair','階段','ジャケットが対角に下り、空いた角に文字が入る。'],
  ['corners','四隅','四隅の小さなジャケットが、大きな文字を囲む。'],
  ['rules','罫','ジャケットの辺を延ばした線が、紙面を割る。'],
- ['veil','透かし','ジャケットを紙に淡く透かし、その上に文字を組む。']
+ ['veil','透かし','ジャケット全体を紙に刷り込み、その上に文字を組む。']
 ];
 const jacketLayoutIds=jacketLayoutRows.map(r=>r[0]);
 // Two set type on the picture or its veil. Only solid lettering carries that, so hairlines,
@@ -99,21 +99,29 @@ const jacketGroundRows=[
  ['cast','長い影','絵が紙に落とす、長く柔らかい影。'],
  ['shelf','卓上','絵が立つ面と、足元の影。']
 ];
-// Where the plan already has planes, lines or many pictures, a second figure
-// would only compete with them.
+// The jacket as a print in the paper: see jacket-veils.js, where they are drawn.
+const jacketVeilRows=[
+ ['mono','単色刷り','ジャケットの色ひとつで、絵の濃淡を刷る。'],
+ ['dots','網点','大きな点の大小で絵を描く。'],
+ ['lines','彫刻線','紙幣のように、線の太さで絵を描く。'],
+ ['twice','二版ずらし','二色の版を、わずかにずらして重ねる。'],
+ ['relief','すき入れ','色を使わず、紙の厚みだけで絵を見せる。'],
+ ['sheet','並べ刷り','絵全体を二列か三列に並べて刷る。']
+];
+const jacketVeilIds=new Set(jacketVeilRows.map(r=>'veil-'+r[0]));
+// Letters which fade, by themselves or in the echo of a setting, mix with a print,
+// and so does one which takes the hue of the print itself.
+const jacketVeilFades=new Set([1186,1357,1466,'editorial-echo']);
+// What comes up by itself beside a jacket is light, paper and shadow. Planes,
+// stripes, lines and dots have nothing to do with the picture and cross the type;
+// they stay for the links which carry them. Behind a large jacket only the veil
+// without ink is quiet enough: in the others the same picture would stand twice.
 const jacketGroundsOf=id=>{
- const quiet=['grain','fold','window','glow','dusk'];
- const own={split:quiet,mat:quiet,chips:quiet.slice(0,3),sleeve:[...quiet,'plane','band','staff','dots'],rules:[...quiet,'dots'],
-  row:[...quiet,'plane','band','stripe','sun','slant','dots','staff'],column:[...quiet,'plane','band','stripe','sun','slant','dots','staff'],
-  steps:[...quiet,'shelf','sun','stripe','slant','dots','marks'],stair:[...quiet,'sun','stripe','dots'],corners:[...quiet,'sun','stripe','marks','slant'],
-  half:[...quiet,'sun','steps','stripe','dots','tiles','slant','staff','plane'],
-  cross:[...quiet,'plane','band','sun','slant','stripe','echo','orbit','marks','dots'],
-  stamp:[...quiet,'sun','slant','stripe','steps','orbit','marks','dots','tiles','staff','plane','band'],
-  slip:[...quiet,'plane','band','sun','slant','stripe','echo','orbit','marks','tiles','dots','staff']}[id];
- return (own||jacketGroundRows.map(r=>r[0])).map(v=>'ground-'+v);
+ const quiet=['grain','fold','window','glow','dusk'],more={chips:['grain','fold','window'],plate:[...quiet,'cast','shelf'],center:[...quiet,'cast','shelf'],stamp:[...quiet,'cast'],steps:[...quiet,'shelf']}[id]||quiet;
+ return [...more.map(v=>'ground-'+v),...(['plate','center','half','sleeve','stamp'].includes(id)?['veil-relief']:[])];
 };
 const jacketGroundIds=new Set(jacketGroundRows.map(r=>'ground-'+r[0]));
-const jacketSuits=(id,tech)=>!id||!jacketLeftOut.has(tech)&&(!jacketOverLayouts.has(id)||jacketOverTechs.has(tech));
+const jacketSuits=(id,tech)=>!id||!jacketLeftOut.has(tech)&&(!jacketOverLayouts.has(id)||jacketOverTechs.has(tech))&&!(id==='veil'&&jacketVeilFades.has(tech));
 // Jackets are often small files. These plans live from a large picture and come
 // up by themselves only when the file, in pixels along its longer side, has it.
 const jacketNeeds={half:850,cross:560,slip:400,plate:240,center:240,sleeve:240,steps:240,split:400,mat:240,chips:400,stair:240,rules:400};

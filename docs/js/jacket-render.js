@@ -113,10 +113,13 @@ function paintJacketPage(page,plan,image,caption,family,accent,pw,ph,chosen,tone
  page.canvas.width=pw;page.canvas.height=ph;
  // A slip is a second sheet, so the page under it takes a shade of its own.
  const ground=plan.slip?jacketHex(...bgRGB(bg()).map((v,i)=>Math.round(v+(bgRGB(ink())[i]-v)*.13))):bg();page.fillStyle=ground;page.fillRect(0,0,pw,ph);
- if(chosen.paper&&!plan.veil)paintJacketPaper(page,plan,ground,chosen,tone,accent,caption,pw,ph);
+ // Links from before show the old veil, a faint picture past the edges of the page.
+ const veil=jacketVeilIds.has(chosen.paper);
+ if(veil)paintJacketVeil(page,chosen.paper,plan=jacketVeilRoom(plan,image,pw,ph),image,{seed:chosen.seed,tone,ink:ink(),ground,w:pw,h:ph});
+ else if(chosen.paper&&!plan.veil)paintJacketPaper(page,plan,ground,chosen,tone,accent,caption,pw,ph);
  // On a dark ground the record is a shade of it, on a light one it is ink.
  const dark=jacketLight(bg())<.18;
- drawJacketPictures(page,plan,image,{ink:dark?bgTint(bgRGB(bg()),bgRGB(ink()),.17):ink(),bg:dark?ink():bg(),accent:accent[0],tones:[...accent,ink()],line:ink()});
+ drawJacketPictures(page,veil?{...plan,veil:false}:plan,image,{ink:dark?bgTint(bgRGB(bg()),bgRGB(ink()),.17):ink(),bg:dark?ink():bg(),accent:accent[0],tones:[...accent,ink()],line:ink()});
  if(plan.types){
   const unrest=jacketUnrest(page.canvas),type=jacketLight(ink());
   // Neither busy nor of the same lightness as the letters.
@@ -129,7 +132,7 @@ function paintJacketPage(page,plan,image,caption,family,accent,pw,ph,chosen,tone
   plan.type=plan.types.map(b=>[calm(b),b]).sort((a,b)=>a[0]-b[0])[0][1];
   // The caption lies on the picture too: the calmer corner, the clearer tone.
   const n=plan.caption,strip={x:n.x,y:n.y-n.size*1.3,w:n.max*.7,h:n.size*2},other={...strip,x:pw-n.x-strip.w};
-  if(calm(other)<calm(strip)-.02)plan.caption={...n,x:pw-n.x,align:'right'};
+  if(!veil&&calm(other)<calm(strip)-.02)plan.caption={...n,x:pw-n.x,align:'right'};
  }
  if(plan.slip){page.fillStyle=bg();page.fillRect(plan.slip.x,plan.slip.y,plan.slip.w,plan.slip.h)}
  if(caption){
