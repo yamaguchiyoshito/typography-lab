@@ -131,7 +131,9 @@ function extractArrangement(source,region){
  if(arrangementCanvas.width!==sw||arrangementCanvas.height!==sh){arrangementCanvas.width=sw;arrangementCanvas.height=sh}
  arrangementCtx.clearRect(0,0,sw,sh);arrangementCtx.drawImage(source,0,0,sw,sh,0,0,sw,sh);
  const image=arrangementCtx.getImageData(0,0,sw,sh),data=image.data,hex=Number.parseInt(bg().slice(1),16),R=hex>>16,G=hex>>8&255,B=hex&255;
- const n=glyphs.length,cut=x=>Math.max(0,Math.min(sw,Math.round((x-ox)*rx))),parts=glyphs.map((g,i)=>({g,left:i?cut((glyphs[i-1].x+g.x)*.5):0,right:i<n-1?cut((g.x+glyphs[i+1].x)*.5):sw,minX:sw,minY:sh,maxX:-1,maxY:-1}));
+ const n=glyphs.length,cut=x=>Math.max(0,Math.min(sw,Math.round((x-ox)*rx))),parts=glyphs.map((g,i)=>({g,left:i?cut(g.x-g.w/2):0,right:i<n-1?cut(glyphs[i+1].x-glyphs[i+1].w/2):sw,minX:sw,minY:sh,maxX:-1,maxY:-1}));
+ // Glyphs touch edge to edge. Halfway between two centres would lie inside a wide
+ // letter next to a narrow space, and cut its side off.
  // Scan contiguous rows within each source column, preserving antialiasing.
  for(const part of parts)for(let y=0;y<sh;y++)for(let x=part.left,j=(y*sw+x)*4;x<part.right;x++,j+=4){
   if(data[j]===R&&data[j+1]===G&&data[j+2]===B){data[j+3]=0;continue}
