@@ -76,7 +76,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
     if(plan.slip&&!(t.x>=plan.slip.x-.5&&t.y>=plan.slip.y-.5&&t.x+t.w<=plan.slip.x+plan.slip.w+.5&&t.y+t.h<=plan.slip.y+plan.slip.h+.5))bad('type off the slip');
    }
    const c=plan.caption,left=c.align==='right'?c.x-c.max:c.x,line={x:left,y:c.y-c.size,w:c.max,h:c.size*1.2};
-   if(!inside(line,w,h))bad('caption outside');if(!plan.over&&!plan.slip&&plan.pictures.some(p=>!apart(p,line)))bad('caption on picture');
+   if(c.max<Math.min(c.size*6,w*.3))bad('caption cut');if(!inside(line,w,h))bad('caption outside');if(!plan.over&&!plan.slip&&plan.pictures.some(p=>!apart(p,line)))bad('caption on picture');
    if(!plan.over&&types.some(t=>!apart(t,line)))bad('caption on type');
   }
   return out;

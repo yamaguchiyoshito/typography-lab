@@ -87,7 +87,7 @@ function jacketPlan(id,seed,w,h){
   break;
  case 'detail':
   if(!tall){
-   const pw=w*(wide?pick(2,.54,.6):.5),s=h*(wide?.24:.2),x=pw+m*.8;
+   const pw=w*(wide?pick(2,.54,.6):.5),s=wide?h*.24:u*.155,x=pw+m*.8;
    plan={pictures:[side(pic(0,0,pw,h,{zoom:pick(3,2.4,3.2),focus:true})),side(pic(x,h-m-s,s,s))],
     type:side(box(pw,m*.3,w-pw,h-s-m*2)),caption:sideNote(note(x+s+m*.35,h-m,{max:w-x-s-m*1.1}))};
   }else{
@@ -96,9 +96,9 @@ function jacketPlan(id,seed,w,h){
   }
   break;
  case 'strips':{
-  const n=pick(2,4,5,6),aw=tall?w-m*2:w*.5,ah=tall?h*.5:h*.72,gap=aw*pick(3,.018,.03,.045),sw=(aw-gap*(n-1))/n,step=pick(4,-1,1)*ah*.045;
+  const n=pick(2,4,5,6),aw=tall?w-m*2:w*.5,ah=tall?h*.5:h*.66,gap=aw*pick(3,.018,.03,.045),sw=(aw-gap*(n-1))/n,step=pick(4,-1,1)*ah*.045;
   // Slits cut one picture: each strip keeps its own place in the image.
-  const x=m*(tall?1:1.2),y=tall?m*1.2:(h-ah)/2-cap,lift=i=>step*(pick(5,0,1)?(i%2?1:-1)*.8:(i-(n-1)/2)*.9);
+  const x=m*(tall?1:1.2),y=tall?m*1.2:(h-ah)/2-cap*1.6,lift=i=>step*(pick(5,0,1)?(i%2?1:-1)*.8:(i-(n-1)/2)*.9);
   const strips=Array.from({length:n},(_,i)=>{const p=pic(x+i*(sw+gap),y+lift(i),sw,ah,{part:[i/n,1/n,aw/ah]});return tall?p:side(p)});
   if(flip&&!tall)strips.reverse().forEach((p,i)=>p.part=[i/n,1/n,aw/ah]);
   const foot=Math.max(...strips.map(p=>p.y+p.h))+m*.4;
