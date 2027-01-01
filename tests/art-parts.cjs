@@ -37,10 +37,11 @@ const LAST=['#f7eed9','#17396b','#ea5537,#f2bd35'],FIRST=['#1c2021','#f3e8cb','#
  const visits=await p.evaluate(()=>{fullShuffle=true;shuffleTargets=new Set(['palette']);resetFullShuffle();const a=artSpots;stepFullTechnique(1);const b=artSpots;stepFullTechnique(-1);fullShuffle=false;return [a,b,artSpots,bg()]});
  assert.deepEqual(visits,[LAST[2],'',LAST[2],'#123456']);
 
- // A page composition under a direction keeps its own arrangement.
- await openLab(lab+bauhaus);
- const locked=await p.evaluate(()=>{setArrangement('tight','grid');fullShuffle=true;shuffleTargets=new Set(['effect']);resetFullShuffle();stepFullTechnique(1);fullShuffle=false;return [typographyMode,layoutMode,artStudyNative()]});
- assert.deepEqual(locked,['original','original',true]);
+ // A page composition under a direction keeps its own arrangement. Bauhaus has
+ // a technique which accepts the locked one, Op Art only page compositions.
+ const lock=()=>p.evaluate(()=>{setArrangement('tight','grid');fullShuffle=true;shuffleTargets=new Set(['effect']);resetFullShuffle();stepFullTechnique(1);fullShuffle=false;return [typographyMode,layoutMode,artPageTechs.has(mode+1)]});
+ await openLab(lab+bauhaus);assert.deepEqual(await lock(),['tight','grid',false]);
+ await openLab(lab+'?tech=1323#play=0&artMode=op-art&artDirection=op-art');assert.deepEqual(await lock(),['original','original',true]);
  await openLabPanel(p,'structure');
  assert(await p.locator('#labStructureNote').isVisible());
  assert(await p.locator('#labLayoutChoices [data-value=original]').isEnabled());
@@ -63,6 +64,36 @@ const LAST=['#f7eed9','#17396b','#ea5537,#f2bd35'],FIRST=['#1c2021','#f3e8cb','#
  });
  assert.deepEqual(mixed,{grid:['45/grid'],original:['1321/original','1322/original','45/original'],ranges:true});
 
+ // General techniques: an explicit choice is honoured, a draw skips titles
+ // which show nothing, and the values stay inside the range of the composition.
+ const general=await p.evaluate(()=>{
+  const reg=labArtRegistry(),base=labArtState(shuffleSnapshot()),issues=[],pairs=[],seen=(id,text,options={})=>{const out=new Map();for(let i=0;i<80;i++){const s=ArtDirection.generate({...base,text,...options.state},reg,id,options.axes?{axes:options.axes}:{});out.set(s.tech,s)}return out};
+  for(const d of ArtDirection.activeProfiles)for(const [i,c] of d.compositions.entries()){
+   if(artPageTechs.has(c.tech)||['swiss','pop-art'].includes(d.id))continue;
+   pairs.push(d.id);
+   const s=ArtDirection.generate({...base,text:'夜'},reg,d.id,{recipeIndex:i});
+   if(s.tech!==c.tech||s.a!==c.preview[0]||s.b!==c.preview[1])issues.push(c.id+' explicit choice');
+   const drawn=seen(d.id,'認識のかたち').get(c.tech);
+   if(!drawn||[drawn.a,drawn.b].some((v,k)=>v<c.params[k][0]||v>c.params[k][1]))issues.push(c.id+' draw');
+   if(seen(d.id,'夜').has(c.tech)!==!c.minGlyphs)issues.push(c.id+' single glyph');
+   if(seen(d.id,'More For Me').has(c.tech)!==(c.script!=='ja'))issues.push(c.id+' Latin title');
+   const grid=[...seen(d.id,'認識のかたち',{axes:['tech','params'],state:{layout:'grid',artDirection:d.id}}).values()];
+   if(!grid.every(s=>s.tech===c.tech&&s.layout==='grid'))issues.push(c.id+' locked layout');
+  }
+  return {issues,pairs};
+ });
+ assert.deepEqual(general.issues,[]);assert.equal(general.pairs.length,18);assert.equal(new Set(general.pairs).size,18);
+ // They draw two colours, yet carry the kept accents to the next page composition.
+ await openLab(edited);
+ const through=await p.evaluate(()=>{selectMode(44);const kept=artSpots,url=makeShareUrl();selectMode(1320);return {kept,back:artSpots,url}});
+ assert.deepEqual([through.kept,through.back],[LAST[2],LAST[2]]);
+ await openLab(through.url);assert.equal(await p.evaluate(()=>mode+1+artSpots),'45'+LAST[2]);
+ assert.equal(await p.evaluate(()=>{selectMode(1284);return artSpots}),'');
+ // Empty and single titles never stop a reading or a relation technique.
+ await openLab(lab+'?tech=1140#play=0');
+ for(const text of ['','夜'])for(const a of [0,50,80,100])for(const tech of [...Array(12).keys()].map(i=>1181+i).concat([...Array(16).keys()].map(i=>1133+i)))
+  await p.evaluate(([text,a,tech])=>{$('word').value=text;$('word').dispatchEvent(new Event('input'));values[tech-1]=[a,60];selectMode(tech-1);dirty=true;render()},[text,a,tech]);
+
  // Theater carries the same value through its links, morph and jacket colours.
  const openTheater=async url=>{await p.goto('about:blank');await p.goto(url);await p.waitForFunction(()=>typeof current!=='undefined'&&current!==null)};
  await openTheater(edited.replace('lab.html','theater.html'));
@@ -84,5 +115,5 @@ const LAST=['#f7eed9','#17396b','#ea5537,#f2bd35'],FIRST=['#1c2021','#f3e8cb','#
  },FIRST);
  assert.equal(flow.morph.length,3);assert.equal(flow.morph[1],'#df492e,#8c825c','halfway between both sets');assert.equal(new Set(flow.morph).size,3);
  assert.equal(flow.home,'#111111,#222222');assert.deepEqual(flow.plain,['original','#111111,#222222']);assert.equal(flow.jacket,LAST[2]);
- assert.deepEqual(errors,[]);console.log('Art Direction parts: kept accents in Lab, links, history and Theater; page compositions keep their arrangement; locked layout selects an accepting composition');
+ assert.deepEqual(errors,[]);console.log('Art Direction parts: kept accents in Lab, links, history and Theater; page compositions keep their arrangement; locked layout selects an accepting composition; 18 general techniques, unsuitable and empty titles');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

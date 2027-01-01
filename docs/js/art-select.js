@@ -2,9 +2,10 @@
 // Turns a direction into one artwork state. Locked axes, variation, rapid
 // playback and contrast are decided here, never in the directions themselves.
 const ArtSelection=(()=>{
+ const hasJapanese=text=>/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(text||'');
  function fontChoices(profile,text,allowed){
    if(!profile?.fonts)return [];
-   const ja=/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(text||'');
+   const ja=hasJapanese(text);
    const mixedBlackletter=profile.id==='blackletter'&&/\p{Script=Latin}/u.test(text||'');
    const names=ja&&!mixedBlackletter?profile.fonts.ja:profile.fonts.latin;
    const stackByName=new Map(),local=[];
@@ -18,6 +19,10 @@ const ArtSelection=(()=>{
    // remain opaque so choosing a local face never needs any extra permission.
    return [...matches,...local];
  }
+ const suitsTitle=({minGlyphs=1,script},text)=>{
+   const title=(text||'').replace(/\s/g,'');
+   return Array.from(title).length>=minGlyphs&&(script!=='ja'||hasJapanese(title));
+ };
  const allAxes=['tech','font','typography','layout','palette','background','params'];
  const lum=hex=>{const a=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return a[0]*.2126+a[1]*.7152+a[2]*.0722};
  const contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
@@ -33,7 +38,9 @@ const ArtSelection=(()=>{
    const arranged=['tech','layout','typography','background'];
    let composition=null;
    if(p.compositions){
-     const usable=p.compositions.filter(c=>c.tech<=reg.effects.length&&ids(reg.layouts).has(c.layout)&&ids(reg.typography).has(c.typography)&&reg.backgrounds.some(b=>b.id===c.background));
+     // An explicit choice is always honoured. Otherwise the title has to suit it.
+     const known=p.compositions.filter(c=>c.tech<=reg.effects.length&&ids(reg.layouts).has(c.layout)&&ids(reg.typography).has(c.typography)&&reg.backgrounds.some(b=>b.id===c.background));
+     const usable=known.filter(c=>suitsTitle(c,s.text));
      const match=c=>arranged.filter(k=>!axes.has(k)&&s[k]===c[k]).length;
      // Swiss styles have a one-to-one relationship between effect, layout and type.
      // For a single unlocked axis, prefer a real change before scoring locked settings.
@@ -44,7 +51,7 @@ const ArtSelection=(()=>{
      const eligible=[alternatives,accepting,usable].find(list=>list.length)||[];
      const highest=Math.max(...eligible.map(match)),matched=eligible.filter(c=>match(c)===highest);
      const different=matched.filter(changed),pool=different.length?different:matched;
-     composition=Number.isInteger(options.recipeIndex)?usable[options.recipeIndex]||pool[0]:pool[Math.floor(rand()*pool.length)]||null;
+     composition=Number.isInteger(options.recipeIndex)?known[options.recipeIndex]||pool[0]:pool[Math.floor(rand()*pool.length)]||null;
    }
 
    if(axes.has('tech')){const pool=p.effects.filter(i=>i>0&&i<=reg.effects.length);s.tech=composition?composition.tech:axes.size===1?draw(pool,s.tech):pool[Math.floor(rand()*pool.length)]??s.tech;}
@@ -96,5 +103,5 @@ const ArtSelection=(()=>{
    }
    return s;
  }
- return {allAxes,contrast,fontChoices,generate};
+ return {allAxes,contrast,fontChoices,suitsTitle,generate};
 })();
