@@ -74,7 +74,7 @@ function paintBauhaus(d){
    ctx.save();ctx.translate(axis-u*.045,cy+r);ctx.rotate(-Math.PI/2);
    caption(0,-u*.085,cy+r-margin,u*.085,{valign:'bottom'});ctx.restore();
   }else{
-   const r=Math.min(h*.335,w*(.127+.085*a)),cy=h*(.57+.11*b);
+   const r=Math.min(h*(.265+.07*a),w*(.127+.085*a)),cy=h*(.57+.11*b);
    const cx=margin+r,axis=cx+r;
    circle(cx,cy,r,accent);
    rect(cx-r*.23,margin,r*.23,cy-margin,accent2);
