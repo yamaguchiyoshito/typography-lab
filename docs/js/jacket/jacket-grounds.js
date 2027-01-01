@@ -45,7 +45,8 @@ function paintJacketGround(c,id,plan,{seed,tone,caption,ink:fore,ground,w,h}){
  const hue=(lab,k,most=light?.055:.06)=>{const C=Math.hypot(lab[1],lab[2])||1,q=rich?Math.hypot(base[1],base[2])/C:Math.min(1,most/C);return [base[0]+up*k,...[1,2].map(i=>rich?(lab[i]*q+base[i])/2:lab[i]*q)]};
  const other=(n,k)=>hues.length?safe(hue(hues[n%Math.min(3,hues.length)].lab,k)):shade(k+.02);
  const tint=(k,n=0)=>r(20+n)<.55?other(Math.floor(r(30+n)*3),k*.6):shade(k);
- const pics=plan.pictures,spread=pics.length>3&&Math.max(...pics.map(p=>p.y))-Math.min(...pics.map(p=>p.y))>h*.5&&Math.max(...pics.map(p=>p.x))-Math.min(...pics.map(p=>p.x))>w*.5;
+ // Where no picture stands, the light falls from about a corner.
+ const pics=plan.pictures.length?plan.pictures:[{x:w*pick(40,.08,.72),y:h*pick(41,.08,.68),w:u*.2,h:u*.2}],spread=pics.length>3&&Math.max(...pics.map(p=>p.y))-Math.min(...pics.map(p=>p.y))>h*.5&&Math.max(...pics.map(p=>p.x))-Math.min(...pics.map(p=>p.x))>w*.5;
  const x0=Math.min(...pics.map(p=>p.x)),y0=Math.min(...pics.map(p=>p.y)),box={x:x0,y:y0,w:Math.max(...pics.map(p=>p.x+p.w))-x0,h:Math.max(...pics.map(p=>p.y+p.h))-y0};
  const P=spread?pics[0]:box,T=plan.type||{x:0,y:0,w,h},px=P.x+P.w/2,py=P.y+P.h/2,tx=T.x+T.w/2,ty=T.y+T.h/2;
  // The axis from the picture to the type, and its direction.

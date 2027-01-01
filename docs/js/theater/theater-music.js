@@ -170,12 +170,14 @@
   },
   // The side on which the page of this jacket lies.
   get pale() {
-   return !!profile && parseInt(TheaterMusicVisuals.pagePalette(profile, 0.1, true).bg.slice(3, 5), 16) > 128;
+   return pale();
   },
   wanted: wantsAlbumBg,
   placed,
   timed
  });
+ const pale = () =>
+  !!profile && parseInt(TheaterMusicVisuals.pagePalette(profile, 0.1, true).bg.slice(3, 5), 16) > 128;
  const originalUrl = theaterUrl;
  theaterUrl = function (state = current?.state ?? base) {
   const u = new URL(originalUrl(state)),
@@ -416,7 +418,8 @@
         (place.seed * 0.618034) % 1,
         jacketOverLayouts.has(place.id) || jacketDropIds.has(place.paper),
         place.id === 'veil' || jacketDropIds.has(place.paper),
-        jacketGlows.has(s.tech)
+        // Printed on a deep ground the picture keeps its light colours.
+        jacketGlows.has(s.tech) || (place.paper === 'print' && !pale() && place.seed % 4 > 0)
        )
      : TheaterMusicVisuals.tonePage(profile, ((Number(s.seed) || 0) * 0.618034) % 1, jacketGlows.has(s.tech));
     result.bg = palette.bg;
@@ -454,7 +457,9 @@
     result.time = musicClock();
    }
    result = ArtDirection.withSpots(result, spots || ArtDirection.recolour(s, result.ink, result.bg).spots);
-   if (byId('musicJacketInk').checked && jacketId) result.jacket = jacketId;
+   // Only as it is drawn: the next work takes its weight from this one.
+   if (jacketPrinted(result)) result.weight = '900';
+   if ((byId('musicJacketInk').checked || jacketPrinted(result)) && jacketId) result.jacket = jacketId;
    if (
     wantsPalette() &&
     byId('musicComposition').checked &&
