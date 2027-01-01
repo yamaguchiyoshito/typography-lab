@@ -15,7 +15,7 @@ const backgroundGroups=[
 ];
 const backgroundRows=backgroundGroups.flatMap(([group,rows])=>rows.map(([id,name,description])=>({id,name,group,description})));
 const backgroundIds=backgroundRows.map(x=>x.id),backgroundResponsive=new Set(['projection','halo','echo','repulsion','oversize',...expandedResponsive]);
-const backgroundAnimated=new Set(['light-band','mist','distant','film','scanlines','smoke','liquid','diffusion','ripples','interference','repulsion',...expandedAnimated,...musicBackgroundIds]);
+const backgroundAnimated=new Set(['light-band','mist','distant','film','scanlines','smoke','liquid','diffusion','ripples','interference','repulsion',...expandedAnimated,...musicBackgroundIds,...albumMovingIds]);
 const backgroundDefault={id:'plain',strength:30,scale:100,motion:50};
 function validBackground(id){return backgroundIds.includes(id)?id:'plain'}
 function backgroundState(v={}){const n=(x,d,min,max)=>x===null||x===''||x===undefined||!Number.isFinite(Number(x))?d:Math.max(min,Math.min(max,Math.round(Number(x))));const state={id:validBackground(v.id),strength:n(v.strength,30,0,100),scale:n(v.scale,100,50,200),motion:n(v.motion,50,0,100)};if(musicBackgroundIds.has(state.id)&&musicSignalDecode(v.signal))state.signal=v.signal;if(albumBackgroundIds.has(state.id)&&albumToneDecode(v.tone))state.tone=v.tone;return state}
@@ -80,7 +80,7 @@ function paintBackground(c,w,h,state,fg,bg,time=0,seed=321,shape=null){
  case 'echo':for(let i=1;i<=4;i++)silhouette(0,0,1+i*.12*s,.36,0);break;
  case 'repulsion':{const b=shape?.bounds??{x:70,y:51,w:100,h:48};for(let i=0;i<410;i++){let x=rng(i*2)*W,y=rng(i*2+1)*H,dx=(x-b.x-b.w/2)/Math.max(10,b.w*.62),dy=(y-b.y-b.h/2)/Math.max(10,b.h*.72),d=Math.hypot(dx,dy);if(d>.95){let drift=Math.sin(ph+i)*s;dot(x+drift,y,.45*s,.55)}}break}
  case 'oversize':silhouette(-35,10,2.6*s,.65);break;
- default:if(albumBackgroundIds.has(id))paintAlbumBackground(id,{c,W,H,a,s,seed,fg,bg},state.tone);else if(musicBackgroundIds.has(id))paintMusicBackground(id,{c,W,H,CX,CY,T,a,s,ph,seed,fg,bg,tint,soft,rng,rect,line,circle,dot,radial,linear,poly,curve},state.signal);else paintExpandedBackground(id,{c,W,H,CX,CY,T,a,s,ph,seed,fg,bg,tint,soft,rng,rect,line,circle,dot,radial,linear,poly,curve,silhouette,shape});
+ default:if(albumBackgroundIds.has(id))paintAlbumBackground(id,{c,W,H,a,s,seed,fg,bg,...(motion?{time:ph/albumRound}:{})},state.tone);else if(musicBackgroundIds.has(id))paintMusicBackground(id,{c,W,H,CX,CY,T,a,s,ph,seed,fg,bg,tint,soft,rng,rect,line,circle,dot,radial,linear,poly,curve},state.signal);else paintExpandedBackground(id,{c,W,H,CX,CY,T,a,s,ph,seed,fg,bg,tint,soft,rng,rect,line,circle,dot,radial,linear,poly,curve,silhouette,shape});
  }
  c.restore();
 }

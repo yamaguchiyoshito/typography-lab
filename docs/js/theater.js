@@ -42,12 +42,44 @@ let fitJob=0;new ResizeObserver(()=>{cancelAnimationFrame(fitJob);fitJob=request
 function drawImage(bitmap,alpha=1,blur=0){if(!bitmap)return;const w=screen.width,h=screen.height,scale=Math.min(w/bitmap.width,h/bitmap.height),dw=bitmap.width*scale,dh=bitmap.height*scale;ctx.save();ctx.globalAlpha=alpha;ctx.filter=blur?'blur('+blur+'px)':'none';ctx.drawImage(bitmap,(w-dw)/2,(h-dh)/2,dw,dh);ctx.restore()}
 function disposeTransition(){if(transition?.frames)transition.frames.forEach(b=>b.close());transition=null}
 function paint(now){ctx.fillStyle='#161b19';ctx.fillRect(0,0,screen.width,screen.height);if(!current)return;
- if(transition){const q=Math.min(1,(now-transition.start)/transition.ms),kind=transition.kind;if(kind==='morph'&&transition.frames?.length){const frames=[transition.from.bitmap,...transition.frames,current.bitmap];drawImage(frames[Math.min(frames.length-1,Math.floor(q*frames.length))])}else if(kind==='black'||kind==='white'){ctx.fillStyle=kind==='white'?'#f3f2ed':'#141414';ctx.fillRect(0,0,screen.width,screen.height);if(q<.5)drawImage(transition.from.bitmap,1-q*2);else drawImage(current.bitmap,(q-.5)*2)}else{drawImage(transition.from.bitmap,1,kind==='blur'?q*14:0);drawImage(current.bitmap,q,kind==='blur'?(1-q)*14:0)}if(q>=1){if(transition.from!==current&&!history.includes(transition.from))transition.from.bitmap?.close();disposeTransition()}}
- else drawImage(current.bitmap);
+ if(transition){const q=Math.min(1,(now-transition.start)/transition.ms),kind=transition.kind;if(kind==='morph'&&transition.frames?.length){const frames=[transition.from.bitmap,...transition.frames,current.bitmap];drawImage(frames[Math.min(frames.length-1,Math.floor(q*frames.length))])}else if(kind==='black'||kind==='white'){ctx.fillStyle=kind==='white'?'#f3f2ed':'#141414';ctx.fillRect(0,0,screen.width,screen.height);if(q<.5)drawImage(shown(transition.from),1-q*2);else drawImage(shown(current),(q-.5)*2)}else{drawImage(shown(transition.from),1,kind==='blur'?q*14:0);drawImage(shown(current),q,kind==='blur'?(1-q)*14:0)}if(q>=1){if(transition.from!==current&&!history.includes(transition.from))transition.from.bitmap?.close();disposeTransition()}}
+ else drawImage(shown(current));
 }
-function requestRender(state,longSide=0,priority=false,generation=null){return new Promise((resolve,reject)=>{const item={state:{...state},longSide,resolve,reject,generation};priority?queue.unshift(item):queue.push(item);pump()})}
-function pump(){if(!ready||workerBusy)return;while(queue.length&&queue[0].generation!==null&&queue[0].generation!==epoch)queue.shift().reject(Error('stale'));if(!queue.length)return;const job=queue.shift(),requestId=++serial;workerBusy=true;job.timer=setTimeout(()=>{requests.delete(requestId);workerBusy=false;job.reject(Error('描画タイムアウト'));pump()},12000);requests.set(requestId,job);if(jacketBitmap&&[job.state.jacket,job.state.jacketBack].includes(jacketBitmap.id)){renderer.contentWindow.postMessage({type:'theater-jacket',...jacketBitmap},location.protocol==='file:'?'*':location.origin,[jacketBitmap.bitmap]);jacketBitmap=null}renderer.contentWindow.postMessage({type:'theater-render',requestId,state:job.state,longSide:job.longSide},origin)}
-window.addEventListener('message',e=>{if(e.source!==renderer.contentWindow||(location.protocol!=='file:'&&e.origin!==location.origin))return;const d=e.data;if(d?.type==='theater-ready'){registry=d.registry;ready=true;init();pump();return}if(d?.type!=='theater-result')return;const job=requests.get(d.requestId);if(!job){d.bitmap?.close();return}requests.delete(d.requestId);clearTimeout(job.timer);workerBusy=false;d.error?job.reject(Error(d.error)):job.resolve(Object.assign(d.bitmap,{quality:d.quality}));pump()});
+// A moving colour ground is drawn here, between the page and its letters, as
+// often as the machine allows; the renderer only sends new letters. Each work
+// keeps its own sheet, so that a fade starts from what was on the screen.
+const liveSheets=Array.from({length:2},()=>({canvas:document.createElement('canvas'),entry:null})),calmMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let liveAt=0,livePrior=0,liveCost=0;
+const layered=s=>albumMovingIds.has(s.background)&&s.bgMotion>0&&s.bgStrength>0&&!s.jacketLayout&&!s.lyricVisual&&(!s.silhouette||s.silhouette==='none');
+const liveMotion=()=>!!current?.bitmap.letters&&settings.motion&&!calmMotion.matches&&!exporting&&(!playing||settings.duration>.75);
+const shown=entry=>liveSheets.find(l=>l.entry===entry&&entry.bitmap.letters)?.canvas||entry.bitmap;
+function paintLive(entry){
+ const {bitmap,state:s}=entry,{letters}=bitmap,sheet=liveSheets.find(l=>l.entry===entry)||liveSheets.find(l=>l.entry!==transition?.from)||liveSheets[0],c=sheet.canvas,x=c.getContext('2d');
+ if(c.width!==bitmap.width||c.height!==bitmap.height){c.width=bitmap.width;c.height=bitmap.height}
+ // A mat lies round the page and comes from the finished picture.
+ const X=Math.round((c.width-letters.width)/2),Y=Math.round((c.height-letters.height)/2);if(X||Y)x.drawImage(bitmap,0,0);
+ x.save();x.beginPath();x.rect(X,Y,letters.width,letters.height);x.clip();x.translate(X,Y);x.fillStyle=s.bg;x.fillRect(0,0,letters.width,letters.height);x.scale(letters.width/240,letters.height/150);
+ paintAlbumBackground(s.background,{c:x,W:240,H:150,a:s.bgStrength/100,s:s.bgScale/100,seed:s.seed,fg:s.ink,bg:s.bg,time:(entry.flow??s.time)*s.bgMotion/50/albumRound},s.bgTone);
+ x.restore();x.drawImage(letters,X,Y);sheet.entry=entry;
+}
+// The ground keeps its own time and never leaps, neither after a pause nor when
+// music, which sets the time of the letters once a second, is wound.
+function liveTick(now){
+ const dt=Math.min(.1,(now-livePrior)/1000);livePrior=now;if(!liveMotion())return false;
+ current.flow=(current.flow??current.state.time)+dt;
+ if(!musicTimeDriven){const time=current.state.time+dt;current.state={...current.state,time};if(current.rawState)current.rawState={...current.rawState,time}}
+ // At most half of the time goes into drawing.
+ if(now-liveAt<Math.max(32,liveCost*2))return false;
+ const start=performance.now();paintLive(current);liveAt=now;liveCost=liveCost*.7+(performance.now()-start)*.3;return true;
+}
+function requestRender(state,longSide=0,priority=false,generation=null,held=false){return new Promise((resolve,reject)=>{const item={state:{...state},longSide,resolve,reject,generation,held};priority?queue.unshift(item):queue.push(item);pump()})}
+function pump(){if(!ready||workerBusy)return;while(queue.length&&queue[0].generation!==null&&queue[0].generation!==epoch)queue.shift().reject(Error('stale'));if(!queue.length)return;const job=queue.shift(),requestId=++serial;workerBusy=true;job.timer=setTimeout(()=>{requests.delete(requestId);workerBusy=false;job.reject(Error('描画タイムアウト'));pump()},12000);requests.set(requestId,job);if(jacketBitmap&&[job.state.jacket,job.state.jacketBack].includes(jacketBitmap.id)){renderer.contentWindow.postMessage({type:'theater-jacket',...jacketBitmap},location.protocol==='file:'?'*':location.origin,[jacketBitmap.bitmap]);jacketBitmap=null}renderer.contentWindow.postMessage({type:'theater-render',requestId,state:job.state,longSide:job.longSide,layers:!job.longSide&&layered(job.state),held:job.held},origin)}
+// The letters belong to their picture and go with it.
+function withLetters({bitmap,quality,letters}){
+ bitmap.quality=quality;if(!letters)return bitmap;
+ bitmap.letters=letters;bitmap.close=()=>{letters.close();ImageBitmap.prototype.close.call(bitmap)};return bitmap;
+}
+window.addEventListener('message',e=>{if(e.source!==renderer.contentWindow||(location.protocol!=='file:'&&e.origin!==location.origin))return;const d=e.data;if(d?.type==='theater-ready'){registry=d.registry;ready=true;init();pump();return}if(d?.type!=='theater-result')return;const job=requests.get(d.requestId);if(!job){d.bitmap?.close();d.letters?.close();return}requests.delete(d.requestId);clearTimeout(job.timer);workerBusy=false;d.error?job.reject(Error(d.error)):job.resolve(withLetters(d));pump()});
 const pick=a=>a[Math.floor(Math.random()*a.length)],other=(a,v)=>pick(a.filter(x=>x!==v))??v,clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
 function brightness(hex){return .2126*parseInt(hex.slice(1,3),16)+.7152*parseInt(hex.slice(3,5),16)+.0722*parseInt(hex.slice(5,7),16)}
 function colorMix(a,b,t){return '#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('')}
@@ -182,17 +214,23 @@ function setPlaying(v){lyricsPlayback(v);playing=v;if(!v)discardPrefetch();if(!v
 // cancels the next cut but does not freeze time-driven effects in the current work.
 function frame(now){
  if(current){
-  if(transition)paint(now);
+  const moved=liveTick(now);if(transition||moved)paint(now);
   if(!exporting&&!musicTextPending&&!fontUpdating&&!artDirectionUpdating&&!audioBgUpdating&&!lyricsUpdating){
    if(playing&&!lyricsDeadline()&&now>=deadline)resetClock();
    if(lyricsTick(now)){}
    else if(playing&&now>=deadline&&lyricsDeadline())advance();
    else if(audioBgTick(now)){}
-   else if(!musicTimeDriven&&settings.motion&&(!playing||settings.duration>.75)&&!advanceBusy&&!motionBusy&&!transition&&now-lastMotion>150&&(!playing||now<deadline-160)&&queue.length===0&&!workerBusy){
+   else if(!musicTimeDriven&&settings.motion&&(!playing||settings.duration>.75)&&!advanceBusy&&!motionBusy&&!transition&&now-lastMotion>(liveMotion()&&current.still>=12?1000:150)&&(!playing||now<deadline-160)&&queue.length===0&&!workerBusy){
     const dt=Math.min(.35,(now-lastMotion)/1000);lastMotion=now;motionBusy=true;
-    const e=current,g=epoch,s={...e.state,time:e.state.time+dt};
-    requestRender(s,0,false,g).then(bitmap=>{
-     if(settings.motion&&g===epoch&&current===e&&!exporting){e.bitmap.close();e.bitmap=bitmap;e.state=s;if(e.rawState)e.rawState={...e.rawState,time:s.time};paint(performance.now());syncState()}else bitmap.close();
+    // Over a live ground the clock already runs, and letters which did not
+    // change for two seconds are asked for less often.
+    const e=current,g=epoch,live=liveMotion(),s=live?{...e.state}:{...e.state,time:e.state.time+dt};
+    requestRender(s,0,false,g,live).then(bitmap=>{
+     if(settings.motion&&g===epoch&&current===e&&!exporting){
+      if(live&&bitmap.letters){const mark=hashBitmap(bitmap.letters,160);e.still=mark===e.mark?(e.still||0)+1:0;e.mark=mark;e.bitmap.close();e.bitmap=bitmap}
+      else{e.bitmap.close();e.bitmap=bitmap;e.state=s;if(e.rawState)e.rawState={...e.rawState,time:s.time};paint(performance.now())}
+      syncState();
+     }else bitmap.close();
     }).catch(()=>{}).finally(()=>motionBusy=false);
    }
   }
@@ -249,11 +287,11 @@ for(const kind of ['general','music'])for(const button of document.querySelector
 $('share').onclick=async()=>{if(!current)return;const url=theaterUrl(current.state);syncTheaterUrl();try{await navigator.clipboard.writeText(url);notify('作品と再生設定のURLをコピーしました')}catch{const t=document.createElement('textarea');t.value=url;t.style.position='fixed';t.style.opacity=0;stage.append(t);t.select();if(document.execCommand('copy'))notify('作品と再生設定のURLをコピーしました');else prompt('Theater共有URL',url);t.remove()}};
 function download(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
 function imageCanvas(bitmap,w=bitmap.width,h=bitmap.height){const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(bitmap,0,0,w,h);return c}
-$('png').onclick=async()=>{if(!current||exporting)return;const state={...current.state};setPlaying(false);exporting=true;try{const bitmap=await requestRender(state,1800,true);const c=imageCanvas(bitmap);bitmap.close();c.toBlob(b=>b&&download(b,'Theater-'+state.tech+'-'+state.format+'.png'),'image/png');notify('PNGを保存しました')}catch{notify('PNGの生成に失敗しました')}finally{exporting=false;prefetch()}};
-function hashBitmap(bitmap){const c=imageCanvas(bitmap,24,24),d=c.getContext('2d').getImageData(0,0,24,24).data;let h=0;for(const v of d)h=Math.imul(h^v,16777619);return h}
-$('gif').onclick=async()=>{if(!current||exporting)return;const state={...current.state};setPlaying(false);exporting=true;discardPrefetch();$('gif').disabled=true;try{
- const first=await requestRender(state,480,true),later=await requestRender({...state,time:state.time+.65},480,true),dynamic=hashBitmap(first)!==hashBitmap(later);later.close();const scale=Math.min(1,480/Math.max(first.width,first.height)),w=Math.max(1,Math.round(first.width*scale)),h=Math.max(1,Math.round(first.height*scale)),gif=new LoopGif(w,h,8),frames=24;first.close();
- for(let i=0;i<frames;i++){const q=i/frames,phase=(1-Math.cos(q*Math.PI*2))*.5,frameState={...state,time:state.time+phase*1.2};if(!dynamic){frameState.a=clamp(state.a+(state.a>65?-1:1)*35*phase,0,100);frameState.b=clamp(state.b+(state.b>65?-1:1)*28*phase,0,100)}const bitmap=await requestRender(frameState,480,true),c=imageCanvas(bitmap,w,h);bitmap.close();gif.frame(c.getContext('2d').getImageData(0,0,w,h).data);notify('GIF生成 '+Math.round((i+1)/frames*100)+'%',2500)}
+$('png').onclick=async()=>{if(!current||exporting)return;const state={...current.state};setPlaying(false);exporting=true;try{const bitmap=await requestRender({...state,bgTime:current.flow},1800,true);const c=imageCanvas(bitmap);bitmap.close();c.toBlob(b=>b&&download(b,'Theater-'+state.tech+'-'+state.format+'.png'),'image/png');notify('PNGを保存しました')}catch{notify('PNGの生成に失敗しました')}finally{exporting=false;prefetch()}};
+function hashBitmap(bitmap,side=24){const c=imageCanvas(bitmap,side,side),d=c.getContext('2d').getImageData(0,0,side,side).data;let h=0;for(const v of d)h=Math.imul(h^v,16777619);return h}
+$('gif').onclick=async()=>{if(!current||exporting)return;const state={...current.state,bgTime:current.flow};setPlaying(false);exporting=true;discardPrefetch();$('gif').disabled=true;try{
+ const probe=albumMovingIds.has(state.background)?{...state,bgMotion:0}:state,first=await requestRender(probe,480,true),later=await requestRender({...probe,time:state.time+.65},480,true),dynamic=hashBitmap(first)!==hashBitmap(later);later.close();const scale=Math.min(1,480/Math.max(first.width,first.height)),w=Math.max(1,Math.round(first.width*scale)),h=Math.max(1,Math.round(first.height*scale)),gif=new LoopGif(w,h,8),frames=24;first.close();
+ for(let i=0;i<frames;i++){const q=i/frames,phase=(1-Math.cos(q*Math.PI*2))*.5,frameState={...state,time:state.time+phase*1.2,bgTime:state.bgTime===undefined?undefined:state.bgTime+phase*1.2};if(!dynamic){frameState.a=clamp(state.a+(state.a>65?-1:1)*35*phase,0,100);frameState.b=clamp(state.b+(state.b>65?-1:1)*28*phase,0,100)}const bitmap=await requestRender(frameState,480,true),c=imageCanvas(bitmap,w,h);bitmap.close();gif.frame(c.getContext('2d').getImageData(0,0,w,h).data);notify('GIF生成 '+Math.round((i+1)/frames*100)+'%',2500)}
  download(gif.finish(),'Theater-'+state.tech+'-'+state.format+'.gif');notify('ループGIFを保存しました')
  }catch{notify('GIFの生成に失敗しました')}finally{exporting=false;$('gif').disabled=false;prefetch()}};
 $('full').onclick=async()=>{try{if(document.fullscreenElement===stage)await document.exitFullscreen();else if(fullFallback)fullFallback=false;else if(stage.requestFullscreen)await stage.requestFullscreen();else fullFallback=true}catch{fullFallback=!fullFallback}icon('full',document.fullscreenElement===stage||fullFallback?'exit':'full');reveal()};

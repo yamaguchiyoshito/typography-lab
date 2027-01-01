@@ -70,7 +70,12 @@ async function exportLoopGif(){
  try{
    report('GIF: 動き判定中…');await new Promise(r=>setTimeout(r,0));
    let base=original.params,baseHash=capture(original.t,base);
-   const dynamic=velocity>0&&[.32,1.1,2.17].some(q=>capture(original.t+q*velocity,base)!==baseHash);
+   // A round of a moving colour ground takes far longer than a GIF. Alone it
+   // would look still, so only the lettering decides.
+   const ground=currentBackground;let dynamic;
+   try{if(albumMovingIds.has(ground.id)){currentBackground={...ground,motion:0};baseHash=capture(original.t,base)}
+    dynamic=velocity>0&&[.32,1.1,2.17].some(q=>capture(original.t+q*velocity,base)!==baseHash);
+   }finally{if(currentBackground!==ground){currentBackground=ground;baseHash=capture(original.t,base)}}
    let target=null,sizeTarget=null;
    if(!dynamic){
      t=original.t;
