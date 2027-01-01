@@ -22,6 +22,7 @@ registerTechniques(specs.map((s,i)=>[1132+i,'文字の'+s[0],'文字間の関係
  const i=mode-1132,n=glyphs.length,r=Math.min(W,H)*(.16+b*.22),n1=Math.max(1,n-1);
  const pos=glyphs.map((g,j)=>({g,j,x:W*.12+W*.76*j/n1,y:CY}));
  const G=(p,s=1,o=1)=>glyph(p.g.ch,p.x,p.y,s,0,o);const L=(p,q,op=.45)=>{ctx.globalAlpha=op;line(p.x,p.y,q.x,q.y)};
+ if(!n)return;
  ctx.save();ctx.lineWidth=1+b*1.3;
  switch(i){
  case 0:for(let p of pos){let z=Math.sin(t*(.5+a*3)-p.j*.8);p.y+=z*fs*b*.55;G(p,.75+b*.25*z)}break;
@@ -31,7 +32,7 @@ registerTechniques(specs.map((s,i)=>[1132+i,'文字の'+s[0],'文字間の関係
  case 4:for(let p of pos)G(p,.76);for(let j=1;j<n;j++){let p=pos[j-1],q=pos[j];ctx.globalAlpha=.25+b*.7;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.quadraticCurveTo((p.x+q.x)/2,CY-fs*(.35+a*1.2),q.x,q.y);ctx.stroke()}break;
  case 5:for(let p of pos){p.x=CX+(p.x-CX)*(1-.6*a+.35*b);p.y+=Math.cos(p.j*2+t)*b*fs*.45;G(p,.88)}break;
  case 6:{let depth=1+Math.round(a*4);for(let p of pos){p.y=CY+r*.65;G(p,.6);let q=p;for(let k=1;k<=depth;k++){let group=2**k,j=Math.floor(p.j/group)*group+(group-1)/2,x=W*.12+W*.76*Math.min(n-1,j)/n1,y=CY+r*.65-k*fs*(.15+b*.22);L(q,{x,y},.4);q={x,y}}}}break;
- case 7:{let hub=Math.round(a*n1),z=pos[hub];z.x=CX;z.y=CY;for(let p of pos){if(p===z){G(p,1.15);continue}let ang=p.j*TAU/Math.max(1,n);p.x=CX+r*Math.cos(ang);p.y=CY+r*Math.sin(ang);L(z,p,.4);G(p,.65)}}break;
+ case 7:{let hub=Math.min(n-1,Math.round(a*n1)),z=pos[hub];z.x=CX;z.y=CY;for(let p of pos){if(p===z){G(p,1.15);continue}let ang=p.j*TAU/Math.max(1,n);p.x=CX+r*Math.cos(ang);p.y=CY+r*Math.sin(ang);L(z,p,.4);G(p,.65)}}break;
  case 8:{for(let p of pos){let ang=p.j*TAU/Math.max(1,n);p.x=CX+r*Math.cos(ang);p.y=CY+r*Math.sin(ang);G(p,.65)}for(let p of pos)L(p,pos[(p.j+1+Math.round(a*Math.max(1,n-2)))%n],.2+b*.7)}break;
  case 9:{let d=Math.min(H*.65,W*.7)/Math.max(1,n),gap=d*b*.65;for(let y=0;y<n;y++)for(let x=0;x<n;x++){ctx.globalAlpha=.12+.85*(1-Math.pow(Math.abs(x-y)/n1,.2+a*3));ctx.fillRect(CX+(x-n/2)*d+gap/2,CY+(y-n/2)*d+gap/2,d-gap,d-gap)}for(let p of pos)glyph(p.g.ch,CX+(p.j-n/2+.5)*d,CY-n*d/2-d*.45,.32,0,.8)}break;
  case 10:for(let p of pos){p.x=W*.2+W*.6*Math.floor(p.j/2)/Math.max(1,Math.ceil(n/2)-1);p.y=CY+(p.j%2?1:-1)*r;G(p,.65)}for(let p of pos)for(let q of pos)if(p.j%2!==q.j%2&&p.j<q.j&&rand(p.j*31+q.j)<.15+a*.8)L(p,q,.35);break;

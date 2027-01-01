@@ -22,13 +22,14 @@ const artDirections=[
  },
  {
   id:"bauhaus",name:"Bauhaus",group:artDirectionGroups[0],
-  look:"bauhaus",compositions:["bauhaus-1","bauhaus-2","bauhaus-3"],
+  look:"bauhaus",compositions:["bauhaus-1","bauhaus-2","bauhaus-3","bauhaus-4"],
   intent:"円や帯の形から、題字が始まる場所と一行の長さを決める。",
-  composition:"《Bauhaus Exhibition》の円と文字の接点に着目。「接線と円」は題字の左端を円の接線に、「斜軸構成」は行を帯の傾きに、「円弧の内側」は行幅を円の内側に合わせる。",
+  composition:"《Bauhaus Exhibition》の円と文字の接点に着目。「接線と円」は題字の左端を円の接線に、「斜軸構成」は行を帯の傾きに、「円弧の内側」は行幅を円の内側に合わせる。「円形組版」は題字そのものを円周に並べ、文字と地の二色で組む。",
   type:"均一な太さのゴシック。副題の位置も主題と同じ軸で決める。",
   color:"三組。生成り地と黄の地に墨、群青地に生成り。朱の円と帯を主役に、群青か黄の細い面で釣り合いを取る。",
   surface:"平らな色面を輪郭で切り分け、その境界を文字の基準線に使う。",
-  avoid:"文字と接点を持たない図形、立体的な陰影、飾りの罫線。"
+  avoid:"文字と接点を持たない図形、立体的な陰影、飾りの罫線。",
+  input:"「円形組版」は二字以上の題名で候補に入る。"
  },
  {
   id:"pop-art",name:"Pop Art",group:artDirectionGroups[1],
@@ -52,9 +53,9 @@ const artDirections=[
  },
  {
   id:"japanese-minimalism",name:"Japanese Minimalism",group:artDirectionGroups[2],
-  look:"japanese-minimalism",compositions:["japanese-minimalism-1","japanese-minimalism-2","japanese-minimalism-3"],
+  look:"japanese-minimalism",compositions:["japanese-minimalism-1","japanese-minimalism-2","japanese-minimalism-3","japanese-minimalism-4"],
   intent:"一字の重みと、そこから次の文字までの空白を読む。",
-  composition:"《JAPAN HOUSE》の文字のまとまりと無印良品「地平線」の空きに着目。「一字の余白」は先頭の一字を離し、「二列の間」は重さの違う二列の間を取り、「紙端の署名」は片側の端に寄せる。",
+  composition:"《JAPAN HOUSE》の文字のまとまりと無印良品「地平線」の空きに着目。「一字の余白」は先頭の一字を離し、「二列の間」は重さの違う二列の間を取り、「紙端の署名」は片側の端に寄せる。「文字の余白による焦点移動」は一字だけを濃く大きく残し、その両脇を空ける。",
   type:"明朝を軸に、強い一字と細い行を対置する。副題は小さく離す。",
   color:"三組。生成りと白の地に墨、濃緑の地に生成り。朱を使うのは紙端の小さな印だけ。",
   surface:"平らな地を広く残し、視線の止まる場所を一つに絞る。",
@@ -72,9 +73,9 @@ const artDirections=[
  },
  {
   id:"brutalism",name:"Brutalism",group:artDirectionGroups[3],
-  look:"brutalism",compositions:["brutalism-1","brutalism-2","brutalism-3"],
+  look:"brutalism",compositions:["brutalism-1","brutalism-2","brutalism-3","brutalism-4"],
   intent:"活字を押し縮め、行の密度と画面の端に緊張を作る。",
-  composition:"《The Public Theater, 95–96 Season》の太さと幅の衝突に着目。「圧縮見出し」は両端を揃え、「切断面」は巨大な一字を画面の端で断ち、「反転ブロック」は塊から文字を抜く。",
+  composition:"《The Public Theater, 95–96 Season》の太さと幅の衝突に着目。「圧縮見出し」は両端を揃え、「切断面」は巨大な一字を画面の端で断ち、「反転ブロック」は塊から文字を抜く。「文字の空間予算の交換」は隣り合う字に幅を奪い合わせ、押された字を縦に伸ばす。",
   type:"極太字の幅を行ごとに変える。一字を裁ち落とすときは別の位置に全文を残す。",
   color:"三組。灰白に墨、黄緑に黒、黒地に生成り。文字と面の二色だけで明暗を分ける。",
   surface:"文字の外縁をそのまま面の境界に使う。",
@@ -123,13 +124,14 @@ const artDirections=[
  },
  {
   id:"concrete-poetry",name:"Concrete Poetry",group:artDirectionGroups[2],collection:"editions",example:["ここではきものをぬぐ",""],
-  look:"concrete-poetry",compositions:["concrete-poetry-1","concrete-poetry-2","concrete-poetry-3"],
+  look:"concrete-poetry",compositions:["concrete-poetry-1","concrete-poetry-2","concrete-poetry-3","concrete-poetry-4"],
   intent:"同じ文字列に空白を開け、区切り方から別の読みを引き出す。",
-  composition:"《alleinsein》の動く空白、《Acrobats》の飛び石、《Forsythia》の枝分かれに着目。「一字の間」は空白を一字分送り、「飛び石の詩」は左右へ踏み替え、「分かれる語」は下の一語から枝を開く。",
+  composition:"《alleinsein》の動く空白、《Acrobats》の飛び石、《Forsythia》の枝分かれに着目。「一字の間」は空白を一字分送り、「飛び石の詩」は左右へ踏み替え、「分かれる語」は下の一語から枝を開く。「文字の改行位相」は同じ字数で改行して行の始まりを左右にずらし、文字と地の二色で組む。",
   type:"等幅を軸に一字ずつの位置を決める。副題は反復の外に一度だけ置く。",
   color:"三組。紙白に墨と朱、薄青に紺と青、黄に焦茶と赤茶。差し色は区切りの一字にだけ置く。",
   surface:"文字が置かれていない部分にも、行をまたいで追える輪郭を残す。",
-  avoid:"文字の外に描く図形、読み順を失う散布、意味のない記号の挿入。"
+  avoid:"文字の外に描く図形、読み順を失う散布、意味のない記号の挿入。",
+  input:"「文字の改行位相」は和文の題名で候補に入る。"
  },
  {
   id:"art-deco",name:"Art Deco",group:artDirectionGroups[0],collection:"editions",example:["NIGHT EXPRESS","夜行便"],
@@ -184,9 +186,9 @@ const artDirections=[
  },
  {
   id:"new-wave",name:"New Wave Typography",group:artDirectionGroups[1],collection:"editions",example:["別の読み方","SECOND READING"],
-  look:"new-wave",compositions:["new-wave-1","new-wave-2","new-wave-3"],
+  look:"new-wave",compositions:["new-wave-1","new-wave-2","new-wave-3","new-wave-4"],
   intent:"同じ言葉を異なる角度と密度で二度読ませる。",
-  composition:"《The Modern Poster》にある二つの題名に着目。「回転する再読」は螺旋の活字と水平の題名、「傾斜する版」は網点の斜面、「画素と活字」は粗い画素と鋭い輪郭を対置する。",
+  composition:"《The Modern Poster》にある二つの題名に着目。「回転する再読」は螺旋の活字と水平の題名、「傾斜する版」は網点の斜面、「画素と活字」は粗い画素と鋭い輪郭を対置する。「文字の遠景と近景の交差」は薄く小さな同じ題名を背後に置き、文字と地の二色で組む。",
   type:"水平な主題は太く、もう一つの主題は字間を広げて傾ける。副題は二つの読み筋の隙間に置く。",
   color:"三組。生成り地に濃紺・赤・青、紺地に淡青・朱・薄緑、灰白に黒・黄・青。二つの差し色を面ごとに分ける。",
   surface:"網点の粗さと画素の大きさを変え、活字の置かれた層を読み分ける。",
@@ -204,9 +206,9 @@ const artDirections=[
  },
  {
   id:"constructivism",name:"Constructivism",group:artDirectionGroups[0],collection:"editions",example:["声を届ける","遠くまで"],
-  look:"constructivism",compositions:["constructivism-1","constructivism-2","constructivism-3"],
+  look:"constructivism",compositions:["constructivism-1","constructivism-2","constructivism-3","constructivism-4"],
   intent:"一字から広がる見出しで、声の届く方向を示す。",
-  composition:"《Rechevik. Stikhi》の斜線と題字の尺度に着目。「声の起点」は頭文字から開く面、「交差する声」は逆向きの二つの斜面、「縦帯からの発声」は端の帯から立ち上がる見出しで組む。",
+  composition:"《Rechevik. Stikhi》の斜線と題字の尺度に着目。「声の起点」は頭文字から開く面、「交差する声」は逆向きの二つの斜面、「縦帯からの発声」は端の帯から立ち上がる見出しで組む。「アフィンせん断」は題字の一行を右上がりに傾け、文字と地の二色で組む。",
   type:"極太のゴシック。起点に置く一字と、斜線に沿って大きさの変わる文字を組む。",
   color:"三組。紙色に墨と朱、朱地に紙色と黒、黒地に紙色と朱。題字の通る面を最も強い色にする。",
   surface:"切り出した平面と斜線を突き合わせる。副題は画面の外縁で向きを変える。",
@@ -214,9 +216,9 @@ const artDirections=[
  },
  {
   id:"futurism",name:"Futurism",group:artDirectionGroups[4],collection:"editions",example:["ドン ドン ドン","遠雷"],
-  look:"futurism",compositions:["futurism-1","futurism-2","futurism-3"],
+  look:"futurism",compositions:["futurism-1","futurism-2","futurism-3","futurism-4"],
   intent:"発音の反復から、遠ざかる音の距離と速度を描く。",
-  composition:"《Zang Tumb Tumb》の小さくなる音と《Vive la France》の曲がる文字列に着目。「遠ざかる音」は斜めの反響、「放射する活字」は扇、「音の軌道」は弧に沿って語を送る。",
+  composition:"《Zang Tumb Tumb》の小さくなる音と《Vive la France》の曲がる文字列に着目。「遠ざかる音」は斜めの反響、「放射する活字」は扇、「音の軌道」は弧に沿って語を送る。「文字の遠近配列」は右奥へ進むほど字を小さく薄くし、文字と地の二色で組む。",
   type:"太い活字を起点に置き、字間を広げながら反復ごとに字幅と高さを絞る。",
   color:"三組。黄土の地に黒と赤錆、紙白に黒と朱、濃紺に生成りと橙。差し色は反復の一列にだけ使う。",
   surface:"紙面の起点に副題を残し、文字の進行先へ空白を広げる。",
@@ -244,9 +246,9 @@ const artDirections=[
  },
  {
   id:"jazz",name:"Jazz Sleeves",group:artDirectionGroups[1],collection:"folios",example:["BLUE HOURS","Midnight Session"],
-  look:"jazz",compositions:["jazz-1","jazz-2","jazz-3"],
+  look:"jazz",compositions:["jazz-1","jazz-2","jazz-3","jazz-4"],
   intent:"一字の拡大像と題名が占める面積を入れ替えて、演奏の強弱を見せる。",
-  composition:"《Blue Train》の近接した像と《Hub-Tones》の反復に着目。「片袖の肖像」は片側の拡大像、「鍵盤の切れ目」は縦に刻んだ像、「反復するコーラス」は上下に重ねた反復へ題名を組む。",
+  composition:"《Blue Train》の近接した像と《Hub-Tones》の反復に着目。「片袖の肖像」は片側の拡大像、「鍵盤の切れ目」は縦に刻んだ像、「反復するコーラス」は上下に重ねた反復へ題名を組む。「大小対比組版」は題名の一字ずつに大小の差を付け、文字と地の二色で組む。",
   type:"太いサンセリフ。一字を大胆に裁ち落とし、別の位置に題名の全文を置く。",
   color:"三組。生成り地に墨、そこへ赤・青・紅のうち一色を大きな面で当てる。",
   surface:"写真の役を拡大した字面に持たせる。小さな副題は題名から一段離す。",
@@ -274,19 +276,20 @@ const artDirections=[
  },
  {
   id:"zuan",name:"近代図案文字",group:artDirectionGroups[0],collection:"folios",example:["認識のかたち","都市と文字"],
-  look:"zuan",compositions:["zuan-1","zuan-2","zuan-3"],
+  look:"zuan",compositions:["zuan-1","zuan-2","zuan-3","zuan-4"],
   intent:"語と語の間にある小さな一字を、看板の柱や梁に見立てて画面をつなぐ。",
-  composition:"杉浦非水の地下鉄開通ポスターで、建物と字の縦軸が重なる点に着目。「助詞の柱」は縦の柱、「看板の梁」は横の梁、「左右の扉」は中央の縦帯で二つの語をつなぐ。",
+  composition:"杉浦非水の地下鉄開通ポスターで、建物と字の縦軸が重なる点に着目。「助詞の柱」は縦の柱、「看板の梁」は横の梁、「左右の扉」は中央の縦帯で二つの語をつなぐ。「文字の橋渡し文字」は上下二段に分けた題名を大きな一字と細い線でつなぎ、文字と地の二色で組む。",
   type:"極太のゴシックで両側の語を揃え、「の」などの小さな接続部を区別する。",
   color:"三組。黄味の紙に濃紺・柿色・深緑が二組、薄い肌色に焦茶・赤・群青が一組。接続する一字の帯に最も強い色を使う。",
   surface:"字画と色面が同じ辺を共有するように合わせる。",
-  avoid:"入力にない助詞や屋号、陰影による擬似的な厚み。"
+  avoid:"入力にない助詞や屋号、陰影による擬似的な厚み。",
+  input:"「文字の橋渡し文字」は三字以上の題名で候補に入る。"
  },
  {
   id:"nouveau",name:"Art Nouveau",group:artDirectionGroups[1],collection:"folios",example:["FLORA BELLA","夜の庭"],
-  look:"nouveau",compositions:["nouveau-1","nouveau-2","nouveau-3"],
+  look:"nouveau",compositions:["nouveau-1","nouveau-2","nouveau-3","nouveau-4"],
   intent:"曲線の内側を文字の基線にし、題名で一つの空間を包む。",
-  composition:"《Salon des Cent》の輪郭と題字の関係に着目。「花冠の余白」は上下の弧、「片蔓の横顔」は片側へ流れる蔓、「双葉の窓」は左右の葉の内側に題名を置く。",
+  composition:"《Salon des Cent》の輪郭と題字の関係に着目。「花冠の余白」は上下の弧、「片蔓の横顔」は片側へ流れる蔓、「双葉の窓」は左右の葉の内側に題名を置く。「ベジェ曲線組版」は題名の一行を、上へ膨らむ一本の弧に載せる。",
   type:"縦横に強弱のある書体を使い、文字の向きを曲線に沿わせる。",
   color:"三組。生成り地にオリーブとくすんだ金が二組、淡い桃色の地に赤紫と金が一組。",
   surface:"文字と輪郭の間に細い空白を保ち、中央を開く。",
@@ -365,9 +368,9 @@ const artDirections=[
  },
  {
   id:"perspective",name:"視点でつながる文字",group:artDirectionGroups[5],collection:"readings",example:["認識のかたち",""],
-  look:"perspective",compositions:["perspective-1","perspective-2","perspective-3"],
+  look:"perspective",compositions:["perspective-1","perspective-2","perspective-3","perspective-4"],
   intent:"手前と奥に分けた言葉を、正面の一点でつなぐ。",
-  composition:"《Réalité》の柱の列と《Eureka Carpark》の壁に着目。「折れ壁」は左右の壁と奥の面、「片側の柱列」は手前の柱、「床から壁へ」は床の折れ目で文字を分割する。",
+  composition:"《Réalité》の柱の列と《Eureka Carpark》の壁に着目。「折れ壁」は左右の壁と奥の面、「片側の柱列」は手前の柱、「床から壁へ」は床の折れ目で文字を分割する。「文字の遮蔽物への投影」は正面に立つ題名の影を、手前の床へ斜めに落とす。",
   type:"太い角ゴシック。同じ一行を面ごとに切り分け、正面から見たときだけ字画がつながる。",
   color:"三組。群青・赤・深緑を明暗三段に分けて壁と床に塗り、白に近い文字を浮かせる。",
   surface:"壁の向きごとに明暗を変え、奥ほど視点によるずれを大きくする。",
@@ -386,9 +389,9 @@ const artDirections=[
  },
  {
   id:"seal",name:"朱文と白文",group:artDirectionGroups[3],collection:"readings",example:["認識のかたち",""],
-  look:"seal",compositions:["seal-1","seal-2","seal-3"],
+  look:"seal",compositions:["seal-1","seal-2","seal-3","seal-4"],
   intent:"印面の字と地を反転し、細い余白の通り方を比べる。",
-  composition:"《官藩公印譜》の反転に着目。「朱白の対」は朱文と白文を並べ、「一字の入れ子」は大きな一字に残りを添え、「長方印」は細長い枠に詰める。",
+  composition:"《官藩公印譜》の反転に着目。「朱白の対」は朱文と白文を並べ、「一字の入れ子」は大きな一字に残りを添え、「長方印」は細長い枠に詰める。「局所的な図地反転」は斜めの境で紙面を割り、題名の途中で朱文と白文を入れ替える。",
   type:"太い明朝の字面を印面の枠に合わせて伸縮させる。詰めても字の穴が残るように調整する。",
   color:"三組。朱・墨・赤茶のどれか一色と、温かな紙色だけで刷る。",
   surface:"外枠と文字のあいだを狭め、朱と白の面積を調整する。",
@@ -437,9 +440,9 @@ const artDirections=[
  },
  {
   id:"light",name:"電光の列",group:artDirectionGroups[4],collection:"readings",example:["認識のかたち",""],
-  look:"light",compositions:["light-1","light-2","light-3"],
+  look:"light",compositions:["light-1","light-2","light-3","light-4"],
   intent:"同じ言葉を少しずつ異なる時刻に流し、隣の列でも読めるようにする。",
-  composition:"《Installation for Bilbao》の並行する表示板に着目。「水平帯」は横の帯、「縦の柱群」は縦の柱、「円周の折り返し」は同心の輪に同じ言葉を流す。",
+  composition:"《Installation for Bilbao》の並行する表示板に着目。「水平帯」は横の帯、「縦の柱群」は縦の柱、「円周の折り返し」は同心の輪に同じ言葉を流す。「文字の時間の分層」は同じ題名を時刻ごとにずらして縦に重ね、文字と地の二色で組む。",
   type:"太いゴシックを小さな発光点に置き換える。一字の太さを保ち、帯ごとの送りをずらす。",
   color:"三組。暗い地に橙と青緑、青緑と珊瑚色、淡黄と薄紫。二色目は一列か一つの輪だけに使う。",
   surface:"点のない暗い余白で帯の境目を作る。",
@@ -554,24 +557,25 @@ const artDirections=[
  },
  {
   id:"syntax",name:"機械の記法で組む",group:artDirectionGroups[0],collection:"emerging",example:["残り時間","COUNTDOWN"],
-  look:"syntax",compositions:["syntax-1","syntax-2","syntax-3"],
+  look:"syntax",compositions:["syntax-1","syntax-2","syntax-3","syntax-4"],
   intent:"括弧の間隔で残り時間を見積もれるようにする。",
-  composition:"《SHAPESHIFT Festival》の格子と《OpenAI DevDay 2025》の時計に着目。「縮む角括弧」は数字の両側、「桁の分解」は分・秒・小数ごと、「残量の格子」は点灯した升の数で残り時間を示す。",
+  composition:"《SHAPESHIFT Festival》の格子と《OpenAI DevDay 2025》の時計に着目。「縮む角括弧」は数字の両側、「桁の分解」は分・秒・小数ごと、「残量の格子」は点灯した升の数で残り時間を示す。「文字列の区間木」は題名を半分ずつに割って枝の先へ下ろし、文字と地の二色で組む。",
   type:"太い等幅書体。数字の位置を固定し、その外側で括弧を動かす。",
   color:"三組。深緑の地に黄緑、淡青に濃紺と青、焦茶に生成りと橙。濃く灯した升を残量、薄い升を経過分にする。",
   surface:"平らな地に数字・括弧・細い線だけを置く。",
   avoid:"動く括弧に押し潰された数字、桁が変わるたびにずれる数字。",
-  input:"残り時間は再生時刻から計算し、終わると最初に戻る。"
+  input:"残り時間は再生時刻から計算し、終わると最初に戻る。「文字列の区間木」は時刻を示さない。二字以上の題名で候補に入る。"
  },
  {
   id:"toolpath",name:"道具の通り道で描く",group:artDirectionGroups[3],collection:"emerging",example:["線を彫る",""],
-  look:"toolpath",compositions:["toolpath-1","toolpath-2","toolpath-3"],
+  look:"toolpath",compositions:["toolpath-1","toolpath-2","toolpath-3","toolpath-4"],
   intent:"刃先や糸がどこを通ったか、線からたどれるようにする。",
-  composition:"《Milling》の平行な切削と《Radical Textiles》の折り返しに着目。「平行な切削」は字画の芯、「横糸の折り返し」は左右の往復、「試し彫り」は一度目と重ね彫りの比較で道筋を見せる。",
+  composition:"《Milling》の平行な切削と《Radical Textiles》の折り返しに着目。「平行な切削」は字画の芯、「横糸の折り返し」は左右の往復、「試し彫り」は一度目と重ね彫りの比較で道筋を見せる。「文字の削り出しの工程」は彫り終えた字と、工具跡だけの字を一行に並べ、文字と地の二色で組む。",
   type:"太いゴシックの字画に、細い経路を通す。",
   color:"三組。濃い青緑に生成り、生成りに紺、紺に白。差し色は折り返しの点や一度目の線に使う。",
   surface:"刃先の丸みを線の端に残し、隣り合う線の隙間から地を見せる。",
-  avoid:"隙間が埋まって塗り面に見える線、加工図に見える寸法の付記。"
+  avoid:"隙間が埋まって塗り面に見える線、加工図に見える寸法の付記。",
+  input:"「文字の削り出しの工程」は二字以上の題名で候補に入る。"
  },
  {
   id:"duplex",name:"改行を保ったまま濃淡を動かす",group:artDirectionGroups[4],collection:"emerging",example:["言葉の間を光が渡る。",""],
@@ -649,14 +653,14 @@ const artDirections=[
  },
  {
   id:"signal",name:"音や脈を、固有の字形にする",group:artDirectionGroups[4],collection:"conditions",example:["響","PULSE STUDIES"],
-  look:"signal",compositions:["signal-1","signal-2","signal-3"],
+  look:"signal",compositions:["signal-1","signal-2","signal-3","signal-4"],
   intent:"速さや強弱の異なる信号を、字幅・傾き・太さの違いに置き換える。",
-  composition:"《Rejenerated》と《Types per Minute》の、入力が字形を変える点に着目。「三つの波形」は一列、「脈の輪」は円、「時差の活字」は時間をずらした七段で信号と字を対応させる。",
+  composition:"《Rejenerated》と《Types per Minute》の、入力が字形を変える点に着目。「三つの波形」は一列、「脈の輪」は円、「時差の活字」は時間をずらした七段で信号と字を対応させる。「文字の波形包絡」は信号の山が通る字だけを濃くし、文字と地の二色で組む。",
   type:"太いゴシック。同じ語を、信号の速さや強弱に応じて幅・傾き・太さだけ変える。",
   color:"三組。濃紫に淡黄・桃・青紫、淡黄緑に深緑・臙脂・青、深緑に淡緑・橙・水色。波形と対応する字を同じ色にする。",
   surface:"平らな地に字と細い波形だけを置き、現在の位置を点で示す。",
   avoid:"対応する波形のない揺れ、平らで強弱の読めない波形。",
-  input:"三つの模擬信号で動く。マイクや身体のセンサーは使わない。"
+  input:"三つの模擬信号で動く。マイクや身体のセンサーは使わない。「文字の波形包絡」は再生時刻で動く。二字以上の題名で候補に入る。"
  },
  {
   id:"decline",name:"失われる量を、字の残り方で示す",group:artDirectionGroups[4],collection:"conditions",example:["氷","移ろう輪郭"],
@@ -681,25 +685,25 @@ const artDirections=[
  },
  {
   id:"footnote",name:"脚注が本文を追い越す",group:artDirectionGroups[2],collection:"conditions",example:["海まで歩いた","潮が満ちるまで"],
-  look:"footnote",compositions:["footnote-1","footnote-2","footnote-3"],
+  look:"footnote",compositions:["footnote-1","footnote-2","footnote-3","footnote-4"],
   intent:"注の出発点を本文の一字に残し、注そのものに一頁分の面積を与える。",
-  composition:"《Footnote》の一行への応答と《Size Matters》の大きな脚注に着目。「一字からの引き出し」は引き出し線、「向かいのページ」は見開き、「欄外の折り返し」は上の大きな欄で注へ渡す。",
+  composition:"《Footnote》の一行への応答と《Size Matters》の大きな脚注に着目。「一字からの引き出し」は引き出し線、「向かいのページ」は見開き、「欄外の折り返し」は上の大きな欄で注へ渡す。「文字の注釈残響」は本文の一字を濃くして同じ字を小さく三度上へ送り、文字と地の二色で組む。",
   type:"太い明朝。主題を小さな本文、副題を大きな注として組む。",
   color:"三組。紙白に墨と朱、生成りに濃紺と青、濃紫に生成りと珊瑚色。本文の参照位置と注番号を同じ差し色で結ぶ。",
   surface:"平らな面を本文と注に分け、注に一頁分の面積を与える。",
   avoid:"どの字から始まったか分からない注、本文と同じ大きさの注。",
-  input:"副題が注になる。空なら、選んだ一字を拡大する。"
+  input:"副題が注になる。空なら、選んだ一字を拡大する。「文字の注釈残響」では副題を下に小さく添える。二字以上の題名で候補に入る。"
  },
  {
   id:"binding",name:"背を開くと、目次になる",group:artDirectionGroups[0],collection:"conditions",example:["窓・波・夜・灯","光の目次"],
-  look:"binding",compositions:["binding-1","binding-2","binding-3"],
+  look:"binding",compositions:["binding-1","binding-2","binding-3","binding-4"],
   intent:"一冊の背を索引にして、選んだ語を隣の見開きで読む。",
-  composition:"《Anthology for Listening Vol. II》の背の内側と《Everything Is a Projection》の背の外側に着目。「背に挟んだ栞」は左の背、「二つの扉」は中央の背、「天綴じの索引」は上辺の目次から見開きを開く。",
+  composition:"《Anthology for Listening Vol. II》の背の内側と《Everything Is a Projection》の背の外側に着目。「背に挟んだ栞」は左の背、「二つの扉」は中央の背、「天綴じの索引」は上辺の目次から見開きを開く。「文字の折込ページ」は右端の頁を折り込んで題名の終わりを折り目の先へ送り、文字と地の二色で組む。",
   type:"太い明朝。目次の項目は小さく揃え、選んだ項目だけを頁いっぱいに組む。",
   color:"三組。生成りに深緑と朱、深緑に生成りと黄、淡紫に濃紫と臙脂。選んだ項目と開いた頁を同じ差し色でつなぐ。",
   surface:"綴じ目に淡い影を置き、背と頁の境を示す。",
   avoid:"見開きを切り替えると隠れる目次、選んだ項目と違う頁の色。",
-  input:"主題を「・」で区切ると目次になる。区切りがなければ一字が一項目になる。目次の並ぶ向きにドラッグするか、矢印キーで選ぶ。"
+  input:"主題を「・」で区切ると目次になる。区切りがなければ一字が一項目になる。目次の並ぶ向きにドラッグするか、矢印キーで選ぶ。「文字の折込ページ」は目次を作らず、題名を一行で組む。"
  },
  {
   id:"emboss",name:"点字と活字を一枚に組む",group:artDirectionGroups[3],collection:"conditions",example:["ひかり","hikari"],

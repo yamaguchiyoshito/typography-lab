@@ -88,19 +88,24 @@ for(const page of ['lab.html','theater.html','catalog.html','composition.html','
 }
 const [active,looks,compositions,directions]=vm.runInNewContext(artFiles.map(f=>readFileSync(resolve(docs,f),'utf8')).join('\n;\n')
  +'\n;[ArtDirection.activeProfiles,artLooks,[...artCompositions.values()],artDirections]',{window:{}});
+const techniqueNames=JSON.parse(vm.runInContext('JSON.stringify(modes.map(m=>m[0]))',scope));
 // Directions only refer to looks and compositions. Nothing may dangle or be orphaned.
 assert.deepEqual([...new Set(Array.from(directions,d=>d.look))].sort(),Object.keys(looks).sort());
 const referred=new Set(Array.from(directions,d=>[...d.compositions]).flat());
 assert.deepEqual([...referred].sort(),Array.from(compositions,c=>c.id).sort());
+for(const d of directions)assert.equal(new Set(Array.from(d.compositions,id=>compositions.find(c=>c.id===id).tech)).size,d.compositions.length,d.id+' uses each technique once');
 for(const d of directions)for(const id of d.compositions){
  const c=compositions.find(c=>c.id===id);
  assert(Number.isInteger(c.tech)&&c.tech>=1&&c.tech<=count,id+' names a registered technique');
  assert(c.params.length===2&&c.params.every(([a,b])=>0<=a&&a<=b&&b<=100),id+' has two slider ranges');
  assert(!c.preview||c.preview.length===2&&c.preview.every((v,i)=>c.params[i][0]<=v&&v<=c.params[i][1]),id+' starts inside its ranges');
+ assert(c.minGlyphs===undefined||Number.isInteger(c.minGlyphs)&&c.minGlyphs>1,id+'.minGlyphs');
+ assert(c.script===undefined||c.script==='ja',id+'.script');
+ if(c.minGlyphs||c.script)assert(d.input?.includes('「'+techniqueNames[c.tech-1]+'」'),d.id+' says which titles suit '+id);
  assert(!c.palettes||c.palettes.every(i=>looks[d.look].colors[i]),id+' names colours of '+d.look);
 }
 // The wording must agree with what is generated.
-const techniqueNames=JSON.parse(vm.runInContext('JSON.stringify(modes.map(m=>m[0]))',scope)),kanjiNumber=n=>'零一二三四五六七八九'[n];
+const kanjiNumber=n=>'零一二三四五六七八九'[n];
 const ruleFields=['intent','composition','type','color','surface','avoid'],steering=/ドラッグ|キーで|つまみ|共有URL|副題が空|区切る(?:と|か)/;
 for(const d of directions){
  for(const key of ruleFields)assert(/。$/.test(d[key]),d.id+'.'+key+' is a complete rule');

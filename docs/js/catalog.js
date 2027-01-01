@@ -98,7 +98,9 @@ const artAliases={
 };
 function artSample(p,recipeIndex=0){
  const reg={effects:modes,layouts:layoutPresets,typography:typographyPresets,backgrounds:backgroundRows,fonts:fontPresets};
- const [text,subtitle]=p.example||['認識のかたち',''];
+ let [text,subtitle]=p.example||['認識のかたち',''];
+ // Some techniques show nothing with a title of one glyph.
+ if(!ArtDirection.suitsTitle(p.compositions?.[recipeIndex]||{},text))text='認識のかたち';
  const s=ArtDirection.generate({text,time:.8},reg,p.id,{random:()=>.41,recipeIndex});
  if(subtitle)s.subtitle=subtitle;
  if(p.id==='swiss')s.subtitle='Forms of Perception';
@@ -138,6 +140,7 @@ function popCatalogSample(e){
  return s;
 }
 function catalogSample(e){
+ if(e.borrowed)return e.sample;
  if(!e.axis&&isArtStudy(e.id-1)){
   const study=artStudies[e.id-1-artStudyFirst];
   return artSample(ArtDirection.byId.get(study.direction),study.index);
@@ -146,8 +149,14 @@ function catalogSample(e){
 function catalogSampleLink(s){if(s.artDirection==='swiss'||artStudyColors[s.artDirection])return artLink(s);const {tech,...params}=s;delete params.artDirection;return './lab.html?tech='+tech+'#'+new URLSearchParams({...params,play:0})}
 const libraries={palette:paletteEntries,artDirection:artEntries,silhouette:silEntries,format:formatEntries,effect:effectEntries,typography:axisEntries(orderedTypographyPresets(),'typography'),layout:axisEntries(orderedLayoutPresets(),'layout'),background:backgroundEntries};
 let entries=effectEntries,cats=[],axis='effect';
+// A direction also uses techniques filed under another category. They join its
+// own ones only while that direction is the chosen category.
+const borrowedEntries=ArtDirection.activeProfiles.flatMap(p=>p.compositions.flatMap((c,i)=>{
+ const e=effectEntries[c.tech-1];
+ return e.category===p.name?[]:[{...e,id:'borrowed-'+p.id+'-'+e.id,number:e.id,borrowed:true,category:p.name,sample:artSample(p,i)}];
+}));
 const visibleLibrary=key=>key==='layout'&&!$('showExperimentalLayouts').checked?libraries.layout.filter(e=>isRecommendedLayout(e.preset)):key==='typography'&&!$('showExperimentalTypography').checked?libraries.typography.filter(e=>isRecommendedTypography(e.preset)):libraries[key];
-const allEntries=new Map(Object.values(libraries).flat().map(e=>[String(e.id),e]));
+const allEntries=new Map([...Object.values(libraries).flat(),...borrowedEntries].map(e=>[String(e.id),e]));
 for(const p of ArtDirection.activeProfiles){
  for(const e of allEntries.values())if(e.category===p.name)e.search+=' '+normalize(artAliases[p.id]||'');
 }
@@ -167,7 +176,7 @@ function selectAxis(next){const previous=axis;axis=next;refFilter.value='';
  if(axis!=='artDirection'&&state.view==='references')state.view='grid';
  if(axis==='artDirection'&&previous!=='artDirection'&&state.sort==='category'){state.sort='number';$('sort').value='number'}entries=visibleLibrary(axis);$('layoutScope').hidden=axis!=='layout';$('typographyScope').hidden=axis!=='typography';cats=Array.from(new Set(entries.map(e=>e.category)));state.category='';state.query='';state.tags.clear();$('query').value='';$('category').replaceChildren(new Option('すべて',''));$('tags').replaceChildren();
  $('overviewStats').textContent=axis==='silhouette'?silhouetteActiveAssets.length+'素材 · '+silhouetteLayouts.length+'構図 · '+silhouetteInteractions.length+'種の重ね方':entries.length+(axis==='artDirection'?'方向性':'技法')+' · '+cats.length+'カテゴリ';
- for(let c of cats)$('category').append(new Option(c+'（'+entries.filter(e=>e.category===c).length+'）',c));
+ for(let c of cats)$('category').append(new Option(c+'（'+(axis==='effect'?[...entries,...borrowedEntries]:entries).filter(e=>e.category===c).length+'）',c));
  for(let [tag] of tagRules){let n=entries.filter(e=>e.tags.includes(tag)).length;if(!n)continue;let btn=button(tag,'tag',()=>{state.tags.has(tag)?state.tags.delete(tag):state.tags.add(tag);render()});btn.dataset.tag=tag;let count=document.createElement('small');count.textContent=n;btn.append(count);$('tags').append(btn)}
  for(const b of document.querySelectorAll('[data-axis]'))b.setAttribute('aria-pressed',String(b.dataset.axis===axis));render();
 }
@@ -197,7 +206,7 @@ function card(e){let a=document.createElement('a');a.className='entry';a.href=e.
  if(artReferences[e.preset]?.length)article.append(referenceDisclosure(e.preset));
  return article;
 }
-function render(){const words=normalize(state.query.trim()).split(/\s+/).filter(Boolean);let list=entries.filter(e=>(!state.category||e.category===state.category)&&words.every(w=>e.search.includes(w))&&[...state.tags].every(tag=>e.tags.includes(tag)));if(state.sort==='newest')list.sort((a,b)=>(b.number??b.id)-(a.number??a.id));else if(state.sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'ja'));else if(state.sort==='category')list.sort((a,b)=>cats.indexOf(a.category)-cats.indexOf(b.category)||(a.number??a.id)-(b.number??b.id));
+function render(){const words=normalize(state.query.trim()).split(/\s+/).filter(Boolean);let list=(axis==='effect'&&state.category?[...entries,...borrowedEntries]:entries).filter(e=>(!state.category||e.category===state.category)&&words.every(w=>e.search.includes(w))&&[...state.tags].every(tag=>e.tags.includes(tag)));if(state.sort==='newest')list.sort((a,b)=>(b.number??b.id)-(a.number??a.id));else if(state.sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'ja'));else if(state.sort==='category')list.sort((a,b)=>cats.indexOf(a.category)-cats.indexOf(b.category)||!!a.borrowed-!!b.borrowed||(a.number??a.id)-(b.number??b.id));
  const gallery=state.view==='references',tokyo=refFilter.value==='tokyo';
  const nav=document.querySelector('.field-links');
  nav.hidden=axis!=='artDirection';

@@ -116,6 +116,7 @@ async function renderStudies(p){
   $('word').value='認識のかたち';
   $('subtitle').value='Forms of Perception';
   resize();
+  // General techniques shared with these directions are tested in art-parts.
   const ids=[],images=new Set(),issues=[],groups=[];
   const probe=document.createElement('canvas');
   probe.width=256;probe.height=144;
@@ -133,6 +134,7 @@ async function renderStudies(p){
    const studies=!!artStudyColors[profile.id];
    if(studies)groups.push({id:profile.id,name:profile.name,ids:recipes.map(r=>r[0])});
    for(const [i,[tech]] of recipes.entries()){
+    if(studies&&!artPageTechs.has(tech))continue;
     const label=profile.id+' #'+tech;
     ids.push(tech);
     const native=profile.id==='swiss'?isSwissEffect:profile.id==='pop-art'?isPopEffect:isArtStudy;

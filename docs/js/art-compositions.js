@@ -4,6 +4,7 @@
 // compositions may use the same technique with different ranges.
 // params: ranges for the two sliders. preview: curated starting values.
 // palettes: indices into the look's colours when only some of them fit.
+// minGlyphs, script: titles for which the technique has something to show.
 const artCompositions=new Map();
 function addArtComposition(composition){
  if(artCompositions.has(composition.id))throw Error('Duplicate Art Direction composition '+composition.id);
@@ -112,3 +113,24 @@ addArtPageSeries("binding",1513,3,[[15,85],[18,82]],[65,45]);
 addArtPageSeries("emboss",1516,3,[[15,85],[36,82]],[65,65]);
 addArtPageSeries("ligature",1519,3,[[15,85],[18,82]],[56,52]);
 addArtPageSeries("rephrase",1522,3,[[15,85],[18,82]],[85,55]);
+// General techniques, each within the range that keeps the rule of its
+// direction. They draw the title in ink and ground, without accents, and accept
+// another layout or lettering. They come after the page compositions of a direction.
+addArtComposition({id:"seal-4",tech:95,params:[[30,65],[15,85]],preview:[48,72]});
+addArtComposition({id:"japanese-minimalism-4",tech:1186,params:[[15,85],[55,90]],preview:[62,75]});
+addArtComposition({id:"new-wave-4",tech:1220,params:[[10,85],[70,90]],preview:[20,85]});
+addArtComposition({id:"constructivism-4",tech:155,params:[[45,70],[10,25]],preview:[55,14]});
+addArtComposition({id:"futurism-4",tech:85,params:[[30,60],[10,35]],preview:[42,18]});
+addArtComposition({id:"zuan-4",tech:1144,params:[[20,80],[35,75]],preview:[50,60],minGlyphs:3});
+addArtComposition({id:"brutalism-4",tech:1208,params:[[25,55],[55,80]],preview:[40,72]});
+addArtComposition({id:"jazz-4",tech:82,params:[[60,85],[40,80]],preview:[78,62]});
+addArtComposition({id:"concrete-poetry-4",tech:230,params:[[5,20],[30,88]],preview:[12,70],script:"ja"});
+addArtComposition({id:"binding-4",tech:493,params:[[45,85],[55,88]],preview:[62,75]});
+addArtComposition({id:"light-4",tech:1155,params:[[45,85],[60,88]],preview:[62,78]});
+addArtComposition({id:"perspective-4",tech:1166,params:[[15,55],[40,62]],preview:[35,52]});
+addArtComposition({id:"syntax-4",tech:254,params:[[28,42],[70,90]],preview:[35,85],minGlyphs:2});
+addArtComposition({id:"toolpath-4",tech:1193,params:[[35,72],[55,88]],preview:[52,75],minGlyphs:2});
+addArtComposition({id:"footnote-4",tech:1188,params:[[12,85],[60,88]],preview:[45,80],minGlyphs:2});
+addArtComposition({id:"nouveau-4",tech:192,params:[[40,80],[10,40]],preview:[62,20]});
+addArtComposition({id:"bauhaus-4",tech:45,params:[[45,72],[55,68]],preview:[60,62],minGlyphs:2});
+addArtComposition({id:"signal-4",tech:199,params:[[72,92],[35,85]],preview:[85,78],minGlyphs:2});
