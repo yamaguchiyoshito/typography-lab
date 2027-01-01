@@ -24,7 +24,8 @@ let maskRevision=0;
 // A work taken up again beside a jacket may ask for letters read on a finer grid, and for the
 // colours of the page in place of its own. See jacket-retouch.js. Everything else is as before.
 // A finer cell is a whole number of pixels of the canvas, or the cells would show as a mesh.
-let letterFineness=1,frameColours=null;
+// Or the title is set plain, with the technique about it: jacket-ornaments.js.
+let letterFineness=1,frameColours=null,frameLetters=null;
 function rebuild(){maskRevision++;dirty=false;components=null;analysisCache={};fs=drawMask(mc,mask,word());step=Math.max(3,Math.ceil(Math.sqrt(W*H/36000)));if(letterFineness>1)step=Math.max(1,Math.round(step*DPR/letterFineness))/DPR;pts=sample(mc);drawMask(tc,target,targetWord);targetPts=sample(tc);gw=Math.ceil(W/step);gh=Math.ceil(H/step);grid=new Float32Array(gw*gh);for(const p of pts)grid[Math.floor(p.y/step)*gw+Math.floor(p.x/step)]=1e4;
 for(let y=1;y<gh-1;y++)for(let x=1;x<gw-1;x++){let j=y*gw+x;if(grid[j])grid[j]=Math.min(grid[j],grid[j-1]+1,grid[j-gw]+1,grid[j-gw-1]+1.414,grid[j-gw+1]+1.414)}
 for(let y=gh-2;y>0;y--)for(let x=gw-2;x>0;x--){let j=y*gw+x;if(grid[j])grid[j]=Math.min(grid[j],grid[j+1]+1,grid[j+gw]+1,grid[j+gw+1]+1.414,grid[j+gw-1]+1.414)}
@@ -151,7 +152,7 @@ function geoProject(x,y,z,ang,depth=1){let X=x*Math.cos(ang)+z*Math.sin(ang),Z=-
 function geoGlyphPath(fn){let n=glyphs.length;let data=glyphs.map((g,i)=>({g,p:fn(i/n*TAU+t*.18)})).sort((a,b)=>(b.p[2]||0)-(a.p[2]||0));for(let {g,p} of data)glyph(g.ch,p[0],p[1],.55,0,.82)}
 function geo4(v,a,b,dist=3.5){let [x,y,z,w]=v,c=Math.cos(a),d=Math.sin(a);[x,w]=[x*c-w*d,x*d+w*c];c=Math.cos(b);d=Math.sin(b);[y,z]=[y*c-z*d,y*d+z*c];let k=dist/(dist-w);return geoProject(x*k*.65,y*k*.65,z*k*.65,.4,1)}
 function paintRenderFrame(renderTarget=null){const displayCtx=ctx,priorRatio=activeRasterRatio;if(renderTarget){ctx=renderTarget.ctx;activeRasterRatio=renderTarget.ratio??1}else if(typeof typographyMode!=='undefined'&&(typographyMode!=='original'||layoutMode!=='original'))activeRasterRatio=DPR;const colours=frameColours?.();try{ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle=bg();ctx.fillRect(0,0,W,H);ctx.fillStyle=ink();ctx.strokeStyle=ink();ctx.lineWidth=1;const a=values[mode][0]/100,b=values[mode][1]/100,CX=W/2,CY=H/2;
-renderers[mode](a,b,CX,CY);ctx.globalAlpha=1;ctx.lineWidth=1;colours?.paint(ctx)}finally{colours?.restore();ctx=displayCtx;activeRasterRatio=priorRatio}}
+(frameLetters||renderers[mode])(a,b,CX,CY);ctx.globalAlpha=1;ctx.lineWidth=1;colours?.paint(ctx)}finally{colours?.restore();ctx=displayCtx;activeRasterRatio=priorRatio}}
 const pendingFontRenders=new Set();
 function render(){
  if(!thumbMode&&!document.body.hasAttribute("data-composition")){

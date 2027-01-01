@@ -45,9 +45,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await p.waitForFunction(t=>current.state.text===t&&current.state.jacketLayout&&!musicTextPending,title);
  const drawn=await p.evaluate(()=>{const keep=settings.axes,from=current.rawState??current.state,listed=[...jacketOpenClose,...jacketOpenReach,...jacketOpenFigures];settings.axes=new Set(['tech','typography','layout','params','font','background']);
   const run=text=>{let s={...from,text};return Array.from({length:900},()=>s=musicArtworkPrepare({...generateRaw(s),text},true))},made=new Set([...artCompositions.values()].map(c=>c.tech));
-  const ja=run(from.text),en=run('Space Exploration Disaster');
+  const every=run(from.text),latin=run('Space Exploration Disaster'),
+   // Where the title is set plain, the technique is the ornament about it and need not be read.
+   plain=s=>!jacketOrnaments[jacketLayoutParse(s._albumBg)?.ornament?.kind]?.letters,ja=every.filter(plain),en=latin.filter(plain);
   settings.axes=new Set(['tech']);const font=from.font,held=run(from.text).every(s=>s.font===font);settings.axes=keep;
-  return {face:ja.filter(s=>!japaneseFonts.has(s.font)).length,faces:new Set(ja.map(s=>s.font)).size,shut:ja.filter(s=>!jacketClocks.includes(s.tech)).filter(s=>!jacketReads(s.text,s.tech)||!made.has(s.tech)&&!listed.includes(s.tech)).map(s=>s.tech),techs:new Set(ja.map(s=>s.tech)).size,near:ja.filter(s=>!jacketClocks.includes(s.tech)).filter((s,i,ja)=>ja.slice(Math.max(0,i-8),i).some(q=>q.tech===s.tech)).length,
+  return {face:every.filter(s=>!japaneseFonts.has(s.font)).length,faces:new Set(ja.map(s=>s.font)).size,shut:ja.filter(s=>!jacketClocks.includes(s.tech)).filter(s=>!jacketReads(s.text,s.tech)||!made.has(s.tech)&&!listed.includes(s.tech)).map(s=>s.tech),techs:new Set(ja.map(s=>s.tech)).size,near:ja.filter(s=>!jacketClocks.includes(s.tech)).filter((s,i,ja)=>ja.slice(Math.max(0,i-8),i).some(q=>q.tech===s.tech)).length,
    enFaces:new Set(en.map(s=>s.font)).size,enTechs:new Set(en.map(s=>s.tech)).size,enGrid:en.filter(s=>jacketGrids.has(s.tech)).length,held,foreign:[...ja,...en].filter(s=>jacketForeign.has(s.tech)&&!jacketClocks.includes(s.tech)).length,clocks:[...ja,...en].filter(s=>jacketClocks.includes(s.tech)).length}});
  assert.equal(drawn.foreign,0,'no words or signs of their own');
  // The clocks show the time of the song, and are only two: they come now and then.

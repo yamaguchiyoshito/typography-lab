@@ -7,6 +7,9 @@
 // Columns moved by part of a pixel leave seams: there each row lends its light to the next.
 const jacketSeamed=new Set([641]);
 function jacketRetouch(state){
+ const about=jacketOrnamentOf(state);
+ frameLetters=about&&jacketOrnaments[about.kind].letters?jacketOrnamentLetters(about.kind):null;
+ if(frameLetters){letterFineness=jacketCoarse.has(state.tech)?3:1;frameColours=null;return}
  const on=!!state.fine&&jacketFine.has(state.tech),seamed=on&&jacketSeamed.has(state.tech);
  letterFineness=on&&jacketCoarse.has(state.tech)?3:1;
  frameColours=seamed||on&&jacketTinted.has(state.tech)?()=>jacketColours(seamed):null;

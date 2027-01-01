@@ -819,7 +819,7 @@ function prefetch(force = false) {
    do {
     rawState = musicArtworkPrepare(lyricsPrepare(audioBgPrepare(generateRaw(from))), true);
     state = musicTransform(rawState);
-   } while (++draws < 8 && !jacketSuits(jacketLayoutParse(state.jacketLayout)?.id, state.tech));
+   } while (++draws < 8 && !jacketStands(state));
    const bitmap = await requestRender(state, 0, false, generation);
    if (generation !== epoch) {
     bitmap.close();
@@ -1775,5 +1775,5 @@ $('notice').classList.add('visible');
 setTimeout(() => {
  if (!ready) notify('描画エンジンを準備できませんでした。ページを再読み込みしてください。', 10000);
 }, 15000);
-renderer.src = './lab.html?thumbnail=1&theater=1&v=568698c4';
+renderer.src = './lab.html?thumbnail=1&theater=1&v=5f0d06e8';
 wake();

@@ -125,7 +125,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   token:jacketLayoutParse('plate.137.600'),wide:jacketLayoutParse('plate.137.1600x900'),high:jacketLayoutParse('plate.137.800x1200'),slim:jacketLayoutParse('plate.137.300x900'),old:jacketLayoutParse('plate.137'),paper:jacketLayoutParse('plate.137.600x900~optic-film').paper,wrong:jacketLayoutParse('plate.137.600.1'),
   scaled:jacketLayoutIds.every(id=>{const a=jacketPlan(id,137,800,500,600),b=jacketPlan(id,137,2400,1500,600);return a.pictures.every((q,i)=>Math.abs(q.w*3-b.pictures[i].w)<1e-6&&Math.abs(q.x*3-b.pictures[i].x)<1e-6)})
  }));
- assert.deepEqual(sizes,{few:['half','cross','slip','split','chips','rules'],none:['stamp','row','column','corners','veil'],all:true,token:{id:'plate',seed:137,side:600,ratio:1,paper:''},wide:{id:'plate',seed:137,side:1600,ratio:1600/900,paper:''},high:{id:'plate',seed:137,side:1200,ratio:800/1200,paper:''},slim:{id:'plate',seed:137,side:900,ratio:1,paper:''},old:{id:'plate',seed:137,side:0,ratio:1,paper:''},paper:'optic-film',wrong:null,scaled:true});
+ assert.deepEqual(sizes,{few:['half','cross','slip','split','chips','rules'],none:['stamp','row','column','corners','veil'],all:true,token:{id:'plate',seed:137,side:600,ratio:1,paper:'',ornament:null},wide:{id:'plate',seed:137,side:1600,ratio:1600/900,paper:'',ornament:null},high:{id:'plate',seed:137,side:1200,ratio:800/1200,paper:'',ornament:null},slim:{id:'plate',seed:137,side:900,ratio:1,paper:'',ornament:null},old:{id:'plate',seed:137,side:0,ratio:1,paper:'',ornament:null},paper:'optic-film',wrong:null,scaled:true});
 
  // Type across the jacket: untouched away from the type, legible around it, with
  // or without the picture in the letters.
