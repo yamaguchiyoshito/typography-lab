@@ -18,7 +18,7 @@ function sleeveLetter(d,letter,x,y,w,h,color){
 
 function paintJazz(d){
  const {ctx:c,w,h,u,title,sub,ink,bg,accent,a,b,index,fit}=d;
- const letters=d.chars(title).filter(ch=>ch.trim()),initial=letters[0],z=sleeveScale(d);
+ const letters=d.chars(title).filter(ch=>ch.trim()),initial=d.lead||letters[0],z=sleeveScale(d);
  const ratio=.25+.60*a, margin=.044*u;
  if(index===0){
   // The first letter is the portrait. The same type is set in reverse
@@ -272,7 +272,7 @@ const sleeveCounter=(()=>{
 function paintPolish(d){
  const {ctx:c,w,h,u,ink,bg,accent,title,sub,index,a,b,fit}=d;
  const z=sleeveScale(d),span=(.35+.45*a)*u,angle=(b-.5)*Math.PI/7.5;
- const letter=d.chars(title)[0];
+ const letter=d.lead||d.chars(title)[0];
  function caption(x,y,width,depth,curve){
   c.save();c.translate(x,y);c.rotate(angle);
   sleeveArc(d,title,0,0,width,depth*z,curve,ink,.024,.067);

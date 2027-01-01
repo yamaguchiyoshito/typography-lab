@@ -137,7 +137,7 @@ function paintBrutalism(d){
   // adjoining panel; never force a phone cover into two thin columns.
   const stacked=h>w*1.12;
   const cut=.44+.20*b,cw=stacked?w:w*cut,ch=stacked?h*cut:h;
-  const glyph=d.chars(title).find(c=>/[\p{L}\p{N}]/u.test(c))||d.chars(title)[0]||' ';
+  const glyph=d.lead||d.chars(title).find(c=>/[\p{L}\p{N}]/u.test(c))||d.chars(title)[0]||' ';
   ctx.save();ctx.beginPath();ctx.rect(0,0,cw,ch);ctx.clip();
   const reach=1.075+.28*a;
   press(glyph,-cw*.074,-ch*.063,cw*reach,ch*reach,ink);ctx.restore();

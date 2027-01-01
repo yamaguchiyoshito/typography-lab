@@ -134,3 +134,30 @@ addArtComposition({id:"footnote-4",tech:1188,params:[[12,85],[60,88]],preview:[4
 addArtComposition({id:"nouveau-4",tech:192,params:[[40,80],[10,40]],preview:[62,20]});
 addArtComposition({id:"bauhaus-4",tech:45,params:[[45,72],[55,68]],preview:[60,62],minGlyphs:2});
 addArtComposition({id:"signal-4",tech:199,params:[[72,92],[35,85]],preview:[85,78],minGlyphs:2});
+
+// Compositions which enlarge a single character of the title. Any letter can
+// take that place; the reading order never depends on it. A state keeps the
+// position among the visible characters, counted from 1. Without one the
+// composition uses its own first character, as it always did.
+const artLeadTechs=new Set(['pop-art-5','brutalism-2','jazz-1','jazz-2','polish-2','polish-3','typewriter-1','plate-1','plate-2','plate-3'].map(id=>artCompositions.get(id).tech));
+function validArtLead(tech,value){
+ const n=Number(value);
+ return artLeadTechs.has(Number(tech))&&Number.isInteger(n)&&n>0&&n<=32?n:0;
+}
+function artGlyphs(text){
+ return typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('ja',{granularity:'grapheme'}).segment(text)].map(p=>p.segment):Array.from(text);
+}
+const artLeadGlyph=(text,n)=>n?artGlyphs(text).filter(g=>g.trim())[n-1]||'':'';
+// Every letter and number can be chosen by hand. A variation only draws those
+// which stand well alone: no small kana, and the initials of Latin words.
+function artLeadOptions(text){
+ const rows=[];let n=0,prev='';
+ for(const glyph of artGlyphs(text)){
+  if(glyph.trim()){
+   n++;
+   if(/^[\p{L}\p{N}]/u.test(glyph))rows.push({n,glyph,strong:!/^[ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮー々]/u.test(glyph)&&!(/^\p{Script=Latin}/u.test(glyph)&&/^[\p{Script=Latin}'’]/u.test(prev))});
+  }
+  prev=glyph;
+ }
+ return rows;
+}

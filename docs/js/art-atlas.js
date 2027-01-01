@@ -96,7 +96,7 @@ const atlasStudies=(()=>{
   const width=w-.14*u,height=h*.70,nx=Math.max(1,Math.floor(width/cell)),ny=Math.max(1,Math.floor(height/advance));
   const left=(w-cell*(nx-1))/2,top=h*.41-(ny-1)*advance*.5;
   const extent=Math.min(height,width);
-  const glyph=index===0?sample(d,letters[0],Math.max(24,Math.round(extent/line))):null;
+  const glyph=index===0?sample(d,d.lead||letters[0],Math.max(24,Math.round(extent/line))):null;
   c.save();
   c.font=d.weight+' '+line*.92+'px '+d.font;c.textAlign='center';c.textBaseline='middle';
   // The carriage never shifts in x between impressions. Each impression
@@ -219,7 +219,7 @@ const atlasStudies=(()=>{
  function plate(d){
   const {ctx:c,w,h,u,title,sub,index,fit,ink,bg,accent,accent2,a,b}=d;
   const count=2+Math.round(a*4),zoom=1.5+2.5*b,s=scale(d);
-  const letter=d.chars(title)[0],pts=landmarks(d,letter,count);
+  const letter=d.lead||d.chars(title)[0],pts=landmarks(d,letter,count);
   let cx,cy,side,r;
   const loc=[];
   if(index===0){

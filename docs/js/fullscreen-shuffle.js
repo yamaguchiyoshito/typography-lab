@@ -8,9 +8,9 @@ function shuffledTechniques(exclude){
  return ids;
 }
 function shuffleSnapshot(){
- return {mode,...(labArtMode!=='free'?{artDirection:labArtCurrent,weight:$('weight').value,size:Number($('size').value)}:{}),typography:typographyMode,layout:layoutMode,font:$('font').value,ink:ink(),bg:bg(),...(artSpots?{spots:artSpots}:{}),background:{...currentBackground},format:{...currentFormat},silhouette:{...currentSilhouette},params:values[mode].slice(),seed,time:t};
+ return {mode,...(labArtMode!=='free'?{artDirection:labArtCurrent,weight:$('weight').value,size:Number($('size').value)}:{}),typography:typographyMode,layout:layoutMode,font:$('font').value,ink:ink(),bg:bg(),...(artSpots?{spots:artSpots}:{}),...(artLead?{lead:artLead}:{}),background:{...currentBackground},format:{...currentFormat},silhouette:{...currentSilhouette},params:values[mode].slice(),seed,time:t};
 }
-function sameShuffleAxes(a,b){return a&&a.mode===b.mode&&a.artDirection===b.artDirection&&JSON.stringify(a.silhouette)===JSON.stringify(b.silhouette)&&JSON.stringify(a.format)===JSON.stringify(b.format)&&a.typography===b.typography&&a.layout===b.layout&&a.font===b.font&&a.ink===b.ink&&a.bg===b.bg&&a.spots===b.spots&&JSON.stringify(a.background)===JSON.stringify(b.background)}
+function sameShuffleAxes(a,b){return a&&a.mode===b.mode&&a.artDirection===b.artDirection&&JSON.stringify(a.silhouette)===JSON.stringify(b.silhouette)&&JSON.stringify(a.format)===JSON.stringify(b.format)&&a.typography===b.typography&&a.layout===b.layout&&a.font===b.font&&a.ink===b.ink&&a.bg===b.bg&&a.spots===b.spots&&a.lead===b.lead&&JSON.stringify(a.background)===JSON.stringify(b.background)}
 function resetFullShuffle(){shuffleHistory=[shuffleSnapshot()];shuffleCursor=0;shuffleBag=shuffleTargets.has('effect')?shuffledTechniques(mode):[]}
 function syncFullShuffle(){
  const names=Object.keys(shuffleAxes).filter(key=>shuffleTargets.has(key)).map(key=>shuffleAxes[key]).join('・');
@@ -32,7 +32,7 @@ function applyShuffleSnapshot(state){
  values[state.mode]=state.params.slice();seed=state.seed;
  if(mode!==state.mode)selectMode(state.mode);
  else for(let j=0;j<2;j++){$('p'+j).value=state.params[j];$('val'+j).textContent=state.params[j]}
- artSpots=state.spots??'';
+ artSpots=state.spots??'';artLead=validArtLead(mode+1,state.lead);
  t=state.time;ripple=null;pointerTrail=[];dirty=true;
  if(!playing)render();
  syncShareUrl();
@@ -83,6 +83,7 @@ function stepFullTechnique(direction){
   next=labArtConstrain(next,axes);if(next.mode!==current.mode)next.time=0;
  }
  else if(artLook(next.mode)!==artLook(current.mode)||shuffleTargets.has('palette'))delete next.spots;
+ if(!artLeadTechs.has(next.mode+1))delete next.lead;
  // Parameter-only steps are valid even though no categorical axis changed.
  const parametersChanged=next.seed!==current.seed||next.params.some((v,i)=>v!==current.params[i]);
  if(sameShuffleAxes(current,next)&&!parametersChanged)return;
