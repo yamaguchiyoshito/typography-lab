@@ -23,7 +23,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  // same design small and large, and each colour with its share of the page.
  const drawn=await p.evaluate(()=>{
    const shot=(id,w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.scale(w/240,h/150);paintAlbumBackground(id,{c:x,W:240,H:150,a:1,s:1,seed:321,fg:'#fff8df',bg:'#374057'},albumPreviewTone);return c};
-   return ['planes','strata','contours','mosaic','radial','spectrum','veil'].flatMap(name=>[[2880,1800],[1400,2450]].map(([w,h])=>{
+   return ['planes','strata','contours','mosaic','radial','spectrum','veil','discs'].flatMap(name=>[[2880,1800],[1400,2450]].map(([w,h])=>{
      const big=shot('album-'+name,w,h),small=shot('album-'+name,w/5,h/5),d=big.getContext('2d').getImageData(0,0,w,h).data;let edges=0,soft=0;
      const at=(x,y,k)=>d[(y*w+x)*4+k],step=(x,y,X,Y)=>Math.abs(at(x,y,0)-at(X,Y,0))+Math.abs(at(x,y,1)-at(X,Y,1))+Math.abs(at(x,y,2)-at(X,Y,2));
      for(const turn of [0,1])for(let line=40;line<(turn?w:h)-40;line+=37)for(let q=8;q<(turn?h:w)-8;q++){
@@ -46,7 +46,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await p.click('[data-album-bg=album-field]');await p.waitForFunction(()=>current.state.background==='album-field'&&!!albumToneDecode(current.state.bgTone));assert.equal(calls,1);
  await p.screenshot({path:'/tmp/album4-theater-desktop.png'});
  const first=await p.evaluate(()=>({tone:current.state.bgTone,profile:albumToneDecode(current.state.bgTone),url:theaterUrl(),link:labUrl(current.state),images:screen.toDataURL()}));assert.equal(first.profile.version,2);assert.equal(first.profile.entries.length,12);assert(first.profile.entries.every(e=>Number.isFinite(e.x)&&Number.isFinite(e.y)&&Number.isFinite(e.spread)));assert(first.profile.entries.every(e=>e.weight>0));assert(first.url.includes('bgTone=')&&!first.url.includes(artData));
- const images=[first.images];for(const id of ['album-pigment','album-atmosphere','album-planes','album-strata','album-veil','album-contours','album-current','album-horizon','album-mosaic','album-radial','album-spectrum']){await p.click('[data-album-bg='+id+']');await p.waitForFunction(id=>current.state.background===id,id);images.push(await p.evaluate(()=>screen.toDataURL()));assert.equal(await p.evaluate(()=>current.state.bgTone),first.tone)}assert.equal(new Set(images).size,12);
+ const images=[first.images];for(const id of ['album-pigment','album-atmosphere','album-planes','album-strata','album-veil','album-contours','album-current','album-horizon','album-mosaic','album-radial','album-spectrum','album-flute','album-discs','album-weave']){await p.click('[data-album-bg='+id+']');await p.waitForFunction(id=>current.state.background===id,id);images.push(await p.evaluate(()=>screen.toDataURL()));assert.equal(await p.evaluate(()=>current.state.bgTone),first.tone)}assert.equal(new Set(images).size,15);
  await p.click('[data-album-bg=random]');await p.waitForFunction(()=>new URLSearchParams(location.hash.slice(1)).get('albumBgMode')==='random'&&albumBackgroundIds.has(current.state.background));
  await p.waitForFunction(()=>!musicTextPending);const randomFirst=await p.evaluate(()=>current.state.jacketLayout||current.state.background);
  await p.click('#closeMusic');await p.click('#next');await p.waitForFunction(old=>(current.state.jacketLayout||current.state.background)!==old&&albumBackgroundIds.has(current.state.background),randomFirst);
@@ -65,5 +65,5 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await p.goto(second.url);await p.waitForFunction(()=>typeof current!=='undefined'&&current?.state.bgTone===undefined?false:current?.state.bgTone===new URLSearchParams(location.hash.slice(1)).get('bgTone'));assert.equal(await p.evaluate(()=>current.state.bgTone),second.tone);assert.equal(await p.evaluate(()=>playing),false);
  await p.goto(second.link);await p.waitForFunction(()=>currentBackground?.tone===new URLSearchParams(location.hash.slice(1)).get('bgTone'));assert.equal(await p.evaluate(()=>currentBackground.tone),second.tone);
  await p.setViewportSize({width:390,height:844});await p.goto(second.url);await p.waitForFunction(()=>current!==null);await p.click('#musicSettings');await p.screenshot({path:'/tmp/album4-theater-mobile.png'});assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
- assert.deepEqual(errors,[]);console.log('Album backgrounds: 12 weighted tones, 12 distinct images, track change, random sequence, off, private URLs and Lab restore passed');
+ assert.deepEqual(errors,[]);console.log('Album backgrounds: 12 weighted tones, 15 distinct images, track change, random sequence, off, private URLs and Lab restore passed');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

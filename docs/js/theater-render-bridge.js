@@ -9,7 +9,7 @@ function initializeTheaterBridge(origin){
   if(e.source!==parent||(location.protocol!=='file:'&&e.origin!==location.origin))return;
   if(e.data?.type==='theater-jacket'){storeJacket(e.data.id,e.data.bitmap);return}
   if(e.data?.type!=='theater-render')return;
-  const {requestId,state:s,longSide}=e.data;
+  const {requestId,state:s,longSide,layers,held}=e.data;
   try{
    if(!s||!Number.isInteger(s.tech)||s.tech<1||s.tech>modes.length)throw Error('invalid state');
    const id=s.tech-1,subtitleBefore=!!subtitleText();
@@ -26,11 +26,12 @@ function initializeTheaterBridge(origin){
    const prior={DPR,w:canvas.width,h:canvas.height};
    if(longSide){DPR=Math.min(8,Math.max(DPR,n(longSide,960,200,2400)/Math.max(W,fullH)));canvas.width=Math.round(W*DPR);canvas.height=Math.round(fullH*DPR);ctx.setTransform(DPR,0,0,DPR,0,0)}
    try{
+    backgroundType=null;backgroundTypeWanted=!!layers;backgroundHeld=!!held;backgroundTime=s.bgTime===undefined?null:n(s.bgTime,0,0,10000000);
     const page=beginJacketPage(s);let quality=null;
     try{beginJacket(s);try{render()}finally{restoreJacketInk()}quality=page?.finish()}finally{page?.restore()}
-    const source=formattedOutput(),bitmap=await createImageBitmap(renderLyricFrame(source,s));send({type:'theater-result',requestId,bitmap,quality},[bitmap]);
+    const source=formattedOutput(),bitmap=await createImageBitmap(renderLyricFrame(source,s)),letters=backgroundType&&await createImageBitmap(backgroundType);send({type:'theater-result',requestId,bitmap,quality,letters},letters?[bitmap,letters]:[bitmap]);
    }
-   finally{if(longSide){DPR=prior.DPR;canvas.width=prior.w;canvas.height=prior.h;ctx.setTransform(DPR,0,0,DPR,0,0);dirty=true}}
+   finally{backgroundType=null;backgroundTypeWanted=backgroundHeld=false;backgroundTime=null;if(longSide){DPR=prior.DPR;canvas.width=prior.w;canvas.height=prior.h;ctx.setTransform(DPR,0,0,DPR,0,0);dirty=true}}
   }catch(err){send({type:'theater-result',requestId,error:String(err?.message??err)})}
  });
 }

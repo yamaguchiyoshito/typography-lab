@@ -158,7 +158,7 @@
        result.bg=palette.bg;result.ink=palette.ink;spots=palette.spots;
        result.background=place?'album-field':albumBackgroundIds.has(albumBgMode)?albumBgMode:albumBackgroundIds.has(_albumBg)?_albumBg:ids[(Number(s.seed)||0)%ids.length];
        if(place){result.jacketBack=jacketId;result.jacketLayout=_albumBg+'.'+jacketSide}
-       result.bgTone=profile.albumTone;result.bgStrength=100;result.bgScale=105;result.bgMotion=0;delete result.bgSignal;
+       result.bgTone=profile.albumTone;result.bgStrength=100;result.bgScale=105;result.bgMotion=!place&&albumMovingIds.has(result.background)?50:0;delete result.bgSignal;
      }
      result=ArtDirection.withSpots(result,spots||ArtDirection.recolour(s,result.ink,result.bg).spots);
      if(byId('musicJacketInk').checked&&jacketId)result.jacket=jacketId;
@@ -229,7 +229,7 @@
    if(JSON.stringify(state)===JSON.stringify(entry.state)){lastTime=positionTick;return}
    motionBusy=true;
    try{
-     const bitmap=await requestRender(state,0,false,g);
+     const bitmap=await requestRender(state,0,false,g,liveMotion());
      if(!selected||!wantsTime()||exporting||session!==token||current!==entry||g!==epoch||version!==updateVersion){bitmap.close();return}
      if(playing&&settings.duration<=.75&&Math.abs(averageLuma(bitmap)-averageLuma(entry.bitmap))>=46){bitmap.close();return}
      entry.bitmap.close();entry.bitmap=bitmap;entry.state=state;entry.rawState=raw;

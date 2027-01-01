@@ -76,14 +76,19 @@ const albumBackgroundRows=[
  ['album-planes','色面構成','色の面積比を非対称なハードエッジ色面として再構成。'],
  ['album-strata','色彩地層','色の面積比を層の厚みにし、細かな層理を一つのうねりで曲げる。'],
  ['album-veil','透過色面','色調を半透明の面として重ね、印刷物のような色面を形成。'],
- ['album-contours','色調の等高面','色を明るさの順に高さへ置き換え、等高線で刻む。'],
- ['album-current','色彩の流線','面積比に従う細い糸の束が、寄り、離れながら斜めに流れる。'],
+ ['album-contours','色調の等高面','色を明るさの順に高さへ置き換え、等高線で刻む。ゆっくり形を変える。'],
+ ['album-current','色彩の流線','面積比に従う細い糸の束が、寄り、離れながら斜めにゆっくり流れる。'],
  ['album-horizon','色の地平','明暗と上下の色分布を連続した地平のグラデーションに再構成。'],
  ['album-mosaic','色のモザイク','局所色の分布を細かな矩形セルで再構成。'],
- ['album-radial','色彩の焦点','色の重心を中心に、面積比どおりの同心円を溝とともに刻む。'],
- ['album-spectrum','色のスペクトラム','色の面積比を正確な幅の縦帯に翻訳する。']
+ ['album-radial','色彩の焦点','色の重心を中心に、面積比どおりの同心円を溝とともに刻む。輪はゆっくり広がる。'],
+ ['album-spectrum','色のスペクトラム','色の面積比を正確な幅の縦帯に翻訳する。'],
+ ['album-flute','縦溝ガラス','色の広がりを、溝のあるガラス越しに見る。ゆっくり移ろう。'],
+ ['album-discs','光の円','面積比に従う円が重なり、色を掛け合わせる。ゆっくり巡る。'],
+ ['album-weave','格子織','色の順と面積比を、経糸と緯糸の綾織りに組む。']
 ];
 const albumBackgroundIds=new Set(albumBackgroundRows.map(r=>r[0]));
+// These move, one round in albumRound seconds, and end where they began.
+const albumMovingIds=new Set(['album-contours','album-current','album-radial','album-flute','album-discs']),albumRound=40;
 function albumToneEncode(entries,detail=0,contrast=0){
  const byte=n=>Math.round(Math.max(0,Math.min(255,n))).toString(16).padStart(2,'0');
  const spatial=entries.every(e=>Number.isFinite(e.x)&&Number.isFinite(e.y)&&Number.isFinite(e.spread));
@@ -144,7 +149,8 @@ function paintLegacyAlbumBackground(id,o,token){
 // a circle. Only colour which has no edge is computed small and enlarged, with
 // a grain below the steps of eight bits. Strength is applied once, at the end.
 // Seed changes vary the design without discarding its source colours.
-const albumFieldCache=new Map();
+const albumFieldCache=new Map(),albumSheets=Array.from({length:3},()=>document.createElement('canvas'));
+const albumSheet=(i,w,h)=>{const c=albumSheets[i];if(c.width!==w||c.height!==h){c.width=w;c.height=h}return c};
 const albumGrain=(()=>{let tile=null;return ()=>{
  if(tile)return tile;tile=document.createElement('canvas');tile.width=tile.height=256;const g=tile.getContext('2d'),image=g.createImageData(256,256),d=image.data;let r=7;
  for(let i=0;i<d.length;i+=4){r=(Math.imul(r,1664525)+1013904223)>>>0;d[i]=d[i+1]=d[i+2]=r>>>31?255:0;d[i+3]=(r>>>16&255)*.016}
@@ -155,7 +161,8 @@ const albumGrain=(()=>{let tile=null;return ()=>{
 function albumOutlines(f,nx,ny,level){
  const next=new Map(),loops=[];
  for(let y=0;y<ny-1;y++)for(let x=0;x<nx-1;x++){
-  const i=y*nx+x,v=[f[i],f[i+1],f[i+nx+1],f[i+nx]],on=v.map(n=>n>=level),n=on[0]+on[1]+on[2]+on[3];if(!n||n===4)continue;
+  const i=y*nx+x,A=f[i]>=level,B=f[i+1]>=level;if(A===B&&A===f[i+nx]>=level&&A===f[i+nx+1]>=level)continue;
+  const v=[f[i],f[i+1],f[i+nx+1],f[i+nx]],on=v.map(n=>n>=level);
   const edge=k=>{
    const t=(level-v[k])/(v[(k+1)%4]-v[k]);
    return k===0?[i*2,x+t,y]:k===1?[(i+1)*2+1,x+1,y+t]:k===2?[(i+nx)*2,x+1-t,y+1]:[i*2+1,x,y+1-t];
@@ -176,12 +183,14 @@ function albumOutlines(f,nx,ny,level){
 function paintAlbumBackground(id,o,token){
  const profile=albumToneDecode(token)||albumToneDecode(albumPreviewTone);
  if(profile.version===1&&['album-field','album-pigment','album-atmosphere'].includes(id))return paintLegacyAlbumBackground(id,o,token);
- const {c,W,H,a,s,seed,fg,bg}=o,view=c.getTransform();
+ // time: rounds since the start, for the patterns which move.
+ const {c,W,H,a,s,seed,fg,bg,time=0}=o,view=c.getTransform(),moving=o.time!==undefined&&albumMovingIds.has(id),turn=moving?time*Math.PI*2:0;
  const w=Math.max(1,Math.min(4096,Math.round(W*Math.hypot(view.a,view.b)))),h=Math.max(1,Math.min(4096,Math.round(H*Math.hypot(view.c,view.d))));
  const key=[id,token||albumPreviewTone,fg,bg,s,seed,w,h].join('|');
- let field=albumFieldCache.get(key);
+ let field=moving?null:albumFieldCache.get(key);
  if(!field){
-   field=document.createElement('canvas');field.width=w;field.height=h;
+   // A frame of a motion is used once, on a sheet which stays.
+   if(moving)field=albumSheet(0,w,h);else{field=document.createElement('canvas');field.width=w;field.height=h}
    // unit: about one point of a full-screen page, the finest line worth drawing.
    const g=field.getContext('2d'),size=Math.sqrt(w*h),unit=size/1180,TAU=Math.PI*2;
    const rgb=v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)),paper=rgb(bg),ink=rgb(fg);
@@ -194,6 +203,8 @@ function paintAlbumBackground(id,o,token){
    const safe=v=>{let out=v.slice();for(let n=0;n<30&&contrast(out,ink)<3;n++)out=mix(out,extreme,.09);return out.map(Math.round)};
    let rs=(seed>>>0)^0x968ba31;const rand=()=>{rs=(Math.imul(rs,1664525)+1013904223)>>>0;return rs/4294967296};
    const anchors=profile.entries.map(e=>({...e,color:safe(e.color),x:Math.max(.025,Math.min(.975,(e.x??rand())+(rand()-.5)*.10)),y:Math.max(.025,Math.min(.975,(e.y??rand())+(rand()-.5)*.10)),spread:e.spread??.3,phase:rand()*TAU}));
+   // Home is the place which the jacket gave; a moving source circles round it.
+   anchors.forEach((e,i)=>{e.home=[e.x,e.y];if(!turn)return;e.x+=(Math.cos(turn*(i%2?1:-1)+e.phase)-Math.cos(e.phase))*.07;e.y+=(Math.sin(turn*(i%3?1:-1)+e.phase)-Math.sin(e.phase))*.07});
    const css=(v,alpha=1)=>'rgba('+v.map(Math.round).join(',')+','+alpha+')';
    const sorted=[...anchors].sort((a,b)=>a.y-b.y||a.x-b.x);
    const safePaper=safe(paper);g.fillStyle=css(safePaper);g.fillRect(0,0,w,h);
@@ -214,16 +225,16 @@ function paintAlbumBackground(id,o,token){
      return (u,v,power,take)=>{for(const e of sources){const dx=u-e.x+Math.sin(v*9+e.phase)*warp,dy=v-e.y+Math.cos(u*8+e.phase)*warp;take(e.mass/(1+(dx*dx+dy*dy)/e.reach)**power,e)}};
    };
    const clouds=(wide,warp,power,veil)=>{
-     const small=document.createElement('canvas'),sw=Math.max(8,Math.round(w/size*200)),sh=Math.max(8,Math.round(h/size*200));small.width=sw;small.height=sh;
+     const fine=moving?130:200,sw=Math.max(8,Math.round(w/size*fine)),sh=Math.max(8,Math.round(h/size*fine)),small=albumSheet(1,sw,sh);
      const sg=small.getContext('2d'),image=sg.createImageData(sw,sh),d=image.data,at=spread(wide,warp);
      for(let y=0,j=0;y<sh;y++)for(let x=0;x<sw;x++,j+=4){
-       const u=x/(sw-1),v=y/(sh-1);let sum=0,out=[0,0,0];at(u,v,power,(k,e)=>{sum+=k;for(let n=0;n<3;n++)out[n]+=k*e.color[n]});out=out.map(n=>n/sum);
+       const u=x/(sw-1),v=y/(sh-1);let sum=0,r=0,l=0,b=0;at(u,v,power,(k,e)=>{sum+=k;r+=k*e.color[0];l+=k*e.color[1];b+=k*e.color[2]});let out=[r/sum,l/sum,b/sum];
        if(veil)out=mix(out,safePaper,Math.max(0,.08+(.5-Math.hypot(u-.5,v-.5))*.12));
        d[j]=out[0];d[j+1]=out[1];d[j+2]=out[2];d[j+3]=255;
      }
      sg.putImageData(image,0,0);g.imageSmoothingQuality='high';
      // Half a small pixel lies outside on each side.
-     g.drawImage(small,.5,.5,sw-1,sh-1,0,0,w,h);
+     g.drawImage(small,.5,.5,sw-1,sh-1,0,0,w,h);return small;
    };
    if(id==='album-field'){clouds(1,.025,3.5);grain()}
    else if(id==='album-atmosphere'){clouds(1.65,.012,2,true);grain()}
@@ -249,17 +260,18 @@ function paintAlbumBackground(id,o,token){
    }else if(id==='album-strata'||id==='album-current'){
      // One deformation moves every line, so that lines draw together and part
      // but never cross, and each colour keeps its share of the page.
-     const flow=id==='album-current',list=flow?[...anchors].sort((a,b)=>a.y-a.x-(b.y-b.x)):sorted,colour=scale(list,flow?.9:0);
+     const flow=id==='album-current',list=flow?[...anchors].sort((a,b)=>a.home[1]-a.home[0]-(b.home[1]-b.home[0])):sorted,colour=scale(list,flow?.9:0);
      const angle=flow?-.35+(.18-profile.contrast)*.35:0,long=Math.abs(w*Math.cos(angle))+Math.abs(h*Math.sin(angle)),deep=Math.abs(w*Math.sin(angle))+Math.abs(h*Math.cos(angle));
-     const calm=Math.min(1,long/deep),[p1,p2,p3,p4]=[0,1,2,3].map(()=>rand()*TAU),wave=(q,u)=>flow
+     const calm=Math.min(1,long/deep),[p1,p2,p3,p4]=[-turn,turn,-turn,0].map(n=>rand()*TAU+n),wave=(q,u)=>flow
        ?.10*Math.sin(u*4.6*s+p1)+.075*Math.sin(u*3.1*s+p2+q*3.4)*Math.sin(q*Math.PI)*2+.035*Math.sin(u*8.3*s+p3+q*7)
        :calm*(.035*Math.sin(u*5*s+p1+q*1.6)+.03*Math.sin(u*9.7*s+p2+q*5.2)+.009*Math.sin(u*23*s+p3+q*9));
-     const reach=flow?.24:.08,steps=Math.ceil(long/unit/5),path=q=>{g.beginPath();for(let i=0;i<=steps;i++){const u=i/steps;g.lineTo((u-.5)*long,(q-.5+wave(q,u))*deep)}};
-     const area=q=>{path(q);g.lineTo(long/2,deep*2);g.lineTo(-long/2,deep*2);g.closePath();g.fill()};
+     const reach=flow?.24:.08,steps=Math.ceil(long/unit/(flow?9:5)),path=q=>{g.beginPath();for(let i=0;i<=steps;i++){const u=i/steps;g.lineTo((u-.5)*long,(q-.5+wave(q,u))*deep)}};
+     // A thread reaches under the next one, no further.
+     const area=(q,to)=>{path(q);if(to===undefined){g.lineTo(long/2,deep*2);g.lineTo(-long/2,deep*2)}else for(let i=steps;i>=0;i--){const u=i/steps;g.lineTo((u-.5)*long,(to-.5+wave(to,u))*deep)}g.closePath();g.fill()};
      g.save();g.translate(w/2,h/2);g.rotate(angle);g.fillStyle=css(list[0].color);g.fillRect(-long,-deep,long*2,deep*2);
      if(flow){
        // Silk: threads of slightly uneven tone, their colours passing over.
-       const n=Math.round(150/s);for(let i=Math.floor(-reach*n);i<n*(1+reach);i++){const q=i/n,tone=colour(Math.max(0,Math.min(1,q)));g.fillStyle=css(mix(tone,extreme,.04+.13*(.5+.5*Math.sin(i*.55+p4))*(.5+.5*Math.sin(i*.137+p3))+(i%2)*.035));area(q)}
+       const n=Math.round(150/s);for(let i=Math.floor(-reach*n);i<n*(1+reach);i++){const q=i/n,tone=colour(Math.max(0,Math.min(1,q)));g.fillStyle=css(mix(tone,extreme,.04+.13*(.5+.5*Math.sin(i*.55+p4))*(.5+.5*Math.sin(i*.137+p3))+(i%2)*.035));area(q,q+1.7/n)}
      }else{
        let at=0;for(const [i,e] of list.entries()){
          if(i){g.fillStyle=css(e.color);area(at)}
@@ -283,26 +295,27 @@ function paintAlbumBackground(id,o,token){
    }else if(id==='album-radial'){
      // Rings of true circles, each with the area of its colour, turned like a
      // record: fine grooves, and a tone which deepens towards the next ring.
-     const cx=anchors.reduce((n,e)=>n+e.x*e.weight,0)*w,cy=anchors.reduce((n,e)=>n+e.y*e.weight,0)*h;
+     const cx=anchors.reduce((n,e)=>n+e.home[0]*e.weight,0)*w,cy=anchors.reduce((n,e)=>n+e.home[1]*e.weight,0)*h,far=e=>Math.hypot(e.home[0]*w-cx,e.home[1]*h-cy);
      const radius=Math.max(Math.hypot(cx,cy),Math.hypot(w-cx,cy),Math.hypot(cx,h-cy),Math.hypot(w-cx,h-cy));
-     const ordered=[...anchors].sort((a,b)=>Math.hypot(a.x*w-cx,a.y*h-cy)-Math.hypot(b.x*w-cx,b.y*h-cy)),rings=[];let q=0;
-     for(const e of ordered){const from=Math.sqrt(q)*radius;q+=e.weight;rings.push({color:e.color,from,to:Math.sqrt(q)*radius})}
+     const ordered=[...anchors].sort((a,b)=>far(a)-far(b)),rings=[];let q=time%1-1;
+     // Area by area the rings move outward; what leaves comes up in the middle.
+     for(const e of [...ordered,...ordered]){const to=q+e.weight;if(to>1e-6&&q<1)rings.push({color:e.color,gap:unit*(7+e.phase%1*9)*s,from:Math.sqrt(Math.max(0,q))*radius,to:Math.sqrt(to)*radius});q=to}
      for(const e of rings.reverse()){
        const grad=g.createRadialGradient(cx,cy,e.from,cx,cy,e.to);grad.addColorStop(0,css(e.color));grad.addColorStop(1,css(mix(e.color,extreme,.2)));g.fillStyle=grad;g.beginPath();g.arc(cx,cy,e.to+unit,0,TAU);g.fill();
-       g.lineWidth=unit*.8;const gap=unit*(7+rand()*9)*s;
-       for(let r=e.to-gap;r>e.from+gap*.5;r-=gap){g.strokeStyle=css(mix(e.color,extreme,.34),.5);g.beginPath();g.arc(cx,cy,r,0,TAU);g.stroke()}
+       g.lineWidth=unit*.8;
+       for(let r=e.to-e.gap;r>e.from+e.gap*.5;r-=e.gap){g.strokeStyle=css(mix(e.color,extreme,.34),.5);g.beginPath();g.arc(cx,cy,r,0,TAU);g.stroke()}
      }
      grain();
    }else if(id==='album-contours'){
      // A relief: every colour a height, every place a mean of those around it.
      // Levels are set by rank, so each colour keeps its share of the page.
      const light=[...anchors].sort((a,b)=>lum(a.color)-lum(b.color)),colour=scale(light,1);let sum=0;const height=new Map(light.map(e=>{sum+=e.weight;return [e.phase,sum-e.weight/2]}));
-     const cell=size/170,nx=Math.ceil(w/cell)+5,ny=Math.ceil(h/cell)+5,f=new Float64Array(nx*ny),at=spread(.8,.035),inner=[];
+     const cell=size/130,nx=Math.ceil(w/cell)+5,ny=Math.ceil(h/cell)+5,f=new Float64Array(nx*ny),at=spread(.8,.035);let inner=[];
      for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){
        const u=(x-2)*cell/w,v=(y-2)*cell/h;let n=0,t=0;at(u,v,3,(k,e)=>{n+=k;t+=k*height.get(e.phase)});
        const edge=!x||!y||x===nx-1||y===ny-1;f[y*nx+x]=edge?-1:t/n;if(u>=0&&u<=1&&v>=0&&v<=1)inner.push(t/n);
      }
-     inner.sort((a,b)=>a-b);const n=Math.round(26/s);g.fillStyle=css(colour(.5/n));g.fillRect(0,0,w,h);
+     inner=Float64Array.from(inner).sort();const n=Math.round(26/s);g.fillStyle=css(colour(.5/n));g.fillRect(0,0,w,h);
      for(let i=1;i<n;i++){
        g.beginPath();
        for(const loop of albumOutlines(f,nx,ny,inner[Math.floor(i/n*inner.length)])){
@@ -311,6 +324,33 @@ function paintAlbumBackground(id,o,token){
        }
        const tone=colour((i+.5)/n);g.fillStyle=css(tone);g.fill();g.strokeStyle=css(mix(tone,extreme,.3),.7);g.lineWidth=unit*.9;g.stroke();
      }
+   }else if(id==='album-flute'){
+     // Fluted glass: each rib gathers a wide strip of the field behind it.
+     const behind=clouds(.85,.03,4.5),n=Math.max(6,Math.round(w/size*22/s)),rib=w/n,B=behind.width,wide=Math.min(B,rib/w*B*6.5);
+     for(let i=0;i<n;i++){
+       const x=Math.round(i*rib),ww=Math.round((i+1)*rib)-x,from=Math.max(0,Math.min(B-wide,(i+.5)*rib/w*B-wide/2));g.drawImage(behind,from,0,wide,behind.height,x,0,ww,h);
+       const shade=g.createLinearGradient(x,0,x+ww,0);for(const [at,k] of [[0,.34],[.3,.02],[.72,0],[1,.16]])shade.addColorStop(at,css(extreme,k));g.fillStyle=shade;g.fillRect(x,0,ww,h);
+     }
+     grain();
+   }else if(id==='album-discs'){
+     // Inks which multiply, or lights which add: where two meet, the tone moves
+     // away from the lettering, so that no overlap costs legibility.
+     const most=[...anchors].sort((a,b)=>b.weight-a.weight),bright=extreme[0]>0;g.fillStyle=css(most[0].color);g.fillRect(0,0,w,h);
+     for(const e of most.slice(1)){
+       g.beginPath();g.arc(e.x*w,e.y*h,Math.sqrt(e.weight*w*h*1.7/Math.PI)*s,0,TAU);g.fillStyle=css(e.color,.5);g.fill();
+       g.globalCompositeOperation=bright?'screen':'multiply';g.fillStyle=css(mix(e.color,bright?[0,0,0]:[255,255,255],.45));g.fill();g.globalCompositeOperation='source-over';
+     }
+   }else if(id==='album-weave'){
+     // Cloth: one order of colours in warp and weft, each as wide as its weight,
+     // mirrored at the turn and bound in twill. So fine a pattern disturbs
+     // small lettering; its threads keep further from the ink than a plain ground.
+     const sett=[...anchors].sort((a,b)=>a.x-b.x).map(e=>({...e,color:mix(e.color,extreme,.2)})),run=[...sett,...[...sett].reverse()],repeat=size*.62*s,thread=Math.max(1,Math.round(unit*1.5));
+     const bands=(long,put)=>{let at=long%repeat/2-repeat;while(at<long)for(const e of run){const from=Math.round(at);at+=e.weight*repeat/2;put(from,Math.round(at)-from,css(e.color))}};
+     bands(h,(y,t,fill)=>{g.fillStyle=fill;g.fillRect(0,y,w,t)});
+     const warp=albumSheet(2,w,h),k=warp.getContext('2d'),tile=document.createElement('canvas');tile.width=tile.height=thread*4;const knot=tile.getContext('2d');
+     for(let y=0;y<4;y++)for(const x of [y,y+1])knot.fillRect(x%4*thread,y*thread,thread,thread);
+     k.globalCompositeOperation='copy';k.fillStyle=css(run[0].color);k.fillRect(0,0,w,h);k.globalCompositeOperation='source-over';bands(w,(x,t,fill)=>{k.fillStyle=fill;k.fillRect(x,0,t,h)});
+     k.globalCompositeOperation='destination-in';k.fillStyle=k.createPattern(tile,'repeat');k.fillRect(0,0,w,h);g.drawImage(warp,0,0);
    }else{
      // Square cells, whatever the page.
      const cell=Math.sqrt(w*h/160)*s,cols=Math.max(1,Math.round(w/cell)),rows=Math.max(1,Math.round(h/cell)),ww=w/cols,hh=h/rows;
@@ -319,6 +359,7 @@ function paintAlbumBackground(id,o,token){
        block(i*ww,j*hh,ww,hh,css(anchors[k].color));
      }
    }
+   if(moving){c.save();c.globalAlpha=a;c.drawImage(field,0,0,W,H);c.restore();return}
    albumFieldCache.set(key,field);
    // Small previews may all stay, full pages only the last few.
    const big=[...albumFieldCache].filter(([,f])=>f.width*f.height>2e5),small=albumFieldCache.size-big.length;
