@@ -175,10 +175,20 @@
      fresh('tech',[next.tech]);
      delete next.artDirection;return next;
    };
+   // A white mat around a page with a jacket leaves both too small to be seen. The
+   // round of the formats goes on to the next one; a locked format stays.
+   const unmatted=s=>{
+     const all=registry.formats,at=all.findIndex(r=>r[0]===s.format);
+     if(all[at]?.[4]!=='mat'||!settings.axes.has('format'))return s;
+     const whole=[...all.slice(at),...all.slice(0,at)].filter(r=>r[4]!=='mat').map(r=>r[0]),now=(current?.rawState??current?.state)?.format;
+     const format=settings.mode==='media'?whole[0]:other(whole,now);
+     const own=settings.axes.has('layout')&&registry.formatLayouts.some(r=>r[0]===s.layout&&r[1]===s.format);
+     return {...s,format,...(own?{layout:'format-auto'}:{})};
+   };
    musicArtworkPrepare=(s,renew=false)=>{
      if(!wantsAlbumBg()||albumBackgroundIds.has(albumBgMode)){const {_albumBg,...rest}=s;return rest}
      const kept=jacketLayoutParse(s._albumBg),valid=kept?albumBgMode==='image-'+kept.id||['random','image'].includes(albumBgMode)&&jacketFits(kept.id,jacketSide,jacketRatio):albumBgMode==='random'&&albumBackgroundIds.has(s._albumBg);
-     if(!renew&&valid)return s;
+     if(!renew&&valid)return kept?unmatted(s):s;
      const draw=list=>list[Math.floor(Math.random()*list.length)];
      // The jacket itself comes up more often than its colours alone.
      if(albumBgMode==='random'&&Math.random()<.3)return {...(renew?composed(s):s),_albumBg:draw([...albumBackgroundIds].filter(id=>id!==(s._albumBg||current?.state.background)))};
@@ -192,7 +202,7 @@
      if(!fixed&&!jacketSuits(id,s.tech))id=draw(jacketLayoutIds.filter(id=>id!==last&&!jacketOverLayouts.has(id)&&jacketFits(id,jacketSide,jacketRatio)));
      // One sheet in five stays plain. The others take a pattern of the Lab.
      const paper=settings.axes.has('background')&&id!=='veil'&&Math.random()<.8?'~'+fresh('paper',jacketPapers(registry.backgrounds.map(b=>b.id))):'';
-     return {...s,_albumBg:id+'.'+Math.floor(Math.random()*1000)+paper};
+     return {...unmatted(s),_albumBg:id+'.'+Math.floor(Math.random()*1000)+paper};
    };
    musicArtworkTransform=s=>{
      const {_albumBg,jacket,jacketBack,jacketLayout,...raw}=s;s=raw;
