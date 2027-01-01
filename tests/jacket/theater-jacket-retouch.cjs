@@ -1,7 +1,7 @@
 // Techniques taken up again beside a jacket: letters without steps, the colours of the
 // page alone, the time of the song, one kanji opened; and links from before as they were.
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),assert=require('assert/strict');
-(async()=>{const browser=await chromium.launch();try{
+(async()=>{const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});try{
  const p=await browser.newPage({viewport:{width:1000,height:700}}),docs=path.resolve(__dirname,'../../docs'),site='https://app.test/',errors=[];p.on('pageerror',e=>errors.push(e.message));
  const serve=q=>q.route(site+'**',r=>{const f=path.join(docs,decodeURIComponent(new URL(r.request().url()).pathname));return fs.existsSync(f)&&fs.statSync(f).isFile()?r.fulfill({path:f}):r.fulfill({status:404,body:''})});await serve(p);
  const song={version:1,bridge:4,state:'playing',id:'1',title:'月の裏の鏡',artist:'Imaginary Band',album:'x',position:97,duration:251};let image='';
@@ -25,7 +25,8 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),ass
  assert(!drawn.techs['遠視のコントラルト'].includes(11)&&!drawn.techs['Space Exploration Disaster'].some(t=>[11,1083,1454].includes(t)));
  // As drawn: a technique in its own colours has those of the page, and only when it says so.
  const look=await p.evaluate(async()=>{
-  const base={...current.state,text:'月の裏の鏡',subtitle:'',typography:'original',layout:'original',format:'album',font:'sans-serif',weight:'700',size:100,a:50,b:50,time:2,ink:'#101010',bg:'#f0f0f0',spots:'#505050,#707070',background:'album-field',bgTone:'a2.5d37.80808070807070.f0f0f070807060.10101030807050',jacketLayout:'plate.137.600',jacketBack:undefined,jacket:undefined,clock:undefined};
+  // Nothing is taken from the work on the screen: it came up by chance, with its own seed and perhaps fine.
+  const base={seed:321,text:'月の裏の鏡',subtitle:'',typography:'original',layout:'original',format:'album',font:'sans-serif',weight:'700',size:100,a:50,b:50,time:2,ink:'#101010',bg:'#f0f0f0',spots:'#505050,#707070',background:'album-field',bgTone:'a2.5d37.80808070807070.f0f0f070807060.10101030807050',jacketLayout:'plate.137.600'};
   const read=async s=>{const b=await requestRender({...base,...s},1400,true),c=document.createElement('canvas').getContext('2d');c.canvas.width=b.width;c.canvas.height=b.height;c.drawImage(b,0,0);const t=jacketPlan('plate',137,b.width,b.height,600).type;return c.getImageData(Math.ceil(t.x),Math.ceil(t.y),Math.floor(t.w),Math.floor(t.h))};
   const hue=d=>{let most=0;for(let i=0;i<d.data.length;i+=4)most=Math.max(most,Math.max(d.data[i],d.data[i+1],d.data[i+2])-Math.min(d.data[i],d.data[i+1],d.data[i+2]));return most};
   // The columns in which an edge lies: on a coarse grid they are few.
