@@ -28,10 +28,23 @@ const jacketLayoutIds=jacketLayoutRows.map(r=>r[0]);
 // Two set type on the picture or its veil. Only solid lettering carries that, so hairlines,
 // tables and veils are kept for the plans with a ground of their own.
 const jacketOverLayouts=new Set(['cross','veil']);
-const jacketOverTechs=new Set([82,155,192,1144,1166,1186,1208,1311,1312,1316,1317,1318,1320,1322,1327,1329,1330,1333,1334,1335,1342,1345,1346,1347,1353,1355,1357,1358,1359,1363,1364,1365,1369,1370,1371,1374,1381,1383,1394,1395,1400,1401,1411,1426,1427,1428,1447,1450,1452,1454,1466,1472,1473,1475,1486,1489,1491,1493,1494,1496,1500]);
+const jacketOverTechs=new Set([13,28,74,82,155,192,233,261,1044,1066,1144,1154,1166,1186,1208,1311,1312,1316,1317,1318,1320,1322,1327,1329,1330,1333,1334,1335,1342,1345,1346,1347,1353,1355,1357,1358,1359,1363,1364,1365,1369,1370,1371,1374,1381,1383,1394,1395,1400,1401,1411,1426,1427,1428,1447,1450,1452,1454,1466,1472,1473,1475,1486,1489,1491,1493,1494,1496,1500]);
 // Left out: colours of their own, which no jacket has chosen, and three which
 // print a note when the title has no reading in kana.
 const jacketLeftOut=new Set([1313,1314,1315,1432,1433,1434,1435,1436,1437,1516,1517,1518]);
+// Beside a picture a technique needs a title which can be read, no colours but
+// those of the page, and weight. Of all in the Lab, drawn beside six covers, these
+// carry it besides the compositions of the Art Directions. A line of type stands
+// small in the middle by itself, so it takes one of the settings. Letters which
+// reach beyond their own place would be cut by a narrow one; a figure is whole.
+const jacketCloseTechs=[27,38,39,98,247,440,447,468,471,504,1011,1032,1044,1048,1056,1121,1126,1158,1184,1208];
+const jacketReachTechs=[4,13,14,74,76,82,93,151,192,200,232,256,261,282,283,286,328,350,438,474,581,586,1004,1005,1018,1019,1021,1023,1024,1058,1064,1065,1066,1069,1075,1078,1079,1084,1085,1086,1095,1133,1136,1137,1149,1151,1154,1162,1179,1180,1186,1188,1197,1200,1206,1220,1235,1251,1253,1282];
+const jacketFigureTechs=[28,46,47,50,84,95,101,124,125,127,139,152,189,190,195,231,233,248,254,255,392,425,451,472,478,480,494,496,500,508,517,526,595,614,616,664,667,668,690,692,957,1026,1027,1028,1050,1141,1143,1146,1169,1192,1232,1234,1238,1277,1279,1284,1289,1292,1294,1297,1299,1300,1301];
+const jacketReachSettings=['original','format-auto','editorial-block','editorial-dual-scale','editorial-echo'];
+const jacketSettings=[...jacketReachSettings,'editorial-scale','editorial-overlay','rows','split','grid','diagonal','arc','editorial-asym','editorial-justify','editorial-center-stack','editorial-right-stack','editorial-baseline'];
+// Papers are the Lab's backgrounds, but for those which answer to sound or to
+// letters: the type has a sheet of its own.
+const jacketPapers=ids=>ids.filter(id=>!/^(plain|music-.*|glyph-.*|projection|halo|echo|repulsion|oversize|pop-field-paper|figure-(negative|gradient|ambiguous))$/.test(id));
 const jacketSuits=(id,tech)=>!id||!jacketLeftOut.has(tech)&&(!jacketOverLayouts.has(id)||jacketOverTechs.has(tech));
 // Jackets are often small files. These plans live from a large picture and come
 // up by themselves only when the file, in pixels along its longer side, has it.
@@ -45,10 +58,11 @@ const jacketFits=(id,side,ratio=1)=>!(ratio!==1&&id==='sleeve')&&(!side||side>=(
 const jacketRatioOf=(w,h)=>w/h>=1.25&&w/h<=2.6||w/h>=.5&&w/h<=.84?w/h:1;
 // 'plate.137.600': the plan, the number from which its variation is drawn, and
 // the pixels of the file, 'plate.137.1280x720', width first, when it is not a
-// square. With them a link repeats the page without the picture.
+// square. With them a link repeats the page without the picture. A pattern of the
+// paper may follow: 'plate.137.600~rings'.
 function jacketLayoutParse(token){
- const [,id,n,side,high]=/^([a-z]+)\.(\d{1,3})(?:\.(\d{1,4})(?:x(\d{1,4}))?)?$/.exec(token||'')||[];
- return jacketLayoutIds.includes(id)?{id,seed:+n,side:Math.max(+side||0,+high||0),ratio:+high?jacketRatioOf(+side,+high):1}:null;
+ const [,id,n,side,high,paper]=/^([a-z]+)\.(\d{1,3})(?:\.(\d{1,4})(?:x(\d{1,4}))?)?(?:~([a-z-]{1,24}))?$/.exec(token||'')||[];
+ return jacketLayoutIds.includes(id)?{id,seed:+n,side:Math.max(+side||0,+high||0),ratio:+high?jacketRatioOf(+side,+high):1,paper:paper||''}:null;
 }
 // Coordinates are in pixels of a page w × h; pictures have the given ratio of
 // width to height, 1 or that of a still or a poster. over: type
@@ -262,7 +276,7 @@ function jacketPlan(id,seed,w,h,pixels=0,ratio=1){
 // Measured by the renderer in the type's own area: share of ink, and how far it
 // reaches. Too faint, too small or a closed mass is passed over in Theater.
 function jacketPageHolds(q){
- return !q||q.mass>=.035&&q.mass<=.6&&q.width*q.height>=.12&&(q.width>=.42&&q.height>=.16||q.width>=.18&&q.height>=.6);
+ return !q||q.mass>=.045&&q.mass<=.6&&q.width*q.height>=.12&&(q.width>=.42&&q.height>=.16||q.width>=.18&&q.height>=.6);
 }
 // How much goes on in a part of the page: contrast between neighbours, on a
 // small grid. All measures are shares of the page.

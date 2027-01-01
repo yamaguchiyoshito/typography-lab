@@ -103,10 +103,17 @@ function jacketToneField(state,ratio=1){
 }
 let jacketPageKey='',jacketPagePlan=null;
 const jacketHex=(...c)=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('');
-function paintJacketPage(page,plan,image,caption,family,accent,pw,ph){
+// The paper takes one of the Lab's backgrounds, quiet enough for small type: in
+// the ink, in a tone of the jacket, or in all its tones.
+function paintJacketPaper(page,ground,chosen,tone,accent,pw,ph){
+ const n=chosen.seed,album=albumBackgroundIds.has(chosen.paper),state=backgroundState({id:chosen.paper,strength:(album?32:[30,40,50][n%3])+(jacketLight(ground)<.18?14:0),scale:[70,100,140][n%7%3],motion:0,tone});
+ paintBackground(page,pw,ph,state,!album&&n%5<2?accent[0]:ink(),ground,0,n+1);
+}
+function paintJacketPage(page,plan,image,caption,family,accent,pw,ph,chosen,tone){
  page.canvas.width=pw;page.canvas.height=ph;
  // A slip is a second sheet, so the page under it takes a shade of its own.
- page.fillStyle=plan.slip?bgTint(bgRGB(bg()),bgRGB(ink()),.13):bg();page.fillRect(0,0,pw,ph);
+ const ground=plan.slip?jacketHex(...bgRGB(bg()).map((v,i)=>Math.round(v+(bgRGB(ink())[i]-v)*.13))):bg();page.fillStyle=ground;page.fillRect(0,0,pw,ph);
+ if(chosen.paper&&!plan.veil)paintJacketPaper(page,ground,chosen,tone,accent,pw,ph);
  // On a dark ground the record is a shade of it, on a light one it is ink.
  const dark=jacketLight(bg())<.18;
  drawJacketPictures(page,plan,image,{ink:dark?bgTint(bgRGB(bg()),bgRGB(ink()),.17):ink(),bg:dark?ink():bg(),accent:accent[0],tones:[...accent,ink()],line:ink()});
@@ -149,7 +156,7 @@ function beginJacketPage(state){
  const image=jacketImages.get(state.jacketBack)||(albumToneDecode(state.bgTone)?jacketToneField(state,chosen.ratio):null);if(!image)return null;
  const key=JSON.stringify([state.jacketLayout,state.jacketBack,state.bgTone,caption,family,document.fonts.check('500 20px '+family,caption||' '),pw,ph,ink(),bg(),accent]);
  // While a work moves, only its type is drawn anew.
- if(key!==jacketPageKey){jacketPagePlan=paintJacketPage(page,jacketPlan(chosen.id,chosen.seed,pw,ph,chosen.side,chosen.ratio),image,caption,family,accent,pw,ph);jacketPageKey=key}
+ if(key!==jacketPageKey){jacketPagePlan=paintJacketPage(page,jacketPlan(chosen.id,chosen.seed,pw,ph,chosen.side,chosen.ratio),image,caption,family,accent,pw,ph,chosen,state.bgTone);jacketPageKey=key}
  const plan=jacketPagePlan;
  const area=Object.fromEntries(Object.entries(plan.type).map(([k,v])=>[k,Math.round(v)]));
  const prior={W,H,fullH,DPR,caption:$('subtitle').value,background:currentBackground};
@@ -157,8 +164,9 @@ function beginJacketPage(state){
  const unit=Math.sqrt(area.w*area.h/(W*fullH));
  W=area.w/unit;H=fullH=area.h/unit;DPR=unit;$('subtitle').value='';
  canvas.width=area.w;canvas.height=area.h;ctx.setTransform(DPR,0,0,DPR,0,0);dirty=true;
- const over=!!plan.over;
- if(over)jacketBack={area,printed:jacketImages.has(state.jacket),key:key+state.jacket};
+ // Type on patterned paper lets it through, as type on a picture does.
+ const over=!!plan.over||!!chosen.paper&&!plan.slip;
+ if(over)jacketBack={area,printed:jacketImages.has(state.jacket),key:key+state.jacket,paper:!plan.over};
  else currentBackground={...currentBackground,id:'plain'};
  return {
   // How well the type holds its area; Theater passes over what fails.
@@ -189,7 +197,8 @@ function jacketQuality(plan,area){
 // Type over a picture. Away from the letters it is untouched; around them only
 // its lightness gives way, as far as reading needs.
 function paintJacketBack(target,w,h,shape){
- const [raw,quiet,tone,veil]=jacketBackSheets,{area,key,printed}=jacketBack;
+ const [raw,quiet,tone,veil]=jacketBackSheets,{area,key,printed,paper}=jacketBack;
+ if(paper){target.globalCompositeOperation='source-over';target.globalAlpha=1;target.drawImage(jacketPageSheet.canvas,-area.x,-area.y);return}
  const ground=jacketLight(bg()),type=jacketLight(ink()),light=type>ground;
  if(key!==jacketBackKey){
   for(const g of [raw,quiet,tone]){g.canvas.width=w;g.canvas.height=h}

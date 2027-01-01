@@ -39,7 +39,7 @@
  let source=sources.apple;
  let selected=false,session=0,timer=0,controller=null,artController=null,trackKey=null,updateVersion=0;
  let transportState='unknown',transportCompatible=false,commandBusy=false,commandController=null;
- let lent=false,preset='track',textSource='track',paletteStyle='dominant',envelope='cinematic';
+ let lent=false,seen={},preset='track',textSource='track',paletteStyle='dominant',envelope='cinematic';
  // 'image' places the jacket itself, by any plan or by one of them. The state is
  // a tonal field, the plan and the number of the picture, so that a link without
  // the picture keeps the composition and the field.
@@ -152,11 +152,27 @@
    // Without an Art Direction any technique can come up, most of them made for an
    // empty page. Beside a picture, a composition of one direction leads instead:
    // the locked axes stay, the colours follow from the jacket.
+   // What came up lately waits its turn.
+   const fresh=(kind,list,span=36)=>{
+     const past=seen[kind]??=[],left=list.filter(v=>!past.includes(v)),one=(left.length?left:list)[Math.floor(Math.random()*(left.length||list.length))];
+     past.push(one);if(past.length>span)past.shift();return one;
+   };
    const composed=(s,id)=>{
      const axes=['tech','typography','layout','params'].filter(k=>settings.axes.has(k));
      if(artMode!=='free'||!['random','curated'].includes(settings.mode)||!axes.includes('tech'))return s;
-     const made=ArtDirection.activeProfiles.filter(p=>p.compositions);let next=s;
-     for(let i=0;i<24;i++){const p=made[Math.floor(Math.random()*made.length)];next=ArtDirection.generate(s,registry,p.id,{axes});if(jacketSuits(id,next.tech))break}
+     let next=s;
+     // Half of the works come from the rest of the Lab, in a setting of their own.
+     if(Math.random()<.5){
+       const figure=!jacketOverLayouts.has(id)&&Math.random()<.35,tech=fresh('tech',(figure?jacketFigureTechs:[...jacketCloseTechs,...jacketReachTechs]).filter(t=>jacketSuits(id,t)));
+       const {lead,artDirection,...rest}=s;next={...rest,tech};
+       if(axes.includes('layout'))next.layout=figure?'original':fresh('layout',jacketReachTechs.includes(tech)?jacketReachSettings:jacketSettings,4);
+       if(axes.includes('typography'))next.typography='original';
+       if(axes.includes('params')){next.a=35+Math.floor(Math.random()*40);next.b=40+Math.floor(Math.random()*40);next.seed=1+Math.floor(Math.random()*999)}
+       return next;
+     }
+     const made=ArtDirection.activeProfiles.filter(p=>p.compositions);
+     for(let i=0;i<24;i++){const p=made[Math.floor(Math.random()*made.length)];next=ArtDirection.generate(s,registry,p.id,{axes});if(jacketSuits(id,next.tech)&&!seen.tech?.includes(next.tech))break}
+     fresh('tech',[next.tech]);
      delete next.artDirection;return next;
    };
    musicArtworkPrepare=(s,renew=false)=>{
@@ -174,7 +190,9 @@
      if(!fixed&&artMode!=='free'&&jacketOverTechs.has(s.tech)&&Math.random()<.35)id=draw([...jacketOverLayouts].filter(id=>id!==last&&jacketFits(id,jacketSide,jacketRatio)))||id;
      // A work whose type cannot lie on a picture gets a ground of its own.
      if(!fixed&&!jacketSuits(id,s.tech))id=draw(jacketLayoutIds.filter(id=>id!==last&&!jacketOverLayouts.has(id)&&jacketFits(id,jacketSide,jacketRatio)));
-     return {...s,_albumBg:id+'.'+Math.floor(Math.random()*1000)};
+     // One sheet in five stays plain. The others take a pattern of the Lab.
+     const paper=settings.axes.has('background')&&id!=='veil'&&Math.random()<.8?'~'+fresh('paper',jacketPapers(registry.backgrounds.map(b=>b.id))):'';
+     return {...s,_albumBg:id+'.'+Math.floor(Math.random()*1000)+paper};
    };
    musicArtworkTransform=s=>{
      const {_albumBg,jacket,jacketBack,jacketLayout,...raw}=s;s=raw;
@@ -186,7 +204,7 @@
        const palette=place?TheaterMusicVisuals.pagePalette(profile,place.seed*.618034%1,jacketOverLayouts.has(place.id),place.id==='veil'):TheaterMusicVisuals.backgroundPalette(profile,result.ink);
        result.bg=palette.bg;result.ink=palette.ink;spots=palette.spots;
        result.background=place?'album-field':albumBackgroundIds.has(albumBgMode)?albumBgMode:albumBackgroundIds.has(_albumBg)?_albumBg:ids[(Number(s.seed)||0)%ids.length];
-       if(place){result.jacketBack=jacketId;result.jacketLayout=_albumBg+'.'+(jacketRatio===1?jacketSide:jacketRatio>1?jacketSide+'x'+Math.round(jacketSide/jacketRatio):Math.round(jacketSide*jacketRatio)+'x'+jacketSide)}
+       if(place){const [head,paper]=_albumBg.split('~');result.jacketBack=jacketId;result.jacketLayout=head+'.'+(jacketRatio===1?jacketSide:jacketRatio>1?jacketSide+'x'+Math.round(jacketSide/jacketRatio):Math.round(jacketSide*jacketRatio)+'x'+jacketSide)+(paper?'~'+paper:'')}
        result.bgTone=profile.albumTone;result.bgStrength=100;result.bgScale=105;result.bgMotion=!place&&albumMovingIds.has(result.background)?50:0;delete result.bgSignal;
      }
      result=ArtDirection.withSpots(result,spots||ArtDirection.recolour(s,result.ink,result.bg).spots);
