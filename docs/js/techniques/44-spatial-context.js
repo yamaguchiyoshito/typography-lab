@@ -43,3 +43,16 @@ registerTechniques(specs.map((s,i)=>[1164+i,'文字の'+s[0],'空間・環境と
  ctx.restore()
 });
 })();
+
+// 1543 redraws 1170 with whole letters: the further from the shore, the more the
+// reflection is broken by the waves.
+registerTechniques([[1542,'水際の題字','空間・環境との関係','水際に立つ題字が、揺れながら足元に映る。','波の大きさ','映り込みの深さ','題字の輪郭を上下に返し、水際から離れるほど大きく横へ揺らす。']],function(a,b,CX,CY){
+ const box=ctx.save()||(ctx.font=font(fs),ctx.textBaseline='middle',ctx.measureText(word())),foot=box.actualBoundingBoxDescent,tall=foot+box.actualBoundingBoxAscent;ctx.restore();
+ const s=.9,deep=.4+.45*b,top=CY-tall*s*(1+deep)/2,shore=top+tall*s+fs*.045;
+ whole(CX,shore-fs*.045-foot*s,s);
+ ctx.save();
+ const fade=ctx.createLinearGradient(0,shore,0,shore+tall*s*deep);fade.addColorStop(0,ink());fade.addColorStop(1,ink()+'30');
+ ctx.fillStyle=fade;ctx.globalAlpha=.62;
+ bentWord((x,y)=>{const z=(foot-y)*s*deep,v=z/fs,wave=Math.sin(v*(26-9*v)-t*1.5)+.5*Math.sin(v*41+t*1.1);return [CX+x*s+wave*fs*(.008+.07*a)*(.25+1.6*v),shore+fs*.045+z]});
+ ctx.globalAlpha=.4;ctx.lineWidth=Math.max(.7,fs*.007);line(CX-W*.45,shore,CX+W*.45,shore);ctx.restore();
+});

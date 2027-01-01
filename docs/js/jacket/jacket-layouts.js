@@ -30,8 +30,9 @@ const jacketLayoutIds=jacketLayoutRows.map(r=>r[0]);
 const jacketOverLayouts=new Set(['cross','veil']);
 const jacketOverTechs=new Set([13,28,74,82,155,192,233,261,1144,1154,1166,1186,1208,1311,1312,1316,1317,1318,1320,1322,1327,1329,1330,1333,1334,1335,1342,1345,1346,1347,1353,1355,1357,1358,1359,1363,1364,1365,1369,1370,1371,1374,1381,1383,1394,1395,1400,1401,1411,1426,1427,1428,1447,1450,1452,1454,1466,1472,1473,1475,1486,1489,1491,1493,1494,1496,1500,1525,1528,1533,1535]);
 // Left out: colours of their own, which no jacket has chosen, and three which
-// print a note when the title has no reading in kana.
-const jacketLeftOut=new Set([1313,1314,1315,1432,1433,1434,1435,1436,1437,1516,1517,1518,1527,1529,1530,1532]);
+// print a note when the title has no reading in kana. Of Glitch: a title cut in two,
+// one behind a box of bands, and one in signs which are not its own.
+const jacketLeftOut=new Set([1313,1314,1315,1432,1433,1434,1435,1436,1437,1516,1517,1518,1527,1529,1532]);
 // Beside a picture a technique needs a title which can be read, no colours but
 // those of the page, and weight. Of all in the Lab, drawn beside six covers, these
 // carry it besides the compositions of the Art Directions. A line of type stands
@@ -39,7 +40,7 @@ const jacketLeftOut=new Set([1313,1314,1315,1432,1433,1434,1435,1436,1437,1516,1
 // reach beyond their own place would be cut by a narrow one; a figure is whole.
 const jacketCloseTechs=[27,39,98,247,440,468,471,504,1032,1044,1048,1121,1126];
 const jacketReachTechs=[4,13,14,38,74,76,82,93,151,192,200,232,256,261,282,283,286,328,350,438,447,474,581,586,1004,1005,1011,1018,1019,1021,1023,1024,1056,1058,1064,1065,1066,1069,1075,1078,1079,1084,1085,1086,1095,1133,1136,1137,1149,1151,1154,1158,1162,1179,1180,1184,1186,1188,1197,1200,1206,1208,1220,1235,1251,1253,1282];
-const jacketFigureTechs=[28,46,47,50,84,95,101,124,125,127,139,152,189,190,195,231,233,248,254,255,392,425,451,472,478,480,494,496,500,508,517,526,595,614,616,664,667,668,690,692,957,1026,1027,1028,1050,1141,1143,1146,1169,1192,1232,1234,1238,1277,1279,1284,1289,1292,1294,1297,1299,1300,1301];
+const jacketFigureTechs=[28,46,47,50,84,95,101,124,125,127,139,152,189,190,195,231,233,248,254,255,392,425,451,472,478,480,494,496,500,508,517,526,595,614,616,664,667,668,690,692,957,1026,1027,1028,1050,1141,1143,1146,1169,1192,1232,1234,1238,1277,1279,1284,1289,1292,1294,1297,1299,1300,1301,7,15,92,196,658,1060,1150,1176,1537,1541,1542,1543,1544];
 // Divided into lines, such letters would be cut where the lines part.
 const jacketReachSettings=['original','editorial-dual-scale','editorial-echo'];
 const jacketSettings=[...jacketReachSettings,'format-auto','editorial-block','editorial-scale','editorial-overlay','grid','diagonal','arc','editorial-asym','editorial-justify','editorial-center-stack','editorial-right-stack','editorial-baseline'];
@@ -50,7 +51,7 @@ const jacketSettings=[...jacketReachSettings,'format-auto','editorial-block','ed
 const jacketJapanese=text=>/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}\p{Script=Hangul}]/u.test(text||'');
 const jacketOpenClose=[39,98,247,471,504,1126];
 const jacketOpenReach=[13,74,82,93,192,232,282,438,1133,1136,1137,1154,1180,1184,1186,1188,1206,1208,1235];
-const jacketOpenFigures=[47,95,101,124,125,127,231,233,248,254,255,425,451,480,494,496,500,508,517,595,664,690,692,1141,1146,1169,1192];
+const jacketOpenFigures=[47,95,101,124,125,127,231,233,248,254,255,425,451,480,494,496,500,508,517,595,664,690,692,1141,1146,1169,1192,7,15,92,196,658,1060,1176,1537,1541,1543,1544];
 const jacketOpenSettings=['format-auto','editorial-block','editorial-dual-scale','editorial-echo','editorial-overlay','editorial-asym','editorial-center-stack','editorial-right-stack','editorial-baseline'];
 // The compositions of the Art Directions which do the same to them.
 const jacketClosed=new Set([45,199,1155,1193,1220,1326,1333,1335,1339,1355,1360,1364,1365,1369,1370,1371,1385,1387,1389,1393,1394,1395,1405,1406,1407,1411,1412,1413,1419,1423,1424,1425,1429,1430,1431,1440,1441,1442,1443,1444,1445,1446,1448,1449,1456,1457,1458,1478,1484,1485,1486,1487,1488,1491,1496,1497,1503,1504,1505,1506,1520,1521,1524]);
@@ -63,9 +64,10 @@ function jacketSettingsFor(text,tech){
  const japanese=jacketJapanese(text),divides=japanese?jacketOpenClose:jacketCloseTechs;
  return !divides.includes(tech)?jacketReachSettings:japanese?jacketOpenSettings:jacketSettings;
 }
-// These set sign after sign on a grid, which parts the words of a longer title.
+// These set sign after sign on a grid, which parts the words of a longer title. The
+// afterimages of 15 run into one another in a line of more than twelve.
 const jacketGrids=new Set([46,84,478,1332,1427,1471,1473,1516]);
-const jacketParts=(text,tech)=>jacketGrids.has(tech)&&Array.from(text||'').length>8;
+const jacketParts=(text,tech)=>Array.from(text||'').length>(tech===15?12:jacketGrids.has(tech)?8:Infinity);
 // These print words or figures of their own, or change the title: a key of
 // pictograms, the ranks of a sumo sheet, a calendar, a postcard, a rebus, clocks,
 // shares and frequencies, numbered notes and pages, and two forms of one word. Most

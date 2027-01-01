@@ -1,9 +1,9 @@
 'use strict';
-// Twelve ways in which a picture or a text breaks on its way: sorting, motion
+// Fifteen ways in which a picture or a text breaks on its way: sorting, motion
 // without its picture, a lost frame pulse, a worn tape, a damaged file, a held
 // buffer, a window which is not cleared, a wrong character code, too few bits,
-// two fields, a scrambled channel and a wrong line width. Each is drawn by its
-// own mechanism. Damage keeps to one part, and the title stays to be read.
+// two fields, a scrambled channel, a wrong line width, a disc which skips, a magnet
+// at the tube and blocks from another picture. Each is drawn by its own mechanism. Damage keeps to one part, and the title stays to be read.
 function paintGlitchFaults(d,k){
  const {ctx:c,w,h,u,ink,bg,accent=ink,accent2=ink,t,a,b,seed,title}=d,G=opticalArt,tau=Math.PI*2;
  const hash=i=>G.random(seed,i+k*401),clamp=(v,l=0,m=1)=>Math.max(l,Math.min(m,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)};
@@ -150,7 +150,7 @@ function paintGlitchFaults(d,k){
    part(img,x0+cut,from,wide-cut,line*.84,x0,y);if(cut)part(img,x0,from,cut,line*.84,x0+wide-cut,y);
   }
   c.globalAlpha=1;if(d.sub)G.sub(d,Math.min(.94,foot/h+.07),.1);
- }else{
+ }else if(k===11){
   // A picture read with a wrong line width: every row starts a little late.
   const r=own(1,{height:.24,y:.5,width:n>12?.9:.8}),pitch=r.h*1.24,wide=Math.min(w*1.2,r.w*1.12),slope=(.12+.95*b)*(hash(5)<.5?-1:1),faint=dyed(0,accent),line=Math.max(1/sy,u*.0035),rowsN=Math.ceil(h/pitch/2)+1;
   const foot=d.sub?h*.86:h*.97;c.save();c.beginPath();c.rect(0,h*.03,w,foot-h*.03);c.clip();
@@ -162,6 +162,74 @@ function paintGlitchFaults(d,k){
    }
   }
   c.restore();c.globalAlpha=1;whole();if(d.sub)G.sub(d,.935,.1);
+ }else if(k===12){
+  // A disc which skips: one instant is played again and again, then it goes on.
+  // The line is set narrower by as much as the repeats will take.
+  const most=3+Math.round(4*b),probe=own(rows),step=(.13+.09*a)*probe.em/probe.w,fit=1/(1+most*step);
+  G.surface(d);
+  const r=own(rows,{width:.84*fit,x:.5-.42*(1-fit)}),s=r.w*step,held=Math.round(most*(.55+.45*slow)),runs=r.runs,at=Math.floor(hash(6)*runs.length);
+  const warm=dyed(0,accent),cool=dyed(1,accent2);
+  const edges=runs.map((v,i)=>i?(v.y+runs[i-1].y+runs[i-1].h)/2:0).concat(h);
+  runs.forEach((v,i)=>{
+   const y=edges[i],hh=edges[i+1]-y;if(i!==at){part(sheet,0,y,w,hh);return}
+   // Of the places around one sign, that with the most ink: a repeated gap is only a gap.
+   const m=Math.max(1,Math.round(n/runs.length)),near=m<2?.5:(Math.floor(m*(.3+.4*hash(5)))+.3+.4*hash(8))/m;
+   const probe=paintGlitchFaults.probe??=Object.assign(document.createElement('canvas'),{width:160,height:24}).getContext('2d',{willReadFrequently:true});
+   probe.clearRect(0,0,160,24);probe.drawImage(sheet,v.x*sx,v.y*sy,v.w*sx,v.h*sy,0,0,160,24);
+   const inked=probe.getImageData(0,0,160,24).data,wide=Math.max(1,Math.round(s/v.w*160)),from=Math.max(wide,Math.round((near-.6/m)*160)),to=Math.min(160,Math.round((near+.6/m)*160));
+   let place=near*160,best=0;
+   for(let e=from;e<=to;e++){let sum=0;for(let px=e-wide;px<e;px++)for(let py=0;py<24;py++)sum+=inked[(py*160+px)*4+3];if(sum>best*1.02){best=sum;place=e}}
+   const x=v.x+v.w*place/160+s*.35*Math.sin(t*.8+hash(9)*tau);
+   part(sheet,0,y,x,hh);
+   for(let j=0;j<held;j++)part([sheet,warm,cool][j%3],x-s,y,s*.94,hh,x+j*s,y);
+   part(sheet,x,y,w-x,hh,x+held*s,y);
+  });
+  caption(r,.12);
+ }else if(k===13){
+  // A magnet held to the tube: the letters turn round one point, and the three
+  // beams are turned by different amounts.
+  const r=own(rows),kept=paintGlitchFaults.traced,key=JSON.stringify([title,d.font,d.weight,d.size,!!d.sub,w,h,sx]);
+  const loops=(kept?.key===key?kept:paintGlitchFaults.traced={key,loops:traceOutlines(src.getImageData(0,0,sheet.width,sheet.height))}).loops;
+  const at=.3+.4*hash(5),y0=r.y+r.h*(.25+.5*hash(6)),reach=r.em*(.7+.8*a),side=(hash(7)<.5?-1:1)*(.49+.5*b);
+  const bend=(p,f,strength,x0)=>{
+   const dx=p.x/sx-x0,dy=p.y/sy-y0,e=Math.exp(-(dx*dx+dy*dy)/(reach*reach)),turn=e*strength*f,z=1+.38*e*f;
+   return [x0+(dx*Math.cos(turn)-dy*Math.sin(turn))*z,y0+(dx*Math.sin(turn)+dy*Math.cos(turn))*z];
+  };
+  // Turned letters reach further. At their furthest they still stand within the page.
+  let l=w,o=h,e=0,m=0;
+  for(const loop of loops)for(let i=0;i<loop.length;i+=4)for(const strength of [.62,1.18]){const [x,y]=bend(loop[i],1.3,side*strength,r.x+r.w*at);l=Math.min(l,x);e=Math.max(e,x);o=Math.min(o,y);m=Math.max(m,y)}
+  const fit=Math.min(1,w*.86/(e-l),h*(d.sub?.62:.8)/(m-o)),mx=w*.5-(l+e)/2*fit,my=h*(d.sub?.45:.5)-(o+m)/2*fit;
+  const bent=(color,f)=>{
+   c.fillStyle=color;c.beginPath();
+   for(const loop of loops){loop.forEach((p,i)=>{const [x,y]=bend(p,f,side*q,r.x+r.w*(at+.04*Math.sin(t*.6)));i?c.lineTo(mx+x*fit,my+y*fit):c.moveTo(mx+x*fit,my+y*fit)});c.closePath()}
+   c.fill('evenodd');
+  };
+  bent(accent,1.3);bent(accent2,.7);bent(ink,1);caption({y:0,h:my+m*fit},.07);
+ }else if(k===14){
+  // Lost blocks are filled from another picture: the jacket, or else the signal
+  // colours. Of a few places in it, the one which stands out from the page is taken.
+  const r=own(rows),s=Math.max(2,Math.round(r.em*.115*sx))/sx,left=hash(5)<.5,picture=jacketMaterial,light=picture&&jacketLights(picture);
+  const ground=Math.cbrt(jacketLight(bg)),z=Math.max(r.w,r.h)*1.2,pw=picture?z*Math.max(1,picture.width/picture.height):0,ph=picture?z*Math.max(1,picture.height/picture.width):0;
+  const ox=Math.round(r.x*sx)/sx,oy=Math.round(r.y*sy)/sy,across=Math.ceil(r.w/s)+1,down=Math.ceil((r.h+r.em*.04)/s)+1,lost=[];
+  for(let y=0;y<down;y++)for(let x=0;x<across;x++){
+   const e=x/across,far=left?e:1-e,group=y*977+Math.floor((x+y)/3);
+   if(hash(group+50)>(far-.4)*(.95+.6*a))lost.push({x:ox+x*s,y:oy+y*s,group});
+  }
+  const patch=copy(0,g=>{
+   for(const v of lost){
+    if(!picture){g.fillStyle=hash(v.group+70)<.5?accent:accent2;g.fillRect(v.x,v.y,s,s);continue}
+    let best=null;
+    for(let i=0;i<6;i++){const fx=hash(v.group*7+i+300),fy=hash(v.group*7+i+900),stands=Math.abs(light(fx,fy)-ground);if(!best||stands>best.stands)best={fx,fy,stands}}
+    const k2=picture.width/pw,size=s*k2,px=Math.min(picture.width-size,best.fx*picture.width),py=Math.min(picture.height-size,best.fy*picture.height);
+    g.drawImage(picture,Math.max(0,px),Math.max(0,py),size,size,v.x,v.y,s,s);
+    // A dark picture on a dark page is helped by the ink.
+    g.globalAlpha=clamp((.42-best.stands)*2,0,.7);g.fillStyle=ink;g.fillRect(v.x,v.y,s,s);g.globalAlpha=1;
+   }
+  });
+  // The same letters, each run of blocks from a little beside its place.
+  const moved=copy(1,g=>{for(const v of lost)part(sheet,v.x+(hash(v.group+90)-.5)*(.25+.9*b)*s*q,v.y,s,s,v.x,v.y,s,s,g);g.globalCompositeOperation='source-in';g.drawImage(patch,0,0,w,h)});
+  const rest=copy(2,g=>{g.drawImage(sheet,0,0,w,h);for(const v of lost)g.clearRect(v.x,v.y,s,s)});
+  whole(rest);whole(moved);caption(r,.12);
  }
  c.restore();
 }

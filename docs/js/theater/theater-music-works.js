@@ -15,6 +15,7 @@ function theaterMusicWorks(now) {
   drop: 0.5, // of those with a jacket, a background made of it
   ground: 0.9, // of the sheets with a jacket, those which are not plain
   over: 0.35, // with an Art Direction whose type can lie on the picture, that it does
+  glitch: 0.08, // a work of Glitch; no other draw brings one
   clock: 0.12, // where the song tells its time, a work which shows it
   lab: 0.5, // a technique from the whole Lab, not from the Art Directions
   figure: 0.35 // of those, a figure in place of a line
@@ -57,7 +58,8 @@ function theaterMusicWorks(now) {
    if (own.length) s = {...s, font: fresh('font', own, Math.min(5, own.length - 1))};
    next = s;
   }
-  if (!jacketOverLayouts.has(id) && now.timed() && Math.random() < often.clock) {
+  const glitch = Math.random() < often.glitch;
+  if (!glitch && !jacketOverLayouts.has(id) && now.timed() && Math.random() < often.clock) {
    const {lead, artDirection, ...rest} = s;
    return {...rest, tech: fresh('clock', jacketClocks, 1), layout: 'original', typography: 'original'};
   }
@@ -65,7 +67,7 @@ function theaterMusicWorks(now) {
   // On a picture few of them hold, and those few must not come round too often.
   const figure = !jacketOverLayouts.has(id) && Math.random() < often.figure,
    techs = jacketTechsFor(s.text, figure).filter(t => shines(t) && jacketSuits(id, t));
-  if (Math.random() < Math.min(often.lab, techs.length / 60)) {
+  if (!glitch && Math.random() < Math.min(often.lab, techs.length / 60)) {
    const tech = fresh('tech', techs);
    const {lead, artDirection, ...rest} = s;
    next = {...rest, tech};
@@ -85,7 +87,7 @@ function theaterMusicWorks(now) {
    }
    return next;
   }
-  const made = ArtDirection.activeProfiles.filter(p => p.compositions);
+  const made = ArtDirection.activeProfiles.filter(p => p.compositions && (p.id === 'glitch') === glitch);
   let fit = null;
   for (let i = 0; i < 96; i++) {
    const p = made[Math.floor(Math.random() * made.length)];

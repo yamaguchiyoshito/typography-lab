@@ -18,7 +18,8 @@ function drawSubtitle(){
 }
 if(!document.body.hasAttribute("data-composition"))new ResizeObserver(resize).observe(stage);
 function drawMask(c,cv,str){cv.width=W;cv.height=H;c.clearRect(0,0,W,H);c.fillStyle='#fff';c.font=font(100);const max=c.measureText(str).width||100;const base=Math.min(148,H*.32,W*.81/max*100);const s=Math.max(8,base*Number($('size').value)/100);c.font=font(s);c.textAlign='center';c.textBaseline='middle';c.fillText(str,W/2,H/2);return s}
-function sample(c){let img=c.getImageData(0,0,W,H).data,out=[];for(let y=step/2;y<H;y+=step)for(let x=step/2;x<W;x+=step){if(img[(Math.floor(y)*W+Math.floor(x))*4+3]>100)out.push({x,y})}return out}
+// Beside a jacket the page is not a whole number of points wide, the canvas is.
+function sample(c){const row=c.canvas.width,img=c.getImageData(0,0,row,c.canvas.height).data,out=[];for(let y=step/2;y<H;y+=step)for(let x=step/2;x<W;x+=step){if(img[(Math.floor(y)*row+Math.floor(x))*4+3]>100)out.push({x,y})}return out}
 let maskRevision=0;
 function rebuild(){maskRevision++;dirty=false;components=null;analysisCache={};fs=drawMask(mc,mask,word());step=Math.max(3,Math.ceil(Math.sqrt(W*H/36000)));pts=sample(mc);drawMask(tc,target,targetWord);targetPts=sample(tc);gw=Math.ceil(W/step);gh=Math.ceil(H/step);grid=new Float32Array(gw*gh);for(const p of pts)grid[Math.floor(p.y/step)*gw+Math.floor(p.x/step)]=1e4;
 for(let y=1;y<gh-1;y++)for(let x=1;x<gw-1;x++){let j=y*gw+x;if(grid[j])grid[j]=Math.min(grid[j],grid[j-1]+1,grid[j-gw]+1,grid[j-gw-1]+1.414,grid[j-gw+1]+1.414)}
@@ -29,6 +30,40 @@ const dot=(x,y,r=1)=>{ctx.beginPath();ctx.arc(x,y,Math.max(.2,r),0,TAU);ctx.fill
 function line(x,y,X,Y){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke()}
 function glyph(ch,x,y,scale=1,angle=0,alpha=1,color=ink()){ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(scale,scale);ctx.globalAlpha=clamp(alpha);ctx.fillStyle=color;ctx.font=font(fs);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ch,0,0);ctx.restore()}
 function whole(x=W/2,y=H/2,s=1,angle=0,alpha=1,color=ink()){glyph(word(),x,y,s,angle,alpha,color)}
+// The outlines of the word as closed loops, half way between inside and outside.
+function traceOutlines({data,width:w,height:h}){
+ const at=(x,y)=>data[(y*w+x)*4+3]-127.5,next=new Map();
+ const key=(x,y,down)=>(y*w+x)*2+down,place=k=>{const down=k%2,n=(k-down)/2,x=n%w,y=(n-x)/w,p=at(x,y),q=down?at(x,y+1):at(x+1,y),u=p/(p-q);return {x:x+.5+(down?0:u),y:y+.5+(down?u:0)}};
+ for(let y=0;y<h-1;y++)for(let x=0;x<w-1;x++){
+  const c=(at(x,y)>0?1:0)|(at(x+1,y)>0?2:0)|(at(x+1,y+1)>0?4:0)|(at(x,y+1)>0?8:0);
+  if(c===0||c===15)continue;
+  const N=key(x,y,0),S=key(x,y+1,0),L=key(x,y,1),R=key(x+1,y,1);
+  // Ink always lies on the right.
+  const join={1:[L,N],2:[N,R],3:[L,R],4:[R,S],5:[L,N,R,S],6:[N,S],7:[L,S],8:[S,L],9:[S,N],10:[N,R,S,L],11:[S,R],12:[R,L],13:[R,N],14:[N,L]}[c];
+  for(let i=0;i<join.length;i+=2)next.set(join[i],join[i+1]);
+ }
+ const loops=[];
+ for(const start of [...next.keys()]){
+  if(!next.has(start))continue;
+  const loop=[];
+  for(let k=start;next.has(k);){loop.push(place(k));const n=next.get(k);next.delete(k);k=n}
+  if(loop.length>5)loops.push(loop);
+ }
+ return loops;
+}
+// The same of the word at twice the size, for letters which are bent as a whole.
+function bentWord(bend){
+ const big=2,loops=analysisCache.bigOutlines??=(()=>{
+  const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});g.font=font(fs);g.textAlign='center';g.textBaseline='middle';
+  const m=g.measureText(word()),l=Math.ceil(m.actualBoundingBoxLeft)+3,o=Math.ceil(m.actualBoundingBoxAscent)+3,r=Math.ceil(m.actualBoundingBoxRight)+3,u=Math.ceil(m.actualBoundingBoxDescent)+3;
+  c.width=Math.max(4,(l+r)*big);c.height=Math.max(4,(o+u)*big);
+  g.setTransform(big,0,0,big,l*big,o*big);g.font=font(fs);g.textAlign='center';g.textBaseline='middle';g.fillText(word(),0,0);
+  return traceOutlines(g.getImageData(0,0,c.width,c.height)).map(loop=>loop.map(p=>({x:p.x/big-l,y:p.y/big-o})));
+ })();
+ ctx.beginPath();
+ for(const loop of loops){loop.forEach((p,i)=>{const [x,y]=bend(p.x,p.y);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath()}
+ ctx.fill('evenodd');
+}
 // Keep analysis masks on the old logical grid. Raster drawing uses a separate
 // vector-rendered, tightly cropped glyph mask at the requested output scale.
 let activeRasterRatio=1,detailMaskKey='',detailMaskRegion=null;

@@ -112,3 +112,15 @@ case 296:{let gap=5+Math.floor(a*18);ctx.lineWidth=.5+b*2;for(let y=gap/2;y<H;y+
 
  }
 });
+
+// 1542 redraws 144: paper has an edge, and a sheet under it.
+registerTechniques([[1541,'ずらした切り紙','物質','斜めに切り分けた題字の紙片が、下の紙から少しずつずれる。','切り片数','重ねのずれ','題字を斜めの線で切り、下の紙を薄い色で、上の紙片を文字色で描く。']],function(a,b,CX,CY){
+ const n=3+Math.round(a*6),wide=Math.min(W*.96,mc.measureText(word()).width+fs*.3),far=fs*1.6,off=fs*(.03+.17*b);
+ const cut=Array.from({length:n+1},(_,i)=>{const end=!i||i===n,x=CX-wide/2+wide*(i+(end?0:(rand(i+11)-.5)*.5))/n,lean=end?0:(rand(i+31)-.5)*fs*.7;return [x-lean-(i?0:far),x+lean+(i===n?far:0)]});
+ whole(CX+off*.45,CY+off*.55,1,0,.34);
+ for(let i=0;i<n;i++){
+  const way=i%2?1:-1,swing=.82+.18*Math.sin(t*.7+rand(i+5)*TAU),dx=(rand(i+51)-.5)*off*.7*swing,dy=way*off*(.35+.65*rand(i+71))*swing,x=(cut[i][0]+cut[i+1][1])/2;
+  ctx.save();ctx.translate(x+dx,CY+dy);ctx.rotate(way*.05*b*(.4+rand(i+91))*swing);ctx.translate(-x,-CY);
+  ctx.beginPath();ctx.moveTo(cut[i][0],CY-far);ctx.lineTo(cut[i+1][0],CY-far);ctx.lineTo(cut[i+1][1],CY+far);ctx.lineTo(cut[i][1],CY+far);ctx.closePath();ctx.clip();whole();ctx.restore();
+ }
+});

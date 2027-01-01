@@ -37,10 +37,12 @@ const artStudyGroups=[
   ['信号の残像','一部分だけ色を分離し、遅れて届く残像を作る。']]]
 ];
 const artStudies=[];
-const isArtStudy=id=>id>=artStudyFirst&&id<artStudyFirst+artStudies.length;
+// Numbers between two groups may belong to other techniques.
+const isArtStudy=id=>!!artStudies[id-artStudyFirst];
 // first: where a direction which already has compositions goes on counting.
 function registerArtStudies(firstId,groups,{still=false,first=0}={}){
- if(firstId!==artStudyFirst+artStudies.length)throw Error('Unexpected Art Direction ID '+firstId);
+ if(firstId<artStudyFirst+artStudies.length)throw Error('Unexpected Art Direction ID '+firstId);
+ artStudies.length=firstId-artStudyFirst;
  const additions=groups.flatMap(([direction,category,p1,p2,styles])=>
   styles.map(([name,description],index)=>({direction,category,index:index+first,name,description,p1,p2,still})));
  artStudies.push(...additions);
