@@ -291,11 +291,17 @@
    );
    const {curtain: b, initial: sign} = plan;
    if (b) {
-    const {width: iw, height: ih} = jacketThumb ?? {};
-    c.fillStyle = colours.ink;
-    if (!jacketThumb) c.fillRect(b.x, b.y, b.w, b.h);
-    else if (b.falls) c.drawImage(jacketThumb, 0, ih * 0.5, iw, 2, b.x, b.y, b.w, b.h);
-    else c.drawImage(jacketThumb, iw * 0.5, 0, 2, ih, b.x, b.y, b.w, b.h);
+    const tones = (profile && albumToneDecode(profile.albumTone)?.entries) || [{color: [143, 167, 154], weight: 1}],
+     some = tones.slice(0, 6),
+     sum = some.reduce((n, e) => n + e.weight, 0);
+    let at = 0;
+    for (const e of some) {
+     const size = e.weight / sum;
+     c.fillStyle = 'rgb(' + e.color.join() + ')';
+     if (b.falls) c.fillRect(Math.floor(b.x + at * b.w), b.y, Math.ceil(size * b.w) + 1, b.h);
+     else c.fillRect(b.x, Math.floor(b.y + at * b.h), b.w, Math.ceil(size * b.h) + 1);
+     at += size;
+    }
    }
    if (sign) {
     const g = document.createElement('canvas').getContext('2d');

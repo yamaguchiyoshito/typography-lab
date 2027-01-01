@@ -271,6 +271,8 @@ function theaterMusicWorks(now) {
   const paper =
    page === 'print'
     ? '~print'
+    : id === 'curtain'
+     ? '~lines'
     : id === 'veil' || sheet === 'jacket'
       ? '~' + fresh('drop', drops, 4)
       : sheet === 'lit'
