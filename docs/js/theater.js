@@ -337,4 +337,4 @@ async function applyArtDirection(value){
  finally{artDirectionUpdating=false;artControl?.sync(artMode,current?.state.artDirection);refreshUI();syncTheaterUrl();prefetch()}
 }
 artControl=ArtDirection.mount($('theaterArtDirection'),artMode,applyArtDirection,applyArtDirection);
-window.addEventListener('hashchange',()=>location.reload());refreshUI();$('notice').classList.add('visible');setTimeout(()=>{if(!ready)notify('描画エンジンを準備できませんでした。ページを再読み込みしてください。',10000)},15000);renderer.src='./lab.html?thumbnail=1&theater=1&v=merge1';wake();
+window.addEventListener('hashchange',()=>location.reload());refreshUI();$('notice').classList.add('visible');setTimeout(()=>{if(!ready)notify('描画エンジンを準備できませんでした。ページを再読み込みしてください。',10000)},15000);renderer.src='./lab.html?thumbnail=1&theater=1&v=round1';wake();

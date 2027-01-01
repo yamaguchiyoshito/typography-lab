@@ -61,6 +61,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   return [...new Set(out)].filter(t=>kana.test(t))});
  const wide=p=>p.evaluate(()=>[...document.querySelectorAll('.panel button,.panel h2,.panel label')].filter(e=>e.checkVisibility({visibilityProperty:true})&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline').map(e=>e.textContent.trim()));
  const Chinese=new Set(Object.values(words).flatMap(v=>v.slice(2))),fits=(list,language)=>list.filter(t=>/[\u3040-\u30ff]/.test(t)||!language.startsWith('zh')||Object.hasOwn(words,t)&&!Chinese.has(t));
+ // The name of any font can come up, the one in use is told in the settings.
+ const fontNames=require('node:vm').runInNewContext(fs.readFileSync(path.join(docs,'js/local-font-family.js'),'utf8')+';fontPresetGroups.flatMap(g=>g[1].map(r=>r[1]))');
+ assert.deepEqual([...fontNames].filter(t=>/[\u3040-\u30ff\u4e00-\u9fff]/.test(t)&&!Object.hasOwn(words,t)),[]);
  await Promise.all(columns.map(async language=>{
   const q=await open(home+'theater.html',language),clean=async where=>{assert.deepEqual(fits(await left(q),language),[],language+' '+where);assert.deepEqual(await wide(q),[],language+' too wide '+where)};
   await q.waitForFunction(()=>typeof current!=='undefined'&&current?.state.text===song.title&&current.state.jacketBack&&!musicTextPending,null,{timeout:45000});

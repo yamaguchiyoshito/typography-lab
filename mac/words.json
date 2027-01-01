@@ -249,5 +249,14 @@
 "再生中の曲名とジャケットを、文字の作品にして飾ります。": ["Theater turns the title and cover of the current song into typographic art.", "재생 중인 곡의 제목과 커버를 타이포그래피 작품으로 꾸밉니다.", "將正在播放的歌名與封面，化為文字作品展示。"],
 "曲の情報は、このMacの外へ送りません。": ["Nothing about your music leaves this Mac.", "곡 정보는 이 Mac 밖으로 보내지 않습니다.", "歌曲資訊不會傳送到這部 Mac 以外。", "歌曲資料不會傳送到此 Mac 以外。"],
 "Spotifyのジャケットだけ、Spotifyから受け取ります。": ["Only Spotify covers are fetched, from Spotify.", "Spotify 커버만 Spotify에서 받아옵니다.", "只有 Spotify 的封面會從 Spotify 取得。"],
-"同梱の書体": ["Included fonts", "포함된 서체", "內附字型", "內附字體"]
+"同梱の書体": ["Included fonts", "포함된 서체", "內附字型", "內附字體"],
+"装甲明朝（ステンシル）": ["Soukou Mincho (stencil)", "소코 명조(스텐실)", "裝甲明朝（模板字）"],
+"零ゴシック（亀裂）": ["Zero Gothic (cracked)", "제로 고딕(균열)", "零黑體（裂紋）"],
+"Rampart One（立体）": ["Rampart One (solid)", "Rampart One(입체)", "Rampart One（立體）"],
+"Train One（二重線）": ["Train One (double line)", "Train One(이중선)", "Train One（雙線）"],
+"Stick（棒状）": ["Stick (straight strokes)", "Stick(막대 모양)", "Stick（直線筆畫）"],
+"Reggae One（力強い造形）": ["Reggae One (bold shapes)", "Reggae One(힘 있는 형태)", "Reggae One（粗獷造型）"],
+"RocknRoll One（躍動）": ["RocknRoll One (lively)", "RocknRoll One(약동)", "RocknRoll One（躍動）"],
+"DotGothic16（ピクセル）": ["DotGothic16 (pixels)", "DotGothic16(픽셀)", "DotGothic16（像素）"],
+"Palette Mosaic（かな限定・漢字は代替）": ["Palette Mosaic (kana only)", "Palette Mosaic(가나 전용)", "Palette Mosaic（僅假名）"]
 }

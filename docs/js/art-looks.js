@@ -46,7 +46,7 @@ const artLooks={
  },
  organic:{
   colors:[["#143c30","#eeeed4","#4d7950","#bc6031"],["#ffefbf","#102c26","#61bf89","#e79b60"],["#2c2362","#f5dfcc","#9361a4","#c24234"]],
-  fonts:{ja:["Hiragino Maru Gothic ProN","ui-rounded"],latin:["ui-rounded","Avenir Next"]},
+  fonts:{ja:["Yu Mincho","Hiragino Mincho ProN"],latin:["ui-rounded","Avenir Next"]},
   weights:["700","900"],size:[96,106]
  },
  glitch:{
@@ -111,7 +111,7 @@ const artLooks={
  },
  psychedelic:{
   colors:[["#ffdb65","#42155e","#f46278","#e879c9"],["#f9cddd","#192974","#fb6743","#72e2d4"],["#251440","#f7ac4f","#ba214e","#6e2a7d"]],
-  fonts:{ja:["ui-rounded","Hiragino Maru Gothic ProN"],latin:["ui-rounded","Futura"]},
+  fonts:{ja:["Dela Gothic One","Hiragino Sans"],latin:["ui-rounded","Futura"]},
   weights:["900"],size:[96,106]
  },
  chirashi:{

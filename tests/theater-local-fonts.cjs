@@ -13,6 +13,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await p.goto(prefix+'theater.html?tech=1285#text=Font+Test&axes=font');
  await p.waitForFunction(()=>typeof current!=='undefined'&&current!==null);
  assert.equal(await p.evaluate(()=>fontAccessCalls),0);
+ // Rounded Gothic comes only by hand: it stays in the list, and nothing picks it.
+ const round=await p.evaluate(()=>{const hand=[...handOnlyFonts],made=ArtDirection.activeProfiles.flatMap(d=>Array.from({length:12},()=>ArtDirection.generate({...current.state,text:'ネイティブダンサー'},registry,d.id,{axes:['font']}).font));
+  return {hand:hand.length,listed:hand.every(f=>registry.fonts.some(r=>r[0]===f)),pool:theaterFontPool().filter(f=>handOnlyFonts.has(f)),jacket:hand.filter(f=>japaneseFonts.has(f)),made:[...new Set(made)].filter(f=>handOnlyFonts.has(f))}});
+ assert.deepEqual(round,{hand:2,listed:true,pool:[],jacket:[],made:[]});
  await p.click('#settings');await p.click('[data-general-tab=design]');await p.click('#getLocalFonts');await p.waitForFunction(()=>document.querySelectorAll('.local-font-row').length===3);
  assert.equal(await p.evaluate(()=>fontAccessCalls),1);
  assert.equal(await p.evaluate(()=>theaterFontPool().length),3);
