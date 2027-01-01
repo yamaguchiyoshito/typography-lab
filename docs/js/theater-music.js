@@ -200,8 +200,8 @@
      if(!fixed&&artMode!=='free'&&jacketOverTechs.has(s.tech)&&Math.random()<.35)id=draw([...jacketOverLayouts].filter(id=>id!==last&&jacketFits(id,jacketSide,jacketRatio)))||id;
      // A work whose type cannot lie on a picture gets a ground of its own.
      if(!fixed&&!jacketSuits(id,s.tech))id=draw(jacketLayoutIds.filter(id=>id!==last&&!jacketOverLayouts.has(id)&&jacketFits(id,jacketSide,jacketRatio)));
-     // One sheet in five stays plain. The others take a pattern of the Lab.
-     const paper=settings.axes.has('background')&&id!=='veil'&&Math.random()<.8?'~'+fresh('paper',jacketPapers(registry.backgrounds.map(b=>b.id))):'';
+     // One sheet in ten stays plain. The others take a ground which suits the plan.
+     const paper=settings.axes.has('background')&&id!=='veil'&&Math.random()<.9?'~'+fresh('paper',jacketGroundsOf(id),5):'';
      return {...unmatted(s),_albumBg:id+'.'+Math.floor(Math.random()*1000)+paper};
    };
    musicArtworkTransform=s=>{

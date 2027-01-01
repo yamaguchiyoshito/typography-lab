@@ -42,9 +42,42 @@ const jacketReachTechs=[4,13,14,74,76,82,93,151,192,200,232,256,261,282,283,286,
 const jacketFigureTechs=[28,46,47,50,84,95,101,124,125,127,139,152,189,190,195,231,233,248,254,255,392,425,451,472,478,480,494,496,500,508,517,526,595,614,616,664,667,668,690,692,957,1026,1027,1028,1050,1141,1143,1146,1169,1192,1232,1234,1238,1277,1279,1284,1289,1292,1294,1297,1299,1300,1301];
 const jacketReachSettings=['original','format-auto','editorial-block','editorial-dual-scale','editorial-echo'];
 const jacketSettings=[...jacketReachSettings,'editorial-scale','editorial-overlay','rows','split','grid','diagonal','arc','editorial-asym','editorial-justify','editorial-center-stack','editorial-right-stack','editorial-baseline'];
-// Papers are the Lab's backgrounds, but for those which answer to sound or to
-// letters: the type has a sheet of its own.
-const jacketPapers=ids=>ids.filter(id=>!/^(plain|music-.*|glyph-.*|projection|halo|echo|repulsion|oversize|pop-field-paper|figure-(negative|gradient|ambiguous))$/.test(id));
+// The grounds of a page: see jacket-grounds.js, where they are drawn.
+const jacketGroundRows=[
+ ['grain','紙肌','細かな紙の粒だけ。'],
+ ['fold','折り目','折り畳んだ紙の、わずかな面の明暗。'],
+ ['window','窓明かり','窓から差す斜めの光。'],
+ ['glow','残光','絵の色が、絵の中と同じ位置から紙へ染み出す。'],
+ ['dusk','濃淡','絵の側から題字の側へ、色相がゆっくり移る。'],
+ ['plane','二面','絵の縁を境に、紙を二つの面に分ける。'],
+ ['band','帯','絵の高さの帯が、紙面を横切る。'],
+ ['sun','円','絵の角か中心を通る、大きな円がひとつ。'],
+ ['slant','対角','絵の角から紙の角へ、一本の斜線で分ける。'],
+ ['steps','階調','絵の縁から離れるほど幅と濃さが変わる段。'],
+ ['stripe','縞','ジャケットの色の面積比を、縞の幅に写す。'],
+ ['echo','輪郭','絵の輪郭が、間隔を広げながら外へ響く。'],
+ ['orbit','軌道','絵の中心を軸に、外接円から始まる細い円。'],
+ ['marks','見当','絵の寸法で割った格子の、交点の十字だけ。'],
+ ['staff','罫','絵の高さを等分した細い罫。'],
+ ['dots','網点','紙の端から題字へ向けて消えていく網点。'],
+ ['tiles','積木','絵の半分の大きさの、四分円の列。'],
+ ['cast','長い影','絵が紙に落とす、長く柔らかい影。'],
+ ['shelf','卓上','絵が立つ面と、足元の影。']
+];
+// Where the plan already has planes, lines or many pictures, a second figure
+// would only compete with them.
+const jacketGroundsOf=id=>{
+ const quiet=['grain','fold','window','glow','dusk'];
+ const own={split:quiet,mat:quiet,chips:quiet.slice(0,3),sleeve:[...quiet,'plane','band','staff','dots'],rules:[...quiet,'dots'],
+  row:[...quiet,'plane','band','stripe','sun','slant','dots','staff'],column:[...quiet,'plane','band','stripe','sun','slant','dots','staff'],
+  steps:[...quiet,'shelf','sun','stripe','slant','dots','marks'],stair:[...quiet,'sun','stripe','dots'],corners:[...quiet,'sun','stripe','marks','slant'],
+  half:[...quiet,'sun','steps','stripe','dots','tiles','slant','staff','plane'],
+  cross:[...quiet,'plane','band','sun','slant','stripe','echo','orbit','marks','dots'],
+  stamp:[...quiet,'sun','slant','stripe','steps','orbit','marks','dots','tiles','staff','plane','band'],
+  slip:[...quiet,'plane','band','sun','slant','stripe','echo','orbit','marks','tiles','dots','staff']}[id];
+ return (own||jacketGroundRows.map(r=>r[0])).map(v=>'ground-'+v);
+};
+const jacketGroundIds=new Set(jacketGroundRows.map(r=>'ground-'+r[0]));
 const jacketSuits=(id,tech)=>!id||!jacketLeftOut.has(tech)&&(!jacketOverLayouts.has(id)||jacketOverTechs.has(tech));
 // Jackets are often small files. These plans live from a large picture and come
 // up by themselves only when the file, in pixels along its longer side, has it.
