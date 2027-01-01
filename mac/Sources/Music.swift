@@ -11,6 +11,7 @@ final class Music {
     private let drawing = DispatchQueue(label: "theater.artwork")
     private var track: Track = ["state": "not-running"]
     private var read = Date.distantPast
+    private var heard = false
     private var cover: (key: [String], image: Track?, at: Date)?
 
     /// The status and the JSON which the bridge would answer with.
@@ -46,9 +47,13 @@ final class Music {
     }
 
     private func ask() -> Track {
-        guard let out = run("now", ["-l", "JavaScript"]), let data = try? JSONSerialization.jsonObject(with: out) as? Track,
+        // Until the music app has answered once, no answer in time means that the
+        // question of macOS, whether Theater may read it, is still on the screen.
+        var late = false
+        guard let out = run("now", ["-l", "JavaScript"], late: { late = true }), let data = try? JSONSerialization.jsonObject(with: out) as? Track,
               let state = data["state"] as? String, ["playing", "paused", "stopped", "not-running", "error"].contains(state)
-        else { return ["state": "error", "reason": "music-unavailable"] }
+        else { return ["state": "error", "reason": late && !heard ? "permission" : "music-unavailable"] }
+        if ["playing", "paused", "stopped"].contains(state) { heard = true }
         return data
     }
 
@@ -91,7 +96,7 @@ final class Music {
     }
 
     /// One of the built-in scripts. It has six seconds.
-    private func run(_ script: String, _ options: [String], _ arguments: [String] = []) -> Data? {
+    private func run(_ script: String, _ options: [String], _ arguments: [String] = [], late: () -> Void = {}) -> Data? {
         guard let file = Bundle.main.url(forResource: script, withExtension: "txt", subdirectory: "scripts") else { return nil }
         let process = Process(), out = Pipe()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
@@ -104,6 +109,7 @@ final class Music {
         let data = out.fileHandleForReading.readDataToEndOfFile()
         process.waitUntilExit()
         limit.cancel()
+        if process.terminationReason == .uncaughtSignal { late() }
         return process.terminationStatus == 0 ? data : nil
     }
 }

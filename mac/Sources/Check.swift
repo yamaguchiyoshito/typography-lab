@@ -81,13 +81,16 @@ final class Check {
                 _ = try await app.web.evaluateJavaScript("document.querySelector('#share').click();document.querySelector('#png').click()")
                 for _ in 0..<80 where saves.isEmpty { try await Task.sleep(nanoseconds: 250_000_000) }
                 report["link"] = NSPasteboard.general.string(forType: .string)?.hasPrefix(Site.web.absoluteString) ?? false
+                app.help()
+                try await Task.sleep(nanoseconds: 1_500_000_000)
+                report["help"] = NSApp.windows.contains { $0.isVisible && ($0.contentView as? WKWebView)?.title == "Theaterの使い方" }
             } catch {
                 faults.append("check: \(error)")
             }
             report["works"] = works
             report["saved"] = saves
             report["faults"] = faults
-            let good = faults.isEmpty && !saves.isEmpty && report["link"] as? Bool == true
+            let good = faults.isEmpty && !saves.isEmpty && report["link"] as? Bool == true && report["help"] as? Bool == true
             report["good"] = good
             let data = try! JSONSerialization.data(withJSONObject: report, options: [.prettyPrinted, .sortedKeys])
             try? data.write(to: folder.appendingPathComponent("report.json"))

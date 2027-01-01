@@ -23,6 +23,15 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await p.evaluate(()=>{song={...song,id:'2',title:'Paper Moon Station'}});await p.waitForFunction(()=>current.state.text===song.title&&!musicTextPending);
  await p.click('#musicPlayPause');await p.waitForFunction(()=>asked.some(m=>m.ask==='control'&&m.command==='pause'));
  await p.click('#share');const link=await p.evaluate(()=>asked.findLast(m=>m.copy)?.copy);assert.match(link,/^https:\/\/yamaguchiyoshito\.github\.io\/typography-lab\/theater\.html/);
+ // The whole screen, no figures, one way of going on, no Art Direction.
+ const fixed=await p.evaluate(()=>({format:current.state.format,figure:current.state.silhouette,mode:settings.mode,art:artMode,axes:[...settings.axes].sort().join()}));
+ assert.deepEqual(fixed,{format:'screen',figure:'none',mode:'random',art:'free',axes:'background,font,layout,palette,params,tech,typography'});
+ await p.click('#closeMusic');await p.click('#settings');
+ assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('#axes label')].filter(e=>e.offsetParent).map(e=>e.textContent)),['文字表現','フォント','文字組み','レイアウト','パラメータ','配色','背景']);
+ for(const id of ['#modeChoices','#allAxes'])assert.equal(await p.locator(id).isVisible(),false,id);
+ await p.click('[data-general-tab=design]');assert(await p.locator('#word').isVisible());assert.equal(await p.locator('#theaterArtDirection').isVisible(),false);
+ if(process.env.SHOT){await p.click('[data-general-tab=playback]');await p.screenshot({path:process.env.SHOT})}
+ await p.click('#close');await p.click('#musicSettings');
  // A request which is given up ends at once, as it does for the real fetch.
  assert.equal(await p.evaluate(()=>{const stop=new AbortController(),f=fetch('http://127.0.0.1:8765/v1/now-playing',{signal:stop.signal});stop.abort();return f.catch(e=>e.name)}),'AbortError');
  // The app keeps the address. A jacket which was turned off stays off.
@@ -30,6 +39,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  const again=await open(await p.evaluate(()=>location.href));
  await again.waitForFunction(()=>typeof current!=='undefined'&&current&&document.querySelector('#musicStatus').textContent==='接続済み · 再生中'&&!musicTextPending,null,{timeout:30000});
  assert.equal(await again.locator('[data-album-bg=image]').getAttribute('aria-pressed'),'false');
+ // An address from before, or from the web, is brought to the same.
+ const old=await open(home+'theater.html#format=poster&mode=media&artMode=random&silhouette=walk&axes=format,silhouette,tech');
+ await old.waitForFunction(()=>typeof current!=='undefined'&&current);
+ assert.deepEqual(await old.evaluate(()=>[base.format,base.silhouette,settings.mode,artMode,[...settings.axes].join()]),['screen','none','random','free','tech']);
  assert.deepEqual(outside,[]);assert.deepEqual(errors,[]);assert.deepEqual(await p.evaluate(()=>asked.filter(m=>m.fault)),[]);
 
  // The scripts are those of the bridge, and the app copies what the page loads.
