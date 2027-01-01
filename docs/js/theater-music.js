@@ -6,10 +6,24 @@
  const local='http://127.0.0.1:8765/v1/';
  const pollInterval=1000;
  const byId=id=>document.getElementById(id);
- const manual=byId('sourceManual'),music=byId('sourceMusic'),info=byId('musicInfo');
+ const manual=byId('sourceManual'),info=byId('musicInfo');
  const status=byId('musicStatus'),trackLabel=byId('musicTrack'),meta=byId('musicMeta');
  const transport=byId('musicTransport'),transportToggle=byId('musicPlayPause'),upgrade=byId('musicControlUpgrade');
  const artOptions=byId('musicArtOptions'),timeOptions=byId('musicTimeOptions'),preview=byId('musicArtPreview');
+ const request=(path,options)=>fetch(local+path,{mode:'cors',cache:'no-store',credentials:'omit',redirect:'error',...options});
+ // Two players, one manner: what plays now, its picture, and four commands.
+ const sources={
+   apple:{name:'Apple Music',item:'曲',button:byId('sourceMusic'),
+     async now(signal){const res=await request('now-playing',{method:'GET',signal});if(!res.ok)throw Error('bridge HTTP');return res.json()},
+     async artwork(signal){const res=await request('artwork',{signal});if(!res.ok)throw Error('artwork HTTP');return res.json()},
+     async control(command,signal){const res=await request('control',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({command}),signal}),data=await res.json();if(!res.ok)throw Error('Music command');return data},
+     says:data=>data.state==='not-running'?'Musicアプリの起動を待っています':data.state==='stopped'?'接続済み · 曲の再生を待っています':data.reason==='permission'?'MacのMusic操作許可を確認してください':'Musicの再生情報を取得できません',
+     lost:'未接続 · Macの連携プログラムを確認',failed:'Musicの操作に失敗しました。連携を確認してください。',noTime:'再生位置なし · 連携v2を確認'},
+   youtube:{name:'YouTube',item:'動画',button:byId('sourceYoutube'),now:TheaterYoutube.now,artwork:TheaterYoutube.artwork,control:TheaterYoutube.control,
+     says:data=>data.state==='stopped'?'接続済み · 動画の再生を待っています':'YouTubeのタブを再読み込みしてください',
+     lost:'未接続 · 拡張機能を追加し、このページを再読み込み',failed:'YouTubeの操作に失敗しました。動画のタブを確認してください。',noTime:'再生位置なし · 生配信など'}
+ };
+ let source=sources.apple;
  let selected=false,session=0,timer=0,controller=null,artController=null,trackKey=null,updateVersion=0;
  let transportState='unknown',transportCompatible=false,commandBusy=false,commandController=null;
  let preset='track',textSource='track',paletteStyle='dominant',envelope='cinematic';
@@ -79,7 +93,9 @@
  function renderTransport(){
    const available=selected&&transportCompatible&&['playing','paused','stopped'].includes(transportState);
    transport.hidden=!available;
-   const isPlaying=transportState==='playing',label='Apple Music '+(isPlaying?'一時停止':'再生');
+   const isPlaying=transportState==='playing',label=source.name+' '+(isPlaying?'一時停止':'再生');
+   for(const [id,which] of [['musicPrev','前の'],['musicNext','次の']])byId(id).title=byId(id).ariaLabel=source.name+' '+which+source.item;
+   transport.ariaLabel=source.name+'の操作';
    transportToggle.setAttribute('aria-label',label);transportToggle.title=label;
    transportToggle.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(isPlaying?'M9 5v14m6-14v14':'M8 5l12 7-12 7z')+'"/></svg>';
    for(const button of transport.querySelectorAll('button'))button.disabled=commandBusy||!available;
@@ -94,15 +110,14 @@
    const token=session,abort=new AbortController();commandController=abort;commandBusy=true;renderTransport();
    const timeout=setTimeout(()=>abort.abort(),8000);
    try{
-     const res=await fetch(local+'control',{method:'POST',mode:'cors',cache:'no-store',credentials:'omit',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({command}),signal:abort.signal});
-     const data=await res.json();
+     const data=await source.control(command,abort.signal);
      if(!selected||session!==token)return;
-     if(!res.ok||data.ok!==true)throw Error('Music command');
+     if(data.ok!==true)throw Error('Music command');
      if(['playing','paused','stopped'].includes(data.state))transportState=data.state;
      else if(command==='pause')transportState='paused';
      else if(command==='play')transportState='playing';
    }catch{
-     if(selected&&session===token)notify('Musicの操作に失敗しました。連携を確認してください。');
+     if(selected&&session===token)notify(source.failed);
    }finally{
      clearTimeout(timeout);
      if(commandController===abort){commandController=null;commandBusy=false;renderTransport()}
@@ -200,11 +215,11 @@
    const timeout=setTimeout(()=>abort.abort(),8500);
    setArtStatus('ジャケット取得中…');
    try{
-     const response=await fetch(local+'artwork',{mode:'cors',cache:'no-store',credentials:'omit',redirect:'error',signal:abort.signal});
-     if(!response.ok)throw Error('artwork HTTP');
-     const result=await response.json();
+     const result=await source.artwork(abort.signal);
      if(!selected||token!==session||key!==artKey||revision!==artRevision||abort.signal.aborted)return;
-     if(!result.available||albumIdentity(result)!==key||!['image/jpeg','image/png','image/gif'].includes(result.mime)||typeof result.image!=='string'||result.image.length>12*1024*1024)throw Error('artwork unavailable');
+     if(!result.available||albumIdentity(result)!==key)throw Error('artwork unavailable');
+     if(result.blob){await acceptArtwork(result.blob,key,token,revision);return}
+     if(!['image/jpeg','image/png','image/gif'].includes(result.mime)||typeof result.image!=='string'||result.image.length>12*1024*1024)throw Error('artwork unavailable');
      const binary=atob(result.image),bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
      await acceptArtwork(new Blob([bytes],{type:result.mime}),key,token,revision);
    }catch{
@@ -216,7 +231,7 @@
  function updateMetadata(data){
    meta.hidden=false;
    meta.textContent=[data.album,data.genre,data.composer&&data.composer!==data.artist?data.composer:''].filter(Boolean).join(' · ');
-   byId('musicTimeStatus').textContent=validTime(data)?fmt(data.position)+' / '+fmt(data.duration):'再生位置なし · 連携v2を確認';
+   byId('musicTimeStatus').textContent=validTime(data)?fmt(data.position)+' / '+fmt(data.duration):source.noTime;
    byId('musicPhase').textContent=validTime(data)?TheaterMusicVisuals.envelope(data.position,data.duration,envelope).phase:'';
  }
  // A music tick only refreshes the current work if the renderer has spare
@@ -291,9 +306,7 @@
    const abort=new AbortController();controller=abort;
    const timeout=setTimeout(()=>abort.abort(),8000);
    try{
-     const response=await fetch(local+'now-playing',{method:'GET',mode:'cors',cache:'no-store',credentials:'omit',redirect:'error',signal:abort.signal});
-     if(!response.ok)throw Error('bridge HTTP');
-     const data=await response.json();
+     const data=await source.now(abort.signal);
      if(!selected||token!==session)return;
      if(data.version!==1||!['playing','paused','stopped','not-running','error'].includes(data.state))throw Error('bridge response');
      // An in-flight command owns the button state until its response arrives.
@@ -308,21 +321,21 @@
        if(wantsArt())fetchArtwork(data,token);
        if(data.title)await applyTrack(data,token);
      }else{
-       lyricsObserve(null);const message=data.state==='not-running'?'Musicアプリの起動を待っています':data.state==='stopped'?'接続済み · 曲の再生を待っています':data.reason==='permission'?'MacのMusic操作許可を確認してください':'Musicの再生情報を取得できません';
-       setStatus(message,data.state!=='error');
+       lyricsObserve(null);setStatus(source.says(data),data.state!=='error');
      }
    }catch{
-     if(selected&&token===session){lyricsObserve(null);setStatus('未接続 · Macの連携プログラムを確認');transportState='unknown';renderTransport()}
+     if(selected&&token===session){lyricsObserve(null);setStatus(source.lost);transportState='unknown';renderTransport()}
    }finally{
      clearTimeout(timeout);
      if(controller===abort)controller=null;
      if(selected&&token===session)timer=setTimeout(()=>poll(token),pollInterval);
    }
  }
- function selectMusic(enabled){
-   stopPolling();selected=enabled;lyricsConnection(enabled);if(current&&!lyricsActive)delete current.rawState;trackKey=null;latest=null;visualBase=null;lastTime=-1;dirty=true;clearArtwork();artKey=null;
+ function selectMusic(enabled,next=source){
+   stopPolling();source=next;selected=enabled;lyricsConnection(enabled);if(current&&!lyricsActive)delete current.rawState;trackKey=null;latest=null;visualBase=null;lastTime=-1;dirty=true;clearArtwork();artKey=null;
    manual.setAttribute('aria-pressed',String(!enabled));
-   music.setAttribute('aria-pressed',String(enabled));
+   for(const s of Object.values(sources))s.button.setAttribute('aria-pressed',String(enabled&&s===source));
+   byId('musicSetup').hidden=enabled&&source!==sources.apple;byId('youtubeSetup').hidden=enabled&&source!==sources.youtube;
    info.hidden=!enabled;meta.hidden=true;
    byId('word').readOnly=enabled;byId('subtitle').readOnly=enabled;
    refreshControls();renderTransport();discardPrefetch();resetClock();prefetch();
@@ -360,7 +373,7 @@
  byId('musicNext').onclick=()=>commandMusic('next');
  transportToggle.onclick=()=>commandMusic(transportState==='playing'?'pause':'play');
  manual.addEventListener('click',()=>{if(selected)selectMusic(false)});
- music.addEventListener('click',()=>{if(!selected)selectMusic(true)});
+ for(const s of Object.values(sources))s.button.addEventListener('click',()=>{if(!selected||source!==s)selectMusic(true,s)});
  byId('musicRetry').addEventListener('click',()=>{if(selected)selectMusic(true)});
  window.addEventListener('pagehide',stopPolling);
  window.addEventListener('pageshow',event=>{if(event.persisted&&selected)selectMusic(true)});
