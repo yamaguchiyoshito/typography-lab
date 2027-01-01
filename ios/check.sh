@@ -5,10 +5,20 @@ set -eu
 app=$1 out=$2 id=io.github.yamaguchiyoshito.theater bad=0
 device() { xcrun simctl list devices available | grep -E "$1" | head -1 | grep -oE '[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}'; }
 # A simulator which has only just started may refuse the first time.
-start() {
- for again in 1 2 3; do xcrun simctl launch "$@" && return; sleep 8; done
- xcrun simctl spawn "$1" log show --last 1m --predicate "eventMessage CONTAINS '$id'" --style compact | tail -40
- return 1
+start() { for again in 1 2 3; do xcrun simctl launch "$@" && return; sleep 8; done; return 1; }
+# Why the app stopped: the reason and the first calls of the newest report.
+stopped() {
+ for file in $(ls -t "$HOME"/Library/Logs/DiagnosticReports/Theater-*.ips 2>/dev/null | head -1); do
+  python3 - "$file" <<'END'
+import json, sys
+report = json.loads(open(sys.argv[1]).read().split("\n", 1)[1])
+print(report.get("exception"), report.get("termination"), report.get("asi"))
+for thread in [report.get("lastExceptionBacktrace") or [], *[t["frames"] for t in report["threads"] if t.get("triggered")]]:
+    for frame in thread[:25]:
+        print(" ", report["usedImages"][frame["imageIndex"]].get("name"), frame.get("symbol"), frame.get("sourceFile"), frame.get("sourceLine"))
+END
+  rm "$file"
+ done
 }
 for kind in ${3:-iPad iPhone}; do
  case $kind in iPad) at=$(device 'iPad (Air|Pro) 11');; *) at=$(device 'iPhone 1[67] \(|iPhone 1[67] Pro \(');; esac
@@ -18,7 +28,8 @@ for kind in ${3:-iPad iPhone}; do
  xcrun simctl install "$at" "$app"
  start "$at" $id --check -AppleLanguages "(ja-JP)"
  files=$(xcrun simctl get_app_container "$at" $id data)/Documents
- n=0; while [ ! -f "$files/report.json" ] && [ $n -lt 300 ]; do sleep 2; n=$((n+2)); done
+ n=0; while [ ! -f "$files/report.json" ] && [ $n -lt 240 ] && xcrun simctl spawn "$at" launchctl list | grep -q $id; do sleep 2; n=$((n+2)); done
+ stopped
  cp "$files"/* "$out/$kind/" || true
  cat "$out/$kind/report.json" || true
  grep -q '"good" : true' "$out/$kind/report.json" || { echo "$kind: not good" >&2; bad=1; xcrun simctl io "$at" screenshot "$out/$kind/stopped.png" || true; }
@@ -29,6 +40,8 @@ for kind in ${3:-iPad iPhone}; do
   start "$at" $id -AppleLanguages "($language)"
   sleep 15
   xcrun simctl io "$at" screenshot "$out/$kind/$answer.png"
+  xcrun simctl spawn "$at" launchctl list | grep -q $id || { echo "$kind: stopped after $answer" >&2; bad=1; }
+  stopped
  done
  xcrun simctl shutdown "$at"
 done
