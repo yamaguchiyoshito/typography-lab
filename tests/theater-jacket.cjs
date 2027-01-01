@@ -189,6 +189,20 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   settings.axes=new Set(['tech','typography','layout','params','background']);const a=draw(300);settings.axes=new Set(['tech']);const b=draw(20);settings.axes=axes;
   return {techs:new Set(a.map(s=>s.tech)).size,papers:new Set(a.map(s=>s.paper)).size,near:a.filter((s,i)=>a.slice(Math.max(0,i-8),i).some(q=>q.tech===s.tech)).length,cut:a.filter(s=>jacketReachTechs.includes(s.tech)&&![...artCompositions.values()].some(c=>c.tech===s.tech)&&!jacketReachSettings.includes(s.layout)).length,plain:b.every(s=>!s.paper),kept:new Set(b.map(s=>s.layout)).size}});
  assert(drawn.techs>=150&&drawn.papers>=75&&drawn.near<=12&&drawn.cut===0&&drawn.plain,JSON.stringify(drawn));
+ // No white mat around a jacket, in random order, in the round of the formats and
+ // on a new line of lyrics. Colours alone and a locked format keep theirs.
+ const mats=await p.evaluate(()=>{const keep={axes:settings.axes,mode:settings.mode},mat=new Set(registry.formats.filter(r=>r[4]==='mat').map(r=>r[0])),from=current.rawState??current.state,run=(n,set)=>{let s={...from,format:'square',...set};return Array.from({length:n},()=>s=musicArtworkPrepare(generateRaw(s),true))};
+  settings.mode='random';settings.axes=new Set(['format','layout','tech']);const any=run(200);
+  settings.mode='media';settings.axes=new Set(['format']);const round=run(registry.formats.length-mat.size);
+  settings.axes=new Set(['tech']);const locked=run(5,{format:'mat-square'});
+  settings.mode='random';settings.axes=new Set(['format','layout']);
+  const own=registry.formatLayouts.find(r=>mat.has(r[1])),line=musicArtworkPrepare({...from,_albumBg:'plate.3',format:own[1],layout:own[0]});
+  document.querySelector('[data-album-bg=random]').click();const mixed=run(600),colour=mixed.filter(s=>!jacketLayoutParse(s._albumBg)),placed=mixed.filter(s=>jacketLayoutParse(s._albumBg));
+  document.querySelector('[data-album-bg=image]').click();Object.assign(settings,keep);
+  const held=list=>list.filter(s=>mat.has(s.format)).length;
+  return {mat:mat.size,any:held(any),kinds:new Set(any.map(s=>s.format)).size,all:registry.formats.length,round:[held(round),new Set(round.map(s=>s.format)).size],locked:held(locked),line:[mat.has(line.format),line.layout,line._albumBg],placed:held(placed),colour:held(colour)}});
+ assert.equal(mats.mat,3);assert.equal(mats.any,0);assert(mats.kinds>=mats.all-6,JSON.stringify(mats));assert.deepEqual(mats.round,[0,mats.all-3]);assert.equal(mats.locked,5);assert.deepEqual(mats.line,[false,'format-auto','plate.3']);assert.equal(mats.placed,0);assert(mats.colour>0,JSON.stringify(mats));
+ await p.waitForFunction(()=>current.state.jacketBack===1&&!musicTextPending);
  // Any plan: consecutive works differ, avoid unsuited techniques and hold.
  await p.click('[data-album-bg=image]');await p.click('#closeMusic');
  await p.evaluate(()=>{settings.axes=new Set(['tech','typography','layout','params'])});

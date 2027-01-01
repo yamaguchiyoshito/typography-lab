@@ -80,7 +80,7 @@
    const entry=current,old=entry.state,rawBefore=entry.rawState??lyricsPublicState(old),wasDirty=dirty;
    let raw={...rawBefore,text:by('word').value,subtitle:by('subtitle').value};delete raw.lyricVisual;
    const cut=lineChange&&playing&&sync!=='time'&&!wasDirty;
-   if(cut)raw=generateRaw(raw);
+   if(cut)raw=musicArtworkPrepare(generateRaw(raw));
    if(cut||wasDirty||!raw.lyricsChoice)raw=lyricsPrepare(audioBgPrepare(raw));
    lyricsUpdating=true;dirty=false;discardPrefetch();const g=epoch,rev=revision,oldDeadline=deadline,oldStarted=started;let state=musicTransform(raw);
    try{
