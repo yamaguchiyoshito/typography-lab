@@ -66,6 +66,10 @@ npm run catalog:sync
 npm run check
 ```
 
+## Macアプリ（試作）
+
+`mac/` に、TheaterをApple Musicと連動するMacアプリにする外側だけを置く。中身は `docs/` をそのまま使う。入手・使い方・作りは [mac/README.md](mac/README.md)。`.github/workflows/mac.yml` が、`mac/` を変えたPRでMac上の組み立てと再生を確かめる。
+
 ## 技法の追加
 
 1. 対応する `docs/js/techniques/NN-category.js` を編集します。
