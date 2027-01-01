@@ -81,9 +81,9 @@
 .music-status-row [data-connected="true"]{color:#c5e7ce}
 .music-status-row .text-button{font-size:11px;padding:4px 8px}
 .music-track{margin:0;overflow-wrap:anywhere;font-size:12px;color:#d9e8dd}
-#musicSetup{font-size:11px;color:#aeb8af}
-#musicSetup summary{cursor:pointer;color:#dce6dc}
-#musicSetup p{margin:8px 0}
+#musicSetup,#youtubeSetup{font-size:11px;color:#aeb8af}
+#musicSetup summary,#youtubeSetup summary{cursor:pointer;color:#dce6dc}
+#musicSetup p,#youtubeSetup p{margin:8px 0}
 .music-info code{display:block;user-select:all;padding:8px;margin-top:6px;background:#101513;border-radius:6px;overflow-wrap:anywhere}
 .music-download{display:inline-block;color:#cce8d1;text-decoration:underline;text-underline-offset:3px}
 .subjects input:read-only{opacity:.72;cursor:default}

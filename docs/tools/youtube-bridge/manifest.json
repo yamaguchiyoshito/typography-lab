@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Typography Theater — YouTube",
+  "version": "1.0.0",
+  "description": "再生中のYouTubeの題名・再生位置・サムネイルを、同じブラウザで開いたTypography Theaterへ渡します。",
+  "minimum_chrome_version": "102",
+  "background": {"service_worker": "background.js"},
+  "host_permissions": [
+    "https://www.youtube.com/*", "https://music.youtube.com/*",
+    "https://i.ytimg.com/*", "https://lh3.googleusercontent.com/*", "https://yt3.googleusercontent.com/*", "https://yt3.ggpht.com/*"
+  ],
+  "content_scripts": [
+    {"matches": ["https://www.youtube.com/*", "https://music.youtube.com/*"], "js": ["player.js"]},
+    {"matches": ["https://yamaguchiyoshito.github.io/typography-lab/theater.html*"], "js": ["theater.js"]}
+  ]
+}

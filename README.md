@@ -257,6 +257,14 @@ https://yamaguchiyoshito.github.io/typography-lab/composition-gallery.html
 - 操作は明示的なクリック時だけ、ローカルの `POST /v1/control` に固定コマンド `previous/next/pause/play` を送る。Host・Origin・JSON形式・コマンドを検証し、任意スクリプトや他オリジンの操作は許可しない。音楽ファイル・音声は取得しない。旧v1/v2でも既存の曲名・配色連動は引き続き使用可能。
 - `npm run test:theater-music-transport` で独立した曲送り・一時停止再開・レスポンシブ配置を検証する。Mac実機での操作は未検証。
 
+### YouTube連携（Chrome・Edgeの拡張機能）
+- [YouTube用拡張機能](docs/tools/youtube-bridge.zip) を展開し、`chrome://extensions` の「デベロッパー モード」→「パッケージ化されていない拡張機能を読み込む」で追加する。開いているYouTubeとTheaterを一度だけ再読み込みし、音楽設定（Mキー）→「曲の連動」→ YouTube を選ぶ。Macの連携プログラムは不要で、WindowsやChromebookでも動く。Safariは対象外。
+- www.youtube.com（ショートを含む）と music.youtube.com の、題名・チャンネル名・再生位置・サムネイルを約1秒間隔で読む。複数のタブがあるときは再生中のもの、その中で最後に再生を始めたものに従う。Track / Album Art / Time Flow / Fusion、色だけで描く背景、歌詞の同期、前へ・一時停止／再生・次へを、Apple Musicと同じように使える。再生リストの外での「前へ」は動画の先頭に戻る。
+- 題名から「【MV】」「(Official Video)」などの札を外し、チャンネル名が一致するか札があるときだけ歌手と曲名に分ける。判断できない題名はそのまま使う。広告の間は直前の作品を保つ。終わりのない生配信では時間の連動だけが止まる。
+- サムネイルは最も大きいものを、縦横比を保って全体を使う。上下に付いた黒帯だけを外し、アルバムから作られた動画（チャンネル名が「- Topic」）では中央の正方形のジャケットだけを使う。
+- 拡張機能は Theater から尋ねられたときだけ答え、保存も記録もしない。通信はYouTubeの画像サーバーからサムネイルを読む一度だけ。Theater のページ自体は外部と通信しない。動画のアドレスと画像は共有URLに含めない。
+- 拡張機能を直したら `npm run extension:pack` で配布用のzipを作り直す（`npm run check` が一致を確かめる）。`npm run test:theater-youtube` は、実際の拡張機能をChromiumに組み込み、手元の模擬サーバーで検証する。本物のYouTubeは未検証。
+
 ### TheaterのMacローカルフォント
 - 再生設定→フォント→Macのフォント一覧を取得。対応ブラウザのLocal Font Access APIを明示的なクリックで呼び、インストール済みファミリーを取得して重複を除く。文字列検索、チェックによるランダム対象設定、書体名クリックによる現在作品への適用に対応。標準／Mac／両方のプールを切り替える。空のMacプールは標準にフォールバックする。
 - API非対応・権限拒否時はFont Bookに表示される書体名を直接指定できる。フォントファイルの読込み・転送は行わない。URLには選択中の書体名だけを `local:family` として保存し、同じ端末のLab/Theaterで再現する。未インストールの端末ではsans-serifにフォールバックする。全フォントリストはURLや外部に送信しない。

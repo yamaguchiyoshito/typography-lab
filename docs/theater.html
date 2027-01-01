@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Typography Theater</title><link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./css/theater.css?v=place2"><link rel="stylesheet" href="./css/art-direction.css?v=1"></head>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Typography Theater</title><link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./css/theater.css?v=youtube1"><link rel="stylesheet" href="./css/art-direction.css?v=1"></head>
 <body><main id="theater" class="theater" aria-label="Typography Theater">
 <canvas id="screen" aria-label="再生中の文字表現"></canvas>
 <header class="theater-head"><a href="./index.html">Typography Lab<span>.</span></a><span>THEATER</span><a id="edit" href="./lab.html" target="_blank" rel="noopener" aria-label="実験室で開く" title="実験室で開く"></a></header>
@@ -82,10 +82,10 @@
 </aside>
 <aside id="musicPanel" class="panel" hidden aria-label="音楽連動設定">
  <div class="panel-head"><h1>音楽連動</h1><button id="closeMusic" aria-label="音楽設定を閉じる"></button></div>
- <div class="panel-tabs" role="group" aria-label="音楽設定の種類"><button type="button" data-music-tab="apple" aria-pressed="true">Apple Music</button><button type="button" data-music-tab="lyrics" aria-pressed="false">歌詞</button><button type="button" data-music-tab="audio" aria-pressed="false">音響背景</button></div>
+ <div class="panel-tabs" role="group" aria-label="音楽設定の種類"><button type="button" data-music-tab="apple" aria-pressed="true">曲の連動</button><button type="button" data-music-tab="lyrics" aria-pressed="false">歌詞</button><button type="button" data-music-tab="audio" aria-pressed="false">音響背景</button></div>
  <div class="panel-content playback-settings">
  <section class="settings-section music-source" data-music-section="apple">
-   <div class="section-heading"><h2>接続・文字列</h2><div class="segmented" role="group" aria-label="文字列の取得元"><button type="button" id="sourceManual" aria-pressed="true">手動入力</button><button type="button" id="sourceMusic" aria-pressed="false">Apple Music</button></div></div>
+   <div class="section-heading"><h2>接続・文字列</h2><div class="segmented" role="group" aria-label="文字列の取得元"><button type="button" id="sourceManual" aria-pressed="true">手動入力</button><button type="button" id="sourceMusic" aria-pressed="false">Apple Music</button><button type="button" id="sourceYoutube" aria-pressed="false">YouTube</button></div></div>
    <div id="musicInfo" class="music-info" hidden>
      <div class="music-status-row"><span id="musicStatus" role="status" aria-live="polite">未接続</span><button type="button" id="musicRetry" class="text-button">再接続</button></div>
      <p id="musicControlUpgrade" class="detail" hidden>曲送り・一時停止にはMac連携プログラム v3 が必要です。</p>
@@ -144,12 +144,13 @@
      <div id="musicTimeOptions" class="music-options" hidden>
        <div class="section-heading"><span id="musicTimeStatus">再生位置を待っています</span><span id="musicPhase"></span></div>
        <div class="segmented" role="group" aria-label="時間の変奏"><button type="button" data-music-envelope="cinematic" aria-pressed="true">展開</button><button type="button" data-music-envelope="dynamic" aria-pressed="false">ダイナミック</button><button type="button" data-music-envelope="breath" aria-pressed="false">呼吸</button></div>
-       <p class="detail">Musicの再生位置に追従します。作品送りを停止しても、曲の進行に沿った変奏は続きます。</p>
+       <p class="detail">曲や動画の再生位置に追従します。作品送りを停止しても、曲の進行に沿った変奏は続きます。</p>
      </div>
 
    </div>
-   <p class="detail" id="musicDisconnected">Apple Musicに接続すると曲名・アーティスト・ジャケット・再生位置を連動できます。</p>
-     <details id="musicSetup"><summary>Macの接続方法</summary><p>連携プログラムをMacにダウンロードし、ターミナルで起動。Musicを再生して「再接続」を押してください。</p><a class="music-download" href="./tools/music-bridge.py" download="music-bridge.py">Mac用連携プログラム v3 をダウンロード</a><code>python3 ~/Downloads/music-bridge.py</code><p>初回はMusicの操作許可とブラウザのローカルネットワーク接続許可を承認してください。</p></details>
+   <p class="detail" id="musicDisconnected">Apple Musicの曲、または同じブラウザで再生中のYouTubeの題名・画像・再生位置を連動できます。</p>
+     <details id="musicSetup"><summary>Apple Musicの接続方法（Mac）</summary><p>連携プログラムをMacにダウンロードし、ターミナルで起動。Musicを再生して「再接続」を押してください。</p><a class="music-download" href="./tools/music-bridge.py" download="music-bridge.py">Mac用連携プログラム v3 をダウンロード</a><code>python3 ~/Downloads/music-bridge.py</code><p>初回はMusicの操作許可とブラウザのローカルネットワーク接続許可を承認してください。</p></details>
+     <details id="youtubeSetup"><summary>YouTubeの接続方法（Chrome・Edge）</summary><p>拡張機能をダウンロードして展開し、<code>chrome://extensions</code> を開きます。「デベロッパー モード」をオンにし、「パッケージ化されていない拡張機能を読み込む」で展開したフォルダを選びます。</p><a class="music-download" href="./tools/youtube-bridge.zip" download="youtube-bridge.zip">YouTube用拡張機能をダウンロード</a><p>追加したあと、開いているYouTubeとこのページを一度だけ再読み込みしてください。</p></details>
  </section>
  <section class="settings-section lyrics-settings" data-music-section="lyrics" hidden>
    <div class="section-heading"><h2>歌詞連動</h2><label class="check"><input type="checkbox" id="lyricsEnabled">ON</label></div>
@@ -160,7 +161,7 @@
    <div class="lyrics-options-row"><label>主題<select id="lyricsSubject"><option value="lyric">歌詞</option><option value="word">代表語</option><option value="track">曲名</option></select></label><label>副題<select id="lyricsSubtitle"><option value="artist">アーティスト / 副題</option><option value="track">曲名 / 主題</option><option value="none">なし</option></select></label></div>
    <div class="segmented" role="group" aria-label="歌詞切り替えタイミング"><button type="button" data-lyrics-sync="line">歌詞切替</button><button type="button" data-lyrics-sync="time">滞在時間</button><button type="button" data-lyrics-sync="both">両方</button></div>
    <div id="lyricsModes" class="lyrics-modes" role="group" aria-label="歌詞表現"></div>
-   <p class="detail">Apple Musicの再生位置に同期します。未接続時はTheaterの再生時間でプレビューします。歌詞は外部送信せず、このタブ内だけで保持します。</p>
+   <p class="detail">Apple MusicまたはYouTubeの再生位置に同期します。未接続時はTheaterの再生時間でプレビューします。歌詞は外部送信せず、このタブ内だけで保持します。</p>
  </section>
  <section class="settings-section audio-background" data-music-section="audio" hidden>
    <div class="section-heading"><h2>音響背景</h2><span id="audioBgStatus" class="axis-count" role="status">未接続</span></div>
@@ -173,4 +174,4 @@
 </aside>
 <aside id="favoritesPanel" class="panel" hidden aria-label="お気に入り一覧"><div class="panel-head"><h1>お気に入り</h1><button id="closeFavorites" aria-label="お気に入りを閉じる"></button></div><div id="favoriteList" class="panel-content"></div></aside>
 </main><iframe id="renderer" title="文字表現描画エンジン" aria-hidden="true" tabindex="-1"></iframe>
-<script defer src="./js/gif.js?v=motion1"></script><script defer src="./js/local-font-family.js?v=fonts2"></script><script defer src="./js/music-backgrounds.js?v=motion1"></script><script defer src="./js/lyrics-core.js?v=1"></script><script defer src="./js/art-looks.js?v=spots1"></script><script defer src="./js/art-compositions.js?v=light1"></script><script defer src="./js/art-directions.js?v=light1"></script><script defer src="./js/art-select.js?v=lead1"></script><script defer src="./js/art-direction.js?v=mix1"></script><script defer src="./js/jacket-layouts.js?v=edge1"></script><script defer src="./js/theater.js?v=motion1"></script><script defer src="./js/theater-fonts.js?v=fonts2"></script><script defer src="./js/theater-music-visuals.js?v=edge1"></script><script defer src="./js/theater-music.js?v=motion1"></script><script defer src="./js/theater-audio-background.js?v=motion2"></script><script defer src="./js/theater-lyrics.js?v=art1"></script></body></html>
+<script defer src="./js/gif.js?v=motion1"></script><script defer src="./js/local-font-family.js?v=fonts2"></script><script defer src="./js/music-backgrounds.js?v=motion1"></script><script defer src="./js/lyrics-core.js?v=1"></script><script defer src="./js/art-looks.js?v=spots1"></script><script defer src="./js/art-compositions.js?v=light1"></script><script defer src="./js/art-directions.js?v=light1"></script><script defer src="./js/art-select.js?v=lead1"></script><script defer src="./js/art-direction.js?v=mix1"></script><script defer src="./js/jacket-layouts.js?v=edge1"></script><script defer src="./js/theater.js?v=youtube1"></script><script defer src="./js/theater-fonts.js?v=fonts2"></script><script defer src="./js/theater-music-visuals.js?v=edge1"></script><script defer src="./js/theater-youtube.js?v=youtube1"></script><script defer src="./js/theater-music.js?v=youtube1"></script><script defer src="./js/theater-audio-background.js?v=motion2"></script><script defer src="./js/theater-lyrics.js?v=art1"></script></body></html>
