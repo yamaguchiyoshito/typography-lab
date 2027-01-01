@@ -28,17 +28,20 @@
  addEventListener('error',e=>{if(e.message)ask({fault:e.message+' '+String(e.filename).split('/').pop()+':'+e.lineno})});
  addEventListener('unhandledrejection',e=>ask({fault:'rejection '+(e.reason?.message??e.reason)}));
  addEventListener('DOMContentLoaded',()=>{
-  // Only what the app holds: the page, and Apple Music.
+  // Only what the app holds: the page, Apple Music and Spotify.
   const style=document.createElement('style');
-  style.textContent='#musicPanel .panel-tabs,.music-source-heading,#musicArtOptions,#musicTimeOptions,[data-music-preset=time],[data-music-preset=fusion],#musicSetup,#youtubeSetup,#musicRetry,#getLocalFonts,.font-pool,.settings-section:has(>#modeChoices),#theaterArtDirection,.axis-heading>:not(h2),.axis-group:has([data-axis=format]),.axis-group:has([data-axis=silhouette]){display:none!important}';
+  style.textContent='#musicPanel .panel-tabs,#sourceManual,#sourceYoutube,#sourceShelf,#musicArtOptions,#musicTimeOptions,[data-music-preset=time],[data-music-preset=fusion],#musicSetup,#youtubeSetup,#musicRetry,#getLocalFonts,.font-pool,.settings-section:has(>#modeChoices),#theaterArtDirection,.axis-heading>:not(h2),.axis-group:has([data-axis=format]),.axis-group:has([data-axis=silhouette]){display:none!important}';
   document.head.append(style);
-  // The song that plays is on the wall at once. A choice made later is in the
-  // address, which the app keeps.
+  // The song that plays is on the wall at once, from the player of last time. A
+  // choice made later is in the address, which the app keeps.
   const wait=setInterval(()=>{
    if(typeof current==='undefined'||!current)return;clearInterval(wait);
    const [text,rest]=['tech','params'].map(k=>document.querySelector('[data-axis='+k+']').closest('label'));text.parentNode.append(rest);
    document.querySelector('#musicArtFile').disabled=true;
-   document.querySelector('#sourceMusic').click();document.querySelector('[data-music-preset=album]').click();
+   document.querySelector('.music-source-heading h2').textContent='再生アプリ';
+   const players=['#sourceMusic','#sourceSpotify'].map(id=>document.querySelector(id)),last=localStorage.getItem('theater-player');
+   for(const b of players)b.addEventListener('click',()=>localStorage.setItem('theater-player',b.id));
+   (players.find(b=>b.id===last)??players[0]).click();document.querySelector('[data-music-preset=album]').click();
    if(first)document.querySelector('[data-album-bg=image]').click();
   },50);
  });

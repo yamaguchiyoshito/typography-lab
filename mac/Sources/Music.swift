@@ -1,9 +1,14 @@
 import Foundation
 
 /// What plays, its cover, and four commands: the work of music-bridge.py, whose
-/// scripts are built in, without its server. Nothing leaves this Mac.
-final class Music {
+/// scripts are built in, without its server. One for Music, and one for Spotify,
+/// whose covers come from its image server. Nothing else leaves this Mac.
+final class Music: NSObject {
     typealias Track = [String: Any]
+    enum App { case music, spotify }
+    /// Both apps tell every program when a song starts or stops.
+    static let notices: [App: [String]] = [.music: ["com.apple.Music.playerInfo", "com.apple.iTunes.playerInfo"],
+                                        .spotify: ["com.spotify.client.PlaybackStateChanged"]]
     static let commands: Set<String> = ["previous", "next", "pause", "play"]
     private static let largest = 8 * 1024 * 1024
 
@@ -12,7 +17,31 @@ final class Music {
     private var track: Track = ["state": "not-running"]
     private var read = Date.distantPast
     private var heard = false
+    private let app: App
+    private let asking: (() -> Track)?
+    // Once the app has been heard to tell of its songs, it is asked each 15
+    // seconds, and each second only just after the news.
+    private var told = false
+    private var news = Date.distantPast
     private var cover: (key: [String], image: Track?, at: Date)?
+
+    init(_ app: App, asking: (() -> Track)? = nil) {
+        self.app = app
+        self.asking = asking
+        super.init()
+        for name in Self.notices[app]! {
+            DistributedNotificationCenter.default().addObserver(self, selector: #selector(changed), name: .init(name), object: nil,
+                                                                suspensionBehavior: .deliverImmediately)
+        }
+    }
+
+    @objc private func changed() {
+        reading.async {
+            self.told = true
+            self.news = Date()
+            self.read = .distantPast
+        }
+    }
 
     /// The status and the JSON which the bridge would answer with.
     func answer(_ path: String, command: String?, reply: @escaping (Int, String) -> Void) {
@@ -23,7 +52,7 @@ final class Music {
         }
         switch path {
         case "now-playing":
-            reading.async { send(200, self.now()) }
+            reading.async { send(200, self.now().filter { $0.key != "artwork" }) }
         case "artwork":
             drawing.async { send(200, self.artwork()) }
         case "control":
@@ -31,6 +60,7 @@ final class Music {
             reading.async {
                 let result = self.control(command)
                 self.read = .distantPast
+                self.news = Date()
                 send(result["ok"] as? Bool == true ? 200 : 409, result)
             }
         default:
@@ -39,10 +69,18 @@ final class Music {
     }
 
     private func now() -> Track {
-        if Date().timeIntervalSince(read) >= 1 {
-            track = ask()
-            read = Date()
+        let age = Date().timeIntervalSince(read), fresh = Date().timeIntervalSince(news) < 4
+        let position = track["position"] as? Double, duration = track["duration"] as? Double ?? 0, playing = track["state"] as? String == "playing"
+        let over = playing && duration > 0 && (position ?? 0) + age >= duration
+        if age < 1 || (age < 15 && told && !fresh && !over && track["state"] as? String != "error") {
+            guard playing, let position else { return track }
+            return track.merging(["position": duration > 0 ? min(duration, position + age) : position + age]) { _, new in new }
         }
+        let before = track
+        track = asking?() ?? ask()
+        // A song of which there was no news: back to asking each second.
+        if told, !fresh, identity(before) != identity(track) || before["state"] as? String != track["state"] as? String { told = false }
+        read = Date()
         return track
     }
 
@@ -50,7 +88,7 @@ final class Music {
         // Until the music app has answered once, no answer in time means that the
         // question of macOS, whether Theater may read it, is still on the screen.
         var late = false
-        guard let out = run("now", ["-l", "JavaScript"], late: { late = true }), let data = try? JSONSerialization.jsonObject(with: out) as? Track,
+        guard let out = run(app == .spotify ? "now-Spotify" : "now", ["-l", "JavaScript"], late: { late = true }), let data = try? JSONSerialization.jsonObject(with: out) as? Track,
               let state = data["state"] as? String, ["playing", "paused", "stopped", "not-running", "error"].contains(state)
         else { return ["state": "error", "reason": late && !heard ? "permission" : "music-unavailable"] }
         if ["playing", "paused", "stopped"].contains(state) { heard = true }
@@ -58,7 +96,7 @@ final class Music {
     }
 
     private func control(_ command: String) -> Track {
-        guard let out = run("control", ["-l", "JavaScript"], [command]),
+        guard let out = run(app == .spotify ? "control-Spotify" : "control", ["-l", "JavaScript"], [command]),
               let data = try? JSONSerialization.jsonObject(with: out) as? Track else { return ["ok": false, "reason": "music-unavailable"] }
         return data
     }
@@ -78,6 +116,7 @@ final class Music {
     }
 
     private func draw(_ track: Track, _ key: [String]) -> Track? {
+        if self.app == .spotify { return fetch(track) }
         guard let app = track["app"] as? String, ["Music", "iTunes"].contains(app) else { return nil }
         let file = FileManager.default.temporaryDirectory.appendingPathComponent("theater-art-" + UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: file) }
@@ -88,6 +127,16 @@ final class Music {
         return ["mime": mime, "image": data.base64EncodedString()]
     }
 
+    /// Spotify gives the address of the cover at its own image server: the only
+    /// request which leaves this Mac, and only for a cover which is wanted.
+    private func fetch(_ track: Track) -> Track? {
+        let address = (track["artwork"] as? String ?? "").replacingOccurrences(of: "http://", with: "https://")
+        guard address.range(of: "^https://i\\.scdn\\.co/image/[0-9a-zA-Z]{16,80}$", options: .regularExpression) != nil,
+              let data = run(URL(fileURLWithPath: "/usr/bin/curl"), ["-fsS", "--proto", "=https", "--max-time", "6", "--max-filesize", String(Self.largest), address]),
+              data.count <= Self.largest, let mime = kind(data) else { return nil }
+        return ["mime": mime, "image": data.base64EncodedString()]
+    }
+
     private func kind(_ data: Data) -> String? {
         if data.starts(with: [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]) { return "image/png" }
         if data.starts(with: [0xFF, 0xD8, 0xFF]) { return "image/jpeg" }
@@ -95,12 +144,17 @@ final class Music {
         return nil
     }
 
-    /// One of the built-in scripts. It has six seconds.
+    /// One of the built-in scripts.
     private func run(_ script: String, _ options: [String], _ arguments: [String] = [], late: () -> Void = {}) -> Data? {
         guard let file = Bundle.main.url(forResource: script, withExtension: "txt", subdirectory: "scripts") else { return nil }
+        return run(URL(fileURLWithPath: "/usr/bin/osascript"), options + [file.path] + arguments, late: late)
+    }
+
+    /// What a program of macOS prints. It has six seconds.
+    private func run(_ program: URL, _ arguments: [String], late: () -> Void = {}) -> Data? {
         let process = Process(), out = Pipe()
-        process.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
-        process.arguments = options + [file.path] + arguments
+        process.executableURL = program
+        process.arguments = arguments
         process.standardOutput = out
         process.standardError = FileHandle.nullDevice
         do { try process.run() } catch { return nil }

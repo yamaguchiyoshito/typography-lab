@@ -5,7 +5,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var window: NSWindow!
     private var guide: NSWindow?
     private(set) var web: WKWebView!
-    private let music = Music()
+    private let music = Music(.music), spotify = Music(.spotify)
     private var check: Check?
     private var watching: [NSKeyValueObservation] = []
     private var awake: NSObjectProtocol?
@@ -111,7 +111,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                    ("ペースト", #selector(NSText.paste(_:)), "v"), ("すべてを選択", #selector(NSText.selectAll(_:)), "a")])
         add("ウインドウ", [("しまう", #selector(NSWindow.performMiniaturize(_:)), "m"), ("閉じる", #selector(NSWindow.performClose(_:)), "w")])
         NSApp.windowsMenu = bar.items.last?.submenu
-        add("ヘルプ", [("Theaterの使い方", #selector(help), "?"), ("ミュージックの操作を許可する…", #selector(permission), ""), nil,
+        add("ヘルプ", [("Theaterの使い方", #selector(help), "?"), ("曲の操作を許可する…", #selector(permission), ""), nil,
                      ("Web版のTheaterを開く", #selector(openWeb), "")])
         NSApp.helpMenu = bar.items.last?.submenu
         return bar
@@ -126,6 +126,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
         再生中の曲名とジャケットを、文字の作品にして飾ります。
         曲の情報は、このMacの外へ送りません。
+        Spotifyのジャケットだけ、Spotifyから受け取ります。
 
         同梱の書体: Alfa Slab One、Dela Gothic One、UnifrakturMaguntia
         （SIL Open Font License 1.1）
@@ -170,7 +171,8 @@ extension AppDelegate: WKScriptMessageHandlerWithReply {
         if let path = body["ask"] as? String {
             let reply: (Int, String) -> Void = { replyHandler([$0, $1] as [Any], nil) }
             if let check { return check.answer(path, reply) }
-            music.answer(path, command: body["command"] as? String, reply: reply)
+            let other = path.hasPrefix("spotify/")
+            (other ? spotify : music).answer(other ? String(path.dropFirst(8)) : path, command: body["command"] as? String, reply: reply)
         } else if let text = body["copy"] as? String {
             NSPasteboard.general.clearContents()
             NSPasteboard.general.setString(text, forType: .string)

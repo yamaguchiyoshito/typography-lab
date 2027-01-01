@@ -11,9 +11,9 @@ final class Check {
     private let songs = [["id": "1", "title": "遠くの街の灯り", "artist": "架空の楽団", "album": "夜の標本"],
                          ["id": "2", "title": "Paper Moon Station", "artist": "Imaginary Band", "album": "Night Samples"]]
 
-    /// Theater --player: what the music app says, once, and without the window.
+    /// Theater --player [spotify]: what the app says, once, and without the window.
     static func player() -> Never {
-        let music = Music()
+        let music = Music(CommandLine.arguments.contains("spotify") ? .spotify : .music)
         music.answer("now-playing", command: nil) { status, now in
             print(status, now)
             music.answer("artwork", command: nil) { status, art in
@@ -81,6 +81,7 @@ final class Check {
                 _ = try await app.web.evaluateJavaScript("document.querySelector('#share').click();document.querySelector('#png').click()")
                 for _ in 0..<80 where saves.isEmpty { try await Task.sleep(nanoseconds: 250_000_000) }
                 report["link"] = NSPasteboard.general.string(forType: .string)?.hasPrefix(Site.web.absoluteString) ?? false
+                report["asked"] = try await asked()
                 app.help()
                 try await Task.sleep(nanoseconds: 1_500_000_000)
                 report["help"] = NSApp.windows.contains { $0.isVisible && ($0.contentView as? WKWebView)?.title == "Theaterの使い方" }
@@ -97,6 +98,31 @@ final class Check {
             print(String(decoding: data, as: UTF8.self))
             exit(good ? 0 : 1)
         }
+    }
+
+    /// How often a player is asked in four seconds: before it has told of a song,
+    /// right after that, and while the same song goes on.
+    @MainActor private func asked() async throws -> [Int] {
+        final class Count { var n = 0 }
+        var all: [Int] = []
+        for app in [Music.App.music, .spotify] {
+            let count = Count()
+            let player = Music(app) { count.n += 1; return ["state": "playing", "id": "1", "title": "t", "artist": "a", "position": 1.0, "duration": 300.0] }
+            for part in 0..<3 {
+                if part == 1 {
+                    DistributedNotificationCenter.default().postNotificationName(.init(Music.notices[app]![0]), object: nil, userInfo: nil, deliverImmediately: true)
+                    try await Task.sleep(nanoseconds: 300_000_000)
+                }
+                let before = count.n
+                for _ in 0..<4 {
+                    await withCheckedContinuation { done in player.answer("now-playing", command: nil) { _, _ in done.resume() } }
+                    try await Task.sleep(nanoseconds: 1_050_000_000)
+                }
+                all.append(count.n - before)
+            }
+        }
+        if all[0] < 4 || all[3] < 4 || all[1] < 2 || all[4] < 2 || all[2] > 0 || all[5] > 0 { faults.append("asked: \(all)") }
+        return all
     }
 
     /// Waits until the song is on the page together with its cover.
