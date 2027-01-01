@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Local macOS Music/iTunes metadata and explicit playback controls. No dependencies."""
+"""Local macOS Music/iTunes and Spotify metadata and explicit playback controls. No dependencies."""
 import base64
 import json
 import tempfile
 from pathlib import Path
 import platform
+import re
 import subprocess
 import threading
 import time
@@ -16,6 +17,7 @@ ORIGIN = "https://yamaguchiyoshito.github.io"
 ENDPOINT = "/v1/now-playing"
 ARTWORK_ENDPOINT = "/v1/artwork"
 CONTROL_ENDPOINT = "/v1/control"
+SPOTIFY = "/v1/spotify"  # The same three below it, for the Spotify app.
 COMMANDS = frozenset(("previous", "next", "pause", "play"))
 MAX_ART_BYTES = 8 * 1024 * 1024
 SCRIPT = r"""
@@ -51,10 +53,37 @@ function run() {
 }
 """
 
-def read_music():
+# By its identifier, so that a Mac without Spotify is not asked to find it.
+SPOTIFY_SCRIPT = r"""
+function run() {
+  var app = null;
+  try { app = Application("com.spotify.client"); if (!app.running()) app = null; } catch (e) { app = null; }
+  if (!app) return JSON.stringify({state: "not-running"});
+  try {
+    var state = String(app.playerState());
+    if (state !== "playing" && state !== "paused") return JSON.stringify({state: "stopped"});
+    var track = app.currentTrack();
+    var result = {state: state, title: String(track.name() || ""), artist: String(track.artist() || ""), id: "", app: "Spotify"};
+    try { result.id = String(track.id() || ""); } catch (e) {}
+    try { result.album = String(track.album() || ""); } catch (e) {}
+    try { result.artwork = String(track.artworkUrl() || ""); } catch (e) {}
+    try { result.duration = Number(track.duration()) / 1000; } catch (e) {}
+    try { result.position = Number(app.playerPosition()); } catch (e) {}
+    return JSON.stringify(result);
+  } catch (e) {
+    return JSON.stringify({state: "error", reason: e.errorNumber === -1743 ? "permission" : "music-unavailable"});
+  }
+}
+"""
+
+def read_spotify():
+    return read_music(SPOTIFY_SCRIPT)
+
+
+def read_music(script=SCRIPT):
     try:
         result = subprocess.run(
-            ["/usr/bin/osascript", "-l", "JavaScript", "-e", SCRIPT],
+            ["/usr/bin/osascript", "-l", "JavaScript", "-e", script],
             capture_output=True, text=True, timeout=6, check=True,
         )
         data = json.loads(result.stdout)
@@ -70,9 +99,9 @@ def read_music():
 CONTROL_SCRIPT = r"""
 function run(argv) {
   var app = null;
-  for (var i = 0; i < 2; i++) {
+  for (var i = 0; i < APPS.length; i++) {
     try {
-      var candidate = Application(["Music", "iTunes"][i]);
+      var candidate = Application(APPS[i]);
       if (candidate.running()) { app = candidate; break; }
     } catch (e) {}
   }
@@ -93,13 +122,17 @@ function run(argv) {
 """
 
 
-def control_music(command):
+def control_spotify(command):
+    return control_music(command, ("com.spotify.client",))
+
+
+def control_music(command, apps=("Music", "iTunes")):
     # Only fixed commands are accepted. Never evaluate caller-supplied scripts.
     if command not in COMMANDS:
         return {"ok": False, "reason": "invalid-command"}
     try:
         result = subprocess.run(
-            ["/usr/bin/osascript", "-l", "JavaScript", "-e", CONTROL_SCRIPT, command],
+            ["/usr/bin/osascript", "-l", "JavaScript", "-e", "var APPS = " + json.dumps(apps) + ";" + CONTROL_SCRIPT, command],
             capture_output=True, text=True, timeout=6, check=True,
         )
         data = json.loads(result.stdout)
@@ -158,6 +191,39 @@ def track_identity(data):
     return tuple(data.get(k, "") for k in ("id", "title", "artist", "album"))
 
 
+def image_type(data):
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "image/png"
+    if data.startswith(b"\xff\xd8\xff"):
+        return "image/jpeg"
+    if data.startswith(b"GIF87a") or data.startswith(b"GIF89a"):
+        return "image/gif"
+    return None
+
+
+# The app gives the address of the cover at Spotify's own image server. That is
+# the only request which leaves this Mac, and only when Theater wants the cover.
+SPOTIFY_COVER = re.compile(r"https://i\.scdn\.co/image/[0-9a-zA-Z]{16,80}")
+
+
+def read_spotify_artwork(track):
+    url = str(track.get("artwork", "")).replace("http://", "https://", 1)
+    if not SPOTIFY_COVER.fullmatch(url):
+        return None
+    try:
+        # curl of macOS brings its own certificates, which Python may lack.
+        data = subprocess.run(
+            ["/usr/bin/curl", "-fsS", "--proto", "=https", "--max-time", "6", "--max-filesize", str(MAX_ART_BYTES), url],
+            capture_output=True, timeout=8, check=True,
+        ).stdout
+        mime = image_type(data)
+        if not mime or len(data) > MAX_ART_BYTES:
+            return None
+        return {"mime": mime, "image": base64.b64encode(data).decode("ascii")}
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
 def read_artwork(track):
     app = track.get("app")
     if app not in ("Music", "iTunes"):
@@ -172,13 +238,8 @@ def read_artwork(track):
             if not file.is_file() or file.stat().st_size > MAX_ART_BYTES:
                 return None
             data = file.read_bytes()
-            if data.startswith(b"\x89PNG\r\n\x1a\n"):
-                mime = "image/png"
-            elif data.startswith(b"\xff\xd8\xff"):
-                mime = "image/jpeg"
-            elif data.startswith(b"GIF87a") or data.startswith(b"GIF89a"):
-                mime = "image/gif"
-            else:
+            mime = image_type(data)
+            if not mime:
                 return None
             # Re-read the song after extraction; a track may have changed meanwhile.
             if track_identity(read_music()) != track_identity(track):
@@ -209,13 +270,28 @@ class ArtworkCache:
             return {"available": bool(self.result), **dict(zip(("id", "title", "artist", "album"), identity)), **(self.result or {})}
 
 
+class Player:
+    """One app: what it plays, its cover, and its commands."""
+    def __init__(self, provider, artwork, control):
+        self.cache = MusicCache(provider)
+        self.artwork = ArtworkCache(artwork)
+        self.control = control
+        self.lock = threading.Lock()
+
+
 class Handler(BaseHTTPRequestHandler):
     def allowed(self):
         # Exact browser origin and Host. Do not accept LAN access, DNS rebinding,
         # arbitrary websites, file:// origins, or requests with a missing Origin.
         return (self.headers.get("Host") == f"{HOST}:{PORT}"
                 and self.headers.get("Origin") == ORIGIN
-                and self.path in (ENDPOINT, ARTWORK_ENDPOINT, CONTROL_ENDPOINT))
+                and self.target()[1] in (ENDPOINT, ARTWORK_ENDPOINT, CONTROL_ENDPOINT))
+
+    def target(self):
+        """The player, and the path as it is for Music."""
+        if self.path.startswith(SPOTIFY + "/"):
+            return self.server.spotify, "/v1" + self.path[len(SPOTIFY):]
+        return self.server.music, self.path
 
     def cors(self):
         self.send_header("Access-Control-Allow-Origin", ORIGIN)
@@ -224,7 +300,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
 
     def do_OPTIONS(self):
-        method = "POST" if self.path == CONTROL_ENDPOINT else "GET"
+        method = "POST" if self.target()[1] == CONTROL_ENDPOINT else "GET"
         if not self.allowed() or self.headers.get("Access-Control-Request-Method") != method:
             self.send_error(403)
             return
@@ -237,7 +313,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def respond_json(self, status, payload):
-        body = json.dumps({"version": 1, "bridge": 3, **payload}, ensure_ascii=False).encode("utf-8")
+        body = json.dumps({"version": 1, "bridge": 4, **payload}, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self.cors()
         self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -246,15 +322,17 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if not self.allowed() or self.path == CONTROL_ENDPOINT:
+        player, path = self.target()
+        if not self.allowed() or path == CONTROL_ENDPOINT:
             self.send_error(403)
             return
-        track = self.server.cache.get()
-        payload = self.server.artwork.get(track) if self.path == ARTWORK_ENDPOINT else track
+        track = player.cache.get()
+        payload = player.artwork.get(track) if path == ARTWORK_ENDPOINT else {k: v for k, v in track.items() if k != "artwork"}
         self.respond_json(200, payload)
 
     def do_POST(self):
-        if not self.allowed() or self.path != CONTROL_ENDPOINT:
+        player, path = self.target()
+        if not self.allowed() or path != CONTROL_ENDPOINT:
             self.send_error(403)
             return
         # Require a non-simple JSON request (CORS preflight), strict small
@@ -273,10 +351,10 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, OSError):
             self.send_error(400)
             return
-        with self.server.control_lock:
-            result = self.server.control(body["command"])
+        with player.lock:
+            result = player.control(body["command"])
             if result.get("ok") is True:
-                self.server.cache.invalidate()
+                player.cache.invalidate()
         self.respond_json(200 if result.get("ok") is True else 409, result)
 
     def log_message(self, *_):
@@ -285,16 +363,14 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     if platform.system() != "Darwin":
-        raise SystemExit("This bridge requires macOS Music or iTunes.")
+        raise SystemExit("This bridge requires macOS, with Music, iTunes or Spotify.")
     try:
         with ThreadingHTTPServer((HOST, PORT), Handler) as server:
-            server.cache = MusicCache()
-            server.artwork = ArtworkCache()
-            server.control = control_music
-            server.control_lock = threading.Lock()
-            print("Typography Theater — Apple Music bridge")
+            server.music = Player(read_music, read_artwork, control_music)
+            server.spotify = Player(read_spotify, read_spotify_artwork, control_spotify)
+            print("Typography Theater — Apple Music / Spotify bridge")
             print("Open https://yamaguchiyoshito.github.io/typography-lab/theater.html")
-            print("再生設定 → Apple Music。初回の操作許可を承認してください。")
+            print("音楽設定（Mキー）→ Apple Music または Spotify。初回の操作許可を承認してください。")
             print("Ctrl+C で終了。曲名・アーティストを外部サーバーへ送信しません。", flush=True)
             try:
                 server.serve_forever()

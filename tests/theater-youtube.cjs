@@ -48,14 +48,22 @@ const videoPage=`<!doctype html><title>(3) x - YouTube</title><div id="movie_pla
  assert.deepEqual(asked,['i.ytimg.com/vi/aaaaaaaaaaa/maxresdefault.jpg']);
  const shape=()=>p.evaluate(()=>{const i=document.querySelector('#musicArtPreview');return [i.naturalWidth,i.naturalHeight]});await p.waitForFunction(()=>document.querySelector('#musicArtPreview').naturalWidth>0);assert.deepEqual(await shape(),[1280,720]);
 
- // Whole and undistorted on the page, though the plans were made for squares.
+ // Whole and undistorted on the page.
  await p.click('[data-album-bg=image-plate]');await p.waitForFunction(()=>current.state.jacketBack>0&&/^plate/.test(current.state.jacketLayout)&&!musicTextPending);
- const size=await p.evaluate(()=>{const c=imageCanvas(current.bitmap),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let l=1e9,r=0,t=1e9,b=0;for(let i=0;i<d.length;i+=4)if(Math.abs(d[i]-242)+Math.abs(d[i+1]-197)+d[i+2]<24){const x=i/4%c.width,y=Math.floor(i/4/c.width);l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)}return (r-l+1)/(b-t+1)});
+ // Type may take the yellow of the picture, so it is measured with another ink.
+ const size=await p.evaluate(async()=>{const b=await requestRender({...current.state,ink:'#ffffff',bg:'#101522',spots:undefined},0,true),c=imageCanvas(b),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;b.close();let l=1e9,r=0,t=1e9,e=0;for(let i=0;i<d.length;i+=4)if(Math.abs(d[i]-242)+Math.abs(d[i+1]-197)+d[i+2]<24){const x=i/4%c.width,y=Math.floor(i/4/c.width);l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);e=Math.max(e,y)}return (r-l+1)/(e-t+1)});
  assert(Math.abs(size-16/9)<.05,'whole picture '+size);
+ // The plans know its shape, the link keeps it, and a record is not offered.
+ assert(/^plate\.\d+\.1280x720$/.test(await p.evaluate(()=>current.state.jacketLayout)));assert(await p.locator('[data-album-bg=image-sleeve]').isHidden());
  await p.click('[data-album-bg=album-radial]');await p.waitForFunction(()=>current.state.background==='album-radial');
 
  // The time follows, also where the video was wound to, while its tab is hidden.
  await p.click('[data-music-preset=time]');await p.waitForFunction(()=>musicTimeDriven&&current.state.time>0&&current.state.time<60);await tab.evaluate(()=>{document.querySelector('video').currentTime=120});await p.waitForFunction(()=>current.state.time>=120&&current.state.time<150);
+
+ // Lyrics of one's own follow the video, back as well.
+ await p.click('[data-music-tab=lyrics]');await p.locator('#lyricsFile').setInputFiles({name:'a.lrc',mimeType:'text/plain',buffer:Buffer.from('[00:00.00] 窓の朝\n[01:00.00] 青い遠景\n[02:00.00] 静かな地平')});
+ await p.waitForFunction(()=>current.state.lyricVisual?.line==='静かな地平');await tab.evaluate(()=>{document.querySelector('video').currentTime=70});await p.waitForFunction(()=>current.state.lyricVisual?.line==='青い遠景',null,{timeout:12000});
+ await p.click('#lyricsClear');await p.waitForFunction(()=>!current.state.lyricVisual);await p.click('[data-music-tab=apple]');
 
  // Pause and go on from Theater.
  await p.click('#closeMusic');const toggle=p.locator('#musicPlayPause');assert.equal(await toggle.getAttribute('aria-label'),'YouTube 一時停止');await toggle.click();
@@ -72,7 +80,7 @@ const videoPage=`<!doctype html><title>(3) x - YouTube</title><div id="movie_pla
  // A video made from an album is its jacket alone. YouTube Music has it square,
  // and the video which was started last is the one which counts.
  await tab.evaluate(art=>load({title:'第七番',artist:'室内合奏団 - Topic',artwork:art}),still('ccccccccccc'));
- await p.waitForFunction(()=>current.state.text==='第七番'&&current.state.subtitle==='室内合奏団');await p.waitForFunction(()=>document.querySelector('#musicArtPreview').naturalWidth===720);assert.deepEqual(await shape(),[720,720]);
+ await p.waitForFunction(()=>current.state.text==='第七番'&&current.state.subtitle==='室内合奏団');await p.waitForFunction(()=>document.querySelector('#musicArtPreview').naturalWidth===720);assert.equal(await p.evaluate(()=>document.querySelector('[data-album-bg=image-sleeve]').hidden),false);assert.deepEqual(await shape(),[720,720]);
  const music=await context.newPage();await music.goto('https://music.youtube.com/watch?v=ddddddddddd');await music.evaluate(()=>load({title:'Quiet - Hours',artist:'Mira Oda',album:'Rooms',artwork:[{src:'https://lh3.googleusercontent.com/jacket=w544',sizes:'544x544'}]}));await p.bringToFront();
  await p.waitForFunction(()=>current.state.text==='Quiet - Hours'&&current.state.subtitle==='Mira Oda');await p.waitForFunction(()=>document.querySelector('#musicArtPreview').naturalWidth===544);
  await music.close();await p.waitForFunction(()=>current.state.text==='第七番');
