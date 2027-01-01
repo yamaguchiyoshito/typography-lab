@@ -21,9 +21,15 @@ jobs:
         device: [iPad, iPhone]
     steps:
       - uses: actions/checkout@v4
+      # Xcode 16.4, which the machine would take, has a simulator without a part of
+      # WebKit (libswiftWebKit.dylib), and no app with a web page starts there.
+      - name: Newest Xcode
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_[0-9]*.app | grep -v beta | sort -V | tail -1)"
+          xcodebuild -version
+          xcrun simctl list devices available | grep -E '^--|iPad (Air|Pro) 11|iPhone 1[67]'
       - name: Build
         run: |
-          xcodebuild -version
           xcodebuild -project ios/Theater.xcodeproj -scheme Theater -configuration Release -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGN_IDENTITY=- -quiet build
           xcodebuild -project ios/Theater.xcodeproj -scheme Theater -configuration Release -sdk iphoneos \

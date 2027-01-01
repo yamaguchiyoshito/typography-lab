@@ -3,7 +3,7 @@
 # simulator, then starts without a song in two languages. Needs Xcode.
 set -eu
 app=$1 out=$2 id=io.github.yamaguchiyoshito.theater bad=0
-device() { xcrun simctl list devices available | grep -E "$1" | head -1 | grep -oE '[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}'; }
+device() { xcrun simctl list devices available | grep -E "$1" | tail -1 | grep -oE '[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}'; }
 # A simulator which has only just started may refuse the first time.
 start() { for again in 1 2 3; do xcrun simctl launch "$@" && return; sleep 8; stopped; done; return 1; }
 # Why the app stopped: the reason and the first calls of the newest report.
@@ -21,7 +21,7 @@ END
  done
 }
 for kind in ${3:-iPad iPhone}; do
- case $kind in iPad) at=$(device 'iPad (Air|Pro) 11');; *) at=$(device 'iPhone 1[67] \(|iPhone 1[67] Pro \(');; esac
+ case $kind in iPad) at=$(device 'iPad (Air|Pro) 11');; *) at=$(device 'iPhone 1[67] (Pro )?\(');; esac
  mkdir -p "$out/$kind"
  xcrun simctl boot "$at" || true
  xcrun simctl bootstatus "$at" -b >/dev/null
