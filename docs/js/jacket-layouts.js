@@ -66,9 +66,11 @@ function jacketSettingsFor(text,tech){
 // These set sign after sign on a grid, which parts the words of a longer title.
 const jacketGrids=new Set([46,84,478,1332,1427,1471,1473,1516]);
 const jacketParts=(text,tech)=>jacketGrids.has(tech)&&Array.from(text||'').length>8;
-// These add words or signs of their own to a title: a key of pictograms, the
-// ranks of a sumo sheet. Beside a jacket they say nothing about the song.
-const jacketForeign=new Set([1410,1430]);
+// These print words or figures of their own, or change the title: a key of
+// pictograms, the ranks of a sumo sheet, a calendar, a postcard, a rebus, clocks,
+// shares and frequencies, numbered notes and pages, and two forms of one word. Most
+// await a subtitle written for them. Beside a jacket it is the artist, set apart.
+const jacketForeign=new Set([1408,1409,1410,1429,1430,1431,1438,1439,1440,1444,1445,1446,1450,1451,1452,1453,1454,1455,1474,1475,1476,1490,1495,1496,1497,1501,1504,1505,1506,1510,1511,1512,1513,1514,1515,1519,1520,1521,1522,1523,1524]);
 const jacketReads=(text,tech)=>!jacketForeign.has(tech)&&!jacketParts(text,tech)&&!(jacketJapanese(text)&&jacketClosed.has(tech));
 // The grounds of a page: see jacket-grounds.js, where they are drawn.
 const jacketGroundRows=[

@@ -87,7 +87,16 @@ const TheaterMusicVisuals=(()=>{
  function pagePalette(profile,r,over=false,veil=false){
    const entries=albumToneDecode(profile.albumTone).entries,C=c=>Math.hypot(...toLab(c).slice(1));
    const mean=toLab(entries.reduce((a,e)=>a.map((v,i)=>v+e.color[i]*e.weight),[0,0,0]));
-   const vivid=[...entries].sort((p,q)=>C(q.color)*Math.sqrt(q.weight)-C(p.color)*Math.sqrt(p.weight)),hue=vivid[0].color,main=rgb(profile.dominant);
+   const vivid=[...entries].sort((p,q)=>C(q.color)*Math.sqrt(q.weight)-C(p.color)*Math.sqrt(p.weight)),main=rgb(profile.dominant);
+   const apart=(p,q)=>{const [s,t]=[p,q].map(c=>{const [,a,b]=toLab(c);return Math.atan2(b,a)});return Math.abs(Math.atan2(Math.sin(s-t),Math.cos(s-t)))};
+   // How much of the picture is of one hue.
+   const part=(c,least=.05)=>entries.reduce((n,e)=>n+(C(e.color)>least&&apart(e.color,c)<.5?e.weight:0),0);
+   // Paper, ink and the first spot take a hue which fills a good part of the
+   // picture, or else the widest it has. The strongest may be a few dots: it comes
+   // second, where the techniques set the smaller things.
+   const wide=vivid.filter(e=>C(e.color)>.02&&e.weight>=.04).sort((p,q)=>part(q.color,.02)-part(p.color,.02))[0];
+   const lead=vivid.find(e=>C(e.color)>.05&&e.weight>=.04&&part(e.color)>=.15)||(part(vivid[0].color,.02)<.15?wide:null),hue=(lead||vivid[0]).color;
+   if(lead)vivid.splice(0,0,...vivid.splice(vivid.indexOf(lead),1));
    const clear=c=>{const [L,a,b]=toLab(c);return fromLab([L<.6?Math.min(L,.4):Math.max(L,.79),a,b])};
    const grounds=[[toned(hue,.962,.16,.014),3],[toned(hue,.17,.25,.028),2.2],[toned(hue,.27,.5,.06),1.6]];
    if(C(hue)>.035)grounds.push([toned(hue,.885,.45,.05),1.3],[clear(main),1.5],[clear(hue),1.7]);
@@ -98,8 +107,6 @@ const TheaterMusicVisuals=(()=>{
    const pale=mean[0]>.6;
    // A full colour may be the whole page only if it is a good part of the
    // picture: lips on white or a red spark in the dark are an accent, and stay one.
-   const apart=(p,q)=>{const [s,t]=[p,q].map(c=>{const [,a,b]=toLab(c);return Math.atan2(b,a)});return Math.abs(Math.atan2(Math.sin(s-t),Math.cos(s-t)))};
-   const part=c=>entries.reduce((n,e)=>n+(C(e.color)>.05&&apart(e.color,c)<.5?e.weight:0),0);
    for(let i=grounds.length-1;i>2;i--)if(C(grounds[i][0])>.06&&part(grounds[i][0])<.15)grounds.splice(i,1);
    if(pale){
      const turn=c=>{const [,a,b]=toLab(c);return Math.atan2(b,a)},far=(p,q)=>Math.abs(Math.atan2(Math.sin(turn(p)-turn(q)),Math.cos(turn(p)-turn(q))));
