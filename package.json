@@ -38,6 +38,7 @@
     "test:theater-shelf": "node tests/theater-shelf.cjs",
     "test:canvas-blur": "node tests/canvas-blur.cjs",
     "test:theater-spotify": "node tests/theater-spotify.cjs",
+    "test:theater-rest": "node tests/theater-rest.cjs",
     "test:theater-youtube": "node tests/theater-youtube.cjs",
     "test:theater-jacket": "node tests/theater-jacket.cjs && node tests/theater-jacket-japanese.cjs",
     "test:theater-music-transport": "node tests/theater-music-transport.cjs",
