@@ -14,11 +14,13 @@ function theaterMusicWorks(now) {
  // Without an Art Direction any technique can come up, most of them made for an
  // empty page. Beside a picture, a composition of one direction leads instead:
  // the locked axes stay, the colours follow from the jacket.
- // What came up lately waits its turn.
- const fresh = (kind, list, span = 36) => {
+ // What came up lately waits its turn; once all have been, those of longest ago are next.
+ const fresh = (kind, list, span = 80) => {
   const past = (seen[kind] ??= []),
    left = list.filter(v => !past.includes(v)),
-   one = (left.length ? left : list)[Math.floor(Math.random() * (left.length || list.length))];
+   old = () => [...list].sort((a, b) => past.lastIndexOf(a) - past.lastIndexOf(b)).slice(0, Math.ceil(list.length / 3)),
+   next = left.length ? left : old(),
+   one = next[Math.floor(Math.random() * next.length)];
   past.push(one);
   if (past.length > span) past.shift();
   return one;

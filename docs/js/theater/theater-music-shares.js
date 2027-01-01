@@ -24,8 +24,8 @@ const musicShares = {
  ornament: {wrap: 7, mirror: 6, turn: 4, field: 6, orbit: 3, crest: 5, none: 'rest'},
  // Where the technique comes from, if the title is neither printed nor in such an ornament.
  letters: {
-  lab: 22, // a line from the whole Lab; the other three ornaments need one
-  figure: 5, // a figure from the Lab
+  lab: 18, // a line from the whole Lab; the other three ornaments need one
+  figure: 9, // a figure from the Lab
   glitch: 6,
   clock: 1, // the time of the song
   art: 'rest' // a composition of the Art Directions
