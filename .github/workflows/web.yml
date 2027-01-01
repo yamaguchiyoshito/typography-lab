@@ -1,0 +1,21 @@
+# Checks the site and plays every test in a browser.
+name: Web
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Japanese titles need a Japanese face, which the machine does not have.
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-ipafont-gothic fonts-liberation fonts-freefont-ttf
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm test

@@ -46,10 +46,20 @@
 
 ## 確かめ方
 
-- 試験は1本ずつ独立している：`node tests/<名前>.cjs`（Playwright）。まず関係する名前のものを走らせる。`theater-jacket*`、`theater-music*`、`art-*`、`layout*`、`mac-shell` など。
-- 仕上げに全部を走らせる。4本まで並列にできる。
+最初に一度だけ `npm install` と `npx playwright install chromium`。
 
-      ls tests/*.cjs tests/*.py | xargs -P4 -I{} sh -c 'case {} in *.py) python3 {};; *) node {};; esac >/dev/null 2>&1 || echo "失敗 {}"'
+| 目的 | コマンド |
+|---|---|
+| 変更に関係する試験だけ | `npm run test:changed`（名前からの推定。全部の代わりにはならない） |
+| 名前で選ぶ | `npm test jacket`、1本なら `node tests/<名前>.cjs` |
+| 全部（約4分） | `npm test`。PRではGitHubが同じものを走らせる |
+| 出てくる作品を並べて見る | `npm run sheet -- --title 月光 --jacket 絵のファイル` → `dist/sheet.jpg`、各作品のリンクは `dist/sheet.txt` |
+| 一部の作品だけ見る | 上に `--only veil`（配置・地・背景・技法番号）、`--direction glitch`、`--jacket none` |
+| 出る割合 | `npm run sheet -- --shares` |
+| 「この作品を直して」とリンクを渡された | `npm run sheet -- --link 'リンク'` → 絵と、技法・配置・書体の名前 |
+| 以前のリンクの見た目が変わっていないか | `npm run compare` → 違うものだけ `dist/compare.jpg` |
 
+- 見た目を変えたら `sheet` の絵を自分の目で見る。数値の試験だけで終わらせない。1枚の例だけで判断せず、題名（日本語・英語・長短）とジャケット（明・暗）を替えて見る。
+- 絵に写る書体は、動かしている機械にあるものだけ。ヒラギノなどMacの書体は、ほかの機械では別の書体で写る。
+- 試験を増やすときは `tests/` に置くだけでよい。一覧はない。
 - 技法を増やしたら、台帳の連続性・既存の描画・スライダー・PNG/GIF保存を検証する。
-- 見た目を変えたら、描いた画像を自分の目で見る。数値の試験だけで終わらせない。
