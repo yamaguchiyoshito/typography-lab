@@ -21,6 +21,7 @@ function syncFullShuffle(){
  for(const button of $('fsShufflePanel').querySelectorAll('[data-shuffle-axis]')){const selected=shuffleTargets.has(button.dataset.shuffleAxis);button.setAttribute('aria-pressed',String(selected));button.title=shuffleAxes[button.dataset.shuffleAxis]+(selected&&shuffleTargets.size===1?'（対象は1つ以上必要）':'')}
  if(typeof labUISyncShuffle==='function')labUISyncShuffle();
 }
+function shuffleFonts(){return [...new Set([...$('font').options].filter(o=>!o.disabled&&o.id!=='customFontOption'&&!directionOnlyFonts.has(o.value)&&!handOnlyFonts.has(o.value)&&!pairedOnlyFonts.has(o.value)).map(o=>o.value))]}
 function shuffleOther(list,current){const pool=list.filter(value=>value!==current);return pool.length?pool[Math.floor(Math.random()*pool.length)]:current}
 function applyShuffleSnapshot(state){
  setFormat(state.format);setArrangement(state.typography,state.layout);setBackground(state.background);setSilhouette(state.silhouette);
@@ -58,7 +59,7 @@ function stepFullTechnique(direction){
  const text=word();
  if(labArtMode==='free'&&shuffleTargets.has('layout'))next.layout=shuffleOther(recommendedLayoutIds.filter(id=>layoutApplicable(id,text)),current.layout);
  if(labArtMode==='free'&&shuffleTargets.has('typography'))next.typography=shuffleOther(recommendedTypographyIds.filter(id=>typographyApplicable(id,text,next.layout)),current.typography);
- if(labArtMode==='free'&&shuffleTargets.has('font'))next.font=shuffleOther([...new Set([...$('font').options].filter(o=>!o.disabled&&o.id!=='customFontOption'&&!directionOnlyFonts.has(o.value)&&!handOnlyFonts.has(o.value)).map(o=>o.value))],current.font);
+ if(labArtMode==='free'&&shuffleTargets.has('font'))next.font=shuffleOther(shuffleFonts(),current.font);
  if(labArtMode==='free'&&shuffleTargets.has('palette'))[next.ink,next.bg]=shuffleOther([...new Set(paletteRows.map(([,fg,bg])=>fg+'|'+bg))],current.ink+'|'+current.bg).split('|');
  if(labArtMode==='free'&&shuffleTargets.has('background'))next.background={...current.background,id:shuffleOther(backgroundIds,current.background.id)};
  if(shuffleTargets.has('format'))next.format={...current.format,id:shuffleOther(formatIds,current.format.id)};

@@ -160,7 +160,13 @@
      past.push(one);if(past.length>span)past.shift();return one;
    };
    const timed=()=>source!==sources.shelf&&settings.motion&&validTime(latest);
+   // The work is chosen first, and then whether a display face goes with it.
    const composed=(s,id)=>{
+     const made=arranged(s,id);
+     if(made===s||localFontName(made.font)||!['font','layout','typography'].every(k=>settings.axes.has(k)))return made;
+     const font=displayFontFor(made.tech,made.text,made.subtitle,jacketOverLayouts.has(id));return font?{...made,font}:made;
+   };
+   const arranged=(s,id)=>{
      const axes=['tech','typography','layout','params'].filter(k=>settings.axes.has(k));
      if(artMode!=='free'||!['random','curated'].includes(settings.mode)||!axes.includes('tech'))return s;
      let next=s;

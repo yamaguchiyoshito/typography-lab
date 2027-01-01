@@ -125,8 +125,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                     Words.say("再生中の曲名とジャケットを、文字の作品にして飾ります。"),
                     Words.say("曲の情報は、このMacの外へ送りません。"),
                     Words.say("Spotifyのジャケットだけ、Spotifyから受け取ります。"), "",
-                    Words.say("同梱の書体") + ": Alfa Slab One, Dela Gothic One, UnifrakturMaguntia",
-                    "(SIL Open Font License 1.1)"].joined(separator: "\n")
+                    Words.say("同梱の書体") + ": Alfa Slab One, Dela Gothic One, UnifrakturMaguntia, Soukou Mincho, Zero Gothic, Rampart One, "
+                        + "Train One, Stick, Reggae One, RocknRoll One, DotGothic16, Palette Mosaic, Sawarabi Mincho, "
+                        + "GenYoMin2 JP, Zen Old Mincho, Shippori Mincho B1, GenRyuMin2 JP, Hina Mincho",
+                    "(SIL Open Font License 1.1)", "Oradano-mincho-GSRR (terms of its author)"].joined(separator: "\n")
         let credits = NSAttributedString(string: text, attributes: [
             .font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.labelColor, .paragraphStyle: centred])
         NSApp.orderFrontStandardAboutPanel(options: [.credits: credits])
