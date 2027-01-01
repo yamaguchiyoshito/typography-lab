@@ -138,9 +138,9 @@ function syncTheaterUrl(){if(!current)return;const url=theaterUrl();if(location.
 function syncState(){if(!current)return;const albumName=$('albumRandomName');if(albumName)albumName.textContent=current.state.jacketLayout?'配置 · '+(jacketLayoutRows.find(r=>r[0]===jacketLayoutParse(current.state.jacketLayout)?.id)?.[1]||'なし'):albumBackgroundRows.find(r=>r[0]===current.state.background)?.[1]||'選択待ち';artControl?.sync(artMode,current.state.artDirection);$('edit').href=labUrl(current.state);$('favorite').setAttribute('aria-pressed',String(favorites.some(f=>identity(f)===identity(current.state))));$('prev').disabled=cursor<=0;$('next').disabled=false;if($('activeFont'))$('activeFont').textContent=localFontName(current.state.font)??registry?.fonts.find(r=>r[0]===current.state.font)?.[1]??legacyFontLabels.get(current.state.font)??current.state.font}
 function identity(s){const copy=withoutJacket(s);delete copy.time;return JSON.stringify(copy)}
 function stepDuration(){const v=settings.timing==='random'?settings.duration*(.5+Math.random()):settings.duration;return Math.max(.2,v)*1000}
-function resetClock(){started=performance.now();hold=stepDuration();deadline=started+hold;lastMotion=started}
+function resetClock(){started=performance.now();hold=stepDuration();deadline=started+hold;lastMotion=started;wake()}
 function transitionKind(){if(settings.transitionTime<=0||settings.transition==='cut')return 'cut';const pool=settings.duration<=.75?['fade','blur']:['fade','black','white','blur'];return settings.transition==='random'?pick(pool):settings.duration<=.75&&['black','white'].includes(settings.transition)?'fade':settings.transition}
-function display(entry,animate=true,morphFrames=[]){const previous=current;disposeTransition();current=entry;const kind=transitionKind();if(animate&&previous&&previous!==entry&&kind!=='cut')transition={from:previous,start:performance.now(),ms:Math.min(settings.transitionTime*1000,settings.duration*1000*.85),kind:kind==='morph'&&!morphFrames.length?'fade':kind,frames:morphFrames};else morphFrames.forEach(b=>b.close());resetClock();syncState();syncTheaterUrl();paint(performance.now());prefetch()}
+function display(entry,animate=true,morphFrames=[]){const previous=current;disposeTransition();current=entry;const kind=transitionKind();if(animate&&previous&&previous!==entry&&kind!=='cut')transition={from:previous,start:performance.now(),ms:Math.min(settings.transitionTime*1000,settings.duration*1000*.85),kind:kind==='morph'&&!morphFrames.length?'fade':kind,frames:morphFrames};else morphFrames.forEach(b=>b.close());resetClock();syncState();syncTheaterUrl();paint(performance.now());slim();prefetch()}
 function discardPrefetch(){epoch++;const pending=nextJob;nextJob=null;if(pending)pending.promise.then(v=>v?.bitmap?.close()).catch(()=>{})}
 function averageLuma(bitmap){
  const c=document.createElement('canvas');c.width=32;c.height=20;const x=c.getContext('2d');x.fillStyle='#161b19';x.fillRect(0,0,32,20);const factor=Math.min(32/bitmap.width,20/bitmap.height),w=bitmap.width*factor,h=bitmap.height*factor;x.drawImage(bitmap,(32-w)/2,(20-h)/2,w,h);const data=x.getImageData(0,0,32,20).data;let sum=0;for(let i=0;i<data.length;i+=4)sum+=.2126*data[i]+.7152*data[i+1]+.0722*data[i+2];return sum/640
@@ -154,9 +154,18 @@ async function morphBetween(a,b){
  const frames=[];try{for(let i=1;i<=3;i++){const q=i/4,s={...a};for(const k of ['a','b','bgStrength','bgScale','bgMotion','size','time','matMargin'])s[k]=a[k]+(b[k]-a[k])*q;for(const k of ['ink','bg'])s[k]=colorMix(a[k],b[k],q);const from=ArtDirection.spotsOf(a),to=ArtDirection.spotsOf(b);if(from&&to)s.spots=from.split(',').map((c,i)=>colorMix(c,to.split(',')[i],q)).join(',');frames.push(await requestRender(s,0,true))}return frames}catch{frames.forEach(b=>b.close());return []}
 }
 function trim(){while(history.length>30){const removed=history.shift();if(removed!==current&&removed!==transition?.from)removed.bitmap?.close();cursor--}}
+// A work which has gone by keeps its state and not its picture, which is drawn
+// again on the way back. Only with a jacket of before is the picture kept: the
+// renderer may no longer have that jacket.
+function slim(){history.forEach((e,i)=>{if(e.bitmap&&Math.abs(i-cursor)>2&&e!==current&&e!==transition?.from&&['jacket','jacketBack'].every(k=>!e.state[k]||e.state[k]===current.state[k])){e.bitmap.close();e.bitmap=null}})}
+async function revisit(step){
+ const e=history[cursor+step];discardPrefetch();
+ if(!e.bitmap){const g=epoch,bitmap=await requestRender(e.state,0,true);if(g!==epoch){bitmap.close();return}e.bitmap=bitmap}
+ cursor=history.indexOf(e);display(e,step>0);
+}
 async function advance(dir=1,manual=false){if(!ready||advanceBusy||exporting||musicTextPending||fontUpdating||artDirectionUpdating||audioBgUpdating||lyricsUpdating||!current)return;advanceBusy=true;const attempt=epoch;try{
- if(dir<0){if(cursor>0){discardPrefetch();display(history[--cursor],false)}return}
- if(cursor<history.length-1){discardPrefetch();display(history[++cursor]);return}
+ if(dir<0){if(cursor>0)await revisit(-1);return}
+ if(cursor<history.length-1){await revisit(1);return}
  prefetch(manual);const job=nextJob;if(!job)return;const e=await job.promise;if(job.generation!==epoch||(!playing&&!manual)){if(job===nextJob&&job.generation===epoch)return;return}nextJob=null;
  const g=epoch;
  // Prefetch may be several seconds old. Apply the latest musical envelope at
@@ -213,7 +222,20 @@ function refreshUI(){
 function setPlaying(v){lyricsPlayback(v);playing=v;if(!v)discardPrefetch();if(!v&&transition){disposeTransition();paint(performance.now())}icon('play',v?'pause':'play');$('play').setAttribute('aria-label',v?'作品送りを一時停止':'作品送りを開始');$('play').title=(v?'作品送りを一時停止':'作品送りを開始')+' (Space)';if(v){resetClock();prefetch()}else syncTheaterUrl();reveal()}
 // The sequence clock and the artwork motion clock are independent. Pausing
 // cancels the next cut but does not freeze time-driven effects in the current work.
+// Most works do not change with time. One which was the same for two seconds is
+// asked for once a second, and later still less, until it moves again.
+const motionPause=()=>!(current.still>=12)?150:current.still>=30&&!liveMotion()?4000:1000;
+// The loop runs while something moves. Otherwise it sleeps until the next work or
+// the next look at this one, and no longer than a quarter of a second.
+let frameJob=0,frameTimer=0;
+function wake(){clearTimeout(frameTimer);if(!frameJob)frameJob=requestAnimationFrame(frame)}
+function idleFor(now){
+ if(!current||transition||lyricsActive||audioBgModeActive||liveMotion())return 0;
+ let next=now+250;if(playing)next=Math.min(next,deadline);
+ if(settings.motion&&!musicTimeDriven)next=Math.min(next,lastMotion+motionPause());return next-now-16;
+}
 function frame(now){
+ frameJob=0;
  if(current){
   const moved=liveTick(now);if(transition||moved)paint(now);
   if(!exporting&&!musicTextPending&&!fontUpdating&&!artDirectionUpdating&&!audioBgUpdating&&!lyricsUpdating){
@@ -221,14 +243,15 @@ function frame(now){
    if(lyricsTick(now)){}
    else if(playing&&now>=deadline&&lyricsDeadline())advance();
    else if(audioBgTick(now)){}
-   else if(!musicTimeDriven&&settings.motion&&(!playing||settings.duration>.75)&&!advanceBusy&&!motionBusy&&!transition&&now-lastMotion>(liveMotion()&&current.still>=12?1000:150)&&(!playing||now<deadline-160)&&queue.length===0&&!workerBusy){
-    const dt=Math.min(.35,(now-lastMotion)/1000);lastMotion=now;motionBusy=true;
+   else if(!musicTimeDriven&&settings.motion&&(!playing||settings.duration>.75)&&!advanceBusy&&!motionBusy&&!transition&&now-lastMotion>motionPause()&&(!playing||now<deadline-160)&&queue.length===0&&!workerBusy){
+    const dt=Math.min(current.still>=12?5:.35,(now-lastMotion)/1000);lastMotion=now;motionBusy=true;
     // Over a live ground the clock already runs, and letters which did not
     // change for two seconds are asked for less often.
     const e=current,g=epoch,live=liveMotion(),s=live?{...e.state}:{...e.state,time:e.state.time+dt};
     requestRender(s,0,false,g,live).then(bitmap=>{
      if(settings.motion&&g===epoch&&current===e&&!exporting){
-      if(live&&bitmap.letters){const mark=hashBitmap(bitmap.letters,160);e.still=mark===e.mark?(e.still||0)+1:0;e.mark=mark;e.bitmap.close();e.bitmap=bitmap}
+      const layered=live&&bitmap.letters,mark=layered?hashBitmap(bitmap.letters,160):hashBitmap(bitmap,800);e.still=mark===e.mark?(e.still||0)+1:0;e.mark=mark;
+      if(layered){e.bitmap.close();e.bitmap=bitmap}
       else{e.bitmap.close();e.bitmap=bitmap;e.state=s;if(e.rawState)e.rawState={...e.rawState,time:s.time};paint(performance.now())}
       syncState();
      }else bitmap.close();
@@ -236,7 +259,7 @@ function frame(now){
    }
   }
  }
- requestAnimationFrame(frame);
+ const pause=idleFor(now);if(pause>20&&!frameJob)frameTimer=setTimeout(wake,pause);else wake();
 }
 function init(){if(current)return;base.tech=clamp(base.tech,1,registry.effects.length);const snapshot=base.artDirection&&(artMode==='random'||base.artDirection===artMode),initialState=artMode!=='free'&&!snapshot?directionGenerate(base,ArtDirection.allAxes,false):{...base};requestRender(initialState).then(bitmap=>{const e={state:initialState,rawState:{...initialState},bitmap};anchor={...initialState};history=[e];cursor=0;display(e,false);ShareCode.broken?notify('リンクが途中で切れているため、作品を復元できませんでした',6000):notify('Space 作品送りの開始・停止 · ← → 手動送り',2200);reveal()}).catch(()=>notify('初期描画に失敗しました',5000))}
 const modesUi=[
@@ -289,7 +312,7 @@ $('share').onclick=async()=>{if(!current)return;const url=ShareCode.shorten(thea
 function download(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
 function imageCanvas(bitmap,w=bitmap.width,h=bitmap.height){const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(bitmap,0,0,w,h);return c}
 $('png').onclick=async()=>{if(!current||exporting)return;const state={...current.state};setPlaying(false);exporting=true;try{const bitmap=await requestRender({...state,bgTime:current.flow},1800,true);const c=imageCanvas(bitmap);bitmap.close();c.toBlob(b=>b&&download(b,'Theater-'+state.tech+'-'+state.format+'.png'),'image/png');notify('PNGを保存しました')}catch{notify('PNGの生成に失敗しました')}finally{exporting=false;prefetch()}};
-function hashBitmap(bitmap,side=24){const c=imageCanvas(bitmap,side,side),d=c.getContext('2d').getImageData(0,0,side,side).data;let h=0;for(const v of d)h=Math.imul(h^v,16777619);return h}
+function hashBitmap(bitmap,side=24){const c=imageCanvas(bitmap,side,side),d=new Uint32Array(c.getContext('2d').getImageData(0,0,side,side).data.buffer);let h=0;for(const v of d)h=Math.imul(h^v,16777619);return h}
 $('gif').onclick=async()=>{if(!current||exporting)return;const state={...current.state,bgTime:current.flow};setPlaying(false);exporting=true;discardPrefetch();$('gif').disabled=true;try{
  const probe=albumMovingIds.has(state.background)?{...state,bgMotion:0}:state,first=await requestRender(probe,480,true),later=await requestRender({...probe,time:state.time+.65},480,true),dynamic=hashBitmap(first)!==hashBitmap(later);later.close();const scale=Math.min(1,480/Math.max(first.width,first.height)),w=Math.max(1,Math.round(first.width*scale)),h=Math.max(1,Math.round(first.height*scale)),gif=new LoopGif(w,h,8),frames=24;first.close();
  for(let i=0;i<frames;i++){const q=i/frames,phase=(1-Math.cos(q*Math.PI*2))*.5,frameState={...state,time:state.time+phase*1.2,bgTime:state.bgTime===undefined?undefined:state.bgTime+phase*1.2};if(!dynamic){frameState.a=clamp(state.a+(state.a>65?-1:1)*35*phase,0,100);frameState.b=clamp(state.b+(state.b>65?-1:1)*28*phase,0,100)}const bitmap=await requestRender(frameState,480,true),c=imageCanvas(bitmap,w,h);bitmap.close();gif.frame(c.getContext('2d').getImageData(0,0,w,h).data);notify('GIF生成 '+Math.round((i+1)/frames*100)+'%',2500)}
@@ -313,4 +336,4 @@ async function applyArtDirection(value){
  finally{artDirectionUpdating=false;artControl?.sync(artMode,current?.state.artDirection);refreshUI();syncTheaterUrl();prefetch()}
 }
 artControl=ArtDirection.mount($('theaterArtDirection'),artMode,applyArtDirection,applyArtDirection);
-window.addEventListener('hashchange',()=>location.reload());refreshUI();$('notice').classList.add('visible');setTimeout(()=>{if(!ready)notify('描画エンジンを準備できませんでした。ページを再読み込みしてください。',10000)},15000);renderer.src='./lab.html?thumbnail=1&theater=1&v=lead1';requestAnimationFrame(frame);
+window.addEventListener('hashchange',()=>location.reload());refreshUI();$('notice').classList.add('visible');setTimeout(()=>{if(!ready)notify('描画エンジンを準備できませんでした。ページを再読み込みしてください。',10000)},15000);renderer.src='./lab.html?thumbnail=1&theater=1&v=lead1';wake();
