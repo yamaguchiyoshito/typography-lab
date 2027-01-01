@@ -160,9 +160,10 @@ function beginJacketPage(state){
  if(!chosen||!albumBackgroundIds.has(currentBackground.id))return null;
  const pw=canvas.width,ph=canvas.height,page=jacketPageSheet,caption=subtitleText(),family=$('font').value,accent=(validArtSpots(state.spots)||ink()).split(',');
  const image=jacketImages.get(state.jacketBack)||(albumToneDecode(state.bgTone)?jacketToneField(state,chosen.ratio):null);if(!image)return null;
- const key=JSON.stringify([state.jacketLayout,state.jacketBack,state.bgTone,caption,family,document.fonts.check('500 20px '+family,caption||' '),pw,ph,ink(),bg(),accent]);
+ const found=jacketOrnamentOf(state),about=found&&!jacketOrnaments[found.kind].letters?found:null;
+ const key=JSON.stringify([state.jacketLayout,state.jacketBack,state.bgTone,caption,family,document.fonts.check('500 20px '+family,caption||' '),pw,ph,ink(),bg(),accent,...about?['tech','text','weight','size','typography','layout','a','b','seed'].map(k=>state[k]):[]]);
  // While a work moves, only its type is drawn anew.
- if(key!==jacketPageKey){jacketPagePlan=paintJacketPage(page,jacketPlan(chosen.id,chosen.seed,pw,ph,chosen.side,chosen.ratio),image,caption,family,accent,pw,ph,chosen,state.bgTone);jacketPageKey=key}
+ if(key!==jacketPageKey){jacketPagePlan=paintJacketPage(page,jacketPlan(chosen.id,chosen.seed,pw,ph,chosen.side,chosen.ratio),image,caption,family,accent,pw,ph,chosen,state.bgTone);jacketPageKey=key;jacketOrnament=null;if(about&&!jacketPagePlan.slip)beginJacketOrnament(about,jacketPagePlan,pw,ph)}
  const plan=jacketPagePlan;
  const area=Object.fromEntries(Object.entries(plan.type).map(([k,v])=>[k,Math.round(v)]));
  const prior={W,H,fullH,DPR,caption:$('subtitle').value,background:currentBackground};
@@ -171,14 +172,14 @@ function beginJacketPage(state){
  W=area.w/unit;H=fullH=area.h/unit;DPR=unit;$('subtitle').value='';
  canvas.width=area.w;canvas.height=area.h;ctx.setTransform(DPR,0,0,DPR,0,0);dirty=true;
  // Type on patterned paper lets it through, as type on a picture does.
- const over=!!plan.over||!!chosen.paper&&!plan.slip;
+ const over=!!plan.over||(!!chosen.paper||!!about)&&!plan.slip;
  wholeWords=true;jacketMaterial=jacketImages.has(state.jacket)?null:image;
- if(over)jacketBack={area,printed:jacketImages.has(state.jacket),key:key+state.jacket,paper:!plan.over};
+ if(over)jacketBack={area,printed:jacketImages.has(state.jacket),key:key+state.jacket,paper:!plan.over,accent:accent[0]};
  else currentBackground={...currentBackground,id:'plain'};
  return {
   // How well the type holds its area; Theater passes over what fails.
   finish(){
-   const quality=jacketQuality(plan,area);
+   const quality=jacketQuality(plan,area);if(frameLetters)quality.plain=true;
    jacketTypeSheet.canvas.width=area.w;jacketTypeSheet.canvas.height=area.h;jacketTypeSheet.drawImage(canvas,0,0);
    this.restore();
    ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
@@ -215,7 +216,8 @@ function jacketQuality(plan,area){
 // Type over a picture. Away from the letters it is untouched; around them only
 // its lightness gives way, as far as reading needs.
 function paintJacketBack(target,w,h,shape){
- const [raw,quiet,tone,veil]=jacketBackSheets,{area,key,printed,paper}=jacketBack;
+ const [raw,quiet,tone,veil]=jacketBackSheets,{area,key,printed,paper,accent}=jacketBack;
+ if(jacketOrnament)layJacketOrnament(jacketPageSheet,area,shape.canvas,accent);
  if(paper){target.globalCompositeOperation='source-over';target.globalAlpha=1;target.drawImage(jacketPageSheet.canvas,-area.x,-area.y);return}
  const ground=jacketLight(bg()),type=jacketLight(ink()),light=type>ground;
  if(key!==jacketBackKey){
