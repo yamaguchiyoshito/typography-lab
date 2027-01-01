@@ -430,7 +430,7 @@
          ? _albumBg
          : ids[(Number(s.seed) || 0) % ids.length];
     if (place) {
-     const [head, paper] = _albumBg.split('~');
+     const [head, ...papers] = _albumBg.split('~');
      result.jacketBack = jacketId;
      result.jacketLayout =
       head +
@@ -440,7 +440,7 @@
        : jacketRatio > 1
          ? jacketSide + 'x' + Math.round(jacketSide / jacketRatio)
          : Math.round(jacketSide * jacketRatio) + 'x' + jacketSide) +
-      (paper ? '~' + paper : '');
+      papers.map(v => '~' + v).join('');
      if (jacketFine.has(s.tech)) result.fine = 1;
     }
     result.bgTone = palette.tone || profile.albumTone;
@@ -724,11 +724,11 @@
    // The first sheet with a new placement is chosen with the same care.
    if (state.jacketLayout && state.jacketLayout !== current.state.jacketLayout)
     for (let i = 0; i < 12 && !stale(); i++) {
-     const suits = jacketSuits(jacketLayoutParse(state.jacketLayout)?.id, state.tech);
+     const suits = jacketStands(state);
      if (suits && jacketPageHolds(bitmap.quality)) break;
      const nextRaw = musicArtworkPrepare({...generateRaw(rawState), text: title, subtitle: artist}, true),
       next = musicTransform(nextRaw);
-     if (!jacketSuits(jacketLayoutParse(next.jacketLayout)?.id, next.tech)) continue;
+     if (!jacketStands(next)) continue;
      const drawn = await requestRender(next, 0, true);
      bitmap.close();
      bitmap = drawn;

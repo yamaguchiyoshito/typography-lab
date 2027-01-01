@@ -162,6 +162,33 @@ const jacketGroundsOf=id=>{
 };
 const jacketGroundIds=new Set(jacketGroundRows.map(r=>'ground-'+r[0]));
 const jacketSuits=(id,tech)=>!id||!jacketLeftOut.has(tech)&&(!jacketOverLayouts.has(id)||jacketOverTechs.has(tech))&&!(id==='veil'&&jacketVeilFades.has(tech))&&!(jacketStrips.has(id)&&(tech===1083||tech===1453||jacketOpens.has(tech)));
+// Ornaments: the title once more, see jacket-ornaments.js. aim: how far one stands out from
+// the ground, as a contrast; the title itself has five and more. For the letters a technique
+// has the ranges its two settings are drawn from, for the page the settings themselves.
+const jacketOrnaments={
+ wrap:{name:'まとう',letters:true,aim:1.7,techs:{1081:[[36,48],[50,60]],1022:[[40,60],[45,60]],374:[[60,80],[50,70]],146:[[50,70],[60,80]],77:[[35,55],[40,60]]}},
+ mirror:{name:'映り込み',letters:true,aim:2.1,techs:{1057:[[40,60],[22,36]],651:[[40,60],[40,60]],276:[[6,13],[20,40]]}},
+ turn:{name:'ほどける',letters:true,aim:3,techs:{1022:[[45,60],[45,60]],77:[[45,60],[40,60]],115:[[45,60],[40,60]]}},
+ field:{name:'巨大',aim:1.32,techs:{79:[50,50],1057:[50,50],1062:[50,50]}},
+ orbit:{name:'囲む',aim:1.75,techs:{777:[50,50],661:[50,50]}},
+ crest:{name:'紋',aim:2.4,techs:{738:[50,50],391:[50,50],778:[50,50]}}
+};
+// An ornament for the page goes with a quiet line of type, clear letters without a trail or a
+// halo of their own, not with a figure or a composition, and not with a setting which says the title over and over by itself. It needs a place free of planes.
+const jacketLines=new Set([13,14,39,82,90,98,147,192,232,282,286,298,438,504,1064,1065,1126,1133,1136,1137,1138,1154,1180,1206,1208,1235]);
+const jacketOrnamentPlans={field:['plate','center','stamp','sleeve','column','stair','corners','rules','veil'],orbit:['center'],crest:['plate','center','stamp','sleeve','half','mat','stair','veil']};
+const jacketOrnamentSettings=new Set(['editorial-echo','editorial-overlay']);
+// A title which comes apart halfway has to be short enough to be guessed.
+const jacketTurns=text=>Array.from(text||'').length>=3&&Array.from(text).length<=(jacketJapanese(text)?9:18);
+// Whether a whole state may stand beside its jacket.
+function jacketStands(state){
+ const place=jacketLayoutParse(state.jacketLayout);if(!place)return true;
+ return jacketOrnaments[jacketOrnamentOf(state)?.kind]?.letters?place.id!=='cross':jacketSuits(place.id,state.tech);
+}
+function jacketOrnamentOf(state){
+ const o=jacketLayoutParse(state?.jacketLayout)?.ornament;if(!o)return null;
+ return (jacketOrnaments[o.kind].letters?o.tech===state.tech&&state.layout==='original'&&state.typography==='original':jacketLines.has(state.tech))?o:null;
+}
 // Jackets are often small files. These plans live from a large picture and come
 // up by themselves only when the file, in pixels along its longer side, has it.
 const jacketNeeds={half:850,cross:560,slip:400,plate:240,center:240,sleeve:240,steps:240,split:400,mat:240,chips:400,stair:240,rules:400};
@@ -175,10 +202,11 @@ const jacketRatioOf=(w,h)=>w/h>=1.25&&w/h<=2.6||w/h>=.5&&w/h<=.84?w/h:1;
 // 'plate.137.600': the plan, the number from which its variation is drawn, and
 // the pixels of the file, 'plate.137.1280x720', width first, when it is not a
 // square. With them a link repeats the page without the picture. A pattern of the
-// paper may follow: 'plate.137.600~rings'.
+// paper may follow: 'plate.137.600~rings', and last an ornament and its technique:
+// 'plate.137.600~ground-grain~field.1057'.
 function jacketLayoutParse(token){
- const [,id,n,side,high,paper]=/^([a-z]+)\.(\d{1,3})(?:\.(\d{1,4})(?:x(\d{1,4}))?)?(?:~([a-z-]{1,24}))?$/.exec(token||'')||[];
- return jacketLayoutIds.includes(id)?{id,seed:+n,side:Math.max(+side||0,+high||0),ratio:+high?jacketRatioOf(+side,+high):1,paper:paper||''}:null;
+ const [,id,n,side,high,paper,kind,tech]=/^([a-z]+)\.(\d{1,3})(?:\.(\d{1,4})(?:x(\d{1,4}))?)?(?:~([a-z-]{1,24}))?(?:~([a-z]{1,12})\.(\d{1,4}))?$/.exec(token||'')||[];
+ return jacketLayoutIds.includes(id)?{id,seed:+n,side:Math.max(+side||0,+high||0),ratio:+high?jacketRatioOf(+side,+high):1,paper:paper||'',ornament:jacketOrnaments[kind]?.techs[tech]?{kind,tech:+tech}:null}:null;
 }
 // Coordinates are in pixels of a page w × h; pictures have the given ratio of
 // width to height, 1 or that of a still or a poster. over: type
@@ -392,7 +420,8 @@ function jacketPlan(id,seed,w,h,pixels=0,ratio=1){
 // Measured by the renderer in the type's own area: share of ink, and how far it
 // reaches. Too faint, too small or a closed mass is passed over in Theater.
 function jacketPageHolds(q){
- return !q||q.mass>=.045&&q.mass<=.6&&q.width*q.height>=.12&&(q.width>=.42&&q.height>=.16||q.width>=.18&&q.height>=.6);
+ // A plain title is smaller than most techniques, and what is about it counts as well.
+ return !q||q.mass>=(q.plain?.03:.045)&&q.mass<=(q.plain?.7:.6)&&q.width*q.height>=.12&&(q.width>=.42&&q.height>=.16||q.width>=.18&&q.height>=.6);
 }
 // How much goes on in a part of the page: contrast between neighbours, on a
 // small grid. All measures are shares of the page.
