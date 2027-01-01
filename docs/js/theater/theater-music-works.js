@@ -12,7 +12,7 @@ function theaterMusicWorks(now) {
  const often = {
   colours: 0.06, // its colours alone
   alone: 0.26, // of the others, type alone on the background, the jacket small or not at all
-  drop: 0.5, // of those with a jacket, a background made of it
+  drop: 0.6, // of those with a jacket, a background made of it
   ground: 0.9, // of the sheets with a jacket, those which are not plain
   over: 0.35, // with an Art Direction whose type can lie on the picture, that it does
   glitch: 0.08, // a work of Glitch; no other draw brings one
@@ -224,11 +224,11 @@ function theaterMusicWorks(now) {
    free = settings.axes.has('background');
   const paper =
    id === 'veil' || (free && drops.length && Math.random() < often.drop)
-    ? '~' + fresh('drop', drops, 2)
+    ? '~' + fresh('drop', drops, 4)
     : free && Math.random() < often.ground
       ? '~' + fresh('paper', jacketGroundsOf(id), 3)
       : '';
-  const lies = about && (worn || (jacketLines.has(s.tech) && plans.includes(id) && !/full|fade/.test(paper)));
+  const lies = about && (worn || (jacketLines.has(s.tech) && plans.includes(id) && !/full|fade|double/.test(paper)));
   if (renew) seen.ornament = lies ? about.kind : '';
   return {...unmatted(s), _albumBg: id + '.' + Math.floor(Math.random() * 1000) + paper + (lies ? '~' + about.kind + '.' + about.tech : '')};
  };

@@ -12,7 +12,7 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),ass
  const drawn=await p.evaluate(()=>{const bad=[],kinds={};let n=0,found=0;
   for(const text of ['月の裏の鏡','Space Exploration Disaster']){let s={...current.rawState,text},last='';
    for(let i=0;i<700;i++){s=musicArtworkPrepare({...generateRaw(s),text},true);n++;const place=jacketLayoutParse(s._albumBg),o=place?.ornament,z=musicTransform(s),wrong=m=>bad.push([m,s._albumBg,s.tech,s.layout].join(' '));
-    if(o){found++;kinds[o.kind]=(kinds[o.kind]||0)+1;if(o.kind===last)wrong('twice');if(!jacketOrnamentOf(z))wrong('lost');if(!jacketStands(z))wrong('stands');if(place.id==='cross'||/full|fade/.test(place.paper))wrong('place');
+    if(o){found++;kinds[o.kind]=(kinds[o.kind]||0)+1;if(o.kind===last)wrong('twice');if(!jacketOrnamentOf(z))wrong('lost');if(!jacketStands(z))wrong('stands');if(place.id==='cross'||/full|fade|double/.test(place.paper))wrong('place');
      const plans=jacketOrnamentPlans[o.kind];if(plans&&!plans.includes(place.id))wrong('plan');if(o.kind==='turn'&&!jacketTurns(text))wrong('long');if(jacketOrnamentSettings.has(s.layout))wrong('setting')}
     last=o?.kind}}
   const none=change=>{const undo=change();let s={...current.rawState},count=0;for(let i=0;i<150;i++){s=musicArtworkPrepare(generateRaw(s),true);if(jacketLayoutParse(s._albumBg)?.ornament)count++}undo();return count};
