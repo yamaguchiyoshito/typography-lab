@@ -39,7 +39,7 @@ final class Check {
                         try await Task.sleep(nanoseconds: 1_500_000_000)
                     }
                     try await script(wall, "window.before=current")
-                    wall.next()
+                    wall.showNext()
                     try await wait("no next work") { try await self.script(wall, "return current!==before") as? Bool == true }
                     try await picture(wall, "work-\(n)")
                 }

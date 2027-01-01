@@ -39,9 +39,9 @@ final class Wall: UIViewController {
         touch.accessibilityTraits = [.image, .button]
         touch.accessibilityHint = Words.say("タップで次の一枚、長押しで保存・共有")
         view.addSubview(touch)
-        touch.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(next)))
+        touch.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(showNext)))
         for direction in [UISwipeGestureRecognizer.Direction.left, .right] {
-            let swipe = UISwipeGestureRecognizer(target: self, action: direction == .left ? #selector(next) : #selector(previous))
+            let swipe = UISwipeGestureRecognizer(target: self, action: direction == .left ? #selector(showNext) : #selector(showPrevious))
             swipe.direction = direction
             touch.addGestureRecognizer(swipe)
         }
@@ -111,8 +111,8 @@ final class Wall: UIViewController {
         }
     }
 
-    @objc func next() { press("next") }
-    @objc private func previous() { press("prev") }
+    @objc func showNext() { press("next") }
+    @objc private func showPrevious() { press("prev") }
     private func press(_ button: String) {
         UIView.animate(withDuration: 0.3) { self.hint.alpha = 0 }
         web.evaluateJavaScript("document.getElementById('\(button)').click()")
