@@ -71,16 +71,16 @@ function paintMusicBackground(id,o,token){
 // Compact, quantized statistics only: no source pixels or image URL.
 const albumBackgroundRows=[
  ['album-field','色調フィールド','色の面積比と重心を保つ、連続的な色面。'],
- ['album-pigment','色彩の堆積','色ごとの広がりと細部の密度を顔料の粒子に変換。'],
+ ['album-pigment','色彩の堆積','色ごとの広がりに顔料の粒を撒く。境目では粒が混ざり合う。'],
  ['album-atmosphere','色彩大気','明暗の分布を柔らかい光と霧の奥行きに変換。'],
  ['album-planes','色面構成','色の面積比を非対称なハードエッジ色面として再構成。'],
- ['album-strata','色彩地層','色の重心と明暗を有機的な層の厚みと曲率に変換。'],
+ ['album-strata','色彩地層','色の面積比を層の厚みにし、細かな層理を一つのうねりで曲げる。'],
  ['album-veil','透過色面','色調を半透明の面として重ね、印刷物のような色面を形成。'],
- ['album-contours','色調の等高面','局所色の強さを段階化し、境界を持つ有機的な色面へ展開。'],
- ['album-current','色彩の流線','色の重量と重心を滑らかな斜めの流線へ変換。'],
+ ['album-contours','色調の等高面','色を明るさの順に高さへ置き換え、等高線で刻む。'],
+ ['album-current','色彩の流線','面積比に従う細い糸の束が、寄り、離れながら斜めに流れる。'],
  ['album-horizon','色の地平','明暗と上下の色分布を連続した地平のグラデーションに再構成。'],
  ['album-mosaic','色のモザイク','局所色の分布を細かな矩形セルで再構成。'],
- ['album-radial','色彩の焦点','色の重心を中心とし、面積比に従って色調を放射状に拡張。'],
+ ['album-radial','色彩の焦点','色の重心を中心に、面積比どおりの同心円を溝とともに刻む。'],
  ['album-spectrum','色のスペクトラム','色の面積比を正確な幅の縦帯に翻訳する。']
 ];
 const albumBackgroundIds=new Set(albumBackgroundRows.map(r=>r[0]));
@@ -139,19 +139,51 @@ function paintLegacyAlbumBackground(id,o,token){
 }
 
 
-// Version 2 background renderer. Cache an opaque field; strength is applied only
-// once at composition time. Seed changes vary the design without discarding its
-// source color distribution. Legacy a1 links retain their original renderer.
+// Version 2 background renderer. Everything is drawn in the pixels and the
+// proportions of the target: an edge is as sharp as the screen, a circle stays
+// a circle. Only colour which has no edge is computed small and enlarged, with
+// a grain below the steps of eight bits. Strength is applied once, at the end.
+// Seed changes vary the design without discarding its source colours.
 const albumFieldCache=new Map();
+const albumGrain=(()=>{let tile=null;return ()=>{
+ if(tile)return tile;tile=document.createElement('canvas');tile.width=tile.height=256;const g=tile.getContext('2d'),image=g.createImageData(256,256),d=image.data;let r=7;
+ for(let i=0;i<d.length;i+=4){r=(Math.imul(r,1664525)+1013904223)>>>0;d[i]=d[i+1]=d[i+2]=r>>>31?255:0;d[i+3]=(r>>>16&255)*.016}
+ g.putImageData(image,0,0);return tile;
+}})();
+// Closed outlines of the area where a grid of values lies above a level, with
+// the crossing point on each side of a cell interpolated.
+function albumOutlines(f,nx,ny,level){
+ const next=new Map(),loops=[];
+ for(let y=0;y<ny-1;y++)for(let x=0;x<nx-1;x++){
+  const i=y*nx+x,v=[f[i],f[i+1],f[i+nx+1],f[i+nx]],on=v.map(n=>n>=level),n=on[0]+on[1]+on[2]+on[3];if(!n||n===4)continue;
+  const edge=k=>{
+   const t=(level-v[k])/(v[(k+1)%4]-v[k]);
+   return k===0?[i*2,x+t,y]:k===1?[(i+1)*2+1,x+1,y+t]:k===2?[(i+nx)*2,x+1-t,y+1]:[i*2+1,x,y+1-t];
+  };
+  const turn=(v[0]+v[1]+v[2]+v[3])/4>=level?1:3;
+  for(let k=0;k<4;k++)if(on[k]&&!on[(k+1)%4]){
+   let m=k;do m=(m+turn)%4;while(on[m]||!on[(m+1)%4]);
+   const a=edge(k);next.set(a[0],{at:a,to:edge(m)[0]});
+  }
+ }
+ while(next.size){
+  const loop=[];let key=next.keys().next().value;
+  while(next.has(key)){const e=next.get(key);next.delete(key);loop.push([e.at[1],e.at[2]]);key=e.to}
+  if(loop.length>3)loops.push(loop);
+ }
+ return loops;
+}
 function paintAlbumBackground(id,o,token){
  const profile=albumToneDecode(token)||albumToneDecode(albumPreviewTone);
  if(profile.version===1&&['album-field','album-pigment','album-atmosphere'].includes(id))return paintLegacyAlbumBackground(id,o,token);
- const {c,W,H,a,s,seed,fg,bg}=o;
- const key=[id,token||albumPreviewTone,fg,bg,s,seed].join('|');
+ const {c,W,H,a,s,seed,fg,bg}=o,view=c.getTransform();
+ const w=Math.max(1,Math.min(4096,Math.round(W*Math.hypot(view.a,view.b)))),h=Math.max(1,Math.min(4096,Math.round(H*Math.hypot(view.c,view.d))));
+ const key=[id,token||albumPreviewTone,fg,bg,s,seed,w,h].join('|');
  let field=albumFieldCache.get(key);
  if(!field){
-   field=document.createElement('canvas');const vector=['album-planes','album-strata','album-veil','album-current','album-horizon','album-mosaic','album-radial','album-spectrum'].includes(id);field.width=vector?960:id==='album-pigment'?360:240;field.height=vector?600:id==='album-pigment'?225:150;
-   const g=field.getContext('2d'),w=field.width,h=field.height;
+   field=document.createElement('canvas');field.width=w;field.height=h;
+   // unit: about one point of a full-screen page, the finest line worth drawing.
+   const g=field.getContext('2d'),size=Math.sqrt(w*h),unit=size/1180,TAU=Math.PI*2;
    const rgb=v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)),paper=rgb(bg),ink=rgb(fg);
    const mix=(u,v,t)=>u.map((n,i)=>n+(v[i]-n)*t);
    const lum=v=>v.map(n=>{n/=255;return n<=.04045?n/12.92:((n+.055)/1.055)**2.4}).reduce((n,x,i)=>n+x*[.2126,.7152,.0722][i],0);
@@ -161,70 +193,136 @@ function paintAlbumBackground(id,o,token){
    // conflict with the foreground. Use a minimum large-text contrast of 3:1.
    const safe=v=>{let out=v.slice();for(let n=0;n<30&&contrast(out,ink)<3;n++)out=mix(out,extreme,.09);return out.map(Math.round)};
    let rs=(seed>>>0)^0x968ba31;const rand=()=>{rs=(Math.imul(rs,1664525)+1013904223)>>>0;return rs/4294967296};
-   const anchors=profile.entries.map(e=>({...e,color:safe(e.color),x:Math.max(.025,Math.min(.975,(e.x??rand())+(rand()-.5)*.10)),y:Math.max(.025,Math.min(.975,(e.y??rand())+(rand()-.5)*.10)),spread:e.spread??.3,phase:rand()*Math.PI*2}));
+   const anchors=profile.entries.map(e=>({...e,color:safe(e.color),x:Math.max(.025,Math.min(.975,(e.x??rand())+(rand()-.5)*.10)),y:Math.max(.025,Math.min(.975,(e.y??rand())+(rand()-.5)*.10)),spread:e.spread??.3,phase:rand()*TAU}));
    const css=(v,alpha=1)=>'rgba('+v.map(Math.round).join(',')+','+alpha+')';
    const sorted=[...anchors].sort((a,b)=>a.y-b.y||a.x-b.x);
    const safePaper=safe(paper);g.fillStyle=css(safePaper);g.fillRect(0,0,w,h);
-   if(id==='album-planes'){
+   // Edges of rectangles fall between pixels, never inside one.
+   const block=(x,y,ww,hh,fill)=>{const X=Math.round(x),Y=Math.round(y);g.fillStyle=fill;g.fillRect(X,Y,Math.round(x+ww)-X,Math.round(y+hh)-Y)};
+   const grain=()=>{g.fillStyle=g.createPattern(albumGrain(),'repeat');g.fillRect(0,0,w,h)};
+   // Colours over 0…1, each as wide as its weight; near a border they may blend.
+   const scale=(list,soft=0)=>{
+     let at=0;const stops=list.map(e=>{const from=at;at+=e.weight;return {from,to:at,color:e.color}});
+     return q=>{
+       const i=Math.max(0,stops.findIndex(e=>q<e.to)),e=stops[q>=1?stops.length-1:i],half=(e.to-e.from)/2,mid=e.from+half,n=stops[stops.indexOf(e)+(q<mid?-1:1)];
+       const t=half&&n?Math.max(0,(Math.abs(q-mid)/half-1+soft)/(soft||1)):0;return soft&&n?mix(e.color,n.color,t*t*(3-2*t)*.5):e.color;
+     };
+   };
+   // The weights which the sources of colour have at a place of the page.
+   const spread=(wide,warp)=>{
+     const sources=anchors.map(e=>({...e,reach:((.10+e.spread*.38+Math.sqrt(e.weight)*.35+(1-profile.contrast)*.04)*s*wide)**2||.01,mass:Math.pow(e.weight,.65)}));
+     return (u,v,power,take)=>{for(const e of sources){const dx=u-e.x+Math.sin(v*9+e.phase)*warp,dy=v-e.y+Math.cos(u*8+e.phase)*warp;take(e.mass/(1+(dx*dx+dy*dy)/e.reach)**power,e)}};
+   };
+   const clouds=(wide,warp,power,veil)=>{
+     const small=document.createElement('canvas'),sw=Math.max(8,Math.round(w/size*200)),sh=Math.max(8,Math.round(h/size*200));small.width=sw;small.height=sh;
+     const sg=small.getContext('2d'),image=sg.createImageData(sw,sh),d=image.data,at=spread(wide,warp);
+     for(let y=0,j=0;y<sh;y++)for(let x=0;x<sw;x++,j+=4){
+       const u=x/(sw-1),v=y/(sh-1);let sum=0,out=[0,0,0];at(u,v,power,(k,e)=>{sum+=k;for(let n=0;n<3;n++)out[n]+=k*e.color[n]});out=out.map(n=>n/sum);
+       if(veil)out=mix(out,safePaper,Math.max(0,.08+(.5-Math.hypot(u-.5,v-.5))*.12));
+       d[j]=out[0];d[j+1]=out[1];d[j+2]=out[2];d[j+3]=255;
+     }
+     sg.putImageData(image,0,0);g.imageSmoothingQuality='high';
+     // Half a small pixel lies outside on each side.
+     g.drawImage(small,.5,.5,sw-1,sh-1,0,0,w,h);
+   };
+   if(id==='album-field'){clouds(1,.025,3.5);grain()}
+   else if(id==='album-atmosphere'){clouds(1.65,.012,2,true);grain()}
+   else if(id==='album-pigment'){
+     // Settled pigment: soft grounds, and grains which belong to the nearest
+     // colours. Where two meet, their grains mingle.
+     clouds(1,.045+profile.detail*.05,5);const at=spread(1,.045+profile.detail*.05),n=Math.round(w*h/unit/unit/(46-profile.detail*22));
+     for(let i=0;i<n;i++){
+       const u=rand(),v=rand(),list=[];let sum=0;at(u,v,3.2,(k,e)=>{sum+=k;list.push([k,e])});
+       let q=rand()*sum,pick=list[0][1];for(const [k,e] of list){if((q-=k)<=0){pick=e;break}}
+       const r=unit*(.55+rand()**3*1.5);g.fillStyle=css(rand()<.22?mix(pick.color,extreme,.3):pick.color,.55+rand()*.45);g.beginPath();g.arc(u*w,v*h,r,0,TAU);g.fill();
+     }
+   }else if(id==='album-planes'){
      // Weighted binary space partition; exact relative areas before clipping.
      function partition(items,x,y,ww,hh){
-       if(items.length===1){g.fillStyle=css(items[0].color);g.fillRect(x,y,ww+.5,hh+.5);return}
+       if(items.length===1){block(x,y,ww,hh,css(items[0].color));return}
        const horizontal=ww/hh>1.08*s;const ordered=[...items].sort((a,b)=>horizontal?a.x-b.x:a.y-b.y);
        const total=ordered.reduce((n,e)=>n+e.weight,0);let i=1,m=ordered[0].weight;
        while(i<ordered.length-1&&m+ordered[i].weight/2<total/2)m+=ordered[i++].weight;
        const t=m/total;if(horizontal){partition(ordered.slice(0,i),x,y,ww*t,hh);partition(ordered.slice(i),x+ww*t,y,ww*(1-t),hh)}else{partition(ordered.slice(0,i),x,y,ww,hh*t);partition(ordered.slice(i),x,y+hh*t,ww,hh*(1-t))}
      }
      partition(anchors,0,0,w,h);
-   }else if(id==='album-strata'){
-     let y=0;
-     for(let i=0;i<sorted.length;i++){const e=sorted[i];g.fillStyle=css(e.color);g.beginPath();g.moveTo(0,y);for(let x=0;x<=w+4;x+=4)g.lineTo(x,y+Math.sin(x/w*5*s+e.phase)*h*(.025+e.spread*.07));g.lineTo(w,h);g.lineTo(0,h);g.closePath();g.fill();y+=e.weight*h}
+   }else if(id==='album-strata'||id==='album-current'){
+     // One deformation moves every line, so that lines draw together and part
+     // but never cross, and each colour keeps its share of the page.
+     const flow=id==='album-current',list=flow?[...anchors].sort((a,b)=>a.y-a.x-(b.y-b.x)):sorted,colour=scale(list,flow?.9:0);
+     const angle=flow?-.35+(.18-profile.contrast)*.35:0,long=Math.abs(w*Math.cos(angle))+Math.abs(h*Math.sin(angle)),deep=Math.abs(w*Math.sin(angle))+Math.abs(h*Math.cos(angle));
+     const calm=Math.min(1,long/deep),[p1,p2,p3,p4]=[0,1,2,3].map(()=>rand()*TAU),wave=(q,u)=>flow
+       ?.10*Math.sin(u*4.6*s+p1)+.075*Math.sin(u*3.1*s+p2+q*3.4)*Math.sin(q*Math.PI)*2+.035*Math.sin(u*8.3*s+p3+q*7)
+       :calm*(.035*Math.sin(u*5*s+p1+q*1.6)+.03*Math.sin(u*9.7*s+p2+q*5.2)+.009*Math.sin(u*23*s+p3+q*9));
+     const reach=flow?.24:.08,steps=Math.ceil(long/unit/5),path=q=>{g.beginPath();for(let i=0;i<=steps;i++){const u=i/steps;g.lineTo((u-.5)*long,(q-.5+wave(q,u))*deep)}};
+     const area=q=>{path(q);g.lineTo(long/2,deep*2);g.lineTo(-long/2,deep*2);g.closePath();g.fill()};
+     g.save();g.translate(w/2,h/2);g.rotate(angle);g.fillStyle=css(list[0].color);g.fillRect(-long,-deep,long*2,deep*2);
+     if(flow){
+       // Silk: threads of slightly uneven tone, their colours passing over.
+       const n=Math.round(150/s);for(let i=Math.floor(-reach*n);i<n*(1+reach);i++){const q=i/n,tone=colour(Math.max(0,Math.min(1,q)));g.fillStyle=css(mix(tone,extreme,.04+.13*(.5+.5*Math.sin(i*.55+p4))*(.5+.5*Math.sin(i*.137+p3))+(i%2)*.035));area(q)}
+     }else{
+       let at=0;for(const [i,e] of list.entries()){
+         if(i){g.fillStyle=css(e.color);area(at)}
+         // Fine beds inside a layer, closer towards its foot.
+         const beds=Math.max(2,Math.round(e.weight*34));g.lineWidth=unit*.9;
+         for(let k=1;k<beds;k++){g.strokeStyle=css(mix(e.color,extreme,.16+.2*rand()),.85);path(at+e.weight*Math.sqrt(k/beds));g.stroke()}
+         at+=e.weight;
+       }
+     }
+     g.restore();
    }else if(id==='album-veil'){
      g.fillStyle=css(anchors[0].color);g.fillRect(0,0,w,h);
-     for(const e of [...anchors].sort((a,b)=>b.weight-a.weight)){const ww=w*Math.min(1.5,(.16+Math.sqrt(e.weight)*1.55)*s),hh=h*Math.min(1.6,(.24+e.spread*1.8)*s);g.fillStyle=css(e.color,.78);g.fillRect(w*e.x-ww/2,h*e.y-hh/2,ww,hh)}
+     for(const e of [...anchors].sort((a,b)=>b.weight-a.weight)){const ww=w*Math.min(1.5,(.16+Math.sqrt(e.weight)*1.55)*s),hh=h*Math.min(1.6,(.24+e.spread*1.8)*s);block(w*e.x-ww/2,h*e.y-hh/2,ww,hh,css(e.color,.78))}
    }else if(id==='album-spectrum'){
      const ordered=[...anchors].sort((a,b)=>a.x-b.x||a.y-b.y);let x=0;
-     for(const e of ordered){const ww=e.weight*w;g.fillStyle=css(e.color);g.fillRect(x,0,ww+.5,h);x+=ww}
+     for(const e of ordered){block(x,0,e.weight*w,h,css(e.color));x+=e.weight*w}
    }else if(id==='album-horizon'){
      const grad=g.createLinearGradient(0,0,0,h);let y=0;
      for(const e of sorted){grad.addColorStop(Math.min(1,y+e.weight*.5),css(e.color));y+=e.weight}
-     g.fillStyle=grad;g.fillRect(0,0,w,h)
+     g.fillStyle=grad;g.fillRect(0,0,w,h);grain();
    }else if(id==='album-radial'){
+     // Rings of true circles, each with the area of its colour, turned like a
+     // record: fine grooves, and a tone which deepens towards the next ring.
      const cx=anchors.reduce((n,e)=>n+e.x*e.weight,0)*w,cy=anchors.reduce((n,e)=>n+e.y*e.weight,0)*h;
      const radius=Math.max(Math.hypot(cx,cy),Math.hypot(w-cx,cy),Math.hypot(cx,h-cy),Math.hypot(w-cx,h-cy));
-     const ordered=[...anchors].sort((a,b)=>Math.hypot(a.x-cx/w,a.y-cy/h)-Math.hypot(b.x-cx/w,b.y-cy/h));
-     const grad=g.createRadialGradient(cx,cy,0,cx,cy,radius);let q=0;
-     for(const e of ordered){const start=Math.sqrt(q),end=Math.sqrt(q+e.weight);grad.addColorStop(Math.min(1,start+(end-start)*.12),css(e.color));grad.addColorStop(Math.min(1,end-(end-start)*.12),css(e.color));q+=e.weight}
-     g.fillStyle=grad;g.fillRect(0,0,w,h)
-   }else if(id==='album-current'){
-     // A single diagonal direction; weighted ribbons fill the surface.
-     const ordered=[...anchors].sort((a,b)=>a.y-a.x-(b.y-b.x)),span=w+h,angle=-.35+(.18-profile.contrast)*.35;
-     const extent=Math.abs(w*Math.sin(angle))+Math.abs(h*Math.cos(angle));g.save();g.translate(w/2,h/2);g.rotate(angle);g.fillStyle=css(ordered[0].color);g.fillRect(-span/2,-span/2,span,span);let y=-extent/2;
-     for(const e of ordered){const size=extent*e.weight;g.fillStyle=css(e.color);g.beginPath();g.moveTo(-span/2,y);for(let x=-span/2;x<=span/2+6;x+=6)g.lineTo(x,y+Math.sin(x/span*6*s+e.phase)*h*.09*e.spread+Math.sin(x/span*3)*h*.13);g.lineTo(span/2,span);g.lineTo(-span/2,span);g.closePath();g.fill();y+=size}
-     g.restore()
-   }else if(id==='album-mosaic'){
-     const cols=Math.round(16/s),rows=Math.round(10/s),ww=w/cols,hh=h/rows;
-     for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
-       const x=(i+.5)/cols,y=(j+.5)/rows,weights=anchors.map(e=>e.weight/(.035+(x-e.x)**2+(y-e.y)**2+e.spread*.03)),total=weights.reduce((a,b)=>a+b,0);let q=rand()*total,k=0;while(k<weights.length-1&&(q-=weights[k])>0)k++;
-       g.fillStyle=css(anchors[k].color);g.fillRect(i*ww,j*hh,ww+.5,hh+.5)
+     const ordered=[...anchors].sort((a,b)=>Math.hypot(a.x*w-cx,a.y*h-cy)-Math.hypot(b.x*w-cx,b.y*h-cy)),rings=[];let q=0;
+     for(const e of ordered){const from=Math.sqrt(q)*radius;q+=e.weight;rings.push({color:e.color,from,to:Math.sqrt(q)*radius})}
+     for(const e of rings.reverse()){
+       const grad=g.createRadialGradient(cx,cy,e.from,cx,cy,e.to);grad.addColorStop(0,css(e.color));grad.addColorStop(1,css(mix(e.color,extreme,.2)));g.fillStyle=grad;g.beginPath();g.arc(cx,cy,e.to+unit,0,TAU);g.fill();
+       g.lineWidth=unit*.8;const gap=unit*(7+rand()*9)*s;
+       for(let r=e.to-gap;r>e.from+gap*.5;r-=gap){g.strokeStyle=css(mix(e.color,extreme,.34),.5);g.beginPath();g.arc(cx,cy,r,0,TAU);g.stroke()}
+     }
+     grain();
+   }else if(id==='album-contours'){
+     // A relief: every colour a height, every place a mean of those around it.
+     // Levels are set by rank, so each colour keeps its share of the page.
+     const light=[...anchors].sort((a,b)=>lum(a.color)-lum(b.color)),colour=scale(light,1);let sum=0;const height=new Map(light.map(e=>{sum+=e.weight;return [e.phase,sum-e.weight/2]}));
+     const cell=size/170,nx=Math.ceil(w/cell)+5,ny=Math.ceil(h/cell)+5,f=new Float64Array(nx*ny),at=spread(.8,.035),inner=[];
+     for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){
+       const u=(x-2)*cell/w,v=(y-2)*cell/h;let n=0,t=0;at(u,v,3,(k,e)=>{n+=k;t+=k*height.get(e.phase)});
+       const edge=!x||!y||x===nx-1||y===ny-1;f[y*nx+x]=edge?-1:t/n;if(u>=0&&u<=1&&v>=0&&v<=1)inner.push(t/n);
+     }
+     inner.sort((a,b)=>a-b);const n=Math.round(26/s);g.fillStyle=css(colour(.5/n));g.fillRect(0,0,w,h);
+     for(let i=1;i<n;i++){
+       g.beginPath();
+       for(const loop of albumOutlines(f,nx,ny,inner[Math.floor(i/n*inner.length)])){
+         const P=loop.map(([x,y])=>[(x-2)*cell,(y-2)*cell]),last=P.at(-1);g.moveTo((last[0]+P[0][0])/2,(last[1]+P[0][1])/2);
+         P.forEach((p,k)=>{const b=P[(k+1)%P.length];g.quadraticCurveTo(p[0],p[1],(p[0]+b[0])/2,(p[1]+b[1])/2)});g.closePath();
+       }
+       const tone=colour((i+.5)/n);g.fillStyle=css(tone);g.fill();g.strokeStyle=css(mix(tone,extreme,.3),.7);g.lineWidth=unit*.9;g.stroke();
      }
    }else{
-     const image=g.createImageData(w,h),d=image.data,atmosphere=id==='album-atmosphere',pigment=id==='album-pigment';
-     const prepared=anchors.map(e=>({...e,reach2:((.10+e.spread*.38+Math.sqrt(e.weight)*.35+(1-profile.contrast)*.04)*s*(atmosphere?1.65:1))**2,mass:Math.pow(e.weight,.65)}));
-     for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-       const u=x/w,v=y/h;let r=0,b=0,gr=0,sum=0,dominant=null,peak=0;
-       const warp=id==='album-contours'?.035:pigment?.045+profile.detail*.05:atmosphere?.012:.025;
-       for(const e of prepared){const dx=u-e.x+Math.sin(v*9+e.phase)*warp,dy=v-e.y+Math.cos(u*8+e.phase)*warp;const q=1+(dx*dx+dy*dy)/(e.reach2||.01);const k=e.mass/(atmosphere?q*q:pigment?q*q*q*q:q*q*q*Math.sqrt(q));sum+=k;r+=k*e.color[0];gr+=k*e.color[1];b+=k*e.color[2];if(k>peak){peak=k;dominant=e}}
-       let out=[r/sum,gr/sum,b/sum];
-       if(id==='album-contours'){
-         const q=peak/sum,band=Math.floor(q*5)/5;out=mix(out,dominant.color,.46+band*.46)
-       }
-       if(pigment){const grain=rand(),separation=.18+profile.detail*.35;out=mix(out,dominant.color,separation);if(grain<.28+profile.detail*.27){const e=prepared[Math.floor(rand()*prepared.length)];out=mix(out,e.color,.10+rand()*.20)}}
-       if(atmosphere){const veil=.08+(.5-Math.hypot(u-.5,v-.5))*.12;out=mix(out,safePaper,Math.max(0,veil))}
-       const j=(y*w+x)*4;d[j]=out[0];d[j+1]=out[1];d[j+2]=out[2];d[j+3]=255;
+     // Square cells, whatever the page.
+     const cell=Math.sqrt(w*h/160)*s,cols=Math.max(1,Math.round(w/cell)),rows=Math.max(1,Math.round(h/cell)),ww=w/cols,hh=h/rows;
+     for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+       const x=(i+.5)/cols,y=(j+.5)/rows,weights=anchors.map(e=>e.weight/(.035+(x-e.x)**2+(y-e.y)**2+e.spread*.03)),total=weights.reduce((a,b)=>a+b,0);let q=rand()*total,k=0;while(k<weights.length-1&&(q-=weights[k])>0)k++;
+       block(i*ww,j*hh,ww,hh,css(anchors[k].color));
      }
-     g.putImageData(image,0,0);
    }
-   albumFieldCache.set(key,field);if(albumFieldCache.size>18)albumFieldCache.delete(albumFieldCache.keys().next().value);
+   albumFieldCache.set(key,field);
+   // Small previews may all stay, full pages only the last few.
+   const big=[...albumFieldCache].filter(([,f])=>f.width*f.height>2e5),small=albumFieldCache.size-big.length;
+   if(big.length>3)albumFieldCache.delete(big[0][0]);if(small>24)albumFieldCache.delete([...albumFieldCache].find(([,f])=>f.width*f.height<=2e5)[0]);
  }
  c.save();c.globalAlpha=a;c.drawImage(field,0,0,W,H);c.restore();
 }
