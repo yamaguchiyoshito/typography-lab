@@ -28,7 +28,7 @@ export const pages={
    silhouette-assets silhouette-presets silhouette-composition silhouette-engine`),
   ...artDirection,...js('lab-art-direction lab-ui app')],
  'theater.html':[...js('share-code canvas-blur gif local-font-family music-backgrounds lyrics-core lyrics-find'),...artDirection,
-  ...js('jacket-layouts theater theater-fonts theater-music-visuals theater-youtube theater-shelf theater-music theater-audio-background theater-lyrics')],
+  ...js('jacket-layouts theater theater-fonts theater-music-visuals theater-youtube theater-shelf theater-music-works theater-music theater-audio-background theater-lyrics')],
  'catalog.html':[...base,...js('palettes'),...presets,...js('local-font-family'),...artDirection,...js('art-field-references art-references catalog')],
  'explore.html':[...base,...js('palettes'),...presets,...js('explore')],
  'composition.html':[...base,...js('palettes gif local-font-family'),...composition,...js('composition')],
