@@ -48,14 +48,14 @@ more.addEventListener('toggle',positionPanel);window.addEventListener('resize',p
 $('closeColors').onclick=closeColors;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&more.open){e.preventDefault();closeColors()}});
 document.addEventListener('pointerdown',e=>{if(more.open&&!more.contains(e.target))more.open=false});
-function resetOrder(shuffle=false){let c=$('category').value;order=c?all.filter(e=>e.category===c).map(e=>e.id):[...featured,...all.map(e=>e.id).filter(i=>!featured.includes(i))];if(shuffle)for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}shown=Math.min(batchSize,order.length);render()}
+function resetOrder(shuffle=false){let c=$('category').value;order=c?all.filter(e=>e.category===c).map(e=>e.id):[...featured,...all.map(e=>e.id).filter(i=>!featured.includes(i))];order=order.filter(i=>!retiredTechniques.has(i-1));if(shuffle)for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}shown=Math.min(batchSize,order.length);render()}
 $('category').onchange=()=>resetOrder();$('sample').onclick=()=>resetOrder(true);
 $('subtitleInput').oninput=()=>{syncGalleryUrl();clearTimeout(debounce);debounce=setTimeout(render,180)};
 $('textInput').oninput=()=>{syncPaletteText();syncGalleryUrl();clearTimeout(debounce);debounce=setTimeout(render,180)};
 for(let id of ['customInk','customBg'])$(id).oninput=()=>setPalette({name:'任意色',ink:$('customInk').value,bg:$('customBg').value});
 const cache=new Map(),queue=new Map();let frame=null,ready=false,busy=null,timer=null,requestId=0;
 const origin=location.protocol==='file:'?'*':location.origin;
-function createFrame(){if(frame)return;frame=document.createElement('iframe');frame.className='preview-frame';frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.title='組合せ描画';frame.src='./lab.html?thumbnail=1&v=ada03eec';document.body.append(frame)}
+function createFrame(){if(frame)return;frame=document.createElement('iframe');frame.className='preview-frame';frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.title='組合せ描画';frame.src='./lab.html?thumbnail=1&v=72bf54a8';document.body.append(frame)}
 function setImage(el,src){if(!el||!src)return;let node=el.querySelector('.preview');if(node?.tagName==='IMG')return;let im=document.createElement('img');im.className='preview';im.alt=el.getAttribute('aria-label')+'のプレビュー';im.src=src;node.replaceWith(im)}
 function pump(){if(!ready||busy)return;for(let [key,job] of queue){queue.delete(key);if(cache.has(key))continue;busy={key,id:++requestId};frame.contentWindow.postMessage({type:'typography-preview',id:job.id,text:job.text,subtitle:job.subtitle,ink:job.ink,bg:job.bg,previewWidth:640,typography:job.typography,layout:job.layout,background:job.background,format:job.format,silhouette:job.silhouette,requestId:busy.id},origin);timer=setTimeout(()=>{busy=null;pump()},10000);return}}
 const jobs=new Map();

@@ -57,7 +57,7 @@ const effectDescriptions={
 let pickerIntent='base',pickerTarget=0;
 function renderLibrary(){
  const isSource=tab==='source',cat=el('category').value,q=el('searchTech').value.trim().toLowerCase();
- let rows=isSource?modes.map((m,i)=>({id:i,name:m[0],category:m[1],text:[i+1,...m].join(' '),desc:m[2]})):compositionOperators.map(o=>({id:o[0],name:o[1],category:o[2],text:[...o,effectDescriptions[o[0]]].join(' '),desc:effectDescriptions[o[0]]}));
+ let rows=isSource?modes.map((m,i)=>({id:i,name:m[0],category:m[1],text:[i+1,...m].join(' '),desc:m[2]})).filter(x=>!retiredTechniques.has(x.id)):compositionOperators.map(o=>({id:o[0],name:o[1],category:o[2],text:[...o,effectDescriptions[o[0]]].join(' '),desc:effectDescriptions[o[0]]}));
  if(isSource&&!cat&&!q){const curated=new Set(compositionCuratedBases);rows=[...rows.filter(r=>curated.has(r.id)),...rows.filter(r=>!curated.has(r.id))]}
  const filtered=rows.filter(x=>(!cat||x.category===cat)&&x.text.toLowerCase().includes(q));el('resultCount').textContent=filtered.length.toLocaleString()+' 件'+(isSource&&!cat&&!q?' · おすすめ技法から表示':'');
  const frag=document.createDocumentFragment();for(const r of filtered){

@@ -4,7 +4,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
 try{
  const p=await browser.newPage({viewport:{width:1100,height:800},acceptDownloads:true}),errors=[];p.on('pageerror',e=>errors.push(e.message));
  const base='file://'+path.resolve(__dirname,'../../docs/lab.html');await p.goto(base+'?tech=1285#play=0');
- await p.waitForFunction(()=>document.querySelector('#count').textContent==='1285 / 1536');
+ await p.waitForFunction(()=>document.querySelector('#count').textContent==='1285 / 1537');
  assert.equal(await p.locator('#typographyPreset option[value=original]').textContent(),'標準');assert.equal(await p.locator('#layoutPreset option[value=original]').textContent(),'標準');
  const conditions=await p.evaluate(()=>({vertical:typographyApplicable('tate-chu-yoko','認識12','vertical'),horizontal:typographyApplicable('tate-chu-yoko','認識12','original'),noDigits:typographyApplicable('tate-chu-yoko','認識のかたち','vertical'),standard:typographyApplicable('original','形','original')}));assert.deepEqual(conditions,{vertical:true,horizontal:false,noDigits:false,standard:true});
  const result=await p.evaluate(()=>{const shot=()=>canvas.toDataURL(),unique=new Set(),failures=[];setArrangement('original','original');render();const orig=shot();for(const [axis,rows] of [['typography',typographyPresets.filter(r=>!isMetaPreset(r[0])&&!isEditorialTypography(r[0]))],['layout',layoutPresets.filter(r=>!isMetaPreset(r[0])&&!r[0].startsWith('editorial-format-')&&r[0]!=='format-auto')]])for(const [id] of rows.slice(1)){setArrangement(axis==='typography'?id:'original',axis==='layout'?id:'original');render();let a=shot();render();let b=shot();if(a===orig||a!==b)failures.push([axis,id,a===orig,a!==b]);unique.add(a)}return {unique:unique.size,failures}});

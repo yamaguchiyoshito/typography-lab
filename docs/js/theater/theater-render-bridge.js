@@ -4,7 +4,7 @@ function initializeTheaterBridge(origin){
  const validColor=(v,d)=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)?v:d;
  const n=(v,d,min,max)=>Number.isFinite(Number(v))?Math.min(max,Math.max(min,Number(v))):d;
  const fonts=[...$('font').options].filter(o=>!o.disabled&&o.id!=='customFontOption').map(o=>[o.value,o.textContent]);
- send({type:'theater-ready',registry:{effects:modes.map(m=>[m[0],m[1]]),fonts,typography:typographyPresets.map(r=>r.slice(0,3)),layouts:layoutPresets.map(r=>r.slice(0,3)),backgrounds:backgroundRows,formats:formatRows.map(r=>r.slice(0,5)),formatLayouts:[...formatLayoutSpecs].map(([id,s])=>[id,s.id]),palettes:paletteRows,silhouettePairs:silhouetteLayouts.map(([layout,,,,id])=>({silhouette:id,silLayout:layout})),silhouetteInteractions:silhouetteInteractionIds,defaults}});
+ send({type:'theater-ready',registry:{effects:modes.map(m=>[m[0],m[1]]),retired:[...retiredTechniques].map(i=>i+1),fonts,typography:typographyPresets.map(r=>r.slice(0,3)),layouts:layoutPresets.map(r=>r.slice(0,3)),backgrounds:backgroundRows,formats:formatRows.map(r=>r.slice(0,5)),formatLayouts:[...formatLayoutSpecs].map(([id,s])=>[id,s.id]),palettes:paletteRows,silhouettePairs:silhouetteLayouts.map(([layout,,,,id])=>({silhouette:id,silLayout:layout})),silhouetteInteractions:silhouetteInteractionIds,defaults}});
  window.addEventListener('message',async e=>{
   if(e.source!==parent||(location.protocol!=='file:'&&e.origin!==location.origin))return;
   if(e.data?.type==='theater-jacket'){storeJacket(e.data.id,e.data.bitmap);return}

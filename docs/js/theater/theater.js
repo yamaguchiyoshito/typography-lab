@@ -111,7 +111,7 @@ if (initial.has('axes')) {
 }
 const color = (k, f) => (/^#[0-9a-f]{6}$/i.test(initial.get(k) || '') ? initial.get(k) : f);
 const base = {
- tech: Math.round(num('tech', 1285, 1, 1536)),
+ tech: Math.round(num('tech', 1285, 1, 1537)),
  text: initial.get('text') ?? 'More For Me, More For You',
  subtitle: initial.get('subtitle') ?? '',
  target: initial.get('target') ?? '世界のかたち',
@@ -479,7 +479,7 @@ function colorMix(a, b, t) {
 function randomize(s, axis, soft = false, curated = false) {
  switch (axis) {
   case 'tech': {
-   let pool = registry.effects.map((_, i) => i + 1);
+   let pool = registry.effects.map((_, i) => i + 1).filter(i => !registry.retired.includes(i));
    if (curated)
     pool = pool.filter(i => i >= 1285 || /輪郭|粒子|波|光|線|文字|形/.test(registry.effects[i - 1][0]));
    s.tech = other(pool, s.tech);
@@ -1769,5 +1769,5 @@ $('notice').classList.add('visible');
 setTimeout(() => {
  if (!ready) notify('描画エンジンを準備できませんでした。ページを再読み込みしてください。', 10000);
 }, 15000);
-renderer.src = './lab.html?thumbnail=1&theater=1&v=ada03eec';
+renderer.src = './lab.html?thumbnail=1&theater=1&v=72bf54a8';
 wake();

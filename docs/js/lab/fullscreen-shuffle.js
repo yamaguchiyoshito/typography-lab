@@ -3,7 +3,7 @@
 const shuffleAxes={effect:'文字表現',typography:'文字組み',layout:'レイアウト',font:'フォント',palette:'配色',background:'背景',params:'パラメータ',format:'フォーマット',silhouette:'人物シルエット'};
 let fullShuffle=false,shuffleTargets=new Set(['effect']),shuffleBag=[],shuffleHistory=[],shuffleCursor=0;
 function shuffledTechniques(exclude){
- const ids=Array.from({length:modes.length},(_,i)=>i).filter(i=>i!==exclude);
+ const ids=Array.from({length:modes.length},(_,i)=>i).filter(i=>i!==exclude&&!retiredTechniques.has(i));
  for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
  return ids;
 }
@@ -40,7 +40,7 @@ function applyShuffleSnapshot(state){
 }
 function stepFullTechnique(direction){
  if(gifExporting)return;
- if(!fullShuffle){selectMode(mode+direction);return}
+ if(!fullShuffle){selectMode(mode+direction*(retiredTechniques.has(mode+direction)?2:1));return}
  // Random traversal is a screenshot-ready preview, including history replay.
  // Clear a manual font label immediately rather than fading stale text.
  hideFontNotice();$('fontNotice').textContent='';
