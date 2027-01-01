@@ -51,6 +51,9 @@ scripts/
   pages.mjs              各ページが読み込むスクリプトと、その順番（ここだけに書く）
   version.mjs            scriptタグと、中身から計算した版番号 ?v= を全ページへ書く
   check.mjs              台帳・参照・訳語の点検
+  test.mjs               試験をまとめて走らせる（全部・名前・変更した分）
+  sheet.mjs              Theaterに出る作品を一枚に並べる
+  compare.mjs            以前の版と描画を画素で比べる
   build-standalone.mjs   任意: オフライン単一HTMLへ変換
 tests/
   smoke.cjs              全技法・PNG/GIF・モバイル表示の実ブラウザ試験
@@ -97,7 +100,10 @@ case 1536: {
 ```sh
 npm install
 npx playwright install chromium
-npm test
+npm test                 # 全部。PRではGitHub上でも走る
+npm run test:changed     # 変更に関係するものだけ
+npm run sheet            # 作品を並べた絵を dist/sheet.jpg に作る
+npm run compare          # mainと描画を比べる
 npm run build:standalone
 ```
 
@@ -126,7 +132,7 @@ https://yamaguchiyoshito.github.io/typography-lab/composition.html
 - PNGは選択された中間結果または最終結果。GIFは最終合成結果を12fps、選択ループ長、360/480/720px長辺で出力し、キャンセル時も元のフレームに戻す。GIFの継ぎ目は履歴リセットで変化する場合がある。
 - WebGL2必須。マイク・ポインター入力はベースの既定状態、変換先文字は既定値、標準35項目のみ（追加フォントファイルは単一技法実験室で利用）。実際の描画速度はGPU性能と段数に依存。
 
-検証: `npm run test:composition`。
+検証: `npm test composition`。
 
 
 ## Phase 6 — 合成表現ギャラリー
@@ -139,7 +145,7 @@ https://yamaguchiyoshito.github.io/typography-lab/composition-gallery.html
 - 合成実験室でも同じ生成器を使用。演算子だけ・順序だけ・パラメータだけ・一括生成のボタン、直前のレシピへのUndo、現在のレシピを基準にギャラリーへ移動。順序のみはベース固定、演算子/パラメータのみは素材固定。一括生成はベース抽選を選択できる。
 - レシピと生成条件・シードが同一なら同じ生成結果。実画像は端末フォント・GPUの差に依存。生成結果はお気に入りに保存しない限りページ内の一時データ。外部送信なし。
 
-検証: `npm run test:composition-random`（500シードと軸の不変条件）、`npm run test:composition-gallery`（ブラウザ）。
+検証: `npm test composition-random`（500シードと軸の不変条件）、`npm test composition-gallery`（ブラウザ）。
 
 ### 合成UI（ビジュアル優先）
 
@@ -240,7 +246,7 @@ SafariのCanvasには `filter` がなく、窓明かり・影・字の下・ピ�
 - マットスクエアは白余白を調整可能。モックアップは簡易的なCanvas描画（実写ではない）。保存時のモックアップ含有を独立選択。PNGは固定比率時、内側作品の長辺を最大2400px程度に高解像度描画（表示サイズ・倍率上限による）。GIFは設定された長辺上限と比率を使用。
 - `docs/formats.html` は現在の文字列・文字色・背景色・技法・文字組み等を受け取り、14媒体を並べて比較する。フォーマットとレイアウトのみ媒体ごとに切り替える。
 - URLの追加項目：`format`、`matMargin`、`mockup`、`exportMockup`。未指定は従来のフルスクリーン表示。
-- `npm run test:formats` で比率、レイアウト、PNG/GIF、共有URL、ランダム履歴、索引、展開ギャラリーを検証。
+- `npm test formats` で比率、レイアウト、PNG/GIF、共有URL、ランダム履歴、索引、展開ギャラリーを検証。
 
 ### フォーマット拡張：30媒体・134専用レイアウト
 - 既存14媒体に16媒体を追加（出版・編集、音楽、デジタル、SNS、印刷・プロダクト、アート・展示、グラフィック）。
@@ -255,14 +261,14 @@ SafariのCanvasには `filter` がなく、窓明かり・影・字の下・ピ�
 - 完全ランダム、連続変奏、一要素、主題と変奏、媒体巡回、キュレーション。11軸を個別に固定できる。0.75秒以下では急激な画面平均明度変化・明暗反転・作品内運動を抑制する（点滅がないことを保証するものではない）。描画負荷によって設定間隔より長く表示する場合がある。
 - 全画面とフェードするアイコンコントローラ、Space/←→/H/F/S、30件の閲覧履歴、ローカルお気に入り100件、設定と現在の作品を再現するTheater共有URL、Labで開く機能、PNG、現在作品の往復ループGIF。GIFは静止技法の場合パラメータを滑らかに往復。
 - 初期表示・共有URLからの訪問時は停止し、再生ボタンまたはSpaceで開始する。下部には進捗スライダーを置かない。再生設定は秒数ボタン、モード・転換カード、軸別チェックチップで選択する。URLには現在の作品に加え、`duration`、`transition`、`transitionTime`、`mode`、`timing`、`motion`、`axes` を保存し、操作時に更新する。共有後も再生順序そのものはランダムに生成する。
-- `npm run test:theater` で高速再生、固定軸、履歴、保存、媒体巡回、画面表示等を検証する。
+- `npm test theater` で高速再生、固定軸、履歴、保存、媒体巡回、画面表示等を検証する。
 
 ### Apple Music / iTunes 連携（macOS）
 - [Mac用連携プログラム](docs/tools/music-bridge.py) をダウンロードし、Python 3で `python3 ~/Downloads/music-bridge.py` を実行。Musicアプリで曲を再生し、[Theater](https://yamaguchiyoshito.github.io/typography-lab/theater.html) の再生設定 → 文字列の取得元 → Apple Music を選択。初回のmacOS操作許可・ブラウザのローカルネットワーク接続許可を承認する。Ctrl+Cで連携終了。
 - ループバックのみに待ち受けるローカルHTTPサーバーがmacOSのJavaScript for Automation（osascript）で曲名・アーティスト・再生状態を取得。公開Pagesのオリジンからのみ接続を許可し、情報を外部サーバーには送信しない。Python標準ライブラリのみ使用。Apple Music API資格情報は不要。
 - 曲変更を約1秒間隔で検知し、主題・副題だけを置き換える。再生／停止・技法・配色・媒体などを維持し、新曲は新しい作品履歴を開始する。一時停止・接続切断でも最後の文字を保持する。手動入力へ戻すと接続を終了する。
 - 共有URLは表示中の曲名・アーティストを通常の文字列として保存する。共有先で自動的にMusicに接続することはない。既存描画の主題32文字・副題64文字の制限は維持（長い曲名は接続欄で確認可能）。
-- `npm run test:theater-music`（模擬音楽データによるブラウザ検証）と `python3 tests/music-bridge.py`（HTTP/CORS検証）。macOS実機ではMusic操作許可と実曲取得を要確認。
+- `npm test theater-music`（模擬音楽データによるブラウザ検証）と `python3 tests/music-bridge.py`（HTTP/CORS検証）。macOS実機ではMusic操作許可と実曲取得を要確認。
 
 ### Album Art / Time Flow（Mac連携 v2）
 - 旧連携プログラムをCtrl+Cで停止し、最新版の [music-bridge.py](docs/tools/music-bridge.py) を再ダウンロードして起動する。v1でも旧Trackモードは動作する。v2はアルバム名、ジャンル、作曲者、再生位置（秒）、曲の長さ（秒）を追加取得する。
@@ -271,18 +277,18 @@ SafariのCanvasには `filter` がなく、窓明かり・影・字の下・ピ�
 - **ジャケットを字の中に映す**: 文字の形を窓にして、ジャケットの絵そのものを映す（初期状態はオフ）。絵は文字の範囲に合わせて切り抜き、地色に沈む部分は明るさだけを離して3:1前後のコントラストを保つ。「写真が一画の太さを決める」では、その写真にジャケットを使う。絵は描画用の枠にメモリ内で渡し、外部・共有URL・お気に入り・Labへのリンクには含めない。PNG/GIFには見えたまま写る。歌詞演出が重ねる文字は従来の文字色のまま。
 - Time Flowは曲の再生位置から5段階の時間的変奏を生成する。展開・ダイナミック・呼吸の3曲線。Theaterを手動再生している間、約1秒間隔でサイズ・A/B・背景強度・描画時間を更新する。Musicの一時停止中は保持し、シークに追従。Time Flow/Fusion中も通常の滞在時間・再生モード・ランダム対象・手動送りを維持する。作品ごとの基準パラメータに時間変奏を重ね、時間更新は送りのタイマーをリセットしない。高速再生では次の作品に最新の変奏を適用し、Musicの一時停止中もTheaterの作品送りは継続する。作品内の独立したモーション時計のみ停止する。音響解析・実際のサビ検出ではない。
 - Fusionはジャケット配色／構図とTime Flowの組合せ。旧Trackモードはこれまでどおり曲名のみ追従。共有URLは演出の結果の静止状態を保存し、第三者のPCでローカル接続は開始しない。歌詞/LRCは次段階。
-- `npm run test:theater-jacket` で字の中の絵の視認性・背景・書き出し・共有を、`npm run test:theater-music-visuals` で模擬楽曲・画像・時間・シーク・停止・画像指定、`python3 tests/music-bridge.py` でHTTP/CORS・画像のオプトインとキャッシュを検証。実際のmacOSジャケット取得は環境ごとに確認する。
+- `npm test theater-jacket` で字の中の絵の視認性・背景・書き出し・共有を、`npm test theater-music-visuals` で模擬楽曲・画像・時間・シーク・停止・画像指定、`python3 tests/music-bridge.py` でHTTP/CORS・画像のオプトインとキャッシュを検証。実際のmacOSジャケット取得は環境ごとに確認する。
 
 ### Apple Music操作（Mac連携 v3）
 - 連携プログラムをv3に更新すると、Apple Musicに接続中だけTheater右下に前の曲・一時停止／再開・次の曲のアイコンが表示される。Theaterの作品送り・再生／停止とは独立。全画面鑑賞中は他の操作ボタンと同じようにフェードアウトする。狭い画面では中央の作品コントローラの上に配置する。
 - 操作は明示的なクリック時だけ、ローカルの `POST /v1/control` に固定コマンド `previous/next/pause/play` を送る。Host・Origin・JSON形式・コマンドを検証し、任意スクリプトや他オリジンの操作は許可しない。音楽ファイル・音声は取得しない。旧v1/v2でも既存の曲名・配色連動は引き続き使用可能。
-- `npm run test:theater-music-transport` で独立した曲送り・一時停止再開・レスポンシブ配置を検証する。Mac実機での操作は未検証。
+- `npm test theater-music-transport` で独立した曲送り・一時停止再開・レスポンシブ配置を検証する。Mac実機での操作は未検証。
 
 ### Spotify連携（Mac連携 v4）
 - 連携プログラムをv4に更新すると、MacのSpotifyアプリにも同期できる。音楽設定（Mキー）→「曲の連動」→ Spotify。曲名・アーティスト・アルバム名・再生位置・ジャケット・前へ／一時停止・再生／次へが、Apple Musicと同じ演出と歌詞の同期で使える。初回はmacOSがSpotifyの操作許可を別に尋ねる。SpotifyのアカウントやAPI資格情報は使わない。
 - 取得元は一つずつ選ぶ。Spotifyを選んでいる間はMusicに、Musicを選んでいる間はSpotifyに触れない。v3以前のプログラムのままSpotifyを選ぶと、更新を促す。広告の間は直前の作品を保つ。
 - ジャケットはアプリが示すアドレスから、連携プログラムがSpotifyの画像サーバー（i.scdn.co）だけに接続して読む。ジャケットを使う演出を選んだときに一曲一度だけ。手元の音楽ファイルなどアドレスのない曲では、画像を指定する。
-- `npm run test:theater-spotify` と `python3 tests/music-bridge.py` で、模擬の応答により検証する。Mac実機のSpotifyは未検証。
+- `npm test theater-spotify` と `python3 tests/music-bridge.py` で、模擬の応答により検証する。Mac実機のSpotifyは未検証。
 
 ### YouTube連携（Chrome・Edgeの拡張機能）
 - [YouTube用拡張機能](docs/tools/youtube-bridge.zip) を展開し、`chrome://extensions` の「デベロッパー モード」→「パッケージ化されていない拡張機能を読み込む」で追加する。開いているYouTubeとTheaterを一度だけ再読み込みし、音楽設定（Mキー）→「曲の連動」→ YouTube を選ぶ。Macの連携プログラムは不要で、WindowsやChromebookでも動く。Safariは対象外。
@@ -290,12 +296,12 @@ SafariのCanvasには `filter` がなく、窓明かり・影・字の下・ピ�
 - 題名から「【MV】」「(Official Video)」などの札を外し、チャンネル名が一致するか札があるときだけ歌手と曲名に分ける。判断できない題名はそのまま使う。広告の間は直前の作品を保つ。終わりのない生配信では時間の連動だけが止まる。
 - サムネイルは最も大きいものを、縦横比を保って全体を使う。上下に付いた黒帯だけを外し、アルバムから作られた動画（チャンネル名が「- Topic」）では中央の正方形のジャケットだけを使う。
 - 拡張機能は Theater から尋ねられたときだけ答え、保存も記録もしない。通信はYouTubeの画像サーバーからサムネイルを読む一度だけ。Theater のページ自体は外部と通信しない。動画のアドレスと画像は共有URLに含めない。
-- 拡張機能を直したら `npm run sync` で配布用のzipを作り直す（`npm run check` が一致を確かめる）。`npm run test:theater-youtube` は、実際の拡張機能をChromiumに組み込み、手元の模擬サーバーで検証する。本物のYouTubeは未検証。
+- 拡張機能を直したら `npm run sync` で配布用のzipを作り直す（`npm run check` が一致を確かめる）。`npm test theater-youtube` は、実際の拡張機能をChromiumに組み込み、手元の模擬サーバーで検証する。本物のYouTubeは未検証。
 
 ### TheaterのMacローカルフォント
 - 再生設定→フォント→Macのフォント一覧を取得。対応ブラウザのLocal Font Access APIを明示的なクリックで呼び、インストール済みファミリーを取得して重複を除く。文字列検索、チェックによるランダム対象設定、書体名クリックによる現在作品への適用に対応。標準／Mac／両方のプールを切り替える。空のMacプールは標準にフォールバックする。
 - API非対応・権限拒否時はFont Bookに表示される書体名を直接指定できる。フォントファイルの読込み・転送は行わない。URLには選択中の書体名だけを `local:family` として保存し、同じ端末のLab/Theaterで再現する。未インストールの端末ではsans-serifにフォールバックする。全フォントリストはURLや外部に送信しない。
-- `npm run test:theater-local-fonts` で模擬一覧、許可前の未取得、検索・選択・ランダム・直接適用・Lab連携の復元を検証。Mac実機でのブラウザ許可は要確認。
+- `npm test theater-local-fonts` で模擬一覧、許可前の未取得、検索・選択・ランダム・直接適用・Lab連携の復元を検証。Mac実機でのブラウザ許可は要確認。
 
 ### 人物シルエット
 [人物素材一覧](https://yamaguchiyoshito.github.io/typography-lab/silhouettes.html) と [技法索引の人物構図](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=silhouette&category=人物構図) から、主題と人物を連動させた**6素材・7構図**を開ける。手動配置と20種類の重ね方も利用できる。人物内部に組む2構図では文字のマスクを優先する。
@@ -317,21 +323,21 @@ SafariのCanvasには `filter` がなく、窓明かり・影・字の下・ピ�
 - 再生設定 → 音響背景で10技法（共鳴波紋、周波数地形、音響勾配、リズム格子、音響霧、音の粒子、音響干渉、音響流線、静寂の場、音の残響）を固定、または作品ごとにランダム選択。通常のランダム送りやApple Musicの曲名連携と独立。
 - Chrome等で「システム音声」を押し、共有ダイアログに音声共有オプションがあれば有効にする。利用できない場合は「マイク」で周囲の音を解析できる。音声が取得できない環境や保護された音源には反応しない。画面共有の映像は使用しない。音声を保存・送信・再生しない。解除で全トラックを停止。
 - Web Audio APIの音量・8帯域・重心・立ち上がり・平滑化値で描画。未接続時はサンプル、解除後は直前の状態を保持。音響背景はふだん使わず、選んだときだけ、そのページを開いている間だけ有効。URLには残さず、再読み込みや共有リンク（以前のものも）は「通常」で始まる。公開ページの技法索引と実験室でも背景を選択できる。
-- `npm run test:theater-audio-background` で模擬音声入力を検証。Mac実機のシステム音声取得はブラウザ・OS・共有元によるため未検証。
+- `npm test theater-audio-background` で模擬音声入力を検証。Mac実機のシステム音声取得はブラウザ・OS・共有元によるため未検証。
 
 ### Theater 歌詞連動
 - 再生設定 → 文字列の取得元 → Apple Music を選択し、既存のMac連携プログラム v3 を起動。歌詞連動で手元のLRC/TXTを読み込むか、歌詞を入力して適用する。Apple Musicの配信歌詞自体は取得せず、利用できる歌詞ファイルを本人が指定する方式。
 - LRCの複数時刻タグ、offset、空の歌詞行に対応。プレーンテキストは選択した秒数間隔で仮のタイムラインを生成。同期補正で早める（正値）・遅らせる（負値）。連携なしでもTheaterの再生時間でプレビュー可能。
 - 14個の個別演出（Focus / Timeline / Composition / Echo / Keyword / Texture / Fragment / Accumulation / Dissolve / Contrast / Typography / Resonance / Silence / Spatial Memory）とRandom。既存の音響背景、Time Flow、Album Art、フォント、配色、フォーマットと併用。歌詞切替・滞在時間・両方を選択できる。
 - 現在の曲に歌詞を紐付け、別の曲ではその歌詞を使わない。同じタブで元の曲へ戻ると復元。歌詞データはタブのメモリ内にのみ保持し、外部送信・永続保存しない（曲名などを送る自動取得は下記。初期状態はオフ）。共有URLは設定と通常の曲名/副題のみ。受信側は同じ歌詞を読み込む必要がある。Labリンクは通常の曲名による作品設定を開く。歌詞付きの完成画像はTheaterのPNG/GIFを使用。
-- `npm run test:theater-lyrics` で模擬Music再生位置、LRC、曲切替、全モード、URL、PNG、手動入力を検証。実機の再生位置取得・音響同期は未検証。
+- `npm test theater-lyrics` で模擬Music再生位置、LRC、曲切替、全モード、URL、PNG、手動入力を検証。実機の再生位置取得・音響同期は未検証。
 
 ### 歌詞の自動取得（LRCLIB）
 - 音楽設定（Mキー）→ 歌詞 →「曲の歌詞を自動で探す」をオンにすると、連動中（Apple Music・Spotify・YouTube）の曲の時刻付き歌詞を、公開の歌詞データベース [LRCLIB](https://lrclib.net) から読み込む。初期状態はオフ。共有URLには入らず、タブを開くたびに自分で選ぶ。
 - 送るのは連動中の曲名・アーティスト名・長さだけ。画面に入力した文字、歌詞、画像は送らない。手動入力のときは何も送らない。相手のサーバーには、通常の通信と同じくIPアドレスとこのサイトのアドレスが届く。
 - 曲名とアーティスト名が一致し、長さの差が15秒以内の版だけを使う。「Remaster」「feat.」の付記は同じ曲、「Live」「Remix」は別の曲として扱う。差が3秒を超える版では、同期補正を案内する。時刻のない歌詞は使わない。
 - 同じ曲を続けて2回確認してから問い合わせるので、飛ばした曲は送らない。同じ曲は一度だけ。手元のLRCがあればそれを優先し、「解除」した曲は探し直さない。
-- `npm run test:theater-lyrics-find` で模擬の応答により検証。検索と照合の処理は、実際のLRCLIBの応答でも10曲で確認した（ブラウザからの利用を許す応答ヘッダーも確認）。
+- `npm test theater-lyrics-find` で模擬の応答により検証。検索と照合の処理は、実際のLRCLIBの応答でも10曲で確認した（ブラウザからの利用を許す応答ヘッダーも確認）。
 
 ### Art Direction（70方向）
 
@@ -517,7 +523,7 @@ LabとTheaterの **Art Direction** は、作品の美的方向性を選ぶ上位
 
 方向を追加する場合は、`art-looks.js` に配色・書体・太さ・大きさ、`art-compositions.js` に技法番号・レイアウト・文字組み・背景・スライダーの範囲・背景強度上限、`art-directions.js` に安定ID・意図・参照先を定義する。既存の方向に構図を足すだけなら、構図を一件定義して方向の `compositions` の末尾に加える。前景/背景のコントラスト3:1以上、密度の高い組み合わせでは背景の強度上限を下げる。高速再生時は既存の明度差制限を維持。Apple Musicのジャケット配色・音響背景・歌詞などを明示的に有効にした場合はそれらの演出を重ねるので、実際の配色・配置がプロファイル候補と異なることがある。
 
-URLには `artMode`（固定IDまたはrandom）と `artDirection`（作品の方向性）と作品パラメータを保存し、具体的な作品を再現する。テストは `npm run test:art-direction`。
+URLには `artMode`（固定IDまたはrandom）と `artDirection`（作品の方向性）と作品パラメータを保存し、具体的な作品を再現する。テストは `npm test art-direction`。
 
 ### Swiss Modernism
 
@@ -529,7 +535,7 @@ URLには `artMode`（固定IDまたはrandom）と `artDirection`（作品の�
 | 1318 | 共通基線 | 右の副題の基線を主題の一行目に合わせる。アルバム・正方形に適用。 |
 | 1319 | 行末折り返し | 上段の終端から下段を始める。下段の左端を副題と共有する。スマホ壁紙に適用。 |
 
-副題を空にすると主題だけを再配置する。分割できない一語や副題が小さくなりすぎる場合は左端揃えを使う。実験室では同じ書体と配色で構図を比較できる。文字組み3種、レイアウト3種、配色5組を個別に選べる。検証は `npm run test:swiss`。
+副題を空にすると主題だけを再配置する。分割できない一語や副題が小さくなりすぎる場合は左端揃えを使う。実験室では同じ書体と配色で構図を比較できる。文字組み3種、レイアウト3種、配色5組を個別に選べる。検証は `npm test swiss`。
 
 ### 映画・本の棚
 - 音楽設定（Mキー）→「映画・本」。映画や本を棚に置くと、Theaterが題名・監督や著者・ポスターや書影を順に映す。「前へ・次へ・一時停止」、配置、配色、Time Flowは曲と同じ操作。次の作品へ進む間隔は30秒〜10分。
@@ -537,7 +543,7 @@ URLには `artMode`（固定IDまたはrandom）と `artDirection`（作品の�
 - **TMDBのキー**: 非営利なら無料。各自が発行したキーを設定に貼り付ける。キーは `localStorage` にだけ保存し、TMDB以外には送らない。共有URLにもコードにも入らない。
 - **送るもの**: 「探す」を押したときの題名かISBNと、選んだ映画の番号だけ。棚の中身と画像は `IndexedDB` に保存し、どこにも送らない。TMDBの画像を保存できるのは6か月までなので、古くなったポスターは次に映すときに取り直す。
 - This product uses the TMDB API but is not endorsed or certified by TMDB.
-- `npm run test:theater-shelf` で模擬の応答により検証。openBDの応答は実物でも確認した。TMDBの検索は、実際のキーでは未検証。
+- `npm test theater-shelf` で模擬の応答により検証。openBDの応答は実物でも確認した。TMDBの検索は、実際のキーでは未検証。
 
 ### ジャケットの配置
 
