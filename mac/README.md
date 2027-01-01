@@ -62,4 +62,4 @@ Spotifyで曲名とジャケットが出るか。全画面で1時間つけたま
 | `Sources/AppDelegate.swift` | 窓、メニュー、全画面、保存、リンク |
 | `Sources/Check.swift` | 自動確認。`Theater --check フォルダ 枚数` で架空の2曲を再生し、画像と記録を残す |
 
-`docs/` を直すと、次の組み立てでアプリにも入る。ページ側の動きは `node tests/mac-shell.cjs` で、どの環境でも確かめられる。
+`docs/` を直すと、次の組み立てでアプリにも入る。ページ側の動きは `node tests/mac/mac-shell.cjs` で、どの環境でも確かめられる。

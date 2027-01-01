@@ -1,9 +1,15 @@
 // What each page loads, in order. Only here: `npm run sync` writes the tags.
 // Classic scripts share one global scope, so a file comes after those it uses
-// while it loads. Each technique file is picked up by itself.
+// while it loads. Names are enough: the folder is looked up, and the files of
+// techniques/ are all picked up by themselves.
 import {readdirSync} from 'node:fs';
-const js=names=>names.trim().split(/\s+/).map(n=>'js/'+n+'.js');
-export const techniques=readdirSync(new URL('../docs/js/techniques/',import.meta.url)).filter(f=>f.endsWith('.js')).sort().map(f=>'js/techniques/'+f);
+const folders=new Map();
+for(const d of readdirSync(new URL('../docs/js/',import.meta.url),{withFileTypes:true}))for(const f of d.isDirectory()?readdirSync(new URL('../docs/js/'+d.name+'/',import.meta.url)):[]){
+ if(folders.has(f))throw Error('Two scripts are named '+f);folders.set(f,'js/'+d.name+'/'+f);
+}
+export const scripts=[...folders.values()].sort();
+const js=names=>names.trim().split(/\s+/).map(n=>folders.get(n+'.js')??(()=>{throw Error('No script is named '+n)})());
+export const techniques=scripts.filter(f=>f.startsWith('js/techniques/'));
 // The parts of Art Direction: what there is to choose from, and the choice.
 export const artDirection=js('art-looks art-compositions art-directions art-select art-direction');
 // How they are drawn. The painter comes last, for it calls all the others.

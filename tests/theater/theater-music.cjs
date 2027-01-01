@@ -1,0 +1,48 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs');
+(async()=>{const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});try{
+ const p=await browser.newPage({viewport:{width:1000,height:700}}),errors=[];
+ p.on('pageerror',e=>errors.push(e.message));
+ const site='https://yamaguchiyoshito.github.io',prefix=site+'/typography-lab/';
+ let song={version:1,state:'playing',id:'1',title:'曲の始まり',artist:'Artist A'},calls=0,fail=false;
+ await p.route(prefix+'**',async route=>{
+   const relative=decodeURIComponent(new URL(route.request().url()).pathname.slice('/typography-lab/'.length));
+   const local=path.resolve(__dirname,'../../docs',relative);
+   if(!local.startsWith(path.resolve(__dirname,'../../docs')+path.sep)||!fs.existsSync(local)||!fs.statSync(local).isFile())return route.fulfill({status:404,body:'not found'});
+   return route.fulfill({path:local});
+ });
+ await p.route('http://127.0.0.1:8765/v1/now-playing',async route=>{
+   if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers:{'access-control-allow-origin':site,'access-control-allow-methods':'GET','access-control-allow-private-network':'true'}});
+   calls++;if(fail)return route.abort();return route.fulfill({json:song,headers:{'access-control-allow-origin':site,'cache-control':'no-store'}});
+ });
+ await p.goto(prefix+'theater.html?tech=1285#text=元の主題&subtitle=元の副題&duration=0.5&mode=single&axes=font');
+ await p.waitForFunction(()=>typeof current!=='undefined'&&current!==null);
+ assert.equal(calls,0,'No local requests without explicit consent');
+ await p.click('#musicSettings');await p.click('#sourceMusic');
+ await p.waitForFunction(()=>current.state.text==='曲の始まり'&&current.state.subtitle==='Artist A',null,{timeout:20000});
+ assert.equal(await p.evaluate(()=>playing),false);
+ assert.equal(await p.locator('#word').getAttribute('readonly'),'');
+ assert.equal(await p.locator('#musicStatus').textContent(),'接続済み · 再生中');
+ const state1=await p.evaluate(()=>({...current.state}));
+ song={...song,id:'2',title:'次の曲',artist:'Artist B'};
+ await p.waitForFunction(()=>current.state.text==='次の曲'&&current.state.subtitle==='Artist B',null,{timeout:12000});
+ const state2=await p.evaluate(()=>({...current.state}));
+ for(const k of Object.keys(state1).filter(k=>!['text','subtitle','time'].includes(k)))assert.equal(state2[k],state1[k],k);
+ assert.equal(await p.evaluate(()=>history.length),1);assert.equal(await p.evaluate(()=>settings.duration),.5);
+ assert.equal(new URLSearchParams(new URL(p.url()).hash.slice(1)).get('text'),'次の曲');
+ await p.waitForTimeout(1500);assert.equal(await p.evaluate(()=>history.length),1);
+ await p.click('#closeMusic');await p.click('#play');
+ song={...song,id:'3',title:'再生中の曲',artist:'Artist C'};
+ await p.waitForFunction(()=>current.state.text==='再生中の曲',null,{timeout:12000});
+ assert.equal(await p.evaluate(()=>playing),true);
+ await p.waitForTimeout(1300);assert.equal(await p.evaluate(()=>history.every(e=>e.state.text==='再生中の曲')),true);
+ await p.mouse.move(500,600);await p.click('#play');await p.click('#musicSettings');
+ fail=true;await p.waitForFunction(()=>document.getElementById('musicStatus').textContent.includes('未接続'));
+ assert.equal(await p.evaluate(()=>current.state.text),'再生中の曲');
+ fail=false;song={...song,id:'4',title:'復旧',artist:'Artist D'};await p.waitForFunction(()=>current.state.text==='復旧',null,{timeout:12000});
+ await p.click('#sourceManual');assert.equal(await p.locator('#word').getAttribute('readonly'),null);const before=calls;
+ song={...song,id:'5',title:'変更しない',artist:'Artist E'};await p.waitForTimeout(2300);
+ assert.equal(calls,before);assert.equal(await p.evaluate(()=>current.state.text),'復旧');
+ await p.click('#settings');await p.click('[data-general-tab=design]');await p.locator('#word').fill('任意の文字');await p.waitForFunction(()=>current.state.text==='任意の文字');
+ const shared=p.url();await p.reload();await p.waitForFunction(()=>typeof current!=='undefined'&&current!==null);assert.equal(calls,before);assert.equal(await p.evaluate(()=>current.state.text),'任意の文字');
+ await p.goto(prefix+'theater.html');await p.waitForFunction(()=>typeof current!=='undefined'&&current!==null);assert.equal(await p.evaluate(()=>current.state.text),'More For Me, More For You');assert.deepEqual(errors,[]);console.log('Theater Music: opt-in, track change, play/pause preservation, reconnect, manual override, share snapshot passed');
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

@@ -3,14 +3,14 @@ import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-import {artDirection,pages,techniques} from './pages.mjs';
+import {artDirection,pages,scripts,techniques} from './pages.mjs';
 const docs=resolve(dirname(fileURLToPath(import.meta.url)),'../docs');
 const files=pages['lab.html'],home=readFileSync(resolve(docs,'index.html'),'utf8');
 // A new script does nothing until a page loads it.
 const loaded=new Set(Object.keys(pages).flatMap(f=>[...readFileSync(resolve(docs,f),'utf8').matchAll(/<script(?: defer)? src="\.\/([^"?]+)/g)].map(m=>m[1])));
-for(const f of readdirSync(resolve(docs,'js')).filter(f=>f.endsWith('.js')))assert(loaded.has('js/'+f),'docs/js/'+f+' is loaded by no page: list it in scripts/pages.mjs and run npm run sync');
+for(const f of scripts)assert(loaded.has(f),'docs/'+f+' is loaded by no page: list it in scripts/pages.mjs and run npm run sync');
 const scope=vm.createContext({});
-for(const f of files){const source=readFileSync(resolve(docs,f),'utf8');const script=new vm.Script(source,{filename:f});if(f==='js/registry.js'||f.startsWith('js/techniques/'))script.runInContext(scope)}
+for(const f of files){const source=readFileSync(resolve(docs,f),'utf8');const script=new vm.Script(source,{filename:f});if(f==='js/core/registry.js'||f.startsWith('js/techniques/'))script.runInContext(scope)}
 const count=vm.runInContext('validateRegistry(); modes.length',scope);
 assert(count===1536);
 const expectedNew=[20,16,16,16,16,12,8];
@@ -53,12 +53,12 @@ const homeThumbnails=[...home.matchAll(/<img src="data:image\/webp;base64,([A-Za
 assert.equal(homeThumbnails.length,9,'Nine static home thumbnails required');
 assert.equal(new Set(homeThumbnails.map(m=>m[1])).size,9);
 for(const m of homeThumbnails){const bytes=Buffer.from(m[1],'base64');assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP')}
-assert(!readFileSync(resolve(docs,'js/home.js'),'utf8').includes('createElement'));
+assert(!readFileSync(resolve(docs,'js/pages/home.js'),'utf8').includes('createElement'));
 console.log('Homepage thumbnail assets valid: nine inline WebP previews');
 
 
 // Check the illustrated sources for each active direction.
-const refData=['art-field-references.js','art-references.js'].map(f=>readFileSync(resolve(docs,'js',f),'utf8')).join('\n;\n');
+const refData=['art-field-references.js','art-references.js'].map(f=>readFileSync(resolve(docs,'js/art',f),'utf8')).join('\n;\n');
 const [refSet,selection]=vm.runInNewContext(refData+'\n;[artReferences,tokyoSelection]');
 const [active,looks,compositions,directions]=vm.runInNewContext(artDirection.map(f=>readFileSync(resolve(docs,f),'utf8')).join('\n;\n')
  +'\n;[ArtDirection.activeProfiles,artLooks,[...artCompositions.values()],artDirections]',{window:{}});
