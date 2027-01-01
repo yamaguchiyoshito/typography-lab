@@ -446,7 +446,7 @@ LabとTheaterの **Art Direction** は、作品の美的方向性を選ぶ上位
 
 [第4弾の12方向の作例](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&direction=readings) · [参考作品36点](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images&direction=readings)
 
-「視点でつながる文字」は視点の左右を50にすると正面で揃う。「暦の文字組み」は副題に `2028-02` のような年月を入れると指定月で組む。「判じ絵」は「認識のかたち」など読みが登録された言葉を絵に置き換え、未登録の文字は原文を残す。「電光の列」と「ネオン管の筆跡」は時間に応じて動く。「電光の列」の露光は、点の芯、にじみ、流れた跡の光の尾の順に光を強める。
+「視点でつながる文字」は視点の左右を50にすると正面で揃う。「暦の文字組み」は副題に `2028-02` のような年月を入れると指定月で組む。「判じ絵」は「認識のかたち」など読みが登録された言葉を絵に置き換え、未登録の文字は原文を残す。「電光の列」と「ネオン管の筆跡」は時間に応じて動く。「電光の列」の露光は、点の芯、にじみ、流れた跡の光の尾の順に光を強める。「ネオン管の筆跡」の露光は、管の芯、近くの光、壁に届く光の順に強める。
 
 [第3弾の12方向の作例](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&direction=folios) · [参考作品120点](https://yamaguchiyoshito.github.io/typography-lab/catalog.html#axis=artDirection&refs=images&direction=folios)
 

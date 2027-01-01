@@ -103,7 +103,7 @@ async function fromCatalog(page){
   assert.equal(params.get('artDirection'),'op-art');
  }
  const [lab]=await Promise.all([page.waitForEvent('popup'),page.locator('.entry[data-id="1324"]').click()]);
- await lab.waitForFunction(()=>labUIReady&&labArtCurrent==='op-art');
+ await lab.waitForFunction(()=>typeof labUIReady!=='undefined'&&labUIReady&&labArtCurrent==='op-art');
  assert.equal(await lab.evaluate(()=>mode+1),1324);
  return lab;
 }
