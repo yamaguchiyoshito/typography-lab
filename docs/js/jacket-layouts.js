@@ -64,7 +64,7 @@ function jacketSettingsFor(text,tech){
  return !divides.includes(tech)?jacketReachSettings:japanese?jacketOpenSettings:jacketSettings;
 }
 // These set sign after sign on a grid, which parts the words of a longer title.
-const jacketGrids=new Set([46,84,478,1332,1471,1473,1516]);
+const jacketGrids=new Set([46,84,478,1332,1427,1471,1473,1516]);
 const jacketParts=(text,tech)=>jacketGrids.has(tech)&&Array.from(text||'').length>8;
 const jacketReads=(text,tech)=>!jacketParts(text,tech)&&!(jacketJapanese(text)&&jacketClosed.has(tech));
 // The grounds of a page: see jacket-grounds.js, where they are drawn.
