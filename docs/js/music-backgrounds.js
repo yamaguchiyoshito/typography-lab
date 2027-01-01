@@ -87,6 +87,9 @@ const albumBackgroundRows=[
  ['album-weave','格子織','色の順と面積比を、経糸と緯糸の綾織りに組む。']
 ];
 const albumBackgroundIds=new Set(albumBackgroundRows.map(r=>r[0]));
+// Light, grain and slow forms come up by themselves. Blocks, bands and grids of
+// the same colours read as a chart behind the type and wait to be chosen.
+const albumDrawnIds=['album-field','album-pigment','album-atmosphere','album-contours','album-current','album-flute','album-discs'];
 // These move, one round in albumRound seconds, and end where they began.
 const albumMovingIds=new Set(['album-contours','album-current','album-radial','album-flute','album-discs']),albumRound=40;
 function albumToneEncode(entries,detail=0,contrast=0){

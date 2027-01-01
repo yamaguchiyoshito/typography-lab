@@ -167,11 +167,12 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   }return out;
  });
  for(const s of sheets){assert.equal(s.cut,0,'whole jacket on '+s.id+' '+s.format);assert(s.colour>.002||s.id==='veil','picture on '+s.id+' '+s.format+': '+s.colour);assert(s.mass>.01,'type on '+s.id+' '+s.format+': '+s.mass);assert(s.same)}
- // Every ground with every plan it may have, on light and dark pages and five
+ // Every ground with every plan it may have and, beside the record alone, those
+ // which only links still carry, on light and dark pages and five
  // formats: seen, the same each time, whole pictures, and legible small type.
  const grounds=await p.evaluate(async()=>{
   const out=[],data=async s=>{const a=await requestRender(s,420,true),d=imageCanvas(a).getContext('2d').getImageData(0,0,a.width,a.height);a.close();return d},formats=['screen','phone','album','ticket','poster'],plains=new Map();let n=0;
-  for(const id of jacketLayoutIds.filter(id=>id!=='veil'))for(const ground of jacketGroundsOf(id)){
+  for(const id of jacketLayoutIds.filter(id=>id!=='veil'))for(const ground of id==='plate'?[...jacketGroundIds,'veil-relief']:jacketGroundsOf(id)){
    const [ink,bg,spots]=[['#15202b','#f6efe2','#a33325,#1f5d96'],['#f3ece0','#1b1016','#e0574a,#4f8fd0'],['#15202b','#f0a24e','#7a1c12,#1f3d66']][n%3],format=formats[n%5],seed=100+n%4,at=id+'.'+seed;n++;
    const base={...current.state,tech:1317,typography:'original',layout:'original',format,jacket:undefined,ink,bg,spots},key=at+format+bg;if(!plains.has(key))plains.set(key,await data({...base,jacketLayout:at}));
    const plain=plains.get(key),d=await data({...base,jacketLayout:at+'~'+ground}),same=n%9?true:(await data({...base,jacketLayout:at+'~'+ground})).data.every((v,i)=>v===d.data[i]),[w,h]=[d.width,d.height],plan=jacketPlan(id,seed,w,h),contrast=[];let changed=0,inside=0,all=0;
@@ -182,17 +183,17 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    contrast.sort((a,b)=>a-b);out.push([id+'~'+ground+' '+format+' '+bg,changed/all,inside,contrast[Math.floor(contrast.length*.04)],same]);
   }
   const legacy=await data({...current.state,jacketLayout:'plate.5~rings'}),unknown=await data({...current.state,jacketLayout:'plate.5~no-such-ground'}),none=await data({...current.state,jacketLayout:'plate.5'});
-  return {out,ids:jacketGroundIds.size,listed:new Set(jacketLayoutIds.flatMap(id=>jacketGroundsOf(id))).size,legacy:legacy.data.some((v,i)=>v!==none.data[i]),unknown:unknown.data.every((v,i)=>v===none.data[i])};
+  return {out,ids:jacketGroundIds.size,listed:[...new Set(jacketLayoutIds.flatMap(id=>jacketGroundsOf(id)))].map(v=>v.replace('ground-','')).sort(),legacy:legacy.data.some((v,i)=>v!==none.data[i]),unknown:unknown.data.every((v,i)=>v===none.data[i])};
  });
- assert.equal(grounds.ids,19);assert.equal(grounds.listed,19);assert(grounds.legacy&&grounds.unknown,'old and unknown names');
+ assert.equal(grounds.ids,19);assert.deepEqual(grounds.listed,['cast','dusk','fold','glow','grain','shelf','veil-relief','window']);assert(grounds.legacy&&grounds.unknown,'old and unknown names');
  if(process.env.PAPERS)console.log(grounds.out.sort((a,b)=>a[3]-b[3]).slice(0,25).map(v=>v.join(' ')).join('\n')+'\nfaint\n'+grounds.out.sort((a,b)=>a[1]-b[1]).slice(0,12).map(v=>v.join(' ')).join('\n'));
  // A jacket may cover the page of 'cross', and its type looks for the calmest place.
  for(const [name,changed,inside,contrast,same] of grounds.out){assert(same,'steady '+name);if(name.startsWith('cross~'))continue;assert(changed>.004,'ground seen: '+name+' '+changed);assert.equal(inside,0,'picture over '+name);assert(contrast>=3.9,'legible on '+name+': '+contrast)}
  // What came up lately waits, and a locked background keeps the paper plain.
- const drawn=await p.evaluate(()=>{const axes=settings.axes,art=current.rawState??current.state,draw=n=>{let s=art;return Array.from({length:n},()=>{s=musicArtworkPrepare(generateRaw(s),true);return {tech:s.tech,layout:s.layout,paper:jacketLayoutParse(s._albumBg).paper}})};const mode=document.querySelector('[data-album-bg=image]');mode.click();
+ const drawn=await p.evaluate(()=>{const axes=settings.axes,art=current.rawState??current.state,draw=n=>{let s=art;return Array.from({length:n},()=>{s=musicArtworkPrepare(generateRaw(s),true);const q=jacketLayoutParse(s._albumBg);return {tech:s.tech,layout:s.layout,id:q.id,paper:q.paper}})};const mode=document.querySelector('[data-album-bg=image]');mode.click();
   settings.axes=new Set(['tech','typography','layout','params','background']);const a=draw(300);settings.axes=new Set(['tech']);const b=draw(20);settings.axes=axes;
-  return {techs:new Set(a.map(s=>s.tech)).size,papers:new Set(a.map(s=>s.paper)).size,near:a.filter((s,i)=>a.slice(Math.max(0,i-8),i).some(q=>q.tech===s.tech)).length,cut:a.filter(s=>jacketReachTechs.includes(s.tech)&&![...artCompositions.values()].some(c=>c.tech===s.tech)&&!jacketReachSettings.includes(s.layout)).length,plain:b.every(s=>!s.paper),kept:new Set(b.map(s=>s.layout)).size}});
- assert(drawn.techs>=150&&drawn.papers>=19&&drawn.near<=12&&drawn.cut===0&&drawn.plain,JSON.stringify(drawn));
+  return {techs:new Set(a.map(s=>s.tech)).size,papers:new Set(a.map(s=>s.paper)).size,near:a.filter((s,i)=>a.slice(Math.max(0,i-8),i).some(q=>q.tech===s.tech)).length,cut:a.filter(s=>jacketReachTechs.includes(s.tech)&&![...artCompositions.values()].some(c=>c.tech===s.tech)&&!jacketReachSettings.includes(s.layout)).length,plain:b.every(s=>!s.paper||s.id==='veil'),prints:a.filter(s=>s.paper.startsWith('veil-')).length,bare:a.filter(s=>s.id==='veil'&&!s.paper).length,kept:new Set(b.map(s=>s.layout)).size}});
+ assert(drawn.techs>=150&&drawn.papers>=12&&drawn.prints>=95&&drawn.prints<=185&&!drawn.bare&&drawn.near<=12&&drawn.cut===0&&drawn.plain,JSON.stringify(drawn));
  // No white mat around a jacket, in random order, in the round of the formats and
  // on a new line of lyrics. Colours alone and a locked format keep theirs.
  const mats=await p.evaluate(()=>{const keep={axes:settings.axes,mode:settings.mode},mat=new Set(registry.formats.filter(r=>r[4]==='mat').map(r=>r[0])),from=current.rawState??current.state,run=(n,set)=>{let s={...from,format:'square',...set};return Array.from({length:n},()=>s=musicArtworkPrepare(generateRaw(s),true))};
@@ -219,7 +220,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await p.evaluate(()=>{settings.axes=new Set(['tech','typography','layout','params'])});
  const run=[];for(let i=0;i<10;i++){
   await p.evaluate(()=>{window.before=current});await p.click('#next');await p.waitForFunction(()=>current!==before,null,{timeout:30000});
-  run.push(await p.evaluate(()=>{const s=current.state,plan=jacketLayoutParse(s.jacketLayout);return {id:plan.id,suits:jacketSuits(plan.id,s.tech),holds:jacketPageHolds(current.bitmap.quality),contrast:ArtDirection.contrast(s.ink,s.bg),listed:[...artCompositions.values()].some(c=>c.tech===s.tech)||[...jacketCloseTechs,...jacketReachTechs,...jacketFigureTechs].includes(s.tech)}}));
+  run.push(await p.evaluate(()=>{const s=current.state,plan=jacketLayoutParse(s.jacketLayout);return {id:plan.id+plan.paper,suits:jacketSuits(plan.id,s.tech),holds:jacketPageHolds(current.bitmap.quality),contrast:ArtDirection.contrast(s.ink,s.bg),listed:[...artCompositions.values()].some(c=>c.tech===s.tech)||[...jacketCloseTechs,...jacketReachTechs,...jacketFigureTechs].includes(s.tech)}}));
  }
  run.forEach((s,i)=>{assert(s.suits&&s.listed&&s.contrast>=4.5,JSON.stringify(s));if(i)assert.notEqual(s.id,run[i-1].id)});
  assert(run.filter(s=>s.holds).length>=9,'sheets hold: '+JSON.stringify(run));
