@@ -28,7 +28,7 @@ const jacketLayoutIds=jacketLayoutRows.map(r=>r[0]);
 // Two set type on the picture or its veil. Only solid lettering carries that, so hairlines,
 // tables and veils are kept for the plans with a ground of their own.
 const jacketOverLayouts=new Set(['cross','veil']);
-const jacketOverTechs=new Set([13,28,74,82,155,192,233,261,1144,1154,1166,1186,1208,1311,1312,1316,1317,1318,1320,1322,1327,1329,1330,1333,1334,1335,1342,1345,1346,1347,1353,1355,1357,1358,1359,1363,1364,1365,1369,1370,1371,1374,1381,1383,1394,1395,1400,1401,1411,1426,1427,1428,1447,1450,1452,1454,1466,1472,1473,1475,1486,1489,1491,1493,1494,1496,1500,1525,1528,1533,1535]);
+const jacketOverTechs=new Set([13,28,74,82,155,192,233,261,1144,1154,1166,1186,1208,1311,1312,1316,1317,1318,1320,1322,1327,1329,1330,1333,1334,1335,1342,1345,1346,1347,1353,1355,1357,1358,1359,1363,1364,1365,1369,1370,1371,1374,1381,1383,1394,1395,1400,1401,1411,1426,1427,1428,1447,1450,1452,1454,1466,1472,1473,1475,1486,1489,1491,1493,1494,1496,1500,1525,1528,1533,1535,1545]);
 // Left out: colours of their own, which no jacket has chosen, and three which
 // print a note when the title has no reading in kana. Of Glitch: a title cut in two,
 // one behind a box of bands, and one in signs which are not its own.
@@ -77,7 +77,7 @@ const jacketForeign=new Set([1408,1409,1410,1429,1430,1431,1438,1439,1440,1444,1
 // it truly and come up as well; without it they would show a time of nothing.
 const jacketClocks=[1474,1476];
 // Light itself: on a middle or pale ground it has nothing to shine in.
-const jacketGlows=new Set([1441,1442,1443,1447,1448,1449]);
+const jacketGlows=new Set([1441,1442,1443,1447,1448,1449,1552,1555]);
 const jacketReads=(text,tech)=>!jacketForeign.has(tech)&&!jacketParts(text,tech)&&!(jacketJapanese(text)&&jacketClosed.has(tech));
 // The grounds of a page: see jacket-grounds.js, where they are drawn.
 const jacketGroundRows=[

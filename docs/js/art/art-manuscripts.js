@@ -196,10 +196,39 @@ const {paintChirashi,paintCartouche,paintZuan,paintSecession}=(()=>{
   }
   c.restore();
  }
+ // A full moon in a graded night, with pampas grass in front of it. Only the ears
+ // sway; stems keep their foot. The moon stands clear of the slips on the left.
+ function moonGrass(d){
+  const {ctx:c,w,h,u,accent2,t}=d,roll=i=>opticalArt.random(d.seed%97,i);
+  // The moon is the lighter of the two colours, on a dark page as well.
+  const shade=v=>[1,3,5].reduce((n,k,i)=>n+parseInt(v.slice(k,k+2),16)*[.2126,.7152,.0722][i],0),night=shade(d.bg)<shade(d.ink),[dark,pale]=night?[d.bg,d.ink]:[d.ink,d.bg],stem=night?mixed(pale,accent2,.45):dark;
+  c.save();
+  const sky=c.createLinearGradient(0,0,0,h);
+  sky.addColorStop(0,dark);sky.addColorStop(.42,accent2);sky.addColorStop(1,night?mixed(accent2,pale,.18):mixed(pale,accent2,.14));
+  c.globalAlpha=.9;rect(c,sky,0,0,w,h);c.globalAlpha=1;
+  const r=Math.min(h*.33,w*.27),mx=w*.64,my=h*.47;
+  const halo=c.createRadialGradient(mx,my,r*.96,mx,my,r*1.5);halo.addColorStop(0,pale);halo.addColorStop(1,'transparent');
+  c.globalAlpha=.3;rect(c,halo,0,0,w,h);c.globalAlpha=1;
+  c.fillStyle=pale;c.beginPath();c.arc(mx,my,r,0,Math.PI*2);c.fill();
+  c.globalAlpha=.55;rect(c,pale,w*.3,my+r*.42,w*.5,u*.009);rect(c,accent2,w*.5,my+r*.56,w*.38,u*.006);c.globalAlpha=1;
+  c.lineCap='round';
+  const n=Math.round(Math.max(14,34*w/h/1.6));
+  for(let i=0;i<n;i++){
+   const x=w*(.04+1.02*(i+roll(i)*.8)/n),tall=h*(.2+.4*roll(i+100)*(.55+.45*Math.sin(Math.PI*Math.min(1,x/w)))),wind=Math.sin(t*.8+x/u*1.7)*.018+Math.sin(t*.33+i)*.008;
+   const lean=-u*(.1+.16*roll(i+200)+wind*(1+tall/h*2)),tx=x+lean,ty=h-tall;
+   stroke(c,i%3?stem:accent2,u*.0048,()=>{c.moveTo(x,h+4);c.quadraticCurveTo(x,h-tall*.68,tx,ty)});
+   if(i%2)continue;
+   // The ear hangs from the bent end of its stem.
+   const edge=i%4?pale:mixed(pale,dark,.2);
+   stroke(c,edge,u*.003,()=>{for(let k=0;k<24;k++){const q=k/24,px=tx-lean*.3*q*q,py=ty+tall*.27*q,l=u*(.016+.03*Math.sin(Math.PI*(.12+q*.86)))*(.8+.4*roll(i*31+k));c.moveTo(px,py);c.quadraticCurveTo(px-l*.6,py+l*.12,px-l,py+l*.75)}});
+  }
+  c.restore();
+ }
+ const mixed=(a,b,t)=>'#'+[1,3,5].map(k=>Math.round(parseInt(a.slice(k,k+2),16)*(1-t)+parseInt(b.slice(k,k+2),16)*t).toString(16).padStart(2,'0')).join('');
  function paintCartouche(d){
   const {ctx:c,w,h,u,title,sub,index,a,b,bg,accent,ink}=d;
-  [rainBridge,waveField,mountain][index](d);
-  const groups=d.wrap(title,2),left=index===2;
+  [rainBridge,waveField,mountain,moonGrass][index](d);
+  const groups=d.wrap(title,2),left=index>1;
   // The short edge keeps the slider responsive even on ultrawide canvases.
   const width=u*(.08+.16*a)*scale(d);
   const x=left?.07*w:.93*w-width,y=.056*h+(groups.length<2?b*u*.12:0);

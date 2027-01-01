@@ -19,9 +19,9 @@ const ArtSelection=(()=>{
    // remain opaque so choosing a local face never needs any extra permission.
    return [...matches,...local];
  }
- const suitsTitle=({minGlyphs=1,script},text)=>{
-   const title=(text||'').replace(/\s/g,'');
-   return Array.from(title).length>=minGlyphs&&(script!=='ja'||hasJapanese(title));
+ const suitsTitle=({minGlyphs=1,maxParts=Infinity,script},text)=>{
+   const title=(text||'').replace(/\s/g,''),n=Array.from(title).length,words=(text||'').trim().split(/\s+/).length;
+   return n>=minGlyphs&&(words>1&&!hasJapanese(title)?words:n)<=maxParts&&(script!=='ja'||hasJapanese(title));
  };
  const allAxes=['tech','font','typography','layout','palette','background','params'];
  const lum=hex=>{const a=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return a[0]*.2126+a[1]*.7152+a[2]*.0722};

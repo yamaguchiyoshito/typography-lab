@@ -11,13 +11,13 @@ const artDirectionGroups=["構成・秩序","色彩・刺激","余白・静寂",
 const artDirections=[
  {
   id:"swiss",name:"Swiss Modernism",group:artDirectionGroups[0],
-  look:"swiss",compositions:["swiss-1","swiss-2","swiss-3"],
+  look:"swiss",compositions:["swiss-1","swiss-2","swiss-3","swiss-4"],
   intent:"離れた文字の端や基線を揃えて、視線を次の行へ送る。",
-  composition:"《Der Film》の離れた活字が左端を共有する点に着目。「左端揃え」は主題と副題の左端、「共通基線」は主題の一行目と右の副題の基線、「行末折り返し」は上段の右端と下段の始点を揃える。",
+  composition:"《Der Film》の離れた活字が左端を共有する点に着目。「左端揃え」は主題と副題の左端、「共通基線」は主題の一行目と右の副題の基線、「行末折り返し」は上段の右端と下段の始点を揃え、「吊り線」は大小の語の頭を一本の線に揃える。",
   type:"太い角ゴシックとサンセリフ。字面の端を実測して揃え、和文の助詞や欧文の単語が不自然に分かれない位置で改行する。",
   color:"五組。生成り・白・朱の地に黒、淡い灰青に濃紺、黒地に紙白。主題は一色で組み、三組では副題だけを朱・青・橙に変える。",
   surface:"無地。文字の位置と余白だけで段組みを示す。",
-  avoid:"罫線によるグリッドの強調、助詞だけの行、回転や影、画面外への裁ち落とし。",
+  avoid:"文字が寄りかからない罫線、助詞だけの行、回転や影、画面外への裁ち落とし。",
   input:"副題が空なら主題だけで組み直す。主題が小さくなりすぎるときは副題を折り返す。"
  },
  {
@@ -63,11 +63,11 @@ const artDirections=[
  },
  {
   id:"riso-print",name:"Riso Print",group:artDirectionGroups[3],
-  look:"riso-print",compositions:["riso-print-1","riso-print-2","riso-print-3"],
+  look:"riso-print",compositions:["riso-print-1","riso-print-2","riso-print-3","riso-print-4"],
   intent:"紙の上で二つの版が重なる場所に、第三の色を生む。",
-  composition:"《Riso colors and overprint》の重なりに着目。「二色刷り」は網点を横切る題字、「重ね活字」は傾きの違う二版、「分版見本」は升目ごとのインクの入れ替えで第三の色を作る。",
+  composition:"《Riso colors and overprint》の重なりに着目。「二色刷り」は網点を横切る題字、「重ね活字」は傾きの違う二版、「分版見本」は升目ごとのインクの入れ替えで第三の色を作る。「三つの円盤」は三色の円を重ね、題字を紙の色で残す。",
   type:"太い字の中に網点や下の版が見える面積を確保する。",
-  color:"三組。生成りの紙に、青と朱、紺と桃、深緑と橙の二色を刷る。",
+  color:"三組。生成りの紙に、青と朱、紺と桃、深緑と橙の二色を刷る。「三つの円盤」だけは三色目も使う。",
   surface:"インクを重ねた領域の濃さと、紙が見える版の縁を描き分ける。",
   avoid:"一律の色収差、発光、紙全体を一様に汚すノイズ。"
  },
@@ -113,14 +113,14 @@ const artDirections=[
  },
  {
   id:"wayfinding",name:"Wayfinding",group:artDirectionGroups[0],collection:"editions",example:["北口 →","North Exit"],
-  look:"wayfinding",compositions:["wayfinding-1","wayfinding-2","wayfinding-3"],
+  look:"wayfinding",compositions:["wayfinding-1","wayfinding-2","wayfinding-3","wayfinding-4"],
   intent:"遠くから行き先と方向を読み、近づくと補足を読めるようにする。",
-  composition:"《JR新宿駅サイン計画》の案内欄に着目。「吊り下げ標識」は横長の標識、「駅入口」は上からの標札と下の丸い標識、「誘導柱」は上の矢印と下の行き先に分ける。",
+  composition:"《JR新宿駅サイン計画》の案内欄に着目。「吊り下げ標識」は横長の標識、「駅入口」は上からの標札と下の丸い標識、「誘導柱」は上の矢印と下の行き先に分け、「曲がる案内線」は題名を通路の線に乗せて矢印へ運ぶ。",
   type:"主題は太いゴシックでまとめ、副題の先頭を主題と揃える。",
   color:"三組。黒地に白と黄、生成り地に濃紺と青、青地に白と黄緑。差し色は方向を知らせる欄にだけ使う。",
   surface:"矢印の線と地の境をくっきり保ち、反射や影を加えない。",
   avoid:"入力にない駅名や番号、飾りの路線記号、反射や影。",
-  input:"主題の末尾に矢印（→ ↗ など）を書くと、その向きを案内欄に移す。"
+  input:"主題の末尾に矢印（→ ↗ など）を書くと、その向きを案内欄と線の行き先に移す。"
  },
  {
   id:"concrete-poetry",name:"Concrete Poetry",group:artDirectionGroups[2],collection:"editions",example:["ここではきものをぬぐ",""],
@@ -135,9 +135,9 @@ const artDirections=[
  },
  {
   id:"art-deco",name:"Art Deco",group:artDirectionGroups[0],collection:"editions",example:["NIGHT EXPRESS","夜行便"],
-  look:"art-deco",compositions:["art-deco-1","art-deco-2","art-deco-3"],
+  look:"art-deco",compositions:["art-deco-1","art-deco-2","art-deco-3","art-deco-4"],
   intent:"手前の題字と遠くの一点を結び、画面の奥行きを作る。",
-  composition:"《Étoile du Nord》の線路が集まる一点に着目。「夜行線」は正面の遠近、「斜光の走路」は片側へ寄せた消失点、「扇の舞台」は弧に沿う題字と扇状の光で組む。",
+  composition:"《Étoile du Nord》の線路が集まる一点に着目。「夜行線」は正面の遠近、「斜光の走路」は片側へ寄せた消失点、「扇の舞台」は弧に沿う題字と扇状の光で組み、「段の塔」は一段に一字を積んで光の集まる先を塔の頂にする。",
   type:"幾何学的なサンセリフ。太い見出しの字間を測り、副題は細く外縁に配する。",
   color:"三組。深い紺・葡萄色・深緑の地に象牙色の文字。黄銅色を光源と線に、地に近い明るい面を奥行きに使う。",
   surface:"一点に集まる明暗の面と、細く先細りする線で距離を示す。",
@@ -145,12 +145,12 @@ const artDirections=[
  },
  {
   id:"edo-lettering",name:"Edo Lettering",group:artDirectionGroups[3],collection:"editions",example:["花見小路","春の寄席"],
-  look:"edo-lettering",compositions:["edo-lettering-1","edo-lettering-2","edo-lettering-3"],
+  look:"edo-lettering",compositions:["edo-lettering-1","edo-lettering-2","edo-lettering-3","edo-lettering-4"],
   intent:"縦札いっぱいに名前を組み、隣り合う字の間に細い白を残す。",
-  composition:"《浅草歌舞伎の看板》の列の高さ、《人形町・末廣のビラ》の右肩上がり、《木版千社札》の白抜きに着目。「芝居看板」は上下端を揃え、「寄席ビラ」は右肩を上げ、「抜き千社札」は二本の枠の中で名を抜く。",
+  composition:"《浅草歌舞伎の看板》の列の高さ、《人形町・末廣のビラ》の右肩上がり、《木版千社札》の白抜きに着目。「芝居看板」は上下端を揃え、「寄席ビラ」は右肩を上げ、「抜き千社札」は二本の枠の中で名を抜き、「提灯」は胴の丸みに沿って名を曲げる。",
   type:"極太の明朝を太らせて使う。縦札の幅いっぱいに組み、脇の細い列に副題を通す。",
   color:"三組。生成り地に墨と朱、紙白に墨と深緑、黒地に生成りと朱。墨と紙を軸に、色は枠と脇の列に絞る。",
-  surface:"平らな墨と紙の間に細い白を残す。内へ丸めた字面と右肩を持ち上げた字面は構図ごとに分ける。",
+  surface:"平らな墨と紙の間に細い白を残す。内へ丸めた字面と右肩を持ち上げた字面は構図ごとに分ける。提灯だけは夜の地に置き、内側から灯す。",
   avoid:"架空の屋号や落款、入力した名前の無意味な反復。"
  },
  {
@@ -176,11 +176,11 @@ const artDirections=[
  },
  {
   id:"de-stijl",name:"De Stijl",group:artDirectionGroups[0],collection:"editions",example:["水平と垂直","HORIZONTAL VERTICAL"],
-  look:"de-stijl",compositions:["de-stijl-1","de-stijl-2","de-stijl-3"],
+  look:"de-stijl",compositions:["de-stijl-1","de-stijl-2","de-stijl-3","de-stijl-4"],
   intent:"文字の縦画と横画を、紙面を分割する線の一部にする。",
-  composition:"《De Stijl》の誌名と図形に共通する線幅、《NB 73/74》の交差に着目。「活字の分割」は字画に縦横の切れ目を通し、「直交する語」は縦横の語を交わらせ、「封筒の余白」は左辺に立てた題字で紙面を区切る。",
+  composition:"《De Stijl》の誌名と図形に共通する線幅、《NB 73/74》の交差に着目。「活字の分割」は字画に縦横の切れ目を通し、「直交する語」は縦横の語を交わらせ、「封筒の余白」は左辺に立てた題字で紙面を区切り、「升目の住人」は一字ずつ大きさの違う部屋に入れる。",
   type:"太い活字に縦横の切れ目を通す。漢字は細い画が残る幅で切る。",
-  color:"三組。温かい白・灰白・紙白の地に墨。差し色は組ごとに赤・青・黄の一色だけ。",
+  color:"三組。温かい白・灰白・紙白の地に墨。差し色は組ごとに赤・青・黄の一色だけで、「升目の住人」だけは二色目を一部屋に使う。",
   surface:"水平線と垂直線の太さを揃え、紙端へつながる大きな余白を取る。",
   avoid:"斜線、曲線の飾り、無関係な色面の散布、細い画を消す分割。"
  },
@@ -226,12 +226,12 @@ const artDirections=[
  },
  {
   id:"psychedelic",name:"Psychedelic",group:artDirectionGroups[1],collection:"editions",example:["波のうえ 波のした","TIDAL FORMS"],
-  look:"psychedelic",compositions:["psychedelic-1","psychedelic-2","psychedelic-3"],
+  look:"psychedelic",compositions:["psychedelic-1","psychedelic-2","psychedelic-3","psychedelic-4"],
   intent:"上下の行の輪郭を噛み合わせ、言葉を一枚の模様にする。",
-  composition:"《Eric Burdon and the Animals》の頭飾りに沿う文字に着目。「うねりの継ぎ目」は一本の波を上下で分け合い、「双つの渦」は左右のふくらみを入れ替え、「くびれたアーチ」は中央をしぼる。",
+  composition:"《Eric Burdon and the Animals》の頭飾りに沿う文字に着目。「うねりの継ぎ目」は一本の波を上下で分け合い、「双つの渦」は左右のふくらみを入れ替え、「くびれたアーチ」は中央をしぼり、「膨らむ円」は題字を球の縁まで押し広げる。",
   type:"丸みのある太字。隣の行が伸びた部分で一方を縮め、字の内側に空間を残す。",
   color:"三組。紫地に黄、青地に桃、橙地に濃紫。文字と地の明度差を保ち、上下の境界と外側の線に別の色を通す。",
-  surface:"輪郭が続く曲面に文字を刷り、副題を波の外へ出す。",
+  surface:"輪郭が続く曲面に文字を刷り、副題を波の外へ出す。球の外の輪はゆっくり波打つ。",
   avoid:"一字ずつの不規則な回転、読めないほどの圧縮、激しい明滅。"
  },
  {
@@ -266,13 +266,13 @@ const artDirections=[
  },
  {
   id:"cartouche",name:"浮世絵の題簽",group:artDirectionGroups[3],collection:"folios",example:["大橋あたけの夕立","名所江戸百景"],
-  look:"cartouche",compositions:["cartouche-1","cartouche-2","cartouche-3"],
+  look:"cartouche",compositions:["cartouche-1","cartouche-2","cartouche-3","cartouche-4"],
   intent:"風景に残った余白を選んで主札と脇札を差し、絵と字の読み順を作る。",
-  composition:"《大はしあたけの夕立》の橋と《神奈川沖浪裏》の波に着目。「雨の大橋」は橋の斜線、「波間の札」は波の縁、「山の端」は山の稜線に札を対置する。",
+  composition:"《大はしあたけの夕立》の橋と《神奈川沖浪裏》の波に着目。「雨の大橋」は橋の斜線、「波間の札」は波の縁、「山の端」は山の稜線、「月に薄」は満月と風に揺れる穂に札を対置する。",
   type:"太い明朝体か行書体を縦に組む。主札を大きく、脇札の列を細く扱う。",
   color:"三組。藍・群青・深緑の風景に、朱か赤茶の主札。最も強い色を主札だけに使う。",
   surface:"紙の色を残し、重なる面を限られた色で分ける。",
-  avoid:"版元や署名の創作、札の無関係な増殖、主札で橋・波・峰を隠す構図。"
+  avoid:"版元や署名の創作、札の無関係な増殖、主札で橋・波・峰・月を隠す構図。"
  },
  {
   id:"zuan",name:"近代図案文字",group:artDirectionGroups[0],collection:"folios",example:["認識のかたち","都市と文字"],
@@ -297,19 +297,19 @@ const artDirections=[
  },
  {
   id:"secession",name:"Vienna Secession",group:artDirectionGroups[0],collection:"folios",example:["SECESSION WIEN","Ausstellung"],
-  look:"secession",compositions:["secession-1","secession-2","secession-3"],
+  look:"secession",compositions:["secession-1","secession-2","secession-3","secession-4"],
   intent:"揃えた活字の面から一画だけを伸ばし、空白の広さを測る。",
-  composition:"分離派展ポスターで文字の塊が正方形の一辺に揃う点に着目。「天に伸びる字」は下から上、「垂れる行」は上から下、「側面の活字」は横から内へ一画を延ばす。",
+  composition:"分離派展ポスターで文字の塊が正方形の一辺に揃う点に着目。「天に伸びる字」は下から上、「垂れる行」は上から下、「側面の活字」は横から内へ一画を延ばし、「市松の門」は市松の帯で塊の四辺を囲む。",
   type:"幾何学的な角ゴシックで段の幅を揃え、行間を狭く取る。",
-  color:"三組。白に近い紙に墨か青墨。渋金を線の先端の印に、細い罫に墨を使う。",
+  color:"三組。白に近い紙に墨か青墨。渋金を線の先端の印と門の石に、細い罫に墨を使う。",
   surface:"四角い活字面と、その外に残す広い余白の割合を変える。",
   avoid:"全面に広がる金の装飾、文字の端を揃えない配置。"
  },
  {
   id:"polish",name:"Polish Poster",group:artDirectionGroups[1],collection:"folios",example:["声の入口","THE VOICE"],
-  look:"polish",compositions:["polish-1","polish-2","polish-3"],
-  intent:"題名から一字を取り出して大きな形に変え、縁に沿う小さな文字で読み直す。",
-  composition:"《Wozzeck》の強い一形に着目。「切り抜いた声」は字の内側、「椅子の上の一字」は折れた座面、「反転する入口」は紙の裂け目を一つの形にする。",
+  look:"polish",compositions:["polish-1","polish-2","polish-3","polish-4"],
+  intent:"題名から一字か全文を取り出して大きな形に変え、文字で読み直す。",
+  composition:"《Wozzeck》の強い一形に着目。「切り抜いた声」は字の内側、「椅子の上の一字」は折れた座面、「反転する入口」は紙の裂け目、「瞳の切り紙」は題名を収めた瞳を一つの形にする。",
   type:"Klee や行書体の手書きの揺れを活かす。大きな一字を図にしても、小さい題字には元の一字を含む全文を残す。",
   color:"三組。紙色に墨、そこへ朱が二組、青が一組。強い色は大きな一形にだけ使う。",
   surface:"色面を切った隙間に紙を見せる。",
@@ -461,9 +461,9 @@ const artDirections=[
  },
  {
   id:"neon",name:"ネオン管の筆跡",group:artDirectionGroups[1],collection:"readings",example:["認識のかたち",""],
-  look:"neon",compositions:["neon-1","neon-2","neon-3"],
+  look:"neon",compositions:["neon-1","neon-2","neon-3","neon-4"],
   intent:"管がどこから点き、どこで折り返すかで、文字を書く順序を見せる。",
-  composition:"《Save Me》の下線と《Rückenfigur》の字ごとの反転に着目。「二色の筆跡」は字と下線、「折り返し」は行末の管、「一字ずつの反転」は字ごとの向きで線をつなぐ。",
+  composition:"《Save Me》の下線と《Rückenfigur》の字ごとの反転に着目。「二色の筆跡」は字と下線、「折り返し」は行末の管、「一字ずつの反転」は字ごとの向き、「環の看板」は題名を囲む円い管で線をつなぐ。",
   type:"選んだ書体の輪郭を生かし、字の内側に暗い空間を残す。",
   color:"三組。暗い地に青紫と赤、橙と水色、青緑と桃色。一色目を字に、二色目を戻りの管に使う。",
   surface:"明るい芯と周囲の淡い光を分ける。光の先端が文字を左から右へ走り、通った後に残光がゆっくり消える。",

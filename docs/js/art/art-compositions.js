@@ -5,6 +5,7 @@
 // params: ranges for the two sliders. preview: curated starting values.
 // palettes: indices into the look's colours when only some of them fit.
 // minGlyphs, script: titles for which the technique has something to show.
+// maxParts: how many signs, or words of a Latin phrase, it can house one by one.
 const artCompositions=new Map();
 function addArtComposition(composition){
  if(artCompositions.has(composition.id))throw Error('Duplicate Art Direction composition '+composition.id);
@@ -116,6 +117,21 @@ addArtPageSeries("binding",1513,3,[[15,85],[18,82]],[65,45]);
 addArtPageSeries("emboss",1516,3,[[15,85],[36,82]],[65,65]);
 addArtPageSeries("ligature",1519,3,[[15,85],[18,82]],[56,52]);
 addArtPageSeries("rephrase",1522,3,[[15,85],[18,82]],[85,55]);
+// One more each, drawn as a single thing: see art-figures.js.
+function addArtFigure(name,tech,params,preview,more={}){
+ artPageTechs.add(tech);addArtComposition({id:name+"-4",tech,params,preview,...more});
+}
+addArtFigure("swiss",1545,[[20,80],[20,80]],[50,45],{palettes:[3,0,1,2,4]});
+addArtFigure("riso-print",1546,[[48,81],[20,75]],[62,45]);
+addArtFigure("art-deco",1547,[[35,90],[30,85]],[62,60],{maxParts:9});
+addArtFigure("de-stijl",1548,[[30,75],[20,70]],[52,42],{maxParts:10});
+addArtFigure("psychedelic",1549,[[25,75],[25,80]],[50,50]);
+addArtFigure("cartouche",1550,[[45,90],[20,65]],[72,42]);
+addArtFigure("polish",1551,[[30,80],[20,80]],[55,50]);
+addArtFigure("neon",1552,[[70,100],[30,81]],[100,65]);
+addArtFigure("wayfinding",1553,[[15,60],[25,80]],[32,50]);
+addArtFigure("secession",1554,[[15,75],[25,75]],[45,45]);
+addArtFigure("edo-lettering",1555,[[40,85],[35,85]],[62,62],{maxParts:14});
 // General techniques, each within the range that keeps the rule of its
 // direction. They draw the title in ink and ground, without accents, and accept
 // another layout or lettering. They come after the page compositions of a direction.

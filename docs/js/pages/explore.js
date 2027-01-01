@@ -55,7 +55,7 @@ $('textInput').oninput=()=>{syncPaletteText();syncGalleryUrl();clearTimeout(debo
 for(let id of ['customInk','customBg'])$(id).oninput=()=>setPalette({name:'任意色',ink:$('customInk').value,bg:$('customBg').value});
 const cache=new Map(),queue=new Map();let frame=null,ready=false,busy=null,timer=null,requestId=0;
 const origin=location.protocol==='file:'?'*':location.origin;
-function createFrame(){if(frame)return;frame=document.createElement('iframe');frame.className='preview-frame';frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.title='組合せ描画';frame.src='./lab.html?thumbnail=1&v=4702ddd6';document.body.append(frame)}
+function createFrame(){if(frame)return;frame=document.createElement('iframe');frame.className='preview-frame';frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.title='組合せ描画';frame.src='./lab.html?thumbnail=1&v=010ee2af';document.body.append(frame)}
 function setImage(el,src){if(!el||!src)return;let node=el.querySelector('.preview');if(node?.tagName==='IMG')return;let im=document.createElement('img');im.className='preview';im.alt=el.getAttribute('aria-label')+'のプレビュー';im.src=src;node.replaceWith(im)}
 function pump(){if(!ready||busy)return;for(let [key,job] of queue){queue.delete(key);if(cache.has(key))continue;busy={key,id:++requestId};frame.contentWindow.postMessage({type:'typography-preview',id:job.id,text:job.text,subtitle:job.subtitle,ink:job.ink,bg:job.bg,previewWidth:640,typography:job.typography,layout:job.layout,background:job.background,format:job.format,silhouette:job.silhouette,requestId:busy.id},origin);timer=setTimeout(()=>{busy=null;pump()},10000);return}}
 const jobs=new Map();

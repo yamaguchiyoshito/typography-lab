@@ -162,7 +162,8 @@ function drawArtStudy({direction,index},a,b){
  ctx.save();
  try{
   ctx.fillStyle=d.bg;ctx.fillRect(0,0,d.w,d.h);
-  if(d.title)painters[direction](d);
+  // The fourth composition of a direction may be drawn apart from its first three.
+  if(d.title)(index===3&&artFigures[direction]||painters[direction])(d);
   else if(d.sub)d.fit(d.sub,W*.08,d.h*.15,W*.84,d.h*.7);
  }finally{ctx.restore()}
 }
