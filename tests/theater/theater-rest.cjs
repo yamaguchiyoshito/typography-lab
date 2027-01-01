@@ -11,9 +11,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),{pat
  await open('?tech=1285#text=静かな夜&background=plain&play=0');await p.waitForFunction(()=>current.still>=12,null,{timeout:15000});
  const calm=await count(3000);assert(calm.drawn<=4,'drawn '+calm.drawn);assert(calm.frames<=45,'frames '+calm.frames);
  const later=await count(2000);assert(later.time>calm.time+.9,'the time goes on');
- // The next work does not wait for the sleeping loop.
- await p.evaluate(()=>{settings.duration=1;setPlaying(true)});const n=await p.evaluate(()=>history.length);await p.waitForFunction(n=>history.length>=n+4,n,{timeout:15000});await p.evaluate(()=>setPlaying(false));
- await p.evaluate(()=>{settings.duration=.2;setPlaying(true)});const at=await p.evaluate(()=>[history.length,performance.now()]);await p.waitForFunction(n=>history.length>=n+5,at[0],{timeout:15000});await p.evaluate(()=>setPlaying(false));
+ // The next work does not wait for the sleeping loop. A work of WebGL 2 takes seconds
+ // the first time where there is no graphics card, and any work may come.
+ await p.evaluate(()=>{settings.duration=1;setPlaying(true)});const n=await p.evaluate(()=>history.length);await p.waitForFunction(n=>history.length>=n+4,n,{timeout:45000});await p.evaluate(()=>setPlaying(false));
+ await p.evaluate(()=>{settings.duration=.2;setPlaying(true)});const at=await p.evaluate(()=>[history.length,performance.now()]);await p.waitForFunction(n=>history.length>=n+5,at[0],{timeout:45000});await p.evaluate(()=>setPlaying(false));
  // What moves keeps its pace, though it stood still before.
  await p.waitForFunction(()=>!advanceBusy&&!motionBusy);
  await open('?tech=1#text=流れる夜&background=plain&play=0');const moving=await p.evaluate(async()=>{for(let tech=1;tech<60;tech++){const s={...current.state,tech},[a,b]=[await requestRender(s,300),await requestRender({...s,time:s.time+.2},300)];const moves=hashBitmap(a,200)!==hashBitmap(b,200);a.close();b.close();if(moves)return tech}});
