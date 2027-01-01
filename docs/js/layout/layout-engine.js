@@ -2,6 +2,7 @@
 // are unchanged; source columns are moved as alpha-preserving visual fragments.
 let typographyMode='original',layoutMode='original';
 const arrangementCanvas=document.createElement('canvas'),arrangementCtx=arrangementCanvas.getContext('2d',{willReadFrequently:true});
+const partsCanvas=document.createElement('canvas'),partsCtx=partsCanvas.getContext('2d',{willReadFrequently:true});
 function arrangedGlyph(g,i,n,type,layout){
  const u=n>1?i/(n-1):.5,mid=u-.5,cols=Math.ceil(Math.sqrt(n*W/H)),rows=Math.ceil(n/cols),CX=W/2,CY=H/2;
  let x=g.x,y=CY,s=1,sx=1,sy=1,angle=0;
@@ -126,29 +127,102 @@ function arrangementRenderTarget(){
  highResCtx.setTransform(width/W,0,0,height/H,0,0);
  return {canvas:highResSource,ctx:highResCtx,ratio:Math.min(width/W,height/H),enlargement};
 }
+// Where the cuts between the letters belong, and how far each may move: as far as the
+// ink of the one letter reaches over to the other. A technique may set every letter in
+// its box, or draw the word in one piece; then it is kerned and they stand elsewhere.
+// Many draw a letter a little larger.
+const larger=1.1;
+function letterCuts(){
+ return analysisCache.letterCuts??=(()=>{
+  ctx.save();ctx.font=font(fs);const text=glyphs.map(g=>g.ch),width=s=>ctx.measureText(s).width,start=(W-width(text.join('')))/2;
+  const kerned=glyphs.map((g,i)=>start+width(text.slice(0,i+1).join(''))-g.w/2-g.x);
+  const ways=[glyphs.map(()=>0),...kerned.some(d=>Math.abs(d)>.2)?[kerned]:[]].map(moved=>glyphs.slice(1).map((g,i)=>{
+   // Half way into a letter at most, but all the way over a space.
+   const a=glyphs[i],end=a.x+a.w/2+moved[i],begin=g.x-g.w/2+moved[i+1],into=({ch,w})=>ch.trim()?w/2:w;
+   return {at:(end+begin)/2,left:g.ch.trim()?Math.max(end-into(a),begin+g.w/2+inkMetrics(g).left*larger):Infinity,right:a.ch.trim()?Math.min(begin+into(g),end-a.w/2+inkMetrics(a).right*larger):-Infinity};
+  }));
+  ctx.restore();return ways;
+ })();
+}
+// The way down between two letters which cuts the least ink, for each row the first
+// column of the right letter. It stays at the column `at` unless ink is in the way.
+function inkSeam({data,width,height},paper,at,lo,hi){
+ const n=hi-lo+1,from=new Int16Array(n*height),path=new Int32Array(height),near=Float64Array.from({length:n},(_,k)=>Math.abs(lo+k-at)/(n*height)); // all the way down less than one pixel of ink
+ let cost=new Float64Array(n),next=new Float64Array(n),above=new Float64Array(n+1),ink=new Float64Array(n+1);
+ for(let y=0;y<height;y++){
+  // ink[k] is the pixel left of the cut k, ink[k+1] the one right of it.
+  const row=y*n;let empty=true;
+  for(let k=0,x=lo-1,j=(y*width+x)*4;k<=n;k++,x++,j+=4){
+   const R=data[j]-paper[0],G=data[j+1]-paper[1],B=data[j+2]-paper[2];
+   if(x<0||x>=width||!R&&!G&&!B||!data[j+3])ink[k]=0;else{ink[k]=Math.max(Math.abs(R),Math.abs(G),Math.abs(B))*data[j+3]/65025;empty=false}
+  }
+  // Nothing to cut here, and nothing to go around before the next ink.
+  if(empty){for(let k=0;k<n;k++)from[row+k]=k;[above,ink]=[ink,above];continue}
+  const step=k=>Math.min(above[k],ink[k])+.001;
+  for(let k=0;k<n;k++){next[k]=cost[k];from[row+k]=k;if(k&&next[k-1]+step(k)<next[k]){next[k]=next[k-1]+step(k);from[row+k]=from[row+k-1]}}
+  for(let k=n-2;k>=0;k--)if(next[k+1]+step(k+1)<next[k]){next[k]=next[k+1]+step(k+1);from[row+k]=from[row+k+1]}
+  for(let k=0;k<n;k++)next[k]+=Math.min(ink[k],ink[k+1])+near[k];
+  [cost,next]=[next,cost];[above,ink]=[ink,above];
+ }
+ const least=Math.min(...cost);let k=cost.indexOf(least);
+ for(let y=height-1;y>=0;y--){path[y]=lo+k;k=from[y*n+k]}
+ return {path,cost:least};
+}
+// Returns the letters side by side in `image`. `ox` of a part is where the first
+// column of the image would lie on the page, seen from that part.
 function extractArrangement(source,region){
  const {x:ox,y:oy,w:logicalW,h:logicalH}=region,sw=source.width,sh=source===canvas?Math.min(source.height,Math.round(logicalH*DPR)):source.height,rx=sw/logicalW,ry=sh/logicalH;
  if(arrangementCanvas.width!==sw||arrangementCanvas.height!==sh){arrangementCanvas.width=sw;arrangementCanvas.height=sh}
  arrangementCtx.clearRect(0,0,sw,sh);arrangementCtx.drawImage(source,0,0,sw,sh,0,0,sw,sh);
- const image=arrangementCtx.getImageData(0,0,sw,sh),data=image.data,hex=Number.parseInt(bg().slice(1),16),R=hex>>16,G=hex>>8&255,B=hex&255;
- const n=glyphs.length,cut=x=>Math.max(0,Math.min(sw,Math.round((x-ox)*rx))),parts=glyphs.map((g,i)=>({g,left:i?cut(g.x-g.w/2):0,right:i<n-1?cut(glyphs[i+1].x-glyphs[i+1].w/2):sw,minX:sw,minY:sh,maxX:-1,maxY:-1}));
+ let image=arrangementCtx.getImageData(0,0,sw,sh),data=image.data;const hex=Number.parseInt(bg().slice(1),16),R=hex>>16,G=hex>>8&255,B=hex&255;
+ const n=glyphs.length,cut=x=>Math.max(0,Math.min(sw,Math.round((x-ox)*rx))),parts=glyphs.map((g,i)=>({g,left:i?cut(g.x-g.w/2):0,right:i<n-1?cut(glyphs[i+1].x-glyphs[i+1].w/2):sw,minX:sw,minY:sh,maxX:-1,maxY:-1,ox}));
  // Glyphs touch edge to edge. Halfway between two centres would lie inside a wide
- // letter next to a narrow space, and cut its side off.
+ // letter next to a narrow space, and cut its side off. Where ink reaches over the
+ // edge, the cut goes around it.
+ // Only the rows with ink are looked at; the empty ones above and below become transparent at once.
+ const pixels=new Uint32Array(data.buffer),blank=(255<<24|B<<16|G<<8|R)>>>0,inked=y=>{for(let j=y*sw,end=j+sw;j<end;j++)if(pixels[j]!==blank)return true;return false};
+ let top=0,bottom=sh;while(top<bottom&&!inked(top))top++;while(bottom>top&&!inked(bottom-1))bottom--;
+ pixels.fill(0,0,top*sw);pixels.fill(0,bottom*sw);
+ const rows={data:data.subarray(top*sw*4),width:sw,height:bottom-top},paper=[R,G,B],ways=letterCuts(),cuts=ways.map(way=>{let past=0;return way.map(({at,left,right})=>{
+  const c=Math.max(past,cut(at)),lo=Math.max(past,Math.min(c,Math.floor((left-ox)*rx-1))),hi=Math.min(sw,Math.max(c,Math.ceil((right-ox)*rx+1)));past=hi;
+  return lo<hi||ways.length>1?inkSeam(rows,paper,c,lo,hi):null;
+ })});
+ // The right way is the one which cuts less ink. Where it still cuts about as much as
+ // a straight cut, there is no gap to go through (a pattern, a picture): cut straight.
+ const total=c=>c.reduce((n,s)=>n+(s?.cost??0),0),seams=cuts.reduce((a,b)=>total(b)<total(a)?b:a).map((s,i)=>{
+  const x=parts[i].right;if(!s?.path.some(v=>v!==x))return null;
+  return s.cost<inkSeam(rows,paper,x,x,x).cost*(s.cost<fs*ry*.12?.8:.5)?s.path:null;
+ });
+ if(seams.some(Boolean))({image,data}=separateParts(image,parts,seams,rx,top,bottom));
  // Scan contiguous rows within each source column, preserving antialiasing.
- for(const part of parts)for(let y=0;y<sh;y++)for(let x=part.left,j=(y*sw+x)*4;x<part.right;x++,j+=4){
+ for(const part of parts)for(let y=top;y<bottom;y++)for(let x=part.left,j=(y*image.width+x)*4;x<part.right;x++,j+=4){
   if(data[j]===R&&data[j+1]===G&&data[j+2]===B){data[j+3]=0;continue}
   if(data[j+3]===0)continue;part.minX=Math.min(part.minX,x);part.maxX=Math.max(part.maxX,x);part.minY=Math.min(part.minY,y);part.maxY=Math.max(part.maxY,y);
  }
- return {image,parts,rx,ry,ox,oy};
+ return {image,parts,rx,ry,oy};
+}
+// A letter and the part of its neighbour above or below it share columns. Each part
+// gets columns of its own.
+function separateParts(image,parts,seams,rx,top,bottom){
+ const {width,height}=image,edges=[new Int32Array(bottom-top)];
+ parts.forEach(({right},i)=>{const before=edges[i],seam=seams[i];edges.push(before.map((x,y)=>Math.max(x,seam?seam[y]:right)))});
+ const spans=parts.map((_,i)=>[edges[i].reduce((m,x)=>Math.min(m,x)),edges[i+1].reduce((m,x)=>Math.max(m,x))]);
+ const out=new ImageData(spans.reduce((n,[l,r])=>n+r-l,0),height),from=new Uint32Array(image.data.buffer),to=new Uint32Array(out.data.buffer);let place=0;
+ parts.forEach((part,i)=>{
+  const [l,r]=spans[i],shift=place-l,start=edges[i],end=edges[i+1];
+  for(let y=top;y<bottom;y++){const s=start[y-top];to.set(from.subarray(y*width+s,y*width+end[y-top]),y*out.width+s+shift)}
+  part.left=place;part.right=place+=r-l;part.ox-=shift/rx;
+ });
+ return {image:out,data:out.data};
 }
 function refineArrangement(extracted,enlargement){
  // WebGL owns its own bounded render surface including the history buffers.
  // Replaying it for a cropped area would change the shader frame.
  if(mode>=1000&&mode<1096)return null;
  const active=extracted.parts.filter(p=>p.maxX>=p.minX);if(!active.length)return null;
- const {rx,ry,ox,oy}=extracted,pad=4;
- const x=Math.max(0,Math.floor(ox+Math.min(...active.map(p=>p.minX))/rx-pad)),y=Math.max(0,Math.floor(oy+Math.min(...active.map(p=>p.minY))/ry-pad));
- const r=Math.min(W,Math.ceil(ox+(Math.max(...active.map(p=>p.maxX))+1)/rx+pad)),b=Math.min(H,Math.ceil(oy+(Math.max(...active.map(p=>p.maxY))+1)/ry+pad));
+ const {rx,ry,oy}=extracted,pad=4;
+ const x=Math.max(0,Math.floor(Math.min(...active.map(p=>p.ox+p.minX/rx))-pad)),y=Math.max(0,Math.floor(oy+Math.min(...active.map(p=>p.minY))/ry-pad));
+ const r=Math.min(W,Math.ceil(Math.max(...active.map(p=>p.ox+(p.maxX+1)/rx))+pad)),b=Math.min(H,Math.ceil(oy+(Math.max(...active.map(p=>p.maxY))+1)/ry+pad));
  const w=Math.max(1,r-x),h=Math.max(1,b-y),ratio=resolutionBudget(w,h,DPR*enlargement*1.15);
  if(ratio<=Math.min(rx,ry)*1.25)return null;
  const width=Math.max(1,Math.floor(w*ratio)),height=Math.max(1,Math.floor(h*ratio));
@@ -164,17 +238,18 @@ function applyTypographyLayout(source=canvas,target=null){
  const placed=currentPlacements(),enlargement=target?.enlargement??Math.max(1,...placed.map(({p})=>Math.max(p.sx,p.sy)));
  let extracted=extractArrangement(source,{x:0,y:0,w:W,h:H}),baseRatio=Math.min(extracted.rx,extracted.ry);
  const refined=refineArrangement(extracted,enlargement);if(refined)extracted=refined;
- const {image,parts,rx,ry,ox,oy}=extracted;
- arrangementResolution={baseRatio,ratio:Math.min(rx,ry),refined:!!refined,width:image.width,height:image.height,enlargement};
- arrangementCtx.putImageData(image,0,0);
+ const {image,parts,rx,ry,oy}=extracted,sheet=image.width===arrangementCanvas.width?arrangementCanvas:partsCanvas;
+ arrangementResolution={baseRatio,ratio:Math.min(rx,ry),refined:!!refined,width:arrangementCanvas.width,height:image.height,enlargement};
+ if(sheet===partsCanvas&&(sheet.width!==image.width||sheet.height!==image.height)){sheet.width=image.width;sheet.height=image.height}
+ (sheet===partsCanvas?partsCtx:arrangementCtx).putImageData(image,0,0);
  const active=placed.map(({i,p})=>({...parts[i],p})).filter(p=>p.maxX>=p.minX);
  if(!active.length){if(source!==canvas){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.drawImage(source,0,0,W,H);ctx.restore()}return}
  let l=Infinity,r=-Infinity,top=Infinity,bottom=-Infinity;
- for(const part of active){const {g,p,minX,minY,maxX,maxY}=part,c=Math.cos(p.angle),s=Math.sin(p.angle);for(const X of [minX,maxX+1])for(const Y of [minY,maxY+1]){const x=(ox+X/rx-g.x)*p.sx,y=(oy+Y/ry-H/2)*p.sy,ax=p.x+x*c-y*s,ay=p.y+x*s+y*c;l=Math.min(l,ax);r=Math.max(r,ax);top=Math.min(top,ay);bottom=Math.max(bottom,ay)}}
+ for(const part of active){const {g,p,ox,minX,minY,maxX,maxY}=part,c=Math.cos(p.angle),s=Math.sin(p.angle);for(const X of [minX,maxX+1])for(const Y of [minY,maxY+1]){const x=(ox+X/rx-g.x)*p.sx,y=(oy+Y/ry-H/2)*p.sy,ax=p.x+x*c-y*s,ay=p.y+x*s+y*c;l=Math.min(l,ax);r=Math.max(r,ax);top=Math.min(top,ay);bottom=Math.max(bottom,ay)}}
  const {f,dx,dy}=placementFit(l,r,top,bottom);
  ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle=bg();ctx.fillRect(0,0,W,H);ctx.translate(dx,dy);ctx.scale(f,f);
- for(const part of active){const {g,p,minX,minY,maxX,maxY}=part,w=maxX-minX+1,h=maxY-minY+1;ctx.save();ctx.globalAlpha=p.alpha??1;ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.scale(p.sx,p.sy);ctx.imageSmoothingQuality='high';
- const draw=(dx=0,dy=0)=>ctx.drawImage(arrangementCanvas,minX,minY,w,h,ox+minX/rx-g.x+dx,oy+minY/ry-H/2+dy,w/rx,h/ry);
+ for(const part of active){const {g,p,ox,minX,minY,maxX,maxY}=part,w=maxX-minX+1,h=maxY-minY+1;ctx.save();ctx.globalAlpha=p.alpha??1;ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.scale(p.sx,p.sy);ctx.imageSmoothingQuality='high';
+ const draw=(dx=0,dy=0)=>ctx.drawImage(sheet,minX,minY,w,h,ox+minX/rx-g.x+dx,oy+minY/ry-H/2+dy,w/rx,h/ry);
  if(p.weight){const d=fs*p.weight*.35;for(const [x,y] of [[-d,0],[d,0],[0,-d],[0,d]])draw(x,y)}draw();ctx.restore()}
  ctx.restore();
 }
