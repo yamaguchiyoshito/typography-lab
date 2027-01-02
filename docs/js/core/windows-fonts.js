@@ -6,10 +6,6 @@
 const onWindows=/Windows/.test(navigator.userAgent);
 // The name, and for its weights the faces to try, by their full names.
 const windowsFaces=[
- ['Hiragino Sans',{'100 500':['BIZ UDGothic','Yu Gothic Medium'],'600 900':['BIZ UDGothic Bold','Yu Gothic Bold']}],
- ['Hiragino Mincho ProN',{'100 500':['BIZ UDMincho Medium','BIZ UDMincho','Yu Mincho Regular'],'600 900':['Yu Mincho Demibold']}],
- ['Noto Sans JP',{'100 500':['Yu Gothic Medium'],'600 900':['Yu Gothic Bold']}],
- ['Noto Serif JP',{'100 500':['Yu Mincho Regular'],'600 900':['Yu Mincho Demibold']}],
  ['YuKyokasho',{'100 500':['UD Digi Kyokasho N-R'],'600 900':['UD Digi Kyokasho N-B']}],
  ['Klee',{'100 500':['UD Digi Kyokasho NK-R'],'600 900':['UD Digi Kyokasho NK-B']}],
  ['Avenir Next',{'100 500':['Segoe UI'],'600 900':['Segoe UI Bold']}],
