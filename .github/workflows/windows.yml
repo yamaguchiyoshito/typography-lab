@@ -1,0 +1,34 @@
+# The site as Windows shows it: which faces its names lead to, and YouTube beside
+# the Theater with the real extension.
+name: Windows
+on:
+  pull_request:
+    paths: ['docs/js/core/local-font-family.js', 'docs/js/core/windows-fonts.js', 'docs/tools/youtube-bridge/**', 'docs/js/theater/theater-youtube.js', 'tests/core/windows-fonts.cjs', '.github/workflows/windows.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # A Japanese Windows has them from the start.
+      - name: Japanese faces
+        shell: pwsh
+        run: |
+          Add-WindowsCapability -Online -Name 'Language.Fonts.Jpan~~~und-JPAN~0.0.1.0' | Out-String
+          (Get-ComputerInfo).OsName
+          Get-ChildItem C:\Windows\Fonts | Where-Object Name -match '^(yu|meiryo|ms(gothic|mincho)|biz|ud|noto|bahn|segui|segoe|trebuc|candara|const|cambria|sitka|pala|century|gothic|gill|gara|bask)' | ForEach-Object Name | Out-String -Width 400
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install chromium
+      - name: Look
+        if: always()
+        run: node tests/core/windows-look.cjs
+      - name: YouTube
+        if: always()
+        run: node tests/theater/theater-youtube.cjs
