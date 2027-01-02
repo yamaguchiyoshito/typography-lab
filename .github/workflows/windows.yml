@@ -3,7 +3,7 @@
 name: Windows
 on:
   pull_request:
-    paths: ['docs/js/core/local-font-family.js', 'docs/js/core/windows-fonts.js', 'docs/tools/youtube-bridge/**', 'docs/js/theater/theater-youtube.js', 'tests/core/windows-fonts.cjs', '.github/workflows/windows.yml']
+    paths: ['docs/js/core/local-font-family.js', 'docs/js/core/windows-fonts.js', 'docs/tools/youtube-bridge/**', 'docs/js/theater/theater-youtube.js', 'tests/core/windows-fonts.cjs', 'tests/theater/theater-windows.cjs', '.github/workflows/windows.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,27 +20,15 @@ jobs:
       # A Japanese Windows has them from the start.
       - name: Japanese faces
         shell: pwsh
-        run: |
-          Add-WindowsCapability -Online -Name 'Language.Fonts.Jpan~~~und-JPAN~0.0.1.0' | Out-String
-          (Get-ComputerInfo).OsName
-          Get-ChildItem C:\Windows\Fonts | Where-Object Name -match '^(yu|meiryo|ms(gothic|mincho)|biz|ud|noto|bahn|segui|segoe|trebuc|candara|const|cambria|sitka|pala|century|gothic|gill|gara|bask)' | ForEach-Object Name | Out-String -Width 400
+        run: Add-WindowsCapability -Online -Name 'Language.Fonts.Jpan~~~und-JPAN~0.0.1.0' | Out-String
       - run: npm install --no-audit --no-fund
       - run: npx playwright install chromium
-      - name: Look
+      - name: Faces
         if: always()
-        run: node tests/core/windows-look.cjs
-      - name: Names
+        run: node tests/core/windows-fonts.cjs
+      - name: Page
         if: always()
-        shell: bash
-        run: |
-          pip install -q fonttools
-          PYTHONIOENCODING=utf-8 python - <<'PY'
-          from fontTools.ttLib import TTFont,TTCollection
-          import glob
-          for f in sum([glob.glob('C:/Windows/Fonts/'+g) for g in ['UDDigi*','BIZ*','Sitka*','bahn*','Noto*JP*']],[]):
-            for t in (TTCollection(f).fonts if f.endswith('ttc') else [TTFont(f)]):
-              print(f[17:],sorted({(n.nameID,n.toUnicode()) for n in t['name'].names if n.nameID in (1,4,6)}))
-          PY
+        run: node tests/theater/theater-windows.cjs
       - name: YouTube
         if: always()
         run: node tests/theater/theater-youtube.cjs
