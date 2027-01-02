@@ -8,6 +8,7 @@ final class Wall: UIViewController {
     private(set) var web: WKWebView!
     private let player = Player()
     private var check: Check?
+    private let notes = Notes()
     private let touch = UIView(), cover = UIView(), words = UILabel(), settings = UIButton(configuration: .tinted()), hint = UILabel()
     private var saving: [ObjectIdentifier: URL] = [:]
     private var busy = false
@@ -73,6 +74,7 @@ final class Wall: UIViewController {
             settings.centerXAnchor.constraint(equalTo: cover.centerXAnchor), settings.topAnchor.constraint(equalTo: words.bottomAnchor, constant: 20),
             hint.centerXAnchor.constraint(equalTo: view.centerXAnchor), hint.widthAnchor.constraint(lessThanOrEqualTo: view.widthAnchor, multiplier: 0.8),
             hint.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -14)])
+        player.nameless = { [weak self] in self?.notes?.nameless() }
         player.standing = { [weak self] in self?.stand($0) }
         stand(.asking)
         web.load(URLRequest(url: Site.home))
@@ -145,10 +147,14 @@ extension Wall: WKScriptMessageHandlerWithReply {
         guard message.frameInfo.isMainFrame, message.frameInfo.securityOrigin.protocol == Site.scheme,
               let body = message.body as? [String: Any] else { return replyHandler(nil, "refused") }
         if let path = body["ask"] as? String {
-            let reply: (Int, String) -> Void = { replyHandler([$0, $1] as [Any], nil) }
+            let reply: (Int, String) -> Void = { [weak self] in
+                self?.notes?.answered(path, $1, from: self?.player.from)
+                replyHandler([$0, $1] as [Any], nil)
+            }
             if let check { check.answer(path, reply) } else { player.answer(path, reply) }
         } else if let title = body["shown"] as? String {
             uncover(title)
+            notes?.shown()
             replyHandler(true, nil)
         } else if let fault = body["fault"] as? String {
             check?.faults.append(fault)
@@ -170,6 +176,7 @@ extension Wall: WKNavigationDelegate, WKDownloadDelegate {
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         check?.faults.append("page stopped")
+        notes?.stopped()
         webView.reload()
     }
 

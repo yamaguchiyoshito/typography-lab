@@ -35,6 +35,12 @@ jobs:
           xcodebuild -project ios/Theater.xcodeproj -scheme Theater -configuration Release -sdk iphoneos \
             -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet build
           du -sh build/Build/Products/Release-iphoneos/Theater.app
+      # As far as it goes on a machine without a phone, with the tools of a real Mac.
+      - name: Installer
+        run: |
+          xcrun devicectl device process launch --help | grep -A3 -E 'DEVICECTL_CHILD|--console|--terminate-existing'
+          WAIT=0 ios/install.command < /dev/null | tee installer.txt || true
+          grep -q '端末が見つかりません' installer.txt
       - name: Play
         run: ios/check.sh build/Build/Products/Release-iphonesimulator/Theater.app check ${{ matrix.device }}
       - uses: actions/upload-artifact@v4

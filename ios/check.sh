@@ -26,13 +26,15 @@ for kind in ${3:-iPad iPhone}; do
  xcrun simctl boot "$at" || true
  xcrun simctl bootstatus "$at" -b >/dev/null
  xcrun simctl install "$at" "$app"
- start "$at" $id --check -AppleLanguages "(ja-JP)"
+ SIMCTL_CHILD_NOTES=1 start --stdout="$(cd "$out/$kind" && pwd)/notes.txt" "$at" $id --check -AppleLanguages "(ja-JP)"
  files=$(xcrun simctl get_app_container "$at" $id data)/Documents
  n=0; while [ ! -f "$files/report.json" ] && [ $n -lt 240 ] && xcrun simctl spawn "$at" launchctl list | grep -q $id; do sleep 2; n=$((n+2)); done
  stopped
  cp "$files"/* "$out/$kind/" || true
  cat "$out/$kind/report.json" || true
  grep -q '"good" : true' "$out/$kind/report.json" || { echo "$kind: not good" >&2; bad=1; xcrun simctl io "$at" screenshot "$out/$kind/stopped.png" || true; }
+ cat "$out/$kind/notes.txt" || true
+ [ "$(grep -c '曲目.*ジャケット: あり' "$out/$kind/notes.txt")" = 2 ] || { echo "$kind: the notes do not tell of two songs" >&2; bad=1; }
  for answer in grant revoke; do
   xcrun simctl terminate "$at" $id 2>/dev/null || true
   xcrun simctl privacy "$at" $answer media-library $id || true
