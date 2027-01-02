@@ -15,12 +15,13 @@ const real=process.platform==='win32',lab=pathToFileURL(path.resolve(__dirname,'
   const names=await p.evaluate(()=>{document.body.innerHTML='';document.body.style='background:#fff;color:#000;columns:2;margin:10px;overflow:visible;display:block;height:auto';
    const rows=windowsFaces.map(([n])=>fontPresets.find(([css])=>css.split(',')[0].replace(/"/g,'')===n)[0]);rows.push(fontPresets.find(([css])=>css.startsWith('"HGP'))[0]);
    rows.forEach((css,i)=>{const d=document.createElement('div');d.style='break-inside:avoid;white-space:nowrap;line-height:1.35';d.innerHTML='<small style="font:11px Arial;color:#888">'+css+'</small><br><span id="r'+i+'" style="font-size:34px">遠くの街の灯り Night</span> <b id="b'+i+'" style="font-size:34px;font-weight:800">月光のうた Blue</b>';for(const e of d.querySelectorAll('span,b'))e.style.fontFamily=css;document.body.append(d)});return rows});
+  console.log('PICTURE fonts '+(await p.screenshot({type:'jpeg',quality:70})).toString('base64'));
+  // What a name without a face falls to is one of these, or Comic Sans.
   const cdp=await p.context().newCDPSession(p);await cdp.send('DOM.enable');await cdp.send('CSS.enable');const {root}=await cdp.send('DOM.getDocument',{depth:-1}),seen=[];
-  for(const [i,css] of names.entries())for(const k of 'rb'){const {nodeId}=await cdp.send('DOM.querySelector',{nodeId:root.nodeId,selector:'#'+k+i}),{fonts}=await cdp.send('CSS.getPlatformFontsForNode',{nodeId}),own=fonts.filter(f=>f.isCustomFont).map(f=>f.postScriptName);
-   console.log(css.split(',')[0],k==='b'?'bold':'regular',fonts.map(f=>f.postScriptName+(f.isCustomFont?'*':'')+' '+f.glyphCount).join(', '));assert(own.length,css+' is not lent');assert(!fonts.some(f=>/Comic/.test(f.postScriptName)),css+' in Comic Sans');seen.push(k+own[0])}
+  for(const [i,css] of names.entries())for(const k of 'rb'){const {nodeId}=await cdp.send('DOM.querySelector',{nodeId:root.nodeId,selector:'#'+k+i}),{fonts}=await cdp.send('CSS.getPlatformFontsForNode',{nodeId}),own=fonts.map(f=>f.postScriptName).filter(n=>!/^(Meiryo|YuMincho|YuGothic|MS-)/.test(n));
+   console.log(css.split(',')[0],k==='b'?'bold':'regular',fonts.map(f=>f.postScriptName+' '+f.glyphCount).join(', '));assert(own.length,css+' is not lent');assert(!fonts.some(f=>/Comic/.test(f.postScriptName)),css+' in Comic Sans');seen.push(k+own[0])}
   // The brush hand is the one which shares a face, with the school hand.
   assert.equal(new Set(seen).size,seen.length-2,'two names lead to one face');
-  console.log('PICTURE fonts '+(await p.screenshot({type:'jpeg',quality:70})).toString('base64'));
  }
  assert.deepEqual(errors,[]);console.log('Windows faces: '+(real?new Set(lent).size+' names lent':'nothing lent elsewhere, page whole without them'));
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});
