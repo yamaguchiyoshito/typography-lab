@@ -134,7 +134,9 @@ addArtFigure("secession",1554,[[15,75],[25,75]],[45,45]);
 addArtFigure("edo-lettering",1555,[[40,85],[35,85]],[62,62],{maxParts:14});
 // The whole page drawn as a cover: see art-covers.js. None leaves room for a picture.
 // The last one has the jacket in its own ground.
-const artCoverTechs=new Set([1556,1557,1558,1559,1560,1561,1562,1563]),artCoverPictures=new Set([1563]),artCoverNights=new Set([1559,1562,1563]);
+const artCoverTechs=new Set([1556,1557,1558,1559,1560,1561,1562,1563,1564,1565,1566,1567]),artCoverPictures=new Set([1563]),artCoverNights=new Set([1559,1562,1563]);
+// The last four are type alone, and each has a share of its own in theater-music-shares.js.
+const artTypePages=new Map([[1564,'names'],[1565,'trimmed'],[1566,'pillar'],[1567,'still']]);
 for(const [id,tech,params,preview,more] of [
  ["riso-print-5",1556,[[25,85],[10,80]],[55,40]],
  ["woven-4",1557,[[15,80],[20,85]],[42,55],{maxParts:10}],
@@ -143,14 +145,34 @@ for(const [id,tech,params,preview,more] of [
  ["map-4",1560,[[15,80],[20,85]],[45,55],{minGlyphs:2}],
  ["new-wave-5",1561,[[20,85],[15,85]],[55,50]],
  ["signal-5",1562,[[20,85],[25,85]],[55,55],{maxParts:8}],
- ["letterpress-4",1563,[[10,70],[15,85]],[38,50],{minGlyphs:2}]
+ ["letterpress-4",1563,[[10,70],[15,85]],[38,50],{minGlyphs:2}],
+ ["swiss-5",1564,[[55,100],[65,100]],[90,100],{palettes:[1,0,2,3,4]}],
+ ["brutalism-5",1565,[[10,75],[15,85]],[45,50]],
+ ["zuan-5",1566,[[30,90],[0,60]],[65,15]],
+ ["japanese-minimalism-5",1567,[[10,80],[10,90]],[35,50]]
 ]){artPageTechs.add(tech);addArtComposition({id,tech,params,preview,...more})}
 // Strips need broad strokes, so a long title is not for them; a mark needs something to part.
-const artCoverSuits=(text,tech)=>{
+// sub: the artist. The same name twice says nothing, and a page for two needs both.
+const artCoverSuits=(text,tech,sub)=>{
  const n=Array.from(String(text).replace(/\s/g,'')).length,wide=/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(text);
  return tech===1557?n<=(wide?5:10):tech===1558?n<=(wide?12:20):[1559,1560].includes(tech)?n>=2:
-  tech===1561?n<=(wide?16:24):tech===1562?n<=(wide?5:10):tech===1563?n>=2&&n<=(wide?14:30):n>0;
+  tech===1561?n<=(wide?16:24):tech===1562?n<=(wide?5:10):tech===1563?n>=2&&n<=(wide?14:30):
+  tech===1564?n<=(wide?16:30)&&(sub===undefined||artOneLine(sub)&&sub.trim().toLowerCase()!==String(text).trim().toLowerCase()):
+  tech===1565?!!artTrimmed(text):tech===1566?n<=(wide?16:24)&&!(wide&&/[A-Za-z0-9]{3}/.test(text)):tech===1567?n<=(wide?24:44):n>0;
 };
+const artOneLine=s=>{const n=Array.from(s.trim()).length;return n>0&&n<=(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(s)?14:26)};
+// What of a title can stand larger than the page and still be read: a short one whole,
+// or else its first word in kanji or of three to six letters.
+function artTrimmed(text){
+ const s=String(text).trim(),signs=Array.from(s);
+ if(!/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(s)){
+  if(!/\s/.test(s)&&signs.length>0&&signs.length<7)return s;
+  return s.split(/\s+/).find(v=>/^[\p{L}\p{N}]{3,6}$/u.test(v)&&!/^(the|and|for|with|from|feat)$/i.test(v))||'';
+ }
+ if(signs.length<5&&!/\s/.test(s))return s;
+ return s.match(/(?<!\p{Script=Han})\p{Script=Han}{1,4}(?!\p{Script=Han})/gu)?.sort((a,b)=>(b.length>1)-(a.length>1))[0]||
+  s.match(/(?<![\p{Script=Katakana}ー])[\p{Script=Katakana}ー]{2,4}(?![\p{Script=Katakana}ー])/u)?.[0]||s.split(/\s+/).find(v=>/^\p{Script=Hangul}{2,4}$/u.test(v))||'';
+}
 // General techniques, each within the range that keeps the rule of its
 // direction. They draw the title in ink and ground, without accents, and accept
 // another layout or lettering. They come after the page compositions of a direction.

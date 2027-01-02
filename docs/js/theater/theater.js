@@ -111,7 +111,7 @@ if (initial.has('axes')) {
 }
 const color = (k, f) => (/^#[0-9a-f]{6}$/i.test(initial.get(k) || '') ? initial.get(k) : f);
 const base = {
- tech: Math.round(num('tech', 1285, 1, 1563)),
+ tech: Math.round(num('tech', 1285, 1, 1567)),
  text: initial.get('text') ?? 'More For Me, More For You',
  subtitle: initial.get('subtitle') ?? '',
  target: initial.get('target') ?? '世界のかたち',
@@ -208,6 +208,7 @@ let registry = null,
  audioBgTick = () => false,
  musicArtworkTransform = s => s,
  musicArtworkPrepare = s => s,
+ musicArtworkTakeBack = () => {},
  musicTimeTransform = s => s,
  theaterFontPool = () => registry?.fonts.map(r => r[0]) ?? [];
 let favorites = [];
@@ -817,10 +818,12 @@ function prefetch(force = false) {
     state,
     draws = 0;
    do {
+    if (draws) musicArtworkTakeBack();
     rawState = musicArtworkPrepare(lyricsPrepare(audioBgPrepare(generateRaw(from))), true);
     state = musicTransform(rawState);
    } while (++draws < 8 && !jacketStands(state));
-   const bitmap = await requestRender(state, 0, false, generation);
+   let bitmap = await requestRender(state, 0, false, generation);
+   if (generation === epoch) ({rawState, state, bitmap} = await largerType({rawState, state, bitmap}, false, generation));
    if (generation !== epoch) {
     bitmap.close();
     throw Error('stale');
@@ -828,11 +831,23 @@ function prefetch(force = false) {
    const steady = luma === null || Math.abs(averageLuma(bitmap) - luma) < 46;
    if (steady && (i === 4 || jacketPageHolds(bitmap.quality))) return {state, rawState, bitmap};
    bitmap.close();
+   musicArtworkTakeBack();
   }
   throw Error('rapid luminance change');
  })();
  promise.catch(() => {});
  nextJob = {generation, promise};
+}
+// Type which is only too small for its place is drawn once more, larger.
+async function largerType(work, urgent, generation = epoch) {
+ const k = work.state.jacketLayout ? jacketPageGrowth(work.bitmap.quality) : 0;
+ if (!k) return work;
+ const rawState = {...work.rawState, _larger: Math.round(k * 100) / 100},
+  state = musicTransform(rawState),
+  bitmap = await requestRender(state, 0, urgent, generation),
+  better = jacketPageHolds(bitmap.quality);
+ (better ? work.bitmap : bitmap).close();
+ return better ? {rawState, state, bitmap} : work;
 }
 function compatible(a, b) {
  return [
@@ -1775,5 +1790,5 @@ $('notice').classList.add('visible');
 setTimeout(() => {
  if (!ready) notify('描画エンジンを準備できませんでした。ページを再読み込みしてください。', 10000);
 }, 15000);
-renderer.src = './lab.html?thumbnail=1&theater=1&v=b19948b2';
+renderer.src = './lab.html?thumbnail=1&theater=1&v=a9a886bf';
 wake();

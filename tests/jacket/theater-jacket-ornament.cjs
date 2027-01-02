@@ -29,9 +29,12 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),ass
    for(let i=0;i<a.data.length;i+=4){const d=Math.abs(a.data[i]-b.data[i])+Math.abs(a.data[i+1]-b.data[i+1])+Math.abs(a.data[i+2]-b.data[i+2]);if(d<8)continue;more++;const x=i/4%w,y=i/4/w|0;if(x>pic.x+1&&x<pic.x+pic.w-1&&y>pic.y+1&&y<pic.y+pic.h-1)on++;if(!letters&&a.data[i]<60&&b.data[i]>200)strong++}
    out.push({at:kind+' '+tech,more,strong,on,still:letters?a.data.every((v,i)=>v===again.data[i]):true})}
   const same=async(x,y)=>{const [a,b]=[await read(x),await read(y)];return a.data.every((v,i)=>v===b.data[i])};
+  // New works keep the ornament clear of the name of the artist; older links stay as they were.
+  const ring=async v=>{const b=plain.center,a=await read({tech:504,jacketLayout:'center.7.600~orbit.661'+v}),w=a.width,n=jacketPlan('center',7,w,a.height,600).caption,long=n.size*2,left=n.align==='right'?n.x-long:n.x;let hit=0;for(let y=n.y-n.size|0;y<n.y;y++)for(let x=left|0;x<left+long;x++)if(Math.abs(a.data[(y*w+x)*4]-b.data[(y*w+x)*4])>8)hit++;return hit},ringed=[await ring(''),await ring('.n')];
   // A technique changed by hand leaves the ornament of the letters behind, and an unknown one is no ornament.
-  return {out,changed:await same({tech:1317,jacketLayout:'plate.7.600~wrap.1081'},{tech:1317,jacketLayout:'plate.7.600'}),parse:['plate.7.600~ground-grain~field.1057','plate.7.600~crest.738','plate.7.600~crest.5'].map(v=>{const q=jacketLayoutParse(v);return q&&[q.paper,q.ornament?.kind]})}});
+  return {ringed,out,changed:await same({tech:1317,jacketLayout:'plate.7.600~wrap.1081'},{tech:1317,jacketLayout:'plate.7.600'}),parse:['plate.7.600~ground-grain~field.1057','plate.7.600~crest.738','plate.7.600~crest.5'].map(v=>{const q=jacketLayoutParse(v);return q&&[q.paper,q.ornament?.kind]})}});
  for(const o of look.out){assert(o.more>150,'nothing to see: '+o.at);assert.equal(o.on,0,'on the jacket: '+o.at);assert.equal(o.strong,0,'as strong as the title: '+o.at);assert(o.still,'moves: '+o.at)}
+ assert(look.ringed[0]>0&&look.ringed[1]===0,'behind the name: '+look.ringed);
  assert(look.changed);assert.deepEqual(look.parse,[['ground-grain','field'],['','crest'],['',undefined]]);
  // The link keeps it.
  const link=await p.evaluate(async()=>{const {lead,...raw}=current.rawState,rawState={...raw,tech:1057,layout:'original',typography:'original',_albumBg:'plate.137~ground-grain~mirror.1057'},s=musicTransform(rawState);display({state:s,rawState,bitmap:await requestRender(s,0,true)},false);return [theaterUrl(),s.jacketLayout]});

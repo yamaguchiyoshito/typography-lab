@@ -70,7 +70,7 @@ function jacketOrnamentLetters(kind){return (a,b,CX,CY)=>{
 // The page: the word is drawn on a sheet of its own, always of one size, so that an
 // export shows the same. It is laid down when the title is there, to keep clear of it.
 let jacketOrnament=null;
-function beginJacketOrnament({kind,tech},plan,pw,ph){
+function beginJacketOrnament({kind,tech,clear},plan,pw,ph){
  const o=jacketOrnaments[kind],[a,b]=o.techs[tech],k={W,H,fullH,DPR,w:canvas.width,h:canvas.height,fine:letterFineness,size:$('size').value};
  const sheet=document.createElement('canvas').getContext('2d',{willReadFrequently:true});sheet.canvas.width=1600;sheet.canvas.height=1000;
  const unit=Math.sqrt(1.6e6/(W*fullH));let box;
@@ -78,13 +78,14 @@ function beginJacketOrnament({kind,tech},plan,pw,ph){
   W=1600/unit;H=fullH=1000/unit;DPR=unit;$('size').value=100;dirty=true;rebuild();
   sheet.setTransform(DPR,0,0,DPR,0,0);drawJacketOrnament(sheet,tech,a/100,b/100,o.bare);sheet.setTransform(1,0,0,1,0,0);sheet.globalAlpha=1;box=jacketOrnamentMap(sheet,'#fff');
  }finally{({W,H,fullH,DPR}=k);$('size').value=k.size;letterFineness=k.fine;dirty=true}
- jacketOrnament={kind,sheet,box,plan,pw,ph};
+ // The caption is set apart from the type while that is drawn, so its length is told here.
+ jacketOrnament={kind,sheet,box,plan,pw,ph,signs:clear?Array.from(subtitleText()).length:0};
 }
 function layJacketOrnament(page,area,shape,accent){
- const {kind,sheet,box:q,plan,pw,ph}=jacketOrnament,u=Math.min(pw,ph),c=document.createElement('canvas').getContext('2d');jacketOrnament=null;
+ const {kind,sheet,box:q,plan,pw,ph,signs}=jacketOrnament,u=Math.min(pw,ph),c=document.createElement('canvas').getContext('2d');jacketOrnament=null;
  c.canvas.width=pw;c.canvas.height=ph;c.imageSmoothingQuality='high';
  const taken=[...plan.pictures,...(plan.fields||[]),...(plan.chips||[]),...(plan.slip?[plan.slip]:[]),...(plan.disc?[{x:plan.disc.x-plan.disc.r,y:plan.disc.y-plan.disc.r,w:plan.disc.r*2,h:plan.disc.r*2}]:[])];
- const n=plan.caption,name=subtitleText()?Math.min(n.max,n.size*Array.from(subtitleText()).length):0,note={x:n.align==='right'?n.x-name:n.x,y:n.y-n.size,w:name,h:n.size*1.3};
+ const n=plan.caption,name=Math.min(n.max,n.size*signs),note={x:n.align==='right'?n.x-name:n.x,y:n.y-n.size,w:name,h:n.size*1.3};
  const put=(x,y,s)=>c.drawImage(sheet.canvas,q.x,q.y,q.w,q.h,x-q.w*s/2,y-q.h*s/2,q.w*s,q.h*s);let place={x:0,y:0,w:pw,h:ph};
  if(kind==='field')put(pw/2,ph/2,Math.max(pw/q.w,ph/q.h));
  else if(kind==='orbit'){const p=plan.pictures[0],x=p.x+p.w/2,y=p.y+p.h/2,s=p.w*1.58;put(x,y,s/Math.max(q.w,q.h));

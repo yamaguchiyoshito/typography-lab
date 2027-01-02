@@ -34,7 +34,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await p.click('[data-general-tab=design]');assert(await p.locator('#word').isVisible());assert(await p.locator('#theaterArtDirection').isVisible());
  // One direction, and the works after it stay in it. Or another with every work.
  await p.click('[data-art-mode=fixed]');await p.waitForFunction(()=>!artDirectionUpdating&&artMode!=='free');await p.selectOption('#theaterArtDirection select','swiss');await p.waitForFunction(()=>!artDirectionUpdating&&artMode==='swiss');
- const turn=async n=>{const seen=[];for(let i=0;i<n;i++){await p.evaluate(()=>{window.was=current;return advance(1,true)});await p.waitForFunction(()=>current!==was,null,{timeout:45000});seen.push(await p.evaluate(()=>[current.state.artDirection,current.state.jacketBack>0]))}return seen};
+ // Each has the jacket, or is a page of type alone in its colours.
+ const turn=async n=>{const seen=[];for(let i=0;i<n;i++){await p.evaluate(()=>{window.was=current;return advance(1,true)});await p.waitForFunction(()=>current!==was,null,{timeout:45000});seen.push(await p.evaluate(()=>[current.state.artDirection,current.state.jacketBack>0||artCoverTechs.has(current.state.tech)&&!!current.state.bgTone]))}return seen};
  assert.deepEqual(await turn(3),Array(3).fill(['swiss',true]));
  await p.evaluate(()=>syncTheaterUrl());const swiss=await open(await p.evaluate(()=>location.href));await swiss.waitForFunction(()=>typeof current!=='undefined'&&current?.state.artDirection==='swiss'&&artMode==='swiss',null,{timeout:30000});await swiss.close();
  await p.click('[data-art-mode=random]');await p.waitForFunction(()=>!artDirectionUpdating&&artMode==='random');assert(new Set((await turn(5)).map(v=>v[0])).size>1);

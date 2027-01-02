@@ -67,7 +67,7 @@ const jacketCoarse=new Set([...jacketFine].filter(t=>t!==1083));
 // reach beyond their own place would be cut by a narrow one; a figure is whole.
 const jacketCloseTechs=[27,39,98,247,440,468,471,504,1032,1044,1048,1121,1126,...jacketFineClose];
 const jacketReachTechs=[1138,...jacketFineReach,4,13,14,38,74,76,82,93,151,192,200,232,256,261,282,283,286,328,350,438,447,474,581,586,1004,1005,1011,1018,1019,1021,1023,1024,1056,1058,1064,1065,1066,1069,1075,1078,1079,1084,1085,1086,1095,1133,1136,1137,1149,1151,1154,1158,1162,1179,1180,1184,1186,1188,1197,1200,1206,1208,1220,1235,1251,1253,1282];
-const jacketFigureTechs=[28,46,47,50,84,95,101,124,125,127,139,152,189,190,195,231,233,248,254,255,392,425,451,472,478,480,494,496,500,508,517,526,595,614,616,664,667,668,690,692,957,1026,1027,1028,1050,1141,1143,1146,1169,1192,1232,1234,1238,1277,1279,1284,1289,1292,1294,1297,1299,1300,1301,7,15,92,196,658,1060,1150,1176,1537,1541,1542,1543,1544];
+const jacketFigureTechs=[28,46,47,50,84,95,101,124,127,139,152,189,190,195,231,233,248,254,255,392,425,451,472,478,480,494,496,500,517,526,595,614,616,664,667,668,690,692,957,1026,1027,1028,1050,1141,1143,1146,1169,1192,1232,1238,1277,1279,1284,1289,1292,1294,1297,1299,1300,1301,7,15,92,196,658,1060,1150,1176,1537,1541,1542,1543,1544];
 // Divided into lines, such letters would be cut where the lines part.
 const jacketReachSettings=['original','editorial-dual-scale','editorial-echo'];
 const jacketSettings=[...jacketReachSettings,'format-auto','editorial-block','editorial-scale','editorial-overlay','grid','diagonal','arc','editorial-asym','editorial-justify','editorial-center-stack','editorial-right-stack','editorial-baseline'];
@@ -78,7 +78,7 @@ const jacketSettings=[...jacketReachSettings,'format-auto','editorial-block','ed
 const jacketJapanese=text=>/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}\p{Script=Hangul}]/u.test(text||'');
 const jacketOpenClose=[39,98,247,471,504,1126];
 const jacketOpenReach=[11,1138,...jacketFine,13,74,82,93,192,232,282,438,1133,1136,1137,1154,1180,1184,1186,1188,1206,1208,1235];
-const jacketOpenFigures=[47,95,101,124,125,127,231,233,248,254,255,425,451,480,494,496,500,508,517,595,664,690,692,1141,1146,1169,1192,7,15,92,196,658,1060,1176,1537,1541,1543,1544];
+const jacketOpenFigures=[47,95,101,124,127,231,233,248,254,255,425,451,480,494,496,500,517,595,664,690,692,1141,1146,1169,1192,7,15,92,196,658,1060,1176,1537,1541,1543,1544];
 // Trails and letters on a slope are read in one line only.
 const jacketOwnSettings={11:['original'],1083:['original']};
 const jacketOpenSettings=['format-auto','editorial-block','editorial-dual-scale','editorial-echo','editorial-overlay','editorial-asym','editorial-center-stack','editorial-right-stack','editorial-baseline'];
@@ -95,15 +95,16 @@ function jacketSettingsFor(text,tech){
 }
 // These set sign after sign on a grid, which parts the words of a longer title. The
 // afterimages of 15 run into one another in a line of more than twelve, the slope of 11 and
-// the trails of 1083 sooner, and the strip of 1454 has room for ten signs.
+// the trails of 1083 sooner, and the strip of 1454 has room for ten signs. The beam of 1394
+// joins two words with a third; of more the order is lost.
 const jacketGrids=new Set([46,84,478,1332,1427,1471,1473,1516]);
-const jacketLongest={11:6,15:12,1083:text=>jacketJapanese(text)?6:12,1454:10};
+const jacketLongest={11:6,15:12,1083:text=>jacketJapanese(text)?6:12,1454:10,1394:text=>!jacketJapanese(text)&&text.trim().split(/\s+/).length>3?0:Infinity};
 const jacketParts=(text,tech)=>{const most=jacketLongest[tech]??(jacketGrids.has(tech)?8:Infinity);return Array.from(text||'').length>(typeof most==='function'?most(text):most)};
 // These print words or figures of their own, or change the title: a key of
 // pictograms, the ranks of a sumo sheet, a calendar, a postcard, a rebus, clocks,
-// shares and frequencies, a numbered note, and two forms of one word. Most
+// shares and frequencies, a page number, a numbered note, and two forms of one word. Most
 // await a subtitle written for them. Beside a jacket it is the artist, set apart.
-const jacketForeign=new Set([1408,1409,1410,1429,1430,1431,1438,1439,1440,1444,1445,1446,1450,1451,1452,1453,1454,1455,1474,1475,1476,1490,1495,1496,1497,1501,1504,1505,1506,1510,1519,1520,1521,1522,1523,1524]);
+const jacketForeign=new Set([125,508,1234,1408,1409,1410,1429,1430,1431,1438,1439,1440,1444,1445,1446,1450,1451,1452,1453,1454,1455,1474,1475,1476,1490,1495,1496,1497,1501,1504,1505,1506,1510,1519,1520,1521,1522,1523,1524]);
 // These show a time. With the length of the song and where it stands they tell
 // it truly and come up as well; without it they would show a time of nothing.
 const jacketClocks=[1453,1454,1455,1474,1476];
@@ -239,10 +240,11 @@ const jacketRatioOf=(w,h)=>w/h>=1.25&&w/h<=2.6||w/h>=.5&&w/h<=.84?w/h:1;
 // the pixels of the file, 'plate.137.1280x720', width first, when it is not a
 // square. With them a link repeats the page without the picture. A pattern of the
 // paper may follow: 'plate.137.600~rings', and last an ornament and its technique:
-// 'plate.137.600~ground-grain~field.1057'.
+// 'plate.137.600~ground-grain~field.1057'. '.n' after it keeps the ornament clear of the
+// name of the artist; links from before it was there stay as they were.
 function jacketLayoutParse(token){
- const [,id,n,side,high,paper,kind,tech]=/^([a-z]+)\.(\d{1,3})(?:\.(\d{1,4})(?:x(\d{1,4}))?)?(?:~([a-z-]{1,24}))?(?:~([a-z]{1,12})\.(\d{1,4}))?$/.exec(token||'')||[];
- return jacketLayoutIds.includes(id)?{id,seed:+n,side:Math.max(+side||0,+high||0),ratio:+high?jacketRatioOf(+side,+high):1,paper:paper||'',ornament:jacketOrnaments[kind]?.techs[tech]?{kind,tech:+tech}:null}:null;
+ const [,id,n,side,high,paper,kind,tech,clear]=/^([a-z]+)\.(\d{1,3})(?:\.(\d{1,4})(?:x(\d{1,4}))?)?(?:~([a-z-]{1,24}))?(?:~([a-z]{1,12})\.(\d{1,4})(\.n)?)?$/.exec(token||'')||[];
+ return jacketLayoutIds.includes(id)?{id,seed:+n,side:Math.max(+side||0,+high||0),ratio:+high?jacketRatioOf(+side,+high):1,paper:paper||'',ornament:jacketOrnaments[kind]?.techs[tech]?{kind,tech:+tech,clear:!!clear}:null}:null;
 }
 // Coordinates are in pixels of a page w × h; pictures have the given ratio of
 // width to height, 1 or that of a still or a poster. over: type
@@ -474,9 +476,18 @@ function jacketPlan(id,seed,w,h,pixels=0,ratio=1){
 }
 // Measured by the renderer in the type's own area: share of ink, and how far it
 // reaches. Too faint, too small or a closed mass is passed over in Theater.
+// A plain title is smaller than most techniques, and what is about it counts as well;
+// a line from edge to edge is thin, and as large as it can be.
+const jacketFaintest=q=>q.plain||q.width>=.7?.03:.045;
 function jacketPageHolds(q){
- // A plain title is smaller than most techniques, and what is about it counts as well.
- return !q||q.mass>=(q.plain?.03:.045)&&q.mass<=(q.plain?.7:.6)&&q.width*q.height>=.12&&(q.width>=.42&&q.height>=.16||q.width>=.18&&q.height>=.6);
+ return !q||q.mass>=jacketFaintest(q)&&q.mass<=(q.plain?.7:.6)&&q.width*q.height>=.12&&(q.width>=.42&&q.height>=.16||q.width>=.18&&q.height>=.6);
+}
+// How much larger the type has to be to hold, when that is all it lacks and its area
+// has the room; otherwise 0.
+function jacketPageGrowth(q){
+ if(!q?.mass||q.mass>=.3||jacketPageHolds(q))return 0;
+ const k=Math.max(1.05,Math.sqrt(jacketFaintest(q)*1.25/q.mass),Math.sqrt(.13/Math.max(.001,q.width*q.height)));
+ return k<=1.4&&q.width*k<=.94&&q.height*k<=.92?k:0;
 }
 // How much goes on in a part of the page: contrast between neighbours, on a
 // small grid. All measures are shares of the page.

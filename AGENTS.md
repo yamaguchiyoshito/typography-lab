@@ -56,7 +56,7 @@
 | 全部（約4分） | `npm test`。PRではGitHubが同じものを走らせる |
 | 出てくる作品を並べて見る | `npm run sheet -- --title 月光 --jacket 絵のファイル` → `dist/sheet.jpg`、各作品のリンクは `dist/sheet.txt` |
 | 一部の作品だけ見る | 上に `--only veil`（配置・地・背景・技法番号）、`--direction glitch`、`--jacket none` |
-| 出る割合（書いた数字と、実際に出た数字を並べる） | `npm run sheet -- --shares` |
+| 出る割合（書いた数字と、実際に映った数字を並べる。約1分） | `npm run sheet -- --shares` |
 | 「この作品を直して」とリンクを渡された | `npm run sheet -- --link 'リンク'` → 絵と、技法・配置・書体の名前 |
 | 以前のリンクの見た目が変わっていないか | `npm run compare` → 違うものだけ `dist/compare.jpg` |
 
