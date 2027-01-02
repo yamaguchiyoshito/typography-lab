@@ -73,8 +73,8 @@ final class Player {
         let all = names(song), id = all["id"] as! String
         if cover?.id != id || (cover?.image == nil && Date().timeIntervalSince(cover!.at) >= 10) {
             var image = song.artwork?.image(at: CGSize(width: 1000, height: 1000))?.jpegData(compressionQuality: 0.92)
-            from = image == nil ? nil : "端末から"
-            if image == nil, let number = number(song) { image = await fetch(number); from = image == nil ? nil : "Appleから" }
+            from = image == nil ? nil : "device"
+            if image == nil, let number = number(song) { image = await fetch(number); from = image == nil ? nil : "Apple" }
             cover = (id, image?.base64EncodedString(), Date())
         }
         guard cover?.id == id, let image = cover?.image else { return all.merging(["available": false]) { mine, _ in mine } }
