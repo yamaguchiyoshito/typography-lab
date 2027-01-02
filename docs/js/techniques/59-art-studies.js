@@ -40,11 +40,11 @@ const artStudies=[];
 // Numbers between two groups may belong to other techniques.
 const isArtStudy=id=>!!artStudies[id-artStudyFirst];
 // first: where a direction which already has compositions goes on counting.
-function registerArtStudies(firstId,groups,{still=false,first=0}={}){
+function registerArtStudies(firstId,groups,{still=false,first=0,covers=false}={}){
  if(firstId<artStudyFirst+artStudies.length)throw Error('Unexpected Art Direction ID '+firstId);
  artStudies.length=firstId-artStudyFirst;
  const additions=groups.flatMap(([direction,category,p1,p2,styles])=>
-  styles.map(([name,description],index)=>({direction,category,index:index+first,name,description,p1,p2,still})));
+  styles.map(([name,description],index)=>({direction,category,index:index+first,name,description,p1,p2,still,covers})));
  artStudies.push(...additions);
  registerTechniques(additions.map((r,i)=>[firstId+i,r.name,r.category,r.description,r.p1,r.p2,'Art Direction · '+r.category+'。'+r.description]),
   (a,b)=>drawArtStudy(artStudies[mode-artStudyFirst],a,b));

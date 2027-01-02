@@ -441,7 +441,8 @@
    let result = {...s, ...(wantsPalette() ? TheaterMusicVisuals.palette(profile, paletteStyle) : {})};
    if (wantsAlbumBg()) {
     const ids = albumDrawnIds,
-     place = jacketLayoutParse(_albumBg);
+     cover = artCoverTechs.has(s.tech),
+     place = cover ? null : jacketLayoutParse(_albumBg);
     const palette = place
      ? TheaterMusicVisuals.pagePalette(
         profile,
@@ -451,11 +452,13 @@
         // Printed on a deep ground the picture keeps its light colours.
         jacketGlows.has(s.tech) || ((place.paper === 'print' || place.id === 'initial') && !pale() && place.seed % 4 > 0)
        )
+     : cover
+      ? TheaterMusicVisuals.pagePalette(profile, ((Number(s.seed) || 0) * 0.618034) % 1, false, false, s.tech === 1559)
      : TheaterMusicVisuals.tonePage(profile, ((Number(s.seed) || 0) * 0.618034) % 1, jacketGlows.has(s.tech));
     result.bg = palette.bg;
     result.ink = palette.ink;
     spots = palette.spots;
-    result.background = place
+    result.background = place || cover
      ? 'album-field'
      : albumBackgroundIds.has(albumBgMode)
        ? albumBgMode
@@ -477,19 +480,20 @@
      if (jacketFine.has(s.tech)) result.fine = 1;
     }
     result.bgTone = palette.tone || profile.albumTone;
-    result.bgStrength = 100;
+    // Such a page is drawn with the tones of the jacket, and has no background.
+    result.bgStrength = cover ? 0 : 100;
     result.bgScale = 105;
     result.bgMotion = !place && albumMovingIds.has(result.background) ? 50 : 0;
     delete result.bgSignal;
    }
-   if (jacketClocks.includes(s.tech) && timed()) {
+   if (songClocks.includes(s.tech) && timed()) {
     result.clock = Math.round(latest.duration);
     result.time = musicClock();
    }
    result = ArtDirection.withSpots(result, spots || ArtDirection.recolour(s, result.ink, result.bg).spots);
    // Only as it is drawn: the next work takes its weight from this one.
    if (jacketPrinted(result)) result.weight = '900';
-   if ((byId('musicJacketInk').checked || jacketPrinted(result)) && jacketId) result.jacket = jacketId;
+   if ((byId('musicJacketInk').checked || jacketPrinted(result)) && jacketId && !artCoverTechs.has(s.tech)) result.jacket = jacketId;
    if (
     wantsPalette() &&
     byId('musicComposition').checked &&

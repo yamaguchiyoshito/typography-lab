@@ -33,7 +33,7 @@ function theaterMusicWorks(now) {
  const directed = s => {
   if (!['random', 'curated'].includes(settings.mode) || !settings.axes.has('tech')) return s;
   const good = tech =>
-   !jacketLeftOut.has(tech) &&
+   (artCoverTechs.has(tech) ? artCoverSuits(s.text, tech) : !jacketLeftOut.has(tech)) &&
    (artMode === 'random' ? shines(tech) && jacketReads(s.text, tech) : !jacketParts(s.text, tech));
   let next = s;
   for (let i = 0; i < 24 && !good(next.tech); i++) next = directionGenerate(s, [...settings.axes]);
@@ -158,12 +158,13 @@ function theaterMusicWorks(now) {
   const own = shares.pick('ornament', ['none', ...kinds.filter(able)]);
   return own !== 'none' ? {kind: own, tech: +fresh(own, Object.keys(jacketOrnaments[own].techs), 1)} : null;
  };
- // The title printed with the jacket: large, and in no other setting.
- const printable = s =>
+ // Nothing of the page is held by the user.
+ const unbound = () =>
   artMode === 'free' &&
   ['random', 'curated'].includes(settings.mode) &&
-  ['tech', 'typography', 'layout', 'background'].every(k => settings.axes.has(k)) &&
-  [...jacketPrints].some(t => jacketReads(s.text, t));
+  ['tech', 'typography', 'layout', 'background'].every(k => settings.axes.has(k));
+ // The title printed with the jacket: large, and in no other setting.
+ const printable = s => unbound() && [...jacketPrints].some(t => jacketReads(s.text, t));
  const printed = s => {
   const techs = [...jacketPrints].filter(t => jacketReads(s.text, t));
   const {lead, artDirection, ...rest} = s,
@@ -178,6 +179,19 @@ function theaterMusicWorks(now) {
    typography: 'original',
    ...(settings.axes.has('font') && own.length ? {font: fresh('font', own, Math.min(5, own.length - 1))} : {})
   };
+ };
+ // The whole page one drawing of the title: nothing stands beside it.
+ const covered = s => {
+  const techs = [...artCoverTechs].filter(t => artCoverSuits(s.text, t)),
+   {lead, artDirection, ...rest} = s,
+   tech = fresh('cover', techs, 2),
+   own = theaterFontPool().filter(f => !jacketJapanese(s.text) || japaneseFonts.has(f) || localFontName(f)),
+   next = {...rest, tech, layout: 'original', typography: 'original'};
+  fresh('tech', [tech]);
+  if (settings.axes.has('font') && own.length) next.font = fresh('font', own, Math.min(5, own.length - 1));
+  if (settings.axes.has('params'))
+   [next.a, next.b] = [...artCompositions.values()].find(c => c.tech === tech).params.map(([a, b]) => a + Math.floor(Math.random() * (b - a + 1)));
+  return next;
  };
  // The title set plain, with the technique about it.
  const lettered = (s, {kind, tech}) => {
@@ -199,7 +213,7 @@ function theaterMusicWorks(now) {
    valid = kept
     ? now.mode === 'image-' + kept.id ||
       (['random', 'image'].includes(now.mode) && jacketFits(kept.id, now.side, now.ratio))
-    : now.mode === 'random' && albumBackgroundIds.has(s._albumBg);
+    : now.mode === 'random' && (albumBackgroundIds.has(s._albumBg) || (s._albumBg === 'cover' && artCoverTechs.has(s.tech)));
   if (!renew && valid) return kept ? unmatted(s) : s;
   const draw = list => list[Math.floor(Math.random() * list.length)];
   const last = jacketLayoutParse(s._albumBg || current?.state.jacketLayout)?.id,
@@ -230,6 +244,7 @@ function theaterMusicWorks(now) {
    : shares.pick('page', [
       ...Object.keys(open).filter(k => open[k].length),
       ...(!about && now.mode === 'random' ? ['colours'] : []),
+      ...(!about && now.mode === 'random' && renew && unbound() ? ['cover'] : []),
       ...(!about && renew && printable(s) ? ['print'] : [])
      ]) || 'type';
   if (page === 'colours') {
@@ -243,13 +258,23 @@ function theaterMusicWorks(now) {
    }
    return made;
   }
+  const whole = s => {
+   const made = {...unmatted(s), _albumBg: 'cover'};
+   shares.count({...musicWorkKinds(made), ...(fixed ? {page: null} : {})});
+   seen.ornament = '';
+   seen.front = [];
+   return made;
+  };
+  if (page === 'cover') return whole(covered(s));
   const placed = list => list?.length && draw(list.length > 1 ? list.filter(id => id !== last) : list);
   let id = fixed ? now.mode.slice(6) : placed(open[page]) || 'type';
   if (renew && artMode !== 'free') s = directed(s);
+  // One Art Direction may bring such a page of its own.
+  if (renew && artCoverTechs.has(s.tech) && artMode !== 'free') return whole(s);
   // A work from before the jacket came may not be one for its side.
   if (page === 'print') s = printed(s);
   else if (worn) s = lettered(s, about);
-  else if (renew || (!kept && artMode === 'free' && !jacketReads(s.text, s.tech))) s = composed(s, id, !!about || id === 'initial');
+  else if (renew || (!kept && artMode === 'free' && (artCoverTechs.has(s.tech) || !jacketReads(s.text, s.tech)))) s = composed(s, id, !!about || id === 'initial');
   if (renew && !worn && jacketOpens.has(s.tech) && settings.axes.has('params')) {
    const signs = jacketOpened(s.text);
    if (signs.length) s = {...s, a: draw(signs)};

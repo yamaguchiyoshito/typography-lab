@@ -14,6 +14,7 @@ const musicShares = {
   curtain: 7, // no square: straight lines in its hues, from edge to edge
   initial: 5, // no square: one large sign of the title, the picture in it
   colours: 5, // no square: its colours alone, as a soft background
+  cover: 5, // no square: the whole page one drawing of the title, in its colours
   type: 'rest' // no square: type on paper in a colour of the jacket
  },
  // The paper of the pages which are not made of the jacket already.
@@ -25,7 +26,7 @@ const musicShares = {
  // The title once more in another technique. The first three set the letters themselves.
  ornament: {wrap: 7, mirror: 6, turn: 4, field: 6, orbit: 3, crest: 5, none: 'rest'},
  // Where the technique comes from, if the title is not printed, beside
- // a large sign of its own, or in such an ornament.
+ // a large sign of its own, a page drawn whole, or in such an ornament.
  letters: {
   lab: 18, // a line from the whole Lab; the other three ornaments need one
   figure: 9, // a figure from the Lab
@@ -34,7 +35,7 @@ const musicShares = {
   art: 'rest' // a composition of the Art Directions
  }
 };
-const musicMadePages = ['backdrop', 'print', 'curtain', 'initial', 'colours'];
+const musicMadePages = ['backdrop', 'print', 'curtain', 'initial', 'colours', 'cover'];
 const musicLetterOrnaments = ['wrap', 'mirror', 'turn'];
 // The same with the rest worked out. What one table has settled is not for the next.
 function musicShareGoals(shares = musicShares) {
@@ -44,7 +45,7 @@ function musicShareGoals(shares = musicShares) {
    page: 0,
    paper: sum(musicMadePages.map(k => page[k])),
    ornament: 0,
-   letters: sum([page.print, page.initial, ...musicLetterOrnaments.map(k => ornament[k])])
+   letters: sum([page.print, page.initial, page.cover, ...musicLetterOrnaments.map(k => ornament[k])])
   };
  return Object.fromEntries(
   Object.entries(shares).map(([name, table]) => {
@@ -58,7 +59,9 @@ function musicWorkKinds(s) {
  const place = jacketLayoutParse(s._albumBg || s.jacketLayout),
   ornament = place?.ornament?.kind || 'none',
   presence = place && jacketPresence(place.id, place.seed),
-  page = !place
+  page = artCoverTechs.has(s.tech)
+   ? 'cover'
+   : !place
    ? 'colours'
    : place.paper === 'print'
      ? 'print'
@@ -76,10 +79,10 @@ function musicWorkKinds(s) {
   page,
   paper: musicMadePages.includes(page)
    ? null
-   : /^drop-/.test(place.paper) ? 'jacket' : place.paper ? 'lit' : 'plain',
+   : /^drop-/.test(place?.paper) ? 'jacket' : place.paper ? 'lit' : 'plain',
   ornament,
   letters:
-   ['print', 'initial'].includes(page) || musicLetterOrnaments.includes(ornament)
+   ['print', 'initial', 'cover'].includes(page) || musicLetterOrnaments.includes(ornament)
     ? null
     : jacketClocks.includes(s.tech)
       ? 'clock'
