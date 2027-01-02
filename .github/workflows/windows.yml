@@ -29,6 +29,18 @@ jobs:
       - name: Look
         if: always()
         run: node tests/core/windows-look.cjs
+      - name: Names
+        if: always()
+        shell: bash
+        run: |
+          pip install -q fonttools
+          PYTHONIOENCODING=utf-8 python - <<'PY'
+          from fontTools.ttLib import TTFont,TTCollection
+          import glob
+          for f in sum([glob.glob('C:/Windows/Fonts/'+g) for g in ['UDDigi*','BIZ*','Sitka*','bahn*','Noto*JP*']],[]):
+            for t in (TTCollection(f).fonts if f.endswith('ttc') else [TTFont(f)]):
+              print(f[17:],sorted({(n.nameID,n.toUnicode()) for n in t['name'].names if n.nameID in (1,4,6)}))
+          PY
       - name: YouTube
         if: always()
         run: node tests/theater/theater-youtube.cjs
