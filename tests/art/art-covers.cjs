@@ -30,8 +30,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    // The tones of a jacket, told by a background which is not drawn itself.
    setBackground(backgroundState({id:'album-field',strength:0,tone:albumToneEncode([[20,60,140],[230,90,40],[240,220,180],[20,20,30]].map((color,i)=>({color,weight:.25,x:i/4,y:.5,spread:.2})),.5,.5)}));
    if(!currentBackground.tone)bad.push('no tone');
-   // Two are drawn in ink on a ground alone, which the song takes from the jacket.
-   if([1562,1563].includes(tech))applyPalette('#101c3a','#ffe9c0','#e2542c','#58a0d8');if(shot(tech,'月の裏の鏡','作者',480,300).key===base.key)bad.push(tech+' colours');setBackground(backgroundState({}));
+   // Three are drawn in the colours of the palette alone, which the song takes from the jacket.
+   const toned=shot(tech,'月の裏の鏡','作者',480,300).key,inks=[1561,1562,1563].includes(tech);setBackground(backgroundState({}));
+   const plain=shot(tech,'月の裏の鏡','作者',480,300).key;if((toned!==plain)===inks)bad.push(tech+' tones');
+   if(inks){applyPalette('#101c3a','#ffe9c0');if(shot(tech,'月の裏の鏡','作者',480,300).key===plain)bad.push(tech+' colours')}
   }
   const walk=at=>{artClock=240;try{return shot(1559,'月の裏の鏡','作者',480,300,50,50,100,at).key}finally{artClock=0}},steps=new Set([1,49,97,145,193].map(walk)).size,held=walk(1)===walk(3);
   const song=at=>{artClock=240;try{return shot(1562,'月の裏の鏡','作者',480,300,50,50,100,at).key}finally{artClock=0}},rises=new Set([1,80,160,239].map(song)).size;
