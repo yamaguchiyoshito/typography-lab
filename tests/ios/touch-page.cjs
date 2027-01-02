@@ -39,9 +39,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  const [file]=await Promise.all([p.waitForEvent('download',{timeout:30000}),p.evaluate(()=>document.getElementById('png').click())]);assert.match(file.suggestedFilename(),/^Theater-.*\.png$/);
  assert.deepEqual(outside,[]);assert.deepEqual(errors,[]);
 
- // The words of the app are there in each language, and so is the reason for its question.
+ // The words of the app, but for those which only the Mac of its maker is told, are there in each language, and so is the reason for its question.
  const words=JSON.parse(read('mac/words.json')),app=path.join(top,'ios/App');
- for(const f of fs.readdirSync(app).filter(f=>f.endsWith('.swift')&&f!=='Check.swift'))for(const m of fs.readFileSync(path.join(app,f),'utf8').matchAll(/"([^"\n]*[\u3040-\u30ff\u4e00-\u9fff][^"\n]*)"/g))assert(Object.hasOwn(words,m[1]),f+': '+m[1]);
+ for(const f of fs.readdirSync(app).filter(f=>f.endsWith('.swift')&&!['Check.swift','Notes.swift'].includes(f)))for(const m of fs.readFileSync(path.join(app,f),'utf8').matchAll(/"([^"\n]*[\u3040-\u30ff\u4e00-\u9fff][^"\n]*)"/g))assert(Object.hasOwn(words,m[1]),f+': '+m[1]);
  for(const l of ['en','ja','ko','zh-Hant','zh-HK'])assert.match(read('ios/App/languages/'+l+'.lproj/InfoPlist.strings'),/^NSAppleMusicUsageDescription = "[^"]+";\n$/);
  console.log('Touch app page: only the work is seen, turned works drawn anew, songs with and without cover valid');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

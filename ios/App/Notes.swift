@@ -24,7 +24,7 @@ final class Notes {
             if let song, !told.contains(song.name) { write("×　\(song.name)　絵が出る前に次の曲になった") }
             song = (name, Date(), "なし")
         }
-        if path == "artwork", body["available"] as? Bool == true { song?.cover = from ?? "あり" }
+        if path == "artwork", body["available"] as? Bool == true { song?.cover = ["device": "端末から", "Apple": "Appleから"][from ?? ""] ?? "あり" }
     }
 
     /// The work of the song is on the screen.
