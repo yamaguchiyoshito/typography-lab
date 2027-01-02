@@ -132,6 +132,19 @@ addArtFigure("neon",1552,[[70,100],[30,81]],[100,65]);
 addArtFigure("wayfinding",1553,[[15,60],[25,80]],[32,50]);
 addArtFigure("secession",1554,[[15,75],[25,75]],[45,45]);
 addArtFigure("edo-lettering",1555,[[40,85],[35,85]],[62,62],{maxParts:14});
+// The whole page drawn as a cover: see art-covers.js. None leaves room for a picture.
+const artCoverTechs=new Set([1556,1557,1558,1559]);
+for(const [id,tech,params,preview,more] of [
+ ["riso-print-5",1556,[[25,85],[10,80]],[55,40]],
+ ["woven-4",1557,[[15,80],[20,85]],[42,55],{maxParts:10}],
+ ["spine-4",1558,[[15,80],[10,75]],[45,35]],
+ ["concrete-poetry-5",1559,[[25,85],[10,85]],[55,40],{minGlyphs:2}]
+]){artPageTechs.add(tech);addArtComposition({id,tech,params,preview,...more})}
+// Strips need broad strokes, so a long title is not for them; a mark needs something to part.
+const artCoverSuits=(text,tech)=>{
+ const n=Array.from(String(text).replace(/\s/g,'')).length,wide=/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(text);
+ return tech===1557?n<=(wide?5:10):tech===1558?n<=(wide?12:20):tech===1559?n>=2:n>0;
+};
 // General techniques, each within the range that keeps the rule of its
 // direction. They draw the title in ink and ground, without accents, and accept
 // another layout or lettering. They come after the page compositions of a direction.

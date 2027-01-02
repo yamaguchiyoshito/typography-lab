@@ -63,11 +63,11 @@ const artDirections=[
  },
  {
   id:"riso-print",name:"Riso Print",group:artDirectionGroups[3],
-  look:"riso-print",compositions:["riso-print-1","riso-print-2","riso-print-3","riso-print-4"],
+  look:"riso-print",compositions:["riso-print-1","riso-print-2","riso-print-3","riso-print-4","riso-print-5"],
   intent:"紙の上で二つの版が重なる場所に、第三の色を生む。",
-  composition:"《Riso colors and overprint》の重なりに着目。「二色刷り」は網点を横切る題字、「重ね活字」は傾きの違う二版、「分版見本」は升目ごとのインクの入れ替えで第三の色を作る。「三つの円盤」は三色の円を重ね、題字を紙の色で残す。",
+  composition:"《Riso colors and overprint》の重なりに着目。「二色刷り」は網点を横切る題字、「重ね活字」は傾きの違う二版、「分版見本」は升目ごとのインクの入れ替えで第三の色を作る。「三つの円盤」は三色の円を重ね、題字を紙の色で残す。「黒を抜く字」は黒い版を一枚足し、字の中だけ明るいインクに替える。",
   type:"太い字の中に網点や下の版が見える面積を確保する。",
-  color:"三組。生成りの紙に、青と朱、紺と桃、深緑と橙の二色を刷る。「三つの円盤」だけは三色目も使う。",
+  color:"三組。生成りの紙に、青と朱、紺と桃、深緑と橙の二色を刷る。「三つの円盤」だけは三色目も使い、「黒を抜く字」は色の面の上に黒を刷る。",
   surface:"インクを重ねた領域の濃さと、紙が見える版の縁を描き分ける。",
   avoid:"一律の色収差、発光、紙全体を一様に汚すノイズ。"
  },
@@ -124,14 +124,14 @@ const artDirections=[
  },
  {
   id:"concrete-poetry",name:"Concrete Poetry",group:artDirectionGroups[2],collection:"editions",example:["ここではきものをぬぐ",""],
-  look:"concrete-poetry",compositions:["concrete-poetry-1","concrete-poetry-2","concrete-poetry-3","concrete-poetry-4"],
+  look:"concrete-poetry",compositions:["concrete-poetry-1","concrete-poetry-2","concrete-poetry-3","concrete-poetry-4","concrete-poetry-5"],
   intent:"同じ文字列に空白を開け、区切り方から別の読みを引き出す。",
-  composition:"《alleinsein》の動く空白、《Acrobats》の飛び石、《Forsythia》の枝分かれに着目。「一字の間」は空白を一字分送り、「飛び石の詩」は左右へ踏み替え、「分かれる語」は下の一語から枝を開く。「文字の改行位相」は同じ字数で改行して行の始まりを左右にずらし、文字と地の二色で組む。",
+  composition:"《alleinsein》の動く空白、《Acrobats》の飛び石、《Forsythia》の枝分かれに着目。「一字の間」は空白を一字分送り、「飛び石の詩」は左右へ踏み替え、「分かれる語」は下の一語から枝を開く。「文字の改行位相」は同じ字数で改行して行の始まりを左右にずらし、文字と地の二色で組む。「歩く区切り」は題名を端から端まで重ね、読みを分ける印を行ごとに一字ずつ進める。",
   type:"等幅を軸に一字ずつの位置を決める。副題は反復の外に一度だけ置く。",
-  color:"三組。紙白に墨と朱、薄青に紺と青、黄に焦茶と赤茶。差し色は区切りの一字にだけ置く。",
+  color:"三組。紙白に墨と朱、薄青に紺と青、黄に焦茶と赤茶。差し色は区切りの一字にだけ置く。「歩く区切り」だけは、行ごとに色を替える。",
   surface:"文字が置かれていない部分にも、行をまたいで追える輪郭を残す。",
-  avoid:"文字の外に描く図形、読み順を失う散布、意味のない記号の挿入。",
-  input:"「文字の改行位相」は和文の題名で候補に入る。"
+  avoid:"文字の外に描く図形、読み順を失う散布、読みを分けない記号の挿入。",
+  input:"「文字の改行位相」は和文の題名、「歩く区切り」は二字以上の題名で候補に入る。"
  },
  {
   id:"art-deco",name:"Art Deco",group:artDirectionGroups[0],collection:"editions",example:["NIGHT EXPRESS","夜行便"],
@@ -409,9 +409,9 @@ const artDirections=[
  },
  {
   id:"spine",name:"連作の背表紙",group:artDirectionGroups[0],collection:"readings",example:["認識のかたち",""],
-  look:"spine",compositions:["spine-1","spine-2","spine-3"],
+  look:"spine",compositions:["spine-1","spine-2","spine-3","spine-4"],
   intent:"各巻の背をひと続きの面にし、巻をまたいで一行を読む。",
-  composition:"《Penguin Drop Caps》の色の順と《Little Clothbound Classics》の横積みに着目。「横一列」は並んだ背、「平積み」は積んだ背、「抜き取った一冊」は引き出した一冊をまたいで題を読む。",
+  composition:"《Penguin Drop Caps》の色の順と《Little Clothbound Classics》の横積みに着目。「横一列」は並んだ背、「平積み」は積んだ背、「抜き取った一冊」は引き出した一冊をまたいで題を読む。「背の帯」は紙片の群れを数本の帯で止め、その一本を背表紙にする。",
   type:"太い明朝を一冊に一字ずつ置く。巻ごとの厚みに合わせ、文字の位置を隣の巻と揃える。",
   color:"三組。暗い地に、背を暖色から寒色へ順に並べる。朱から青、紅から紫、黄から緑。字は背の明るさに合わせて黒か白を選ぶ。",
   surface:"本の境目と横断する文字列を同時に見せる。",
@@ -419,13 +419,14 @@ const artDirections=[
  },
  {
   id:"woven",name:"文字の刺繍格子",group:artDirectionGroups[1],collection:"readings",example:["認識のかたち",""],
-  look:"woven",compositions:["woven-1","woven-2","woven-3"],
+  look:"woven",compositions:["woven-1","woven-2","woven-3","woven-4"],
   intent:"文字の内側と外側で色を受け渡し、語と模様を交互に読ませる。",
-  composition:"《Ordine e disordine》の四角い文字面に着目。「四角い一節」は一節ごとの升、「連続する縦糸」は縦の列、「九枚の組」は九つの面に同じ言葉を配る。",
+  composition:"《Ordine e disordine》の四角い文字面に着目。「四角い一節」は一節ごとの升、「連続する縦糸」は縦の列、「九枚の組」は九つの面に同じ言葉を配る。「短冊の字」は升を垂れた紙片に替え、字の中と外で色の強さを分ける。",
   type:"角ゴシックの字面を升に合わせ、列の中では読む順を保つ。",
   color:"三組。濃紺・黄土・青緑、濃紫・朱・青、深緑・桃・若草に、それぞれ淡い地色を加える。隣り合う升で字と地の色を交換する。",
   surface:"細い縫い目を残し、文字の穴も小さな色面として扱う。",
-  avoid:"無関係な柄の重ね掛け、隣り合う文字の同化。"
+  avoid:"無関係な柄の重ね掛け、隣り合う文字の同化。",
+  input:"「短冊の字」は十字（欧文は十語）までの題名で候補に入る。"
  },
  {
   id:"calendar",name:"暦の文字組み",group:artDirectionGroups[0],collection:"readings",example:["認識のかたち",""],

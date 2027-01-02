@@ -111,7 +111,7 @@ if (initial.has('axes')) {
 }
 const color = (k, f) => (/^#[0-9a-f]{6}$/i.test(initial.get(k) || '') ? initial.get(k) : f);
 const base = {
- tech: Math.round(num('tech', 1285, 1, 1555)),
+ tech: Math.round(num('tech', 1285, 1, 1559)),
  text: initial.get('text') ?? 'More For Me, More For You',
  subtitle: initial.get('subtitle') ?? '',
  target: initial.get('target') ?? '世界のかたち',
@@ -145,7 +145,7 @@ if (validArtSpots(initial.get('spots'))) base.spots = validArtSpots(initial.get(
 if (validArtLead(base.tech, initial.get('lead'))) base.lead = validArtLead(base.tech, initial.get('lead'));
 if (artMode !== 'free' && ArtDirection.byId.has(initial.get('artDirection')))
  base.artDirection = initial.get('artDirection');
-if (jacketClocks.includes(base.tech) && Number(initial.get('clock')) > 0)
+if (songClocks.includes(base.tech) && Number(initial.get('clock')) > 0)
  base.clock = Math.min(86400, Math.round(Number(initial.get('clock'))));
 if (jacketFine.has(base.tech) && initial.get('fine') === '1') base.fine = 1;
 if (albumToneDecode(initial.get('bgTone')) && albumBackgroundIds.has(base.background)) {
@@ -1775,5 +1775,5 @@ $('notice').classList.add('visible');
 setTimeout(() => {
  if (!ready) notify('描画エンジンを準備できませんでした。ページを再読み込みしてください。', 10000);
 }, 15000);
-renderer.src = './lab.html?thumbnail=1&theater=1&v=15435b2a';
+renderer.src = './lab.html?thumbnail=1&theater=1&v=ecda2b69';
 wake();

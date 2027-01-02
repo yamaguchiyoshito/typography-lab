@@ -94,7 +94,7 @@ function artPainterData(direction,index,a,b){
 function artStudyNative(){
  return typeof typographyMode==='undefined'||(typographyMode==='original'&&(layoutMode==='original'||layoutMode==='format-auto'));
 }
-function drawArtStudy({direction,index},a,b){
+function drawArtStudy({direction,index,covers},a,b){
  const d=artPainterData(direction,index,a,b);
  if(!artStudyNative()){d.h=H;d.u=Math.min(W,H);d.sub=''}
  const painters={bauhaus:paintBauhaus,'op-art':paintOp,'japanese-minimalism':paintJapanese,'riso-print':paintRiso,brutalism:paintBrutalism,cinematic:paintCinematic,organic:paintOrganic,glitch:paintGlitch,
@@ -163,7 +163,7 @@ function drawArtStudy({direction,index},a,b){
  try{
   ctx.fillStyle=d.bg;ctx.fillRect(0,0,d.w,d.h);
   // The fourth composition of a direction may be drawn apart from its first three.
-  if(d.title)(index===3&&artFigures[direction]||painters[direction])(d);
+  if(d.title)(covers?artCovers[direction]:index===3&&artFigures[direction]||painters[direction])(d);
   else if(d.sub)d.fit(d.sub,W*.08,d.h*.15,W*.84,d.h*.7);
  }finally{ctx.restore()}
 }
