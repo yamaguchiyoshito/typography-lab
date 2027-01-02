@@ -453,7 +453,7 @@
         jacketGlows.has(s.tech) || ((place.paper === 'print' || place.id === 'initial') && !pale() && place.seed % 4 > 0)
        )
      : cover
-      ? TheaterMusicVisuals.pagePalette(profile, ((Number(s.seed) || 0) * 0.618034) % 1, false, false, s.tech === 1559)
+      ? TheaterMusicVisuals.pagePalette(profile, ((Number(s.seed) || 0) * 0.618034) % 1, false, false, artCoverNights.has(s.tech))
      : TheaterMusicVisuals.tonePage(profile, ((Number(s.seed) || 0) * 0.618034) % 1, jacketGlows.has(s.tech));
     result.bg = palette.bg;
     result.ink = palette.ink;
@@ -479,6 +479,7 @@
       papers.map(v => '~' + v).join('');
      if (jacketFine.has(s.tech)) result.fine = 1;
     }
+    if (artCoverPictures.has(s.tech)) result.jacketBack = jacketId;
     result.bgTone = palette.tone || profile.albumTone;
     // Such a page is drawn with the tones of the jacket, and has no background.
     result.bgStrength = cover ? 0 : 100;

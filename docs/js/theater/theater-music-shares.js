@@ -14,7 +14,7 @@ const musicShares = {
   curtain: 7, // no square: straight lines in its hues, from edge to edge
   initial: 5, // no square: one large sign of the title, the picture in it
   colours: 5, // no square: its colours alone, as a soft background
-  cover: 5, // no square: the whole page one drawing of the title, in its colours
+  cover: 8, // no square: the whole page one drawing of the title, in its colours
   type: 'rest' // no square: type on paper in a colour of the jacket
  },
  // The paper of the pages which are not made of the jacket already.

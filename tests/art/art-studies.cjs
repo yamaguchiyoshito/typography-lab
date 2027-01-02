@@ -154,9 +154,9 @@ async function renderStudies(p){
   return {ids,groups,issues,unique:images.size};
  });
  assert.deepEqual(proof.issues,[]);
- assert.deepEqual(proof.ids.sort((a,b)=>a-b),[...Array.from({length:226},(_,i)=>1311+i),1538,1539,1540,...Array.from({length:15},(_,i)=>1545+i)]);
+ assert.deepEqual(proof.ids.sort((a,b)=>a-b),[...Array.from({length:226},(_,i)=>1311+i),1538,1539,1540,...Array.from({length:19},(_,i)=>1545+i)]);
  assert.equal(proof.groups.length,68);
- assert.equal(proof.unique,234);
+ assert.equal(proof.unique,238);
  return proof.groups;
 }
 
@@ -260,6 +260,6 @@ async function exportsForStudy(p){
   await restore(lab);
   await exportsForStudy(lab);
   assert.deepEqual(errors,[]);
-  console.log('Art studies: 244 native IDs, 234 distinct renderings, both sliders, 68 style grids, gallery, URL, PNG and GIF passed');
+  console.log('Art studies: 248 native IDs, 238 distinct renderings, both sliders, 68 style grids, gallery, URL, PNG and GIF passed');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

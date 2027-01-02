@@ -78,6 +78,9 @@ let artSpots='';
 let artLead=0;
 // The length of the song in seconds while t is where it stands, or 0.
 let artClock=0;
+// The words of the last lines which were sung, while the lyrics follow a song.
+let artLyrics=[];
+const artSung=l=>l?[...new Set([...(Array.isArray(l.previous)?l.previous.slice(-5):[]),l.line||''].flatMap(s=>TheaterLyrics.words(s)).filter(s=>Array.from(s).length>1||/\p{Script=Han}/u.test(s)))].slice(-40):[];
 function artPainterData(direction,index,a,b){
  const h=typeof typographyMode==='undefined'?H:fullH;
  const d={ctx,w:W,h,u:Math.min(W,h),title:word().trim(),sub:typeof typographyMode==='undefined'?'':subtitleText(),

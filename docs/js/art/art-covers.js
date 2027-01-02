@@ -3,8 +3,8 @@
 // The black plate which turns light inside the letters, paper strips hung like
 // shingles, such strips stopped by a few calm bands, and a mark which walks through
 // the title. The colours are those of the jacket when the background tells them, or
-// the four of the direction. The first three fill the whole page: see artWholeTechs.
-const artCovers=(()=>{
+// the four of the direction. Four more are in art-covers-words.js, made with the same tools.
+const artCoverKit={},artCovers=(()=>{
  const tau=Math.PI*2,jp=s=>/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(s);
  const clamp=(v,l=0,m=1)=>Math.max(l,Math.min(m,v)),zoom=d=>clamp(.3+.7*d.size,.5,1);
  const random=s=>{s=(s*7919+17)>>>0;return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}};
@@ -85,8 +85,8 @@ const artCovers=(()=>{
   const em=best.low*zoom(d),n=best.rows.length,step=n>1?Math.min(em*lead*1.3,(box.h-high*em)/(n-1)):0,y=box.y+(box.h-step*(n-1)-high*em)/2+rise*em;
   return {em,rows:best.rows.map((row,i)=>{const own=row.every(p=>p.who===1)&&n>1;return row.map(p=>({...p,x:box.x+(own?box.w-row.long*em:0)+p.x*em,y:y+i*step}))})};
  }
- function write(g,set,font,who){
-  g.font='900 '+set.em+'px '+font;g.textAlign='left';g.textBaseline='alphabetic';g.fillStyle='#000';
+ function write(g,set,font,who,fill='#000'){
+  g.font='900 '+set.em+'px '+font;g.textAlign='left';g.textBaseline='alphabetic';g.fillStyle=fill;
   for(const row of set.rows)for(const p of row)if(who===undefined||p.who===who)g.fillText(p.s,p.x,p.y);
  }
 
@@ -202,6 +202,13 @@ const artCovers=(()=>{
   if(d.sub)label(d,d.sub,w-pad,h-pad*.7,.042*u,css(loud[0].v),css(quiet[0].v),font,'right');
  }
 
+ // One sign of a column which is read downwards.
+ function upright(c,s,x,y,size){
+  c.save();c.translate(x,y);c.textAlign='center';c.textBaseline='middle';
+  if(/^[ー―–—\-〜～…‥（）()「」『』【】=＝]$/.test(s)){c.rotate(Math.PI/2);if(/[ー〜～]/.test(s))c.scale(1,-1)}
+  else if(/^[、。，．]$/.test(s))c.translate(size*.6,-size*.6);else if(/^[ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮ]$/.test(s))c.translate(size*.1,-size*.1);
+  c.fillText(s,0,0);c.restore();
+ }
  // 連作の背表紙. A crowd of strips comes to rest in a few bands from edge to edge. The widest
  // of them is the spine with the title.
  function rest(d){
@@ -224,12 +231,7 @@ const artCovers=(()=>{
   const top=h*.06,down=(list,y,size,weight,at)=>{
    c.font=weight+' '+size+'px '+font;
    if(list.length===1&&!jp(list[0])){c.save();c.translate(at,y);c.rotate(Math.PI/2);c.textAlign='left';c.fillText(list[0],0,size*.04);c.restore();return}
-   list.forEach((s,i)=>{
-    c.save();c.translate(at,y+size*(.5+i*1.06));
-    if(/^[ー―–—\-〜～…‥（）()「」『』【】=＝]$/.test(s)){c.rotate(Math.PI/2);if(/[ー〜～]/.test(s))c.scale(1,-1)}
-    else if(/^[、。，．]$/.test(s))c.translate(size*.6,-size*.6);else if(/^[ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮ]$/.test(s))c.translate(size*.1,-size*.1);
-    c.fillText(s,0,0);c.restore();
-   });
+   list.forEach((s,i)=>upright(c,s,at,y+size*(.5+i*1.06),size));
   };
   down(signs,top,em,900,at);
   if(d.sub){
@@ -276,5 +278,6 @@ const artCovers=(()=>{
   }
   if(foot)d.fit(d.sub,pad,h-pad-foot*.62,W,foot*.62,{align:'left',valign:'bottom',maxEm:.05*u,weight:'500'});
  }
+ Object.assign(artCoverKit,{jp,clamp,zoom,random,css,hex,chroma,toned,apart,turned,tones,distinct,ratioOf,sheet,lay,once,heavy,face,capital,packed,write,label,upright});
  return {'riso-print':lift,woven:shingle,spine:rest,'concrete-poetry':walk};
 })();
