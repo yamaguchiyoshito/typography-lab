@@ -9,13 +9,13 @@ const artFontReady=(()=>{
  ];
  // Single display cuts already have heavy stems. Don't synthesize another
  // bold face when a direction requests a 700 or 900 weight.
- return Promise.all(bundled.map(async ([name,file])=>{
+ return Promise.all([windowsFontReady,...bundled.map(async ([name,file])=>{
   try{
    const face=new FontFace(name,'url("'+file+'")',name==='UnifrakturMaguntia'?{}:{weight:'400 900'});
    document.fonts.add(face);
    return await face.load();
   }catch{return null}
- }));
+ })]);
 })();
 // New display faces are registered once and loaded only when selected or previewed.
 const displayFontFaces=new Map(),displayFontLoads=new Map();

@@ -21,18 +21,18 @@ const composition=[...artDirection,...artDrawing,...js('renderer composition-eng
 const base=[...js('registry'),...techniques];
 export const pages={
  'index.html':[...base,...js('home')],
- 'lab.html':[...base,...js('palettes gif local-font-family'),...artDrawing,
+ 'lab.html':[...base,...js('palettes gif windows-fonts local-font-family'),...artDrawing,
   ...js(`renderer format-presets layout-presets editorial-layouts editorial-typography advanced-typography layout-engine fullscreen-shuffle
    background-expansion music-backgrounds background-presets background-engine format-engine lyrics-core lyrics-render
    jacket-layouts jacket-grounds jacket-veils jacket-drops jacket-windows jacket-retouch jacket-ornaments jacket-render type-regions theater-render-bridge
    silhouette-assets silhouette-presets silhouette-composition silhouette-engine`),
   ...artDirection,...js('lab-art-direction lab-ui app')],
- 'theater.html':[...js('share-code canvas-blur gif local-font-family music-backgrounds lyrics-core lyrics-find'),...artDirection,
+ 'theater.html':[...js('share-code canvas-blur gif windows-fonts local-font-family music-backgrounds lyrics-core lyrics-find'),...artDirection,
   ...js('jacket-layouts theater theater-fonts theater-music-visuals theater-youtube theater-shelf theater-music-shares theater-music-works theater-music theater-audio-background theater-lyrics')],
- 'catalog.html':[...base,...js('palettes'),...presets,...js('local-font-family'),...artDirection,...js('art-field-references art-references catalog')],
+ 'catalog.html':[...base,...js('palettes'),...presets,...js('windows-fonts local-font-family'),...artDirection,...js('art-field-references art-references catalog')],
  'explore.html':[...base,...js('palettes'),...presets,...js('explore')],
- 'composition.html':[...base,...js('palettes gif local-font-family'),...composition,...js('composition')],
- 'composition-gallery.html':[...base,...js('palettes local-font-family'),...composition,...js('composition-gallery')],
+ 'composition.html':[...base,...js('palettes gif windows-fonts local-font-family'),...composition,...js('composition')],
+ 'composition-gallery.html':[...base,...js('palettes windows-fonts local-font-family'),...composition,...js('composition-gallery')],
  'formats.html':js('format-presets silhouette-assets silhouette-presets format-gallery'),
  'silhouettes.html':js('silhouette-assets silhouette-presets silhouette-gallery')
 };
