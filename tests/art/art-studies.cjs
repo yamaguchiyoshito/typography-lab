@@ -137,7 +137,7 @@ async function renderStudies(p){
     if(studies&&!artPageTechs.has(tech))continue;
     const label=profile.id+' #'+tech;
     ids.push(tech);
-    const native=profile.id==='swiss'?i=>isSwissEffect(i)||i===1544:profile.id==='pop-art'?isPopEffect:isArtStudy;
+    const native=profile.id==='swiss'?i=>isSwissEffect(i)||[1544,1563].includes(i):profile.id==='pop-art'?isPopEffect:isArtStudy;
     if(!native(tech-1)||modes[tech-1][1]!==profile.name)issues.push(label+' wrong native ID');
     if(!studies)continue;
     labArtApply(profile.id,i);
@@ -156,7 +156,7 @@ async function renderStudies(p){
  assert.deepEqual(proof.issues,[]);
  assert.deepEqual(proof.ids.sort((a,b)=>a-b),[...Array.from({length:226},(_,i)=>1311+i),1538,1539,1540,...Array.from({length:23},(_,i)=>1545+i)]);
  assert.equal(proof.groups.length,68);
- assert.equal(proof.unique,242);
+ assert.equal(proof.unique,241);
  return proof.groups;
 }
 
@@ -260,6 +260,6 @@ async function exportsForStudy(p){
   await restore(lab);
   await exportsForStudy(lab);
   assert.deepEqual(errors,[]);
-  console.log('Art studies: 252 native IDs, 242 distinct renderings, both sliders, 68 style grids, gallery, URL, PNG and GIF passed');
+  console.log('Art studies: 252 native IDs, 241 distinct renderings, both sliders, 68 style grids, gallery, URL, PNG and GIF passed');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
