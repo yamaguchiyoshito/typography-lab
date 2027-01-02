@@ -9,7 +9,7 @@ const fits=async p=>assert(await p.evaluate(()=>document.documentElement.scrollW
 
 async function catalog(p){
  let href;
- for(const [axis,n] of [['effect',4],['layout',3],['typography',3],['palette',5],['artDirection',1]]){
+ for(const [axis,n] of [['effect',5],['layout',3],['typography',3],['palette',5],['artDirection',1]]){
   await p.goto(cat+'#axis='+axis);
   await p.waitForSelector('[data-axis="'+axis+'"][aria-pressed="true"]');
   await p.fill('#query','スイスモダニズム');
@@ -29,7 +29,7 @@ async function catalog(p){
    assert.equal(params.get('artMode'),'swiss');
    assert.equal(params.get('font'),'sans-serif');
    assert.equal(params.get('subtitle'),'Forms of Perception');
-   assert([1317,1318,1319,1545].includes(tech));
+   assert([1317,1318,1319,1545,1564].includes(tech));
    if(axis==='effect'&&tech===1318)href=link;
   }
  }
@@ -47,12 +47,12 @@ async function lab(p,href){
  await p.waitForFunction(()=>labUIReady&&labArtCurrent==='swiss');
  assert.equal(await p.evaluate(()=>makeShareUrl()),url);
  await openLabPanel(p,'direction');
- await p.waitForFunction(()=>document.querySelectorAll('#labSwissStyles img').length===4);
+ await p.waitForFunction(()=>document.querySelectorAll('#labSwissStyles img').length===5);
  assert.equal(await p.locator('#labPopStyles').isVisible(),false);
  await p.locator('#labSwissStyles button[data-value="1319"]').click();
  await p.waitForFunction(()=>mode===1318&&layoutMode==='swiss-step');
  await openLabPanel(p,'effect');
- await p.waitForFunction(()=>document.querySelectorAll('#labEffectChoices img').length===4);
+ await p.waitForFunction(()=>document.querySelectorAll('#labEffectChoices img').length===5);
  // The hanging line draws the whole page: it drops the spacing of the other three.
  await p.locator('#labEffectChoices button[data-value="1545"]').click();
  await p.waitForFunction(()=>mode===1544&&artStudyNative());
