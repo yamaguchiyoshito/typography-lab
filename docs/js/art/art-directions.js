@@ -186,23 +186,24 @@ const artDirections=[
  },
  {
   id:"new-wave",name:"New Wave Typography",group:artDirectionGroups[1],collection:"editions",example:["別の読み方","SECOND READING"],
-  look:"new-wave",compositions:["new-wave-1","new-wave-2","new-wave-3","new-wave-4"],
+  look:"new-wave",compositions:["new-wave-1","new-wave-2","new-wave-3","new-wave-4","new-wave-5"],
   intent:"同じ言葉を異なる角度と密度で二度読ませる。",
-  composition:"《The Modern Poster》にある二つの題名に着目。「回転する再読」は螺旋の活字と水平の題名、「傾斜する版」は網点の斜面、「画素と活字」は粗い画素と鋭い輪郭を対置する。「文字の遠景と近景の交差」は薄く小さな同じ題名を背後に置き、文字と地の二色で組む。",
+  composition:"《The Modern Poster》にある二つの題名に着目。「回転する再読」は螺旋の活字と水平の題名、「傾斜する版」は網点の斜面、「画素と活字」は粗い画素と鋭い輪郭を対置する。「文字の遠景と近景の交差」は薄く小さな同じ題名を背後に置き、文字と地の二色で組む。「字の部屋」は題名のまわりを部屋に分け、同じ字の断片を入れる。",
   type:"水平な主題は太く、もう一つの主題は字間を広げて傾ける。副題は二つの読み筋の隙間に置く。",
-  color:"三組。生成り地に濃紺・赤・青、紺地に淡青・朱・薄緑、灰白に黒・黄・青。二つの差し色を面ごとに分ける。",
+  color:"三組。生成り地に濃紺・赤・青、紺地に淡青・朱・薄緑、灰白に黒・黄・青。二つの差し色を面ごとに分ける。「字の部屋」は墨の濃淡だけで組み、差し色は副題の札に置く。",
   surface:"網点の粗さと画素の大きさを変え、活字の置かれた層を読み分ける。",
   avoid:"意味のない記号、両方の題名を覆うノイズ、文字列の欠落。"
  },
  {
   id:"letterpress",name:"Letterpress",group:artDirectionGroups[3],collection:"editions",example:["PRINT THE PRINT","一枚ずつ刷る"],
-  look:"letterpress",compositions:["letterpress-1","letterpress-2","letterpress-3"],
+  look:"letterpress",compositions:["letterpress-1","letterpress-2","letterpress-3","letterpress-4"],
   intent:"段ごとの字幅の違いと、同じ活字に繰り返し現れる欠けを見せる。",
-  composition:"《Type Specimen: Aldine》の太い段組、《Diamond Wooden Type Works 見本帳》の大小、《Power of the Press》の段送りに着目。「木活字見本」は両端を揃え、「大小見本」は大きな段と色の段を挟み、「段送り」は右へずらす。",
+  composition:"《Type Specimen: Aldine》の太い段組、《Diamond Wooden Type Works 見本帳》の大小、《Power of the Press》の段送りに着目。「木活字見本」は両端を揃え、「大小見本」は大きな段と色の段を挟み、「段送り」は右へずらす。「同じ幅の三段」は題名・罫・副題の両端を一つの幅に揃える。",
   type:"語ごとに活字の縦横比を変え、副題は版の下端に小さく置く。",
   color:"三組。生成り地に墨と朱、紙色に紺と橙朱、黒地に生成りと朱。別色は強調する一段にだけ刷る。",
   surface:"字形ごとに固定した欠けをインクの内側だけに残す。",
-  avoid:"紙全体の汚し、時間でちらつく傷、単語の途中での改行。"
+  avoid:"紙全体の汚し、時間でちらつく傷、単語の途中での改行。",
+  input:"「同じ幅の三段」は二字以上の題名で候補に入る。"
  },
  {
   id:"constructivism",name:"Constructivism",group:artDirectionGroups[0],collection:"editions",example:["声を届ける","遠くまで"],
@@ -256,13 +257,14 @@ const artDirections=[
  },
  {
   id:"map",name:"Typographic Maps",group:artDirectionGroups[5],collection:"folios",example:["街の記憶","CITY OF WORDS"],
-  look:"map",compositions:["map-1","map-2","map-3"],
+  look:"map",compositions:["map-1","map-2","map-3","map-4"],
   intent:"遠くからは街路、近くからは言葉が見える密度で、文字の街区を組む。",
-  composition:"《Boston Typographic Map》の水際に着目。「川の両岸」は蛇行する川、「環状街区」は広場を囲む環、「三角州」は分かれる水路で文字の街区を分ける。",
+  composition:"《Boston Typographic Map》の水際に着目。「川の両岸」は蛇行する川、「環状街区」は広場を囲む環、「三角州」は分かれる水路で文字の街区を分ける。「街区の字」は語を区画の端まで伸ばして家にし、丘の上に空を残す。",
   type:"大きな題名を幹線に、繰り返す小さな語を支線に見立てる。",
-  color:"三組。淡い紙色に墨か濃紺の文字。題名を朱か赤茶、一部の街区を青緑か群青にする。",
+  color:"三組。淡い紙色に墨か濃紺の文字。題名を朱か赤茶、一部の街区を青緑か群青にする。「街区の字」だけは、家ごとに色を塗り替える。",
   surface:"川・広場・道は線で描かず、文字を置かない帯で示す。",
-  avoid:"入力にない地名や縮尺、どこを見ても同じ密度の反復。"
+  avoid:"入力にない地名や縮尺、どこを見ても同じ密度の反復。",
+  input:"「街区の字」は二字以上の題名で候補に入る。歌詞の同期中は、歌われた語も家になる。"
  },
  {
   id:"cartouche",name:"浮世絵の題簽",group:artDirectionGroups[3],collection:"folios",example:["大橋あたけの夕立","名所江戸百景"],
@@ -656,14 +658,14 @@ const artDirections=[
  },
  {
   id:"signal",name:"音や脈を、固有の字形にする",group:artDirectionGroups[4],collection:"conditions",example:["響","PULSE STUDIES"],
-  look:"signal",compositions:["signal-1","signal-2","signal-3","signal-4"],
+  look:"signal",compositions:["signal-1","signal-2","signal-3","signal-4","signal-5"],
   intent:"速さや強弱の異なる信号を、字幅・傾き・太さの違いに置き換える。",
-  composition:"《Rejenerated》と《Types per Minute》の、入力が字形を変える点に着目。「三つの波形」は一列、「脈の輪」は円、「時差の活字」は時間をずらした七段で信号と字を対応させる。「文字の波形包絡」は信号の山が通る字だけを濃くし、文字と地の二色で組む。",
+  composition:"《Rejenerated》と《Types per Minute》の、入力が字形を変える点に着目。「三つの波形」は一列、「脈の輪」は円、「時差の活字」は時間をずらした七段で信号と字を対応させる。「文字の波形包絡」は信号の山が通る字だけを濃くし、文字と地の二色で組む。「稜線の字」は重ねた水平線を、字のある所だけ盛り上げる。",
   type:"太いゴシック。同じ語を、信号の速さや強弱に応じて幅・傾き・太さだけ変える。",
   color:"三組。濃紫に淡黄・桃・青紫、淡黄緑に深緑・臙脂・青、深緑に淡緑・橙・水色。波形と対応する字を同じ色にする。",
   surface:"平らな地に字と細い波形だけを置き、現在の位置を点で示す。",
   avoid:"対応する波形のない揺れ、平らで強弱の読めない波形。",
-  input:"三つの模擬信号で動く。マイクや身体のセンサーは使わない。「文字の波形包絡」は再生時刻で動く。二字以上の題名で候補に入る。"
+  input:"三つの模擬信号で動く。マイクや身体のセンサーは使わない。「文字の波形包絡」は再生時刻で動く。二字以上の題名で候補に入る。「稜線の字」の起伏は音の記録ではなく、曲の進みだけを示す。八字（欧文は八語）までの題名で候補に入る。"
  },
  {
   id:"decline",name:"失われる量を、字の残り方で示す",group:artDirectionGroups[4],collection:"conditions",example:["氷","移ろう輪郭"],

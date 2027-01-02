@@ -160,6 +160,11 @@ function paintJacketPage(page,plan,image,caption,family,accent,pw,ph,chosen,tone
  return plan;
 }
 function beginJacketPage(state){
+ // A cover which has the picture in its own ground takes it from here, or its tones in a link.
+ if(artCoverPictures.has(state.tech)){
+  jacketMaterial=jacketImages.get(state.jacketBack)||(albumBackgroundIds.has(currentBackground.id)&&albumToneDecode(state.bgTone)?jacketToneField(state):null);
+  return {finish(){},restore(){jacketMaterial=null}};
+ }
  let chosen=jacketLayoutParse(state.jacketLayout);
  // Another title may have no sign for it.
  if(chosen?.id==='initial'&&!jacketInitialsOf($('word').value).length)chosen={...chosen,id:'type'};

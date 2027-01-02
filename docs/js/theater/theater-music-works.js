@@ -184,7 +184,7 @@ function theaterMusicWorks(now) {
  const covered = s => {
   const techs = [...artCoverTechs].filter(t => artCoverSuits(s.text, t)),
    {lead, artDirection, ...rest} = s,
-   tech = fresh('cover', techs, 2),
+   tech = fresh('cover', techs, Math.min(5, techs.length - 1)),
    own = theaterFontPool().filter(f => !jacketJapanese(s.text) || japaneseFonts.has(f) || localFontName(f)),
    next = {...rest, tech, layout: 'original', typography: 'original'};
   fresh('tech', [tech]);

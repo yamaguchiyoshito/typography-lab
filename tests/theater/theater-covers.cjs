@@ -1,5 +1,6 @@
 // A page drawn whole as a cover while a song plays: no square and no background beside it,
-// the tones of the jacket in it, the mark in step with the song, and the same from a link.
+// the tones of the jacket in it, two in step with the song, and the same from a link. One
+// has the picture itself in its ground; a link, which carries no picture, has its tones.
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),assert=require('assert/strict');
 (async()=>{const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});try{
  const docs=path.resolve(__dirname,'../../docs'),site='https://app.test/',errors=[],context=await browser.newContext({viewport:{width:1000,height:700}}),p=await context.newPage();
@@ -13,15 +14,15 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),ass
  const seen=await p.evaluate(()=>{const bad=[],techs={},works=[];let s=current.rawState??current.state;
   for(let i=0;i<700;i++){s=musicArtworkPrepare(generateRaw(s),true);const own=artCoverTechs.has(s.tech);if(own!==(s._albumBg==='cover'))bad.push('beside a jacket: '+s.tech+' '+s._albumBg);if(!own)continue;
    const z=musicTransform(s);if(!techs[s.tech])works.push(s);techs[s.tech]=(techs[s.tech]||0)+1;
-   if(z.jacketLayout||z.jacketBack||z.jacket||z.bgStrength!==0||!albumToneDecode(z.bgTone)||z.layout!=='original'||!artCoverSuits(z.text,z.tech)||(z.clock===251)!==(z.tech===1559))bad.push(JSON.stringify(z));
+   if(z.jacketLayout||!!z.jacketBack!==(z.tech===1563)||z.jacket||z.bgStrength!==0||!albumToneDecode(z.bgTone)||z.layout!=='original'||!artCoverSuits(z.text,z.tech)||(z.clock===251)!==[1559,1562].includes(z.tech))bad.push(JSON.stringify(z));
    if(musicArtworkPrepare(s).tech!==s.tech)bad.push('does not stay '+s.tech)}
   return {bad,techs,works}});
- assert.deepEqual(seen.bad,[]);assert.deepEqual(Object.keys(seen.techs),['1556','1557','1558','1559']);
+ assert.deepEqual(seen.bad,[]);assert.deepEqual(Object.keys(seen.techs),Array.from({length:8},(_,i)=>String(1556+i)));
  const look=q=>q.evaluate(async()=>{const b=await requestRender({...current.state,time:97},300,true),x=new OffscreenCanvas(b.width,b.height).getContext('2d');x.drawImage(b,0,0);return [...x.getImageData(0,0,b.width,b.height).data]});
  for(const raw of seen.works){
   await p.evaluate(async raw=>{const state=musicTransform(raw);display({state,rawState:raw,bitmap:await requestRender(state,0,true)},false)},raw);
   const here=await look(p),link=await p.evaluate(()=>theaterUrl()),other=await context.newPage();await other.goto(link);await other.waitForFunction(()=>typeof current!=='undefined'&&current);
-  const there=await look(other);await other.close();assert.equal(here.length,there.length,raw.tech+' size');const off=here.filter((v,i)=>Math.abs(v-there[i])>24).length/here.length;assert(off<.01,raw.tech+' from a link: '+off);
+  const there=await look(other);await other.close();assert.equal(here.length,there.length,raw.tech+' size');const own=raw.tech===1563?here.slice(0,here.length*.35):here,off=own.filter((v,i)=>Math.abs(v-there[i])>24).length/own.length;assert(off<.01,raw.tech+' from a link: '+off);
  }
  assert.deepEqual(errors,[]);console.log('Pages drawn as a cover: colours of the jacket, in step with the song, the same from a link');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

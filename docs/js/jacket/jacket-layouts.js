@@ -107,8 +107,8 @@ const jacketForeign=new Set([1408,1409,1410,1429,1430,1431,1438,1439,1440,1444,1
 // These show a time. With the length of the song and where it stands they tell
 // it truly and come up as well; without it they would show a time of nothing.
 const jacketClocks=[1453,1454,1455,1474,1476];
-// With them a page on which a mark walks through the title while the song plays.
-const songClocks=[...jacketClocks,1559];
+// With them two pages which go on with the song and name no time.
+const songClocks=[...jacketClocks,1559,1562];
 // These open one sign of the title as large as the page. A kanji carries that; a kana, or the r
 // of a word, says nothing, so such titles stay away. The sign is chosen with a, in percent.
 const jacketOpens=new Set([1511,1512,1513,1514,1515]);
