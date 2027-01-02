@@ -11,6 +11,8 @@ const real=process.platform==='win32',lab=pathToFileURL(path.resolve(__dirname,'
  const {p,errors,lent}=await open('Windows NT 10.0; Win64; x64');
  // Every name is one which the list of faces asks for first, so none is lent in vain.
  assert.deepEqual(await p.evaluate(()=>windowsFaces.map(r=>r[0]).filter(n=>!fontPresets.some(([css])=>css.split(',')[0].replace(/"/g,'')===n))),[]);
+ assert.deepEqual(errors,[]);
+ // From here on the page is only a sheet for the faces: what it was is taken away.
  if(real){
   const names=await p.evaluate(()=>{document.body.innerHTML='';document.body.style='background:#fff;color:#000;columns:2;margin:10px;overflow:visible;display:block;height:auto';
    const rows=windowsFaces.map(([n])=>fontPresets.find(([css])=>css.split(',')[0].replace(/"/g,'')===n)[0]);rows.push(fontPresets.find(([css])=>css.startsWith('"HGP'))[0]);
@@ -23,5 +25,5 @@ const real=process.platform==='win32',lab=pathToFileURL(path.resolve(__dirname,'
   // The brush hand is the one which shares a face, with the school hand.
   assert.equal(new Set(seen).size,seen.length-2,'two names lead to one face');
  }
- assert.deepEqual(errors,[]);console.log('Windows faces: '+(real?new Set(lent).size+' names lent':'nothing lent elsewhere, page whole without them'));
+ console.log('Windows faces: '+(real?new Set(lent).size+' names lent':'nothing lent elsewhere, page whole without them'));
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});
