@@ -18,11 +18,12 @@ const windowsFaces=[
  ['Baskerville',{'100 500':['Baskerville Old Face','Cambria'],'600 900':['Cambria Bold']}],
  ['Garamond',{'100 500':['Garamond','Constantia'],'600 900':['Garamond Bold','Constantia Bold']}]
 ];
-// Settled once every name has its face, or has been left as it is.
-const windowsFontReady=!onWindows||typeof FontFace==='undefined'||!document.fonts?Promise.resolve([]):Promise.all(windowsFaces.flatMap(([name,weights])=>Object.entries(weights).map(async([weight,faces])=>{
- for(const local of [name,...faces])try{
-  const face=await new FontFace(name,'local("'+local+'")',{weight}).load();
-  document.fonts.add(face);return name+' '+weight+': '+local;
- }catch{}
- return null;
+// Whether a name leads to a face of its own: then it is wider or narrower than both
+// of the faces it would fall back to.
+const windowsHas=(()=>{const ctx=document.createElement('canvas').getContext('2d'),width=font=>{ctx.font='80px '+font;return ctx.measureText('mmmmwwwlli').width};
+ return name=>['monospace','serif'].every(other=>width('"'+name+'",'+other)!==width(other));
+})();
+// Settled once every missing name has its face, or has been left as it is.
+const windowsFontReady=!onWindows||typeof FontFace==='undefined'||!document.fonts?Promise.resolve():Promise.all(windowsFaces.filter(([name])=>!windowsHas(name)).flatMap(([name,weights])=>Object.entries(weights).map(async([weight,faces])=>{
+ for(const local of faces)try{document.fonts.add(await new FontFace(name,'local("'+local+'")',{weight}).load());return}catch{}
 })));
