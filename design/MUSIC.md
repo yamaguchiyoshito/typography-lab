@@ -30,7 +30,9 @@
 - `npm test theater-spotify` と `python3 tests/theater/music-bridge.py` で、模擬の応答により検証する。Mac実機のSpotifyは未検証。
 
 ## YouTube連携（Chrome・Edgeの拡張機能）
-- [YouTube用拡張機能](../docs/tools/youtube-bridge.zip) を展開し、`chrome://extensions` の「デベロッパー モード」→「パッケージ化されていない拡張機能を読み込む」で追加する。開いているYouTubeとTheaterを一度だけ再読み込みし、音楽設定（Mキー）→「曲の連動」→ YouTube を選ぶ。Macの連携プログラムは不要で、WindowsやChromebookでも動く。Safariは対象外。
+- [YouTube用拡張機能](../docs/tools/youtube-bridge.zip) を展開し、`chrome://extensions`（Edgeは `edge://extensions`）の「デベロッパー モード」→「パッケージ化されていない拡張機能を読み込む」で追加する。開いているYouTubeとTheaterを一度だけ再読み込みし、音楽設定（Mキー）→「曲の連動」→ YouTube を選ぶ。Macの連携プログラムは不要で、WindowsやChromebookでも動く。Safariは対象外。
+- **Windowsの画面には、そこで答えられるものだけを出す**（`onWindows`）。Apple Music・Spotifyと、Mac用連携プログラムの案内は隠す。zipの中にはフォルダを作らない。Windowsの「すべて展開」が同じ名前のフォルダを作るので、二重になって選び間違えるため。
+- `.github/workflows/windows.yml` が、本物のWindowsで拡張機能と書体を確かめる。
 - www.youtube.com（ショートを含む）と music.youtube.com の、題名・チャンネル名・再生位置・サムネイルを約1秒間隔で読む。複数のタブがあるときは再生中のもの、その中で最後に再生を始めたものに従う。Track / Album Art / Time Flow / Fusion、色だけで描く背景、歌詞の同期、前へ・一時停止／再生・次へを、Apple Musicと同じように使える。再生リストの外での「前へ」は動画の先頭に戻る。
 - 題名から「【MV】」「(Official Video)」などの札を外し、チャンネル名が一致するか札があるときだけ歌手と曲名に分ける。判断できない題名はそのまま使う。広告の間は直前の作品を保つ。終わりのない生配信では時間の連動だけが止まる。
 - サムネイルは最も大きいものを、縦横比を保って全体を使う。上下に付いた黒帯だけを外し、アルバムから作られた動画（チャンネル名が「- Topic」）では中央の正方形のジャケットだけを使う。

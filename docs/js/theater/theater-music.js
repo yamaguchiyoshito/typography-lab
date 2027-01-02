@@ -104,7 +104,14 @@
    noTime: ''
   }
  };
- let source = sources.apple;
+ let source = onWindows ? sources.youtube : sources.apple;
+ // Apple Music and Spotify are asked through macOS. Elsewhere a choice which can never
+ // answer is not offered.
+ if (onWindows) {
+  sources.apple.button.hidden = sources.spotify.button.hidden = byId('musicSetup').hidden = true;
+  byId('musicDisconnected').textContent =
+   '同じブラウザで再生中のYouTube・YouTube Musicの題名・画像・再生位置を連動できます。「映画・本」では、棚に置いた作品を順に映します。';
+ }
  // Where the song stands now, between two answers of the player.
  musicClock = () =>
   selected && validTime(latest)
@@ -890,7 +897,7 @@
    if (albumBgMode === 'image') albumBgMode = 'off';
    lent = false;
   }
-  byId('musicSetup').hidden = shelf || (enabled && source === sources.youtube);
+  byId('musicSetup').hidden = onWindows || shelf || (enabled && source === sources.youtube);
   byId('youtubeSetup').hidden = enabled && source !== sources.youtube;
   byId('musicRetry').hidden = shelf;
   document.querySelector('.music-text-choice').hidden = shelf;

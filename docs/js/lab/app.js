@@ -258,7 +258,7 @@ if(thumbMode){
  initPhotoSource();
  restoreShareUrl();
  artFontReady.then(()=>{
-  if(!gifExporting&&usesBundledFont()){dirty=true;render()}
+  if(!gifExporting&&(onWindows||usesBundledFont())){dirty=true;render()}
  });
  shareReady=true;initLabArtDirection();if(labArtMode!=='free'&&!labArtCurrent)labArtApply(labArtMode);initLabUI();if(ShareCode.broken)showShareFeedback('リンクが途中で切れているため、作品を復元できませんでした');
  for(const link of document.querySelectorAll('a[href="./formats.html"],a[href="./theater.html"]'))link.addEventListener('click',()=>{const source=new URL(makeShareUrl()),dest=new URL(link.getAttribute('href').includes('theater.html')?'./theater.html':'./formats.html',location.href);dest.search=source.search;dest.hash=source.hash;link.href=dest.href});

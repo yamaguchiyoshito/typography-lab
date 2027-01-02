@@ -1,5 +1,6 @@
 // Packs docs/tools/youtube-bridge for the download. The same files always give
-// the same bytes, so that --check can tell whether the archive is up to date.
+// the same bytes, so that --check can tell whether the archive is up to date. Without
+// a folder inside: Windows and macOS make one when they unpack it, named like the file.
 import {readFileSync,readdirSync,writeFileSync,existsSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -7,7 +8,7 @@ import {crc32} from 'node:zlib';
 const tools=resolve(dirname(fileURLToPath(import.meta.url)),'../docs/tools'),name='youtube-bridge',target=resolve(tools,name+'.zip');
 const parts=[],index=[];let offset=0;
 for(const file of readdirSync(resolve(tools,name)).sort()){
- const data=readFileSync(resolve(tools,name,file)),path=Buffer.from(name+'/'+file);
+ const data=readFileSync(resolve(tools,name,file)),path=Buffer.from(file);
  // Stored, not compressed: compression may differ from one Node to the next.
  const common=Buffer.alloc(26);common.writeUInt16LE(20,0);common.writeUInt16LE(0x800,2);common.writeUInt16LE(0x21,8);
  common.writeUInt32LE(crc32(data),10);common.writeUInt32LE(data.length,14);common.writeUInt32LE(data.length,18);common.writeUInt16LE(path.length,22);

@@ -66,13 +66,13 @@
  </section>
  <section class="settings-section local-fonts">
    <div class="section-heading"><h2>フォント</h2><span id="activeFont" class="axis-count"></span></div>
-   <div class="segmented font-pool" role="group" aria-label="ランダム送りのフォント範囲"><button type="button" data-font-pool="standard" aria-pressed="true">標準</button><button type="button" data-font-pool="local" aria-pressed="false">Macのフォント</button><button type="button" data-font-pool="both" aria-pressed="false">両方</button></div>
-   <button type="button" id="getLocalFonts" class="text-button">Macのフォント一覧を取得</button>
+   <div class="segmented font-pool" role="group" aria-label="ランダム送りのフォント範囲"><button type="button" data-font-pool="standard" aria-pressed="true">標準</button><button type="button" data-font-pool="local" aria-pressed="false">このパソコン</button><button type="button" data-font-pool="both" aria-pressed="false">両方</button></div>
+   <button type="button" id="getLocalFonts" class="text-button">このパソコンのフォントを読み込む</button>
    <p class="detail" id="fontAccessStatus" role="status">インストール済み書体を選んで使用できます。</p>
    <div id="localFontPicker" class="local-font-picker" hidden>
-     <input type="search" id="localFontSearch" placeholder="書体名を検索" aria-label="Macのフォントを検索">
+     <input type="search" id="localFontSearch" placeholder="書体名を検索" aria-label="フォントを検索">
      <div class="section-heading"><div class="axis-actions"><button type="button" id="fontSelectAll" class="text-button">すべて</button><button type="button" id="fontSelectNone" class="text-button">解除</button></div><span id="fontPoolCount" class="axis-count"></span></div>
-     <div id="localFontList" class="local-font-list" role="group" aria-label="ランダム対象のMacフォント"></div>
+     <div id="localFontList" class="local-font-list" role="group" aria-label="ランダム対象のフォント"></div>
    </div>
    <details class="font-manual"><summary>フォント名を直接指定</summary><div class="font-manual-row"><input id="localFontManual" placeholder="例：ヒラギノ角ゴシック" aria-label="インストール済みフォント名" maxlength="128"><button type="button" id="localFontApply" class="text-button">適用</button></div></details>
    <p class="detail">チェックした書体をランダム対象に。名前を押すと現在の作品に適用します。</p>
@@ -177,7 +177,7 @@
    </div>
    <p class="detail" id="musicDisconnected">MacのApple Music・Spotifyの曲、または同じブラウザで再生中のYouTubeの題名・画像・再生位置を連動できます。「映画・本」では、棚に置いた作品を順に映します。</p>
      <details id="musicSetup"><summary>Apple Music・Spotifyの接続方法（Mac）</summary><p>連携プログラムをMacにダウンロードし、ターミナルで起動。曲を再生して「再接続」を押してください。</p><a class="music-download" href="./tools/music-bridge.py" download="music-bridge.py">Mac用連携プログラム v4 をダウンロード</a><code>python3 ~/Downloads/music-bridge.py</code><p>初回はMusicまたはSpotifyの操作許可とブラウザのローカルネットワーク接続許可を承認してください。</p></details>
-     <details id="youtubeSetup"><summary>YouTubeの接続方法（Chrome・Edge）</summary><p>拡張機能をダウンロードして展開し、<code>chrome://extensions</code> を開きます。「デベロッパー モード」をオンにし、「パッケージ化されていない拡張機能を読み込む」で展開したフォルダを選びます。</p><a class="music-download" href="./tools/youtube-bridge.zip" download="youtube-bridge.zip">YouTube用拡張機能をダウンロード</a><p>追加したあと、開いているYouTubeとこのページを一度だけ再読み込みしてください。</p></details>
+     <details id="youtubeSetup"><summary>YouTubeの接続方法（Chrome・Edge）</summary><p>拡張機能をダウンロードして展開します（Windowsは右クリックして「すべて展開」）。Chromeは <code>chrome://extensions</code>、Edgeは <code>edge://extensions</code> を開いて「デベロッパー モード」（Edgeは「開発者モード」）をオンにし、「パッケージ化されていない拡張機能を読み込む」（Edgeは「展開して読み込み」）で、展開した youtube-bridge フォルダを選びます。</p><a class="music-download" href="./tools/youtube-bridge.zip" download="youtube-bridge.zip">YouTube用拡張機能をダウンロード</a><p>追加したあと、開いているYouTubeとこのページを一度だけ再読み込みしてください。</p></details>
  </section>
  <section class="settings-section lyrics-settings" data-music-section="lyrics" hidden>
    <div class="section-heading"><h2>歌詞連動</h2><label class="check"><input type="checkbox" id="lyricsEnabled">ON</label></div>
@@ -206,6 +206,7 @@
 <script defer src="./js/core/share-code.js?v=61cea4f9"></script>
 <script defer src="./js/core/canvas-blur.js?v=b87fdeae"></script>
 <script defer src="./js/core/gif.js?v=2ffaecc8"></script>
+<script defer src="./js/core/windows-fonts.js?v=c25d1540"></script>
 <script defer src="./js/core/local-font-family.js?v=7371fc20"></script>
 <script defer src="./js/background/music-backgrounds.js?v=83775fea"></script>
 <script defer src="./js/lyrics/lyrics-core.js?v=e4767bdf"></script>
@@ -216,14 +217,14 @@
 <script defer src="./js/art/art-select.js?v=ee23a618"></script>
 <script defer src="./js/art/art-direction.js?v=b347be58"></script>
 <script defer src="./js/jacket/jacket-layouts.js?v=1c80f558"></script>
-<script defer src="./js/theater/theater.js?v=6f4f0d44"></script>
+<script defer src="./js/theater/theater.js?v=6cbd8153"></script>
 <script defer src="./js/theater/theater-fonts.js?v=77b17d4a"></script>
 <script defer src="./js/theater/theater-music-visuals.js?v=8dadacf8"></script>
 <script defer src="./js/theater/theater-youtube.js?v=2419eabe"></script>
 <script defer src="./js/theater/theater-shelf.js?v=35b3f182"></script>
 <script defer src="./js/theater/theater-music-shares.js?v=a29964cb"></script>
 <script defer src="./js/theater/theater-music-works.js?v=9cc84003"></script>
-<script defer src="./js/theater/theater-music.js?v=9d0a5d43"></script>
+<script defer src="./js/theater/theater-music.js?v=68c0d69f"></script>
 <script defer src="./js/theater/theater-audio-background.js?v=6032a191"></script>
 <script defer src="./js/theater/theater-lyrics.js?v=f5e7bf6b"></script>
 <!-- END SCRIPTS --></body></html>
