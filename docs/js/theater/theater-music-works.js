@@ -33,7 +33,7 @@ function theaterMusicWorks(now) {
  const directed = s => {
   if (!['random', 'curated'].includes(settings.mode) || !settings.axes.has('tech')) return s;
   const good = tech =>
-   (artCoverTechs.has(tech) ? artCoverSuits(s.text, tech) : !jacketLeftOut.has(tech)) &&
+   (artCoverTechs.has(tech) ? artCoverSuits(s.text, tech, s.subtitle || '') : !jacketLeftOut.has(tech)) &&
    (artMode === 'random' ? shines(tech) && jacketReads(s.text, tech) : !jacketParts(s.text, tech));
   let next = s;
   for (let i = 0; i < 24 && !good(next.tech); i++) next = directionGenerate(s, [...settings.axes]);
@@ -181,10 +181,11 @@ function theaterMusicWorks(now) {
   };
  };
  // The whole page one drawing of the title: nothing stands beside it.
- const covered = s => {
-  const techs = [...artCoverTechs].filter(t => artCoverSuits(s.text, t)),
+ const coversOf = (s, page) => [...artCoverTechs].filter(t => (artTypePages.get(t) || 'cover') === page && artCoverSuits(s.text, t, s.subtitle || ''));
+ const covered = (s, page) => {
+  const techs = coversOf(s, page),
    {lead, artDirection, ...rest} = s,
-   tech = fresh('cover', techs, Math.min(5, techs.length - 1)),
+   tech = techs.length > 1 ? fresh('cover', techs, Math.min(5, techs.length - 1)) : techs[0],
    own = theaterFontPool().filter(f => !jacketJapanese(s.text) || japaneseFonts.has(f) || localFontName(f)),
    next = {...rest, tech, layout: 'original', typography: 'original'};
   fresh('tech', [tech]);
@@ -203,7 +204,23 @@ function theaterMusicWorks(now) {
   if (settings.axes.has('font') && own.length) next.font = fresh('font', own, Math.min(5, own.length - 1));
   return next;
  };
+ // A work which was made and is not shown leaves no trace in the shares, nor in what
+ // must not come twice in a row. What was tried lately still waits its turn.
+ let before = null;
+ const takeBack = () => {
+  if (!before) return;
+  shares.back(before.shares);
+  seen.ornament = before.ornament;
+  seen.front = before.front;
+  before = null;
+ };
  const prepare = (s, renew = false) => {
+  // The type was made larger for the last work only.
+  if (renew && s._larger) {
+   const {_larger, ...rest} = s;
+   s = rest;
+  }
+  if (renew) before = {shares: shares.keep(), ornament: seen.ornament, front: seen.front};
   // Colours without the picture lie under the letters, as a picture would.
   if (!now.wanted() || albumBackgroundIds.has(now.mode)) {
    const {_albumBg, ...rest} = s;
@@ -244,7 +261,7 @@ function theaterMusicWorks(now) {
    : shares.pick('page', [
       ...Object.keys(open).filter(k => open[k].length),
       ...(!about && now.mode === 'random' ? ['colours'] : []),
-      ...(!about && now.mode === 'random' && renew && unbound() ? ['cover'] : []),
+      ...(!about && now.mode === 'random' && renew && unbound() ? musicWholePages.filter(k => coversOf(s, k).length) : []),
       ...(!about && renew && printable(s) ? ['print'] : [])
      ]) || 'type';
   if (page === 'colours') {
@@ -265,7 +282,7 @@ function theaterMusicWorks(now) {
    seen.front = [];
    return made;
   };
-  if (page === 'cover') return whole(covered(s));
+  if (musicWholePages.includes(page)) return whole(covered(s, page));
   const placed = list => list?.length && draw(list.length > 1 ? list.filter(id => id !== last) : list);
   let id = fixed ? now.mode.slice(6) : placed(open[page]) || 'type';
   if (renew && artMode !== 'free') s = directed(s);
@@ -311,7 +328,7 @@ function theaterMusicWorks(now) {
    seed = Math.floor(Math.random() * 1000);
   const made = {
    ...unmatted(s),
-   _albumBg: id + '.' + seed + paper + (lies ? '~' + about.kind + '.' + about.tech : '')
+   _albumBg: id + '.' + seed + paper + (lies ? '~' + about.kind + '.' + about.tech + (jacketOrnaments[about.kind].letters ? '' : '.n') : '')
   };
   if (renew) {
    seen.ornament = lies ? about.kind : '';
@@ -321,5 +338,5 @@ function theaterMusicWorks(now) {
   }
   return made;
  };
- return {prepare};
+ return {prepare, takeBack};
 }

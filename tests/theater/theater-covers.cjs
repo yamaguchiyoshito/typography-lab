@@ -14,15 +14,16 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),ass
  const seen=await p.evaluate(()=>{const bad=[],techs={},works=[];let s=current.rawState??current.state;
   for(let i=0;i<700;i++){s=musicArtworkPrepare(generateRaw(s),true);const own=artCoverTechs.has(s.tech);if(own!==(s._albumBg==='cover'))bad.push('beside a jacket: '+s.tech+' '+s._albumBg);if(!own)continue;
    const z=musicTransform(s);if(!techs[s.tech])works.push(s);techs[s.tech]=(techs[s.tech]||0)+1;
-   if(z.jacketLayout||!!z.jacketBack!==(z.tech===1563)||z.jacket||z.bgStrength!==0||!albumToneDecode(z.bgTone)||z.layout!=='original'||!artCoverSuits(z.text,z.tech)||(z.clock===251)!==[1559,1562].includes(z.tech))bad.push(JSON.stringify(z));
+   if(z.jacketLayout||!!z.jacketBack!==(z.tech===1563)||z.jacket||z.bgStrength!==0||!albumToneDecode(z.bgTone)||z.layout!=='original'||!artCoverSuits(z.text,z.tech,z.subtitle)||(z.clock===251)!==[1559,1562].includes(z.tech))bad.push(JSON.stringify(z));
    if(musicArtworkPrepare(s).tech!==s.tech)bad.push('does not stay '+s.tech)}
   return {bad,techs,works}});
- assert.deepEqual(seen.bad,[]);assert.deepEqual(Object.keys(seen.techs),Array.from({length:8},(_,i)=>String(1556+i)));
- const look=q=>q.evaluate(async()=>{const b=await requestRender({...current.state,time:97},300,true),x=new OffscreenCanvas(b.width,b.height).getContext('2d');x.drawImage(b,0,0);return [...x.getImageData(0,0,b.width,b.height).data]});
+ assert.deepEqual(seen.bad,[]);assert.deepEqual(Object.keys(seen.techs),Array.from({length:12},(_,i)=>String(1556+i)));
+ // The pixels come as text: a million numbers one by one take seconds.
+ const look=async q=>Buffer.from(await q.evaluate(async()=>{const b=await requestRender({...current.state,time:97},300,true),x=new OffscreenCanvas(b.width,b.height).getContext('2d');x.drawImage(b,0,0);const d=x.getImageData(0,0,b.width,b.height).data;let text='';for(let i=0;i<d.length;i+=32768)text+=String.fromCharCode(...d.subarray(i,i+32768));return btoa(text)}),'base64');
  for(const raw of seen.works){
   await p.evaluate(async raw=>{const state=musicTransform(raw);display({state,rawState:raw,bitmap:await requestRender(state,0,true)},false)},raw);
   const here=await look(p),link=await p.evaluate(()=>theaterUrl()),other=await context.newPage();await other.goto(link);await other.waitForFunction(()=>typeof current!=='undefined'&&current);
-  const there=await look(other);await other.close();assert.equal(here.length,there.length,raw.tech+' size');const own=raw.tech===1563?here.slice(0,here.length*.35):here,off=own.filter((v,i)=>Math.abs(v-there[i])>24).length/own.length;assert(off<.01,raw.tech+' from a link: '+off);
+  const there=await look(other);await other.close();assert.equal(here.length,there.length,raw.tech+' size');const length=Math.floor(here.length*(raw.tech===1563?.35:1));let off=0;for(let i=0;i<length;i++)if(Math.abs(here[i]-there[i])>24)off++;off/=length;assert(off<.01,raw.tech+' from a link: '+off);
  }
  assert.deepEqual(errors,[]);console.log('Pages drawn as a cover: colours of the jacket, in step with the song, the same from a link');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

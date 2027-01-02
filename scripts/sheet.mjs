@@ -4,7 +4,7 @@
 //   --artist NAME   --count 12   --direction pop-art   --out FILE
 //   --jacket   a file, or a name in docs/assets/references; `none` for works without a song
 //   --only     works whose jacket, background or technique has this: veil, plate, 1317
-//   --shares   instead of a picture, how often each kind comes up in 1000 works
+//   --shares   instead of a picture, how often each kind is shown; takes a minute
 //   --link     one work from a shared link, large, and what it is made of
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {dirname,join} from 'node:path';
@@ -17,12 +17,20 @@ try{
  const page=await openTheater(browser,url?'theater.html'+url.search+url.hash:'theater.html#play=0&duration=60&text='+encodeURIComponent(o.title)+mode);
  if(!url&&o.jacket!=='none')await playSong(page,o);
  if(o.shares){
-  const {goals,seen,more}=await page.evaluate(()=>{const seen={},more={},add=(o,k)=>o[k]=(o[k]||0)+1;let s=current.rawState??current.state;
-   for(let i=0;i<1000;i++){s=musicArtworkPrepare(generateRaw(s),true);for(const [name,kind] of Object.entries(musicWorkKinds(s)))if(kind)add(seen[name]??={},kind);const place=jacketLayoutParse(s._albumBg);add(more,place?'plan '+place.id:'colours '+s._albumBg);if(place?.paper)add(more,'paper '+place.paper)}
-   return {goals:musicShareGoals(),seen,more}});
+  // As on screen: what Theater throws away before it is shown is not counted. Four pages
+  // go through works for 40 seconds.
+  const pages=[page];while(pages.length<4){const more=await openTheater(browser,'theater.html#play=0&duration=60&text='+encodeURIComponent(o.title)+mode);if(o.jacket!=='none')await playSong(more,o);pages.push(more)}
+  const runs=await Promise.all(pages.map(p=>p.evaluate(async()=>{const kinds=[],more=[],end=performance.now()+40000;
+   while(performance.now()<end){const last=current;await advance(1,true);if(current===last){await new Promise(r=>setTimeout(r,20));continue}
+    const s=current.rawState??current.state,place=jacketLayoutParse(s._albumBg);kinds.push(musicWorkKinds(s));more.push(place?'plan '+place.id:'colours '+s._albumBg);if(place?.paper)more.push('paper '+place.paper)}
+   return {goals:musicShareGoals(),kinds,more}})));
+  const goals=runs[0].goals,seen={},more={},works=runs.flatMap(r=>r.kinds),part=n=>(n||0)/works.length*100;
+  for(const kinds of works)for(const [name,kind] of Object.entries(kinds))if(kind){seen[name]??={};seen[name][kind]=(seen[name][kind]||0)+1}
+  for(const k of runs.flatMap(r=>r.more))more[k]=(more[k]||0)+1;
+  console.log(works.length+' works were shown');
   // What docs/js/theater/theater-music-shares.js asks for, beside what came up.
-  for(const [name,table] of Object.entries(goals))console.log('\n'+name.padEnd(12)+' asked   came up\n'+Object.entries(table).map(([k,v])=>'  '+k.padEnd(10)+String(v).padStart(5)+'%'+((seen[name]?.[k]||0)/10).toFixed(1).padStart(8)+'%').join('\n'));
-  console.log('\n'+Object.entries(more).sort((a,b)=>a[0].split(' ')[0].localeCompare(b[0].split(' ')[0])||b[1]-a[1]).map(([k,n])=>(n/10).toFixed(1).padStart(5)+'%  '+k).join('\n'));await browser.close();process.exit();
+  for(const [name,table] of Object.entries(goals))console.log('\n'+name.padEnd(12)+' asked   shown\n'+Object.entries(table).map(([k,v])=>'  '+k.padEnd(10)+String(v).padStart(5)+'%'+part(seen[name]?.[k]).toFixed(1).padStart(8)+'%').join('\n'));
+  console.log('\n'+Object.entries(more).sort((a,b)=>a[0].split(' ')[0].localeCompare(b[0].split(' ')[0])||b[1]-a[1]).map(([k,n])=>part(n).toFixed(1).padStart(5)+'%  '+k).join('\n'));await browser.close();process.exit();
  }
  const {image,rows}=await page.evaluate(async({count,only,single})=>{
   const name=(list,id)=>{const r=registry[list]?.find(r=>(r.id??r[0])===id);return r?.name??r?.[1]??id},rows=[],works=[];

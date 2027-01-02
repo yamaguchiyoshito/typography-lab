@@ -84,6 +84,7 @@ LabとTheaterの **Art Direction** は、作品の美的方向性を選ぶ上位
 | 一つの物になる題名（11方向に一つずつ） | 1545–1555 | 吊り線（Swiss）、三つの円盤（Riso）、段の塔（Art Deco）、升目の住人（De Stijl）、膨らむ円（Psychedelic）、月に薄（題簽）、瞳の切り紙（Polish）、環の看板（ネオン）、曲がる案内線（Wayfinding）、市松の門（Secession）、提灯（Edo） |
 | 紙面全体を一枚のジャケットとして描く（4方向に一つずつ） | 1556–1559 | 黒を抜く字（Riso）、短冊の字（文字の刺繍格子）、背の帯（連作の背表紙）、歩く区切り（Concrete Poetry）。描画は `art-covers.js` |
 | 同じく、あと4方向に一つずつ | 1560–1563 | 街区の字（Typographic Maps）、字の部屋（New Wave）、稜線の字（音や脈を、固有の字形にする）、同じ幅の三段（Letterpress）。描画は `art-covers-words.js` |
+| 字の大きさと空きだけで紙面を作る（4方向に一つずつ） | 1564–1567 | 二つの名（Swiss Modernism）、断ち落とし（Brutalism）、縦の柱（近代図案文字）、静かな一枚（Japanese Minimalism）。描画は `art-covers-type.js` |
 | Wayfinding | 1345–1347 | 吊り下げ標識、駅入口、誘導柱 |
 | Concrete Poetry | 1348–1350 | 一字の間、飛び石の詩、分かれる語 |
 | Art Deco | 1351–1353 | 夜行線、斜光の走路、扇の舞台 |

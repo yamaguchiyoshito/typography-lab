@@ -22,7 +22,7 @@ function labPreviewImage(el,src){const img=new Image();img.alt='';img.src=src;el
 function labPreviewPump(){
  if(!labPreviewQueue.length||labPreviewJob)return;
  if(!labPreviewFrame){
-  const frame=document.createElement('iframe');frame.title='技法プレビュー生成';frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.style.cssText='position:fixed;left:-10000px;top:0;width:640px;height:400px;visibility:hidden;pointer-events:none';const src=new URL(location.href);src.search='?thumbnail=1&v=b19948b2';src.hash='';frame.src=src.href;labPreviewFrame=frame;document.body.append(frame);return
+  const frame=document.createElement('iframe');frame.title='技法プレビュー生成';frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.style.cssText='position:fixed;left:-10000px;top:0;width:640px;height:400px;visibility:hidden;pointer-events:none';const src=new URL(location.href);src.search='?thumbnail=1&v=a9a886bf';src.hash='';frame.src=src.href;labPreviewFrame=frame;document.body.append(frame);return
  }
  if(!labPreviewReady)return;
  let job;while(labPreviewQueue.length){job=labPreviewQueue.shift();if(job.el.isConnected)break;job=null}if(!job)return;

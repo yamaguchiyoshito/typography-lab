@@ -1,5 +1,7 @@
 // How often each kind of work comes up is what theater-music-shares.js says, whatever
-// the conditions leave out, and one number is enough to change it.
+// the conditions leave out, and one number is enough to change it. What was made and
+// thrown away before it was seen does not count, and type which is only too small is
+// drawn once more, larger.
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),assert=require('assert/strict');
 (async()=>{const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});try{
  const docs=path.resolve(__dirname,'../../docs'),site='https://app.test/',errors=[],p=await(await browser.newContext({viewport:{width:1000,height:700}})).newPage();p.on('pageerror',e=>errors.push(e.message));
@@ -15,13 +17,24 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),ass
   for(let i=0;i<works;i++){s=musicArtworkPrepare(generateRaw(s),true);const kinds=musicWorkKinds(s);for(const [name,kind] of Object.entries(kinds))if(kind)(seen[name]??={})[kind]=(seen[name][kind]||0)+100/works;
    run.front=['front','several'].includes(kinds.page)?run.front+1:0;run.most=Math.max(run.most,run.front);if(kinds.page==='small'&&run.small)run.pairs++;run.small=kinds.page==='small'}
   // One kind asked for more often, and one which is possible in every other work only.
-  const goals=musicShareGoals({page:{...musicShares.page,small:20},paper:musicShares.paper,ornament:musicShares.ornament,letters:musicShares.letters}),draw=musicShareDraw(goals),again={};
+  const goals=musicShareGoals({page:{...musicShares.page,small:12},paper:musicShares.paper,ornament:musicShares.ornament,letters:musicShares.letters}),draw=musicShareDraw(goals),again={};
   for(let i=0;i<4000;i++){const k=draw.pick('page',Object.keys(goals.page).filter(k=>k!=='small'||i%2));draw.count({page:k});again[k]=(again[k]||0)+1/40}
-  return {goals:musicShareGoals(),seen,run,small:again.small,type:goals.page.type};
+  // Every second Lab line is thrown away, as the check of the finished page may do.
+  const made={},kept=900;let n=0,tries=0;
+  while(n<kept&&tries++<6000){const next=musicArtworkPrepare(generateRaw(s),true),kind=musicWorkKinds(next).letters;if(kind==='lab'&&tries%2){musicArtworkTakeBack();continue}s=next;n++;if(kind)made[kind]=(made[kind]||0)+100/kept}
+  return {made,goals:musicShareGoals(),seen,run,small:again.small,type:goals.page.type};
  });
  for(const [name,table] of Object.entries(found.goals))for(const [kind,goal] of Object.entries(table)){assert(goal>=0,'the shares of '+name+' are more than 100');const came=found.seen[name]?.[kind]||0;assert(Math.abs(came-goal)<=4,name+' '+kind+': '+goal+' asked, '+came.toFixed(1)+' came up')}
  const all=found.goals.page,of=Object.values(all).reduce((a,b)=>a+b,0);assert.equal(of,100);assert(all.front+all.several<=35,'the square in front');
  assert(found.run.most<=2,'three times in front');assert.equal(found.run.pairs,0,'small twice');
- assert(Math.abs(found.small-20)<=4,'asked for 20, when possible in half: '+found.small);assert.equal(found.type,all.type-10);assert.deepEqual(errors,[]);
+ assert(Math.abs(found.small-12)<=3,'asked for 12, when possible in half: '+found.small);assert.equal(found.type,all.type-5);
+ for(const [kind,goal] of Object.entries(found.goals.letters))assert(Math.abs((found.made[kind]||0)-goal)<=4,'thrown away, yet counted: '+kind+' '+goal+' asked, '+(found.made[kind]||0).toFixed(1)+' shown');
+ const larger=await p.evaluate(async()=>{
+  const raw={...(current.rawState??current.state),tech:1,layout:'original',typography:'original',text:'月の裏の鏡',format:'screen',size:80,_albumBg:'type.3'},state=musicTransform(raw),bitmap=await requestRender(state,0,true),q={...bitmap.quality},growth=jacketPageGrowth(q);
+  const out=await largerType({rawState:raw,state,bitmap},true),after=out.bitmap.quality,next=musicArtworkPrepare(generateRaw(out.rawState),true);
+  return {q,growth,holds:jacketPageHolds(q),after:jacketPageHolds(after),size:[state.size,out.state.size],rest:'_larger' in out.state,next:'_larger' in next};
+ });
+ assert(!larger.holds&&larger.growth>1&&larger.after,'small type is made to hold: '+JSON.stringify(larger));assert(larger.size[1]>larger.size[0]);assert(!larger.rest&&!larger.next,'for one work only');
+ assert.deepEqual(errors,[]);
  console.log('Shares of the works: every kind comes up as often as it is asked for');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

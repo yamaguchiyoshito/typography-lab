@@ -1,20 +1,25 @@
 'use strict';
 // How often each kind of work comes up while a song plays. Every number is a share of
-// all works, in percent, as it will be seen: write 12 and it is about 12 of 100.
+// all works, in percent, as it will be seen: write 12 and it is about 12 of 100. What
+// Theater throws away before it is shown does not count.
 // One line of each table takes what the others leave. `npm run sheet -- --shares`
 // shows what was asked for beside what comes up.
 const musicShares = {
  // The page: how far the jacket itself comes forward.
  page: {
-  front: 23, // one jacket, the first thing seen
+  front: 15, // one jacket, the first thing seen
   several: 8, // the same, several times
-  small: 10, // small, beside the type
-  backdrop: 16, // no square: the jacket out of focus, as the background
+  small: 7, // small, beside the type
+  backdrop: 12, // no square: the jacket out of focus, as the background
   print: 10, // no square: the title printed with the jacket
   curtain: 7, // no square: straight lines in its hues, from edge to edge
   initial: 5, // no square: one large sign of the title, the picture in it
   colours: 5, // no square: its colours alone, as a soft background
   cover: 8, // no square: the whole page one drawing of the title, in its colours
+  names: 4, // title and artist in one size, face to face
+  trimmed: 4, // the title larger than the page
+  pillar: 4, // the title from the top of the page to its foot
+  still: 3, // a small title on one colour
   type: 'rest' // no square: type on paper in a colour of the jacket
  },
  // The paper of the pages which are not made of the jacket already.
@@ -28,14 +33,15 @@ const musicShares = {
  // Where the technique comes from, if the title is not printed, beside
  // a large sign of its own, a page drawn whole, or in such an ornament.
  letters: {
-  lab: 18, // a line from the whole Lab; the other three ornaments need one
-  figure: 9, // a figure from the Lab
+  lab: 14, // a line from the whole Lab; the other three ornaments need one
+  figure: 7, // a figure from the Lab
   glitch: 6,
   clock: 1, // the time of the song
   art: 'rest' // a composition of the Art Directions
  }
 };
-const musicMadePages = ['backdrop', 'print', 'curtain', 'initial', 'colours', 'cover'];
+const musicWholePages = ['cover', 'names', 'trimmed', 'pillar', 'still'];
+const musicMadePages = ['backdrop', 'print', 'curtain', 'initial', 'colours', ...musicWholePages];
 const musicLetterOrnaments = ['wrap', 'mirror', 'turn'];
 // The same with the rest worked out. What one table has settled is not for the next.
 function musicShareGoals(shares = musicShares) {
@@ -45,7 +51,7 @@ function musicShareGoals(shares = musicShares) {
    page: 0,
    paper: sum(musicMadePages.map(k => page[k])),
    ornament: 0,
-   letters: sum([page.print, page.initial, page.cover, ...musicLetterOrnaments.map(k => ornament[k])])
+   letters: sum([page.print, page.initial, ...musicWholePages.map(k => page[k]), ...musicLetterOrnaments.map(k => ornament[k])])
   };
  return Object.fromEntries(
   Object.entries(shares).map(([name, table]) => {
@@ -60,7 +66,7 @@ function musicWorkKinds(s) {
   ornament = place?.ornament?.kind || 'none',
   presence = place && jacketPresence(place.id, place.seed),
   page = artCoverTechs.has(s.tech)
-   ? 'cover'
+   ? artTypePages.get(s.tech) || 'cover'
    : !place
    ? 'colours'
    : place.paper === 'print'
@@ -82,7 +88,7 @@ function musicWorkKinds(s) {
    : /^drop-/.test(place?.paper) ? 'jacket' : place.paper ? 'lit' : 'plain',
   ornament,
   letters:
-   ['print', 'initial', 'cover'].includes(page) || musicLetterOrnaments.includes(ornament)
+   ['print', 'initial', ...musicWholePages].includes(page) || musicLetterOrnaments.includes(ornament)
     ? null
     : jacketClocks.includes(s.tech)
       ? 'clock'
@@ -95,7 +101,8 @@ function musicWorkKinds(s) {
 // should is likelier, so the shares hold whatever the conditions leave out. Only the
 // last works count, or a kind which a long title shut out would come in a row later.
 function musicShareDraw(goals = musicShareGoals()) {
- const ahead = 15, fade = 0.985, past = {};
+ const ahead = 8, fade = 0.985;
+ let past = {};
  return {
   // able: the kinds possible now, and how freely: {lab: 1, art: .5}, or a list.
   pick(name, able) {
@@ -115,6 +122,9 @@ function musicShareDraw(goals = musicShareGoals()) {
     had.all++;
     if (kind) had[kind] = (had[kind] || 0) + 1;
    }
-  }
+  },
+  // What was counted so far, to go back to when the next one is not shown.
+  keep: () => structuredClone(past),
+  back: kept => (past = kept)
  };
 }

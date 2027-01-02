@@ -465,8 +465,9 @@
     ? TheaterMusicVisuals.timeState(s, latest.position, latest.duration, envelope, settings.motion)
     : s;
   musicArtworkPrepare = works.prepare;
+  musicArtworkTakeBack = works.takeBack;
   musicArtworkTransform = s => {
-   const {_albumBg, jacket, jacketBack, jacketLayout, clock, fine, ...raw} = s;
+   const {_albumBg, _larger, jacket, jacketBack, jacketLayout, clock, fine, ...raw} = s;
    s = raw;
    if (!wantsArt() || !profile) return s;
    let spots;
@@ -510,6 +511,7 @@
          : Math.round(jacketSide * jacketRatio) + 'x' + jacketSide) +
       papers.map(v => '~' + v).join('');
      if (jacketFine.has(s.tech)) result.fine = 1;
+     if (_larger) result.size = Math.min(140, Math.round((Number(s.size) || 100) * _larger));
     }
     if (artCoverPictures.has(s.tech)) result.jacketBack = jacketId;
     result.bgTone = palette.tone || profile.albumTone;
@@ -797,7 +799,9 @@
    if (state.jacketLayout && state.jacketLayout !== current.state.jacketLayout)
     for (let i = 0; i < 12 && !stale(); i++) {
      const suits = jacketStands(state);
+     if (suits) ({rawState, state, bitmap} = await largerType({rawState, state, bitmap}, true));
      if (suits && jacketPageHolds(bitmap.quality)) break;
+     musicArtworkTakeBack();
      const nextRaw = musicArtworkPrepare({...generateRaw(rawState), text: title, subtitle: artist}, true),
       next = musicTransform(nextRaw);
      if (!jacketStands(next)) continue;
