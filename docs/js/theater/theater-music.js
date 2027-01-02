@@ -28,7 +28,7 @@
   if (!res.ok) throw Error('bridge HTTP');
   return res.json();
  };
- // The program on the Mac speaks for both apps, each below an address of its own.
+ // The program on the Mac or on Windows speaks for both apps, each below an address of its own.
  const onMac = (name, app, path, more) => ({
   name,
   item: '曲',
@@ -49,7 +49,7 @@
       : data.reason === 'permission'
         ? 'Macの' + app + '操作許可を確認してください'
         : app + 'の再生情報を取得できません',
-  lost: '未接続 · Macの連携プログラムを確認',
+  lost: '未接続 · 連携プログラムを確認',
   failed: app + 'の操作に失敗しました。連携を確認してください。',
   noTime: '再生位置なし · 連携v2を確認',
   ...more
@@ -72,9 +72,39 @@
   heard = data.state === 'playing' || data.state === 'paused' ? data : null;
   return data;
  };
+ // To Windows, Spotify hands its cover of 234 pixels in a frame of 300 with its own
+ // name below. Only that frame is taken away, and only where it is found: both sides of
+ // one colour, or of none, and the cover beginning at once beside them.
+ if (onWindows) {
+  const framed = spotify.artwork;
+  spotify.artwork = async signal => {
+   const result = await framed(signal);
+   if (!result.available || typeof result.image !== 'string') return result;
+   const image = new Image();
+   image.src = 'data:' + result.mime + ';base64,' + result.image;
+   await image.decode();
+   if (image.naturalWidth !== 300 || image.naturalHeight !== 300) return result;
+   const c = document.createElement('canvas'),
+    x = c.getContext('2d', {willReadFrequently: true});
+   c.width = c.height = 300;
+   x.drawImage(image, 0, 0);
+   const side = x.getImageData(0, 0, 1, 1).data,
+    like = (left, top, w, h) => {
+     const d = x.getImageData(left, top, w, h).data;
+     let same = 0;
+     for (let i = 0; i < d.length; i += 4) same += [0, 1, 2, 3].every(k => Math.abs(d[i + k] - side[k]) < 7);
+     return same / (w * h);
+    };
+   if (like(0, 0, 31, 300) < 1 || like(269, 0, 31, 300) < 1 || like(34, 0, 1, 234) > 0.5 || like(265, 0, 1, 234) > 0.5)
+    return result;
+   c.width = c.height = 234;
+   x.drawImage(image, -33, 0);
+   return {...result, blob: await new Promise(done => c.toBlob(done, 'image/png'))};
+  };
+ }
  // Three players and a shelf, one manner: what is on, its picture, four commands.
  const sources = {
-  apple: onMac('Apple Music', 'Music', '', {button: byId('sourceMusic')}),
+  apple: onMac('Apple Music', onWindows ? 'Apple Music' : 'Music', '', {button: byId('sourceMusic')}),
   spotify,
   youtube: {
    name: 'YouTube',
@@ -104,14 +134,9 @@
    noTime: ''
   }
  };
- let source = onWindows ? sources.youtube : sources.apple;
- // Apple Music and Spotify are asked through macOS. Elsewhere a choice which can never
- // answer is not offered.
- if (onWindows) {
-  sources.apple.button.hidden = sources.spotify.button.hidden = byId('musicSetup').hidden = true;
-  byId('musicDisconnected').textContent =
-   '同じブラウザで再生中のYouTube・YouTube Musicの題名・画像・再生位置を連動できます。「映画・本」では、棚に置いた作品を順に映します。';
- }
+ let source = sources.apple;
+ // Each system has a program of its own; only that one is offered.
+ byId('musicSetup').dataset.system = onWindows ? 'windows' : 'mac';
  // Where the song stands now, between two answers of the player.
  musicClock = () =>
   selected && validTime(latest)
@@ -897,7 +922,7 @@
    if (albumBgMode === 'image') albumBgMode = 'off';
    lent = false;
   }
-  byId('musicSetup').hidden = onWindows || shelf || (enabled && source === sources.youtube);
+  byId('musicSetup').hidden = shelf || (enabled && source === sources.youtube);
   byId('youtubeSetup').hidden = enabled && source !== sources.youtube;
   byId('musicRetry').hidden = shelf;
   document.querySelector('.music-text-choice').hidden = shelf;

@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Typography Theater</title><meta name="description" content="文字表現を一枚ずつ、全画面で上演する。"><meta property="og:type" content="website"><meta property="og:site_name" content="Typography Lab"><meta property="og:title" content="Typography Theater"><meta property="og:description" content="文字表現を一枚ずつ、全画面で上演する。"><meta property="og:image" content="https://yamaguchiyoshito.github.io/typography-lab/assets/card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="「文字の形」の四文字を、それぞれ別の技法で描いた画像"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./css/theater.css?v=f3648ce5"><link rel="stylesheet" href="./css/art-direction.css?v=63894eb6"></head>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Typography Theater</title><meta name="description" content="文字表現を一枚ずつ、全画面で上演する。"><meta property="og:type" content="website"><meta property="og:site_name" content="Typography Lab"><meta property="og:title" content="Typography Theater"><meta property="og:description" content="文字表現を一枚ずつ、全画面で上演する。"><meta property="og:image" content="https://yamaguchiyoshito.github.io/typography-lab/assets/card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="「文字の形」の四文字を、それぞれ別の技法で描いた画像"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./css/theater.css?v=49317eb0"><link rel="stylesheet" href="./css/art-direction.css?v=63894eb6"></head>
 <body><main id="theater" class="theater" aria-label="Typography Theater">
 <canvas id="screen" aria-label="再生中の文字表現"></canvas>
 <header class="theater-head"><a href="./index.html">Typography Lab<span>.</span></a><span>THEATER</span><a id="edit" href="./lab.html" target="_blank" rel="noopener" aria-label="実験室で開く" title="実験室で開く"></a></header>
@@ -105,7 +105,7 @@
    </div>
    <div id="musicInfo" class="music-info" hidden>
      <div class="music-status-row"><span id="musicStatus" role="status" aria-live="polite">未接続</span><button type="button" id="musicRetry" class="text-button">再接続</button></div>
-     <p id="musicControlUpgrade" class="detail" hidden>曲送り・一時停止にはMac連携プログラム v3 以降が必要です。</p>
+     <p id="musicControlUpgrade" class="detail" hidden>曲送り・一時停止には連携プログラム v3 以降が必要です。</p>
      <p id="musicTrack" class="music-track" hidden></p>
      <div id="musicMeta" class="music-meta" hidden></div>
      <div class="segmented music-text-choice" role="group" aria-label="曲の文字列"><button type="button" data-music-text="track" aria-pressed="true">曲名</button><button type="button" data-music-text="album" aria-pressed="false">アルバム名</button></div>
@@ -175,8 +175,8 @@
      </div>
 
    </div>
-   <p class="detail" id="musicDisconnected">MacのApple Music・Spotifyの曲、または同じブラウザで再生中のYouTubeの題名・画像・再生位置を連動できます。「映画・本」では、棚に置いた作品を順に映します。</p>
-     <details id="musicSetup"><summary>Apple Music・Spotifyの接続方法（Mac）</summary><p>連携プログラムをMacにダウンロードし、ターミナルで起動。曲を再生して「再接続」を押してください。</p><a class="music-download" href="./tools/music-bridge.py" download="music-bridge.py">Mac用連携プログラム v4 をダウンロード</a><code>python3 ~/Downloads/music-bridge.py</code><p>初回はMusicまたはSpotifyの操作許可とブラウザのローカルネットワーク接続許可を承認してください。</p></details>
+   <p class="detail" id="musicDisconnected">Apple Music・Spotifyのアプリの曲、または同じブラウザで再生中のYouTubeの題名・画像・再生位置を連動できます。「映画・本」では、棚に置いた作品を順に映します。</p>
+     <details id="musicSetup"><summary>Apple Music・Spotifyの接続方法</summary><div class="on-mac"><p>連携プログラムをMacにダウンロードし、ターミナルで起動。曲を再生して「再接続」を押してください。</p><a class="music-download" href="./tools/music-bridge.py" download="music-bridge.py">Mac用連携プログラム v4 をダウンロード</a><code>python3 ~/Downloads/music-bridge.py</code><p>初回はMusicまたはSpotifyの操作許可とブラウザのローカルネットワーク接続許可を承認してください。</p></div><div class="on-windows"><p>連携プログラムをダウンロードし、ダブルクリックで起動します。「WindowsによってPCが保護されました」と出たら「詳細情報」→「実行」を選びます。開いた窓はそのままにして、曲を再生し「再接続」を押してください。</p><a class="music-download" href="./tools/music-bridge.cmd" download="music-bridge.cmd">Windows用連携プログラムをダウンロード</a><p>Apple MusicとSpotifyは、どちらもWindowsのアプリで再生してください。初回はブラウザのローカルネットワーク接続許可を承認してください。</p></div></details>
      <details id="youtubeSetup"><summary>YouTubeの接続方法（Chrome・Edge）</summary><p>拡張機能をダウンロードして展開します（Windowsは右クリックして「すべて展開」）。Chromeは <code>chrome://extensions</code>、Edgeは <code>edge://extensions</code> を開いて「デベロッパー モード」（Edgeは「開発者モード」）をオンにし、「パッケージ化されていない拡張機能を読み込む」（Edgeは「展開して読み込み」）で、展開した youtube-bridge フォルダを選びます。</p><a class="music-download" href="./tools/youtube-bridge.zip" download="youtube-bridge.zip">YouTube用拡張機能をダウンロード</a><p>追加したあと、開いているYouTubeとこのページを一度だけ再読み込みしてください。</p></details>
  </section>
  <section class="settings-section lyrics-settings" data-music-section="lyrics" hidden>
@@ -224,7 +224,7 @@
 <script defer src="./js/theater/theater-shelf.js?v=35b3f182"></script>
 <script defer src="./js/theater/theater-music-shares.js?v=a29964cb"></script>
 <script defer src="./js/theater/theater-music-works.js?v=9cc84003"></script>
-<script defer src="./js/theater/theater-music.js?v=68c0d69f"></script>
+<script defer src="./js/theater/theater-music.js?v=26119188"></script>
 <script defer src="./js/theater/theater-audio-background.js?v=6032a191"></script>
 <script defer src="./js/theater/theater-lyrics.js?v=f5e7bf6b"></script>
 <!-- END SCRIPTS --></body></html>
