@@ -1,0 +1,2 @@
+# cmd.exe reads its labels only with the line ends of Windows.
+*.cmd -text

@@ -1,31 +1,42 @@
-# The site as Windows shows it: which faces its names lead to, and YouTube beside
-# the Theater with the real extension.
+# The site as Windows shows it: which faces its names lead to, YouTube beside the
+# Theater with the real extension, and the program for Apple Music and Spotify.
 name: Windows
 on:
   pull_request:
-    paths: ['docs/js/core/local-font-family.js', 'docs/js/core/windows-fonts.js', 'docs/tools/youtube-bridge/**', 'docs/js/theater/theater-youtube.js', 'tests/core/windows-fonts.cjs', 'tests/theater/theater-windows.cjs', '.github/workflows/windows.yml']
+    paths: ['docs/js/core/local-font-family.js', 'docs/js/core/windows-fonts.js', 'docs/tools/youtube-bridge/**', 'docs/tools/music-bridge.cmd', 'docs/js/theater/theater-music.js', 'docs/js/theater/theater-youtube.js', 'tests/core/windows-fonts.cjs', 'tests/theater/theater-windows.cjs', 'tests/theater/music-bridge-windows.cjs', '.github/workflows/windows.yml']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  test:
+  faces:
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # A Japanese Windows has them from the start.
+      # A Japanese Windows has them from the start. Here they take ten minutes.
       - name: Japanese faces
         shell: pwsh
         run: Add-WindowsCapability -Online -Name 'Language.Fonts.Jpan~~~und-JPAN~0.0.1.0' | Out-String
       - run: npm install --no-audit --no-fund
       - run: npx playwright install chromium
-      - name: Faces
-        if: always()
-        run: node tests/core/windows-fonts.cjs
+      - run: node tests/core/windows-fonts.cjs
+  players:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install chromium
+      - name: Apple Music and Spotify
+        run: node tests/theater/music-bridge-windows.cjs
       - name: Page
         if: always()
         run: node tests/theater/theater-windows.cjs

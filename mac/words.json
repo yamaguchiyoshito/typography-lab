@@ -111,7 +111,7 @@
 "Spotifyの再生情報を取得できません": ["Cannot read what Spotify is playing", "Spotify의 재생 정보를 가져올 수 없습니다", "無法取得 Spotify 的播放資訊", "無法取得 Spotify 的播放資料"],
 "Musicの操作に失敗しました。連携を確認してください。": ["Music did not respond to the command.", "음악을 제어하지 못했습니다.", "無法控制「音樂」。"],
 "Spotifyの操作に失敗しました。連携を確認してください。": ["Spotify did not respond to the command.", "Spotify를 제어하지 못했습니다.", "無法控制 Spotify。"],
-"未接続 · Macの連携プログラムを確認": ["Not connected · Please reopen Theater", "연결 안 됨 · Theater를 다시 열어 주세요", "未連接 · 請重新開啟 Theater"],
+"未接続 · 連携プログラムを確認": ["Not connected · Please reopen Theater", "연결 안 됨 · Theater를 다시 열어 주세요", "未連接 · 請重新開啟 Theater"],
 "文字の更新を再試行します": ["Trying again to update the title", "제목을 다시 불러오는 중", "正在重試更新文字"],
 "曲の文字列": ["Title shown", "표시할 제목", "顯示的名稱"],
 "曲名": ["Song", "곡명", "歌曲名稱"],

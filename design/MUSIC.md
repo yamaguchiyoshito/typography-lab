@@ -29,9 +29,17 @@
 - ジャケットはアプリが示すアドレスから、連携プログラムがSpotifyの画像サーバー（i.scdn.co）だけに接続して読む。ジャケットを使う演出を選んだときに一曲一度だけ。手元の音楽ファイルなどアドレスのない曲では、画像を指定する。
 - `npm test theater-spotify` と `python3 tests/theater/music-bridge.py` で、模擬の応答により検証する。Mac実機のSpotifyは未検証。
 
+## Windows連携（Apple Music・Spotify）
+- [Windows用連携プログラム](../docs/tools/music-bridge.cmd) をダウンロードしてダブルクリックする。Windows標準のPowerShellだけで動き、Pythonも管理者権限も使わない。Mac用と同じ問いに同じ形で答えるので、Theaterから見ると違いはない。窓を閉じると終わる。Windows 10（1809）以降。
+- 曲名・アーティスト・アルバム名・再生位置・長さ・ジャケット・四つの操作は、**アプリがWindowsの「メディア コントロール」に出しているものだけ**を使う。アプリの画面を読んだり、サービスに問い合わせたりしない。通信はTheaterのページとこのパソコンの間だけ。対象はApple Music・iTunesとSpotifyの**アプリ**で、ブラウザで開いたものは含まない。
+- 再生位置は、アプリが時々しか知らせない。最後に知らせた時刻からの経過を足して今の位置にする。
+- Apple Musicは「アーティスト — アルバム」を一つの欄に入れるので分ける。曲名が変わった直後は前の曲のジャケットが残ることがあるので、別のアルバムなのに同じ絵なら、少し待って読み直す。
+- SpotifyがWindowsに渡すジャケットは、234pxの絵に自社の名前入りの枠を付けた300px。枠があると確かめられたときだけ外し、ジャケットの全体を見せる（`theater-music.js`）。
+- `npm test music-bridge-windows` が、作り物のプレーヤーで受け答えを確かめる（PowerShellのない機械では行末だけ）。GitHubの `windows.yml` では、Chromeに曲を鳴らさせ、本物のメディア コントロールを通して曲・位置・ジャケット・操作を確かめる。SpotifyとApple Musicの本物のアプリは未検証。
+
 ## YouTube連携（Chrome・Edgeの拡張機能）
 - [YouTube用拡張機能](../docs/tools/youtube-bridge.zip) を展開し、`chrome://extensions`（Edgeは `edge://extensions`）の「デベロッパー モード」→「パッケージ化されていない拡張機能を読み込む」で追加する。開いているYouTubeとTheaterを一度だけ再読み込みし、音楽設定（Mキー）→「曲の連動」→ YouTube を選ぶ。Macの連携プログラムは不要で、WindowsやChromebookでも動く。Safariは対象外。
-- **Windowsの画面には、そこで答えられるものだけを出す**（`onWindows`）。Apple Music・Spotifyと、Mac用連携プログラムの案内は隠す。zipの中にはフォルダを作らない。Windowsの「すべて展開」が同じ名前のフォルダを作るので、二重になって選び間違えるため。
+- zipの中にはフォルダを作らない。Windowsの「すべて展開」が同じ名前のフォルダを作るので、二重になって選び間違えるため。
 - `.github/workflows/windows.yml` が、本物のWindowsで拡張機能と書体を確かめる。
 - www.youtube.com（ショートを含む）と music.youtube.com の、題名・チャンネル名・再生位置・サムネイルを約1秒間隔で読む。複数のタブがあるときは再生中のもの、その中で最後に再生を始めたものに従う。Track / Album Art / Time Flow / Fusion、色だけで描く背景、歌詞の同期、前へ・一時停止／再生・次へを、Apple Musicと同じように使える。再生リストの外での「前へ」は動画の先頭に戻る。
 - 題名から「【MV】」「(Official Video)」などの札を外し、チャンネル名が一致するか札があるときだけ歌手と曲名に分ける。判断できない題名はそのまま使う。広告の間は直前の作品を保つ。終わりのない生配信では時間の連動だけが止まる。
