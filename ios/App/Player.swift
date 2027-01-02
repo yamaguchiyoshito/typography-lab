@@ -8,6 +8,9 @@ import UIKit
 final class Player {
     enum Standing { case asking, refused, silent, paused, playing }
     var standing: (Standing) -> Void = { _ in }
+    /// For Notes: a song plays and has no name, and where the last cover was found.
+    var nameless: () -> Void = {}
+    private(set) var from: String?
 
     /// Touched only once there is permission.
     private lazy var music = MPMusicPlayerController.systemMusicPlayer
@@ -46,6 +49,7 @@ final class Player {
         }
         guard let song = music.nowPlayingItem, let title = song.title, !title.isEmpty else {
             standing(.silent)
+            if music.playbackState == .playing { nameless() }
             return ["state": "stopped"]
         }
         let playing = [.playing, .seekingForward, .seekingBackward].contains(music.playbackState), at = music.currentPlaybackTime
@@ -69,7 +73,8 @@ final class Player {
         let all = names(song), id = all["id"] as! String
         if cover?.id != id || (cover?.image == nil && Date().timeIntervalSince(cover!.at) >= 10) {
             var image = song.artwork?.image(at: CGSize(width: 1000, height: 1000))?.jpegData(compressionQuality: 0.92)
-            if image == nil, let number = number(song) { image = await fetch(number) }
+            from = image == nil ? nil : "端末から"
+            if image == nil, let number = number(song) { image = await fetch(number); from = image == nil ? nil : "Appleから" }
             cover = (id, image?.base64EncodedString(), Date())
         }
         guard cover?.id == id, let image = cover?.image else { return all.merging(["available": false]) { mine, _ in mine } }
