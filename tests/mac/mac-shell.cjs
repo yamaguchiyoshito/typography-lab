@@ -59,8 +59,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
  await old.waitForFunction(()=>typeof current!=='undefined'&&current);
  assert.deepEqual(await old.evaluate(()=>[base.format,base.silhouette,settings.mode,artMode,[...settings.axes].join(),document.querySelector('#musicJacketInk').checked]),['screen','none','random','random','tech',false]);
  // The other player answers for itself, and is the one of next time.
- await p.evaluate(()=>{asked.length=0;song={...song,id:'spotify:track:3',title:'朝の階段'}});await p.click('#sourceSpotify');await p.waitForFunction(()=>current.state.text===song.title&&!musicTextPending);
- assert(await p.evaluate(()=>asked.filter(m=>m.ask).slice(1).every(m=>m.ask.startsWith('spotify/'))));assert.equal(await p.locator('.music-source-heading h2').textContent(),'再生アプリ');
+ await p.evaluate(()=>{asked.length=0;song={...song,id:'spotify:track:3',title:'朝の階段'}});await p.click('#sourceSpotify');await p.waitForFunction(()=>current.state.text===song.title&&!musicTextPending&&asked.filter(m=>m.ask?.startsWith('spotify/')).length>2);
+ // From the first question to Spotify on, no other player is asked.
+ assert(await p.evaluate(()=>{const all=asked.filter(m=>m.ask).map(m=>m.ask.startsWith('spotify/'));return all.slice(all.indexOf(true)).every(Boolean)}));assert.equal(await p.locator('.music-source-heading h2').textContent(),'再生アプリ');
  await p.click('[data-album-bg=image]');await p.waitForFunction(()=>current.state.jacketBack>0&&!musicTextPending);
  await p.reload();await p.waitForFunction(()=>typeof current!=='undefined'&&current?.state.text==='遠くの街の灯り');assert.equal(await p.locator('#sourceSpotify').getAttribute('aria-pressed'),'true');
  assert.deepEqual(outside,[]);assert.deepEqual(errors,[]);assert.deepEqual(await p.evaluate(()=>asked.filter(m=>m.fault)),[]);
